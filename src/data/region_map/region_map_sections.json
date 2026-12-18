@@ -1630,6 +1630,14 @@
       "y": 4,
       "width": 1,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_VILLA_FOOSHA",
+      "name": "VILLA FOOSHA",
+      "x": 2,
+      "y": 13,
+      "width": 1,
+      "height": 1
     }
   ]
 }

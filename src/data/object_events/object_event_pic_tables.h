@@ -257,6 +257,36 @@ static const struct SpriteFrameImage sPicTable_TuberM[] = {
     overworld_ascending_frames(gObjectEventPic_TuberM, 2, 2),
 };
 
+// ONE PIECE NPCS BEGIN
+static const struct SpriteFrameImage sPicTable_OP_Shanks[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Shanks, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_Makino[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Makino, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_Higuma[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Higuma, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_Bandido[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Bandido, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_Benn[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Benn, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_LuckyRoux[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_LuckyRoux, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_Yasopp[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Yasopp, 2, 4),
+};
+
+// ONE PIECE NPCS END
 static const struct SpriteFrameImage sPicTable_Hiker[] = {
     overworld_ascending_frames(gObjectEventPic_Hiker, 2, 4),
 };

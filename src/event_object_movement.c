@@ -506,6 +506,15 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Npc3Reflection,        OBJ_EVENT_PAL_TAG_NPC_3_REFLECTION},
     {gObjectEventPal_Npc4Reflection,        OBJ_EVENT_PAL_TAG_NPC_4_REFLECTION},
     {gObjectEventPal_Brendan,               OBJ_EVENT_PAL_TAG_BRENDAN},
+// ONE PIECE NPCS BEGIN
+    {gObjectEventPal_OP_Shanks, OBJ_EVENT_PAL_TAG_OP_SHANKS},
+    {gObjectEventPal_OP_Makino, OBJ_EVENT_PAL_TAG_OP_MAKINO},
+    {gObjectEventPal_OP_Higuma, OBJ_EVENT_PAL_TAG_OP_HIGUMA},
+    {gObjectEventPal_OP_Bandido, OBJ_EVENT_PAL_TAG_OP_BANDIDO},
+    {gObjectEventPal_OP_Benn, OBJ_EVENT_PAL_TAG_OP_BENN},
+    {gObjectEventPal_OP_LuckyRoux, OBJ_EVENT_PAL_TAG_OP_LUCKY_ROUX},
+    {gObjectEventPal_OP_Yasopp, OBJ_EVENT_PAL_TAG_OP_YASOPP},
+// ONE PIECE NPCS END
     {gObjectEventPal_BrendanReflection,     OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION},
     {gObjectEventPal_BridgeReflection,      OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION},
     {gObjectEventPal_PlayerUnderwater,      OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER},

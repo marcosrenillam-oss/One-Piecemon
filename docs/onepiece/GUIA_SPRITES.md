@@ -26,12 +26,28 @@ Cómo ver, editar y mejorar los sprites que voy haciendo, para devolvérmelos.
 
 ## Sprites actuales
 
-En [`docs/onepiece/sprites/`](sprites/):
+Lámina con todos: [`sprites/fase1_sprites_v0.png`](sprites/fase1_sprites_v0.png).
 
-- `luffy_mapa_andar_v0.png` y `luffy_mapa_correr_v0.png`: archivos reales, listos para editar.
-- `luffy_mapa_v0_preview.png`: vista ampliada con la paleta numerada.
+Todos son v0, hechos a partir de los sprites de Esmeralda (mismo estilo) con scripts
+que recolorean y dibujan encima. Los archivos reales que usa el juego son:
 
-La v0 está hecha a partir del sprite de Brendan de Esmeralda (mismo estilo), con el sombrero de paja dibujado a mano, chaleco rojo, pelo negro y pantalón azul.
+| Qué | Archivo | Lo genera |
+|---|---|---|
+| Luffy en el mapa (con sombrero) | `graphics/object_events/pics/people/brendan/walking.png` y `running.png` | `op_tools/sprites/luffy_overworld.py` |
+| Luffy niño en el mapa | `graphics/object_events/pics/people/may/walking.png` y `running.png` | `op_tools/sprites/luffy_overworld.py` |
+| Shanks, Makino, Higuma, bandido, Benn, Lucky Roux, Yasopp | `graphics/object_events/pics/onepiece/*.png` (paletas en `graphics/object_events/palettes/onepiece/`) | `op_tools/sprites/npcs.py` |
+| Luffy en combate (frente, espalda, icono) | `graphics/pokemon/onepiece/luffy/` | `op_tools/sprites/luffy_combate.py` |
+| Luffy en la tarjeta y al lanzar en combate | `graphics/trainers/onepiece/` | `op_tools/sprites/luffy_combate.py` |
+| Señor de la Costa (Rey Marino) | `graphics/pokemon/onepiece/senor_costa/` (dibujo de Gyarados con paleta verde) | `op_tools/sprites/senor_costa.py` |
+| Logo del título | `graphics/title_screen/pokemon_logo.png` y `emerald_version.png` | `op_tools/sprites/titulo.py` |
+
+Los sprites de personajes del mapa son de 16×32: 9 fotogramas en una tira de 144×32.
+
+### Si editas uno a mano
+
+Cada script tiene una lista `EDITADOS` al principio. Añade ahí el nombre del PNG que hayas
+retocado (por ejemplo `"shanks.png"` en `npcs.py`) y el script ya no lo sobrescribirá.
+Si me pasas el PNG, lo hago yo.
 
 ## Cómo devolvérmelos
 

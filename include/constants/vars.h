@@ -388,4 +388,10 @@
 #define TESTING_VAR_UNUSED_7                (TESTING_VARS_START + 0x7)
 #endif // TESTING
 
+// ===== ONE PIECE =====
+// Progreso del prólogo de Villa Foosha:
+// 0 bar (fruta, Higuma) | 1 Higuma en la villa | 2 orilla (Señor de la Costa, sombrero)
+// 3 diez años después (casa) | 4 despedida y bote | 5 demo terminada
+#define VAR_OP_PROLOGO                 VAR_UNUSED_0x404E
+
 #endif // GUARD_CONSTANTS_VARS_H

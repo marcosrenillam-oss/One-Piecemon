@@ -1092,8 +1092,7 @@ static void Task_HandleMainMenuAPressed(u8 taskId)
 
             gPlttBufferUnfaded[0] = RGB_BLACK;
             gPlttBufferFaded[0] = RGB_BLACK;
-            // ONE PIECE: (temporal, Fase 0) sin charla del Prof. Abedul.
-            // En la Fase 1 se sustituye por el prólogo de Villa Foosha.
+            // ONE PIECE: sin charla del Prof. Abedul; el prólogo empieza en el bar de Makino.
             gTasks[taskId].func = Task_OnePiece_QuickNewGame;
             break;
         case ACTION_CONTINUE:
@@ -1301,7 +1300,8 @@ static const u8 sText_OnePiece_DefaultName[] = _("LUFFY");
 
 static void Task_OnePiece_QuickNewGame(u8 taskId)
 {
-    gSaveBlock2Ptr->playerGender = MALE;
+    // FEMALE = sprite de Luffy niño (sin sombrero). Pasa a MALE al recibir el sombrero.
+    gSaveBlock2Ptr->playerGender = FEMALE;
     StringCopy(gSaveBlock2Ptr->playerName, sText_OnePiece_DefaultName);
     FreeAllWindowBuffers();
     ResetAllPicSprites();

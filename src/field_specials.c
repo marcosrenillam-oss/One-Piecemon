@@ -5764,3 +5764,15 @@ bool8 CheckAddCoins(void)
     else
         return TRUE;
 }
+
+// ===== ONE PIECE =====
+// El sprite de "chica" es Luffy niño (sin sombrero); el de "chico" es Luffy con el sombrero de paja.
+void OP_SetPlayerMale(void)
+{
+    gSaveBlock2Ptr->playerGender = MALE;
+}
+
+void OP_SetPlayerFemale(void)
+{
+    gSaveBlock2Ptr->playerGender = FEMALE;
+}

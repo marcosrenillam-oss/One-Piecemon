@@ -1700,4 +1700,8 @@ enum __attribute__((packed)) Species
 
 #define SPECIES_SHINY_TAG 5000
 
+// ONE PIECE: alias de los personajes de combate (reutilizan huecos de especies)
+#define SPECIES_OP_LUFFY        SPECIES_MANKEY
+#define SPECIES_OP_SENOR_COSTA  SPECIES_GYARADOS
+
 #endif  // GUARD_CONSTANTS_SPECIES_H

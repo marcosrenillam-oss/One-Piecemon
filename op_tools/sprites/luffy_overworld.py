@@ -65,19 +65,52 @@ HAT_SIDE = """
 .F99999999999EF.
 ..F555555555FF..
 """
+# Pelo de Luffy niño (sin sombrero), para el prólogo
+HAIR_DOWN = """
+................
+................
+.....F.F..F.....
+....F4F4FF4F....
+...F44444444F...
+...F44444444F...
+..F4444444444F..
+..F4F44444F44F..
+"""
+HAIR_UP = """
+................
+................
+.....F.F..F.....
+....F4F4FF4F....
+...F44444444F...
+..F4444444444F..
+..F4444444444F..
+..F4444444444F..
+"""
+HAIR_SIDE = """
+................
+................
+......F.F.F.....
+.....F4F4F4F....
+....F4444444F...
+...F44444444F...
+...F444444444F..
+...F44F4444F4F..
+"""
+ORDER_KID = [HAIR_DOWN, HAIR_UP, HAIR_SIDE, HAIR_DOWN, HAIR_DOWN, HAIR_UP, HAIR_UP, HAIR_SIDE, HAIR_SIDE]
 ORDER = [HAT_DOWN, HAT_UP, HAT_SIDE, HAT_DOWN, HAT_DOWN, HAT_UP, HAT_UP, HAT_SIDE, HAT_SIDE]
 
 def parse(g):
     return [row for row in g.strip("\n").split("\n")]
 
-def paste_hats(im):
+def paste_hats(im, order=None):
+    order = order or ORDER
     px = im.load()
     w, h = im.size
     for f in range(w // 16):
         x0 = f * 16
         top = next(y for y in range(h) if any(px[x0 + x, y] for x in range(16)))
         top -= 1  # la fila 0 del dibujo es margen
-        rows = parse(ORDER[f % 9])
+        rows = parse(order[f % 9])
         for dy, row in enumerate(rows):
             for dx, ch in enumerate(row):
                 y = top + dy
@@ -100,7 +133,7 @@ def write_pal(path, cols):
         for r, g, b in cols:
             f.write(f"{r} {g} {b}\n")
 
-def remap(path):
+def remap(path, dest=None, order=None):
     orig = os.path.join(ORIG, "brendan_" + os.path.basename(path))
     im = Image.open(orig)
     px = im.load()
@@ -114,13 +147,18 @@ def remap(path):
                 px[x, y] = 7
             elif y >= 29 and v in (10, 13):   # zapatos -> sandalias
                 px[x, y] = 3
-    paste_hats(im)
+    paste_hats(im, order)
     flat = [c for rgb in LUFFY_PAL for c in rgb]
     im.putpalette(flat)
-    im.save(path)
+    im.save(dest or path)
 
 if __name__ == "__main__":
     for name in ("walking.png", "running.png"):
         remap(os.path.join(BASE, name))
     write_pal(os.path.join(PAL, "brendan.pal"), LUFFY_PAL)
+    # Luffy niño (sin sombrero) sustituye a Aura/May: se usa con playerGender = FEMALE
+    MAY = "graphics/object_events/pics/people/may"
+    for name in ("walking.png", "running.png"):
+        remap(os.path.join(BASE, name), os.path.join(MAY, name), ORDER_KID)
+    write_pal(os.path.join(PAL, "may.pal"), LUFFY_PAL)
     print("Luffy v0 aplicado.")

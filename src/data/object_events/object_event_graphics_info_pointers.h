@@ -53,6 +53,15 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RunningTria
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RunningTriathleteF;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TuberF;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TuberM;
+// ONE PIECE NPCS BEGIN EXTERN
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Shanks;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Makino;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Higuma;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Bandido;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Benn;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_LuckyRoux;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Yasopp;
+// ONE PIECE NPCS END EXTERN
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Hiker;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CyclingTriathleteM;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CyclingTriathleteF;
@@ -457,6 +466,15 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_RUNNING_TRIATHLETE_F] =     &gObjectEventGraphicsInfo_RunningTriathleteF,
     [OBJ_EVENT_GFX_TUBER_F] =                  &gObjectEventGraphicsInfo_TuberF,
     [OBJ_EVENT_GFX_TUBER_M] =                  &gObjectEventGraphicsInfo_TuberM,
+// ONE PIECE NPCS BEGIN TABLA
+    [OBJ_EVENT_GFX_OP_SHANKS] = &gObjectEventGraphicsInfo_OP_Shanks,
+    [OBJ_EVENT_GFX_OP_MAKINO] = &gObjectEventGraphicsInfo_OP_Makino,
+    [OBJ_EVENT_GFX_OP_HIGUMA] = &gObjectEventGraphicsInfo_OP_Higuma,
+    [OBJ_EVENT_GFX_OP_BANDIDO] = &gObjectEventGraphicsInfo_OP_Bandido,
+    [OBJ_EVENT_GFX_OP_BENN] = &gObjectEventGraphicsInfo_OP_Benn,
+    [OBJ_EVENT_GFX_OP_LUCKY_ROUX] = &gObjectEventGraphicsInfo_OP_LuckyRoux,
+    [OBJ_EVENT_GFX_OP_YASOPP] = &gObjectEventGraphicsInfo_OP_Yasopp,
+// ONE PIECE NPCS END TABLA
     [OBJ_EVENT_GFX_HIKER] =                    &gObjectEventGraphicsInfo_Hiker,
     [OBJ_EVENT_GFX_CYCLING_TRIATHLETE_M] =     &gObjectEventGraphicsInfo_CyclingTriathleteM,
     [OBJ_EVENT_GFX_CYCLING_TRIATHLETE_F] =     &gObjectEventGraphicsInfo_CyclingTriathleteF,

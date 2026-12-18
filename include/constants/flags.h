@@ -2449,4 +2449,14 @@
 #endif // TESTING
 
 
+// ===== ONE PIECE =====
+#define FLAG_OP_HIDE_BAR_CREW          FLAG_UNUSED_0x020 // Shanks y su tripulación en el bar
+#define FLAG_OP_HIDE_BAR_HIGUMA        FLAG_UNUSED_0x021 // Higuma y bandidos en el bar
+#define FLAG_OP_HIDE_FOOSHA_HIGUMA     FLAG_UNUSED_0x022 // Higuma y bandidos en la villa
+#define FLAG_OP_HIDE_FOOSHA_SHANKS     FLAG_UNUSED_0x023 // Shanks en la orilla
+#define FLAG_OP_HIDE_FOOSHA_SEA_KING   FLAG_UNUSED_0x024 // Señor de la Costa
+#define FLAG_OP_HIDE_FOOSHA_MAKINO     FLAG_UNUSED_0x025 // Makino en la orilla (despedida)
+#define FLAG_OP_HIDE_BAR_MAKINO        FLAG_UNUSED_0x026 // Makino en el bar
+#define FLAG_OP_HIDE_FOOSHA_BOAT       FLAG_UNUSED_0x027 // Bote de Luffy
+
 #endif // GUARD_CONSTANTS_FLAGS_H

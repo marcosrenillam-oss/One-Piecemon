@@ -633,3 +633,19 @@ const u16 gObjectEventPic_PidgeyOld[] = INCGFX_U16("graphics/object_events/pics/
 const u16 gObjectEventPic_ClefairyOld[] = INCGFX_U16("graphics/object_events/pics/pokemon_old/clefairy.png", ".4bpp", "-mwidth 2 -mheight 2");
 
 #endif // IS_FRLG
+// ONE PIECE NPCS BEGIN
+const u16 gObjectEventPic_OP_Shanks[] = INCGFX_U16("graphics/object_events/pics/onepiece/shanks.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_OP_Shanks[] = INCGFX_U16("graphics/object_events/palettes/onepiece/shanks.pal", ".gbapal");
+const u16 gObjectEventPic_OP_Makino[] = INCGFX_U16("graphics/object_events/pics/onepiece/makino.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_OP_Makino[] = INCGFX_U16("graphics/object_events/palettes/onepiece/makino.pal", ".gbapal");
+const u16 gObjectEventPic_OP_Higuma[] = INCGFX_U16("graphics/object_events/pics/onepiece/higuma.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_OP_Higuma[] = INCGFX_U16("graphics/object_events/palettes/onepiece/higuma.pal", ".gbapal");
+const u16 gObjectEventPic_OP_Bandido[] = INCGFX_U16("graphics/object_events/pics/onepiece/bandido.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_OP_Bandido[] = INCGFX_U16("graphics/object_events/palettes/onepiece/bandido.pal", ".gbapal");
+const u16 gObjectEventPic_OP_Benn[] = INCGFX_U16("graphics/object_events/pics/onepiece/benn.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_OP_Benn[] = INCGFX_U16("graphics/object_events/palettes/onepiece/benn.pal", ".gbapal");
+const u16 gObjectEventPic_OP_LuckyRoux[] = INCGFX_U16("graphics/object_events/pics/onepiece/luckyroux.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_OP_LuckyRoux[] = INCGFX_U16("graphics/object_events/palettes/onepiece/luckyroux.pal", ".gbapal");
+const u16 gObjectEventPic_OP_Yasopp[] = INCGFX_U16("graphics/object_events/pics/onepiece/yasopp.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_OP_Yasopp[] = INCGFX_U16("graphics/object_events/palettes/onepiece/yasopp.pal", ".gbapal");
+// ONE PIECE NPCS END

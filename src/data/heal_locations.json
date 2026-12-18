@@ -349,6 +349,14 @@
       "y": 12,
       "respawn_map": "MAP_SIX_ISLAND_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_SIX_ISLAND_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_VILLA_FOOSHA",
+      "map": "MAP_VILLA_FOOSHA",
+      "x": 15,
+      "y": 9,
+      "respawn_map": "MAP_VILLA_FOOSHA_BAR_MAKINO",
+      "respawn_npc": "LOCALID_BAR_MAKINO"
     }
   ]
 }
