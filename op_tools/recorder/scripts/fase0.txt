@@ -1,0 +1,79 @@
+# Fase 0: intro, menú en español, nueva partida con Luffy, camión, pueblo y casa
+wait 300
+press START
+wait 60
+press START
+wait 60
+press A
+wait 150
+press A
+fast 600
+wait 300
+hold RIGHT 80
+hold RIGHT 30
+wait 150
+
+mash A 6
+
+mash A 6
+
+mash A 6
+
+mash A 6
+
+wait 100
+
+mash A 6
+
+mash A 6
+
+mash A 6
+
+mash A 6
+
+mash A 6
+
+mash A 6
+
+wait 240
+mash A 6
+wait 240
+mash A 6
+wait 120
+press A
+wait 40
+press A
+wait 40
+press A
+wait 40
+press A
+wait 40
+press A
+wait 40
+press A
+wait 40
+press A
+wait 40
+press A
+wait 40
+press A
+wait 40
+press A
+wait 40
+press A
+wait 40
+press A
+wait 40
+hold UP 32
+hold RIGHT 48
+hold UP 48
+wait 60
+hold LEFT 16
+hold UP 40
+wait 90
+hold DOWN 32
+hold RIGHT 48
+hold LEFT 80
+hold UP 16
+wait 60
+shot fin
