@@ -72,3 +72,4 @@ __pycache__
 .map_version
 memory
 op_tools/recorder/recorder
+graphics/onepiece/arranque/prev_*.png

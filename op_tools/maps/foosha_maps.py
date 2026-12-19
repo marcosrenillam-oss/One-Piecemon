@@ -54,7 +54,7 @@ m["object_events"] = [
     # El Red Force atracado junto al muelle (128x64)
     obj(P + "OP_RED_FORCE", 31, 31, "0x0", "FLAG_OP_HIDE_FOOSHA_RED_FORCE", "MOVEMENT_TYPE_FACE_RIGHT", "LOCALID_FOOSHA_RED_FORCE", elev=1),
     # Aldeanos
-    obj(P + "OLD_MAN_2", 9, 13, "VillaFoosha_EventScript_Alcalde", move="MOVEMENT_TYPE_WANDER_AROUND", rx=1, ry=1, local_id="LOCALID_FOOSHA_ALCALDE"),
+    obj(P + "OP_WOOP_SLAP", 9, 13, "VillaFoosha_EventScript_Alcalde", move="MOVEMENT_TYPE_WANDER_AROUND", rx=1, ry=1, local_id="LOCALID_FOOSHA_ALCALDE"),
     obj(P + "WOMAN_2", 16, 17, "VillaFoosha_EventScript_Aldeana", move="MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT", rx=1),
     obj(P + "BOY_1", 27, 13, "VillaFoosha_EventScript_Nino", move="MOVEMENT_TYPE_WANDER_AROUND", rx=1, ry=1),
     obj(P + "FISHERMAN", 27, 25, "VillaFoosha_EventScript_Pescador", move="MOVEMENT_TYPE_FACE_DOWN"),

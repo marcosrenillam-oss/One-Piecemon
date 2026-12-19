@@ -648,6 +648,8 @@ const u16 gObjectEventPic_OP_LuckyRoux[] = INCGFX_U16("graphics/object_events/pi
 const u16 gObjectEventPal_OP_LuckyRoux[] = INCGFX_U16("graphics/object_events/palettes/onepiece/luckyroux.pal", ".gbapal");
 const u16 gObjectEventPic_OP_Yasopp[] = INCGFX_U16("graphics/object_events/pics/onepiece/yasopp.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_OP_Yasopp[] = INCGFX_U16("graphics/object_events/palettes/onepiece/yasopp.pal", ".gbapal");
+const u16 gObjectEventPic_OP_WoopSlap[] = INCGFX_U16("graphics/object_events/pics/onepiece/woopslap.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_OP_WoopSlap[] = INCGFX_U16("graphics/object_events/palettes/onepiece/woopslap.pal", ".gbapal");
 const u16 gObjectEventPic_OP_RedForce[] = INCGFX_U16("graphics/object_events/pics/onepiece/red_force.png", ".4bpp", "-mwidth 8 -mheight 4");
 const u16 gObjectEventPal_OP_RedForce[] = INCGFX_U16("graphics/object_events/palettes/onepiece/red_force.pal", ".gbapal");
 // ONE PIECE NPCS END

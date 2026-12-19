@@ -286,6 +286,10 @@ static const struct SpriteFrameImage sPicTable_OP_Yasopp[] = {
     overworld_ascending_frames(gObjectEventPic_OP_Yasopp, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_OP_WoopSlap[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_WoopSlap, 2, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_OP_RedForce[] = {
     overworld_frame(gObjectEventPic_OP_RedForce, 8, 16, 0),
     overworld_frame(gObjectEventPic_OP_RedForce, 8, 16, 0),

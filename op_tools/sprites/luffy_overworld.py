@@ -127,6 +127,36 @@ def paste_hats(im, order=None):
                 if px[x0 + dx, y] == 8:
                     px[x0 + dx, y] = 6
 
+DIR_FRAMES = ["d", "u", "s", "d", "d", "u", "u", "s", "s"]
+
+
+def chaleco_abierto(im):
+    """Chaleco rojo sin mangas: brazos al aire y pecho abierto (de frente)."""
+    px = im.load()
+    w, h = im.size
+    for f in range(w // 16):
+        x0 = f * 16
+        filas = [y for y in range(h) if any(px[x0 + x, y] == 8 for x in range(16))]
+        if not filas:
+            continue
+        r0 = filas[0]
+        # brazos: los tonos rojos de las mangas en los laterales pasan a piel
+        for y in range(r0, r0 + 4):
+            for x in range(16):
+                v = px[x0 + x, y]
+                lateral = x <= 3 or x >= 12
+                if lateral and v == 12:
+                    px[x0 + x, y] = 2
+                elif lateral and v == 13:
+                    px[x0 + x, y] = 3
+        # pecho abierto en los fotogramas de frente
+        if DIR_FRAMES[f % 9] == "d":
+            for y in range(r0 + 1, r0 + 3):
+                for x in (7, 8):
+                    if px[x0 + x, y] in (8, 13):
+                        px[x0 + x, y] = 2 if y > r0 + 1 else 3
+
+
 def write_pal(path, cols):
     with open(path, "w", newline="\r\n") as f:
         f.write("JASC-PAL\n0100\n16\n")
@@ -148,6 +178,7 @@ def remap(path, dest=None, order=None):
             elif y >= 29 and v in (10, 13):   # zapatos -> sandalias
                 px[x, y] = 3
     paste_hats(im, order)
+    chaleco_abierto(im)
     flat = [c for rgb in LUFFY_PAL for c in rgb]
     im.putpalette(flat)
     im.save(dest or path)

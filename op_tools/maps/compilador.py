@@ -148,7 +148,9 @@ class Compilador:
                 while c in merge:
                     c = merge[c]
                 return c
-            pending = {k: tuple(tuple(None if c is None else fix(c) for c in r) for r in t) for k, t in pending.items()}
+            # solo los tiles de paletas nuevas: los del primario conservan sus colores
+            pending = {k: (tuple(tuple(None if c is None else fix(c) for c in r) for r in t) if k in rest else t)
+                       for k, t in pending.items()}
         for k, cs in rest.items():
             for i, s in enumerate(slots):
                 if cs <= s:

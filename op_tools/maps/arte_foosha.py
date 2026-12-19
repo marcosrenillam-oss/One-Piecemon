@@ -345,3 +345,133 @@ def taburete():
             elif x in (5, 10):
                 px[x, y] = WOOD_D + (255,)
     return img
+
+
+# ------------------------------------------------------------------ v2: más vida en el pueblo
+def _rect(px, x0, y0, x1, y1, c, W=16, H=16):
+    for y in range(y0, y1 + 1):
+        for x in range(x0, x1 + 1):
+            if 0 <= x < W and 0 <= y < H:
+                px[x, y] = c + (255,)
+
+
+def pozo():
+    """Pozo de piedra con tejadillo de madera (16x32: arriba tejado, abajo brocal)."""
+    img = Image.new("RGBA", (16, 32), (0, 0, 0, 0))
+    px = img.load()
+    P = lambda x0, y0, x1, y1, c: _rect(px, x0, y0, x1, y1, c, 16, 32)
+    # postes
+    P(2, 8, 3, 22, WOOD_D); P(12, 8, 13, 22, WOOD_D)
+    # tejadillo a dos aguas
+    for y in range(3, 10):
+        a = (y - 3)
+        P(8 - a - 1, y, 7 + a + 1, y, ROOF_M if y % 2 else ROOF_L)
+        px[8 - a - 1, y] = OUT + (255,)
+        px[7 + a + 1, y] = OUT + (255,)
+    P(1, 10, 14, 10, OUT)
+    # cuerda y cubo
+    P(7, 11, 7, 16, OUT)
+    P(6, 15, 8, 17, WOOD_M); px[6, 15] = OUT + (255,); px[8, 15] = OUT + (255,)
+    # brocal de piedra
+    for y in range(19, 30):
+        for x in range(1, 15):
+            borde = x in (1, 14) or y in (19, 29)
+            c = OUT if borde else (STONE if (x + (y // 3)) % 4 else WOOD_D)
+            if y in (22, 26) and not borde:
+                c = WOOD_D
+            px[x, y] = c + (255,)
+    P(3, 20, 12, 21, WIN)   # agua dentro
+    return img
+
+
+def bote():
+    """Barca de remos varada en la arena (32x16)."""
+    img = Image.new("RGBA", (32, 16), (0, 0, 0, 0))
+    px = img.load()
+    for y in range(3, 14):
+        t = abs(y - 8.5) / 5.5
+        x0 = int(2 + t * t * 8)
+        x1 = int(29 - t * t * 4)
+        for x in range(x0, x1 + 1):
+            if x in (x0, x1) or y in (3, 13):
+                c = OUT
+            elif y in (4, 12) or x in (x0 + 1, x1 - 1):
+                c = WOOD_D
+            else:
+                c = WOOD_L if (x // 4) % 2 else WOOD_M
+            px[x, y] = c + (255,)
+    for x in (12, 20):          # bancos
+        for y in range(5, 12):
+            px[x, y] = WOOD_D + (255,)
+    for x in range(8, 26):      # remo
+        px[x, 2] = WOOD_M + (255,)
+    px[25, 1] = px[26, 1] = px[26, 2] = px[25, 2] = WOOD_D + (255,)
+    return img
+
+
+def redes():
+    """Redes de pesca colgadas entre dos postes (32x16)."""
+    img = Image.new("RGBA", (32, 16), (0, 0, 0, 0))
+    px = img.load()
+    P = lambda x0, y0, x1, y1, c: _rect(px, x0, y0, x1, y1, c, 32, 16)
+    P(1, 2, 2, 15, WOOD_D); P(29, 2, 30, 15, WOOD_D)
+    P(1, 2, 30, 2, WOOD_M)
+    for y in range(3, 13):
+        for x in range(3, 29):
+            if (x + y) % 3 == 0 or (x - y) % 3 == 0:
+                px[x, y] = WALL_M + (255,)
+    for (x, y) in ((8, 8), (17, 6), (23, 10)):          # flotadores
+        P(x, y, x + 1, y + 1, ROOF_L)
+    return img
+
+
+def tendedero():
+    """Ropa tendida entre dos postes (32x16, capa superior)."""
+    img = Image.new("RGBA", (32, 16), (0, 0, 0, 0))
+    px = img.load()
+    P = lambda x0, y0, x1, y1, c: _rect(px, x0, y0, x1, y1, c, 32, 16)
+    P(1, 1, 2, 15, WOOD_D); P(29, 1, 30, 15, WOOD_D)
+    for x in range(2, 30):
+        px[x, 2 + (1 if 8 < x < 24 else 0)] = OUT + (255,)
+    ropa = [(4, ROOF_L, 6), (11, WIN, 7), (19, WALL_L, 6), (25, WOOD_L, 4)]
+    for x0, c, w in ropa:
+        P(x0, 3, x0 + w - 1, 9, c)
+        for x in range(x0, x0 + w):
+            px[x, 3] = OUT + (255,)
+        P(x0, 10, x0 + 1, 11, c); P(x0 + w - 2, 10, x0 + w - 1, 11, c)
+    return img
+
+
+def barril_grifo():
+    """Barril tumbado sobre un soporte, con grifo de latón (detrás de la barra)."""
+    img = _img()
+    px = img.load()
+    ORO = (247, 206, 82)
+    for y in range(2, 12):                              # cuerpo del barril (de lado)
+        for x in range(1, 15):
+            bulge = 0 if 3 <= x <= 12 else 1
+            if y < 2 + bulge or y > 11 - bulge:
+                continue
+            edge = y in (2 + bulge, 11 - bulge) or x in (1, 14)
+            if edge:
+                c = OUT
+            elif x in (4, 11):
+                c = (90, 82, 82)                         # aros
+            else:
+                f = (y - 2) / 9
+                c = WOOD_L if f < 0.35 else (WOOD_M if f < 0.75 else WOOD_D)
+            px[x, y] = c + (255,)
+    for y in range(4, 10):                               # tapa redonda delante
+        for x in range(6, 10):
+            if (x in (6, 9)) and y in (4, 9):
+                continue
+            px[x, y] = (OUT if x in (6, 9) or y in (4, 9) else WOOD_L) + (255,)
+    for (x, y) in ((7, 10), (8, 10), (7, 11), (8, 11), (8, 12)):   # grifo
+        px[x, y] = ORO + (255,)
+    px[7, 12] = OUT + (255,); px[8, 13] = OUT + (255,)
+    for x in (2, 3, 12, 13):                             # patas del soporte
+        for y in range(12, 15):
+            px[x, y] = (WOOD_D if y < 14 else OUT) + (255,)
+    for x in range(2, 14):
+        px[x, 12] = WOOD_D + (255,)
+    return img

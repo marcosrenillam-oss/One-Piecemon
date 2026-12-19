@@ -130,6 +130,10 @@ deco(3, 7, FLOOR, A.taburete()); deco(12, 7, FLOOR, A.taburete())
 for (x, y) in ((1, 2), (2, 2), (12, 2), (12, 3), (1, 4)):
     deco(x, y, FLOOR, A.barril())
 
+# ---- barriles con grifo detrás de la barra (Makino sirve desde aquí)
+for x in (3, 4, 10):
+    deco(x, 2, FLOOR, A.barril_grifo())
+
 OUT = os.path.join(T.ROOT, "data/tilesets/secondary/foosha_bar")
 
 

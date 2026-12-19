@@ -121,9 +121,55 @@ def molino(x0, y0):
     custom_block(bottom, top, 3, 4, (2, 3), x0, y0)
 
 
-def casa(x0, y0):
-    """Casa de tejado naranja (Villa Raíz), 5x5. Puerta en (x0+3, y0+4)."""
-    copy(LR, 2, 4, 5, 5, x0, y0)
+def src_recolor(layout, x, y, fn):
+    """Como src(), pero recoloreando el metatile (conserva comportamiento y capa)."""
+    l = LAY[layout]
+    if layout not in _blocks:
+        _blocks[layout] = T.read_blocks(l)
+    b = _blocks[layout][y * l["width"] + x]
+    p, s = l["primary_tileset"], l["secondary_tileset"]
+    lo, hi = K.capas(p, s, b & 0x3FF)
+    attr = C.src_attr(p, s, b & 0x3FF)
+    m = C.custom(fn(lo.copy()), fn(hi.copy()), attr & 0xFF, (attr >> 12) & 3)
+    return m | (b & 0xFC00)
+
+
+# Tejado de Villa Raíz: claro, medio y sombra -> colores nuevos
+TEJADO_LR = [(222, 172, 115), (189, 139, 115), (156, 106, 115)]
+TEJADOS = {
+    "original": None,
+    "rojo": [A.ROOF_L, A.ROOF_M, A.ROOF_D],          # los mismos que molinos y pozo
+    "azul": [(123, 172, 222), (82, 123, 189), (65, 82, 139)],
+    "marron": [A.WOOD_L, A.WOOD_M, A.WOOD_D],          # los mismos que barriles y cajas
+    "verde": [(148, 197, 106), (98, 156, 90), (74, 106, 82)],
+}
+
+
+def recolor_tejado(nuevos):
+    mapa = dict(zip(TEJADO_LR, nuevos or TEJADO_LR))
+
+    def fn(img):
+        px = img.load()
+        for y in range(img.size[1]):
+            for x in range(img.size[0]):
+                r, g, b, a = px[x, y]
+                if a and (r, g, b) in mapa:
+                    px[x, y] = mapa[(r, g, b)] + (a,)
+        return img
+    return fn
+
+
+def casa(x0, y0, tejado="original"):
+    """Casa de Villa Raíz, 5x5, con el tejado del color pedido. Puerta en (x0+3, y0+4)."""
+    fn = recolor_tejado(TEJADOS[tejado])
+    for yy in range(5):
+        for xx in range(5):
+            if tejado == "original":
+                put(x0 + xx, y0 + yy, src(LR, 2 + xx, 4 + yy))
+            elif (xx, yy) == (3, 4):
+                put(x0 + xx, y0 + yy, src(LR, 2 + xx, 4 + yy))     # la puerta se queda igual
+            else:
+                put(x0 + xx, y0 + yy, src_recolor(LR, 2 + xx, 4 + yy, fn))
     put(x0 + 3, y0 + 5, src(LR, 5, 9))       # felpudo de arena
 
 
@@ -226,13 +272,13 @@ fill(25, 3, 5, 3, blk(21)); valla(25, 6, 5)
 fill(35, 6, 2, 3, blk(21))
 
 # Casas
-casa(3, 10)        # alcalde   (puerta 6,14)
-partys_bar(16, 7)  # bar       (puerta 19,11)
-casa(29, 10)       # Luffy     (puerta 32,14)
-casa(3, 16)        # aldeano   (puerta 6,20)
-casa(29, 16)       # pescador  (puerta 32,20)
-casa(10, 15)       # vecinos (sin entrada)
-casa(23, 15)
+casa(3, 10, "marron")   # alcalde   (puerta 6,14)
+partys_bar(16, 7)       # bar       (puerta 19,11)
+casa(29, 10, "rojo")    # Luffy     (puerta 32,14)
+casa(3, 16, "rojo")     # aldeano   (puerta 6,20)
+casa(29, 16, "azul")    # pescador  (puerta 32,20)
+casa(10, 15, "azul")    # vecinos (sin entrada)
+casa(23, 15, "rojo")
 for (x, y) in ((13, 19), (26, 19)):
     put(x, y, GRASS)
 
@@ -259,8 +305,18 @@ put(0, 27, blk(299, 0, 3)); put(39, 27, blk(301, 0, 3))
 muelle(25, 26, 6)
 for (x, y, o) in ((23, 24, "b"), (24, 24, "b"), (23, 25, "c"), (28, 24, "c"), (29, 24, "b"), (30, 24, "c")):
     objeto(A.barril() if o == "b" else A.caja(), SAND, x, y)
-# Barca varada en la playa (Portual)
-copy(SP, 20, 33, 3, 2, 9, 24) if False else None
+# Vida del pueblo: pozo en la plaza, tendedero, barca varada y redes de pesca
+pz = A.pozo()
+objeto(pz.crop((0, 16, 16, 32)), GRASS, 24, 13)
+top_pozo = Image.new("RGBA", (16, 16)); top_pozo.alpha_composite(pz.crop((0, 0, 16, 16)))
+base = Image.new("RGBA", (16, 16)); lo, hi = K.capas(GEN, LAY[R104]["secondary_tileset"], GRASS & 0x3FF)
+base.alpha_composite(lo); base.alpha_composite(hi)
+put(24, 12, blk(C.custom(base, top_pozo, 0, K.LAYER_COVERED), 0, 3))
+def doble(img, fondo, x, y, coll=1):
+    objeto(img.crop((0, 0, 16, 16)), fondo, x, y, coll); objeto(img.crop((16, 0, 32, 16)), fondo, x + 1, y, coll)
+doble(A.tendedero(), GRASS, 8, 16)
+doble(A.bote(), SAND, 4, 25)
+doble(A.redes(), SAND, 32, 24)
 
 out_tileset = os.path.join(T.ROOT, "data/tilesets/secondary/foosha")
 

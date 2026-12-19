@@ -44,8 +44,28 @@ Mapas: [`sprites/foosha_mapas_v1.png`](sprites/foosha_mapas_v1.png) · vídeo:
 - [x] Sprites de personajes rehechos sobre bases de Esmeralda más parecidas
   (Shanks con capa negra, Makino con delantal, Benn con pelo canoso y cigarro…)
 
-Pendiente para más adelante: el alcalde Woop Slap con sprite propio, tipos propios de
-One Piece (Goma, Espadachín…), traducir el resto de menús (Mochila, Equipo, Opciones…).
+### Arranque One Piece y retoques de Foosha ✅
+
+Láminas: [`sprites/arranque_v1.png`](sprites/arranque_v1.png),
+[`sprites/marcos_v1.png`](sprites/marcos_v1.png), [`sprites/marcos_ingame_v1.png`](sprites/marcos_ingame_v1.png),
+[`sprites/foosha_exterior_v2.png`](sprites/foosha_exterior_v2.png), [`sprites/foosha_bar_v2.png`](sprites/foosha_bar_v2.png),
+[`sprites/npcs_v2.png`](sprites/npcs_v2.png)
+
+- [x] Arranque sin nada de Pokémon Esmeralda: aviso de juego fan, amanecer en el mar con
+  el bote de Luffy, bandera pirata con «¡La Gran Era de los Piratas!» y título nuevo
+  (Merry, isla, olas animadas y «PULSA START» parpadeando)
+- [x] Menú principal sobre un mapa del tesoro del East Blue, con ventanas de pergamino
+- [x] Marcos de texto piratas: cuadro de diálogo de madera con remaches dorados,
+  cartel de madera para los letreros y 20 marcos a elegir en Opciones
+  (tabla, banda, cuerda, hierro y pergamino, en 4 colores)
+- [x] Exterior: tejados de colores, pozo, tendedero, bote varado y redes de pesca
+- [x] Bar: barriles con grifo detrás de la barra
+- [x] Escena de la cicatriz: Luffy se clava el cuchillo bajo el ojo para demostrar que es valiente
+- [x] Alcalde Woop Slap con sprite propio; Luffy con el chaleco abierto (brazos al aire)
+
+Pendiente para más adelante: música propia (ahora suena la de Esmeralda), interfaz de
+combate pirata, tipos propios de One Piece (Goma, Espadachín…), traducir el resto de
+menús (Mochila, Equipo, Opciones…).
 
 ## Fase 2: Shells Town
 

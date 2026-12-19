@@ -3,6 +3,7 @@
 #include "config/quickstart.h"
 #include "quickstart.h"
 #include "title_screen.h"
+#include "op_arranque.h"
 #include "sprite.h"
 #include "gba/m4a_internal.h"
 #include "clear_save_data_menu.h"
@@ -563,6 +564,12 @@ static void VBlankCB(void)
 
 void CB2_InitTitleScreen(void)
 {
+    // ONE PIECE: título propio (src/op_intro.c)
+    if (TRUE)
+    {
+        CB2_OP_InitTitleScreen();
+        return;
+    }
     if (IS_FRLG)
     {
         CB2_InitTitleScreenFrlg();

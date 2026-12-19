@@ -45,7 +45,7 @@ const u16 gTilesetPalettes_SecretBaseRedCave[][16] =
 #if !IS_FRLG
 
 // ONE PIECE tileset FooshaBar
-const u32 gTilesetTiles_FooshaBar[] = INCGFX_U32("data/tilesets/secondary/foosha_bar/tiles.png", ".4bpp.fastSmol", "-num_tiles 67 -Wnum_tiles");
+const u32 gTilesetTiles_FooshaBar[] = INCGFX_U32("data/tilesets/secondary/foosha_bar/tiles.png", ".4bpp.fastSmol", "-num_tiles 71 -Wnum_tiles");
 
 const u16 gTilesetPalettes_FooshaBar[][16] =
 {
@@ -69,7 +69,7 @@ const u16 gTilesetPalettes_FooshaBar[][16] =
 // ONE PIECE tileset FooshaBar END
 
 // ONE PIECE tileset Foosha
-const u32 gTilesetTiles_Foosha[] = INCGFX_U32("data/tilesets/secondary/foosha/tiles.png", ".4bpp.fastSmol", "-num_tiles 132 -Wnum_tiles");
+const u32 gTilesetTiles_Foosha[] = INCGFX_U32("data/tilesets/secondary/foosha/tiles.png", ".4bpp.fastSmol", "-num_tiles 197 -Wnum_tiles");
 
 const u16 gTilesetPalettes_Foosha[][16] =
 {

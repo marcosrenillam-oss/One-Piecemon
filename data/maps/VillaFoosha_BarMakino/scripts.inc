@@ -55,6 +55,25 @@ VillaFoosha_BarMakino_EventScript_Prologo::
 	msgbox VillaFoosha_BarMakino_Text_Yasopp, MSGBOX_DEFAULT
 	msgbox VillaFoosha_BarMakino_Text_ShanksZumo, MSGBOX_DEFAULT
 	msgbox VillaFoosha_BarMakino_Text_LuffyEnfadado, MSGBOX_DEFAULT
+	@ --- La cicatriz bajo el ojo ---
+	msgbox VillaFoosha_BarMakino_Text_LuffyMirad, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_CUT
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, 1
+	setvar VAR_0x8006, 6
+	setvar VAR_0x8007, 3
+	special ShakeCamera
+	waitstate
+	msgbox VillaFoosha_BarMakino_Text_Cicatriz, MSGBOX_DEFAULT
+	closemessage
+	playse SE_PIN
+	applymovement LOCALID_BAR_SHANKS, Common_Movement_ExclamationMark
+	applymovement LOCALID_BAR_MAKINO, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox VillaFoosha_BarMakino_Text_ShanksIdiota, MSGBOX_DEFAULT
+	msgbox VillaFoosha_BarMakino_Text_LuffyDuele, MSGBOX_DEFAULT
+	msgbox VillaFoosha_BarMakino_Text_MakinoTirita, MSGBOX_DEFAULT
 	closemessage
 	@ --- La fruta ---
 	applymovement LOCALID_PLAYER, VillaFoosha_BarMakino_Movement_LuffyAlCofre
@@ -233,6 +252,27 @@ VillaFoosha_BarMakino_Text_ShanksZumo:
 VillaFoosha_BarMakino_Text_LuffyEnfadado:
 	.string "LUFFY: ¡No te rías de mí! ¡Algún\n"
 	.string "día seré un pirata mejor que tú!$"
+
+VillaFoosha_BarMakino_Text_LuffyMirad:
+	.string "LUFFY: ¡No soy ningún crío!\n"
+	.string "¡Os lo voy a demostrar! ¡Mirad!$"
+
+VillaFoosha_BarMakino_Text_Cicatriz:
+	.string "¡LUFFY se clavó un cuchillo\n"
+	.string "justo debajo del ojo!$"
+
+VillaFoosha_BarMakino_Text_ShanksIdiota:
+	.string "SHANKS: ¡¿Pero qué haces,\n"
+	.string "pedazo de idiota?!$"
+
+VillaFoosha_BarMakino_Text_LuffyDuele:
+	.string "LUFFY: ¡Ja! ¡No me ha dolido nada!\p"
+	.string ". . . . . .\n"
+	.string "¡AAAAY, CÓMO DUELEEE!$"
+
+VillaFoosha_BarMakino_Text_MakinoTirita:
+	.string "MAKINO: ¡Ay, LUFFY! Te va a quedar\n"
+	.string "cicatriz... Ven, que te curo.$"
 
 VillaFoosha_BarMakino_Text_Fruta:
 	.string "Hay un cofre en la barra...\n"

@@ -53,6 +53,9 @@ NPCS = [
     # Yasopp: pelo rubio rizado, ropa verde oliva (base: hombre rubio)
     ("YASOPP", "Yasopp", "man_5",
      {9: (128, 144, 72), 10: (72, 88, 40), 11: (176, 128, 80), 12: (120, 80, 48), 13: (64, 40, 24)}),
+    # Woop Slap, alcalde de Foosha: pelo y bigote blancos, chaqueta marrón
+    ("WOOP_SLAP", "WoopSlap", "old_man_2",
+     {5: (176, 112, 72), 6: (128, 72, 40), 7: (72, 40, 24)}),
 ]
 
 # Objetos grandes dibujados aparte (no se recolorean): (CONSTANTE, NombreC, archivo)

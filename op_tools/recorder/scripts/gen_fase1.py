@@ -27,10 +27,11 @@ def salir():
     l.append('wait 100'); shot()
     face[0] = 'DOWN'
 
-# Título y menú
-l += ['wait 300', 'press START', 'wait 240', 'shot titulo', 'press START', 'wait 90', 'shot menu', 'press A', 'wait 150']
-# Escena 1: el PARTYS BAR
-textos(47)
+# Arranque completo: aviso, amanecer en el mar, bandera, título y menú
+l += ['wait 150', 'shot aviso', 'wait 150', 'shot amanecer', 'wait 150', 'shot pan',
+      'wait 150', 'shot bandera', 'wait 650', 'shot titulo', 'press START', 'wait 90', 'shot menu', 'press A', 'wait 150']
+# Escena 1: el PARTYS BAR (incluye la escena de la cicatriz)
+textos(53)
 l.append('wait 60')
 andar('RIGHT', 1); andar('DOWN', 5); salir()
 # Escenas 2 y 3: Higuma en la plaza, el Señor de la Costa y el Red Force (+ casa de Luffy)

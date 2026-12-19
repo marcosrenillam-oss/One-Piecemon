@@ -514,6 +514,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_OP_Benn, OBJ_EVENT_PAL_TAG_OP_BENN},
     {gObjectEventPal_OP_LuckyRoux, OBJ_EVENT_PAL_TAG_OP_LUCKY_ROUX},
     {gObjectEventPal_OP_Yasopp, OBJ_EVENT_PAL_TAG_OP_YASOPP},
+    {gObjectEventPal_OP_WoopSlap, OBJ_EVENT_PAL_TAG_OP_WOOP_SLAP},
     {gObjectEventPal_OP_RedForce, OBJ_EVENT_PAL_TAG_OP_RED_FORCE},
 // ONE PIECE NPCS END
     {gObjectEventPal_BrendanReflection,     OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION},

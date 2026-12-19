@@ -28,7 +28,9 @@ Cómo ver, editar y mejorar los sprites que voy haciendo, para devolvérmelos.
 
 Láminas: [`sprites/fase1_sprites_v1.png`](sprites/fase1_sprites_v1.png) (personajes de Foosha y el
 Red Force) y [`sprites/fase1_sprites_v0.png`](sprites/fase1_sprites_v0.png) (Luffy, combate y logo).
-Mapas: [`sprites/foosha_mapas_v1.png`](sprites/foosha_mapas_v1.png).
+Mapas: [`sprites/foosha_mapas_v1.png`](sprites/foosha_mapas_v1.png),
+[`sprites/foosha_exterior_v2.png`](sprites/foosha_exterior_v2.png) y [`sprites/foosha_bar_v2.png`](sprites/foosha_bar_v2.png).
+Arranque y marcos: [`sprites/arranque_v1.png`](sprites/arranque_v1.png), [`sprites/marcos_v1.png`](sprites/marcos_v1.png).
 
 Todos son v0, hechos a partir de los sprites de Esmeralda (mismo estilo) con scripts
 que recolorean y dibujan encima. Los archivos reales que usa el juego son:
@@ -37,12 +39,15 @@ que recolorean y dibujan encima. Los archivos reales que usa el juego son:
 |---|---|---|
 | Luffy en el mapa (con sombrero) | `graphics/object_events/pics/people/brendan/walking.png` y `running.png` | `op_tools/sprites/luffy_overworld.py` |
 | Luffy niño en el mapa | `graphics/object_events/pics/people/may/walking.png` y `running.png` | `op_tools/sprites/luffy_overworld.py` |
-| Shanks, Makino, Higuma, bandido, Benn, Lucky Roux, Yasopp | `graphics/object_events/pics/onepiece/*.png` (paletas en `graphics/object_events/palettes/onepiece/`) | `op_tools/sprites/npcs.py` |
+| Shanks, Makino, Higuma, bandido, Benn, Lucky Roux, Yasopp, Woop Slap | `graphics/object_events/pics/onepiece/*.png` (paletas en `graphics/object_events/palettes/onepiece/`) | `op_tools/sprites/npcs.py` |
 | Red Force (barco de Shanks, 128×64) | `graphics/object_events/pics/onepiece/red_force.png` | `op_tools/sprites/red_force.py` |
 | Luffy en combate (frente, espalda, icono) | `graphics/pokemon/onepiece/luffy/` | `op_tools/sprites/luffy_combate.py` |
 | Luffy en la tarjeta y al lanzar en combate | `graphics/trainers/onepiece/` | `op_tools/sprites/luffy_combate.py` |
 | Señor de la Costa (Rey Marino) | `graphics/pokemon/onepiece/senor_costa/` (dibujo de Gyarados con paleta verde) | `op_tools/sprites/senor_costa.py` |
-| Logo del título | `graphics/title_screen/pokemon_logo.png` y `emerald_version.png` | `op_tools/sprites/titulo.py` |
+| Logo del título (antiguo, ya no se usa) | `graphics/title_screen/pokemon_logo.png` y `emerald_version.png` | `op_tools/sprites/titulo.py` |
+| Arranque: aviso, amanecer, bandera, título y mapa del tesoro del menú | `graphics/intro/copyright.png`, `graphics/onepiece/arranque/*.png` | `op_tools/sprites/arranque.py` (código en `src/op_intro.c`) |
+| Marcos de texto, cartel y paletas de menús | `graphics/text_window/*.png`, `graphics/interface/*.pal` | `op_tools/sprites/marcos.py` |
+| Utilidades de pixel art (texto con la fuente del juego, degradados, guardado 4bpp/8bpp) | — | `op_tools/sprites/pixel.py` |
 
 Los sprites de personajes del mapa son de 16×32: 9 fotogramas en una tira de 144×32.
 
