@@ -38,33 +38,39 @@ MAPS = {}
 m = header("MAP_VILLA_FOOSHA", "VillaFoosha", "LAYOUT_VILLA_FOOSHA", "MUS_LITTLEROOT",
            "MAP_TYPE_TOWN", "WEATHER_SUNNY", True)
 m["object_events"] = [
-    obj(P + "OP_HIGUMA", 15, 11, "0x0", "FLAG_OP_HIDE_FOOSHA_HIGUMA", "MOVEMENT_TYPE_FACE_UP", "LOCALID_FOOSHA_HIGUMA"),
-    obj(P + "OP_BANDIDO", 14, 12, "0x0", "FLAG_OP_HIDE_FOOSHA_HIGUMA", "MOVEMENT_TYPE_FACE_UP", "LOCALID_FOOSHA_BANDIDO_1"),
-    obj(P + "OP_BANDIDO", 16, 12, "0x0", "FLAG_OP_HIDE_FOOSHA_HIGUMA", "MOVEMENT_TYPE_FACE_UP", "LOCALID_FOOSHA_BANDIDO_2"),
-    # Escena de Higuma en el pueblo: aparecen con addobject (ocultos al cargar)
-    obj(P + "OP_SHANKS", 9, 12, "0x0", "FLAG_OP_HIDE_BAR_CREW", "MOVEMENT_TYPE_FACE_RIGHT", "LOCALID_FOOSHA_SHANKS_PUEBLO"),
-    obj(P + "OP_BENN", 9, 13, "0x0", "FLAG_OP_HIDE_BAR_CREW", "MOVEMENT_TYPE_FACE_RIGHT", "LOCALID_FOOSHA_BENN_PUEBLO"),
-    obj(P + "OP_MAKINO", 16, 9, "0x0", "FLAG_OP_HIDE_BAR_CREW", "MOVEMENT_TYPE_FACE_DOWN", "LOCALID_FOOSHA_MAKINO_PUEBLO"),
-    obj(P + "OP_SHANKS", 16, 27, "0x0", "FLAG_OP_HIDE_FOOSHA_SHANKS", "MOVEMENT_TYPE_FACE_DOWN", "LOCALID_FOOSHA_SHANKS"),
-    obj("OBJ_EVENT_GFX_SPECIES(GYARADOS)", 16, 30, "0x0", "FLAG_OP_HIDE_FOOSHA_SEA_KING", "MOVEMENT_TYPE_FACE_UP", "LOCALID_FOOSHA_SEA_KING", elev=1),
-    obj(P + "OP_MAKINO", 14, 27, "VillaFoosha_EventScript_MakinoOrilla", "FLAG_OP_HIDE_FOOSHA_MAKINO", "MOVEMENT_TYPE_FACE_RIGHT", "LOCALID_FOOSHA_MAKINO_ORILLA"),
-    obj(P + "MR_BRINEYS_BOAT", 17, 28, "0x0", "FLAG_OP_HIDE_FOOSHA_BOAT", "MOVEMENT_TYPE_FACE_DOWN", "LOCALID_FOOSHA_BOTE", elev=1),
-    obj(P + "OLD_MAN_2", 19, 10, "VillaFoosha_EventScript_Alcalde", move="MOVEMENT_TYPE_WANDER_AROUND", rx=1, ry=1, local_id="LOCALID_FOOSHA_ALCALDE"),
-    obj(P + "WOMAN_2", 22, 19, "VillaFoosha_EventScript_Aldeana", move="MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT", rx=2),
-    obj(P + "BOY_1", 6, 12, "VillaFoosha_EventScript_Nino", move="MOVEMENT_TYPE_WANDER_AROUND", rx=2, ry=1),
-    obj(P + "FISHERMAN", 21, 27, "VillaFoosha_EventScript_Pescador", move="MOVEMENT_TYPE_FACE_DOWN"),
+    # Escena 2: Higuma en la plaza, frente al PARTYS BAR
+    obj(P + "OP_HIGUMA", 19, 14, "0x0", "FLAG_OP_HIDE_FOOSHA_HIGUMA", "MOVEMENT_TYPE_FACE_UP", "LOCALID_FOOSHA_HIGUMA"),
+    obj(P + "OP_BANDIDO", 18, 14, "0x0", "FLAG_OP_HIDE_FOOSHA_HIGUMA", "MOVEMENT_TYPE_FACE_UP", "LOCALID_FOOSHA_BANDIDO_1"),
+    obj(P + "OP_BANDIDO", 20, 14, "0x0", "FLAG_OP_HIDE_FOOSHA_HIGUMA", "MOVEMENT_TYPE_FACE_UP", "LOCALID_FOOSHA_BANDIDO_2"),
+    # aparecen con addobject (ocultos al cargar)
+    obj(P + "OP_SHANKS", 13, 13, "0x0", "FLAG_OP_HIDE_BAR_CREW", "MOVEMENT_TYPE_FACE_RIGHT", "LOCALID_FOOSHA_SHANKS_PUEBLO"),
+    obj(P + "OP_BENN", 13, 14, "0x0", "FLAG_OP_HIDE_BAR_CREW", "MOVEMENT_TYPE_FACE_RIGHT", "LOCALID_FOOSHA_BENN_PUEBLO"),
+    obj(P + "OP_MAKINO", 19, 12, "0x0", "FLAG_OP_HIDE_BAR_CREW", "MOVEMENT_TYPE_FACE_DOWN", "LOCALID_FOOSHA_MAKINO_PUEBLO"),
+    # Escenas 3 y 5: la playa del oeste
+    obj(P + "OP_SHANKS", 12, 26, "0x0", "FLAG_OP_HIDE_FOOSHA_SHANKS", "MOVEMENT_TYPE_FACE_DOWN", "LOCALID_FOOSHA_SHANKS"),
+    obj("OBJ_EVENT_GFX_SPECIES(GYARADOS)", 12, 29, "0x0", "FLAG_OP_HIDE_FOOSHA_SEA_KING", "MOVEMENT_TYPE_FACE_UP", "LOCALID_FOOSHA_SEA_KING", elev=1),
+    obj(P + "OP_MAKINO", 10, 25, "VillaFoosha_EventScript_MakinoOrilla", "FLAG_OP_HIDE_FOOSHA_MAKINO", "MOVEMENT_TYPE_FACE_RIGHT", "LOCALID_FOOSHA_MAKINO_ORILLA"),
+    obj(P + "MR_BRINEYS_BOAT", 12, 27, "0x0", "FLAG_OP_HIDE_FOOSHA_BOAT", "MOVEMENT_TYPE_FACE_DOWN", "LOCALID_FOOSHA_BOTE", elev=1),
+    # El Red Force atracado junto al muelle (128x64)
+    obj(P + "OP_RED_FORCE", 31, 31, "0x0", "FLAG_OP_HIDE_FOOSHA_RED_FORCE", "MOVEMENT_TYPE_FACE_RIGHT", "LOCALID_FOOSHA_RED_FORCE", elev=1),
+    # Aldeanos
+    obj(P + "OLD_MAN_2", 9, 13, "VillaFoosha_EventScript_Alcalde", move="MOVEMENT_TYPE_WANDER_AROUND", rx=1, ry=1, local_id="LOCALID_FOOSHA_ALCALDE"),
+    obj(P + "WOMAN_2", 16, 17, "VillaFoosha_EventScript_Aldeana", move="MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT", rx=1),
+    obj(P + "BOY_1", 27, 13, "VillaFoosha_EventScript_Nino", move="MOVEMENT_TYPE_WANDER_AROUND", rx=1, ry=1),
+    obj(P + "FISHERMAN", 27, 25, "VillaFoosha_EventScript_Pescador", move="MOVEMENT_TYPE_FACE_DOWN"),
 ]
 m["warp_events"] = [
-    warp(15, 8, "MAP_VILLA_FOOSHA_BAR_MAKINO", 0),
-    warp(7, 5, "MAP_VILLA_FOOSHA_CASA_ALCALDE", 0),
-    warp(10, 19, "MAP_VILLA_FOOSHA_CASA_LUFFY", 0),
-    warp(20, 16, "MAP_VILLA_FOOSHA_CASA_ALDEANO", 0),
-    warp(20, 24, "MAP_VILLA_FOOSHA_CASA_PESCADOR", 0),
+    warp(19, 11, "MAP_VILLA_FOOSHA_BAR_MAKINO", 0),
+    warp(6, 14, "MAP_VILLA_FOOSHA_CASA_ALCALDE", 0),
+    warp(32, 14, "MAP_VILLA_FOOSHA_CASA_LUFFY", 0),
+    warp(6, 20, "MAP_VILLA_FOOSHA_CASA_ALDEANO", 0),
+    warp(32, 20, "MAP_VILLA_FOOSHA_CASA_PESCADOR", 0),
 ]
 # El bote está sobre el agua (otra altura): se habla con él mediante un
 # evento fijo en su casilla, que funciona desde la orilla.
-m["bg_events"] = [sign(8, 9, "VillaFoosha_EventScript_Cartel"),
-                  sign(17, 28, "VillaFoosha_EventScript_Bote")]
+m["bg_events"] = [sign(14, 12, "VillaFoosha_EventScript_Cartel"),
+                  sign(21, 3, "VillaFoosha_EventScript_CartelColubo"),
+                  sign(12, 27, "VillaFoosha_EventScript_Bote")]
 MAPS["VillaFoosha"] = m
 
 # ---------------- Bar de Makino ----------------
@@ -90,12 +96,12 @@ def house(name, id_, layout, door, warp_id, objs):
     m["warp_events"] = [warp(door[0], door[1], "MAP_VILLA_FOOSHA", warp_id), warp(door[0] + 1, door[1], "MAP_VILLA_FOOSHA", warp_id)]
     MAPS[name] = m
 
-house("VillaFoosha_CasaAlcalde", "MAP_VILLA_FOOSHA_CASA_ALCALDE", "LAYOUT_HOUSE1", (3, 8), 1,
+house("VillaFoosha_CasaAlcalde", "MAP_VILLA_FOOSHA_CASA_ALCALDE", "LAYOUT_VILLA_FOOSHA_CASA_ALCALDE", (4, 8), 1,
       [obj(P + "OLD_WOMAN", 6, 4, "VillaFoosha_CasaAlcalde_EventScript_Anciana", move="MOVEMENT_TYPE_FACE_LEFT")])
-house("VillaFoosha_CasaLuffy", "MAP_VILLA_FOOSHA_CASA_LUFFY", "LAYOUT_HOUSE_WITH_BED", (3, 7), 2, [])
-house("VillaFoosha_CasaAldeano", "MAP_VILLA_FOOSHA_CASA_ALDEANO", "LAYOUT_HOUSE1", (3, 8), 3,
-      [obj(P + "MAN_1", 5, 5, "VillaFoosha_CasaAldeano_EventScript_Aldeano", move="MOVEMENT_TYPE_WANDER_AROUND", rx=1, ry=1)])
-house("VillaFoosha_CasaPescador", "MAP_VILLA_FOOSHA_CASA_PESCADOR", "LAYOUT_HOUSE1", (3, 8), 4,
+house("VillaFoosha_CasaLuffy", "MAP_VILLA_FOOSHA_CASA_LUFFY", "LAYOUT_VILLA_FOOSHA_CASA_LUFFY", (4, 8), 2, [])
+house("VillaFoosha_CasaAldeano", "MAP_VILLA_FOOSHA_CASA_ALDEANO", "LAYOUT_VILLA_FOOSHA_CASA_ALDEANO", (4, 8), 3,
+      [obj(P + "MAN_1", 7, 6, "VillaFoosha_CasaAldeano_EventScript_Aldeano", move="MOVEMENT_TYPE_WANDER_AROUND", rx=1, ry=1)])
+house("VillaFoosha_CasaPescador", "MAP_VILLA_FOOSHA_CASA_PESCADOR", "LAYOUT_VILLA_FOOSHA_CASA_PESCADOR", (4, 8), 4,
       [obj(P + "FISHERMAN", 6, 4, "VillaFoosha_CasaPescador_EventScript_Pescador", move="MOVEMENT_TYPE_FACE_LEFT")])
 
 GROUP = "gMapGroup_OnePiece"
@@ -122,18 +128,26 @@ def main():
     pc = T.layouts()["LAYOUT_POKEMON_CENTER_1F"]
     pet = T.layouts()["LAYOUT_PETALBURG_CITY"]
     new = [
-        {"id": "LAYOUT_VILLA_FOOSHA", "name": "VillaFoosha_Layout", "width": 30, "height": 38,
-         "primary_tileset": pet["primary_tileset"], "secondary_tileset": pet["secondary_tileset"],
+        {"id": "LAYOUT_VILLA_FOOSHA", "name": "VillaFoosha_Layout", "width": 40, "height": 34,
+         "primary_tileset": "gTileset_General", "secondary_tileset": "gTileset_Foosha",
          "border_filepath": "data/layouts/VillaFoosha/border.bin", "blockdata_filepath": "data/layouts/VillaFoosha/map.bin",
          "layout_version": "emerald"},
-        {"id": "LAYOUT_VILLA_FOOSHA_BAR_MAKINO", "name": "VillaFoosha_BarMakino_Layout", "width": pc["width"], "height": pc["height"],
-         "primary_tileset": pc["primary_tileset"], "secondary_tileset": pc["secondary_tileset"],
+        {"id": "LAYOUT_VILLA_FOOSHA_BAR_MAKINO", "name": "VillaFoosha_BarMakino_Layout", "width": 14, "height": 9,
+         "primary_tileset": "gTileset_Building", "secondary_tileset": "gTileset_FooshaBar",
          "border_filepath": "data/layouts/VillaFoosha_BarMakino/border.bin", "blockdata_filepath": "data/layouts/VillaFoosha_BarMakino/map.bin",
          "layout_version": "emerald"},
-    ]
+    ] + [{"id": "LAYOUT_VILLA_FOOSHA_CASA_" + c.upper(), "name": "VillaFoosha_Casa%s_Layout" % c, "width": 10, "height": 9,
+          "primary_tileset": "gTileset_Building", "secondary_tileset": "gTileset_GenericBuilding",
+          "border_filepath": "data/layouts/VillaFoosha_Casa%s/border.bin" % c,
+          "blockdata_filepath": "data/layouts/VillaFoosha_Casa%s/map.bin" % c, "layout_version": "emerald"}
+         for c in ("Alcalde", "Luffy", "Aldeano", "Pescador")]
     for l in new:
         if l["id"] not in ids:
             lj["layouts"].append(l)
+        else:                                   # actualizar tamaño/tilesets
+            for i, x in enumerate(lj["layouts"]):
+                if x.get("id") == l["id"]:
+                    lj["layouts"][i] = l
     json.dump(lj, open(p, "w"), indent=2)
     # includes de guiones
     p = os.path.join(R, "data/event_scripts.s")
@@ -154,7 +168,7 @@ def main():
     p = os.path.join(R, "src/data/heal_locations.json")
     hl = json.load(open(p))
     if not any(x["id"] == "HEAL_LOCATION_VILLA_FOOSHA" for x in hl["heal_locations"]):
-        hl["heal_locations"].append({"id": "HEAL_LOCATION_VILLA_FOOSHA", "map": "MAP_VILLA_FOOSHA", "x": 15, "y": 9,
+        hl["heal_locations"].append({"id": "HEAL_LOCATION_VILLA_FOOSHA", "map": "MAP_VILLA_FOOSHA", "x": 19, "y": 12,
                                      "respawn_map": "MAP_VILLA_FOOSHA_BAR_MAKINO", "respawn_npc": "LOCALID_BAR_MAKINO"})
         json.dump(hl, open(p, "w"), indent=2, ensure_ascii=False)
     print("Mapas:", ", ".join(MAPS))

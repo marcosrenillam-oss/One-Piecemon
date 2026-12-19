@@ -16,6 +16,8 @@ VillaFoosha_OnTransition:
 	setflag FLAG_OP_HIDE_FOOSHA_SEA_KING
 	setflag FLAG_OP_HIDE_FOOSHA_MAKINO
 	setflag FLAG_OP_HIDE_FOOSHA_BOAT
+	setflag FLAG_OP_HIDE_FOOSHA_RED_FORCE
+	call_if_lt VAR_OP_PROLOGO, 3, VillaFoosha_EventScript_MostrarBarco
 	call_if_eq VAR_OP_PROLOGO, 1, VillaFoosha_EventScript_MostrarHiguma
 	call_if_eq VAR_OP_PROLOGO, 2, VillaFoosha_EventScript_MostrarOrilla
 	call_if_eq VAR_OP_PROLOGO, 4, VillaFoosha_EventScript_MostrarDespedida
@@ -24,6 +26,10 @@ VillaFoosha_OnTransition:
 
 VillaFoosha_EventScript_MostrarHiguma::
 	clearflag FLAG_OP_HIDE_FOOSHA_HIGUMA
+	return
+
+VillaFoosha_EventScript_MostrarBarco::
+	clearflag FLAG_OP_HIDE_FOOSHA_RED_FORCE
 	return
 
 VillaFoosha_EventScript_MostrarOrilla::
@@ -98,7 +104,7 @@ VillaFoosha_EventScript_Higuma::
 	msgbox VillaFoosha_Text_BombaHumo, MSGBOX_DEFAULT
 	closemessage
 	setvar VAR_OP_PROLOGO, 2
-	warpsilent MAP_VILLA_FOOSHA, 16, 26
+	warpsilent MAP_VILLA_FOOSHA, 12, 25
 	waitstate
 	releaseall
 	end
@@ -166,15 +172,59 @@ VillaFoosha_EventScript_Orilla::
 	removeobject LOCALID_FOOSHA_SHANKS
 	setflag FLAG_OP_HIDE_FOOSHA_SHANKS
 	setflag FLAG_OP_HIDE_FOOSHA_SEA_KING
+	@ --- El RED FORCE zarpa del muelle ---
+	special SpawnCameraObject
+	applymovement LOCALID_CAMERA, VillaFoosha_Movement_CamaraPuerto
+	waitmovement 0
+	fadescreen FADE_FROM_BLACK
+	applymovement LOCALID_FOOSHA_RED_FORCE, VillaFoosha_Movement_BarcoZarpa
+	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
+	waitmovement LOCALID_FOOSHA_RED_FORCE
 	msgbox VillaFoosha_Text_ShanksSeVa, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	special RemoveCameraObject
+	removeobject LOCALID_FOOSHA_RED_FORCE
+	setflag FLAG_OP_HIDE_FOOSHA_RED_FORCE
 	msgbox VillaFoosha_Text_DiezAnos, MSGBOX_DEFAULT
 	closemessage
 	special OP_SetPlayerMale
 	setvar VAR_OP_PROLOGO, 3
-	warpsilent MAP_VILLA_FOOSHA_CASA_LUFFY, 2, 4
+	warpsilent MAP_VILLA_FOOSHA_CASA_LUFFY, 3, 4
 	waitstate
 	releaseall
 	end
+
+VillaFoosha_Movement_CamaraPuerto:
+	walk_faster_right
+	walk_faster_right
+	walk_faster_right
+	walk_faster_right
+	walk_faster_right
+	walk_faster_right
+	walk_faster_right
+	walk_faster_right
+	walk_faster_right
+	walk_faster_right
+	walk_faster_right
+	walk_faster_right
+	walk_faster_right
+	walk_faster_down
+	walk_faster_down
+	step_end
+
+VillaFoosha_Movement_BarcoZarpa:
+	walk_slow_right
+	walk_slow_right
+	walk_slow_right
+	walk_slow_right
+	walk_slow_right
+	walk_slow_right
+	walk_slow_right
+	walk_slow_right
+	walk_slow_right
+	walk_slow_right
+	step_end
 
 VillaFoosha_Movement_SeaKingHuye:
 	walk_down
@@ -280,6 +330,10 @@ VillaFoosha_EventScript_Pescador::
 
 VillaFoosha_EventScript_Cartel::
 	msgbox VillaFoosha_Text_Cartel, MSGBOX_SIGN
+	end
+
+VillaFoosha_EventScript_CartelColubo::
+	msgbox VillaFoosha_Text_CartelColubo, MSGBOX_SIGN
 	end
 
 @ ------------------------------ Textos ------------------------------
@@ -460,6 +514,10 @@ VillaFoosha_Text_Nino:
 VillaFoosha_Text_Pescador:
 	.string "Hoy el mar está tranquilo.\n"
 	.string "Buen día para zarpar.$"
+
+VillaFoosha_Text_CartelColubo:
+	.string "MONTE COLUBO\n"
+	.string "¡Peligro! Bandidos y fieras.$"
 
 VillaFoosha_Text_Cartel:
 	.string "VILLA FOOSHA\n"

@@ -9327,10 +9327,10 @@
     {
       "id": "LAYOUT_VILLA_FOOSHA",
       "name": "VillaFoosha_Layout",
-      "width": 30,
-      "height": 38,
+      "width": 40,
+      "height": 34,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Petalburg",
+      "secondary_tileset": "gTileset_Foosha",
       "border_filepath": "data/layouts/VillaFoosha/border.bin",
       "blockdata_filepath": "data/layouts/VillaFoosha/map.bin",
       "layout_version": "emerald"
@@ -9341,9 +9341,53 @@
       "width": 14,
       "height": 9,
       "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_PokemonCenter",
+      "secondary_tileset": "gTileset_FooshaBar",
       "border_filepath": "data/layouts/VillaFoosha_BarMakino/border.bin",
       "blockdata_filepath": "data/layouts/VillaFoosha_BarMakino/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_VILLA_FOOSHA_CASA_ALCALDE",
+      "name": "VillaFoosha_CasaAlcalde_Layout",
+      "width": 10,
+      "height": 9,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_GenericBuilding",
+      "border_filepath": "data/layouts/VillaFoosha_CasaAlcalde/border.bin",
+      "blockdata_filepath": "data/layouts/VillaFoosha_CasaAlcalde/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_VILLA_FOOSHA_CASA_LUFFY",
+      "name": "VillaFoosha_CasaLuffy_Layout",
+      "width": 10,
+      "height": 9,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_GenericBuilding",
+      "border_filepath": "data/layouts/VillaFoosha_CasaLuffy/border.bin",
+      "blockdata_filepath": "data/layouts/VillaFoosha_CasaLuffy/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_VILLA_FOOSHA_CASA_ALDEANO",
+      "name": "VillaFoosha_CasaAldeano_Layout",
+      "width": 10,
+      "height": 9,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_GenericBuilding",
+      "border_filepath": "data/layouts/VillaFoosha_CasaAldeano/border.bin",
+      "blockdata_filepath": "data/layouts/VillaFoosha_CasaAldeano/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_VILLA_FOOSHA_CASA_PESCADOR",
+      "name": "VillaFoosha_CasaPescador_Layout",
+      "width": 10,
+      "height": 9,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_GenericBuilding",
+      "border_filepath": "data/layouts/VillaFoosha_CasaPescador/border.bin",
+      "blockdata_filepath": "data/layouts/VillaFoosha_CasaPescador/map.bin",
       "layout_version": "emerald"
     }
   ]

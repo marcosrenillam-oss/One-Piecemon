@@ -44,6 +44,54 @@ const u16 gTilesetPalettes_SecretBaseRedCave[][16] =
 
 #if !IS_FRLG
 
+// ONE PIECE tileset FooshaBar
+const u32 gTilesetTiles_FooshaBar[] = INCGFX_U32("data/tilesets/secondary/foosha_bar/tiles.png", ".4bpp.fastSmol", "-num_tiles 67 -Wnum_tiles");
+
+const u16 gTilesetPalettes_FooshaBar[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/foosha_bar/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/foosha_bar/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/foosha_bar/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/foosha_bar/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/foosha_bar/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/foosha_bar/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/foosha_bar/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/foosha_bar/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/foosha_bar/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/foosha_bar/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/foosha_bar/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/foosha_bar/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/foosha_bar/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/foosha_bar/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/foosha_bar/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/foosha_bar/palettes/15.pal", ".gbapal"),
+};
+// ONE PIECE tileset FooshaBar END
+
+// ONE PIECE tileset Foosha
+const u32 gTilesetTiles_Foosha[] = INCGFX_U32("data/tilesets/secondary/foosha/tiles.png", ".4bpp.fastSmol", "-num_tiles 132 -Wnum_tiles");
+
+const u16 gTilesetPalettes_Foosha[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/foosha/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/foosha/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/foosha/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/foosha/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/foosha/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/foosha/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/foosha/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/foosha/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/foosha/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/foosha/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/foosha/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/foosha/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/foosha/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/foosha/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/foosha/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/foosha/palettes/15.pal", ".gbapal"),
+};
+// ONE PIECE tileset Foosha END
+
 const u32 gTilesetTiles_Petalburg[] = INCGFX_U32("data/tilesets/secondary/petalburg/tiles.png", ".4bpp.fastSmol", "-num_tiles 159 -Wnum_tiles");
 
 const u16 gTilesetPalettes_Petalburg[][16] =

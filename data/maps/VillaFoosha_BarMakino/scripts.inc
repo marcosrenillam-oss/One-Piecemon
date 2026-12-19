@@ -13,8 +13,7 @@ VillaFoosha_BarMakino_OnTransition:
 	setflag FLAG_OP_HIDE_BAR_HIGUMA
 	call_if_ne VAR_OP_PROLOGO, 0, VillaFoosha_BarMakino_EventScript_HideCrew
 	call_if_eq VAR_OP_PROLOGO, 0, VillaFoosha_BarMakino_EventScript_ShowCrew
-	call_if_eq VAR_OP_PROLOGO, 4, VillaFoosha_BarMakino_EventScript_HideMakino
-	call_if_ne VAR_OP_PROLOGO, 4, VillaFoosha_BarMakino_EventScript_ShowMakino
+	call VillaFoosha_BarMakino_EventScript_ShowMakino
 	end
 
 VillaFoosha_BarMakino_EventScript_HideCrew::
@@ -23,10 +22,6 @@ VillaFoosha_BarMakino_EventScript_HideCrew::
 
 VillaFoosha_BarMakino_EventScript_ShowCrew::
 	clearflag FLAG_OP_HIDE_BAR_CREW
-	return
-
-VillaFoosha_BarMakino_EventScript_HideMakino::
-	setflag FLAG_OP_HIDE_BAR_MAKINO
 	return
 
 VillaFoosha_BarMakino_EventScript_ShowMakino::
@@ -184,8 +179,13 @@ VillaFoosha_BarMakino_EventScript_MakinoCura::
 	special HealPlayerParty
 	fadescreen FADE_FROM_BLACK
 	msgbox VillaFoosha_BarMakino_Text_MakinoListo, MSGBOX_DEFAULT
+	call_if_eq VAR_OP_PROLOGO, 4, VillaFoosha_BarMakino_EventScript_MakinoPuerto
 	release
 	end
+
+VillaFoosha_BarMakino_EventScript_MakinoPuerto::
+	msgbox VillaFoosha_BarMakino_Text_MakinoPuerto, MSGBOX_DEFAULT
+	return
 
 VillaFoosha_BarMakino_EventScript_Shanks::
 	msgbox VillaFoosha_BarMakino_Text_ShanksNPC, MSGBOX_NPC
@@ -316,6 +316,10 @@ VillaFoosha_BarMakino_Text_MakinoDescansa:
 VillaFoosha_BarMakino_Text_MakinoListo:
 	.string "MAKINO: ¡Listo! Tu tripulación\n"
 	.string "está como nueva.$"
+
+VillaFoosha_BarMakino_Text_MakinoPuerto:
+	.string "Ahora cierro el bar y bajo\n"
+	.string "al puerto a despedirte, ¿vale?$"
 
 VillaFoosha_BarMakino_Text_ShanksNPC:
 	.string "SHANKS: ¿Qué pasa, LUFFY?$"

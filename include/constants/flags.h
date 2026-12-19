@@ -2458,5 +2458,6 @@
 #define FLAG_OP_HIDE_FOOSHA_MAKINO     FLAG_UNUSED_0x025 // Makino en la orilla (despedida)
 #define FLAG_OP_HIDE_BAR_MAKINO        FLAG_UNUSED_0x026 // Makino en el bar
 #define FLAG_OP_HIDE_FOOSHA_BOAT       FLAG_UNUSED_0x027 // Bote de Luffy
+#define FLAG_OP_HIDE_FOOSHA_RED_FORCE  FLAG_UNUSED_0x028 // Barco de Shanks en el muelle
 
 #endif // GUARD_CONSTANTS_FLAGS_H

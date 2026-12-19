@@ -1,7 +1,7 @@
 {
   "id": "MAP_VILLA_FOOSHA_CASA_ALDEANO",
   "name": "VillaFoosha_CasaAldeano",
-  "layout": "LAYOUT_HOUSE1",
+  "layout": "LAYOUT_VILLA_FOOSHA_CASA_ALDEANO",
   "music": "MUS_LITTLEROOT",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_VILLA_FOOSHA",
@@ -17,8 +17,8 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_MAN_1",
-      "x": 5,
-      "y": 5,
+      "x": 7,
+      "y": 6,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
       "movement_range_x": 1,
@@ -31,14 +31,14 @@
   ],
   "warp_events": [
     {
-      "x": 3,
+      "x": 4,
       "y": 8,
       "elevation": 0,
       "dest_map": "MAP_VILLA_FOOSHA",
       "dest_warp_id": "3"
     },
     {
-      "x": 4,
+      "x": 5,
       "y": 8,
       "elevation": 0,
       "dest_map": "MAP_VILLA_FOOSHA",

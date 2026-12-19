@@ -6,6 +6,14 @@ const u16 gMetatileAttributes_SecretBaseSecondary[] = INCBIN_U16("data/tilesets/
 
 #if !IS_FRLG
 
+// ONE PIECE tileset FooshaBar
+const u16 gMetatiles_FooshaBar[] = INCBIN_U16("data/tilesets/secondary/foosha_bar/metatiles.bin");
+const u16 gMetatileAttributes_FooshaBar[] = INCBIN_U16("data/tilesets/secondary/foosha_bar/metatile_attributes.bin");
+
+// ONE PIECE tileset Foosha
+const u16 gMetatiles_Foosha[] = INCBIN_U16("data/tilesets/secondary/foosha/metatiles.bin");
+const u16 gMetatileAttributes_Foosha[] = INCBIN_U16("data/tilesets/secondary/foosha/metatile_attributes.bin");
+
 const u16 gMetatiles_General[] = INCBIN_U16("data/tilesets/primary/general/metatiles.bin");
 const u16 gMetatileAttributes_General[] = INCBIN_U16("data/tilesets/primary/general/metatile_attributes.bin");
 

@@ -21,20 +21,43 @@ EDITADOS = set()
 
 # (CONSTANTE, NombreC, archivo base, {índice: (r,g,b)} [, [(fila0, fila1, {índice: índice_nuevo})]])
 NPCS = [
-    ("SHANKS", "Shanks", "giovanni", {5: (216, 48, 40), 6: (150, 24, 24), 12: (64, 64, 72), 13: (32, 32, 40)},
-     [(0, 17, {12: 5, 13: 6})]),  # pelo rojo (filas 0-17), capa negra
-    ("MAKINO", "Makino", "link_receptionist", {8: (56, 120, 64), 9: (40, 88, 48), 10: (24, 56, 32),
-                                               12: (232, 128, 48), 13: (176, 80, 24)}),
-    ("HIGUMA", "Higuma", "hiker", {5: (96, 88, 80), 6: (64, 56, 48), 7: (40, 32, 32),
-                                   8: (192, 128, 80), 9: (144, 88, 48), 10: (96, 56, 32)}),
-    ("BANDIDO", "Bandido", "rocker", {5: (120, 80, 48), 6: (88, 56, 32), 7: (56, 32, 16),
-                                      8: (136, 152, 80), 9: (96, 112, 56), 10: (64, 72, 32)}),
-    ("BENN", "Benn", "man_4", {5: (112, 112, 120), 6: (72, 72, 80), 7: (32, 32, 40),
-                               8: (64, 64, 72), 9: (40, 40, 48), 10: (24, 24, 32)}),
-    ("LUCKY_ROUX", "LuckyRoux", "fat_man", {8: (112, 160, 72), 9: (80, 120, 48), 10: (48, 80, 32),
-                                            12: (64, 48, 40), 13: (40, 32, 24)}),
-    ("YASOPP", "Yasopp", "camper", {8: (168, 120, 72), 9: (128, 88, 48), 10: (88, 56, 32)}),
+    # Shanks: pelo rojo, capa negra sobre camisa blanca (base: Magno)
+    ("SHANKS", "Shanks", "team_magma/maxie",
+     {8: (232, 72, 56), 9: (192, 40, 40), 10: (112, 16, 16),
+      5: (96, 96, 112), 6: (60, 60, 76), 7: (30, 30, 38), 11: (240, 240, 232)},
+     [(20, 31, {8: 5, 9: 6, 10: 7, 12: 11})]),
+    # Makino: pelo verde, pañuelo y blusa naranja, delantal blanco
+    ("MAKINO", "Makino", "link_receptionist",
+     {8: (72, 144, 80), 9: (40, 104, 56), 10: (24, 64, 32),
+      11: (240, 144, 56), 12: (200, 96, 32), 13: (120, 56, 16), 5: (248, 248, 248), 6: (200, 200, 216)}),
+    # Higuma: barba negra, pañuelo granate y abrigo marrón (base: Aquiles)
+    ("HIGUMA", "Higuma", "team_aqua/archie",
+     {8: (184, 72, 56), 9: (136, 40, 32), 10: (72, 24, 16),
+      11: (168, 120, 72), 12: (120, 80, 40), 13: (72, 48, 24)},
+     [(0, 15, {14: 9})]),
+    # Bandidos de la montaña: pañuelo marrón y ropa caqui (base: soldado Aqua)
+    ("BANDIDO", "Bandido", "team_aqua/aqua_member_m",
+     {5: (152, 104, 64), 6: (104, 64, 40), 7: (56, 32, 16),
+      11: (200, 184, 136), 12: (152, 136, 88), 13: (96, 80, 48)},
+     [(0, 15, {14: 6})]),
+    # Benn Beckman: pelo plateado peinado hacia atrás, ropa oscura y cigarro
+    ("BENN", "Benn", "man_4",
+     {8: (224, 224, 232), 14: (168, 168, 184), 11: (112, 112, 128), 12: (80, 80, 96), 13: (52, 52, 68),
+      9: (160, 56, 48), 10: (104, 32, 24)},
+     [(0, 16, {5: 8, 6: 14})],
+     [(0, 9, 19, 8), (0, 10, 19, 8), (0, 11, 19, 9)]),
+    # Lucky Roux: grandote, camisa verde, siempre con carne
+    ("LUCKY_ROUX", "LuckyRoux", "fat_man",
+     {8: (128, 176, 88), 9: (88, 136, 56), 10: (48, 88, 32),
+      11: (184, 136, 96), 12: (136, 88, 56), 13: (80, 48, 32), 6: (136, 96, 64), 7: (96, 64, 40)}),
+    # Yasopp: pelo rubio rizado, ropa verde oliva (base: hombre rubio)
+    ("YASOPP", "Yasopp", "man_5",
+     {9: (128, 144, 72), 10: (72, 88, 40), 11: (176, 128, 80), 12: (120, 80, 48), 13: (64, 40, 24)}),
 ]
+
+# Objetos grandes dibujados aparte (no se recolorean): (CONSTANTE, NombreC, archivo)
+GRANDES = [("RED_FORCE", "RedForce", "red_force")]   # barco de Shanks, 128x64 (op_tools/sprites/red_force.py)
+
 
 def jasc(path, cols):
     with open(path, "w", newline="\r\n") as f:
@@ -62,6 +85,8 @@ def build_pngs():
                     for x in range(im.size[0]):
                         if px[x, y] in m:
                             px[x, y] = m[px[x, y]]
+            for f, x, y, i in (rest[1] if len(rest) > 1 else []):
+                px[f * 16 + x, y] = i
             im.putpalette([c for rgb in cols for c in rgb])
             im.save(png)
         pal = im.getpalette()[:48]
@@ -89,17 +114,21 @@ def region(path, anchor_regex, body, before=True, nombre=""):
 def register():
     tag0 = 0x11A0
     region("include/constants/event_objects.h", r"^\s*NUM_OBJ_EVENT_GFX,",
-           "".join("    OBJ_EVENT_GFX_OP_%s,\n" % c for c, *_ in NPCS), nombre="GFX")
+           "".join("    OBJ_EVENT_GFX_OP_%s,\n" % c for c, *_ in NPCS + GRANDES), nombre="GFX")
     region("include/constants/event_objects.h", r"^#define OBJ_EVENT_PAL_TAG_NONE",
-           "".join("#define OBJ_EVENT_PAL_TAG_OP_%s 0x%04X\n" % (c, tag0 + i) for i, (c, *_r) in enumerate(NPCS)), nombre="PAL_TAGS")
+           "".join("#define OBJ_EVENT_PAL_TAG_OP_%s 0x%04X\n" % (c, tag0 + i) for i, (c, *_r) in enumerate(NPCS + GRANDES)), nombre="PAL_TAGS")
     region("src/data/object_events/object_event_graphics.h", r"\Z",
            "".join('const u16 gObjectEventPic_OP_%s[] = INCGFX_U16("graphics/object_events/pics/onepiece/%s.png", ".4bpp", "-mwidth 2 -mheight 4");\n'
                    'const u16 gObjectEventPal_OP_%s[] = INCGFX_U16("graphics/object_events/palettes/onepiece/%s.pal", ".gbapal");\n'
-                   % (n, n.lower(), n, n.lower()) for _, n, *_r in NPCS), before=False)
+                   % (n, n.lower(), n, n.lower()) for _, n, *_r in NPCS)
+           + "".join('const u16 gObjectEventPic_OP_%s[] = INCGFX_U16("graphics/object_events/pics/onepiece/%s.png", ".4bpp", "-mwidth 8 -mheight 4");\n'
+                     'const u16 gObjectEventPal_OP_%s[] = INCGFX_U16("graphics/object_events/palettes/onepiece/%s.pal", ".gbapal");\n'
+                     % (n, f, n, f) for _, n, f in GRANDES), before=False)
     region("src/event_object_movement.c", r"^\s*\{gObjectEventPal_BrendanReflection,",
-           "".join("    {gObjectEventPal_OP_%s, OBJ_EVENT_PAL_TAG_OP_%s},\n" % (n, c) for c, n, *_ in NPCS))
+           "".join("    {gObjectEventPal_OP_%s, OBJ_EVENT_PAL_TAG_OP_%s},\n" % (n, c) for c, n, *_ in NPCS + GRANDES))
     region("src/data/object_events/object_event_pic_tables.h", r"^static const struct SpriteFrameImage sPicTable_Hiker\[\]",
-           "".join("static const struct SpriteFrameImage sPicTable_OP_%s[] = {\n    overworld_ascending_frames(gObjectEventPic_OP_%s, 2, 4),\n};\n\n" % (n, n) for _, n, *_r in NPCS))
+           "".join("static const struct SpriteFrameImage sPicTable_OP_%s[] = {\n    overworld_ascending_frames(gObjectEventPic_OP_%s, 2, 4),\n};\n\n" % (n, n) for _, n, *_r in NPCS)
+           + "".join("static const struct SpriteFrameImage sPicTable_OP_%s[] = {\n%s};\n\n" % (n, "    overworld_frame(gObjectEventPic_OP_%s, 8, 16, 0),\n" % n * 9) for _, n, _f in GRANDES))
     infos = ""
     for c, n, *_ in NPCS:
         infos += """const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_%s = {
@@ -121,11 +150,31 @@ def register():
 };
 
 """ % (n, c, n)
+    for c, n, _f in GRANDES:
+        infos += """const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_%s = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_OP_%s,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 4096,
+    .width = 128,
+    .height = 64,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_8x8,
+    .subspriteTables = gObjectEventSpriteOamTables_128x64,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_OP_%s,
+};
+
+""" % (n, c, n)
     region("src/data/object_events/object_event_graphics_info.h", r"^const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Hiker = ", infos)
     region("src/data/object_events/object_event_graphics_info_pointers.h", r"^extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Hiker;",
-           "".join("extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_%s;\n" % n for _, n, *_r in NPCS), nombre="EXTERN")
+           "".join("extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_%s;\n" % n for _, n, *_r in NPCS + GRANDES), nombre="EXTERN")
     region("src/data/object_events/object_event_graphics_info_pointers.h", r"^\s*\[OBJ_EVENT_GFX_HIKER\]",
-           "".join("    [OBJ_EVENT_GFX_OP_%s] = &gObjectEventGraphicsInfo_OP_%s,\n" % (c, n) for c, n, *_ in NPCS), nombre="TABLA")
+           "".join("    [OBJ_EVENT_GFX_OP_%s] = &gObjectEventGraphicsInfo_OP_%s,\n" % (c, n) for c, n, *_ in NPCS + GRANDES), nombre="TABLA")
 
 def preview(path, S=4):
     from PIL import ImageDraw

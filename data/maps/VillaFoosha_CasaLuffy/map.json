@@ -1,7 +1,7 @@
 {
   "id": "MAP_VILLA_FOOSHA_CASA_LUFFY",
   "name": "VillaFoosha_CasaLuffy",
-  "layout": "LAYOUT_HOUSE_WITH_BED",
+  "layout": "LAYOUT_VILLA_FOOSHA_CASA_LUFFY",
   "music": "MUS_LITTLEROOT",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_VILLA_FOOSHA",
@@ -17,15 +17,15 @@
   "object_events": [],
   "warp_events": [
     {
-      "x": 3,
-      "y": 7,
+      "x": 4,
+      "y": 8,
       "elevation": 0,
       "dest_map": "MAP_VILLA_FOOSHA",
       "dest_warp_id": "2"
     },
     {
-      "x": 4,
-      "y": 7,
+      "x": 5,
+      "y": 8,
       "elevation": 0,
       "dest_map": "MAP_VILLA_FOOSHA",
       "dest_warp_id": "2"

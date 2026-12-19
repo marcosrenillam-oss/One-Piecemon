@@ -286,6 +286,18 @@ static const struct SpriteFrameImage sPicTable_OP_Yasopp[] = {
     overworld_ascending_frames(gObjectEventPic_OP_Yasopp, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_OP_RedForce[] = {
+    overworld_frame(gObjectEventPic_OP_RedForce, 8, 16, 0),
+    overworld_frame(gObjectEventPic_OP_RedForce, 8, 16, 0),
+    overworld_frame(gObjectEventPic_OP_RedForce, 8, 16, 0),
+    overworld_frame(gObjectEventPic_OP_RedForce, 8, 16, 0),
+    overworld_frame(gObjectEventPic_OP_RedForce, 8, 16, 0),
+    overworld_frame(gObjectEventPic_OP_RedForce, 8, 16, 0),
+    overworld_frame(gObjectEventPic_OP_RedForce, 8, 16, 0),
+    overworld_frame(gObjectEventPic_OP_RedForce, 8, 16, 0),
+    overworld_frame(gObjectEventPic_OP_RedForce, 8, 16, 0),
+};
+
 // ONE PIECE NPCS END
 static const struct SpriteFrameImage sPicTable_Hiker[] = {
     overworld_ascending_frames(gObjectEventPic_Hiker, 2, 4),

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Genera fase1.txt: partida completa del prólogo (Fase 1) para el grabador.
+"""Genera fase1.txt: partida completa del prólogo (Fase 1) para el grabador,
+con el recorrido por la Villa Foosha rediseñada (bar, casas, muelle y playa).
 Uso: python3 gen_fase1.py > fase1.txt"""
 l = []
 n = [0]
@@ -18,24 +19,41 @@ def andar(d, casillas):
     face[0] = d
     l.append('hold %s %d' % (d, casillas * 16 + extra)); l.append('wait 6'); shot()
 
+def entrar():
+    l.append('wait 100'); shot()
+    face[0] = 'UP'
+
+def salir():
+    l.append('wait 100'); shot()
+    face[0] = 'DOWN'
+
 # Título y menú
 l += ['wait 300', 'press START', 'wait 240', 'shot titulo', 'press START', 'wait 90', 'shot menu', 'press A', 'wait 150']
-# Escena 1: el bar de Makino
+# Escena 1: el PARTYS BAR
 textos(47)
 l.append('wait 60')
-andar('RIGHT', 1); andar('DOWN', 5); l.append('wait 90')
-# Escenas 2 y 3: Higuma en el pueblo y el Señor de la Costa (+ casa de Luffy)
-textos(57)
-# Salir de casa
-andar('RIGHT', 1); andar('DOWN', 4); l.append('wait 90'); shot()
-# Visita a la casa del pescador
-andar('RIGHT', 5); andar('DOWN', 5); andar('RIGHT', 5); andar('UP', 1); l.append('wait 90'); shot()
-andar('UP', 2); andar('RIGHT', 2); andar('UP', 2); andar('RIGHT', 1); l.append('wait 20')
+andar('RIGHT', 1); andar('DOWN', 5); salir()
+# Escenas 2 y 3: Higuma en la plaza, el Señor de la Costa y el Red Force (+ casa de Luffy)
+textos(60)
+# Salir de casa de Luffy (cama junto a la pared, mesa en el centro)
+andar('DOWN', 3); andar('RIGHT', 1); andar('DOWN', 2); salir()
+# Paseo por el pueblo hasta la casa del pescador
+andar('LEFT', 4); andar('DOWN', 6); andar('RIGHT', 4); andar('UP', 1); entrar()
+andar('UP', 2); andar('RIGHT', 2); andar('UP', 1); l.append('wait 20')
 textos(4)
-andar('DOWN', 2); andar('LEFT', 2); andar('DOWN', 3); l.append('wait 90'); shot()
+andar('DOWN', 1); andar('LEFT', 2); andar('DOWN', 3); salir()
+# Visita al PARTYS BAR (Makino cura al equipo)
+andar('LEFT', 13); andar('UP', 10); entrar()
+andar('UP', 3); andar('RIGHT', 1); andar('UP', 1); l.append('wait 20')
+textos(2)                    # hablar + cerrar 'siéntate y come algo'
+l.append('wait 260'); shot()  # fundido + fanfarria de curación
+textos(2)                    # 'listo' + 'bajo al puerto'
+andar('DOWN', 1); andar('LEFT', 1); andar('DOWN', 4); salir()
+# Bajar al puerto: el muelle
+andar('DOWN', 14); andar('RIGHT', 6); andar('DOWN', 4); l.append('wait 60'); shot()
+andar('UP', 4); andar('LEFT', 13); l.append('wait 20'); shot()
 # Al bote
-andar('LEFT', 3); andar('DOWN', 2); l.append('press DOWN 4'); l.append('wait 30'); shot()
-# Bote, combate y final
+l.append('press DOWN 4'); l.append('wait 30'); shot()
 textos(46, w=60)
 l.append('wait 120'); shot()
 print('\n'.join(l))

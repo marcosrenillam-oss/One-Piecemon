@@ -8,7 +8,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 @lru_cache(None)
 def tileset_dir(symbol):
     """gTileset_Dewford -> data/tilesets/secondary/dewford"""
-    name = symbol.replace("gTileset_", "")
+    hdr = open(os.path.join(ROOT, "src/data/tilesets/headers.h")).read()
+    m = re.search(r"%s =\s*\{[^}]*?\.tiles = gTilesetTiles_(\w+)" % re.escape(symbol), hdr)
+    name = m.group(1) if m else symbol.replace("gTileset_", "")
     src = open(os.path.join(ROOT, "src/data/tilesets/graphics.h")).read() + open(os.path.join(ROOT, "src/graphics.c")).read()
     m = re.search(r"gTilesetTiles_%s\[\]\s*=\s*INC\w+\(\"(data/tilesets/[^\"]+)/tiles" % name, src)
     if not m:
@@ -38,27 +40,44 @@ def load_tileset(symbol):
     attrs = open(os.path.join(d, "metatile_attributes.bin"), "rb").read()
     return {"tiles": tdata, "metatiles": mts, "pals": pals, "attrs": attrs}
 
+def split(prim):
+    """(tiles, metatiles, paletas) del primario: FRLG usa 640/640/7, Esmeralda 512/512/6."""
+    return (640, 640, 7) if "Frlg" in prim else (512, 512, 6)
+
+def metatile_entries(prim, sec, mid):
+    P, S = load_tileset(prim), load_tileset(sec)
+    nt, nm, npal = split(prim)
+    if mid < nm:
+        return P["metatiles"][mid] if mid < len(P["metatiles"]) else (0,) * 8
+    m = mid - nm
+    return S["metatiles"][m] if m < len(S["metatiles"]) else (0,) * 8
+
+
+def get_tile(prim, sec, tid):
+    P, S = load_tileset(prim), load_tileset(sec)
+    nt, nm, npal = split(prim)
+    if tid < nt:
+        return P["tiles"][tid] if tid < len(P["tiles"]) else None
+    return S["tiles"][tid - nt] if tid - nt < len(S["tiles"]) else None
+
+def palettes(prim, sec):
+    P, S = load_tileset(prim), load_tileset(sec)
+    nt, nm, npal = split(prim)
+    return P["pals"][:npal] + S["pals"][npal:13] + P["pals"][13:]
+
 def render_metatile(prim, sec, mid, cache={}):
-    key = (id(prim), id(sec), mid)
+    key = (prim, sec, mid)
     if key in cache:
         return cache[key]
-    P, S = load_tileset(prim), load_tileset(sec)
-    if mid < 512:
-        mt = P["metatiles"][mid] if mid < len(P["metatiles"]) else (0,) * 8
-    else:
-        m = mid - 512
-        mt = S["metatiles"][m] if m < len(S["metatiles"]) else (0,) * 8
-    pal = P["pals"][:6] + S["pals"][6:13] + P["pals"][13:]
+    mt = metatile_entries(prim, sec, mid)
+    pal = palettes(prim, sec)
     img = Image.new("RGB", (16, 16), (0, 0, 0))
     px = img.load()
     for layer in range(2):
         for i in range(4):
             e = mt[layer * 4 + i]
             tid, hf, vf, pl = e & 0x3FF, (e >> 10) & 1, (e >> 11) & 1, e >> 12
-            if tid < 512:
-                tl = P["tiles"][tid] if tid < len(P["tiles"]) else None
-            else:
-                tl = S["tiles"][tid - 512] if tid - 512 < len(S["tiles"]) else None
+            tl = get_tile(prim, sec, tid)
             if tl is None:
                 continue
             ox, oy = (i % 2) * 8, (i // 2) * 8
@@ -101,7 +120,7 @@ def render_tileset_sheet(prim, sec, secondary=True, cols=8):
     from PIL import ImageDraw
     T = load_tileset(sec if secondary else prim)
     n = len(T["metatiles"])
-    base = 512 if secondary else 0
+    base = split(prim)[1] if secondary else 0
     rows = (n + cols - 1) // cols
     img = Image.new("RGB", (cols * 40, rows * 24), (30, 30, 30))
     d = ImageDraw.Draw(img)

@@ -27,6 +27,23 @@
 - [x] La partida empieza directamente en el bar (sin la secuencia del camión de Esmeralda)
 - [x] Sin tinte de noche en el mapa (siempre de día por ahora)
 
+### Villa Foosha v2 (rediseño como en el anime) ✅
+
+Mapas: [`sprites/foosha_mapas_v1.png`](sprites/foosha_mapas_v1.png) · vídeo:
+[`videos/fase1_prologo.mp4`](videos/fase1_prologo.mp4)
+
+- [x] Exterior nuevo de 40×34: molinos y campos arriba, el camino al Monte Colubo,
+  el PARTYS BAR en el centro con cartel y plaza, casas a los lados, acantilado con
+  escalera, playa y muelle de madera con barriles y cajas
+- [x] El Red Force (barco de Shanks, sprite grande de 128×64) atracado en el muelle;
+  al final del prólogo la cámara baja al puerto y se le ve zarpar
+- [x] Interior del PARTYS BAR como taberna pirata: barra larga con jarras y cofre,
+  botelleros, carteles de SE BUSCA, bandera del Pelirrojo, mesas redondas, barriles
+  y taburetes; Makino atiende y cura desde detrás de la barra
+- [x] Casas con interior de madera; la de Luffy con su cama
+- [x] Sprites de personajes rehechos sobre bases de Esmeralda más parecidas
+  (Shanks con capa negra, Makino con delantal, Benn con pelo canoso y cigarro…)
+
 Pendiente para más adelante: el alcalde Woop Slap con sprite propio, tipos propios de
 One Piece (Goma, Espadachín…), traducir el resto de menús (Mochila, Equipo, Opciones…).
 

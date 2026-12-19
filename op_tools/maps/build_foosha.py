@@ -1,78 +1,284 @@
 #!/usr/bin/env python3
-"""Construye el layout de Villa Foosha a partir de Ciudad Petalia (mismos tilesets).
+"""Villa Foosha (exterior) organizada como en el anime, con gráficos de Pokémon.
 
-Uso: python3 op_tools/maps/build_foosha.py [--preview salida.png]
-Genera data/layouts/VillaFoosha/{map.bin,border.bin}.
+  - Norte: bosque del Monte Colubo (camino cerrado) y colinas con molinos.
+  - Centro: la plaza con el PARTYS BAR de Makino, la casa del alcalde y las casas
+    de tejado naranja.
+  - Sur: acantilado con escaleras, playa, el muelle del puerto (donde atraca el
+    barco de Shanks) y la orilla desde la que Luffy zarpa en su bote.
+
+Genera el tileset secundario data/tilesets/secondary/foosha y el layout
+data/layouts/VillaFoosha. Uso: python3 op_tools/maps/build_foosha.py [--preview out.png]
 """
-import os, struct, sys
+import colorsys, os, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tilesets as T
+import compilador as K
+import arte_foosha as A
+from PIL import Image
 
-SRC = T.layouts()["LAYOUT_PETALBURG_CITY"]
-SW = SRC["width"]
-src = T.read_blocks(SRC)
+GEN = "gTileset_General"
+C = K.Compilador(GEN)
+LAY = T.layouts()
+_blocks = {}
 
-W, H = 30, 38
-GRASS = 1 | (3 << 12)
-SEA = 161 | (1 << 12)
-SEA_TOP = 177 | (1 << 12)
 
+def src(layout, x, y):
+    """Bloque (metatile+colisión+altura) de un mapa existente, ya traducido al tileset nuevo."""
+    l = LAY[layout]
+    if layout not in _blocks:
+        _blocks[layout] = T.read_blocks(l)
+    b = _blocks[layout][y * l["width"] + x]
+    return C.mt(l["primary_tileset"], l["secondary_tileset"], b & 0x3FF) | (b & 0xFC00)
+
+
+def blk(mid, coll=0, elev=3):
+    return mid | (coll << 10) | (elev << 12)
+
+
+R104 = "LAYOUT_ROUTE104"
+LR = "LAYOUT_LITTLEROOT_TOWN"
+SP = "LAYOUT_SLATEPORT_CITY"
+DW = "LAYOUT_DEWFORD_TOWN"
+
+GRASS = blk(1)
+FLOWERS = blk(4)
+SIGN = blk(3, 1, 3)
+SAND = src(R104, 15, 55)
+SEA = src(R104, 12, 70)
+SHORE = src(R104, 24, 76)          # arena arriba, mar abajo
+CLIFF = src(R104, 15, 54)          # acantilado (meseta arriba, arena abajo)
+STAIR_L, STAIR_R = src(R104, 16, 54), src(R104, 17, 54)
+TREE_A, TREE_B = blk(468, 1, 0), blk(469, 1, 0)      # bosque (fila superior)
+TREE_C, TREE_D = blk(476, 1, 0), blk(477, 1, 0)      # bosque (fila intermedia)
+TREE_E, TREE_F = blk(484, 1, 0), blk(485, 1, 0)      # borde inferior del bosque
+TOP_A, TOP_B = blk(462), blk(463)                     # copas sobre hierba (se pasa por detrás)
+# camino de tierra (parches de arena sobre hierba, 3x3)
+PATCH = [[blk(280), blk(281), blk(282)], [blk(288), blk(289), blk(290)], [blk(296), blk(297), blk(298)]]
+
+W, H = 40, 34
 out = [GRASS] * (W * H)
 
-def sget(x, y):
-    return src[y * SW + x]
 
 def put(x, y, v):
-    out[y * W + x] = v
+    if 0 <= x < W and 0 <= y < H:
+        out[y * W + x] = v
 
-def copy(sx, sy, w, h, dx, dy):
-    for y in range(h):
-        for x in range(w):
-            put(dx + x, dy + y, sget(sx + x, sy + y))
+
+def get(x, y):
+    return out[y * W + x]
+
 
 def fill(x0, y0, w, h, v):
     for y in range(y0, y0 + h):
         for x in range(x0, x0 + w):
             put(x, y, v)
 
-# 1) Base: Petalia filas 0..27
-copy(0, 0, SW, 28, 0, 0)
 
-# 2) Gimnasio -> Bar de Makino: quitar el rótulo "GYM" de la fachada
-put(12, 7, sget(16, 7)); put(13, 7, sget(17, 7))
-put(17, 9, GRASS); put(17, 10, GRASS)          # cartel del gimnasio
+def copy(layout, sx, sy, w, h, dx, dy):
+    for y in range(h):
+        for x in range(w):
+            put(dx + x, dy + y, src(layout, sx + x, sy + y))
 
-# 3) Centro Pokémon -> casa pequeña (copiada de la casa de 9..12,16..19)
-fill(19, 13, 4, 4, GRASS)
-copy(9, 16, 4, 4, 19, 13)
-put(17, 16, GRASS)                                # cartel del Centro
 
-# 4) Tienda -> hierba (camino que sube hacia el molino)
-fill(24, 9, 4, 4, GRASS)
-put(26, 12, GRASS)
+def patch(x0, y0, w, h):
+    """Rectángulo de tierra con bordes suaves."""
+    for y in range(h):
+        for x in range(w):
+            r = 0 if y == 0 else (2 if y == h - 1 else 1)
+            c = 0 if x == 0 else (2 if x == w - 1 else 1)
+            put(x0 + x, y0 + y, PATCH[r][c])
 
-# 5) Costa y mar al sur
+
+def custom_block(big_bottom, big_top, w, h, coll_rows, x0, y0, layer=K.LAYER_NORMAL, behavior=0):
+    bs = K.trocear(big_bottom, w, h)
+    ts = K.trocear(big_top, w, h) if big_top is not None else [None] * (w * h)
+    for i in range(w * h):
+        x, y = i % w, i // w
+        mid = C.custom(bs[i], ts[i], behavior, layer)
+        put(x0 + x, y0 + y, blk(mid, 1 if y in coll_rows else 0, 3))
+
+
+def grass_img(w, h):
+    g, _ = K.capas(GEN, "gTileset_Petalburg", 1)
+    img = Image.new("RGBA", (w * 16, h * 16))
+    for y in range(h):
+        for x in range(w):
+            img.paste(g, (x * 16, y * 16))
+    return img
+
+
+# ------------------------------------------------------------------ piezas
+def molino(x0, y0):
+    """Molino 3x4: aspas y tejado en la capa superior (se puede pasar por detrás)."""
+    art = A.molino()
+    bottom = grass_img(3, 4)
+    top = Image.new("RGBA", (48, 64), (0, 0, 0, 0))
+    up = art.crop((0, 0, 48, 32))
+    top.paste(up, (0, 0))
+    low = art.crop((0, 32, 48, 64))
+    bottom.alpha_composite(low, (0, 32))
+    custom_block(bottom, top, 3, 4, (2, 3), x0, y0)
+
+
+def casa(x0, y0):
+    """Casa de tejado naranja (Villa Raíz), 5x5. Puerta en (x0+3, y0+4)."""
+    copy(LR, 2, 4, 5, 5, x0, y0)
+    put(x0 + 3, y0 + 5, src(LR, 5, 9))       # felpudo de arena
+
+
+def recolor_naranja(img):
+    """Tejado morado -> naranja tostado (mantiene el sombreado)."""
+    px = img.load()
+    for y in range(img.size[1]):
+        for x in range(img.size[0]):
+            r, g, b, a = px[x, y]
+            if not a:
+                continue
+            h, l, s = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+            if s > 0.12 and 0.62 < h < 0.95:          # morados / lilas
+                nr, ng, nb = colorsys.hls_to_rgb(0.045, min(0.85, l * 1.08), min(1, s + 0.25))
+                px[x, y] = (int(nr * 255), int(ng * 255), int(nb * 255), a)
+    return img
+
+
+def partys_bar(x0, y0):
+    """PARTYS BAR: casa de madera de Portual ensanchada (7x4), tejado naranja y cartel.
+    Puerta en (x0+3, y0+4)."""
+    l = LAY[SP]
+    p, s = l["primary_tileset"], l["secondary_tileset"]
+    cols = [704, 705, 705, 705, 705, 705, 706]
+    roof = cols + [712, 713, 713, 713, 713, 713, 714]
+    b, t = K.bloque(p, s, roof, 7, 2)
+    custom_block(recolor_naranja(b), recolor_naranja(t), 7, 2, (1,), x0, y0)
+    # primer piso (ventanas) y pared con el letrero
+    b, t = K.bloque(p, s, [720, 724, 721, 724, 721, 724, 722] + [720, 721, 721, 721, 721, 721, 722], 7, 2)
+    t.alpha_composite(A.cartel_bar(), (32, 16))
+    custom_block(b, t, 7, 2, (0, 1), x0, y0 + 2)
+    # planta baja: ventanas y puerta
+    row = [32, 19, 20, 732, 20, 19, 34]
+    for i, m in enumerate(row):
+        put(x0 + i, y0 + 4, blk(C.mt(p, s, m), 1, 0))
+    put(x0 + 3, y0 + 4, src(SP, 5, 19))       # puerta (comportamiento de puerta)
+    put(x0 + 3, y0 + 5, src(LR, 5, 9))
+
+
+def objeto(img, base_block, x, y, coll=1):
+    """Barril/caja dibujados sobre la casilla de fondo indicada."""
+    l = LAY[R104]
+    bg = Image.new("RGBA", (16, 16))
+    lo, hi = K.capas(GEN, l["secondary_tileset"], base_block & 0x3FF)
+    bg.alpha_composite(lo); bg.alpha_composite(hi); bg.alpha_composite(img)
+    put(x, y, blk(C.custom(bg), coll, 3))
+
+
+def muelle(x0, y0, largo):
+    """Muelle vertical de 2 de ancho (tablones del muelle de Azulina girados)."""
+    l = LAY[DW]
+    p, s = l["primary_tileset"], l["secondary_tileset"]
+    b, t = K.bloque(p, s, [552, 553, 553], 3, 1)
+    b.alpha_composite(t)
+    b = b.rotate(-90, expand=True)             # 16x48: arriba = unión con la arena
+    pieces = K.trocear(b, 1, 3)
+    head = C.custom(pieces[0])
+    body = C.custom(pieces[1])
+    for xx in (0, 1):
+        put(x0 + xx, y0, blk(head))
+        for y in range(1, largo):
+            put(x0 + xx, y0 + y, blk(body))
+        put(x0 + xx, y0 + largo, src(DW, 13, 10))   # pilotes al final
+
+
+# ------------------------------------------------------------------ mapa
+def bosque(x0, y0, w, h):
+    for y in range(h):
+        for x in range(w):
+            par = (x0 + x) % 2 == 0
+            if y == h - 1:
+                v = TREE_E if par else TREE_F
+            elif (y0 + y) % 2 == 0:
+                v = TREE_A if par else TREE_B
+            else:
+                v = TREE_C if par else TREE_D
+            put(x0 + x, y0 + y, v)
+
+
+def valla(x0, y, w):
+    for x in range(x0, x0 + w):
+        objeto(A.valla("i" if x == x0 else ("d" if x == x0 + w - 1 else "m")), GRASS, x, y)
+
+
+# Bosque del Monte Colubo (norte) y laterales
+bosque(0, 0, W, 2)
+bosque(0, 2, 2, 20); bosque(38, 2, 2, 20)
+bosque(2, 2, 2, 2); bosque(36, 2, 2, 2)
+# camino al Monte Colubo (cerrado)
+for y in (0, 1):
+    put(19, y, blk(289, 1, 3)); put(20, y, blk(289, 1, 3))
+patch(19, 2, 2, 3)
+put(21, 3, SIGN)
+
+# Colinas con molinos y huertos
+molino(4, 3); molino(9, 2); molino(31, 3)
+fill(4, 7, 3, 1, FLOWERS); fill(9, 6, 3, 1, FLOWERS); fill(31, 7, 3, 1, FLOWERS)
+fill(12, 3, 4, 3, blk(21)); valla(12, 6, 4)        # huerto junto a los molinos
+fill(25, 3, 5, 3, blk(21)); valla(25, 6, 5)
+fill(35, 6, 2, 3, blk(21))
+
+# Casas
+casa(3, 10)        # alcalde   (puerta 6,14)
+partys_bar(16, 7)  # bar       (puerta 19,11)
+casa(29, 10)       # Luffy     (puerta 32,14)
+casa(3, 16)        # aldeano   (puerta 6,20)
+casa(29, 16)       # pescador  (puerta 32,20)
+casa(10, 15)       # vecinos (sin entrada)
+casa(23, 15)
+for (x, y) in ((13, 19), (26, 19)):
+    put(x, y, GRASS)
+
+# Plaza y caminos de tierra
+patch(13, 13, 14, 2)
+patch(19, 15, 2, 7)
+put(14, 12, SIGN)          # tablón de anuncios de la plaza
+fill(13, 12, 1, 1, FLOWERS); fill(25, 12, 2, 1, FLOWERS); fill(9, 12, 1, 3, FLOWERS); fill(30, 12, 0, 1, FLOWERS)
+objeto(A.barril(), GRASS, 15, 11); objeto(A.barril(), GRASS, 23, 11); objeto(A.caja(), GRASS, 24, 11)
+
+# Acantilado y escaleras al puerto
 for x in range(W):
-    put(x, 28, SEA_TOP)
-fill(0, 29, W, H - 29, SEA)
-# copas de árboles cortadas en la fila 27 -> hierba (fuera del estanque)
-for x in range(14, 24):
-    put(x, 27, GRASS)
-for x in range(3, 11):                            # estanque: quitar copas sobre el agua
-    put(x, 27, sget(5, 20))
-# camino hasta la orilla
-for y in (26, 27):
-    put(15, y, sget(15, 26)); put(16, y, sget(16, 26))
+    put(x, 22, CLIFF)
+put(19, 22, STAIR_L); put(20, 22, STAIR_R)
+# Playa y mar
+fill(0, 23, W, 4, SAND)
+for x in range(W):
+    put(x, 27, SHORE)
+fill(0, 28, W, H - 28, SEA)
+for y in range(23, 27):
+    put(0, y, src(DW, 11, 0) if False else blk(291, 0, 3)); put(39, y, blk(293, 0, 3))
+put(0, 27, blk(299, 0, 3)); put(39, 27, blk(301, 0, 3))
+# Puerto: muelle donde atraca el barco de Shanks, con mercancías
+muelle(25, 26, 6)
+for (x, y, o) in ((23, 24, "b"), (24, 24, "b"), (23, 25, "c"), (28, 24, "c"), (29, 24, "b"), (30, 24, "c")):
+    objeto(A.barril() if o == "b" else A.caja(), SAND, x, y)
+# Barca varada en la playa (Portual)
+copy(SP, 20, 33, 3, 2, 9, 24) if False else None
 
-def save(root):
-    d = os.path.join(root, "data/layouts/VillaFoosha")
+out_tileset = os.path.join(T.ROOT, "data/tilesets/secondary/foosha")
+
+
+def save():
+    n = C.escribir(out_tileset)
+    K.registrar("Foosha", "foosha", n)
+    d = os.path.join(T.ROOT, "data/layouts/VillaFoosha")
     os.makedirs(d, exist_ok=True)
     open(os.path.join(d, "map.bin"), "wb").write(struct.pack("<%dH" % len(out), *out))
     open(os.path.join(d, "border.bin"), "wb").write(struct.pack("<4H", SEA, SEA, SEA, SEA))
 
+
 if __name__ == "__main__":
-    save(T.ROOT)
+    save()
     if "--preview" in sys.argv:
-        L = dict(SRC, width=W, height=H)
+        import importlib
+        T.load_tileset.cache_clear()
+        L = {"width": W, "height": H, "primary_tileset": GEN, "secondary_tileset": "gTileset_Foosha"}
         T.render_layout(L, out, grid=True).save(sys.argv[sys.argv.index("--preview") + 1])
     print("Villa Foosha: %dx%d" % (W, H))
