@@ -157,15 +157,20 @@ Pendiente: una pantalla propia para las transformaciones (Gears) cuando lleguen.
   Ninguna es "activar Gear": eso es la evolución.
 - En el mapa, LUFFY es un muñeco de Esmeralda de verdad (del tamaño de los demás, anda y corre con
   B igual) y cada Gear es ese muñeco con su pelo, puños y vapor. Lámina:
-  [`sprites/luffy_mapa_munecos_v1.png`](sprites/luffy_mapa_munecos_v1.png); vídeo solo de lo nuevo:
-  [`videos/luffy_munecos_y_ataques.mp4`](videos/luffy_munecos_y_ataques.mp4).
+  [`sprites/luffy_mapa_munecos_v1.png`](sprites/luffy_mapa_munecos_v1.png); vídeos solo de lo nuevo:
+  [`videos/luffy_munecos_y_ataques.mp4`](videos/luffy_munecos_y_ataques.mp4) y
+  [`videos/luffy_munecos_v2.mp4`](videos/luffy_munecos_v2.mp4).
+- Bici, pesca, usar una técnica en el mapa, regar y decorar: también LUFFY con su sombrero
+  (`op_tools/sprites/luffy_posturas.py`, lámina [`sprites/luffy_posturas_v1.png`](sprites/luffy_posturas_v1.png)).
+- La espalda en combate ya no queda tapada por el cuadro de texto: se ve entera, del sombrero a
+  los hombros ([`sprites/espalda_combate_antes_despues_v1.png`](sprites/espalda_combate_antes_despues_v1.png)).
 - Vitrina de pruebas (`include/config/op_vitrina.h`, a 0 en el juego): muestra todas las técnicas y la
   transformación. Vídeo: [`videos/luffy_tecnicas_formas.mp4`](videos/luffy_tecnicas_formas.mp4).
 - Espaldas de las Gears enteras como en la lámina (con alas a los lados del recuadro de 64x64).
   Vídeo solo de lo nuevo: [`videos/luffy_gears_espaldas.mp4`](videos/luffy_gears_espaldas.mp4).
 - Tamaño en el mapa decidido: Luffy pequeño como los demás (opción B de
   [`sprites/tamanos_opciones_v1.png`](sprites/tamanos_opciones_v1.png)).
-- Pendiente: bici y pesca (no se usan todavía) y el resto de la tripulación cuando lleguen los dibujos.
+- Pendiente: el resto de la tripulación cuando lleguen los dibujos (el siguiente, Shanks).
 
 ## Navegación (idea para la Fase 2)
 

@@ -133,10 +133,14 @@ def quitar_sombrero(c, vista, pelo):
         plantilla(c, PELO_NUBE[vista], ala + 1, cx + (1 if vista == "lado" else 0),
                   {"f": AMAR, "e": AMAR_CL, "9": AMAR})
         # el resto del pelo (línea de pelo y patillas) también blanco
-        for y in range(ala + 1, ala + 6):
+        # el resto del pelo también blanco: de espaldas toda la cabeza, de lado la nuca y de
+        # frente la línea del pelo (los ojos y el contorno de la cara se quedan)
+        for y in range(ala + 1, ala + 7):
             for x in range(32):
-                if c[y, x] == PELO:              # (los ojos son PELO_OSC: se quedan)
-                    c[y, x] = AMAR_CL
+                if c[y, x] not in (PELO, PELO_OSC):
+                    continue
+                if vista == "espalda" or (vista == "lado" and x >= cx) or (vista == "frente" and y <= ala + 2):
+                    c[y, x] = AMAR_CL if c[y, x] == PELO else AMAR
     else:
         plantilla(c, PELO_PUNTA[vista], ala, cx + (1 if vista == "lado" else 0),
                   {"f": NEGRO, "4": PELO, "6": PELO_OSC, "5": PELO_OSC})
@@ -158,6 +162,15 @@ def bola(c, cx, cy, r, colores):
                 c[y, x] = cont
 
 
+def nudillos(c, cx, cy, r, color, lado):
+    """Dedos del puño: tres rayas cortas hacia el lado de fuera."""
+    for k in (-2, 0, 2):
+        for j in (0, 1):
+            x, y = cx + lado * (r - 2 - j), cy + k
+            if 0 <= y < 32 and 0 <= x < 32 and c[y, x] != 0:
+                c[y, x] = color
+
+
 def pos_manos(c, ala, vista):
     """Dónde poner los puños: a la altura de las manos, a los lados del cuerpo."""
     ys, xs = np.nonzero(c[ala + 6:ala + 14])
@@ -169,26 +182,31 @@ def pos_manos(c, ala, vista):
 
 
 def vapor(c, color, claro, semilla, denso=True):
-    """Aura de vapor alrededor del muñeco, como un contorno que se mueve en cada paso."""
+    """Aura de vapor pegada al cuerpo (un contorno de color, como en la lámina) con
+    llamitas que suben por los hombros y la cabeza y cambian en cada paso."""
     lleno = c != 0
-    alrededor = np.zeros_like(lleno)
-    for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1)):
-        alrededor |= np.roll(np.roll(lleno, dy, 0), dx, 1)
-    anillo = alrededor & ~lleno
-    rng = np.random.default_rng(semilla)
-    ys, xs = np.nonzero(anillo)
+    def anillo(m):
+        a = np.zeros_like(m)
+        for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+            a |= np.roll(np.roll(m, dy, 0), dx, 1)
+        return a & ~m
+    r1 = anillo(lleno)
+    pies = max(np.nonzero(lleno.any(axis=1))[0]) - 3
+    ys, xs = np.nonzero(r1)
     for y, x in zip(ys, xs):
-        if y > 27:                                  # por los pies no sale vapor
-            continue
-        if (x + y + semilla) % (2 if denso else 3) == 0:
+        if y < pies and (denso or (x + y + semilla) % 4):
             c[y, x] = color
-    # volutas que suben desde los hombros y la cabeza
+    # llamitas: puntas de 2-3 píxeles que salen del contorno hacia arriba y hacia fuera
     top = min(np.nonzero(lleno.any(axis=1))[0])
-    for k in range(4 if denso else 3):
-        x = int(rng.integers(4, 28))
-        y = int(rng.integers(top, top + 12))
-        for j in range(int(rng.integers(2, 4))):
-            yy, xx = y - j, x + (j % 2 if k % 2 else -(j % 2))
+    cols = np.nonzero(lleno.any(axis=0))[0]
+    x0, x1 = cols.min(), cols.max()
+    fase = semilla % 3
+    puntas = [(x0 - 1, top + 6 + fase), (x1 + 1, top + 8 - fase), (x0 + 2 + fase, top - 1),
+              (x1 - 2 - fase, top), (x0 - 1, top + 13 - fase), (x1 + 1, top + 12 + fase)]
+    for k, (x, y) in enumerate(puntas):
+        lado = -1 if x < (x0 + x1) / 2 else 1
+        for j in range(3 if k < 2 else 2):
+            yy, xx = y - j, x + (lado if j == 2 else 0)
             if 0 <= yy < 32 and 0 <= xx < 32 and c[yy, xx] == 0:
                 c[yy, xx] = claro if j == 0 else color
 
@@ -209,9 +227,14 @@ def forma(fr, nombre):
                         if c[y, x] in (PIEL1, PIEL2, PIEL3) and abs(x - cx) > 3:
                             c[y, x] = ROJO_OSC if c[y, x] != PIEL1 else ROJO
             colores = (NEGRO, PIEL3, PIEL2, PIEL1) if nombre == "g3" else (NEGRO, PELO_OSC, ROJO_OSC, ROJO)
-            for (x, y) in pos_manos(c, ala, vista):
-                bola(c, x, y, 4 if nombre == "g3" else 4, colores)
+            manos = pos_manos(c, ala, vista)
+            for (x, y) in manos:
+                bola(c, x, y, 4, colores)
+                lado = -1 if (vista == "lado" or x < cx) else 1
+                nudillos(c, x, y, 4, colores[1] if nombre == "g3" else NEGRO, lado)
         if nombre == "g5":       # ropa blanca y faja naranja
+            filas_azul = [y for y in range(32) if (c[y] == AZUL).any()]
+            cintura = filas_azul[0] if filas_azul else -1
             for y in range(32):
                 for x in range(32):
                     v = c[y, x]
@@ -219,10 +242,10 @@ def forma(fr, nombre):
                         c[y, x] = AMAR_CL
                     elif v in (ROJO_OSC, ROJO_2):
                         c[y, x] = AMAR
-                    elif v == AZUL:
-                        c[y, x] = ROJO          # el rojo pasa a ser naranja en esta paleta
+                    elif v == AZUL:            # pantalón blanco y, arriba, la faja naranja
+                        c[y, x] = ROJO if y == cintura else AMAR_CL
         if nombre in ("g2", "g4", "g5"):
-            vapor(c, AURA if nombre != "g5" else AMAR, AURA_CL if nombre != "g5" else AMAR_CL, i, denso=nombre != "g5")
+            vapor(c, AURA if nombre != "g5" else AMAR, AURA_CL if nombre != "g5" else AMAR_CL, i)
         sal.append(c)
     return sal
 
