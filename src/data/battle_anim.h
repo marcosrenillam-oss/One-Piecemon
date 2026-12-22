@@ -1447,6 +1447,16 @@ const struct BattleAnimation gBattleAnimTable[ANIM_TAG_COUNT] =
     BATTLE_ANIMATION(ANIM_TAG_OP_INSIGNIA, gBattleAnimSpriteGfx_OP_Insignia, 0x80, gBattleAnimSpritePal_OP_Insignia),
     BATTLE_ANIMATION(ANIM_TAG_OP_BOTELLA, gBattleAnimSpriteGfx_OP_Botella, 0x200, gBattleAnimSpritePal_OP_Botella),
     BATTLE_ANIMATION(ANIM_TAG_OP_PERIODICO, gBattleAnimSpriteGfx_OP_Periodico, 0x200, gBattleAnimSpritePal_OP_Periodico),
+    BATTLE_ANIMATION(ANIM_TAG_OP_FUEGO, gBattleAnimSpriteGfx_OP_Fuego, 0x100, gBattleAnimSpritePal_OP_Fuego),
+    BATTLE_ANIMATION(ANIM_TAG_OP_ESTRELLA, gBattleAnimSpriteGfx_OP_Estrella, 0x200, gBattleAnimSpritePal_OP_Estrella),
+    BATTLE_ANIMATION(ANIM_TAG_OP_HUMO, gBattleAnimSpriteGfx_OP_Humo, 0x200, gBattleAnimSpritePal_OP_Humo),
+    BATTLE_ANIMATION(ANIM_TAG_OP_TORBELLINO, gBattleAnimSpriteGfx_OP_Torbellino, 0x200, gBattleAnimSpritePal_OP_Torbellino),
+    BATTLE_ANIMATION(ANIM_TAG_OP_ROCAS, gBattleAnimSpriteGfx_OP_Rocas, 0x200, gBattleAnimSpritePal_OP_Rocas),
+    BATTLE_ANIMATION(ANIM_TAG_OP_ESTELA, gBattleAnimSpriteGfx_OP_Estela, 0x400, gBattleAnimSpritePal_OP_Estela),
+    BATTLE_ANIMATION(ANIM_TAG_OP_AURA, gBattleAnimSpriteGfx_OP_Aura, 0x200, gBattleAnimSpritePal_OP_Aura),
+    BATTLE_ANIMATION(ANIM_TAG_OP_HAKI, gBattleAnimSpriteGfx_OP_Haki, 0x800, gBattleAnimSpritePal_OP_Haki),
+    BATTLE_ANIMATION(ANIM_TAG_OP_NUBE, gBattleAnimSpriteGfx_OP_Nube, 0x800, gBattleAnimSpritePal_OP_Nube),
+    BATTLE_ANIMATION(ANIM_TAG_OP_GIGANTE, gBattleAnimSpriteGfx_OP_Gigante, 0x400, gBattleAnimSpritePal_OP_Gigante),
 };
 
 const struct BattleAnimBackground gBattleAnimBackgroundTable[] =

@@ -440,7 +440,18 @@
 #define ANIM_TAG_OP_INSIGNIA                    (ANIM_SPRITES_START + 424)
 #define ANIM_TAG_OP_BOTELLA                     (ANIM_SPRITES_START + 425)
 #define ANIM_TAG_OP_PERIODICO                   (ANIM_SPRITES_START + 426)
-#define ANIM_TAG_COUNT                      GET_TRUE_SPRITE_INDEX(ANIM_TAG_OP_PERIODICO + 1)
+// ONE PIECE: efectos de las técnicas de Luffy (dibujos del usuario)
+#define ANIM_TAG_OP_FUEGO                       (ANIM_SPRITES_START + 427)
+#define ANIM_TAG_OP_ESTRELLA                    (ANIM_SPRITES_START + 428)
+#define ANIM_TAG_OP_HUMO                        (ANIM_SPRITES_START + 429)
+#define ANIM_TAG_OP_TORBELLINO                  (ANIM_SPRITES_START + 430)
+#define ANIM_TAG_OP_ROCAS                       (ANIM_SPRITES_START + 431)
+#define ANIM_TAG_OP_ESTELA                      (ANIM_SPRITES_START + 432)
+#define ANIM_TAG_OP_AURA                        (ANIM_SPRITES_START + 433)
+#define ANIM_TAG_OP_HAKI                        (ANIM_SPRITES_START + 434)
+#define ANIM_TAG_OP_NUBE                        (ANIM_SPRITES_START + 435)
+#define ANIM_TAG_OP_GIGANTE                     (ANIM_SPRITES_START + 436)
+#define ANIM_TAG_COUNT                      GET_TRUE_SPRITE_INDEX(ANIM_TAG_OP_GIGANTE + 1)
 
 // battlers
 enum AnimBattler

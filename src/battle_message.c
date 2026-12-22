@@ -139,6 +139,7 @@ static const u8 sText_FoePkmnPrefix3[] = _("Opposing");
 static const u8 sText_AllyPkmnPrefix2[] = _("Ally");
 static const u8 sText_FoePkmnPrefix4[] = _("Opposing");
 static const u8 sText_AllyPkmnPrefix3[] = _("Ally");
+#include "data/op_mensajes_movimientos.h"
 static const u8 sText_AttackerUsedX[] = _("¡{B_ATK_NAME_WITH_PREFIX} usó {B_BUFF3}!");
 static const u8 sText_ExclamationMark[] = _("!");
 static const u8 sText_ExclamationMark2[] = _("!");
@@ -212,7 +213,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_PLAYERWHITEOUT2_TRAINER]              = COMPOUND_STRING("Pagaste {B_BUFF1} berries al ganador…"),
     [STRINGID_PLAYERWHITEOUT3]                      = COMPOUND_STRING("¡La derrota te dejó hecho polvo!"),
     [STRINGID_PREVENTSESCAPE]                       = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} prevents escape with {B_SCR_ABILITY}!\p"),
-    [STRINGID_HITXTIMES]                            = COMPOUND_STRING("¡Golpeó {B_BUFF1} vez/veces!"),
+    [STRINGID_HITXTIMES]                            = COMPOUND_STRING("¡Ha golpeado {B_BUFF1} veces!"),
     [STRINGID_PKMNFELLASLEEP]                       = COMPOUND_STRING("¡{B_EFF_NAME_WITH_PREFIX} se durmió!"),
     [STRINGID_PKMNMADESLEEP]                        = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX}'s {B_BUFF1} made {B_EFF_NAME_WITH_PREFIX2} sleep!"), //not in gen 5+, ability popup
     [STRINGID_PKMNALREADYASLEEP]                    = COMPOUND_STRING("¡{B_SCR_NAME_WITH_PREFIX} ya está dormido!"),
@@ -1467,9 +1468,9 @@ const u16 gBreakScreensStringIds[] =
     [B_MSG_BREAK_AURORA_VEIL] = STRINGID_AURORAVEILWOREOFF,
 };
 
-const u8 gText_PkmnIsEvolving[] = _("What?\n{STR_VAR_1} is evolving!");
-const u8 gText_CongratsPkmnEvolved[] = _("Congratulations! Your {STR_VAR_1}\nevolved into {STR_VAR_2}!{WAIT_SE}\p");
-const u8 gText_PkmnStoppedEvolving[] = _("Huh? {STR_VAR_1}\nstopped evolving!\p");
+const u8 gText_PkmnIsEvolving[] = _("¿Eh?\n¡{STR_VAR_1} se está transformando!");
+const u8 gText_CongratsPkmnEvolved[] = _("¡{STR_VAR_1} ha alcanzado\nuna nueva forma: {STR_VAR_2}!{WAIT_SE}\p");
+const u8 gText_PkmnStoppedEvolving[] = _("¿Eh? {STR_VAR_1}\nha dejado de transformarse.\p");
 const u8 gText_EllipsisQuestionMark[] = _("……?\p");
 const u8 gText_WhatWillPkmnDo[] = _("¿Qué hará\n{B_BUFF1}?");
 const u8 gText_WhatWillPkmnDo2[] = _("¿Qué hará\n{B_PLAYER_NAME}?");
@@ -2730,6 +2731,9 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
         else
             StringCopy(gBattleTextBuff3, GetMoveName(gBattleMsgDataPtr->currentMove));
         stringPtr = sText_AttackerUsedX;
+        // ONE PIECE: las técnicas de LUFFY con su nombre completo ("Goma-Goma no...")
+        if (OP_MensajeUsoMovimiento(gBattleMsgDataPtr->currentMove) != NULL)
+            stringPtr = OP_MensajeUsoMovimiento(gBattleMsgDataPtr->currentMove);
         break;
     case STRINGID_BATTLEEND: // battle end
         if (gBattleTextBuff1[0] & B_OUTCOME_LINK_BATTLE_RAN)

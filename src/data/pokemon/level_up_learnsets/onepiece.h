@@ -3,14 +3,27 @@
 // (por ejemplo MOVE_MACH_PUNCH se muestra como "PISTOLA GOMA").
 
 static const struct LevelUpMove sOP_LuffyLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_MACH_PUNCH),    // Pistola Goma Goma
-    LEVEL_UP_MOVE( 1, MOVE_LEER),          // Mirada desafiante
-    LEVEL_UP_MOVE( 3, MOVE_DEFENSE_CURL),  // Globo Goma Goma
-    LEVEL_UP_MOVE( 6, MOVE_COMET_PUNCH),   // Metralleta Goma Goma
-    LEVEL_UP_MOVE( 9, MOVE_LOW_KICK),      // Látigo Goma Goma
-    LEVEL_UP_MOVE(12, MOVE_HEADBUTT),      // Campana Goma Goma
-    LEVEL_UP_MOVE(16, MOVE_MEGA_PUNCH),    // Bazooka Goma Goma
-    LEVEL_UP_MOVE(21, MOVE_AXE_KICK),      // Hacha Goma Goma
+    LEVEL_UP_MOVE(  1, MOVE_MACH_PUNCH),            // Goma-Goma no Pistol
+    LEVEL_UP_MOVE(  5, MOVE_COMET_PUNCH),           // Goma-Goma no Gatling
+    LEVEL_UP_MOVE( 10, MOVE_MEGA_PUNCH),            // Goma-Goma no Bazooka
+    LEVEL_UP_MOVE( 15, MOVE_LOW_KICK),              // Goma-Goma no Whip
+    LEVEL_UP_MOVE( 20, MOVE_DOUBLE_IRON_BASH),      // Goma-Goma no Cannon
+    LEVEL_UP_MOVE( 25, MOVE_STOMPING_TANTRUM),      // Goma-Goma no Stamp
+    LEVEL_UP_MOVE( 30, MOVE_AXE_KICK),              // Goma-Goma no Hammer
+    LEVEL_UP_MOVE( 35, MOVE_JET_PUNCH),             // Goma-Goma no Rocket
+    LEVEL_UP_MOVE( 40, MOVE_HEADBUTT),              // Goma-Goma no Bell
+    LEVEL_UP_MOVE( 45, MOVE_SHIFT_GEAR),            // Gear Second
+    LEVEL_UP_MOVE( 50, MOVE_BULLET_PUNCH),          // Goma-Goma no Jet Pistol
+    LEVEL_UP_MOVE( 55, MOVE_ARM_THRUST),            // Goma-Goma no Jet Gatling
+    LEVEL_UP_MOVE( 60, MOVE_METEOR_MASH),           // Goma-Goma no Jet Cannon
+    LEVEL_UP_MOVE( 65, MOVE_COIL),                  // Gear Third
+    LEVEL_UP_MOVE( 70, MOVE_HAMMER_ARM),            // Goma-Goma no Gigant Pistol
+    LEVEL_UP_MOVE( 75, MOVE_HEAVY_SLAM),            // Goma-Goma no Gigant Stamp
+    LEVEL_UP_MOVE( 80, MOVE_BULK_UP),               // Gear Fourth: Boundman
+    LEVEL_UP_MOVE( 85, MOVE_GIGATON_HAMMER),        // Goma-Goma no King Kong Gun
+    LEVEL_UP_MOVE( 90, MOVE_AUTOTOMIZE),            // Gear Fourth: Snake Man
+    LEVEL_UP_MOVE( 95, MOVE_DRAIN_PUNCH),           // Goma-Goma no Dawn Rocket
+    LEVEL_UP_MOVE(100, MOVE_CLANGOROUS_SOUL),       // Gear Fifth
     LEVEL_UP_END
 };
 

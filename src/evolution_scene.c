@@ -207,6 +207,17 @@ void BeginEvolutionScene(struct Pokemon *mon, enum Species postEvoSpecies, bool3
     SetMainCallback2(CB2_BeginEvolutionScene);
 }
 
+// ONE PIECE: si la nueva forma se llama igual (LUFFY -> LUFFY), se nombra por su
+// categoría ("Gear Second"...): "¡LUFFY ha alcanzado una nueva forma: Gear Second!"
+static void OP_NombreNuevaForma(u8 *dst, struct Pokemon *mon, u16 postEvoSpecies)
+{
+    u16 pre = GetMonData(mon, MON_DATA_SPECIES);
+    if (StringCompare(GetSpeciesName(pre), GetSpeciesName(postEvoSpecies)) == 0)
+        StringCopy(dst, GetSpeciesCategory(postEvoSpecies));
+    else
+        StringCopy(dst, GetSpeciesName(postEvoSpecies));
+}
+
 void EvolutionScene(struct Pokemon *mon, enum Species postEvoSpecies, bool32 canStopEvo, enum PartySlot partyId)
 {
     u8 name[POKEMON_NAME_BUFFER_SIZE];
@@ -254,7 +265,7 @@ void EvolutionScene(struct Pokemon *mon, enum Species postEvoSpecies, bool32 can
 
     GetMonData(mon, MON_DATA_NICKNAME, name);
     StringCopy_Nickname(gStringVar1, name);
-    StringCopy(gStringVar2, GetSpeciesName(postEvoSpecies));
+    OP_NombreNuevaForma(gStringVar2, mon, postEvoSpecies);
 
     // preEvo sprite
     currSpecies = GetMonData(mon, MON_DATA_SPECIES);
@@ -478,7 +489,7 @@ void TradeEvolutionScene(struct Pokemon *mon, enum Species postEvoSpecies, u8 pr
 
     GetMonData(mon, MON_DATA_NICKNAME, name);
     StringCopy_Nickname(gStringVar1, name);
-    StringCopy(gStringVar2, GetSpeciesName(postEvoSpecies));
+    OP_NombreNuevaForma(gStringVar2, mon, postEvoSpecies);
 
     gAffineAnimsDisabled = TRUE;
 

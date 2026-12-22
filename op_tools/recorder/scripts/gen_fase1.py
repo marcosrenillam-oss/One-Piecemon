@@ -79,7 +79,7 @@ andar('DOWN', 14); andar('RIGHT', 6); andar('DOWN', 4); l.append('wait 60'); sho
 andar('UP', 4); andar('LEFT', 13); l.append('wait 20'); shot()
 # Al bote
 l.append('press DOWN 4'); l.append('wait 30'); shot()
-textos(46, w=60)
+textos(57, w=60)
 l.append('wait 160'); shot()
 # Ronda 4: LUFFY zarpa en la balsa y sale al MAR DEL ESTE por el sur del puerto
 def navegar(d, casillas, cada=4):

@@ -128,3 +128,20 @@ Cuando el usuario manda una lámina dibujada, **manda su dibujo**: se guarda en
 (recorta cada dibujo, quita el fondo, reduce a GBA y saca una paleta de 15 colores).
 Los scripts antiguos que dibujaban por código (`rey_marino.py`, `red_force.py`) quedan
 solo como referencia; no hay que volver a ejecutarlos.
+
+### LUFFY desde los dibujos del usuario
+
+| Qué | Lámina | Script | Sale en |
+|---|---|---|---|
+| 5 formas en el mapa (base y Gears) y la balsa | `luffy_mapa_5_formas.webp`, `luffy_mapa_balsa.webp`, `balsa_mapa.webp` | `luffy_mapa_usuario.py` | `graphics/object_events/pics/onepiece/` |
+| 5 formas en combate: frente, espalda e icono | `luffy_formas_combate.webp` | `luffy_combate_usuario.py` | `graphics/pokemon/onepiece/luffy*/` |
+| Efectos de las técnicas (fuego, humo, Haki, nubes de Nika...) | `luffy_formas_combate.webp` (panel de efectos) | `efectos_luffy.py` | `graphics/battle_anims/sprites/onepiece/` |
+
+- Al navegar **solo se ve el barco**: los fotogramas de la balsa con Luffy encima están vacíos.
+- Las espaldas de las Gears se amplían hasta ocupar todo el alto, como la base; el aura sobrante
+  de los lados queda fuera.
+- Datos de combate: `op_tools/combate/luffy_formas.py` (formas, estadísticas y niveles de
+  evolución: 45, 65, 75 y 85) y `op_tools/combate/luffy_tecnicas.py` (las 21 técnicas,
+  sus textos y la tabla de aprendizaje).
+- Comparación: [`sprites/luffy_formas_usuario_v1.png`](sprites/luffy_formas_usuario_v1.png) y
+  [`sprites/luffy_usuario_v1.png`](sprites/luffy_usuario_v1.png).

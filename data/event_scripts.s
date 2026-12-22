@@ -1,4 +1,5 @@
 #include "config/general.h"
+#include "config/op_vitrina.h"
 #include "config/battle.h"
 #include "config/item.h"
 #include "constants/global.h"
@@ -1747,3 +1748,4 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/apricorn_tree.inc"
 	.include "data/scripts/wild_encounter.inc"
 	.include "data/scripts/bxpy.inc" 
+	.include "data/scripts/op_vitrina.inc"

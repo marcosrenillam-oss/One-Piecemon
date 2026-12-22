@@ -144,6 +144,21 @@ Pendiente: una pantalla propia para las transformaciones (Gears) cuando lleguen.
 - Red Force sacado del dibujo del usuario, con vistas de frente, popa y lado.
 - Vídeo: `docs/onepiece/videos/rey_marino_red_force.mp4`.
 
+## LUFFY completo desde los dibujos del usuario ✅
+
+- Luffy en el mapa con sus 5 formas (base, Gear 2, 3, 4 y 5): la forma que se ve es la más alta del equipo.
+- La balsa para navegar desde el principio; navegando solo se ve el barco.
+- En combate, 5 formas que se alcanzan subiendo de nivel (45 Gear Second, 65 Gear Third,
+  75 Gear Fourth, 85 Gear Fifth). La pantalla de evolución dice "se está transformando" y
+  "ha alcanzado una nueva forma".
+- 21 técnicas con el nivel de la lámina "Formas de Luffy en combate": Pistol, Gatling, Bazooka,
+  Whip, Cannon, Stamp, Hammer, Rocket, Bell, Gear Second, Jet Pistol/Gatling/Cannon,
+  Gear Third, Gigant Pistol/Stamp, Boundman, King Kong Gun, Snake Man, Dawn Rocket y
+  Gear Fifth. Cada una dice "¡LUFFY usó Goma-Goma no...!" o "activó Gear...".
+- Vitrina de pruebas (`include/config/op_vitrina.h`, a 0 en el juego): muestra todas las técnicas y la
+  transformación. Vídeo: [`videos/luffy_tecnicas_formas.mp4`](videos/luffy_tecnicas_formas.mp4).
+- Pendiente: bici y pesca (no se usan todavía) y el resto de la tripulación cuando lleguen los dibujos.
+
 ## Navegación (idea para la Fase 2)
 
 - Mar abierto como en Pokémon Odyssey (primer tramo hecho: MAR DEL ESTE): se navega con el

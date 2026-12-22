@@ -7904,6 +7904,154 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .palette = gMonPalette_OP_Luffy,
         .shinyPalette = gMonShinyPalette_OP_Luffy,
         .iconSprite = gMonIcon_OP_Luffy,
+        .iconPalIndex = 5,
+        .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
+        SHADOW(-1, 1, SHADOW_SIZE_M)
+        FOOTPRINT(Mankey)
+        OVERWORLD(
+            sPicTable_Mankey,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Mankey,
+            gShinyOverworldPalette_Mankey
+        )
+        .levelUpLearnset = sOP_LuffyLevelUpLearnset,
+        .teachableLearnset = sMankeyTeachableLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 45, SPECIES_OP_LUFFY_G2}),
+        .eggMoveLearnset = sMankeyEggMoveLearnset,
+    },
+
+    // ONE PIECE: SPECIES_OP_LUFFY_G2 (LUFFY GEAR SECOND, desde el Nv. 45)
+    [SPECIES_PRIMEAPE] =
+    {
+        .baseHP        = 70,
+        .baseAttack    = 105,
+        .baseDefense   = 60,
+        .baseSpeed     = 115,
+        .baseSpAttack  = 50,
+        .baseSpDefense = 60,
+        .types = MON_TYPES(TYPE_FIGHTING, TYPE_FAIRY), // Lucha / Fruta del Diablo
+        .catchRate = 0,
+        .expYield = 190,
+        .evYield_Attack = 1,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_IRON_FIST, ABILITY_NONE, ABILITY_GUTS },
+        .bodyColor = BODY_COLOR_RED,
+        .speciesName = _("LUFFY"),
+        .cryId = CRY_MANKEY,
+        .natDexNum = NATIONAL_DEX_MANKEY,
+        .categoryName = _("Gear Second"),
+        .height = 17,
+        .weight = 550,
+        .description = COMPOUND_STRING(
+            "Bombea la sangre a toda velocidad con\n"
+            "las piernas. Su cuerpo echa vapor y\n"
+            "se mueve más rápido de lo que la\n"
+            "vista puede seguir."),
+        .pokemonScale = 404,
+        .pokemonOffset = 19,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_OP_LuffyG2,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 5),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 28),
+            ANIMCMD_FRAME(1, 20),
+            ANIMCMD_FRAME(0, 5),
+        ),
+        .frontAnimId = ANIM_V_STRETCH,
+        .frontAnimDelay = 20,
+        .backPic = gMonBackPic_OP_LuffyG2,
+        .backPicSize = MON_COORDS_SIZE(64, 56),
+        .backPicYOffset = 8,
+        .backAnimId = BACK_ANIM_CONCAVE_ARC_LARGE,
+        .palette = gMonPalette_OP_LuffyG2,
+        .shinyPalette = gMonShinyPalette_OP_LuffyG2,
+        .iconSprite = gMonIcon_OP_LuffyG2,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
+        SHADOW(-1, 1, SHADOW_SIZE_M)
+        FOOTPRINT(Mankey)
+        OVERWORLD(
+            sPicTable_Mankey,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Mankey,
+            gShinyOverworldPalette_Mankey
+        )
+        .levelUpLearnset = sOP_LuffyLevelUpLearnset,
+        .teachableLearnset = sMankeyTeachableLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 65, SPECIES_OP_LUFFY_G3}),
+    },
+
+#if P_GEN_9_CROSS_EVOS
+    // ONE PIECE: SPECIES_OP_LUFFY_G5 (LUFFY GEAR FIFTH, desde el Nv. 85)
+    [SPECIES_ANNIHILAPE] =
+    {
+        .baseHP        = 110,
+        .baseAttack    = 150,
+        .baseDefense   = 110,
+        .baseSpeed     = 130,
+        .baseSpAttack  = 90,
+        .baseSpDefense = 100,
+        .types = MON_TYPES(TYPE_FIGHTING, TYPE_FAIRY), // Lucha / Fruta del Diablo
+        .catchRate = 0,
+        .expYield = 270,
+        .evYield_Attack = 1,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_IRON_FIST, ABILITY_NONE, ABILITY_GUTS },
+        .bodyColor = BODY_COLOR_RED,
+        .speciesName = _("LUFFY"),
+        .cryId = CRY_MANKEY,
+        .natDexNum = NATIONAL_DEX_MANKEY,
+        .categoryName = _("Gear Fifth"),
+        .height = 17,
+        .weight = 550,
+        .description = COMPOUND_STRING(
+            "El despertar de su fruta: el guerrero\n"
+            "de la liberación, Nika. Su cuerpo es\n"
+            "libre como un dibujo animado y su\n"
+            "risa contagia a todo el que lucha."),
+        .pokemonScale = 404,
+        .pokemonOffset = 19,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_OP_LuffyG5,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 5),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 28),
+            ANIMCMD_FRAME(1, 20),
+            ANIMCMD_FRAME(0, 5),
+        ),
+        .frontAnimId = ANIM_V_STRETCH,
+        .frontAnimDelay = 20,
+        .backPic = gMonBackPic_OP_LuffyG5,
+        .backPicSize = MON_COORDS_SIZE(64, 56),
+        .backPicYOffset = 8,
+        .backAnimId = BACK_ANIM_CONCAVE_ARC_LARGE,
+        .palette = gMonPalette_OP_LuffyG5,
+        .shinyPalette = gMonShinyPalette_OP_LuffyG5,
+        .iconSprite = gMonIcon_OP_LuffyG5,
         .iconPalIndex = 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
         SHADOW(-1, 1, SHADOW_SIZE_M)
@@ -7919,151 +8067,6 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         )
         .levelUpLearnset = sOP_LuffyLevelUpLearnset,
         .teachableLearnset = sMankeyTeachableLearnset,
-        .eggMoveLearnset = sMankeyEggMoveLearnset,
-    },
-
-    [SPECIES_PRIMEAPE] =
-    {
-        .baseHP        = 65,
-        .baseAttack    = 105,
-        .baseDefense   = 60,
-        .baseSpeed     = 95,
-        .baseSpAttack  = 60,
-        .baseSpDefense = P_UPDATED_STATS >= GEN_2 ? 70 : 60,
-        .types = MON_TYPES(TYPE_FIGHTING),
-        .catchRate = 75,
-        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 159 : 149,
-        .evYield_Attack = 2,
-        .genderRatio = PERCENT_FEMALE(50),
-        .eggCycles = 20,
-        .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
-    #if P_UPDATED_ABILITIES >= GEN_4
-        .abilities = { ABILITY_VITAL_SPIRIT, ABILITY_ANGER_POINT, ABILITY_DEFIANT },
-    #else
-        .abilities = { ABILITY_VITAL_SPIRIT, ABILITY_NONE, ABILITY_DEFIANT },
-    #endif
-        .bodyColor = BODY_COLOR_BROWN,
-        .noFlip = TRUE,
-        .speciesName = _("Primeape"),
-        .cryId = CRY_PRIMEAPE,
-        .natDexNum = NATIONAL_DEX_PRIMEAPE,
-        .categoryName = _("Pig Monkey"),
-        .height = 10,
-        .weight = 320,
-        .description = COMPOUND_STRING(
-            "When it becomes furious, its blood\n"
-            "circulation becomes more robust, and\n"
-            "its muscles are made stronger. But it\n"
-            "also becomes much less intelligent."),
-        .pokemonScale = 326,
-        .pokemonOffset = 10,
-        .trainerScale = 256,
-        .trainerOffset = 0,
-        .frontPic = gMonFrontPic_Primeape,
-        .frontPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(56, 56) : MON_COORDS_SIZE(64, 56),
-        .frontPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 7 : 6,
-        .frontAnimFrames = ANIM_FRAMES(
-            ANIMCMD_FRAME(0, 14),
-            ANIMCMD_FRAME(1, 14),
-            ANIMCMD_FRAME(0, 14),
-            ANIMCMD_FRAME(1, 14),
-            ANIMCMD_FRAME(0, 14),
-            ANIMCMD_FRAME(1, 10),
-            ANIMCMD_FRAME(0, 1),
-        ),
-        .frontAnimId = P_GBA_STYLE_SPECIES_GFX ? ANIM_BOUNCE_ROTATE_TO_SIDES_SMALL : ANIM_BOUNCE_ROTATE_TO_SIDES,
-        .backPic = gMonBackPic_Primeape,
-        .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(56, 56) : MON_COORDS_SIZE(64, 48),
-        .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 7 : 10,
-        .backAnimId = BACK_ANIM_CONCAVE_ARC_LARGE,
-        .palette = gMonPalette_Primeape,
-        .shinyPalette = gMonShinyPalette_Primeape,
-        .iconSprite = gMonIcon_Primeape,
-        .iconPalIndex = 2,
-        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
-        SHADOW(0, 7, SHADOW_SIZE_L)
-        FOOTPRINT(Primeape)
-        OVERWORLD(
-            sPicTable_Primeape,
-            SIZE_32x32,
-            SHADOW_SIZE_M,
-            TRACKS_FOOT,
-            sAnimTable_Following,
-            gOverworldPalette_Primeape,
-            gShinyOverworldPalette_Primeape
-        )
-        .levelUpLearnset = sPrimeapeLevelUpLearnset,
-        .teachableLearnset = sPrimeapeTeachableLearnset,
-    #if P_GEN_9_CROSS_EVOS
-        .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_ANNIHILAPE, CONDITIONS({IF_USED_MOVE_X_TIMES, MOVE_RAGE_FIST, 20})}),
-    #endif
-    },
-
-#if P_GEN_9_CROSS_EVOS
-    [SPECIES_ANNIHILAPE] =
-    {
-        .baseHP        = 110,
-        .baseAttack    = 115,
-        .baseDefense   = 80,
-        .baseSpeed     = 90,
-        .baseSpAttack  = 50,
-        .baseSpDefense = 90,
-        .types = MON_TYPES(TYPE_FIGHTING, TYPE_GHOST),
-        .catchRate = 45,
-        .expYield = 268,
-        .evYield_Attack = 3,
-        .genderRatio = PERCENT_FEMALE(50),
-        .eggCycles = 20,
-        .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
-        .abilities = { ABILITY_VITAL_SPIRIT, ABILITY_INNER_FOCUS, ABILITY_DEFIANT },
-        .bodyColor = BODY_COLOR_GRAY,
-        .noFlip = TRUE,
-        .speciesName = _("Annihilape"),
-        .cryId = CRY_ANNIHILAPE,
-        .natDexNum = NATIONAL_DEX_ANNIHILAPE,
-        .categoryName = _("Rage Monkey"),
-        .height = 12,
-        .weight = 560,
-        .description = COMPOUND_STRING(
-            "When its anger rose beyond a\n"
-            "critical point, this Pokémon gained power\n"
-            "that is unfettered by the limits of\n"
-            "its physical body."),
-        .pokemonScale = 356,
-        .pokemonOffset = 17,
-        .trainerScale = 256,
-        .trainerOffset = 0,
-        .frontPic = gMonFrontPic_Annihilape,
-        .frontPicSize = MON_COORDS_SIZE(64, 64),
-        .frontPicYOffset = 0,
-        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
-        //.frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
-        .backPic = gMonBackPic_Annihilape,
-        .backPicSize = MON_COORDS_SIZE(64, 64),
-        .backPicYOffset = 1,
-        //.backAnimId = BACK_ANIM_NONE,
-        .palette = gMonPalette_Annihilape,
-        .shinyPalette = gMonShinyPalette_Annihilape,
-        .iconSprite = gMonIcon_Annihilape,
-        .iconPalIndex = 0,
-        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
-        SHADOW(0, 13, SHADOW_SIZE_XL_BATTLE_ONLY)
-        FOOTPRINT(Annihilape)
-        OVERWORLD(
-            sPicTable_Annihilape,
-            SIZE_32x32,
-            SHADOW_SIZE_M,
-            TRACKS_FOOT,
-            sAnimTable_Following,
-            gOverworldPalette_Annihilape,
-            gShinyOverworldPalette_Annihilape
-        )
-        .levelUpLearnset = sAnnihilapeLevelUpLearnset,
-        .teachableLearnset = sAnnihilapeTeachableLearnset,
     },
 #endif //P_GEN_9_CROSS_EVOS
 #endif //P_FAMILY_MANKEY
@@ -14047,154 +14050,150 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
     },
 #endif //P_GEN_2_CROSS_EVOS
 
+    // ONE PIECE: SPECIES_OP_LUFFY_G3 (LUFFY GEAR THIRD, desde el Nv. 65)
     [SPECIES_HITMONLEE] =
     {
-        .baseHP        = 50,
-        .baseAttack    = 120,
-        .baseDefense   = 53,
-        .baseSpeed     = 87,
-        .baseSpAttack  = 35,
-        .baseSpDefense = P_UPDATED_STATS >= GEN_2 ? 110 : 35,
-        .types = MON_TYPES(TYPE_FIGHTING),
-        .catchRate = 45,
-        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 159 : 139,
-        .evYield_Attack = 2,
-        .genderRatio = MON_MALE,
-        .eggCycles = 25,
+        .baseHP        = 85,
+        .baseAttack    = 130,
+        .baseDefense   = 80,
+        .baseSpeed     = 80,
+        .baseSpAttack  = 55,
+        .baseSpDefense = 70,
+        .types = MON_TYPES(TYPE_FIGHTING, TYPE_FAIRY), // Lucha / Fruta del Diablo
+        .catchRate = 0,
+        .expYield = 230,
+        .evYield_Attack = 1,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_HUMAN_LIKE),
-    #if P_UPDATED_ABILITIES >= GEN_4
-        .abilities = { ABILITY_LIMBER, ABILITY_RECKLESS, ABILITY_UNBURDEN },
-    #else
-        .abilities = { ABILITY_LIMBER, ABILITY_NONE, ABILITY_UNBURDEN },
-    #endif
-        .bodyColor = BODY_COLOR_BROWN,
-        .speciesName = _("Hitmonlee"),
-        .cryId = CRY_HITMONLEE,
-        .natDexNum = NATIONAL_DEX_HITMONLEE,
-        .categoryName = _("Kicking"),
-        .height = 15,
-        .weight = 498,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_IRON_FIST, ABILITY_NONE, ABILITY_GUTS },
+        .bodyColor = BODY_COLOR_RED,
+        .speciesName = _("LUFFY"),
+        .cryId = CRY_MANKEY,
+        .natDexNum = NATIONAL_DEX_MANKEY,
+        .categoryName = _("Gear Third"),
+        .height = 17,
+        .weight = 550,
         .description = COMPOUND_STRING(
-            "Its legs freely stretch and contract.\n"
-            "Using these springlike limbs, it bowls over\n"
-            "foes with devastating kicks. After battle,\n"
-            "it rubs down its tired legs."),
-        .pokemonScale = 256,
-        .pokemonOffset = 3,
-        .trainerScale = 259,
-        .trainerOffset = 1,
-        .frontPic = gMonFrontPic_Hitmonlee,
-        .frontPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(64, 56) : MON_COORDS_SIZE(64, 64),
-        .frontPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 4 : 5,
+            "Sopla aire dentro de sus huesos de\n"
+            "goma y los hincha hasta hacerlos\n"
+            "gigantes. Sus puños aplastan barcos\n"
+            "y fortalezas enteras."),
+        .pokemonScale = 404,
+        .pokemonOffset = 19,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_OP_LuffyG3,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
-            ANIMCMD_FRAME(0, 16),
-            ANIMCMD_FRAME(1, 18),
-            ANIMCMD_FRAME(0, 1),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 5),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 28),
+            ANIMCMD_FRAME(1, 20),
+            ANIMCMD_FRAME(0, 5),
         ),
-        .frontAnimId = P_GBA_STYLE_SPECIES_GFX ? ANIM_H_STRETCH : ANIM_H_JUMPS_V_STRETCH,
-        .backPic = gMonBackPic_Hitmonlee,
-        .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(48, 40) : MON_COORDS_SIZE(64, 56),
-        .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 12 : 4,
-        .backAnimId = BACK_ANIM_H_SLIDE,
-        .palette = gMonPalette_Hitmonlee,
-        .shinyPalette = gMonShinyPalette_Hitmonlee,
-        .iconSprite = gMonIcon_Hitmonlee,
+        .frontAnimId = ANIM_V_STRETCH,
+        .frontAnimDelay = 20,
+        .backPic = gMonBackPic_OP_LuffyG3,
+        .backPicSize = MON_COORDS_SIZE(64, 56),
+        .backPicYOffset = 8,
+        .backAnimId = BACK_ANIM_CONCAVE_ARC_LARGE,
+        .palette = gMonPalette_OP_LuffyG3,
+        .shinyPalette = gMonShinyPalette_OP_LuffyG3,
+        .iconSprite = gMonIcon_OP_LuffyG3,
         .iconPalIndex = 2,
-        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
-        SHADOW(2, 8, SHADOW_SIZE_M)
-        FOOTPRINT(Hitmonlee)
+        .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
+        SHADOW(-1, 1, SHADOW_SIZE_M)
+        FOOTPRINT(Mankey)
         OVERWORLD(
-            sPicTable_Hitmonlee,
+            sPicTable_Mankey,
             SIZE_32x32,
             SHADOW_SIZE_M,
             TRACKS_FOOT,
             sAnimTable_Following,
-            gOverworldPalette_Hitmonlee,
-            gShinyOverworldPalette_Hitmonlee
+            gOverworldPalette_Mankey,
+            gShinyOverworldPalette_Mankey
         )
-        .levelUpLearnset = sHitmonleeLevelUpLearnset,
-        .teachableLearnset = sHitmonleeTeachableLearnset,
+        .levelUpLearnset = sOP_LuffyLevelUpLearnset,
+        .teachableLearnset = sMankeyTeachableLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 75, SPECIES_OP_LUFFY_G4}),
     },
 
+    // ONE PIECE: SPECIES_OP_LUFFY_G4 (LUFFY GEAR FOURTH, desde el Nv. 75)
     [SPECIES_HITMONCHAN] =
     {
-        .baseHP        = 50,
-        .baseAttack    = 105,
-        .baseDefense   = 79,
-        .baseSpeed     = 76,
-        .baseSpAttack  = 35,
-        .baseSpDefense = P_UPDATED_STATS >= GEN_2 ? 110 : 35,
-        .types = MON_TYPES(TYPE_FIGHTING),
-        .catchRate = 45,
-        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 159 : 140,
-        .evYield_SpDefense = 2,
-        .genderRatio = MON_MALE,
-        .eggCycles = 25,
+        .baseHP        = 95,
+        .baseAttack    = 140,
+        .baseDefense   = 110,
+        .baseSpeed     = 105,
+        .baseSpAttack  = 60,
+        .baseSpDefense = 80,
+        .types = MON_TYPES(TYPE_FIGHTING, TYPE_FAIRY), // Lucha / Fruta del Diablo
+        .catchRate = 0,
+        .expYield = 250,
+        .evYield_Attack = 1,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_HUMAN_LIKE),
-    #if P_UPDATED_ABILITIES >= GEN_4
-        .abilities = { ABILITY_KEEN_EYE, ABILITY_IRON_FIST, ABILITY_INNER_FOCUS },
-    #else
-        .abilities = { ABILITY_KEEN_EYE, ABILITY_NONE, ABILITY_INNER_FOCUS },
-    #endif
-        .bodyColor = BODY_COLOR_BROWN,
-        .speciesName = _("Hitmonchan"),
-        .cryId = CRY_HITMONCHAN,
-        .natDexNum = NATIONAL_DEX_HITMONCHAN,
-        .categoryName = _("Punching"),
-        .height = 14,
-        .weight = 502,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_IRON_FIST, ABILITY_NONE, ABILITY_GUTS },
+        .bodyColor = BODY_COLOR_RED,
+        .speciesName = _("LUFFY"),
+        .cryId = CRY_MANKEY,
+        .natDexNum = NATIONAL_DEX_MANKEY,
+        .categoryName = _("Gear Fourth"),
+        .height = 17,
+        .weight = 550,
         .description = COMPOUND_STRING(
-            "A Hitmonchan is said to possess the\n"
-            "spirit of a boxer who aimed to become the\n"
-            "world champion. Having an indomitable\n"
-            "spirit means that it will never give up."),
-        .pokemonScale = 256,
-        .pokemonOffset = 2,
-        .trainerScale = 277,
-        .trainerOffset = 2,
-        .frontPic = gMonFrontPic_Hitmonchan,
-        .frontPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(48, 56) : MON_COORDS_SIZE(48, 64),
-        .frontPicYOffset = 4,
+            "Infla sus músculos y los cubre de\n"
+            "Haki. Rebota como una pelota y cada\n"
+            "golpe suyo tiene la fuerza de un\n"
+            "cañonazo."),
+        .pokemonScale = 404,
+        .pokemonOffset = 19,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_OP_LuffyG4,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
-            ANIMCMD_FRAME(0, 17),
-            ANIMCMD_FRAME(1, 4),
-            ANIMCMD_FRAME(0, 4),
-            ANIMCMD_FRAME(1, 4),
-            ANIMCMD_FRAME(0, 4),
-            ANIMCMD_FRAME(1, 4),
-            ANIMCMD_FRAME(0, 4),
-            ANIMCMD_FRAME(1, 4),
-            ANIMCMD_FRAME(0, 4),
-            ANIMCMD_FRAME(1, 4),
-            ANIMCMD_FRAME(0, 4),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 5),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 28),
+            ANIMCMD_FRAME(1, 20),
+            ANIMCMD_FRAME(0, 5),
         ),
-        .frontAnimId = ANIM_GROW_VIBRATE,
-        .backPic = gMonBackPic_Hitmonchan,
-        .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(48, 40) : MON_COORDS_SIZE(56, 56),
-        .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 12 : 6,
-        .backAnimId = BACK_ANIM_TRIANGLE_DOWN,
-        .palette = gMonPalette_Hitmonchan,
-        .shinyPalette = gMonShinyPalette_Hitmonchan,
-        .iconSprite = gMonIcon_Hitmonchan,
-        .iconPalIndex = 2,
-        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
-        SHADOW(1, 9, SHADOW_SIZE_M)
-        FOOTPRINT(Hitmonchan)
+        .frontAnimId = ANIM_V_STRETCH,
+        .frontAnimDelay = 20,
+        .backPic = gMonBackPic_OP_LuffyG4,
+        .backPicSize = MON_COORDS_SIZE(64, 56),
+        .backPicYOffset = 8,
+        .backAnimId = BACK_ANIM_CONCAVE_ARC_LARGE,
+        .palette = gMonPalette_OP_LuffyG4,
+        .shinyPalette = gMonShinyPalette_OP_LuffyG4,
+        .iconSprite = gMonIcon_OP_LuffyG4,
+        .iconPalIndex = 5,
+        .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
+        SHADOW(-1, 1, SHADOW_SIZE_M)
+        FOOTPRINT(Mankey)
         OVERWORLD(
-            sPicTable_Hitmonchan,
+            sPicTable_Mankey,
             SIZE_32x32,
             SHADOW_SIZE_M,
             TRACKS_FOOT,
             sAnimTable_Following,
-            gOverworldPalette_Hitmonchan,
-            gShinyOverworldPalette_Hitmonchan
+            gOverworldPalette_Mankey,
+            gShinyOverworldPalette_Mankey
         )
-        .levelUpLearnset = sHitmonchanLevelUpLearnset,
-        .teachableLearnset = sHitmonchanTeachableLearnset,
+        .levelUpLearnset = sOP_LuffyLevelUpLearnset,
+        .teachableLearnset = sMankeyTeachableLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 85, SPECIES_OP_LUFFY_G5}),
     },
 
 #if P_GEN_2_CROSS_EVOS

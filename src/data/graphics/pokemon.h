@@ -27696,6 +27696,27 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u32 gMonBackPic_OP_Luffy[] = INCGFX_U32("graphics/pokemon/onepiece/luffy/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_OP_Luffy[] = INCGFX_U16("graphics/pokemon/onepiece/luffy/shiny.pal", ".gbapal");
     const u8 gMonIcon_OP_Luffy[] = INCGFX_U8("graphics/pokemon/onepiece/luffy/icon.png", ".4bpp.rlfast");
+    // ONE PIECE: Gears de LUFFY
+    const u32 gMonFrontPic_OP_LuffyG2[] = INCGFX_U32("graphics/pokemon/onepiece/luffy_g2/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_OP_LuffyG2[] = INCGFX_U16("graphics/pokemon/onepiece/luffy_g2/normal.pal", ".gbapal");
+    const u32 gMonBackPic_OP_LuffyG2[] = INCGFX_U32("graphics/pokemon/onepiece/luffy_g2/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_OP_LuffyG2[] = INCGFX_U16("graphics/pokemon/onepiece/luffy_g2/shiny.pal", ".gbapal");
+    const u8 gMonIcon_OP_LuffyG2[] = INCGFX_U8("graphics/pokemon/onepiece/luffy_g2/icon.png", ".4bpp.rlfast");
+    const u32 gMonFrontPic_OP_LuffyG3[] = INCGFX_U32("graphics/pokemon/onepiece/luffy_g3/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_OP_LuffyG3[] = INCGFX_U16("graphics/pokemon/onepiece/luffy_g3/normal.pal", ".gbapal");
+    const u32 gMonBackPic_OP_LuffyG3[] = INCGFX_U32("graphics/pokemon/onepiece/luffy_g3/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_OP_LuffyG3[] = INCGFX_U16("graphics/pokemon/onepiece/luffy_g3/shiny.pal", ".gbapal");
+    const u8 gMonIcon_OP_LuffyG3[] = INCGFX_U8("graphics/pokemon/onepiece/luffy_g3/icon.png", ".4bpp.rlfast");
+    const u32 gMonFrontPic_OP_LuffyG4[] = INCGFX_U32("graphics/pokemon/onepiece/luffy_g4/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_OP_LuffyG4[] = INCGFX_U16("graphics/pokemon/onepiece/luffy_g4/normal.pal", ".gbapal");
+    const u32 gMonBackPic_OP_LuffyG4[] = INCGFX_U32("graphics/pokemon/onepiece/luffy_g4/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_OP_LuffyG4[] = INCGFX_U16("graphics/pokemon/onepiece/luffy_g4/shiny.pal", ".gbapal");
+    const u8 gMonIcon_OP_LuffyG4[] = INCGFX_U8("graphics/pokemon/onepiece/luffy_g4/icon.png", ".4bpp.rlfast");
+    const u32 gMonFrontPic_OP_LuffyG5[] = INCGFX_U32("graphics/pokemon/onepiece/luffy_g5/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_OP_LuffyG5[] = INCGFX_U16("graphics/pokemon/onepiece/luffy_g5/normal.pal", ".gbapal");
+    const u32 gMonBackPic_OP_LuffyG5[] = INCGFX_U32("graphics/pokemon/onepiece/luffy_g5/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_OP_LuffyG5[] = INCGFX_U16("graphics/pokemon/onepiece/luffy_g5/shiny.pal", ".gbapal");
+    const u8 gMonIcon_OP_LuffyG5[] = INCGFX_U8("graphics/pokemon/onepiece/luffy_g5/icon.png", ".4bpp.rlfast");
 
     // Escena de la Fruta Goma Goma (op_tools/sprites/fruta_goma.py)
     const u32 gMonFrontPic_OP_NavajaEscena[] = INCGFX_U32("graphics/pokemon/onepiece/navaja_escena/front.png", ".4bpp.smol");

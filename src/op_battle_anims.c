@@ -47,6 +47,27 @@ const u32 gBattleAnimSpriteGfx_OP_Botella[] = INCGFX_U32("graphics/battle_anims/
 const u16 gBattleAnimSpritePal_OP_Botella[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/botella.pal", ".gbapal");
 const u32 gBattleAnimSpriteGfx_OP_Periodico[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/periodico.png", ".4bpp.smol");
 const u16 gBattleAnimSpritePal_OP_Periodico[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/periodico.pal", ".gbapal");
+// efectos de las técnicas de Luffy (dibujos del usuario)
+const u32 gBattleAnimSpriteGfx_OP_Fuego[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/fuego.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_Fuego[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/fuego.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_Estrella[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/estrella.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_Estrella[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/estrella.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_Humo[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/humo.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_Humo[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/humo.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_Torbellino[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/torbellino.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_Torbellino[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/torbellino.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_Rocas[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/rocas.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_Rocas[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/rocas.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_Estela[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/estela.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_Estela[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/estela.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_Aura[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/aura.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_Aura[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/aura.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_Haki[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/haki.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_Haki[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/haki.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_Nube[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/nube.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_Nube[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/nube.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_Gigante[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/gigante.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_Gigante[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/gigante.pal", ".gbapal");
 
 // ---------------------------------------------------------------- estado compartido
 struct PuntaGoma
@@ -101,6 +122,16 @@ PLANTILLA(gOPSacoSpriteTemplate, ANIM_TAG_OP_SACO, 32x32, OP_AnimLineal);
 PLANTILLA(gOPInsigniaSpriteTemplate, ANIM_TAG_OP_INSIGNIA, 16x16, OP_AnimLineal);
 PLANTILLA(gOPBotellaSpriteTemplate, ANIM_TAG_OP_BOTELLA, 32x32, OP_AnimLineal);
 PLANTILLA(gOPPeriodicoSpriteTemplate, ANIM_TAG_OP_PERIODICO, 32x32, OP_AnimLineal);
+PLANTILLA(gOPFuegoSpriteTemplate, ANIM_TAG_OP_FUEGO, 32x16, OP_AnimLineal);
+PLANTILLA(gOPEstrellaSpriteTemplate, ANIM_TAG_OP_ESTRELLA, 32x32, OP_AnimLineal);
+PLANTILLA(gOPHumoSpriteTemplate, ANIM_TAG_OP_HUMO, 32x32, OP_AnimLineal);
+PLANTILLA(gOPTorbellinoSpriteTemplate, ANIM_TAG_OP_TORBELLINO, 32x32, OP_AnimLineal);
+PLANTILLA(gOPRocasSpriteTemplate, ANIM_TAG_OP_ROCAS, 32x32, OP_AnimLineal);
+PLANTILLA(gOPEstelaSpriteTemplate, ANIM_TAG_OP_ESTELA, 64x32, OP_AnimLineal);
+PLANTILLA(gOPAuraSpriteTemplate, ANIM_TAG_OP_AURA, 32x32, OP_AnimLineal);
+PLANTILLA(gOPHakiSpriteTemplate, ANIM_TAG_OP_HAKI, 64x64, OP_AnimLineal);
+PLANTILLA(gOPNubeSpriteTemplate, ANIM_TAG_OP_NUBE, 64x64, OP_AnimLineal);
+PLANTILLA(gOPGiganteSpriteTemplate, ANIM_TAG_OP_GIGANTE, 64x32, OP_AnimLineal);
 
 const struct SpriteTemplate gOPMandibulaAbajoSpriteTemplate =
 {

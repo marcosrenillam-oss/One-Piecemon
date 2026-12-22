@@ -29,6 +29,9 @@ VillaFoosha_BarMakino_EventScript_ShowMakino::
 	return
 
 VillaFoosha_BarMakino_OnFrame:
+#if OP_VITRINA
+	map_script_2 VAR_OP_PROLOGO, 0, OP_Vitrina_EventScript
+#endif
 	map_script_2 VAR_OP_PROLOGO, 0, VillaFoosha_BarMakino_EventScript_Prologo
 	.2byte 0
 

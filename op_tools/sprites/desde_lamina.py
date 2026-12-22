@@ -129,6 +129,27 @@ def paleta_comun(imgs, n=15):
     return cols
 
 
+def paleta_croma(imgs, n=15, vueltas=20, croma=2.2):
+    """Como paleta_comun, pero afinada con k-medias en un espacio que pesa más el
+    color que el brillo: no se pierden tonos que ocupan poco (el pantalón azul)."""
+    px = np.concatenate([np.array(i)[np.array(i)[..., 3] > 0][:, :3] for i in imgs]).astype(float)
+
+    def esp(x):
+        y = x.mean(-1, keepdims=True)
+        return np.concatenate([y, (x - y) * croma], -1)
+    c = np.array(paleta_comun(imgs, n)).astype(float)
+    P = esp(px)
+    for _ in range(vueltas):
+        l = ((P[:, None] - esp(c)[None]) ** 2).sum(2).argmin(1)
+        for k in range(n):
+            if (l == k).any():
+                c[k] = px[l == k].mean(0)
+    cols = sorted({(int(r) & 0xF8, int(g) & 0xF8, int(b) & 0xF8) for r, g, b in c}, key=sum)
+    while len(cols) < n:
+        cols.append((0, 0, 0))
+    return cols
+
+
 def indexar(rgba, paleta):
     """Índices 1..15 al color más cercano; 0 donde es transparente."""
     a = np.array(rgba).astype(int)

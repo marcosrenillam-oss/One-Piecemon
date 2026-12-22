@@ -20,6 +20,17 @@ OP_PIEZA(Saco)
 OP_PIEZA(Insignia)
 OP_PIEZA(Botella)
 OP_PIEZA(Periodico)
+// efectos de las técnicas de Luffy (dibujos del usuario)
+OP_PIEZA(Fuego)
+OP_PIEZA(Estrella)
+OP_PIEZA(Humo)
+OP_PIEZA(Torbellino)
+OP_PIEZA(Rocas)
+OP_PIEZA(Estela)
+OP_PIEZA(Aura)
+OP_PIEZA(Haki)
+OP_PIEZA(Nube)
+OP_PIEZA(Gigante)
 
 #undef OP_PIEZA
 
