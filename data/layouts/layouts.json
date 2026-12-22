@@ -9400,6 +9400,50 @@
       "border_filepath": "data/layouts/MarEste/border.bin",
       "blockdata_filepath": "data/layouts/MarEste/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MAR_ALVIDA",
+      "name": "MarAlvida_Layout",
+      "width": 64,
+      "height": 36,
+      "primary_tileset": "gTileset_GeneralFoosha",
+      "secondary_tileset": "gTileset_MarAlvida",
+      "border_filepath": "data/layouts/MarAlvida/border.bin",
+      "blockdata_filepath": "data/layouts/MarAlvida/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ISLA_ALVIDA",
+      "name": "IslaAlvida_Layout",
+      "width": 44,
+      "height": 26,
+      "primary_tileset": "gTileset_GeneralFoosha",
+      "secondary_tileset": "gTileset_IslaAlvida",
+      "border_filepath": "data/layouts/IslaAlvida/border.bin",
+      "blockdata_filepath": "data/layouts/IslaAlvida/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SHELLS_TOWN",
+      "name": "ShellsTown_Layout",
+      "width": 44,
+      "height": 46,
+      "primary_tileset": "gTileset_GeneralFoosha",
+      "secondary_tileset": "gTileset_ShellsTown",
+      "border_filepath": "data/layouts/ShellsTown/border.bin",
+      "blockdata_filepath": "data/layouts/ShellsTown/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SHELLS_TOWN_RESTAURANTE",
+      "name": "ShellsTown_Restaurante_Layout",
+      "width": 15,
+      "height": 11,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_ShellsRestaurante",
+      "border_filepath": "data/layouts/ShellsTown_Restaurante/border.bin",
+      "blockdata_filepath": "data/layouts/ShellsTown_Restaurante/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

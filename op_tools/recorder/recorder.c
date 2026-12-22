@@ -113,6 +113,40 @@ int main(int argc, char** argv) {
 		else if (!strcmp(cmd, "mash")) { uint32_t k = parseKeys(arg1); for (int j = 0; j < n; ++j) { for (int i = 0; i < 6; ++i) frame(k); for (int i = 0; i < 10; ++i) frame(0); } total += 16 * n; }
 		else if (!strcmp(cmd, "shot")) shot(arg1);
 		else if (!strcmp(cmd, "rec")) recording = strcmp(arg1, "off") != 0;   /* rec off / rec on: tramos sin grabar */
+		else if (!strcmp(cmd, "grid")) {   /* grid X Y: valor del mapa (gBackupMapLayout) en la casilla X,Y del mapa actual */
+			int x = atoi(arg1), y = n;
+			uint32_t w = core->busRead32(core, 0x03002380), map = core->busRead32(core, 0x03002380 + 8);
+			fprintf(stderr, "grid %d,%d = 0x%04x (ancho %d)\n", x, y, core->busRead16(core, map + 2 * ((y + 7) * w + x + 7)), w);
+		}
+		else if (!strcmp(cmd, "oam")) {   /* oam: lista los sprites visibles */
+			for (int i = 0; i < 128; ++i) {
+				uint16_t a0 = core->busRead16(core, 0x07000000 + i * 8), a1 = core->busRead16(core, 0x07000002 + i * 8), a2 = core->busRead16(core, 0x07000004 + i * 8);
+				if ((a0 & 0x300) == 0x200) continue;
+				fprintf(stderr, "oam %d: x=%d y=%d shape=%d size=%d tile=%d pal=%d prio=%d\n", i, a1 & 0x1FF, a0 & 0xFF, a0 >> 14, a1 >> 14, a2 & 0x3FF, a2 >> 12, (a2 >> 10) & 3);
+			}
+		}
+		else if (!strcmp(cmd, "pos")) {   /* pos: escribe dónde está el jugador (grupo, mapa, x, y) */
+			uint32_t sb1 = core->busRead32(core, 0x03005044);   /* gSaveBlock1Ptr */
+			fprintf(stderr, "pos %s: mapa %d.%d x=%d y=%d\n", arg1, (int8_t) core->busRead8(core, sb1 + 4), (int8_t) core->busRead8(core, sb1 + 5),
+			        (int16_t) core->busRead16(core, sb1), (int16_t) core->busRead16(core, sb1 + 2));
+		}
+		else if (!strcmp(cmd, "savestate")) {   /* savestate FICHERO: guarda el estado (para no repetir el prólogo) */
+			size_t sz = core->stateSize(core);
+			void* st = malloc(sz);
+			core->saveState(core, st);
+			FILE* f = fopen(arg1, "wb");
+			if (f) { fwrite(st, 1, sz, f); fclose(f); }
+			free(st);
+		}
+		else if (!strcmp(cmd, "loadstate")) {   /* loadstate FICHERO: sigue desde un estado guardado */
+			size_t sz = core->stateSize(core);
+			void* st = malloc(sz);
+			FILE* f = fopen(arg1, "rb");
+			if (f && fread(st, 1, sz, f) == sz) core->loadState(core, st);
+			else fprintf(stderr, "loadstate %s failed\n", arg1);
+			if (f) fclose(f);
+			free(st);
+		}
 		else fprintf(stderr, "unknown command %s\n", cmd);
 	}
 	fprintf(stderr, "recorded %ld frames (%ux%u)\n", total, W, H);

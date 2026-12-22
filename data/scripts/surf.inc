@@ -22,3 +22,17 @@ EventScript_CurrentTooFast::
 EventScript_CurrentTooFastEndMsg::
 	releaseall
 	end
+
+@ ONE PIECE: zarpar en la balsa desde cualquier orilla (navegar sustituye a Surf)
+OP_EventScript_Zarpar::
+	lockall
+	msgbox OP_Text_Zarpar, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EventScript_ReleaseUseSurf
+	closemessage
+	special OP_ZarparBalsa
+	releaseall
+	end
+
+OP_Text_Zarpar:
+	.string "El mar está en calma.\n"
+	.string "¿Zarpar en la balsa de LUFFY?$"

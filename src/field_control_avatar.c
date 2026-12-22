@@ -44,6 +44,7 @@
 #include "constants/metatile_behaviors.h"
 #include "constants/songs.h"
 #include "constants/trainer_hill.h"
+#include "config/op_vitrina.h"
 
 static EWRAM_DATA u8 sWildEncounterImmunitySteps = 0;
 static EWRAM_DATA u16 sPrevMetatileBehavior = 0;
@@ -644,6 +645,9 @@ static const u8 *GetInteractedWaterScript(struct MapPosition *unused1, u8 metati
      && CheckFollowerNPCFlag(FOLLOWER_NPC_FLAG_CAN_SURF)
      )
         return EventScript_UseSurf;
+    // ONE PIECE: navegar sustituye a Surf: después del prólogo, LUFFY zarpa en su balsa desde cualquier orilla
+    if (VarGet(VAR_OP_PROLOGO) >= 5 && IsPlayerFacingSurfableFishableWater() == TRUE)
+        return OP_EventScript_Zarpar;
 
     if (MetatileBehavior_IsWaterfall(metatileBehavior) == TRUE
      && CheckFollowerNPCFlag(FOLLOWER_NPC_FLAG_CAN_WATERFALL)
@@ -895,6 +899,8 @@ void RestartWildEncounterImmunitySteps(void)
 static bool32 ShouldDisableRandomEncounters(void)
 {
     if (FlagGet(WE_FLAG_NO_ENCOUNTER))
+        return TRUE;
+    if (OP_GRABAR_SIN_SALVAJES) // solo para grabar los vídeos de los mapas
         return TRUE;
 
     if (!WE_VANILLA_RANDOM && WE_OW_ENCOUNTERS)

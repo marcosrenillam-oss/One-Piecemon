@@ -85,10 +85,9 @@ MAPS["VillaFoosha"] = m
 m = header("MAP_MAR_ESTE", "MarEste", "LAYOUT_MAR_ESTE", "MUS_SAILING",
            "MAP_TYPE_OCEAN_ROUTE", "WEATHER_SUNNY", True)
 m["region_map_section"] = "MAPSEC_MAR_DEL_ESTE"
-m["connections"] = [{"map": "MAP_VILLA_FOOSHA", "offset": 12, "direction": "up"}]
-# la corriente del East Blue (columnas 56-63) empuja hacia atrás: aviso al llegar
-m["coord_events"] = [{"type": "trigger", "x": 55, "y": y, "elevation": 1, "var": "VAR_TEMP_1",
-                      "var_value": "0", "script": "MarEste_EventScript_CorrienteFuerte"} for y in range(40)]
+m["connections"] = [{"map": "MAP_VILLA_FOOSHA", "offset": 12, "direction": "up"},
+                    # Fase 2: al este, el tramo de Alvida (op_tools/maps/fase2_maps.py)
+                    {"map": "MAP_MAR_ALVIDA", "offset": 0, "direction": "right"}]
 MAPS["MarEste"] = m
 
 # ---------------- Bar de Makino ----------------
@@ -146,7 +145,8 @@ def main():
     if GROUP not in g["group_order"]:
         g["group_order"].append(GROUP)
     # los mapas nuevos van al final para no cambiar los números de los que ya existían
-    g[GROUP] = [n for n in MAPS if n != "MarEste"] + ["MarEste"]
+    # (los de la Fase 2 y siguientes, que registra otro script, se quedan detrás)
+    g[GROUP] = [n for n in MAPS if n != "MarEste"] + ["MarEste"] + [n for n in g.get(GROUP, []) if n not in MAPS]
     json.dump(g, open(p, "w"), indent=2)
     # layouts
     p = os.path.join(R, "data/layouts/layouts.json")

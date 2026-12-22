@@ -1,0 +1,37 @@
+{
+  "id": "MAP_MAR_ALVIDA",
+  "name": "MarAlvida",
+  "layout": "LAYOUT_MAR_ALVIDA",
+  "music": "MUS_SAILING",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_MAR_DEL_ESTE",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_OCEAN_ROUTE",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_MAR_ESTE",
+      "offset": 0,
+      "direction": "left"
+    },
+    {
+      "map": "MAP_SHELLS_TOWN",
+      "offset": 18,
+      "direction": "up"
+    },
+    {
+      "map": "MAP_ISLA_ALVIDA",
+      "offset": 2,
+      "direction": "down"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": []
+}

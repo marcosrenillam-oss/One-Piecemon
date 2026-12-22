@@ -3413,6 +3413,21 @@ static void SurfFieldEffect_JumpOnSurfBlob(struct Task *task)
     }
 }
 
+// ONE PIECE: subirse a la balsa desde la orilla (A mirando al agua, después del prólogo).
+// Es el Surf de siempre, pero sin la pose ni el Pokémon: LUFFY salta directamente a su balsa.
+void OP_ZarparBalsa(void)
+{
+    u8 taskId = CreateTask(Task_SurfFieldEffect, 0xff);
+    struct Task *task = &gTasks[taskId];
+
+    task->tMonId = 0;
+    SurfFieldEffect_Init(task);
+    task->tState = 3; // SurfFieldEffect_JumpOnSurfBlob
+    FieldEffectActiveListAdd(FLDEFF_USE_SURF);
+    Overworld_ClearSavedMusic();
+    Overworld_ChangeMusicTo(MUS_SAILING);
+}
+
 static void SurfFieldEffect_End(struct Task *task)
 {
     struct ObjectEvent *objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];

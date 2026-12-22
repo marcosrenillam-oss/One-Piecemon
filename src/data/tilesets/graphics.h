@@ -44,6 +44,102 @@ const u16 gTilesetPalettes_SecretBaseRedCave[][16] =
 
 #if !IS_FRLG
 
+// ONE PIECE tileset ShellsRestaurante
+const u32 gTilesetTiles_ShellsRestaurante[] = INCGFX_U32("data/tilesets/secondary/shells_restaurante/tiles.png", ".4bpp.fastSmol", "-num_tiles 96 -Wnum_tiles");
+
+const u16 gTilesetPalettes_ShellsRestaurante[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/shells_restaurante/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shells_restaurante/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shells_restaurante/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shells_restaurante/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shells_restaurante/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shells_restaurante/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shells_restaurante/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shells_restaurante/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shells_restaurante/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shells_restaurante/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shells_restaurante/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shells_restaurante/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shells_restaurante/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shells_restaurante/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shells_restaurante/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shells_restaurante/palettes/15.pal", ".gbapal"),
+};
+// ONE PIECE tileset ShellsRestaurante END
+
+// ONE PIECE tileset MarAlvida
+const u32 gTilesetTiles_MarAlvida[] = INCGFX_U32("data/tilesets/secondary/mar_alvida/tiles.png", ".4bpp.fastSmol", "-num_tiles 7 -Wnum_tiles");
+
+const u16 gTilesetPalettes_MarAlvida[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/mar_alvida/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_alvida/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_alvida/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_alvida/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_alvida/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_alvida/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_alvida/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_alvida/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_alvida/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_alvida/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_alvida/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_alvida/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_alvida/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_alvida/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_alvida/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_alvida/palettes/15.pal", ".gbapal"),
+};
+// ONE PIECE tileset MarAlvida END
+
+// ONE PIECE tileset IslaAlvida
+const u32 gTilesetTiles_IslaAlvida[] = INCGFX_U32("data/tilesets/secondary/isla_alvida/tiles.png", ".4bpp.fastSmol", "-num_tiles 10 -Wnum_tiles");
+
+const u16 gTilesetPalettes_IslaAlvida[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/isla_alvida/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/isla_alvida/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/isla_alvida/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/isla_alvida/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/isla_alvida/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/isla_alvida/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/isla_alvida/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/isla_alvida/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/isla_alvida/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/isla_alvida/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/isla_alvida/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/isla_alvida/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/isla_alvida/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/isla_alvida/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/isla_alvida/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/isla_alvida/palettes/15.pal", ".gbapal"),
+};
+// ONE PIECE tileset IslaAlvida END
+
+// ONE PIECE tileset ShellsTown
+const u32 gTilesetTiles_ShellsTown[] = INCGFX_U32("data/tilesets/secondary/shells_town/tiles.png", ".4bpp.fastSmol", "-num_tiles 165 -Wnum_tiles");
+
+const u16 gTilesetPalettes_ShellsTown[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/shells_town/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shells_town/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shells_town/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shells_town/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shells_town/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shells_town/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shells_town/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shells_town/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shells_town/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shells_town/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shells_town/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shells_town/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shells_town/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shells_town/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shells_town/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shells_town/palettes/15.pal", ".gbapal"),
+};
+// ONE PIECE tileset ShellsTown END
+
 // ONE PIECE tileset MarEste
 const u32 gTilesetTiles_MarEste[] = INCGFX_U32("data/tilesets/secondary/mar_este/tiles.png", ".4bpp.fastSmol", "-num_tiles 7 -Wnum_tiles");
 

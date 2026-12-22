@@ -9,6 +9,10 @@ extern const struct Tileset *const gTilesetPointer_SecretBase;
 extern const struct Tileset *const gTilesetPointer_SecretBaseRedCave;
 
 extern const struct Tileset gTileset_Building;
+extern const struct Tileset gTileset_ShellsRestaurante; // ONE PIECE tileset ShellsRestaurante
+extern const struct Tileset gTileset_MarAlvida; // ONE PIECE tileset MarAlvida
+extern const struct Tileset gTileset_IslaAlvida; // ONE PIECE tileset IslaAlvida
+extern const struct Tileset gTileset_ShellsTown; // ONE PIECE tileset ShellsTown
 extern const struct Tileset gTileset_MarEste; // ONE PIECE tileset MarEste
 extern const struct Tileset gTileset_FooshaBar; // ONE PIECE tileset FooshaBar
 extern const struct Tileset gTileset_Foosha; // ONE PIECE tileset Foosha

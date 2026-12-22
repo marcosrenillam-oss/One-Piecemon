@@ -36680,6 +36680,40 @@
               }
             ]
           }
+        },
+        {
+          "map": "MAP_MAR_ALVIDA",
+          "base_label": "gMarAlvida",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 6,
+                "max_level": 8,
+                "species": "SPECIES_SPEAROW"
+              },
+              {
+                "min_level": 7,
+                "max_level": 8,
+                "species": "SPECIES_DROWZEE"
+              },
+              {
+                "min_level": 7,
+                "max_level": 9,
+                "species": "SPECIES_SPEAROW"
+              },
+              {
+                "min_level": 7,
+                "max_level": 9,
+                "species": "SPECIES_MACHOP"
+              },
+              {
+                "min_level": 8,
+                "max_level": 9,
+                "species": "SPECIES_DROWZEE"
+              }
+            ]
+          }
         }
       ]
     },

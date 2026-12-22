@@ -30,6 +30,54 @@ const struct Tileset *const gTilesetPointer_SecretBaseRedCave = &gTileset_Secret
 
 #if !IS_FRLG
 
+// ONE PIECE tileset ShellsRestaurante
+const struct Tileset gTileset_ShellsRestaurante =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ShellsRestaurante,
+    .palettes = gTilesetPalettes_ShellsRestaurante,
+    .metatiles = gMetatiles_ShellsRestaurante,
+    .metatileAttributes = gMetatileAttributes_ShellsRestaurante,
+    .callback = NULL,
+};
+
+// ONE PIECE tileset MarAlvida
+const struct Tileset gTileset_MarAlvida =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MarAlvida,
+    .palettes = gTilesetPalettes_MarAlvida,
+    .metatiles = gMetatiles_MarAlvida,
+    .metatileAttributes = gMetatileAttributes_MarAlvida,
+    .callback = NULL,
+};
+
+// ONE PIECE tileset IslaAlvida
+const struct Tileset gTileset_IslaAlvida =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_IslaAlvida,
+    .palettes = gTilesetPalettes_IslaAlvida,
+    .metatiles = gMetatiles_IslaAlvida,
+    .metatileAttributes = gMetatileAttributes_IslaAlvida,
+    .callback = NULL,
+};
+
+// ONE PIECE tileset ShellsTown
+const struct Tileset gTileset_ShellsTown =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ShellsTown,
+    .palettes = gTilesetPalettes_ShellsTown,
+    .metatiles = gMetatiles_ShellsTown,
+    .metatileAttributes = gMetatileAttributes_ShellsTown,
+    .callback = NULL,
+};
+
 // ONE PIECE tileset MarEste
 const struct Tileset gTileset_MarEste =
 {

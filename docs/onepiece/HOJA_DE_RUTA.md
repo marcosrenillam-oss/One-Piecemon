@@ -280,11 +280,37 @@ Pendiente: una pantalla propia para las transformaciones (Gears) cuando lleguen.
 - El barco cambia con la historia: balsa → bote de Coby → Going Merry → Thousand Sunny
 - El acceso al mar se abre por tramos según avanza la historia
 
-## Fase 2: Shells Town
+## Fase 2: Isla de Alvida y Shells Town (mapas) ✅
 
-- Isla de Alvida (Coby) y Shells Town (base marine, Zoro atado, Helmeppo, Capitán Morgan)
-- Primer reclutamiento: Zoro
-- Navegación por mar entre islas
+Los mapas de la Fase 2, todavía sin personajes nuevos (Coby, Alvida, Zoro, Helmeppo, Morgan y los
+marines llegarán con los dibujos del usuario).
+
+- **Mar de Alvida** (64x36): la corriente del Mar del Este que antes cortaba el paso ahora lleva
+  al este. Corrientes hacia el puerto de Shells Town (arriba) y hacia la Isla de Alvida (abajo),
+  rocas y remolinos. Enemigos del mar 3 niveles más fuertes que en el Mar del Este.
+- **Isla de Alvida** (44x26): isla de arena con un bosque en el centro, cartel de "prohibido el
+  paso", el bote a medio construir de Coby escondido en un claro y el muelle de la cala del este,
+  donde fondeará el barco de Alvida.
+- **Shells Town** (44x46): base de la Marina en lo alto de la meseta (cartel MARINE y gaviotas),
+  el patio de Zoro con su poste, el cuartel cerrado, el pueblo con el restaurante FOOD FOOD y el
+  puerto con su muelle y veleros.
+- **Interiores**: vestíbulo de la base y despacho de Morgan (con los planos de su estatua),
+  restaurante FOOD FOOD (nuevo, con el cartel) y tres casas.
+- **Zarpar desde cualquier orilla**: después del prólogo, A mirando al agua → "¿Zarpar en la
+  balsa de LUFFY?" y LUFFY salta a su balsa (navegar sustituye a Surf). Se atraca en las playas
+  y en la punta de los muelles.
+- Arreglo del motor: al cruzar a un mapa con otro tileset secundario se redibuja la pantalla
+  (antes se veían cuadros grises en lo que ya estaba a la vista). Aun así, junto a los bordes de
+  conexión solo hay metatiles del tileset primario (por eso Shells Town tiene 6 filas de mar).
+- Herramientas: `op_tools/maps/build_mar_alvida.py`, `build_alvida.py`, `build_shells.py`,
+  `build_shells_interiores.py`, `arte_shells.py` y `fase2_maps.py` (registro de mapas). El
+  grabador acepta `savestate`/`loadstate`, `pos`, `grid` y `oam`, y `OP_GRABAR_SIN_SALVAJES`
+  quita los enemigos salvajes solo para grabar.
+- Lámina: [`sprites/fase2_mapas.png`](sprites/fase2_mapas.png) y
+  [`sprites/fase2_en_juego.png`](sprites/fase2_en_juego.png); vídeo solo de lo nuevo:
+  [`videos/fase2_shells_alvida.mp4`](videos/fase2_shells_alvida.mp4).
+- Pendiente de la Fase 2: personajes (Coby, Alvida y su banda, Zoro, Helmeppo, Morgan, Rika,
+  marines), la historia (Coby se une, Zoro se recluta) y el bote de Coby como nuevo barco.
 
 ## Fases siguientes (East Blue)
 

@@ -880,6 +880,8 @@ bool8 SetDiveWarpDive(u16 x, u16 y)
 
 void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
 {
+    const struct Tileset *prevSecondaryTileset = gMapHeader.mapLayout->secondaryTileset;
+
     SetWarpDestination(mapGroup, mapNum, WARP_ID_NONE, -1, -1);
 
     // Dont transition map music between BF Outside West/East
@@ -910,6 +912,10 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     InitMap();
     CopySecondaryTilesetToVramUsingHeap(gMapHeader.mapLayout);
     LoadSecondaryTilesetPalette(gMapHeader.mapLayout, TRUE); // skip copying to Faded, gamma shift will take care of it
+    // ONE PIECE: lo que ya se veía del mapa nuevo se dibujó con los metatiles del anterior; si los
+    // tilesets secundarios no coinciden (Mar de Alvida -> Shells Town), se redibuja la pantalla entera
+    if (prevSecondaryTileset != gMapHeader.mapLayout->secondaryTileset)
+        DrawWholeMapView();
 
     ApplyWeatherColorMapToPals(GetNumPalsInPrimary(gMapHeader.mapLayout), NUM_PALS_TOTAL - GetNumPalsInPrimary(gMapHeader.mapLayout)); // palettes [6,12]
 

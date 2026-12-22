@@ -19,6 +19,7 @@ gSpecials::
 .endif
 	def_special HealPlayerParty
 	def_special OP_SetPlayerMale
+	def_special OP_ZarparBalsa
 	def_special OP_SetPlayerFemale
 	def_special OP_VitrinaEquipo
 	def_special OP_VitrinaRival

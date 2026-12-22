@@ -19,6 +19,9 @@
 // 5 MONSTER, 6 SEÑOR DE LA COSTA y 7 HIGUMA: sus formas y sus 21 técnicas (empiezan a media vida para que se vean las curas), y al final suben del
 // Nv. 49 al 50 y cambian de forma. Con OP_VITRINA_PASEO pasean ellos.
 #define OP_VITRINA_TRIPULACION 0
+// Con 1 no salen enemigos salvajes al andar ni al navegar: solo para grabar los vídeos de
+// los mapas sin que una gaviota corte el paseo. En el juego normal tiene que estar a 0.
+#define OP_GRABAR_SIN_SALVAJES 0
 // la vitrina la protagoniza un NPC (anda con su andar de NPC, sin las zapatillas de Brendan)
 #define OP_VITRINA_NPC (OP_VITRINA_SHANKS || OP_VITRINA_TRIPULACION)
 

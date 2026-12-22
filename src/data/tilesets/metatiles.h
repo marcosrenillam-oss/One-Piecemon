@@ -6,6 +6,22 @@ const u16 gMetatileAttributes_SecretBaseSecondary[] = INCBIN_U16("data/tilesets/
 
 #if !IS_FRLG
 
+// ONE PIECE tileset ShellsRestaurante
+const u16 gMetatiles_ShellsRestaurante[] = INCBIN_U16("data/tilesets/secondary/shells_restaurante/metatiles.bin");
+const u16 gMetatileAttributes_ShellsRestaurante[] = INCBIN_U16("data/tilesets/secondary/shells_restaurante/metatile_attributes.bin");
+
+// ONE PIECE tileset MarAlvida
+const u16 gMetatiles_MarAlvida[] = INCBIN_U16("data/tilesets/secondary/mar_alvida/metatiles.bin");
+const u16 gMetatileAttributes_MarAlvida[] = INCBIN_U16("data/tilesets/secondary/mar_alvida/metatile_attributes.bin");
+
+// ONE PIECE tileset IslaAlvida
+const u16 gMetatiles_IslaAlvida[] = INCBIN_U16("data/tilesets/secondary/isla_alvida/metatiles.bin");
+const u16 gMetatileAttributes_IslaAlvida[] = INCBIN_U16("data/tilesets/secondary/isla_alvida/metatile_attributes.bin");
+
+// ONE PIECE tileset ShellsTown
+const u16 gMetatiles_ShellsTown[] = INCBIN_U16("data/tilesets/secondary/shells_town/metatiles.bin");
+const u16 gMetatileAttributes_ShellsTown[] = INCBIN_U16("data/tilesets/secondary/shells_town/metatile_attributes.bin");
+
 // ONE PIECE tileset MarEste
 const u16 gMetatiles_MarEste[] = INCBIN_U16("data/tilesets/secondary/mar_este/metatiles.bin");
 const u16 gMetatileAttributes_MarEste[] = INCBIN_U16("data/tilesets/secondary/mar_este/metatile_attributes.bin");

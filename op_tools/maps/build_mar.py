@@ -7,8 +7,8 @@ roca por el camino:
 
   - Un remolino de corrientes (este -> sur -> oeste -> norte) alrededor de los
     Islotes de las Gaviotas, en el centro.
-  - Al este, la corriente del East Blue empuja hacia atrás: aún no se puede pasar
-    (se abrirá en la Fase 2, con Shells Town).
+  - Al este, la corriente del East Blue lleva la balsa hacia el tramo de Alvida
+    (Isla de Alvida y Shells Town, Fase 2).
 
 Genera el tileset secundario data/tilesets/secondary/mar_este y el layout
 data/layouts/MarEste. Uso: python3 op_tools/maps/build_mar.py [--preview out.png]
@@ -119,8 +119,8 @@ for (p, x, y) in ((ROCA_P, 4, 6), (REMOLINO, 8, 14), (ROCA_G, 3, 22), (REMOLINO,
                   (REMOLINO, 52, 16), (ROCA_P, 50, 26), (REMOLINO, 26, 4), (ROCA_P, 40, 3)):
     pieza(p, x, y)
 
-# --- al este, la corriente del East Blue empuja hacia atrás ---
-fill(56, 0, 8, H, CORR_W)
+# --- al este, la corriente del East Blue lleva hacia la Isla de Alvida y Shells Town ---
+fill(52, 4, 12, 2, CORR_E)
 
 out_tileset = os.path.join(T.ROOT, "data/tilesets/secondary/mar_este")
 
