@@ -34,6 +34,12 @@ static const u32 sLados_LuckyMaximo[] = INCGFX_U32("graphics/pokemon/onepiece/lu
 static const u32 sLados_Benn[] = INCGFX_U32("graphics/pokemon/onepiece/benn/back_lados.png", ".4bpp");
 static const u32 sLados_BennHaki[] = INCGFX_U32("graphics/pokemon/onepiece/benn_haki/back_lados.png", ".4bpp");
 static const u32 sLados_BennHakiAv[] = INCGFX_U32("graphics/pokemon/onepiece/benn_haki_av/back_lados.png", ".4bpp");
+static const u32 sLados_Bonk[] = INCGFX_U32("graphics/pokemon/onepiece/bonk/back_lados.png", ".4bpp");
+static const u32 sLados_BonkCombate[] = INCGFX_U32("graphics/pokemon/onepiece/bonk_combate/back_lados.png", ".4bpp");
+static const u32 sLados_BonkMaximo[] = INCGFX_U32("graphics/pokemon/onepiece/bonk_maximo/back_lados.png", ".4bpp");
+static const u32 sLados_Monster[] = INCGFX_U32("graphics/pokemon/onepiece/monster/back_lados.png", ".4bpp");
+static const u32 sLados_MonsterCombate[] = INCGFX_U32("graphics/pokemon/onepiece/monster_combate/back_lados.png", ".4bpp");
+static const u32 sLados_MonsterMaximo[] = INCGFX_U32("graphics/pokemon/onepiece/monster_maximo/back_lados.png", ".4bpp");
 
 static const u8 *DibujoLados(u16 species)
 {
@@ -53,6 +59,12 @@ static const u8 *DibujoLados(u16 species)
     case SPECIES_OP_BENN: return (const u8 *)sLados_Benn;
     case SPECIES_OP_BENN_HAKI: return (const u8 *)sLados_BennHaki;
     case SPECIES_OP_BENN_HAKI_AV: return (const u8 *)sLados_BennHakiAv;
+    case SPECIES_OP_BONK: return (const u8 *)sLados_Bonk;
+    case SPECIES_OP_BONK_COMBATE: return (const u8 *)sLados_BonkCombate;
+    case SPECIES_OP_BONK_MAXIMO: return (const u8 *)sLados_BonkMaximo;
+    case SPECIES_OP_MONSTER: return (const u8 *)sLados_Monster;
+    case SPECIES_OP_MONSTER_COMBATE: return (const u8 *)sLados_MonsterCombate;
+    case SPECIES_OP_MONSTER_MAXIMO: return (const u8 *)sLados_MonsterMaximo;
     default:                  return NULL;
     }
 }

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Efectos de las técnicas de LUCKY ROUX y BENN BECKMAN a partir de los paneles
-"VFX de combate" de las láminas del usuario (op_tools/sprites/referencias/
-lucky_roux_completo.webp y benn_completo.webp, arriba a la izquierda, fondo oscuro).
+"""Efectos de las técnicas de la tripulación de Shanks (LUCKY ROUX, BENN BECKMAN, YASOPP,
+BONK PUNCH y MONSTER) a partir de los paneles de efectos de las láminas del usuario
+(op_tools/sprites/referencias/<nombre>_completo.webp, fondo oscuro).
 
 Genera en graphics/battle_anims/sprites/onepiece/ un png + pal por efecto y los da de alta
 en el juego (se puede volver a ejecutar; reescribe los bloques marcados):
@@ -22,6 +22,9 @@ RAIZ = ES.RAIZ
 REF = os.path.join(RAIZ, "op_tools/sprites/referencias")
 LK = os.path.join(REF, "lucky_roux_completo.webp")
 BN = os.path.join(REF, "benn_completo.webp")
+YA = os.path.join(REF, "yasopp_completo.webp")
+BK = os.path.join(REF, "bonk_completo.webp")
+MO = os.path.join(REF, "monster_completo.webp")
 DEST = ES.DEST
 TRANSP = ES.TRANSP
 
@@ -54,8 +57,40 @@ EFECTOS = {
     "bn_destello":  (BN, (355, 398, 392, 437), 32, 32, True),   # destello / crítico (4)
     "bn_aura":      (BN, (538, 383, 582, 442), 32, 32, True),   # aura de Haki (5)
     "bn_humo":      (BN, (170, 398, 220, 437), 32, 32, True),   # humo tras el disparo (5)
+    # YASOPP ("Secuencia de impacto", "Secuencia de movimiento", "Efectos característicos")
+    "ya_fogonazo":  (YA, (167, 805, 240, 851), 32, 32, True),   # fogonazo (impacto 3)
+    "ya_impacto":   (YA, (247, 804, 326, 851), 32, 32, True),   # impacto de bala (4)
+    "ya_bala":      (YA, (336, 805, 422, 851), 64, 32, True),   # bala de fuego (5)
+    "ya_estela":    (YA, (793, 805, 881, 851), 64, 32, True),   # estela de movimiento (5)
+    "ya_mira":      (YA, (60, 940, 137, 1003), 32, 32, True),   # mira
+    "ya_ojo":       (YA, (198, 938, 318, 1006), 64, 32, True),  # ojo de halcón
+    "ya_foco":      (YA, (372, 940, 462, 1006), 32, 32, True),  # foco / marca
+    "ya_ondas":     (YA, (513, 944, 648, 1004), 64, 32, True),  # ondas (esquiva)
+    "ya_estelar":   (YA, (676, 938, 860, 1005), 64, 32, True),  # tiro estelar
+    # BONK PUNCH ("VFX de impacto", "VFX de movimiento", "Efectos característicos")
+    "bk_impacto":   (BK, (229, 891, 291, 930), 32, 32, True),   # impacto (4)
+    "bk_golpe":     (BK, (367, 891, 451, 930), 64, 32, True),   # impacto grande (6)
+    "bk_estela":    (BK, (360, 979, 445, 1005), 64, 32, True),  # estela de movimiento (5)
+    "bk_ondas":     (BK, (492, 892, 606, 940), 64, 32, True),   # ondas del puño
+    "bk_polvo":     (BK, (611, 890, 714, 940), 64, 32, True),   # polvo y rocas
+    "bk_escombros": (BK, (721, 890, 819, 940), 64, 32, True),   # escombros
+    "bk_roca":      (BK, (488, 950, 582, 1010), 32, 32, True),  # roca
+    "bk_estallido": (BK, (583, 950, 700, 1010), 64, 32, True),  # estallido del suelo
+    "bk_rojo":      (BK, (712, 950, 827, 1008), 64, 32, True),  # estallido rojo
+    # MONSTER ("VFX de impacto", "VFX de movimiento", "Efectos característicos")
+    "mo_chispa":    (MO, (885, 604, 957, 659), 32, 32, True),   # impacto (2)
+    "mo_impacto":   (MO, (985, 602, 1068, 659), 32, 32, True),  # impacto (3)
+    "mo_golpe":     (MO, (1092, 602, 1189, 659), 64, 32, True), # impacto grande (4)
+    "mo_estela":    (MO, (893, 717, 995, 757), 64, 32, True),   # estela de movimiento
+    "mo_tajo":      (MO, (1111, 708, 1186, 762), 32, 32, True), # arco del salto / zarpazo
+    "mo_huella":    (MO, (797, 821, 875, 878), 32, 32, True),   # huella
+    "mo_espiral":   (MO, (897, 823, 970, 878), 32, 32, True),   # mareo
+    "mo_nube":      (MO, (989, 823, 1077, 878), 32, 32, True),  # nube de polvo
+    "mo_salto":     (MO, (1093, 830, 1196, 877), 64, 32, True), # saltos
 }
 CONTORNO = {"lk_onda": (56, 64, 104), "lk_carga": (56, 64, 104), "bn_viento": (56, 64, 104),
+            "ya_estela": (56, 64, 104), "ya_ondas": (56, 64, 104), "bk_estela": (56, 64, 104),
+            "mo_estela": (56, 64, 104), "mo_tajo": (56, 64, 104),
             "lk_humo": (72, 72, 88), "bn_humo": (72, 72, 88)}
 
 
@@ -124,8 +159,7 @@ def registrar(hechos):
 
 
 def main():
-    laminas = {LK: np.array(Image.open(LK).convert("RGB")).astype(int),
-               BN: np.array(Image.open(BN).convert("RGB")).astype(int)}
+    laminas = {lam: np.array(Image.open(lam).convert("RGB")).astype(int) for lam in (LK, BN, YA, BK, MO)}
     os.makedirs(DEST, exist_ok=True)
     hechas = []
     for nombre, (lam, caja, w, h, oscuro) in EFECTOS.items():
@@ -137,9 +171,9 @@ def main():
         L.jasc(os.path.join(DEST, nombre + ".pal"), [TRANSP] + pal)
         hechas.append(im)
     registrar(list(EFECTOS))
-    print("efectos de Lucky y Benn:", len(EFECTOS))
+    print("efectos de la tripulación:", len(EFECTOS))
     if "--preview" in sys.argv:
-        c = Image.new("RGB", (9 * 136, 3 * 72), (150, 190, 230))
+        c = Image.new("RGB", (9 * 136, 7 * 72), (150, 190, 230))
         for i, im in enumerate(hechas):
             g = im.resize((im.width * 2, im.height * 2), 0)
             c.paste(g, ((i % 9) * 136, (i // 9) * 72), g)

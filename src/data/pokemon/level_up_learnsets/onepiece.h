@@ -149,3 +149,81 @@ static const struct LevelUpMove sOP_BennLevelUpLearnset[] = {
     LEVEL_UP_MOVE(100, MOVE_STRANGE_STEAM),         // Dominio del Haki
     LEVEL_UP_END
 };
+
+// ONE PIECE: YASOPP (op_tools/combate/tripulacion_tecnicas.py)
+static const struct LevelUpMove sOP_YasoppLevelUpLearnset[] = {
+    LEVEL_UP_MOVE(  1, MOVE_TROP_KICK),             // Disparo Rápido
+    LEVEL_UP_MOVE(  5, MOVE_INSTRUCT),              // Puntería
+    LEVEL_UP_MOVE( 10, MOVE_BEAK_BLAST),            // Tiro Doble
+    LEVEL_UP_MOVE( 15, MOVE_DRAGON_HAMMER),         // Paso Lateral
+    LEVEL_UP_MOVE( 20, MOVE_SHELL_TRAP),            // Impacto
+    LEVEL_UP_MOVE( 25, MOVE_FLEUR_CANNON),          // Tiro Lejano
+    LEVEL_UP_MOVE( 30, MOVE_PSYCHIC_FANGS),         // Mira Firme
+    LEVEL_UP_MOVE( 35, MOVE_SHADOW_BONE),           // Rebote
+    LEVEL_UP_MOVE( 40, MOVE_LIQUIDATION),           // Cobertura
+    LEVEL_UP_MOVE( 45, MOVE_PRISMATIC_LASER),       // Ráfaga
+    LEVEL_UP_MOVE( 50, MOVE_TEARFUL_LOOK),          // Ojo de Halcón
+    LEVEL_UP_MOVE( 55, MOVE_ZING_ZAP),              // Tiro Preciso
+    LEVEL_UP_MOVE( 60, MOVE_MIND_BLOWN),            // Esquiva
+    LEVEL_UP_MOVE( 65, MOVE_PLASMA_FISTS),          // Marca
+    LEVEL_UP_MOVE( 70, MOVE_ZIPPY_ZAP),             // Concentración
+    LEVEL_UP_MOVE( 75, MOVE_SPLISHY_SPLASH),        // Percepción
+    LEVEL_UP_MOVE( 80, MOVE_FLOATY_FALL),           // Salva
+    LEVEL_UP_MOVE( 85, MOVE_PIKA_PAPOW),            // Tiro Estelar
+    LEVEL_UP_MOVE( 90, MOVE_BOUNCY_BUBBLE),         // Predicción
+    LEVEL_UP_MOVE( 95, MOVE_BUZZY_BUZZ),            // Impacto Estelar
+    LEVEL_UP_MOVE(100, MOVE_SIZZLY_SLIDE),          // Último Disparo
+    LEVEL_UP_END
+};
+
+// ONE PIECE: BONK PUNCH (op_tools/combate/tripulacion_tecnicas.py)
+static const struct LevelUpMove sOP_BonkLevelUpLearnset[] = {
+    LEVEL_UP_MOVE(  1, MOVE_GLITZY_GLOW),           // Puñetazo
+    LEVEL_UP_MOVE(  5, MOVE_BADDY_BAD),             // Guardia
+    LEVEL_UP_MOVE( 10, MOVE_SAPPY_SEED),            // Gancho
+    LEVEL_UP_MOVE( 15, MOVE_FREEZY_FROST),          // Empuje
+    LEVEL_UP_MOVE( 20, MOVE_SPARKLY_SWIRL),         // Paso Firme
+    LEVEL_UP_MOVE( 25, MOVE_VEEVEE_VOLLEY),         // Directo
+    LEVEL_UP_MOVE( 30, MOVE_JAW_LOCK),              // Bloqueo
+    LEVEL_UP_MOVE( 35, MOVE_DRAGON_DARTS),          // Doble Golpe
+    LEVEL_UP_MOVE( 40, MOVE_OCTOLOCK),              // Uppercut
+    LEVEL_UP_MOVE( 45, MOVE_COURT_CHANGE),          // Onda de Impacto
+    LEVEL_UP_MOVE( 50, MOVE_BODY_PRESS),            // Carga
+    LEVEL_UP_MOVE( 55, MOVE_AURA_WHEEL),            // Contraataque
+    LEVEL_UP_MOVE( 60, MOVE_BRANCH_POKE),           // Golpe de Suelo
+    LEVEL_UP_MOVE( 65, MOVE_OBSTRUCT),              // Finta Pesada
+    LEVEL_UP_MOVE( 70, MOVE_FALSE_SURRENDER),       // Puño Reforzado
+    LEVEL_UP_MOVE( 75, MOVE_METEOR_ASSAULT),        // Golpe Sísmico
+    LEVEL_UP_MOVE( 80, MOVE_STEEL_BEAM),            // Doble Gancho
+    LEVEL_UP_MOVE( 85, MOVE_EXPANDING_FORCE),       // Ruptura
+    LEVEL_UP_MOVE( 90, MOVE_STEEL_ROLLER),          // Impacto Colosal
+    LEVEL_UP_MOVE( 95, MOVE_SCALE_SHOT),            // Combo Final
+    LEVEL_UP_MOVE(100, MOVE_METEOR_BEAM),           // Bonk Supremo
+    LEVEL_UP_END
+};
+
+// ONE PIECE: MONSTER (op_tools/combate/tripulacion_tecnicas.py)
+static const struct LevelUpMove sOP_MonsterLevelUpLearnset[] = {
+    LEVEL_UP_MOVE(  1, MOVE_MISTY_EXPLOSION),       // Arañazo
+    LEVEL_UP_MOVE(  5, MOVE_GRASSY_GLIDE),          // Salto
+    LEVEL_UP_MOVE( 10, MOVE_RISING_VOLTAGE),        // Mordisco
+    LEVEL_UP_MOVE( 15, MOVE_TERRAIN_PULSE),         // Coletazo
+    LEVEL_UP_MOVE( 20, MOVE_POLTERGEIST),           // Agilidad
+    LEVEL_UP_MOVE( 25, MOVE_CORROSIVE_GAS),         // Voltereta
+    LEVEL_UP_MOVE( 30, MOVE_FLIP_TURN),             // Grito
+    LEVEL_UP_MOVE( 35, MOVE_WICKED_BLOW),           // Zarpazo
+    LEVEL_UP_MOVE( 40, MOVE_SURGING_STRIKES),       // Finta
+    LEVEL_UP_MOVE( 45, MOVE_DRAGON_ENERGY),         // Rebote
+    LEVEL_UP_MOVE( 50, MOVE_FREEZING_GLARE),        // Golpe Veloz
+    LEVEL_UP_MOVE( 55, MOVE_THUNDEROUS_KICK),       // Patada Aérea
+    LEVEL_UP_MOVE( 60, MOVE_GLACIAL_LANCE),         // Acrobacia
+    LEVEL_UP_MOVE( 65, MOVE_ASTRAL_BARRAGE),        // Distracción
+    LEVEL_UP_MOVE( 70, MOVE_EERIE_SPELL),           // Puño Feroz
+    LEVEL_UP_MOVE( 75, MOVE_PSYSHIELD_BASH),        // Salto Doble
+    LEVEL_UP_MOVE( 80, MOVE_POWER_SHIFT),           // Golpe Giratorio
+    LEVEL_UP_MOVE( 85, MOVE_STONE_AXE),             // Carrera Salvaje
+    LEVEL_UP_MOVE( 90, MOVE_SPRINGTIDE_STORM),      // Combo Simio
+    LEVEL_UP_MOVE( 95, MOVE_MYSTICAL_POWER),        // Embestida
+    LEVEL_UP_MOVE(100, MOVE_RAGING_FURY),           // Furia de Monster
+    LEVEL_UP_END
+};

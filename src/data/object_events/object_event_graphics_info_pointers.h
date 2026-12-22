@@ -73,6 +73,15 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_LuckyRou
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_LuckyRouxMaximo;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_BennHaki;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_BennHakiAv;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_YasoppCombate;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_YasoppHaki;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_YasoppMaximo;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Bonk;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_BonkCombate;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_BonkMaximo;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Monster;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_MonsterCombate;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_MonsterMaximo;
 // ONE PIECE FORMAS END EXTERN
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Hiker;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CyclingTriathleteM;
@@ -498,6 +507,15 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_OP_LUCKYROUX_MAXIMO] = &gObjectEventGraphicsInfo_OP_LuckyRouxMaximo,
     [OBJ_EVENT_GFX_OP_BENN_HAKI] = &gObjectEventGraphicsInfo_OP_BennHaki,
     [OBJ_EVENT_GFX_OP_BENN_HAKI_AV] = &gObjectEventGraphicsInfo_OP_BennHakiAv,
+    [OBJ_EVENT_GFX_OP_YASOPP_COMBATE] = &gObjectEventGraphicsInfo_OP_YasoppCombate,
+    [OBJ_EVENT_GFX_OP_YASOPP_HAKI] = &gObjectEventGraphicsInfo_OP_YasoppHaki,
+    [OBJ_EVENT_GFX_OP_YASOPP_MAXIMO] = &gObjectEventGraphicsInfo_OP_YasoppMaximo,
+    [OBJ_EVENT_GFX_OP_BONK] = &gObjectEventGraphicsInfo_OP_Bonk,
+    [OBJ_EVENT_GFX_OP_BONK_COMBATE] = &gObjectEventGraphicsInfo_OP_BonkCombate,
+    [OBJ_EVENT_GFX_OP_BONK_MAXIMO] = &gObjectEventGraphicsInfo_OP_BonkMaximo,
+    [OBJ_EVENT_GFX_OP_MONSTER] = &gObjectEventGraphicsInfo_OP_Monster,
+    [OBJ_EVENT_GFX_OP_MONSTER_COMBATE] = &gObjectEventGraphicsInfo_OP_MonsterCombate,
+    [OBJ_EVENT_GFX_OP_MONSTER_MAXIMO] = &gObjectEventGraphicsInfo_OP_MonsterMaximo,
 // ONE PIECE FORMAS END TABLA
     [OBJ_EVENT_GFX_HIKER] =                    &gObjectEventGraphicsInfo_Hiker,
     [OBJ_EVENT_GFX_CYCLING_TRIATHLETE_M] =     &gObjectEventGraphicsInfo_CyclingTriathleteM,

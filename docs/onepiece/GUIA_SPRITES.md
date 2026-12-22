@@ -214,3 +214,10 @@ solo como referencia; no hay que volver a ejecutarlos.
   cual, en las tres formas, igual que Benn; la forma solo se nota en el aura roja (Combate poca,
   Máximo más). De espaldas sale grande y cortado por abajo con el cuadro de texto, como Benn:
   no se le ven los pies. Lámina: [`sprites/lucky_combate_v4.png`](sprites/lucky_combate_v4.png).
+- **YASOPP, BONK PUNCH y MONSTER**: igual que Lucky, el frente y la espalda de cada forma salen
+  de su lámina tal cual (`PERSONAJES` en `tripulacion_combate.py`, una caja por forma). La sombra
+  del suelo se borra mirando las últimas 45 filas (`filas_sombra`), así no queda el hueco claro
+  entre las piernas. El aura crece con la forma (nivel 2 y nivel 3) para que se note el cambio.
+  En el mapa son muñecos de Esmeralda repintados: Yasopp sobre `man_4` con su melena de rastas,
+  Bonk sobre `black_belt` y Monster sobre el mono que acompaña al jugador, de marrón, con la cola
+  enroscada. Lámina: [`sprites/tripulacion3_mapa.png`](sprites/tripulacion3_mapa.png).

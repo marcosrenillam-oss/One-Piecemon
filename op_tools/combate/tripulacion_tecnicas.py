@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Las 21 técnicas de LUCKY ROUX y las 21 de BENN BECKMAN: una cada 5 niveles del 1 al 100,
-con los nombres de las láminas del usuario ("Lista completa de movimientos" de
-op_tools/sprites/referencias/lucky_roux_completo.webp y benn_completo.webp).
+"""Las 21 técnicas de LUCKY ROUX, BENN BECKMAN, YASOPP, BONK PUNCH y MONSTER: una cada 5 niveles
+del 1 al 100, con los nombres de las láminas del usuario ("Lista de movimientos / aprendizaje" de
+op_tools/sprites/referencias/<nombre>_completo.webp).
 
 Escribe, como shanks_tecnicas.py:
   - las entradas de src/data/moves_info.h de los huecos que se reutilizan,
-  - sOP_LuckyRouxLevelUpLearnset y sOP_BennLevelUpLearnset
+  - sOP_<Personaje>LevelUpLearnset
     (src/data/pokemon/level_up_learnsets/onepiece.h),
   - src/data/op_mensajes_movimientos.h (todos los mensajes largos, con los de Luffy y Shanks).
 Las animaciones (gBattleAnimMove_OP_Lk* / OP_Bn*) están en op_tools/combate/anims.py.
@@ -17,6 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import shanks_tecnicas as ST
 
 FUEGO, HAKI, NORMAL = "TYPE_FIRE", "TYPE_PSYCHIC", "TYPE_NORMAL"
+LUCHA, TIERRA, CIELO = "TYPE_FIGHTING", "TYPE_GROUND", "TYPE_FLYING"
 F, ES, E = ST.F, ST.ES, ST.E
 
 # como en shanks_tecnicas.py; extras nuevos:
@@ -111,12 +112,147 @@ BENN = [
     (100, "STRANGE_STEAM", "Dominio del Haki", "mostró su", HAKI, ES, 150, 100, 5, 0, {"flinch": 20},
      "OP_BnDominio", "Todo su Haki de golpe. El\nrival no puede ni moverse."),
 ]
+YASOPP = [
+    (1, "TROP_KICK", "Disparo Rápido", "usó", FUEGO, F, 40, 100, 30, 1, {"lejos": 1},
+     "OP_YaDisparo", "Un tiro antes de que el\nrival parpadee."),
+    (5, "INSTRUCT", "Puntería", "afinó su", NORMAL, E, 0, 0, 30, 0, {"sube": {"accuracy": 1}},
+     "OP_YaPunteria", "Afina la mira. Sube su\nPrecisión."),
+    (10, "BEAK_BLAST", "Tiro Doble", "usó", FUEGO, F, 70, 95, 20, 0, {"lejos": 1},
+     "OP_YaDoble", "Dos balas seguidas al\nmismo punto."),
+    (15, "DRAGON_HAMMER", "Paso Lateral", "dio un", NORMAL, E, 0, 0, 20, 0, {"sube": {"evasion": 1}},
+     "OP_YaPaso", "Se aparta de un salto. Sube\nsu Evasión."),
+    (20, "SHELL_TRAP", "Impacto", "usó", FUEGO, F, 65, 100, 20, 0, {"lejos": 1, "flinch": 20},
+     "OP_YaImpacto", "Una bala que golpea seco.\nPuede amedrentar."),
+    (25, "FLEUR_CANNON", "Tiro Lejano", "usó", FUEGO, F, 80, 0, 15, 0, {"lejos": 1},
+     "OP_YaLejano", "Desde muy lejos y sin\nfallar nunca."),
+    (30, "PSYCHIC_FANGS", "Mira Firme", "fijó su", HAKI, E, 0, 0, 10, 0, {"efecto": "EFFECT_LOCK_ON"},
+     "OP_YaMira", "Fija al rival. El próximo\nataque no fallará."),
+    (35, "SHADOW_BONE", "Rebote", "usó", FUEGO, F, 75, 100, 15, 0, {"lejos": 1, "crit": 1},
+     "OP_YaRebote", "La bala rebota y da donde\nno se espera."),
+    (40, "LIQUIDATION", "Cobertura", "buscó", NORMAL, E, 0, 0, 10, 4, {"proteger": 1},
+     "OP_YaCobertura", "Se cubre tras lo que haya.\nLo para todo ese turno."),
+    (45, "PRISMATIC_LASER", "Ráfaga", "usó", FUEGO, F, 85, 90, 10, 0, {"lejos": 1, "ambos": 1},
+     "OP_YaRafaga", "Varios tiros que dan a\nlos dos rivales."),
+    (50, "TEARFUL_LOOK", "Ojo de Halcón", "abrió su", HAKI, E, 0, 0, 15, 0, {"sube": {"attack": 2}},
+     "OP_YaOjo", "Su vista de halcón. Sube\nmucho su Ataque."),
+    (55, "ZING_ZAP", "Tiro Preciso", "usó", FUEGO, F, 90, 100, 10, 0, {"lejos": 1, "crit": 1},
+     "OP_YaPreciso", "Al punto débil. Suele ser\ngolpe crítico."),
+    (60, "MIND_BLOWN", "Esquiva", "usó", NORMAL, E, 0, 0, 10, 0, {"sube": {"evasion": 2}},
+     "OP_YaEsquiva", "Lee el ataque y lo esquiva.\nSube mucho su Evasión."),
+    (65, "PLASMA_FISTS", "Marca", "puso su", HAKI, E, 0, 100, 20, 0, {"baja": {"evasion": 2, "defense": 1}},
+     "OP_YaMarca", "Marca al rival. Baja su\nEvasión y su Defensa."),
+    (70, "ZIPPY_ZAP", "Concentración", "usó", HAKI, E, 0, 0, 10, 0, {"sube": {"attack": 1, "accuracy": 1, "speed": 1}},
+     "OP_YaConcentracion", "Respira y apunta. Sube\nAtaque, Precisión y Vel."),
+    (75, "SPLISHY_SPLASH", "Percepción", "usó", HAKI, ES, 90, 100, 10, 0, {"flinch": 20},
+     "OP_YaPercepcion", "El Haki ve el hueco y\nataca por ahí."),
+    (80, "FLOATY_FALL", "Salva", "disparó una", FUEGO, F, 100, 90, 10, 0, {"lejos": 1, "ambos": 1, "flinch": 20},
+     "OP_YaSalva", "Una salva de tiros contra\nlos dos rivales."),
+    (85, "PIKA_PAPOW", "Tiro Estelar", "usó", FUEGO, F, 110, 95, 10, 0, {"lejos": 1, "crit": 1},
+     "OP_YaEstelar", "Una bala que cruza el\ncielo como una estrella."),
+    (90, "BOUNCY_BUBBLE", "Predicción", "usó", HAKI, E, 0, 0, 10, 0, {"sube": {"speed": 2, "evasion": 1}},
+     "OP_YaPrediccion", "Ve lo que va a pasar. Sube\nmucho su Vel. y su Evasión."),
+    (95, "BUZZY_BUZZ", "Impacto Estelar", "usó", FUEGO, F, 120, 90, 5, 0, {"lejos": 1, "defmenos": 30},
+     "OP_YaImpactoEstelar", "Estalla como una estrella.\nPuede bajar la Defensa."),
+    (100, "SIZZLY_SLIDE", "Último Disparo", "hizo su", FUEGO, F, 150, 100, 5, 0, {"lejos": 1, "crit": 1},
+     "OP_YaUltimo", "Su mejor tiro. No hay\nnada que lo pare."),
+]
+BONK = [
+    (1, "GLITZY_GLOW", "Puñetazo", "dio un", LUCHA, F, 40, 100, 35, 0, {},
+     "OP_BkPunetazo", "Un puñetazo directo a la\ncara."),
+    (5, "BADDY_BAD", "Guardia", "se puso en", NORMAL, E, 0, 0, 30, 0, {"sube": {"defense": 1}},
+     "OP_BkGuardia", "Levanta los puños. Sube\nsu Defensa."),
+    (10, "SAPPY_SEED", "Gancho", "dio un", LUCHA, F, 55, 100, 25, 0, {"crit": 1},
+     "OP_BkGancho", "Gancho de lado. Suele dar\nen un punto débil."),
+    (15, "FREEZY_FROST", "Empuje", "dio un", NORMAL, F, 60, 100, 20, 0, {"flinch": 30},
+     "OP_BkEmpuje", "Empuja con todo el cuerpo.\nPuede amedrentar."),
+    (20, "SPARKLY_SWIRL", "Paso Firme", "dio un", NORMAL, E, 0, 0, 20, 0, {"sube": {"attack": 1, "defense": 1}},
+     "OP_BkPasoFirme", "Planta los pies. Sube su\nAtaque y su Defensa."),
+    (25, "VEEVEE_VOLLEY", "Directo", "lanzó un", LUCHA, F, 70, 100, 20, 1, {},
+     "OP_BkDirecto", "Golpe recto antes de que\nel rival se mueva."),
+    (30, "JAW_LOCK", "Bloqueo", "hizo un", NORMAL, E, 0, 0, 10, 4, {"proteger": 1},
+     "OP_BkBloqueo", "Cruza los brazos y lo\npara todo ese turno."),
+    (35, "DRAGON_DARTS", "Doble Golpe", "dio un", LUCHA, F, 80, 95, 15, 0, {},
+     "OP_BkDoble", "Dos golpes seguidos, uno\ncon cada puño."),
+    (40, "OCTOLOCK", "Uppercut", "lanzó un", LUCHA, F, 85, 95, 15, 0, {"flinch": 30},
+     "OP_BkUppercut", "De abajo arriba a la\nbarbilla. Amedrenta."),
+    (45, "COURT_CHANGE", "Onda de Impacto", "lanzó una", LUCHA, ES, 80, 100, 15, 0, {"ambos": 1},
+     "OP_BkOnda", "El golpe suelta una onda\nque da a los dos rivales."),
+    (50, "BODY_PRESS", "Carga", "usó", NORMAL, E, 0, 0, 20, 0, {"sube": {"attack": 2}},
+     "OP_BkCarga", "Carga el puño. Sube\nmucho su Ataque."),
+    (55, "AURA_WHEEL", "Contraataque", "usó", LUCHA, F, 85, 100, 10, 0, {"flinch": 20},
+     "OP_BkContra", "Para el golpe y responde.\nPuede amedrentar."),
+    (60, "BRANCH_POKE", "Golpe de Suelo", "dio un", TIERRA, F, 90, 100, 10, 0, {"ambos": 1},
+     "OP_BkSuelo", "Golpea el suelo y todo\ntiembla a su alrededor."),
+    (65, "OBSTRUCT", "Finta Pesada", "hizo una", NORMAL, F, 80, 0, 15, 0, {},
+     "OP_BkFinta", "Amaga y golpea de lleno.\nNunca falla."),
+    (70, "FALSE_SURRENDER", "Puño Reforzado", "usó", LUCHA, F, 100, 100, 10, 0, {"defmenos": 30},
+     "OP_BkReforzado", "Un puño de hierro. Puede\nbajar la Defensa."),
+    (75, "METEOR_ASSAULT", "Golpe Sísmico", "dio un", TIERRA, F, 110, 90, 10, 0, {"ambos": 1, "flinch": 20},
+     "OP_BkSismico", "Hace temblar la tierra.\nDa a los dos rivales."),
+    (80, "STEEL_BEAM", "Doble Gancho", "dio un", LUCHA, F, 105, 95, 10, 0, {"crit": 1},
+     "OP_BkDobleGancho", "Dos ganchos a la vez. Suele\ndar en el punto débil."),
+    (85, "EXPANDING_FORCE", "Ruptura", "usó", LUCHA, F, 100, 100, 10, 0, {"menos": ({"defense": 1}, 100)},
+     "OP_BkRuptura", "Rompe la guardia del\nrival. Baja su Defensa."),
+    (90, "STEEL_ROLLER", "Impacto Colosal", "dio un", LUCHA, F, 120, 90, 5, 0, {"flinch": 30},
+     "OP_BkColosal", "Un golpe enorme. Puede\namedrentar."),
+    (95, "SCALE_SHOT", "Combo Final", "hizo su", LUCHA, F, 130, 95, 5, 0, {"crit": 1},
+     "OP_BkCombo", "Todos sus golpes seguidos\nsin respirar."),
+    (100, "METEOR_BEAM", "Bonk Supremo", "lanzó su", LUCHA, F, 150, 100, 5, 0, {"flinch": 30},
+     "OP_BkSupremo", "Su puño definitivo. Nada\nqueda en pie."),
+]
+MONSTER = [
+    (1, "MISTY_EXPLOSION", "Arañazo", "dio un", NORMAL, F, 40, 100, 35, 0, {},
+     "OP_MoAranazo", "Araña al rival con sus\nuñas afiladas."),
+    (5, "GRASSY_GLIDE", "Salto", "dio un", CIELO, F, 45, 100, 30, 0, {},
+     "OP_MoSalto", "Salta muy alto y cae\nsobre el rival."),
+    (10, "RISING_VOLTAGE", "Mordisco", "dio un", NORMAL, F, 60, 100, 25, 0, {"flinch": 30},
+     "OP_MoMordisco", "Muerde con fuerza. Puede\namedrentar."),
+    (15, "TERRAIN_PULSE", "Coletazo", "dio un", NORMAL, E, 0, 100, 30, 0, {"baja": {"defense": 1}},
+     "OP_MoColetazo", "Le da con la cola. Baja\nla Defensa del rival."),
+    (20, "POLTERGEIST", "Agilidad", "usó", NORMAL, E, 0, 0, 30, 0, {"sube": {"speed": 2}},
+     "OP_MoAgilidad", "Se mueve como un rayo.\nSube mucho su Velocidad."),
+    (25, "CORROSIVE_GAS", "Voltereta", "dio una", CIELO, F, 50, 100, 20, 1, {},
+     "OP_MoVoltereta", "Da una voltereta y golpea\nantes que nadie."),
+    (30, "FLIP_TURN", "Grito", "soltó un", NORMAL, E, 0, 100, 30, 0, {"baja": {"attack": 1}},
+     "OP_MoGrito", "Chilla muy fuerte. Baja\nel Ataque del rival."),
+    (35, "WICKED_BLOW", "Zarpazo", "dio un", NORMAL, F, 75, 100, 15, 0, {"crit": 1},
+     "OP_MoZarpazo", "Zarpazo rápido. Suele dar\nen el punto débil."),
+    (40, "SURGING_STRIKES", "Finta", "hizo una", NORMAL, F, 60, 0, 20, 0, {},
+     "OP_MoFinta", "Amaga y ataca por el otro\nlado. Nunca falla."),
+    (45, "DRAGON_ENERGY", "Rebote", "usó", CIELO, F, 80, 95, 15, 0, {},
+     "OP_MoRebote", "Rebota por todas partes y\ncae sobre el rival."),
+    (50, "FREEZING_GLARE", "Golpe Veloz", "dio un", NORMAL, F, 70, 100, 15, 1, {},
+     "OP_MoVeloz", "Tan rápido que no se ve.\nAtaca primero."),
+    (55, "THUNDEROUS_KICK", "Patada Aérea", "dio una", CIELO, F, 85, 95, 15, 0, {"flinch": 20},
+     "OP_MoPatada", "Patada desde el aire.\nPuede amedrentar."),
+    (60, "GLACIAL_LANCE", "Acrobacia", "hizo una", CIELO, F, 90, 100, 15, 0, {},
+     "OP_MoAcrobacia", "Piruetas por todo el campo\nantes de golpear."),
+    (65, "ASTRAL_BARRAGE", "Distracción", "usó", NORMAL, E, 0, 100, 20, 0, {"efecto": "EFFECT_TAUNT"},
+     "OP_MoDistraccion", "Hace monerías y el rival\nsolo piensa en atacarle."),
+    (70, "EERIE_SPELL", "Puño Feroz", "dio un", LUCHA, F, 100, 100, 10, 0, {"defmenos": 30},
+     "OP_MoPuno", "Puñetazo de mono furioso.\nPuede bajar la Defensa."),
+    (75, "PSYSHIELD_BASH", "Salto Doble", "dio un", CIELO, F, 95, 95, 10, 0, {"ambos": 1},
+     "OP_MoSaltoDoble", "Salta dos veces y cae\nsobre los dos rivales."),
+    (80, "POWER_SHIFT", "Golpe Giratorio", "dio un", LUCHA, F, 100, 95, 10, 0, {"crit": 1},
+     "OP_MoGiro", "Gira como una peonza.\nSuele dar en el punto débil."),
+    (85, "STONE_AXE", "Carrera Salvaje", "hizo una", NORMAL, F, 110, 90, 10, 0, {"flinch": 20},
+     "OP_MoCarrera", "Corre a cuatro patas y\narrolla al rival."),
+    (90, "SPRINGTIDE_STORM", "Combo Simio", "hizo su", LUCHA, F, 110, 95, 10, 0, {"crit": 1},
+     "OP_MoCombo", "Golpes, mordiscos y\narañazos sin parar."),
+    (95, "MYSTICAL_POWER", "Embestida", "usó", NORMAL, F, 120, 100, 5, 0, {},
+     "OP_MoEmbestida", "Se lanza con todo su\npeso contra el rival."),
+    (100, "RAGING_FURY", "Furia de Monster", "desató su", LUCHA, F, 150, 100, 5, 0, {"flinch": 30},
+     "OP_MoFuria", "Toda la furia del mono.\nNo deja nada en pie."),
+]
 LARGO = {"SNIPE_SHOT": "Disparo de Pistola", "MAGIC_POWDER": "Defensa de la Tripulación",
          "FIERY_WRATH": "Fuego de Cobertura",
          "TRIPLE_ARROWS": "Haki de Observación", "SUPERCELL_SLAM": "Haki del Conquistador",
          "ALLURING_VOICE": "Tiro de Larga Distancia", "DIRE_CLAW": "Presión Constante",
          "TAKE_HEART": "apuntar", "GRAV_APPLE": "estratega", "STUFF_CHEEKS": "Carne Gigante"}
-PERSONAJES = [("LUCKY ROUX", "sOP_LuckyRouxLevelUpLearnset", LUCKY), ("BENN BECKMAN", "sOP_BennLevelUpLearnset", BENN)]
+PERSONAJES = [("LUCKY ROUX", "sOP_LuckyRouxLevelUpLearnset", LUCKY), ("BENN BECKMAN", "sOP_BennLevelUpLearnset", BENN),
+              ("YASOPP", "sOP_YasoppLevelUpLearnset", YASOPP), ("BONK PUNCH", "sOP_BonkLevelUpLearnset", BONK),
+              ("MONSTER", "sOP_MonsterLevelUpLearnset", MONSTER)]
+TODAS = LUCKY + BENN + YASOPP + BONK + MONSTER
 
 
 def entrada(t):
@@ -214,7 +350,7 @@ def main():
             l = l.rstrip("\n") + "\n\n// ONE PIECE: %s (op_tools/combate/tripulacion_tecnicas.py)\n" % quien + cuerpo
     open(ST.LEARN, "w").write(l)
     ST.escribir_mensajes()
-    print("LUCKY ROUX y BENN: %d técnicas" % (len(LUCKY) + len(BENN)))
+    print("tripulación: %d técnicas" % len(TODAS))
 
 
 if __name__ == "__main__":

@@ -224,7 +224,31 @@ Pendiente: una pantalla propia para las transformaciones (Gears) cuando lleguen.
 - Lucky (v4): su sprite de combate de la lámina tal cual, de frente y de espaldas; la forma se
   nota en el aura: [`sprites/lucky_combate_v4.png`](sprites/lucky_combate_v4.png),
   [`videos/lucky_combate_v4.mp4`](videos/lucky_combate_v4.mp4).
-- Vitrina de pruebas: `OP_VITRINA_TRIPULACION` (1 Lucky, 2 Benn) en `include/config/op_vitrina.h`.
+- Formas más distintas: el aura de Lucky y Benn crece con la forma (nivel 2 y nivel 3):
+  [`sprites/lucky_benn_auras.png`](sprites/lucky_benn_auras.png).
+- Vitrina de pruebas: `OP_VITRINA_TRIPULACION` (1 Lucky, 2 Benn, 3 Yasopp, 4 Bonk, 5 Monster) en
+  `include/config/op_vitrina.h`.
+
+## YASOPP, BONK PUNCH y MONSTER desde los dibujos del usuario ✅
+
+- YASOPP: Base → Combate (Nv. 50) → Haki (Nv. 70) → Máximo (Nv. 85). Tipo FUEGO/HAKI,
+  habilidades Francotirador, Vista Lince y Indefenso. Combate con correas y mosquete; Haki con la
+  capa negra de estrellas y aura dorada; Máximo con el borde dorado y el aura más grande.
+- BONK PUNCH: Base → Combate (Nv. 50) → Máximo (Nv. 70). Tipo LUCHA/NORMAL, habilidades Puño
+  Férreo, Agallas y Foco Interno. Combate con chaleco y vendas; Máximo con el abrigo de la
+  calavera.
+- MONSTER: Base → Combate (Nv. 50) → Máximo (Nv. 70). Tipo NORMAL/LUCHA, habilidades Experto,
+  Recogida y Encadenado. Combate con cinta roja; Máximo con cinta azul y muñequeras de oro.
+- 21 técnicas cada uno con sus nombres de la lámina, efectos dibujados desde la lámina y
+  animación propia. Combate: el sprite de la lámina tal cual, sin recortes, la espalda grande y
+  cortada por el cuadro de texto; el aura crece en cada forma.
+- Mapa: muñecos de Esmeralda repintados (`yasopp_monigote.py` sobre el hombre, `bonk_monigote.py`
+  sobre el karateka y `monster_monigote.py` sobre el mono que acompaña al jugador), con la ropa
+  de cada forma; se dan de alta con `registrar_formas_mapa.py`.
+- Láminas: [`sprites/tripulacion3_combate.png`](sprites/tripulacion3_combate.png),
+  [`sprites/tripulacion3_mapa.png`](sprites/tripulacion3_mapa.png), capturas
+  [`sprites/tripulacion3_juego.png`](sprites/tripulacion3_juego.png); vídeo solo de lo nuevo:
+  [`videos/yasopp_bonk_monster.mp4`](videos/yasopp_bonk_monster.mp4).
 - Pendiente: el resto de personajes cuando lleguen los dibujos.
 
 ## Navegación (idea para la Fase 2)

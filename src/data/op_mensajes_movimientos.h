@@ -1,5 +1,5 @@
 // ONE PIECE: generado por op_tools/combate/shanks_tecnicas.py (y luffy_tecnicas.py)
-// Mensaje de combate de las técnicas de LUFFY, SHANKS, LUCKY ROUX y BENN con su nombre completo.
+// Mensaje de combate de las técnicas de LUFFY, SHANKS y su tripulación con su nombre completo.
 static const u8 *OP_MensajeUsoMovimiento(u32 move)
 {
     switch (move)
@@ -88,6 +88,69 @@ static const u8 *OP_MensajeUsoMovimiento(u32 move)
     case MOVE_GRAV_APPLE: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} pensó como un\nestratega!");
     case MOVE_APPLE_ACID: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} usó\nInterrupción!");
     case MOVE_STRANGE_STEAM: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} mostró su\nDominio del Haki!");
+    case MOVE_TROP_KICK: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} usó\nDisparo Rápido!");
+    case MOVE_INSTRUCT: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} afinó su\nPuntería!");
+    case MOVE_BEAK_BLAST: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} usó\nTiro Doble!");
+    case MOVE_DRAGON_HAMMER: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} dio un\nPaso Lateral!");
+    case MOVE_SHELL_TRAP: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} usó\nImpacto!");
+    case MOVE_FLEUR_CANNON: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} usó\nTiro Lejano!");
+    case MOVE_PSYCHIC_FANGS: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} fijó su\nMira Firme!");
+    case MOVE_SHADOW_BONE: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} usó\nRebote!");
+    case MOVE_LIQUIDATION: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} buscó\nCobertura!");
+    case MOVE_PRISMATIC_LASER: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} usó\nRáfaga!");
+    case MOVE_TEARFUL_LOOK: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} abrió su\nOjo de Halcón!");
+    case MOVE_ZING_ZAP: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} usó\nTiro Preciso!");
+    case MOVE_MIND_BLOWN: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} usó\nEsquiva!");
+    case MOVE_PLASMA_FISTS: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} puso su\nMarca!");
+    case MOVE_ZIPPY_ZAP: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} usó\nConcentración!");
+    case MOVE_SPLISHY_SPLASH: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} usó\nPercepción!");
+    case MOVE_FLOATY_FALL: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} disparó una\nSalva!");
+    case MOVE_PIKA_PAPOW: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} usó\nTiro Estelar!");
+    case MOVE_BOUNCY_BUBBLE: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} usó\nPredicción!");
+    case MOVE_BUZZY_BUZZ: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} usó\nImpacto Estelar!");
+    case MOVE_SIZZLY_SLIDE: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} hizo su\nÚltimo Disparo!");
+    case MOVE_GLITZY_GLOW: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} dio un\nPuñetazo!");
+    case MOVE_BADDY_BAD: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} se puso en\nGuardia!");
+    case MOVE_SAPPY_SEED: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} dio un\nGancho!");
+    case MOVE_FREEZY_FROST: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} dio un\nEmpuje!");
+    case MOVE_SPARKLY_SWIRL: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} dio un\nPaso Firme!");
+    case MOVE_VEEVEE_VOLLEY: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} lanzó un\nDirecto!");
+    case MOVE_JAW_LOCK: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} hizo un\nBloqueo!");
+    case MOVE_DRAGON_DARTS: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} dio un\nDoble Golpe!");
+    case MOVE_OCTOLOCK: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} lanzó un\nUppercut!");
+    case MOVE_COURT_CHANGE: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} lanzó una\nOnda de Impacto!");
+    case MOVE_BODY_PRESS: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} usó\nCarga!");
+    case MOVE_AURA_WHEEL: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} usó\nContraataque!");
+    case MOVE_BRANCH_POKE: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} dio un\nGolpe de Suelo!");
+    case MOVE_OBSTRUCT: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} hizo una\nFinta Pesada!");
+    case MOVE_FALSE_SURRENDER: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} usó\nPuño Reforzado!");
+    case MOVE_METEOR_ASSAULT: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} dio un\nGolpe Sísmico!");
+    case MOVE_STEEL_BEAM: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} dio un\nDoble Gancho!");
+    case MOVE_EXPANDING_FORCE: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} usó\nRuptura!");
+    case MOVE_STEEL_ROLLER: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} dio un\nImpacto Colosal!");
+    case MOVE_SCALE_SHOT: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} hizo su\nCombo Final!");
+    case MOVE_METEOR_BEAM: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} lanzó su\nBonk Supremo!");
+    case MOVE_MISTY_EXPLOSION: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} dio un\nArañazo!");
+    case MOVE_GRASSY_GLIDE: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} dio un\nSalto!");
+    case MOVE_RISING_VOLTAGE: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} dio un\nMordisco!");
+    case MOVE_TERRAIN_PULSE: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} dio un\nColetazo!");
+    case MOVE_POLTERGEIST: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} usó\nAgilidad!");
+    case MOVE_CORROSIVE_GAS: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} dio una\nVoltereta!");
+    case MOVE_FLIP_TURN: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} soltó un\nGrito!");
+    case MOVE_WICKED_BLOW: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} dio un\nZarpazo!");
+    case MOVE_SURGING_STRIKES: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} hizo una\nFinta!");
+    case MOVE_DRAGON_ENERGY: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} usó\nRebote!");
+    case MOVE_FREEZING_GLARE: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} dio un\nGolpe Veloz!");
+    case MOVE_THUNDEROUS_KICK: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} dio una\nPatada Aérea!");
+    case MOVE_GLACIAL_LANCE: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} hizo una\nAcrobacia!");
+    case MOVE_ASTRAL_BARRAGE: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} usó\nDistracción!");
+    case MOVE_EERIE_SPELL: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} dio un\nPuño Feroz!");
+    case MOVE_PSYSHIELD_BASH: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} dio un\nSalto Doble!");
+    case MOVE_POWER_SHIFT: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} dio un\nGolpe Giratorio!");
+    case MOVE_STONE_AXE: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} hizo una\nCarrera Salvaje!");
+    case MOVE_SPRINGTIDE_STORM: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} hizo su\nCombo Simio!");
+    case MOVE_MYSTICAL_POWER: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} usó\nEmbestida!");
+    case MOVE_RAGING_FURY: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} desató su\nFuria de Monster!");
     default: return NULL;
     }
 }

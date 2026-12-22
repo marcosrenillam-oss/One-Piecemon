@@ -7581,66 +7581,68 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .evolutions = EVOLUTION({EVO_LEVEL, 28, SPECIES_PERRSERKER}),
     },
 
+    // ONE PIECE: SPECIES_OP_BONK_COMBATE (BONK PUNCH COMBATE, desde el Nv. 50)
     [SPECIES_PERRSERKER] =
     {
-        .baseHP        = 70,
-        .baseAttack    = 110,
-        .baseDefense   = 100,
-        .baseSpeed     = 50,
+        .baseHP        = 125,
+        .baseAttack    = 140,
+        .baseDefense   = 115,
+        .baseSpeed     = 70,
         .baseSpAttack  = 50,
-        .baseSpDefense = 60,
-        .types = MON_TYPES(TYPE_STEEL),
-        .catchRate = 90,
-        .expYield = 154,
-        .evYield_Attack = 2,
-        .genderRatio = PERCENT_FEMALE(50),
+        .baseSpDefense = 90,
+        .types = MON_TYPES(TYPE_FIGHTING, TYPE_NORMAL), // Lucha / Normal
+        .catchRate = 0,
+        .expYield = 210,
+        .evYield_Attack = 1,
+        .genderRatio = MON_GENDERLESS,
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
-        .abilities = { ABILITY_BATTLE_ARMOR, ABILITY_TOUGH_CLAWS, ABILITY_STEELY_SPIRIT },
+        .abilities = { ABILITY_IRON_FIST, ABILITY_GUTS, ABILITY_INNER_FOCUS },
         .bodyColor = BODY_COLOR_BROWN,
-        .speciesName = _("Perrserker"),
+        .speciesName = _("BONK PUNCH"),
         .cryId = CRY_PERRSERKER,
         .natDexNum = NATIONAL_DEX_PERRSERKER,
-        .categoryName = _("Viking"),
-        .height = 8,
-        .weight = 280,
+        .categoryName = _("Combate"),
+        .height = 19,
+        .weight = 1400,
         .description = COMPOUND_STRING(
-            "What appears to be an iron helmet is\n"
-            "actually hardened hair. This Pokémon\n"
-            "lives for the thrill of battle."),
-        .pokemonScale = 366,
-        .pokemonOffset = 7,
-        .trainerScale = 257,
+            "Con las vendas en los puños y\n"
+            "el chaleco abierto. Cada golpe\n"
+            "suena como un cañonazo en el\n"
+            "puerto."),
+        .pokemonScale = 404,
+        .pokemonOffset = 19,
+        .trainerScale = 256,
         .trainerOffset = 0,
-        .frontPic = gMonFrontPic_Perrserker,
+        .frontPic = gMonFrontPic_OP_BonkCombate,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
-        .frontPicYOffset = 2,
-        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
-        //.frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
-        .backPic = gMonBackPic_Perrserker,
-        .backPicSize = MON_COORDS_SIZE(64, 56),
-        .backPicYOffset = 5,
-        //.backAnimId = BACK_ANIM_NONE,
-        .palette = gMonPalette_Perrserker,
-        .shinyPalette = gMonShinyPalette_Perrserker,
-        .iconSprite = gMonIcon_Perrserker,
-        .iconPalIndex = 2,
-        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
-        SHADOW(2, 11, SHADOW_SIZE_M)
-        FOOTPRINT(Perrserker)
-        OVERWORLD(
-            sPicTable_Perrserker,
-            SIZE_32x32,
-            SHADOW_SIZE_M,
-            TRACKS_FOOT,
-            sAnimTable_Following,
-            gOverworldPalette_Perrserker,
-            gShinyOverworldPalette_Perrserker
-        )
-        .levelUpLearnset = sPerrserkerLevelUpLearnset,
-        .teachableLearnset = sPerrserkerTeachableLearnset,
+        .frontPicYOffset = 0,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 5),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 28),
+            ANIMCMD_FRAME(1, 20),
+            ANIMCMD_FRAME(0, 5),
+        ),
+        .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .frontAnimDelay = 20,
+        .backPic = gMonBackPic_OP_BonkCombate,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_V_SHAKE,
+        .palette = gMonPalette_OP_BonkCombate,
+        .shinyPalette = gMonShinyPalette_OP_BonkCombate,
+        .iconSprite = gMonIcon_OP_BonkCombate,
+        .iconPalIndex = 1,
+        .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
+        SHADOW(-1, 1, SHADOW_SIZE_M)
+        FOOTPRINT(Mankey)
+        .levelUpLearnset = sOP_BonkLevelUpLearnset,
+        .teachableLearnset = sMankeyTeachableLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 70, SPECIES_OP_BONK_MAXIMO}),
     },
 #endif //P_GALARIAN_FORMS
 
@@ -11123,81 +11125,67 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
     },
 
 #if P_GEN_4_CROSS_EVOS
+    // ONE PIECE: SPECIES_OP_BONK_MAXIMO (BONK PUNCH MÁXIMO, desde el Nv. 70)
     [SPECIES_MAGNEZONE] =
     {
-        .baseHP        = 70,
-        .baseAttack    = 70,
-        .baseDefense   = 115,
-        .baseSpeed     = 60,
-        .baseSpAttack  = 130,
-        .baseSpDefense = 90,
-        .types = MON_TYPES(TYPE_ELECTRIC, TYPE_STEEL),
-        .catchRate = 30,
-    #if P_UPDATED_EXP_YIELDS >= GEN_8
-        .expYield = 268,
-    #elif P_UPDATED_EXP_YIELDS >= GEN_5
-        .expYield = 241,
-    #else
-        .expYield = 211,
-    #endif
-        .evYield_SpAttack = 3,
-        .itemRare = ITEM_METAL_COAT,
+        .baseHP        = 140,
+        .baseAttack    = 165,
+        .baseDefense   = 135,
+        .baseSpeed     = 75,
+        .baseSpAttack  = 55,
+        .baseSpDefense = 105,
+        .types = MON_TYPES(TYPE_FIGHTING, TYPE_NORMAL), // Lucha / Normal
+        .catchRate = 0,
+        .expYield = 250,
+        .evYield_Attack = 1,
         .genderRatio = MON_GENDERLESS,
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MINERAL),
-        .abilities = { ABILITY_MAGNET_PULL, ABILITY_STURDY, ABILITY_ANALYTIC },
-        .bodyColor = BODY_COLOR_GRAY,
-        .speciesName = _("Magnezone"),
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_IRON_FIST, ABILITY_GUTS, ABILITY_INNER_FOCUS },
+        .bodyColor = BODY_COLOR_BROWN,
+        .speciesName = _("BONK PUNCH"),
         .cryId = CRY_MAGNEZONE,
         .natDexNum = NATIONAL_DEX_MAGNEZONE,
-        .categoryName = _("Magnet Area"),
-        .height = 12,
-        .weight = 1800,
+        .categoryName = _("Máximo"),
+        .height = 19,
+        .weight = 1400,
         .description = COMPOUND_STRING(
-            "As it zooms through the sky, this\n"
-            "Pokémon seems to be receiving signals\n"
-            "of unknown origin, while transmitting its\n"
-            "own signals of unknown purpose."),
-        .pokemonScale = 282,
-        .pokemonOffset = 4,
+            "Con el abrigo de capitán y los\n"
+            "guantes de hierro. Su Bonk\n"
+            "Supremo hace temblar el suelo\n"
+            "de toda la isla."),
+        .pokemonScale = 404,
+        .pokemonOffset = 19,
         .trainerScale = 256,
         .trainerOffset = 0,
-        .frontPic = gMonFrontPic_Magnezone,
-        .frontPicSize = MON_COORDS_SIZE(64, 56),
-        .frontPicYOffset = 4,
+        .frontPic = gMonFrontPic_OP_BonkMaximo,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
-            ANIMCMD_FRAME(0, 16),
-            ANIMCMD_FRAME(1, 16),
-            ANIMCMD_FRAME(0, 16),
-            ANIMCMD_FRAME(1, 16),
-            ANIMCMD_FRAME(0, 16),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 5),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 28),
+            ANIMCMD_FRAME(1, 20),
+            ANIMCMD_FRAME(0, 5),
         ),
-        .frontAnimId = ANIM_H_SLIDE_WOBBLE,
-        .enemyMonElevation = 4,
-        .backPic = gMonBackPic_Magnezone,
-        .backPicSize = MON_COORDS_SIZE(64, 40),
-        .backPicYOffset = 12,
-        .backAnimId = BACK_ANIM_TRIANGLE_DOWN,
-        .palette = gMonPalette_Magnezone,
-        .shinyPalette = gMonShinyPalette_Magnezone,
-        .iconSprite = gMonIcon_Magnezone,
+        .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .frontAnimDelay = 20,
+        .backPic = gMonBackPic_OP_BonkMaximo,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_V_SHAKE,
+        .palette = gMonPalette_OP_BonkMaximo,
+        .shinyPalette = gMonShinyPalette_OP_BonkMaximo,
+        .iconSprite = gMonIcon_OP_BonkMaximo,
         .iconPalIndex = 0,
-        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
-        SHADOW(4, 11, SHADOW_SIZE_XL_BATTLE_ONLY)
-        FOOTPRINT(Magnezone)
-        OVERWORLD(
-            sPicTable_Magnezone,
-            SIZE_32x32,
-            SHADOW_SIZE_M,
-            TRACKS_FOOT,
-            sAnimTable_Following,
-            gOverworldPalette_Magnezone,
-            gShinyOverworldPalette_Magnezone
-        )
-        .levelUpLearnset = sMagnezoneLevelUpLearnset,
-        .teachableLearnset = sMagnezoneTeachableLearnset,
+        .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
+        SHADOW(-1, 1, SHADOW_SIZE_M)
+        FOOTPRINT(Mankey)
+        .levelUpLearnset = sOP_BonkLevelUpLearnset,
+        .teachableLearnset = sMankeyTeachableLearnset,
     },
 #endif //P_GEN_4_CROSS_EVOS
 #endif //P_FAMILY_MAGNEMITE
@@ -13975,78 +13963,68 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 
 #if P_FAMILY_HITMONS
 #if P_GEN_2_CROSS_EVOS
+    // ONE PIECE: SPECIES_OP_BONK (BONK PUNCH PUÑO MUELLE, desde el Nv. 1)
     [SPECIES_TYROGUE] =
     {
-        .baseHP        = 35,
-        .baseAttack    = 35,
-        .baseDefense   = 35,
-        .baseSpeed     = 35,
-        .baseSpAttack  = 35,
-        .baseSpDefense = 35,
-        .types = MON_TYPES(TYPE_FIGHTING),
-        .catchRate = 75,
-        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 42 : 91,
+        .baseHP        = 110,
+        .baseAttack    = 115,
+        .baseDefense   = 100,
+        .baseSpeed     = 60,
+        .baseSpAttack  = 45,
+        .baseSpDefense = 80,
+        .types = MON_TYPES(TYPE_FIGHTING, TYPE_NORMAL), // Lucha / Normal
+        .catchRate = 0,
+        .expYield = 112,
         .evYield_Attack = 1,
-        .genderRatio = MON_MALE,
-        .eggCycles = 25,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
-    #if P_UPDATED_ABILITIES >= GEN_4
-        .abilities = { ABILITY_GUTS, ABILITY_STEADFAST, ABILITY_VITAL_SPIRIT },
-    #else
-        .abilities = { ABILITY_GUTS, ABILITY_NONE, ABILITY_VITAL_SPIRIT },
-    #endif
-        .bodyColor = BODY_COLOR_PURPLE,
-        .speciesName = _("Tyrogue"),
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_IRON_FIST, ABILITY_GUTS, ABILITY_INNER_FOCUS },
+        .bodyColor = BODY_COLOR_BROWN,
+        .speciesName = _("BONK PUNCH"),
         .cryId = CRY_TYROGUE,
         .natDexNum = NATIONAL_DEX_TYROGUE,
-        .categoryName = _("Scuffle"),
-        .height = 7,
-        .weight = 210,
+        .categoryName = _("Puño Muelle"),
+        .height = 19,
+        .weight = 1400,
         .description = COMPOUND_STRING(
-            "Tyrogue become stressed out if they do\n"
-            "not get to train every day. When raising\n"
-            "this Pokémon, the Trainer must establish\n"
-            "a regular training schedule."),
-        .pokemonScale = 292,
-        .pokemonOffset = 9,
+            "El Puño del Muelle. Un pirata\n"
+            "de Shanks que pelea con los\n"
+            "puños desnudos. Va siempre con\n"
+            "su mono, Monster."),
+        .pokemonScale = 404,
+        .pokemonOffset = 19,
         .trainerScale = 256,
         .trainerOffset = 0,
-        .frontPic = gMonFrontPic_Tyrogue,
-        .frontPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(32, 48) : MON_COORDS_SIZE(40, 48),
-        .frontPicYOffset = 9,
+        .frontPic = gMonFrontPic_OP_Bonk,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
-            ANIMCMD_FRAME(1, 40),
-            ANIMCMD_FRAME(0, 20),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 5),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 28),
+            ANIMCMD_FRAME(1, 20),
+            ANIMCMD_FRAME(0, 5),
         ),
-        .frontAnimId = P_GBA_STYLE_SPECIES_GFX ? ANIM_H_STRETCH : ANIM_BACK_AND_LUNGE,
-        .backPic = gMonBackPic_Tyrogue,
-        .backPicSize = MON_COORDS_SIZE(48, 48),
-        .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 8 : 10,
-        .backAnimId = BACK_ANIM_TRIANGLE_DOWN,
-        .palette = gMonPalette_Tyrogue,
-        .shinyPalette = gMonShinyPalette_Tyrogue,
-        .iconSprite = gMonIcon_Tyrogue,
-        .iconPalIndex = 2,
+        .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .frontAnimDelay = 20,
+        .backPic = gMonBackPic_OP_Bonk,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_V_SHAKE,
+        .palette = gMonPalette_OP_Bonk,
+        .shinyPalette = gMonShinyPalette_OP_Bonk,
+        .iconSprite = gMonIcon_OP_Bonk,
+        .iconPalIndex = 0,
         .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
-        SHADOW(0, 4, SHADOW_SIZE_S)
-        FOOTPRINT(Tyrogue)
-        OVERWORLD(
-            sPicTable_Tyrogue,
-            SIZE_32x32,
-            SHADOW_SIZE_M,
-            TRACKS_FOOT,
-            sAnimTable_Following,
-            gOverworldPalette_Tyrogue,
-            gShinyOverworldPalette_Tyrogue
-        )
-        .levelUpLearnset = sTyrogueLevelUpLearnset,
-        .teachableLearnset = sTyrogueTeachableLearnset,
-        .eggMoveLearnset = sTyrogueEggMoveLearnset,
-        .evolutions = EVOLUTION({EVO_LEVEL, 20, SPECIES_HITMONCHAN, CONDITIONS({IF_ATK_LT_DEF})},
-                                {EVO_LEVEL, 20, SPECIES_HITMONLEE, CONDITIONS({IF_ATK_GT_DEF})},
-                                {EVO_LEVEL, 20, SPECIES_HITMONTOP, CONDITIONS({IF_ATK_EQ_DEF})}),
+        SHADOW(-1, 1, SHADOW_SIZE_M)
+        FOOTPRINT(Mankey)
+        .levelUpLearnset = sOP_BonkLevelUpLearnset,
+        .teachableLearnset = sMankeyTeachableLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 50, SPECIES_OP_BONK_COMBATE}),
     },
 #endif //P_GEN_2_CROSS_EVOS
 
@@ -14812,92 +14790,67 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
     },
 
 #if P_GEN_4_CROSS_EVOS
+    // ONE PIECE: SPECIES_OP_YASOPP_MAXIMO (YASOPP MÁXIMO, desde el Nv. 85)
     [SPECIES_RHYPERIOR] =
     {
-        .baseHP        = 115,
-        .baseAttack    = 140,
-        .baseDefense   = 130,
-        .baseSpeed     = 40,
-        .baseSpAttack  = 55,
-        .baseSpDefense = 55,
-        .types = MON_TYPES(TYPE_GROUND, TYPE_ROCK),
-        .catchRate = 30,
-    #if P_UPDATED_EXP_YIELDS >= GEN_8
-        .expYield = 268,
-    #elif P_UPDATED_EXP_YIELDS >= GEN_5
-        .expYield = 241,
-    #else
-        .expYield = 217,
-    #endif
-        .evYield_Attack = 3,
-        .genderRatio = PERCENT_FEMALE(50),
+        .baseHP        = 110,
+        .baseAttack    = 150,
+        .baseDefense   = 100,
+        .baseSpeed     = 140,
+        .baseSpAttack  = 135,
+        .baseSpDefense = 105,
+        .types = MON_TYPES(TYPE_FIRE, TYPE_PSYCHIC), // Fuego / Haki
+        .catchRate = 0,
+        .expYield = 280,
+        .evYield_Attack = 1,
+        .genderRatio = MON_GENDERLESS,
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_SLOW,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MONSTER, EGG_GROUP_FIELD),
-        .abilities = { ABILITY_LIGHTNING_ROD, ABILITY_SOLID_ROCK, ABILITY_RECKLESS },
-        .bodyColor = BODY_COLOR_GRAY,
-        .speciesName = _("Rhyperior"),
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_SNIPER, ABILITY_KEEN_EYE, ABILITY_NO_GUARD },
+        .bodyColor = BODY_COLOR_BROWN,
+        .speciesName = _("YASOPP"),
         .cryId = CRY_RHYPERIOR,
         .natDexNum = NATIONAL_DEX_RHYPERIOR,
-        .categoryName = _("Drill"),
-        .height = 24,
-        .weight = 2828,
+        .categoryName = _("Máximo"),
+        .height = 18,
+        .weight = 750,
         .description = COMPOUND_STRING(
-            "It can launch a rock held in its hand\n"
-            "like a missile by tightening and then\n"
-            "expanding its muscles instantaneously.\n"
-            "Geodude are shot at rare times."),
-        .pokemonScale = 256,
-        .pokemonOffset = 3,
-        .trainerScale = 369,
-        .trainerOffset = 7,
-        .frontPic = gMonFrontPic_Rhyperior,
+            "Con la capa dorada y el Haki\n"
+            "encendido. Su último disparo\n"
+            "cruza el mar entero y nunca\n"
+            "jamás falla."),
+        .pokemonScale = 404,
+        .pokemonOffset = 19,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_OP_YasoppMaximo,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
-        .frontPicYOffset = 2,
+        .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
-            ANIMCMD_FRAME(0, 50),
-            ANIMCMD_FRAME(1, 25),
-            ANIMCMD_FRAME(0, 20),
-            ANIMCMD_FRAME(1, 25),
-            ANIMCMD_FRAME(0, 1),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 5),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 28),
+            ANIMCMD_FRAME(1, 20),
+            ANIMCMD_FRAME(0, 5),
         ),
-        .frontAnimId = ANIM_V_SHAKE_TWICE,
-        .backPic = gMonBackPic_Rhyperior,
+        .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .frontAnimDelay = 20,
+        .backPic = gMonBackPic_OP_YasoppMaximo,
         .backPicSize = MON_COORDS_SIZE(64, 64),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_V_SHAKE,
-        .palette = gMonPalette_Rhyperior,
-        .shinyPalette = gMonShinyPalette_Rhyperior,
-        .iconSprite = gMonIcon_Rhyperior,
-        .iconPalIndex = 0,
-#if P_GENDER_DIFFERENCES
-        .frontPicFemale = gMonFrontPic_RhyperiorF,
-        .frontPicSizeFemale = MON_COORDS_SIZE(64, 64),
-        .backPicFemale = gMonBackPic_RhyperiorF,
-        .backPicSizeFemale = MON_COORDS_SIZE(64, 64),
-#endif //P_GENDER_DIFFERENCES
-        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
-        SHADOW(2, 10, SHADOW_SIZE_XL_BATTLE_ONLY)
-        FOOTPRINT(Rhyperior)
-        OVERWORLD(
-            sPicTable_Rhyperior,
-            SIZE_32x32,
-            SHADOW_SIZE_M,
-            TRACKS_FOOT,
-            sAnimTable_Following,
-            gOverworldPalette_Rhyperior,
-            gShinyOverworldPalette_Rhyperior
-        )
-        OVERWORLD_FEMALE(
-            sPicTable_RhyperiorF,
-            SIZE_32x32,
-            SHADOW_SIZE_M,
-            TRACKS_FOOT,
-            sAnimTable_Following
-        )
-        .levelUpLearnset = sRhyperiorLevelUpLearnset,
-        .teachableLearnset = sRhyperiorTeachableLearnset,
+        .palette = gMonPalette_OP_YasoppMaximo,
+        .shinyPalette = gMonShinyPalette_OP_YasoppMaximo,
+        .iconSprite = gMonIcon_OP_YasoppMaximo,
+        .iconPalIndex = 3,
+        .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
+        SHADOW(-1, 1, SHADOW_SIZE_M)
+        FOOTPRINT(Mankey)
+        .levelUpLearnset = sOP_YasoppLevelUpLearnset,
+        .teachableLearnset = sMankeyTeachableLearnset,
     },
 #endif //P_GEN_4_CROSS_EVOS
 #endif //P_FAMILY_RHYHORN
@@ -15202,86 +15155,68 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
     },
 
 #if P_GEN_4_CROSS_EVOS
+    // ONE PIECE: SPECIES_OP_YASOPP (YASOPP TIRADOR, desde el Nv. 1)
     [SPECIES_TANGROWTH] =
     {
-        .baseHP        = 100,
-        .baseAttack    = 100,
-        .baseDefense   = 125,
-        .baseSpeed     = 50,
-        .baseSpAttack  = 110,
-        .baseSpDefense = 50,
-        .types = MON_TYPES(TYPE_GRASS),
-        .catchRate = 30,
-        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 187 : 211,
-        .evYield_Defense = 2,
-        .genderRatio = PERCENT_FEMALE(50),
+        .baseHP        = 80,
+        .baseAttack    = 95,
+        .baseDefense   = 70,
+        .baseSpeed     = 100,
+        .baseSpAttack  = 90,
+        .baseSpDefense = 75,
+        .types = MON_TYPES(TYPE_FIRE, TYPE_PSYCHIC), // Fuego / Haki
+        .catchRate = 0,
+        .expYield = 112,
+        .evYield_Attack = 1,
+        .genderRatio = MON_GENDERLESS,
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_GRASS),
-        .abilities = { ABILITY_CHLOROPHYLL, ABILITY_LEAF_GUARD, ABILITY_REGENERATOR },
-        .bodyColor = BODY_COLOR_BLUE,
-        .speciesName = _("Tangrowth"),
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_SNIPER, ABILITY_KEEN_EYE, ABILITY_NO_GUARD },
+        .bodyColor = BODY_COLOR_BROWN,
+        .speciesName = _("YASOPP"),
         .cryId = CRY_TANGROWTH,
         .natDexNum = NATIONAL_DEX_TANGROWTH,
-        .categoryName = _("Vine"),
-        .height = 20,
-        .weight = 1286,
+        .categoryName = _("Tirador"),
+        .height = 18,
+        .weight = 750,
         .description = COMPOUND_STRING(
-            "It ensnares prey by extending arms made\n"
-            "of vines. Even if one of its arms is eaten,\n"
-            "it's fine. The Pokémon regenerates quickly\n"
-            "and will go right back to normal."),
-        .pokemonScale = 261,
-        .pokemonOffset = 1,
-        .trainerScale = 334,
-        .trainerOffset = 4,
-        .frontPic = gMonFrontPic_Tangrowth,
+            "El tirador de los Piratas del\n"
+            "Pelirrojo. Dicen que le da a una\n"
+            "hormiga en el ojo a más de cien\n"
+            "metros con su mosquete."),
+        .pokemonScale = 404,
+        .pokemonOffset = 19,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_OP_Yasopp,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
-        .frontPicYOffset = 2,
+        .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
-            ANIMCMD_FRAME(0, 15),
-            ANIMCMD_FRAME(1, 15),
-            ANIMCMD_FRAME(0, 15),
-            ANIMCMD_FRAME(1, 15),
-            ANIMCMD_FRAME(0, 15),
-            ANIMCMD_FRAME(1, 15),
-            ANIMCMD_FRAME(0, 50),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 5),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 28),
+            ANIMCMD_FRAME(1, 20),
+            ANIMCMD_FRAME(0, 5),
         ),
-        .frontAnimId = ANIM_H_STRETCH,
-        .backPic = gMonBackPic_Tangrowth,
-        .backPicSize = MON_COORDS_SIZE(64, 56),
-        .backPicYOffset = 6,
-        .backAnimId = BACK_ANIM_GROW,
-        .palette = gMonPalette_Tangrowth,
-        .shinyPalette = gMonShinyPalette_Tangrowth,
-        .iconSprite = gMonIcon_Tangrowth,
-        .iconPalIndex = 0,
-#if P_GENDER_DIFFERENCES
-        .frontPicFemale = gMonFrontPic_TangrowthF,
-        .frontPicSizeFemale = MON_COORDS_SIZE(64, 64),
-#endif //P_GENDER_DIFFERENCES
-        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
-        SHADOW(-2, 9, SHADOW_SIZE_XL_BATTLE_ONLY)
-        FOOTPRINT(Tangrowth)
-        OVERWORLD(
-            sPicTable_Tangrowth,
-            SIZE_32x32,
-            SHADOW_SIZE_M,
-            TRACKS_FOOT,
-            sAnimTable_Following,
-            gOverworldPalette_Tangrowth,
-            gShinyOverworldPalette_Tangrowth
-        )
-        OVERWORLD_FEMALE(
-            sPicTable_TangrowthF,
-            SIZE_32x32,
-            SHADOW_SIZE_M,
-            TRACKS_FOOT,
-            sAnimTable_Following
-        )
-        .levelUpLearnset = sTangrowthLevelUpLearnset,
-        .teachableLearnset = sTangrowthTeachableLearnset,
+        .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .frontAnimDelay = 20,
+        .backPic = gMonBackPic_OP_Yasopp,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_V_SHAKE,
+        .palette = gMonPalette_OP_Yasopp,
+        .shinyPalette = gMonShinyPalette_OP_Yasopp,
+        .iconSprite = gMonIcon_OP_Yasopp,
+        .iconPalIndex = 5,
+        .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
+        SHADOW(-1, 1, SHADOW_SIZE_M)
+        FOOTPRINT(Mankey)
+        .levelUpLearnset = sOP_YasoppLevelUpLearnset,
+        .teachableLearnset = sMankeyTeachableLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 50, SPECIES_OP_YASOPP_COMBATE}),
     },
 #endif //P_GEN_4_CROSS_EVOS
 #endif //P_FAMILY_TANGELA
@@ -16922,78 +16857,68 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
     },
 
 #if P_GEN_4_CROSS_EVOS
+    // ONE PIECE: SPECIES_OP_YASOPP_COMBATE (YASOPP TIRADOR, desde el Nv. 50)
     [SPECIES_ELECTIVIRE] =
     {
-        .baseHP        = 75,
-        .baseAttack    = 123,
-        .baseDefense   = 67,
-        .baseSpeed     = 95,
-        .baseSpAttack  = 95,
+        .baseHP        = 90,
+        .baseAttack    = 115,
+        .baseDefense   = 80,
+        .baseSpeed     = 115,
+        .baseSpAttack  = 105,
         .baseSpDefense = 85,
-        .types = MON_TYPES(TYPE_ELECTRIC),
-        .catchRate = 30,
-    #if P_UPDATED_EXP_YIELDS >= GEN_8
-        .expYield = 270,
-    #elif P_UPDATED_EXP_YIELDS >= GEN_5
-        .expYield = 243,
-    #else
-        .expYield = 199,
-    #endif
-        .evYield_Attack = 3,
-        .itemRare = ITEM_ELECTIRIZER,
-        .genderRatio = PERCENT_FEMALE(25),
-        .eggCycles = 25,
+        .types = MON_TYPES(TYPE_FIRE, TYPE_PSYCHIC), // Fuego / Haki
+        .catchRate = 0,
+        .expYield = 210,
+        .evYield_Attack = 1,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_HUMAN_LIKE),
-        .abilities = { ABILITY_MOTOR_DRIVE, ABILITY_NONE, ABILITY_VITAL_SPIRIT },
-        .bodyColor = BODY_COLOR_YELLOW,
-        .speciesName = _("Electivire"),
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_SNIPER, ABILITY_KEEN_EYE, ABILITY_NO_GUARD },
+        .bodyColor = BODY_COLOR_BROWN,
+        .speciesName = _("YASOPP"),
         .cryId = CRY_ELECTIVIRE,
         .natDexNum = NATIONAL_DEX_ELECTIVIRE,
-        .categoryName = _("Thunderbolt"),
+        .categoryName = _("Tirador"),
         .height = 18,
-        .weight = 1386,
+        .weight = 750,
         .description = COMPOUND_STRING(
-            "When it gets excited, it thumps its chest.\n"
-            "With every thud, thunder roars, electric\n"
-            "sparks shower all around and blue sparks\n"
-            "begin to crackle between its horns."),
-        .pokemonScale = 267,
-        .pokemonOffset = 2,
-        .trainerScale = 286,
-        .trainerOffset = 1,
-        .frontPic = gMonFrontPic_Electivire,
+            "Con las correas de munición\n"
+            "cruzadas y el arma lista. No\n"
+            "malgasta ni una bala: cada tiro\n"
+            "va justo donde mira."),
+        .pokemonScale = 404,
+        .pokemonOffset = 19,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_OP_YasoppCombate,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
-            ANIMCMD_FRAME(1, 50),
-            ANIMCMD_FRAME(1, 15),
-            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 5),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 28),
+            ANIMCMD_FRAME(1, 20),
+            ANIMCMD_FRAME(0, 5),
         ),
-        .frontAnimId = ANIM_GLOW_YELLOW,
-        .backPic = gMonBackPic_Electivire,
-        .backPicSize = MON_COORDS_SIZE(64, 48),
-        .backPicYOffset = 9,
-        .backAnimId = BACK_ANIM_SHAKE_FLASH_YELLOW,
-        .palette = gMonPalette_Electivire,
-        .shinyPalette = gMonShinyPalette_Electivire,
-        .iconSprite = gMonIcon_Electivire,
-        .iconPalIndex = 1,
-        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
-        SHADOW(-3, 11, SHADOW_SIZE_XL_BATTLE_ONLY)
-        FOOTPRINT(Electivire)
-        OVERWORLD(
-            sPicTable_Electivire,
-            SIZE_32x32,
-            SHADOW_SIZE_M,
-            TRACKS_FOOT,
-            sAnimTable_Following,
-            gOverworldPalette_Electivire,
-            gShinyOverworldPalette_Electivire
-        )
-        .levelUpLearnset = sElectivireLevelUpLearnset,
-        .teachableLearnset = sElectivireTeachableLearnset,
+        .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .frontAnimDelay = 20,
+        .backPic = gMonBackPic_OP_YasoppCombate,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_V_SHAKE,
+        .palette = gMonPalette_OP_YasoppCombate,
+        .shinyPalette = gMonShinyPalette_OP_YasoppCombate,
+        .iconSprite = gMonIcon_OP_YasoppCombate,
+        .iconPalIndex = 5,
+        .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
+        SHADOW(-1, 1, SHADOW_SIZE_M)
+        FOOTPRINT(Mankey)
+        .levelUpLearnset = sOP_YasoppLevelUpLearnset,
+        .teachableLearnset = sMankeyTeachableLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 70, SPECIES_OP_YASOPP_HAKI}),
     },
 #endif //P_GEN_4_CROSS_EVOS
 #endif //P_FAMILY_ELECTABUZZ
@@ -17145,78 +17070,68 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
     },
 
 #if P_GEN_4_CROSS_EVOS
+    // ONE PIECE: SPECIES_OP_YASOPP_HAKI (YASOPP HAKI, desde el Nv. 70)
     [SPECIES_MAGMORTAR] =
     {
-        .baseHP        = 75,
-        .baseAttack    = 95,
-        .baseDefense   = 67,
-        .baseSpeed     = 83,
-        .baseSpAttack  = 125,
+        .baseHP        = 100,
+        .baseAttack    = 130,
+        .baseDefense   = 90,
+        .baseSpeed     = 125,
+        .baseSpAttack  = 120,
         .baseSpDefense = 95,
-        .types = MON_TYPES(TYPE_FIRE),
-        .catchRate = 30,
-    #if P_UPDATED_EXP_YIELDS >= GEN_8
-        .expYield = 270,
-    #elif P_UPDATED_EXP_YIELDS >= GEN_5
-        .expYield = 243,
-    #else
-        .expYield = 199,
-    #endif
-        .evYield_SpAttack = 3,
-        .itemRare = ITEM_MAGMARIZER,
-        .genderRatio = PERCENT_FEMALE(25),
-        .eggCycles = 25,
+        .types = MON_TYPES(TYPE_FIRE, TYPE_PSYCHIC), // Fuego / Haki
+        .catchRate = 0,
+        .expYield = 250,
+        .evYield_Attack = 1,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_HUMAN_LIKE),
-        .abilities = { ABILITY_FLAME_BODY, ABILITY_NONE, ABILITY_VITAL_SPIRIT },
-        .bodyColor = BODY_COLOR_RED,
-        .noFlip = TRUE,
-        .speciesName = _("Magmortar"),
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_SNIPER, ABILITY_KEEN_EYE, ABILITY_NO_GUARD },
+        .bodyColor = BODY_COLOR_BROWN,
+        .speciesName = _("YASOPP"),
         .cryId = CRY_MAGMORTAR,
         .natDexNum = NATIONAL_DEX_MAGMORTAR,
-        .categoryName = _("Blast"),
-        .height = 16,
-        .weight = 680,
+        .categoryName = _("Haki"),
+        .height = 18,
+        .weight = 750,
         .description = COMPOUND_STRING(
-            "According to what is known, a single pair\n"
-            "of male and female Magmortar lives in\n"
-            "one volcano. From its arm, it launches\n"
-            "fireballs hotter than 3,600ºF."),
-        .pokemonScale = 259,
-        .pokemonOffset = 1,
-        .trainerScale = 296,
-        .trainerOffset = 1,
-        .frontPic = gMonFrontPic_Magmortar,
+            "Su capa de estrellas ondea y el\n"
+            "Haki de Observación le enseña\n"
+            "dónde estará el rival antes de\n"
+            "que se mueva."),
+        .pokemonScale = 404,
+        .pokemonOffset = 19,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_OP_YasoppHaki,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
-            ANIMCMD_FRAME(1, 40),
-            ANIMCMD_FRAME(0, 1),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 5),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 28),
+            ANIMCMD_FRAME(1, 20),
+            ANIMCMD_FRAME(0, 5),
         ),
-        .frontAnimId = ANIM_V_STRETCH,
-        .backPic = gMonBackPic_Magmortar,
-        .backPicSize = MON_COORDS_SIZE(64, 56),
-        .backPicYOffset = 6,
-        .backAnimId = BACK_ANIM_SHAKE_GLOW_RED,
-        .palette = gMonPalette_Magmortar,
-        .shinyPalette = gMonShinyPalette_Magmortar,
-        .iconSprite = gMonIcon_Magmortar,
-        .iconPalIndex = 0,
-        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
-        SHADOW(4, 11, SHADOW_SIZE_XL_BATTLE_ONLY)
-        FOOTPRINT(Magmortar)
-        OVERWORLD(
-            sPicTable_Magmortar,
-            SIZE_32x32,
-            SHADOW_SIZE_M,
-            TRACKS_FOOT,
-            sAnimTable_Following,
-            gOverworldPalette_Magmortar,
-            gShinyOverworldPalette_Magmortar
-        )
-        .levelUpLearnset = sMagmortarLevelUpLearnset,
-        .teachableLearnset = sMagmortarTeachableLearnset,
+        .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .frontAnimDelay = 20,
+        .backPic = gMonBackPic_OP_YasoppHaki,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_V_SHAKE,
+        .palette = gMonPalette_OP_YasoppHaki,
+        .shinyPalette = gMonShinyPalette_OP_YasoppHaki,
+        .iconSprite = gMonIcon_OP_YasoppHaki,
+        .iconPalIndex = 5,
+        .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
+        SHADOW(-1, 1, SHADOW_SIZE_M)
+        FOOTPRINT(Mankey)
+        .levelUpLearnset = sOP_YasoppLevelUpLearnset,
+        .teachableLearnset = sMankeyTeachableLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 85, SPECIES_OP_YASOPP_MAXIMO}),
     },
 #endif //P_GEN_4_CROSS_EVOS
 #endif //P_FAMILY_MAGMAR
@@ -18649,208 +18564,197 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 #endif //P_GEN_2_CROSS_EVOS
 
 #if P_GEN_4_CROSS_EVOS
+    // ONE PIECE: SPECIES_OP_MONSTER (MONSTER MONO, desde el Nv. 1)
     [SPECIES_LEAFEON] =
     {
-        .baseHP        = 65,
-        .baseAttack    = 110,
-        .baseDefense   = 130,
-        .baseSpeed     = 95,
-        .baseSpAttack  = 60,
-        .baseSpDefense = 65,
-        .types = MON_TYPES(TYPE_GRASS),
-        .catchRate = 45,
-        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 184 : 196,
-        .evYield_Defense = 2,
-        .genderRatio = PERCENT_FEMALE(12.5),
-        .eggCycles = 35,
-        .friendship = 35,
+        .baseHP        = 60,
+        .baseAttack    = 75,
+        .baseDefense   = 55,
+        .baseSpeed     = 110,
+        .baseSpAttack  = 50,
+        .baseSpDefense = 60,
+        .types = MON_TYPES(TYPE_NORMAL, TYPE_FIGHTING), // Normal / Lucha
+        .catchRate = 0,
+        .expYield = 112,
+        .evYield_Attack = 1,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
-        .abilities = { ABILITY_LEAF_GUARD, ABILITY_LEAF_GUARD, ABILITY_CHLOROPHYLL },
-        .bodyColor = BODY_COLOR_GREEN,
-        .speciesName = _("Leafeon"),
+        .abilities = { ABILITY_TECHNICIAN, ABILITY_PICKUP, ABILITY_SKILL_LINK },
+        .bodyColor = BODY_COLOR_BROWN,
+        .speciesName = _("MONSTER"),
         .cryId = CRY_LEAFEON,
         .natDexNum = NATIONAL_DEX_LEAFEON,
-        .categoryName = _("Verdant"),
-        .height = 10,
-        .weight = 255,
+        .categoryName = _("Mono"),
+        .height = 5,
+        .weight = 120,
         .description = COMPOUND_STRING(
-            "Its cellular composition is closer to\n"
-            "that of a plant than an animal. It uses\n"
-            "photosynthesis to produce its energy\n"
-            "supply without eating food."),
-        .pokemonScale = 305,
-        .pokemonOffset = 8,
-        .trainerScale = 257,
+            "El mono de Bonk Punch. Siempre\n"
+            "va en su hombro y salta sobre\n"
+            "los rivales para arañarles la\n"
+            "cara."),
+        .pokemonScale = 404,
+        .pokemonOffset = 19,
+        .trainerScale = 256,
         .trainerOffset = 0,
-        .frontPic = gMonFrontPic_Leafeon,
-        .frontPicSize = MON_COORDS_SIZE(56, 48),
-        .frontPicYOffset = 9,
+        .frontPic = gMonFrontPic_OP_Monster,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
-            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 5),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 28),
             ANIMCMD_FRAME(1, 20),
             ANIMCMD_FRAME(0, 5),
         ),
-        .frontAnimId = ANIM_SHRINK_GROW,
-        .backPic = gMonBackPic_Leafeon,
-        .backPicSize = MON_COORDS_SIZE(48, 64),
+        .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .frontAnimDelay = 20,
+        .backPic = gMonBackPic_OP_Monster,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
         .backPicYOffset = 0,
-        .backAnimId = BACK_ANIM_SHRINK_GROW_VIBRATE,
-        .palette = gMonPalette_Leafeon,
-        .shinyPalette = gMonShinyPalette_Leafeon,
-        .iconSprite = gMonIcon_Leafeon,
-        .iconPalIndex = 1,
-        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
-        SHADOW(0, 4, SHADOW_SIZE_M)
-        FOOTPRINT(Leafeon)
-        OVERWORLD(
-            sPicTable_Leafeon,
-            SIZE_32x32,
-            SHADOW_SIZE_M,
-            TRACKS_FOOT,
-            sAnimTable_Following,
-            gOverworldPalette_Leafeon,
-            gShinyOverworldPalette_Leafeon
-        )
-        .levelUpLearnset = sLeafeonLevelUpLearnset,
-        .teachableLearnset = sLeafeonTeachableLearnset,
+        .backAnimId = BACK_ANIM_V_SHAKE,
+        .palette = gMonPalette_OP_Monster,
+        .shinyPalette = gMonShinyPalette_OP_Monster,
+        .iconSprite = gMonIcon_OP_Monster,
+        .iconPalIndex = 2,
+        .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
+        SHADOW(-1, 1, SHADOW_SIZE_M)
+        FOOTPRINT(Mankey)
+        .levelUpLearnset = sOP_MonsterLevelUpLearnset,
+        .teachableLearnset = sMankeyTeachableLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 50, SPECIES_OP_MONSTER_COMBATE}),
     },
 
+    // ONE PIECE: SPECIES_OP_MONSTER_COMBATE (MONSTER COMBATE, desde el Nv. 50)
     [SPECIES_GLACEON] =
     {
-        .baseHP        = 65,
-        .baseAttack    = 60,
-        .baseDefense   = 110,
-        .baseSpeed     = 65,
-        .baseSpAttack  = 130,
-        .baseSpDefense = 95,
-        .types = MON_TYPES(TYPE_ICE),
-        .catchRate = 45,
-        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 184 : 196,
-        .evYield_SpAttack = 2,
-        .genderRatio = PERCENT_FEMALE(12.5),
-        .eggCycles = 35,
-        .friendship = 35,
+        .baseHP        = 75,
+        .baseAttack    = 95,
+        .baseDefense   = 65,
+        .baseSpeed     = 130,
+        .baseSpAttack  = 55,
+        .baseSpDefense = 70,
+        .types = MON_TYPES(TYPE_NORMAL, TYPE_FIGHTING), // Normal / Lucha
+        .catchRate = 0,
+        .expYield = 210,
+        .evYield_Attack = 1,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
-        .abilities = { ABILITY_SNOW_CLOAK, ABILITY_SNOW_CLOAK, ABILITY_ICE_BODY },
-        .bodyColor = BODY_COLOR_BLUE,
-        .speciesName = _("Glaceon"),
+        .abilities = { ABILITY_TECHNICIAN, ABILITY_PICKUP, ABILITY_SKILL_LINK },
+        .bodyColor = BODY_COLOR_BROWN,
+        .speciesName = _("MONSTER"),
         .cryId = CRY_GLACEON,
         .natDexNum = NATIONAL_DEX_GLACEON,
-        .categoryName = _("Fresh Snow"),
-        .height = 8,
-        .weight = 259,
+        .categoryName = _("Combate"),
+        .height = 5,
+        .weight = 120,
         .description = COMPOUND_STRING(
-            "It can control its body temperature\n"
-            "at will. This enables it to freeze the\n"
-            "moisture in the atmosphere, creating\n"
-            "flurries of diamond dust."),
-        .pokemonScale = 366,
-        .pokemonOffset = 10,
-        .trainerScale = 257,
+            "Con su cinta roja en la frente\n"
+            "y muñequeras. Salta de un lado\n"
+            "a otro tan rápido que el rival\n"
+            "no sabe dónde mirar."),
+        .pokemonScale = 404,
+        .pokemonOffset = 19,
+        .trainerScale = 256,
         .trainerOffset = 0,
-        .frontPic = gMonFrontPic_Glaceon,
-        .frontPicSize = MON_COORDS_SIZE(64, 56),
-        .frontPicYOffset = 10,
+        .frontPic = gMonFrontPic_OP_MonsterCombate,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
-            ANIMCMD_FRAME(0, 1),
-            ANIMCMD_FRAME(1, 36),
-            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 5),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 28),
+            ANIMCMD_FRAME(1, 20),
+            ANIMCMD_FRAME(0, 5),
         ),
-        .frontAnimId = ANIM_V_STRETCH,
-        .backPic = gMonBackPic_Glaceon,
-        .backPicSize = MON_COORDS_SIZE(56, 64),
-        .backPicYOffset = 6,
-        .backAnimId = BACK_ANIM_SHRINK_GROW_VIBRATE,
-        .palette = gMonPalette_Glaceon,
-        .shinyPalette = gMonShinyPalette_Glaceon,
-        .iconSprite = gMonIcon_Glaceon,
-        .iconPalIndex = 0,
-        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
-        SHADOW(0, 3, SHADOW_SIZE_M)
-        FOOTPRINT(Glaceon)
-        OVERWORLD(
-            sPicTable_Glaceon,
-            SIZE_32x32,
-            SHADOW_SIZE_M,
-            TRACKS_FOOT,
-            sAnimTable_Following,
-            gOverworldPalette_Glaceon,
-            gShinyOverworldPalette_Glaceon
-        )
-        .levelUpLearnset = sGlaceonLevelUpLearnset,
-        .teachableLearnset = sGlaceonTeachableLearnset,
+        .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .frontAnimDelay = 20,
+        .backPic = gMonBackPic_OP_MonsterCombate,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_V_SHAKE,
+        .palette = gMonPalette_OP_MonsterCombate,
+        .shinyPalette = gMonShinyPalette_OP_MonsterCombate,
+        .iconSprite = gMonIcon_OP_MonsterCombate,
+        .iconPalIndex = 3,
+        .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
+        SHADOW(-1, 1, SHADOW_SIZE_M)
+        FOOTPRINT(Mankey)
+        .levelUpLearnset = sOP_MonsterLevelUpLearnset,
+        .teachableLearnset = sMankeyTeachableLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 70, SPECIES_OP_MONSTER_MAXIMO}),
     },
 #endif //P_GEN_4_CROSS_EVOS
 
 #if P_GEN_6_CROSS_EVOS
+    // ONE PIECE: SPECIES_OP_MONSTER_MAXIMO (MONSTER MÁXIMO, desde el Nv. 70)
     [SPECIES_SYLVEON] =
     {
-        .baseHP        = 95,
-        .baseAttack    = 65,
-        .baseDefense   = 65,
-        .baseSpeed     = 60,
-        .baseSpAttack  = 110,
-        .baseSpDefense = 130,
-        .types = MON_TYPES(TYPE_FAIRY),
-        .catchRate = 45,
-        .expYield = 184,
-        .evYield_SpDefense = 2,
-        .genderRatio = PERCENT_FEMALE(12.5),
-        .eggCycles = 35,
+        .baseHP        = 90,
+        .baseAttack    = 120,
+        .baseDefense   = 80,
+        .baseSpeed     = 150,
+        .baseSpAttack  = 60,
+        .baseSpDefense = 85,
+        .types = MON_TYPES(TYPE_NORMAL, TYPE_FIGHTING), // Normal / Lucha
+        .catchRate = 0,
+        .expYield = 250,
+        .evYield_Attack = 1,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
-        .abilities = { ABILITY_CUTE_CHARM, ABILITY_CUTE_CHARM, ABILITY_PIXILATE },
-        .bodyColor = BODY_COLOR_PINK,
-        .noFlip = TRUE,
-        .speciesName = _("Sylveon"),
+        .abilities = { ABILITY_TECHNICIAN, ABILITY_PICKUP, ABILITY_SKILL_LINK },
+        .bodyColor = BODY_COLOR_BROWN,
+        .speciesName = _("MONSTER"),
         .cryId = CRY_SYLVEON,
         .natDexNum = NATIONAL_DEX_SYLVEON,
-        .categoryName = _("Intertwine"),
-        .height = 10,
-        .weight = 235,
+        .categoryName = _("Máximo"),
+        .height = 5,
+        .weight = 120,
         .description = COMPOUND_STRING(
-            "Its ribbonlike feelers give off an aura\n"
-            "that weakens hostility in its prey, causing\n"
-            "them to let down their guard. A moment\n"
-            "later, it pounces."),
-        .pokemonScale = 305,
-        .pokemonOffset = 7,
-        .trainerScale = 257,
+            "Crece enorme y fiero, con la\n"
+            "cinta negra y muñequeras de\n"
+            "oro. Su furia de mono derriba\n"
+            "hasta a un gigante."),
+        .pokemonScale = 404,
+        .pokemonOffset = 19,
+        .trainerScale = 256,
         .trainerOffset = 0,
-        .frontPic = gMonFrontPic_Sylveon,
-        .frontPicSize = MON_COORDS_SIZE(48, 56),
-        .frontPicYOffset = 4,
+        .frontPic = gMonFrontPic_OP_MonsterMaximo,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
-            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 5),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 28),
             ANIMCMD_FRAME(1, 20),
             ANIMCMD_FRAME(0, 5),
         ),
-        .frontAnimId = ANIM_SHRINK_GROW,
-        .backPic = gMonBackPic_Sylveon,
+        .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .frontAnimDelay = 20,
+        .backPic = gMonBackPic_OP_MonsterMaximo,
         .backPicSize = MON_COORDS_SIZE(64, 64),
-        .backPicYOffset = 4,
-        .backAnimId = BACK_ANIM_SHRINK_GROW_VIBRATE,
-        .palette = gMonPalette_Sylveon,
-        .shinyPalette = gMonShinyPalette_Sylveon,
-        .iconSprite = gMonIcon_Sylveon,
-        .iconPalIndex = 0,
-        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
-        SHADOW(2, 9, SHADOW_SIZE_M)
-        FOOTPRINT(Sylveon)
-        OVERWORLD(
-            sPicTable_Sylveon,
-            SIZE_32x32,
-            SHADOW_SIZE_M,
-            TRACKS_FOOT,
-            sAnimTable_Following_Asym,
-            gOverworldPalette_Sylveon,
-            gShinyOverworldPalette_Sylveon
-        )
-        .levelUpLearnset = sSylveonLevelUpLearnset,
-        .teachableLearnset = sSylveonTeachableLearnset,
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_V_SHAKE,
+        .palette = gMonPalette_OP_MonsterMaximo,
+        .shinyPalette = gMonShinyPalette_OP_MonsterMaximo,
+        .iconSprite = gMonIcon_OP_MonsterMaximo,
+        .iconPalIndex = 3,
+        .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
+        SHADOW(-1, 1, SHADOW_SIZE_M)
+        FOOTPRINT(Mankey)
+        .levelUpLearnset = sOP_MonsterLevelUpLearnset,
+        .teachableLearnset = sMankeyTeachableLearnset,
     },
 #endif //P_GEN_6_CROSS_EVOS
 #endif //P_FAMILY_EEVEE

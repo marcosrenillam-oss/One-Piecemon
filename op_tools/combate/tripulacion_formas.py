@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
-"""Las formas de LUCKY ROUX y BENN BECKMAN como especies que evolucionan por nivel (láminas del
-usuario op_tools/sprites/referencias/lucky_roux_completo.webp y benn_completo.webp,
-"Formas / Estados" y "Estadísticas por forma"):
+"""Las formas de la tripulación de Shanks como especies que evolucionan por nivel (láminas del
+usuario op_tools/sprites/referencias/<nombre>_completo.webp, "Formas / Estados"):
   LUCKY ROUX  Base Nv. 1-49 -> Combate 50 -> Máximo 70
   BENN        Base Nv. 1-49 -> Haki 50 -> Haki Avanzado 70
+  YASOPP      Base Nv. 1-49 -> Combate 50 -> Haki 70 -> Máximo 85
+  BONK PUNCH  Base Nv. 1-49 -> Combate 50 -> Máximo 70
+  MONSTER     Base Nv. 1-49 -> Combate 50 -> Máximo 70
 
 Huecos de especie (include/constants/species.h):
   SPECIES_OP_LUCKY_ROUX = MUNCHLAX, _COMBATE = SNORLAX, _MAXIMO = LICKITUNG
   SPECIES_OP_BENN = TAUROS, _HAKI = KANGASKHAN, _HAKI_AV = LAPRAS
+  SPECIES_OP_YASOPP = TANGROWTH, _COMBATE = ELECTIVIRE, _HAKI = MAGMORTAR, _MAXIMO = RHYPERIOR
+  SPECIES_OP_BONK = TYROGUE, _COMBATE = PERRSERKER, _MAXIMO = MAGNEZONE
+  SPECIES_OP_MONSTER = LEAFEON, _COMBATE = GLACEON, _MAXIMO = SYLVEON
 Toma la entrada de MANKEY (LUFFY base) como molde, igual que shanks_formas.py, y declara sus
 gráficos en src/data/graphics/pokemon.h. Se puede volver a ejecutar.
 
@@ -64,6 +69,81 @@ PERSONAJES = [
               "para que hasta un almirante se lo\n"
               "piense dos veces."),
          ]),
+    dict(nombre="YASOPP", simbolo="Yasopp", learnset="sOP_YasoppLevelUpLearnset",
+         tipos="MON_TYPES(TYPE_FIRE, TYPE_PSYCHIC), // Fuego / Haki",
+         habilidades="{ ABILITY_SNIPER, ABILITY_KEEN_EYE, ABILITY_NO_GUARD }",
+         alto=18, peso=750, color="BODY_COLOR_BROWN",
+         formas=[
+             ("TANGROWTH", "SPECIES_OP_YASOPP", "", "yasopp", 1, (80, 95, 70, 100, 90, 75), "Tirador",
+              "El tirador de los Piratas del\n"
+              "Pelirrojo. Dicen que le da a una\n"
+              "hormiga en el ojo a más de cien\n"
+              "metros con su mosquete."),
+             ("ELECTIVIRE", "SPECIES_OP_YASOPP_COMBATE", "Combate", "yasopp_combate", 50,
+              (90, 115, 80, 115, 105, 85), "Tirador",
+              "Con las correas de munición\n"
+              "cruzadas y el arma lista. No\n"
+              "malgasta ni una bala: cada tiro\n"
+              "va justo donde mira."),
+             ("MAGMORTAR", "SPECIES_OP_YASOPP_HAKI", "Haki", "yasopp_haki", 70,
+              (100, 130, 90, 125, 120, 95), "Haki",
+              "Su capa de estrellas ondea y el\n"
+              "Haki de Observación le enseña\n"
+              "dónde estará el rival antes de\n"
+              "que se mueva."),
+             ("RHYPERIOR", "SPECIES_OP_YASOPP_MAXIMO", "Maximo", "yasopp_maximo", 85,
+              (110, 150, 100, 140, 135, 105), "Máximo",
+              "Con la capa dorada y el Haki\n"
+              "encendido. Su último disparo\n"
+              "cruza el mar entero y nunca\n"
+              "jamás falla."),
+         ]),
+    dict(nombre="BONK PUNCH", simbolo="Bonk", learnset="sOP_BonkLevelUpLearnset",
+         tipos="MON_TYPES(TYPE_FIGHTING, TYPE_NORMAL), // Lucha / Normal",
+         habilidades="{ ABILITY_IRON_FIST, ABILITY_GUTS, ABILITY_INNER_FOCUS }",
+         alto=19, peso=1400, color="BODY_COLOR_BROWN",
+         formas=[
+             ("TYROGUE", "SPECIES_OP_BONK", "", "bonk", 1, (110, 115, 100, 60, 45, 80), "Puño Muelle",
+              "El Puño del Muelle. Un pirata\n"
+              "de Shanks que pelea con los\n"
+              "puños desnudos. Va siempre con\n"
+              "su mono, Monster."),
+             ("PERRSERKER", "SPECIES_OP_BONK_COMBATE", "Combate", "bonk_combate", 50,
+              (125, 140, 115, 70, 50, 90), "Combate",
+              "Con las vendas en los puños y\n"
+              "el chaleco abierto. Cada golpe\n"
+              "suena como un cañonazo en el\n"
+              "puerto."),
+             ("MAGNEZONE", "SPECIES_OP_BONK_MAXIMO", "Maximo", "bonk_maximo", 70,
+              (140, 165, 135, 75, 55, 105), "Máximo",
+              "Con el abrigo de capitán y los\n"
+              "guantes de hierro. Su Bonk\n"
+              "Supremo hace temblar el suelo\n"
+              "de toda la isla."),
+         ]),
+    dict(nombre="MONSTER", simbolo="Monster", learnset="sOP_MonsterLevelUpLearnset",
+         tipos="MON_TYPES(TYPE_NORMAL, TYPE_FIGHTING), // Normal / Lucha",
+         habilidades="{ ABILITY_TECHNICIAN, ABILITY_PICKUP, ABILITY_SKILL_LINK }",
+         alto=5, peso=120, color="BODY_COLOR_BROWN",
+         formas=[
+             ("LEAFEON", "SPECIES_OP_MONSTER", "", "monster", 1, (60, 75, 55, 110, 50, 60), "Mono",
+              "El mono de Bonk Punch. Siempre\n"
+              "va en su hombro y salta sobre\n"
+              "los rivales para arañarles la\n"
+              "cara."),
+             ("GLACEON", "SPECIES_OP_MONSTER_COMBATE", "Combate", "monster_combate", 50,
+              (75, 95, 65, 130, 55, 70), "Combate",
+              "Con su cinta roja en la frente\n"
+              "y muñequeras. Salta de un lado\n"
+              "a otro tan rápido que el rival\n"
+              "no sabe dónde mirar."),
+             ("SYLVEON", "SPECIES_OP_MONSTER_MAXIMO", "Maximo", "monster_maximo", 70,
+              (90, 120, 80, 150, 60, 85), "Máximo",
+              "Crece enorme y fiero, con la\n"
+              "cinta negra y muñequeras de\n"
+              "oro. Su furia de mono derriba\n"
+              "hasta a un gigante."),
+         ]),
 ]
 CONSTANTES = (
     "#define SPECIES_OP_LUCKY_ROUX         SPECIES_MUNCHLAX\n"
@@ -72,15 +152,30 @@ CONSTANTES = (
     "#define SPECIES_OP_BENN               SPECIES_TAUROS\n"
     "#define SPECIES_OP_BENN_HAKI          SPECIES_KANGASKHAN // Haki (Nv. 50)\n"
     "#define SPECIES_OP_BENN_HAKI_AV       SPECIES_LAPRAS     // Haki Avanzado (Nv. 70)\n")
+CONSTANTES2 = (
+    "#define SPECIES_OP_YASOPP             SPECIES_TANGROWTH\n"
+    "#define SPECIES_OP_YASOPP_COMBATE     SPECIES_ELECTIVIRE // Combate (Nv. 50)\n"
+    "#define SPECIES_OP_YASOPP_HAKI        SPECIES_MAGMORTAR  // Haki (Nv. 70)\n"
+    "#define SPECIES_OP_YASOPP_MAXIMO      SPECIES_RHYPERIOR  // Máximo (Nv. 85)\n"
+    "#define SPECIES_OP_BONK               SPECIES_TYROGUE\n"
+    "#define SPECIES_OP_BONK_COMBATE       SPECIES_PERRSERKER // Combate (Nv. 50)\n"
+    "#define SPECIES_OP_BONK_MAXIMO        SPECIES_MAGNEZONE  // Máximo (Nv. 70)\n"
+    "#define SPECIES_OP_MONSTER            SPECIES_LEAFEON\n"
+    "#define SPECIES_OP_MONSTER_COMBATE    SPECIES_GLACEON    // Combate (Nv. 50)\n"
+    "#define SPECIES_OP_MONSTER_MAXIMO     SPECIES_SYLVEON    // Máximo (Nv. 70)\n")
 
 
 def constantes():
     c = open(SF.CONSTANTES).read()
-    if "SPECIES_OP_LUCKY_ROUX " in c:
-        return
-    ancla = "#define SPECIES_OP_SHANKS_EMPERADOR  SPECIES_PINSIR    // Emperador (Nv. 85)\n"
-    assert ancla in c
-    open(SF.CONSTANTES, "w").write(c.replace(ancla, ancla + CONSTANTES, 1))
+    if "SPECIES_OP_LUCKY_ROUX " not in c:
+        ancla = "#define SPECIES_OP_SHANKS_EMPERADOR  SPECIES_PINSIR    // Emperador (Nv. 85)\n"
+        assert ancla in c
+        c = c.replace(ancla, ancla + CONSTANTES, 1)
+    if "SPECIES_OP_YASOPP " not in c:
+        ancla = CONSTANTES.split("\n")[-2] + "\n"
+        assert ancla in c
+        c = c.replace(ancla, ancla + CONSTANTES2, 1)
+    open(SF.CONSTANTES, "w").write(c)
 
 
 def main():
@@ -133,8 +228,8 @@ def main():
     g = open(SF.GRAFICOS).read()
     ancla = '    const u8 gMonIcon_OP_Luffy[] = INCGFX_U8("graphics/pokemon/onepiece/luffy/icon.png", ".4bpp.rlfast");\n'
     assert ancla in g
-    g = re.sub(r"    // ONE PIECE: LUCKY ROUX Y BENN\n(    const [^\n]*_OP_(LuckyRoux|Benn)[^\n]*\n)+", "", g)
-    decl = "    // ONE PIECE: LUCKY ROUX Y BENN\n"
+    g = re.sub(r"    // ONE PIECE: (LUCKY ROUX Y BENN|TRIPULACIÓN DE SHANKS)\n(    const [^\n]*_OP_(LuckyRoux|Benn|Yasopp|Bonk|Monster)[^\n]*\n)+", "", g)
+    decl = "    // ONE PIECE: TRIPULACIÓN DE SHANKS\n"
     for P in PERSONAJES:
         for hueco, const, suf, carpeta, *_ in P["formas"]:
             d = "graphics/pokemon/onepiece/%s/" % carpeta
@@ -147,7 +242,7 @@ def main():
                          s, d, s, d, s, d, s, d, s, d)
     g = g.replace(ancla, ancla + decl, 1)
     open(SF.GRAFICOS, "w").write(g)
-    print("LUCKY ROUX (50 / 70) y BENN (50 / 70)")
+    print("LUCKY ROUX, BENN, YASOPP, BONK PUNCH y MONSTER")
 
 
 if __name__ == "__main__":

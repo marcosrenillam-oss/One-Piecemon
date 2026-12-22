@@ -669,6 +669,224 @@ def generar():
                + golpe(0, 0, anim=0, sonido="SE_M_EXPLOSION", sacudida=(12, 0, 16, 1))
                + ["\tdelay 8"] + sin_tinte(ATQ, MOR, 8) + fondo("RGB(4, 0, 8)", 10, vuelta=True))
 
+    # --- YASOPP, BONK PUNCH y MONSTER con los efectos de sus láminas ---
+    YAe = lambda n: "gOPYa%sSpriteTemplate" % n
+    BKe = lambda n: "gOPBk%sSpriteTemplate" % n
+    MOe = lambda n: "gOPMo%sSpriteTemplate" % n
+    ORO, AZUL, NAR = "RGB(31, 24, 4)", "RGB(8, 14, 31)", "RGB(31, 14, 2)"
+
+    def bala(n=7, y=-6, imp=None, se="SE_M_DOUBLE_SLAP", tx=0, ty=0):
+        """Disparo del mosquete de Yasopp: fogonazo, bala y estallido en el rival."""
+        return (suena(se) + fijo(YAe("Fogonazo"), ATQ, 24, y, 4)
+                + lineal(YAe("Fogonazo"), ATQ, 24, y, RIV, tx, ty, n, 0) + [f"\tdelay {n}"]
+                + fijo(imp or YAe("Impacto"), RIV, tx, ty, 8) + golpe(tx, ty, anim=1, sonido=None, sacudida=(4, 0, 6, 1)))
+
+    def aura(quien, color, ida=6):
+        return tinte(quien, color, ida)
+
+    def puno(efecto="Impacto", lejos=10, dur=5, x=0, y=0, sonido="SE_M_COMET_PUNCH", sac=(6, 0, 8, 1)):
+        """Bonk se lanza y el puño estalla en el rival."""
+        return (suena("SE_M_TAKE_DOWN") + embiste(lejos, dur) + [f"\tdelay {dur}"]
+                + fijo(BKe(efecto), RIV, x, y, 8) + golpe(x, y, anim=0, sonido=sonido, sacudida=sac))
+
+    def zarpa(x=0, y=0, se="SE_M_SCRATCH"):
+        return suena(se, "SOUND_PAN_TARGET") + fijo(MOe("Tajo"), RIV, x, y, 8) + golpe(x, y, anim=1, sonido=None, sacudida=(3, 0, 6, 1))
+
+    def brinco(x=0, y=0):
+        """Monster salta en arco hasta el rival."""
+        return (suena("SE_M_JUMP_KICK") + lineal(MOe("Salto"), ATQ, 0, -10, RIV, x, y - 10, 8, 0) + ["\tdelay 8"]
+                + fijo(MOe("Chispa"), RIV, x, y, 8) + golpe(x, y, anim=1, sonido="SE_M_COMET_PUNCH", sacudida=(4, 0, 6, 1)))
+
+    # YASOPP
+    g += guion("OP_YaDisparo", bala(n=5))
+    g += guion("OP_YaPunteria", suena("SE_M_LOCK_ON") + fijo(YAe("Mira"), ATQ, 0, -6, 16) + aura(ATQ, ORO)
+               + ["\tdelay 14"] + sin_tinte(ATQ, ORO, 6))
+    g += guion("OP_YaDoble", bala(n=5, tx=-6, ty=-4) + ["\tdelay 3"] + bala(n=5, tx=6, ty=4))
+    g += guion("OP_YaPaso", suena("SE_M_DOUBLE_TEAM") + fijo(YAe("Ondas"), ATQ, -10, 0, 12)
+               + lineal(YAe("Estela"), ATQ, 20, 0, ATQ, -24, 0, 8, 0, sobre=ATQ)
+               + ["\tcreatevisualtask AnimTask_ShakeMon2, 2, ANIM_ATTACKER, 3, 0, 8, 1", "\tdelay 12"])
+    g += guion("OP_YaImpacto", bala(n=6, imp=YAe("Bala"), se="SE_M_EXPLOSION")
+               + golpe(0, 0, anim=0, sonido="SE_M_MEGA_KICK", sacudida=(6, 0, 8, 1)))
+    g += guion("OP_YaLejano", fijo(YAe("Ojo"), ATQ, 0, -16, 10) + ["\tdelay 8"]
+               + suena("SE_M_SELF_DESTRUCT") + fijo(YAe("Fogonazo"), ATQ, 24, -6, 5)
+               + lineal(YAe("Bala"), ATQ, 24, -6, RIV, 0, 0, 12, 0) + ["\tdelay 12"]
+               + fijo(YAe("Impacto"), RIV, 0, 0, 10) + golpe(0, 0, anim=0, sonido=None, sacudida=(6, 0, 10, 1)))
+    g += guion("OP_YaMira", suena("SE_M_LOCK_ON") + fijo(YAe("Foco"), RIV, 0, 0, 18) + fijo(YAe("Mira"), RIV, 0, 0, 18)
+               + ["\tcreatevisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 1, 0, 8, 1", "\tdelay 18"])
+    g += guion("OP_YaRebote", suena("SE_M_DOUBLE_SLAP") + fijo(YAe("Fogonazo"), ATQ, 24, -6, 4)
+               + lineal(YAe("Fogonazo"), ATQ, 24, -6, RIV, -20, -34, 6, 0) + ["\tdelay 6"]
+               + suena("SE_M_VITAL_THROW", "SOUND_PAN_TARGET") + fijo(YAe("Foco"), RIV, -20, -34, 4)
+               + lineal(YAe("Fogonazo"), RIV, -20, -34, RIV, 0, 0, 4, 0) + ["\tdelay 4"]
+               + fijo(YAe("Impacto"), RIV, 0, 0, 8) + golpe(0, 0, anim=1, sonido=None, sacudida=(5, 0, 8, 1)))
+    g += guion("OP_YaCobertura", suena("SE_M_REFLECT") + aura(ATQ, "RGB(20, 16, 10)")
+               + fijo(YAe("Ondas"), ATQ, 14, -4, 14) + ["\tdelay 14"] + sin_tinte(ATQ, "RGB(20, 16, 10)", 6))
+    g += guion("OP_YaRafaga", sum([suena("SE_M_DOUBLE_SLAP") + fijo(YAe("Fogonazo"), ATQ, 24, -6, 3)
+                                   + lineal(YAe("Fogonazo"), ATQ, 24, -6, RIV, (k % 3 - 1) * 12, (k % 2) * 10 - 5, 5, 0)
+                                   + ["\tdelay 3"] for k in range(5)], [])
+               + ["\tdelay 4"] + fijo(YAe("Impacto"), RIV, -10, -6, 8) + fijo(YAe("Impacto"), RIV, 10, 6, 8)
+               + golpe(0, 0, anim=1, sonido="SE_M_EXPLOSION", sacudida=(5, 0, 10, 1)))
+    g += guion("OP_YaOjo", suena("SE_M_DETECT") + fijo(YAe("Ojo"), ATQ, 0, -14, 18) + aura(ATQ, ORO, 8)
+               + ["\tdelay 16"] + sin_tinte(ATQ, ORO, 8))
+    g += guion("OP_YaPreciso", fijo(YAe("Mira"), RIV, 0, 0, 12) + ["\tdelay 10"] + bala(n=4, imp=YAe("Bala"), se="SE_M_SELF_DESTRUCT"))
+    g += guion("OP_YaEsquiva", suena("SE_M_DOUBLE_TEAM") + fijo(YAe("Ondas"), ATQ, 0, -4, 14)
+               + lineal(YAe("Estela"), ATQ, -24, 6, ATQ, 24, 6, 8, 0, sobre=ATQ) + ["\tdelay 4"]
+               + lineal(YAe("Estela"), ATQ, 24, -10, ATQ, -24, -10, 8, 0, sobre=ATQ)
+               + ["\tcreatevisualtask AnimTask_ShakeMon2, 2, ANIM_ATTACKER, 4, 0, 10, 1", "\tdelay 12"])
+    g += guion("OP_YaMarca", suena("SE_M_LOCK_ON") + fijo(YAe("Foco"), RIV, 0, 0, 16) + ["\tdelay 6"]
+               + fijo(YAe("Mira"), RIV, 0, 0, 12) + aura(RIV, "RGB(31, 6, 6)") + ["\tdelay 12"] + sin_tinte(RIV, "RGB(31, 6, 6)", 6))
+    g += guion("OP_YaConcentracion", suena("SE_M_DETECT") + aura(ATQ, ORO, 8) + fijo(YAe("Ojo"), ATQ, 0, -16, 16)
+               + fijo(YAe("Foco"), ATQ, 0, 2, 16) + ["\tdelay 16"] + sin_tinte(ATQ, ORO, 8))
+    g += guion("OP_YaPercepcion", suena("SE_M_DETECT") + aura(ATQ, AZUL) + fijo(YAe("Ojo"), ATQ, 0, -16, 12) + ["\tdelay 10"]
+               + suena("SE_M_PSYBEAM", "SOUND_PAN_TARGET") + lineal(YAe("Ondas"), ATQ, 20, -6, RIV, 0, 0, 8, 0) + ["\tdelay 8"]
+               + fijo(YAe("Impacto"), RIV, 0, 0, 8) + golpe(0, 0, anim=0, sonido=None, sacudida=(5, 0, 10, 1))
+               + sin_tinte(ATQ, AZUL, 6))
+    g += guion("OP_YaSalva", fondo("RGB(10, 6, 0)", 8) + sum([suena("SE_M_EXPLOSION") + fijo(YAe("Fogonazo"), ATQ, 24, -10 + k * 4, 3)
+               + lineal(YAe("Bala"), ATQ, 24, -10 + k * 4, RIV, (k % 3 - 1) * 14, (k % 2) * 12 - 6, 6, 0) + ["\tdelay 3"]
+               for k in range(4)], []) + ["\tdelay 5"]
+               + fijo(YAe("Impacto"), RIV, -12, 0, 10) + fijo(YAe("Impacto"), RIV, 12, 4, 10)
+               + golpe(0, 0, anim=0, sonido="SE_M_SELF_DESTRUCT", sacudida=(8, 0, 12, 1)) + ["\tdelay 6"]
+               + fondo("RGB(10, 6, 0)", 8, vuelta=True))
+    g += guion("OP_YaEstelar", suena("SE_M_SELF_DESTRUCT") + fijo(YAe("Fogonazo"), ATQ, 24, -6, 5)
+               + lineal(YAe("Estelar"), ATQ, 20, -6, RIV, -8, 0, 9, 0) + ["\tdelay 9"]
+               + fijo(YAe("Impacto"), RIV, 0, 0, 10) + golpe(0, 0, anim=0, sonido="SE_M_EXPLOSION", sacudida=(7, 0, 10, 1)))
+    g += guion("OP_YaPrediccion", suena("SE_M_DETECT") + aura(ATQ, AZUL, 8) + fijo(YAe("Ojo"), ATQ, 0, -16, 18)
+               + fijo(YAe("Ondas"), ATQ, 0, 4, 18) + ["\tdelay 18"] + sin_tinte(ATQ, AZUL, 8))
+    g += guion("OP_YaImpactoEstelar", fondo("RGB(2, 2, 10)", 8) + aura(ATQ, ORO) + fijo(YAe("Mira"), RIV, 0, 0, 10) + ["\tdelay 8"]
+               + suena("SE_M_SELF_DESTRUCT") + lineal(YAe("Estelar"), ATQ, 20, -6, RIV, -8, 0, 8, 0) + ["\tdelay 8"]
+               + fijo(YAe("Bala"), RIV, 0, 0, 10) + fijo(YAe("Impacto"), RIV, 0, 0, 12)
+               + ["\tcreatevisualtask AnimTask_ShakeBattlePlatforms, 2, 5, 0, 12, 1"]
+               + golpe(0, 0, anim=0, sonido="SE_M_EXPLOSION", sacudida=(9, 0, 12, 1)) + ["\tdelay 6"]
+               + sin_tinte(ATQ, ORO, 6) + fondo("RGB(2, 2, 10)", 8, vuelta=True))
+    g += guion("OP_YaUltimo", fondo("RGB(2, 2, 8)", 10) + suena("SE_M_DETECT") + aura(ATQ, ORO, 8)
+               + fijo(YAe("Ojo"), ATQ, 0, -16, 14) + fijo(YAe("Foco"), RIV, 0, 0, 20) + fijo(YAe("Mira"), RIV, 0, 0, 20)
+               + ["\tdelay 16"] + suena("SE_M_SELF_DESTRUCT") + fijo(YAe("Fogonazo"), ATQ, 24, -6, 6)
+               + lineal(YAe("Estelar"), ATQ, 20, -6, RIV, -8, 0, 10, 0) + ["\tdelay 4"]
+               + lineal(YAe("Bala"), ATQ, 20, -6, RIV, 0, 0, 8, 0) + ["\tdelay 8"]
+               + fijo(YAe("Impacto"), RIV, -8, -6, 14) + fijo(YAe("Impacto"), RIV, 8, 6, 14)
+               + ["\tcreatevisualtask AnimTask_ShakeBattlePlatforms, 2, 8, 0, 16, 1"]
+               + golpe(0, 0, anim=0, sonido="SE_M_SELF_DESTRUCT", sacudida=(12, 0, 16, 1)) + ["\tdelay 8"]
+               + sin_tinte(ATQ, ORO, 8) + fondo("RGB(2, 2, 8)", 10, vuelta=True))
+
+    # BONK PUNCH
+    g += guion("OP_BkPunetazo", puno(sonido="SE_M_COMET_PUNCH", sac=(4, 0, 6, 1)))
+    g += guion("OP_BkGuardia", suena("SE_M_HARDEN") + aura(ATQ, "RGB(20, 20, 24)") + fijo(BKe("Ondas"), ATQ, 14, -4, 14)
+               + ["\tdelay 14"] + sin_tinte(ATQ, "RGB(20, 20, 24)", 6))
+    g += guion("OP_BkGancho", suena("SE_M_TAKE_DOWN") + embiste(10, 5) + lineal(BKe("Estela"), ATQ, 0, 8, RIV, -10, 0, 5, 0)
+               + ["\tdelay 5"] + fijo(BKe("Impacto"), RIV, -6, -4, 8) + golpe(-6, -4, anim=0, sonido="SE_M_COMET_PUNCH", sacudida=(5, 0, 8, 1)))
+    g += guion("OP_BkEmpuje", suena("SE_M_TAKE_DOWN") + embiste(14, 6) + lineal(BKe("Ondas"), ATQ, 10, 0, RIV, -6, 0, 6, 0)
+               + ["\tdelay 6"] + fijo(BKe("Polvo"), RIV, 0, 12, 10) + golpe(0, 0, anim=0, sonido="SE_M_MEGA_KICK", sacudida=(6, 0, 8, 1)))
+    g += guion("OP_BkPasoFirme", suena("SE_M_MEGA_KICK") + fijo(BKe("Polvo"), ATQ, 0, 16, 12)
+               + ["\tcreatevisualtask AnimTask_ScaleMonAndRestore, 5, -3, -3, 12, ANIM_ATTACKER, 0",
+                  "\tcreatevisualtask AnimTask_ShakeBattlePlatforms, 2, 3, 0, 8, 1"]
+               + aura(ATQ, NAR) + ["\tdelay 12"] + sin_tinte(ATQ, NAR, 6))
+    g += guion("OP_BkDirecto", suena("SE_M_DOUBLE_TEAM") + lineal(BKe("Estela"), ATQ, 0, 0, RIV, -12, 0, 4, 0) + embiste(12, 4)
+               + ["\tdelay 4"] + fijo(BKe("Impacto"), RIV, 0, 0, 8) + golpe(0, 0, anim=0, sonido="SE_M_COMET_PUNCH", sacudida=(5, 0, 8, 1)))
+    g += guion("OP_BkBloqueo", suena("SE_M_REFLECT") + aura(ATQ, "RGB(24, 24, 28)") + fijo(BKe("Ondas"), ATQ, 16, -4, 14)
+               + fijo(BKe("Estallido"), ATQ, 0, 14, 12) + ["\tdelay 14"] + sin_tinte(ATQ, "RGB(24, 24, 28)", 6))
+    g += guion("OP_BkDoble", puno(x=-8, y=-6, sac=(4, 0, 6, 1)) + ["\tdelay 3"] + puno(x=8, y=4, sac=(5, 0, 6, 1)))
+    g += guion("OP_BkUppercut", suena("SE_M_TAKE_DOWN") + embiste(10, 5) + ["\tdelay 5"]
+               + lineal(BKe("Impacto"), RIV, 0, 12, RIV, 0, -18, 6, 2) + ["\tdelay 3"]
+               + golpe(0, -10, anim=0, sonido="SE_M_MEGA_KICK2", sacudida=(0, 6, 8, 1)))
+    g += guion("OP_BkOnda", suena("SE_M_TAKE_DOWN") + embiste(8, 5) + ["\tdelay 3"] + suena("SE_M_PSYBEAM2", "SOUND_PAN_TARGET")
+               + lineal(BKe("Ondas"), ATQ, 16, -2, RIV, -8, 0, 8, 2) + ["\tdelay 8"]
+               + fijo(BKe("Impacto"), RIV, -10, 0, 8) + fijo(BKe("Impacto"), RIV, 10, 4, 8)
+               + golpe(0, 0, anim=0, sonido=None, sacudida=(6, 0, 10, 1)))
+    g += guion("OP_BkCarga", suena("SE_M_CHARGE") + aura(ATQ, "RGB(31, 6, 2)", 8) + fijo(BKe("Rojo"), ATQ, 0, 8, 16)
+               + ["\tcreatevisualtask AnimTask_ScaleMonAndRestore, 5, -4, -4, 12, ANIM_ATTACKER, 0", "\tdelay 16"]
+               + sin_tinte(ATQ, "RGB(31, 6, 2)", 8))
+    g += guion("OP_BkContra", suena("SE_M_REFLECT") + fijo(BKe("Ondas"), ATQ, 14, -4, 8) + ["\tdelay 8"]
+               + puno("Golpe", lejos=12, sonido="SE_M_MEGA_KICK", sac=(7, 0, 8, 1)))
+    g += guion("OP_BkSuelo", suena("SE_M_TAKE_DOWN") + embiste(6, 4) + ["\tdelay 4"] + suena("SE_M_EARTHQUAKE", "SOUND_PAN_TARGET")
+               + fijo(BKe("Estallido"), RIV, 0, 14, 14) + fijo(BKe("Escombros"), RIV, 0, 6, 14)
+               + ["\tcreatevisualtask AnimTask_ShakeBattlePlatforms, 2, 6, 0, 14, 1"]
+               + golpe(0, 6, anim=0, sonido=None, sacudida=(8, 0, 12, 1)))
+    g += guion("OP_BkFinta", suena("SE_M_DOUBLE_TEAM") + lineal(BKe("Estela"), ATQ, 0, -12, ATQ, -24, -12, 4, 0, sobre=ATQ)
+               + ["\tdelay 4"] + puno(lejos=14, dur=4))
+    g += guion("OP_BkReforzado", suena("SE_M_HARDEN") + aura(ATQ, "RGB(16, 16, 20)", 6) + ["\tdelay 6"]
+               + puno("Golpe", lejos=14, sonido="SE_M_MEGA_KICK2", sac=(8, 0, 10, 1)) + sin_tinte(ATQ, "RGB(16, 16, 20)", 6))
+    g += guion("OP_BkSismico", fondo("RGB(8, 4, 0)", 8) + suena("SE_M_EARTHQUAKE") + embiste(6, 4) + ["\tdelay 4"]
+               + fijo(BKe("Estallido"), RIV, -12, 14, 16) + fijo(BKe("Estallido"), RIV, 12, 16, 16)
+               + fijo(BKe("Roca"), RIV, -6, -4, 12) + fijo(BKe("Polvo"), RIV, 8, 8, 14)
+               + ["\tcreatevisualtask AnimTask_ShakeBattlePlatforms, 2, 10, 0, 18, 1"]
+               + golpe(0, 6, anim=0, sonido="SE_M_ROCK_THROW", sacudida=(10, 0, 14, 1)) + ["\tdelay 6"]
+               + fondo("RGB(8, 4, 0)", 8, vuelta=True))
+    g += guion("OP_BkDobleGancho", puno("Golpe", x=-8, y=-4, sac=(6, 0, 6, 1)) + ["\tdelay 2"]
+               + puno("Golpe", x=8, y=4, sonido="SE_M_MEGA_KICK2", sac=(7, 0, 8, 1)))
+    g += guion("OP_BkRuptura", puno(lejos=12) + fijo(BKe("Roca"), RIV, -10, -6, 12) + fijo(BKe("Escombros"), RIV, 6, 8, 12)
+               + ["\tdelay 6"] + golpe(0, 0, anim=0, sonido="SE_M_ROCK_THROW", sacudida=(6, 0, 8, 1)))
+    g += guion("OP_BkColosal", fondo("RGB(10, 2, 0)", 8) + suena("SE_M_CHARGE") + fijo(BKe("Rojo"), ATQ, 0, 8, 14)
+               + aura(ATQ, "RGB(31, 6, 2)") + ["\tdelay 12"]
+               + puno("Golpe", lejos=16, dur=6, sonido="SE_M_MEGA_KICK2", sac=(10, 0, 12, 1))
+               + fijo(BKe("Estallido"), RIV, 0, 14, 12) + ["\tcreatevisualtask AnimTask_ShakeBattlePlatforms, 2, 8, 0, 14, 1", "\tdelay 8"]
+               + sin_tinte(ATQ, "RGB(31, 6, 2)", 6) + fondo("RGB(10, 2, 0)", 8, vuelta=True))
+    g += guion("OP_BkCombo", sum([suena("SE_M_COMET_PUNCH") + embiste(6, 3) + ["\tdelay 3"]
+                                  + fijo(BKe("Impacto"), RIV, (k % 3 - 1) * 10, (k % 2) * 10 - 5, 5)
+                                  + golpe((k % 3 - 1) * 10, (k % 2) * 10 - 5, anim=1, sonido=None, sacudida=(3, 0, 4, 1))
+                                  for k in range(5)], [])
+               + puno("Golpe", lejos=14, sonido="SE_M_MEGA_KICK2", sac=(9, 0, 10, 1)))
+    g += guion("OP_BkSupremo", fondo("RGB(12, 0, 0)", 10) + suena("SE_M_UPROAR") + aura(ATQ, "RGB(31, 4, 0)", 8)
+               + fijo(BKe("Rojo"), ATQ, 0, 8, 18) + ["\tdelay 14"] + suena("SE_M_DOUBLE_TEAM")
+               + lineal(BKe("Estela"), ATQ, 0, 0, RIV, -14, 0, 5, 0) + embiste(16, 6) + ["\tdelay 6"]
+               + fijo(BKe("Golpe"), RIV, 0, 0, 14) + fijo(BKe("Estallido"), RIV, 0, 14, 16) + fijo(BKe("Escombros"), RIV, 0, 4, 16)
+               + ["\tcreatevisualtask AnimTask_ShakeBattlePlatforms, 2, 12, 0, 18, 1"]
+               + golpe(0, 0, anim=0, sonido="SE_M_SELF_DESTRUCT", sacudida=(12, 0, 16, 1)) + ["\tdelay 8"]
+               + sin_tinte(ATQ, "RGB(31, 4, 0)", 8) + fondo("RGB(12, 0, 0)", 10, vuelta=True))
+
+    # MONSTER
+    g += guion("OP_MoAranazo", suena("SE_M_TAKE_DOWN") + embiste(8, 4) + ["\tdelay 4"] + zarpa())
+    g += guion("OP_MoSalto", brinco())
+    g += guion("OP_MoMordisco", suena("SE_M_TAKE_DOWN") + embiste(10, 4) + ["\tdelay 4"] + suena("SE_M_BITE", "SOUND_PAN_TARGET")
+               + fijo(MOe("Impacto"), RIV, 0, -4, 8) + golpe(0, -4, anim=0, sonido=None, sacudida=(5, 0, 8, 1)))
+    g += guion("OP_MoColetazo", suena("SE_M_TAIL_WHIP") + embiste(6, 4) + ["\tdelay 4"] + fijo(MOe("Tajo"), RIV, 0, 8, 10)
+               + aura(RIV, "RGB(10, 10, 16)") + ["\tdelay 8"] + sin_tinte(RIV, "RGB(10, 10, 16)", 6))
+    g += guion("OP_MoAgilidad", suena("SE_M_DOUBLE_TEAM") + lineal(MOe("Estela"), ATQ, -24, 6, ATQ, 24, 6, 6, 0, sobre=ATQ)
+               + ["\tdelay 3"] + lineal(MOe("Estela"), ATQ, 24, -6, ATQ, -24, -6, 6, 0, sobre=ATQ)
+               + ["\tcreatevisualtask AnimTask_ShakeMon2, 2, ANIM_ATTACKER, 4, 0, 10, 1", "\tdelay 12"])
+    g += guion("OP_MoVoltereta", fijo(MOe("Espiral"), ATQ, 0, -6, 8) + ["\tdelay 6"] + brinco(0, -4))
+    g += guion("OP_MoGrito", suena("SE_M_SCREECH") + lineal(BKe("Ondas"), ATQ, 16, -10, RIV, 0, -4, 10, 2)
+               + ["\tcreatevisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 3, 0, 12, 1", "\tdelay 12"])
+    g += guion("OP_MoZarpazo", suena("SE_M_TAKE_DOWN") + embiste(10, 4) + ["\tdelay 4"] + zarpa(-6, -6) + ["\tdelay 3"]
+               + zarpa(6, 6, "SE_M_RAZOR_WIND"))
+    g += guion("OP_MoFinta", suena("SE_M_DOUBLE_TEAM") + fijo(MOe("Nube"), ATQ, 0, 8, 10)
+               + lineal(MOe("Estela"), ATQ, 0, 0, RIV, -10, 0, 5, 0) + ["\tdelay 5"]
+               + fijo(MOe("Impacto"), RIV, 0, 0, 8) + golpe(0, 0, anim=1, sonido="SE_M_COMET_PUNCH", sacudida=(4, 0, 6, 1)))
+    g += guion("OP_MoRebote", sum([suena("SE_M_JUMP_KICK") + fijo(MOe("Salto"), RIV, (k - 1) * 18, -14 + k * 4, 6) + ["\tdelay 4"]
+                                   for k in range(3)], []) + fijo(MOe("Impacto"), RIV, 0, 0, 8)
+               + golpe(0, 0, anim=0, sonido="SE_M_MEGA_KICK", sacudida=(5, 0, 8, 1)))
+    g += guion("OP_MoVeloz", suena("SE_M_DOUBLE_TEAM") + lineal(MOe("Estela"), ATQ, 0, 0, RIV, -10, 0, 3, 0) + embiste(12, 3)
+               + ["\tdelay 3"] + fijo(MOe("Golpe"), RIV, 0, 0, 8) + golpe(0, 0, anim=0, sonido="SE_M_COMET_PUNCH", sacudida=(5, 0, 8, 1)))
+    g += guion("OP_MoPatada", brinco(0, -6) + zarpa(0, 4, "SE_M_MEGA_KICK"))
+    g += guion("OP_MoAcrobacia", fijo(MOe("Espiral"), ATQ, 0, -6, 8) + fijo(MOe("Salto"), ATQ, 0, -18, 8) + ["\tdelay 6"]
+               + brinco(-8, -4) + zarpa(8, 4, "SE_M_RAZOR_WIND"))
+    g += guion("OP_MoDistraccion", suena("SE_M_SWAGGER") + fijo(MOe("Huella"), RIV, -10, -6, 12) + ["\tdelay 4"]
+               + fijo(MOe("Huella"), RIV, 10, 6, 12) + fijo(MOe("Espiral"), RIV, 0, -16, 14)
+               + aura(RIV, "RGB(31, 8, 8)") + ["\tdelay 12"] + sin_tinte(RIV, "RGB(31, 8, 8)", 6))
+    g += guion("OP_MoPuno", suena("SE_M_TAKE_DOWN") + embiste(12, 5) + ["\tdelay 5"] + fijo(MOe("Golpe"), RIV, 0, 0, 10)
+               + golpe(0, 0, anim=0, sonido="SE_M_COMET_PUNCH", sacudida=(7, 0, 8, 1)))
+    g += guion("OP_MoSaltoDoble", brinco(-10, 0) + ["\tdelay 2"] + brinco(10, 4))
+    g += guion("OP_MoGiro", suena("SE_M_SWIFT") + fijo(MOe("Espiral"), ATQ, 0, 0, 10)
+               + ["\tcreatevisualtask AnimTask_ShakeMon2, 2, ANIM_ATTACKER, 2, 0, 8, 1", "\tdelay 8"]
+               + embiste(12, 4) + ["\tdelay 4"] + zarpa(-6, 0) + fijo(MOe("Golpe"), RIV, 4, 4, 8)
+               + golpe(4, 4, anim=0, sonido="SE_M_MEGA_KICK", sacudida=(6, 0, 8, 1)))
+    g += guion("OP_MoCarrera", suena("SE_M_DOUBLE_TEAM") + fijo(MOe("Nube"), ATQ, -8, 10, 12)
+               + lineal(MOe("Estela"), ATQ, 0, 4, RIV, -10, 4, 6, 0) + embiste(16, 6) + ["\tdelay 6"]
+               + fijo(MOe("Golpe"), RIV, 0, 0, 10) + fijo(MOe("Nube"), RIV, 0, 12, 12)
+               + ["\tcreatevisualtask AnimTask_ShakeBattlePlatforms, 2, 4, 0, 10, 1"]
+               + golpe(0, 0, anim=0, sonido="SE_M_MEGA_KICK2", sacudida=(8, 0, 10, 1)))
+    g += guion("OP_MoCombo", sum([zarpa((k % 3 - 1) * 10, (k % 2) * 10 - 5, "SE_M_SCRATCH" if k % 2 else "SE_M_BITE")
+                                  + fijo(MOe("Chispa"), RIV, (1 - k % 3) * 8, 4, 4) + ["\tdelay 2"] for k in range(5)], [])
+               + fijo(MOe("Golpe"), RIV, 0, 0, 10) + golpe(0, 0, anim=0, sonido="SE_M_COMET_PUNCH", sacudida=(8, 0, 10, 1)))
+    g += guion("OP_MoEmbestida", suena("SE_M_TAKE_DOWN") + lineal(MOe("Estela"), ATQ, 0, 0, RIV, -12, 0, 5, 0) + embiste(18, 6)
+               + ["\tdelay 6"] + fijo(MOe("Golpe"), RIV, 0, 0, 10) + fijo(MOe("Nube"), RIV, 0, 12, 12)
+               + golpe(0, 0, anim=0, sonido="SE_M_MEGA_KICK2", sacudida=(9, 0, 10, 1)))
+    g += guion("OP_MoFuria", fondo("RGB(12, 2, 0)", 10) + suena("SE_M_UPROAR") + aura(ATQ, "RGB(31, 6, 0)", 8)
+               + fijo(MOe("Espiral"), ATQ, 0, -8, 14) + fijo(BKe("Rojo"), ATQ, 0, 8, 14) + ["\tdelay 12"]
+               + sum([zarpa((k % 3 - 1) * 12, (k % 2) * 12 - 6, "SE_M_RAZOR_WIND") + ["\tdelay 2"] for k in range(4)], [])
+               + brinco(0, 0) + fijo(MOe("Golpe"), RIV, 0, 0, 14)
+               + ["\tcreatevisualtask AnimTask_ShakeBattlePlatforms, 2, 10, 0, 16, 1"]
+               + golpe(0, 0, anim=0, sonido="SE_M_SELF_DESTRUCT", sacudida=(12, 0, 16, 1)) + ["\tdelay 8"]
+               + sin_tinte(ATQ, "RGB(31, 6, 0)", 8) + fondo("RGB(12, 2, 0)", 10, vuelta=True))
+
     cab = ["@ ONE PIECE: guiones de animación propios.",
            "@ Generado por op_tools/combate/anims.py. No editar a mano.", ""]
     return "\n".join(cab + g)
@@ -691,7 +909,19 @@ NOMBRES = ["PistolaGoma", "GloboGoma", "MetralletaGoma", "LatigoGoma", "BazookaG
            # técnicas de Benn Beckman
            "BnDisparo", "BnApuntar", "BnRapido", "BnCorteTiro", "BnIntimidacion", "BnPreciso", "BnSupresion",
            "BnObservacion", "BnDoble", "BnMarcado", "BnCargado", "BnContra", "BnPrecision", "BnRafagaHaki",
-           "BnConquistador", "BnImplacable", "BnLejano", "BnPresion", "BnEstratega", "BnInterrupcion", "BnDominio"]
+           "BnConquistador", "BnImplacable", "BnLejano", "BnPresion", "BnEstratega", "BnInterrupcion", "BnDominio",
+           # técnicas de Yasopp
+           "YaDisparo", "YaPunteria", "YaDoble", "YaPaso", "YaImpacto", "YaLejano", "YaMira", "YaRebote", "YaCobertura",
+           "YaRafaga", "YaOjo", "YaPreciso", "YaEsquiva", "YaMarca", "YaConcentracion", "YaPercepcion", "YaSalva",
+           "YaEstelar", "YaPrediccion", "YaImpactoEstelar", "YaUltimo",
+           # técnicas de Bonk Punch
+           "BkPunetazo", "BkGuardia", "BkGancho", "BkEmpuje", "BkPasoFirme", "BkDirecto", "BkBloqueo", "BkDoble",
+           "BkUppercut", "BkOnda", "BkCarga", "BkContra", "BkSuelo", "BkFinta", "BkReforzado", "BkSismico",
+           "BkDobleGancho", "BkRuptura", "BkColosal", "BkCombo", "BkSupremo",
+           # técnicas de Monster
+           "MoAranazo", "MoSalto", "MoMordisco", "MoColetazo", "MoAgilidad", "MoVoltereta", "MoGrito", "MoZarpazo",
+           "MoFinta", "MoRebote", "MoVeloz", "MoPatada", "MoAcrobacia", "MoDistraccion", "MoPuno", "MoSaltoDoble",
+           "MoGiro", "MoCarrera", "MoCombo", "MoEmbestida", "MoFuria"]
 
 if __name__ == "__main__":
     with open(SALIDA, "w") as f:

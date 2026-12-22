@@ -130,15 +130,15 @@ def escribir_mensajes():
     """Mensaje largo de combate de las técnicas de LUFFY y de SHANKS."""
     import luffy_tecnicas as LT
     m = ["// ONE PIECE: generado por op_tools/combate/shanks_tecnicas.py (y luffy_tecnicas.py)",
-         "// Mensaje de combate de las técnicas de LUFFY, SHANKS, LUCKY ROUX y BENN con su nombre completo.",
+         "// Mensaje de combate de las técnicas de LUFFY, SHANKS y su tripulación con su nombre completo.",
          "static const u8 *OP_MensajeUsoMovimiento(u32 move)", "{", "    switch (move)", "    {"]
     for tec in LT.TECNICAS:
         m.append('    case MOVE_%s: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} %s\\n%s!");' % (tec[1], tec[4], tec[3]))
     for tec in TECNICAS:
         m.append('    case MOVE_%s: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} %s\\n%s!");' % (
             tec[1], tec[3], LARGO.get(tec[1], tec[2])))
-    import tripulacion_tecnicas as TT                 # LUCKY ROUX y BENN BECKMAN
-    for tec in TT.LUCKY + TT.BENN:
+    import tripulacion_tecnicas as TT                 # LUCKY ROUX, BENN, YASOPP, BONK PUNCH y MONSTER
+    for tec in TT.TODAS:
         m.append('    case MOVE_%s: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} %s!");' % (tec[1], TT.mensaje(tec)))
     m += ["    default: return NULL;", "    }", "}", ""]
     open(MENSAJES, "w").write("\n".join(m))

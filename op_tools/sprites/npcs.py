@@ -20,7 +20,7 @@ OUT_PALS = os.path.join(ROOT, "graphics/object_events/palettes/onepiece")
 EDITADOS = set()
 
 # Muñecos de 32x32 que dibuja otro script (con sus formas): aquí solo se registran
-MUNECOS_32 = {"Shanks", "LuckyRoux", "Benn"}   # shanks_monigote.py, lucky_monigote.py, benn_monigote.py
+MUNECOS_32 = {"Shanks", "LuckyRoux", "Benn", "Yasopp"}   # shanks_, lucky_, benn_, yasopp_monigote.py
 
 # (CONSTANTE, NombreC, archivo base, {índice: (r,g,b)} [, [(fila0, fila1, {índice: índice_nuevo})]])
 NPCS = [
