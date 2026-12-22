@@ -76,8 +76,13 @@ def espalda(pieza, forma, esc_base):
     xs = np.nonzero(som)[1]
     if len(xs) < 20:                          # Gear Fifth: sin sombrero, el centro de la figura
         xs = np.nonzero(al.any(axis=0))[0]
-    cx = (xs.min() + xs.max()) / 2 * esc_base
-    p = L.escalar(pieza, esc_base)
+    # En la lámina el Gear Fourth y el Gear Fifth salen más bajos (el cartel del nombre les
+    # quita sitio): se agrandan hasta la altura de la base, sin pasar del lienzo de 128 de ancho,
+    # para que en combate se vean enteros y no hundidos tras el cuadro de texto.
+    w, h = pieza.size
+    esc = max(esc_base, min(61 / h, 126 / w))
+    cx = (xs.min() + xs.max()) / 2 * esc
+    p = L.escalar(pieza, esc)
     lienzo = Image.new("RGBA", (128, 64), (0, 0, 0, 0))
     lienzo.paste(p, (int(round(64 - cx)), 64 - p.size[1]), p)
     return lienzo

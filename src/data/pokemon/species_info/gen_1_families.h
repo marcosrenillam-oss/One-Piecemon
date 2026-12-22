@@ -8052,7 +8052,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .palette = gMonPalette_OP_LuffyG5,
         .shinyPalette = gMonShinyPalette_OP_LuffyG5,
         .iconSprite = gMonIcon_OP_LuffyG5,
-        .iconPalIndex = 2,
+        .iconPalIndex = 5,
         .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
         SHADOW(-1, 1, SHADOW_SIZE_M)
         FOOTPRINT(Mankey)
@@ -14105,7 +14105,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .palette = gMonPalette_OP_LuffyG3,
         .shinyPalette = gMonShinyPalette_OP_LuffyG3,
         .iconSprite = gMonIcon_OP_LuffyG3,
-        .iconPalIndex = 2,
+        .iconPalIndex = 0,
         .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
         SHADOW(-1, 1, SHADOW_SIZE_M)
         FOOTPRINT(Mankey)
@@ -14178,7 +14178,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .palette = gMonPalette_OP_LuffyG4,
         .shinyPalette = gMonShinyPalette_OP_LuffyG4,
         .iconSprite = gMonIcon_OP_LuffyG4,
-        .iconPalIndex = 5,
+        .iconPalIndex = 0,
         .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
         SHADOW(-1, 1, SHADOW_SIZE_M)
         FOOTPRINT(Mankey)

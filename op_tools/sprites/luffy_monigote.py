@@ -40,54 +40,56 @@ VISTA = ["frente", "espalda", "lado", "frente", "frente", "espalda", "espalda", 
 # pelo de punta de Luffy (f contorno, 4 pelo, 6 sombra, 5 brillo); la última fila cae
 # donde estaba el ala del sombrero, justo encima de la línea de pelo del muñeco
 PELO_PUNTA = {
+    # contorno cerrado (sin rajas por los lados); los mechones se marcan con el tono oscuro
     "frente": ["...f..ff..f...",
                "..f4ff44ff4f..",
                ".f4444444444f.",
-               "f445444444544f",
+               "f444644446444f",
                "f444444444444f",
-               "f44f444444f44f",
+               "f644444444446f",
                ".f4444444444f."],
     "espalda": ["...f..ff..f...",
                 "..f4ff44ff4f..",
                 ".f4444444444f.",
-                "f444454444444f",
+                "f444464444444f",
+                "f444444464444f",
                 "f444444444444f",
-                "f444444445444f",
                 ".f4444444444f."],
-    "lado": ["......f..f....",
-             "....ff4ff4ff..",
-             "...f44444444ff",
-             "..f4454444444f",
-             ".f444444444444",
-             ".f44f4444444f.",
-             "..f44444444f.."],
+    "lado": ["......f..f.....",
+             "....ff4ff4ff...",
+             "...f44444444f..",
+             "..f44444444444f",
+             ".f444644444446f",
+             ".f44444444444f.",
+             ".f4444444444f.."],
 }
 # pelo de Gear Fifth: una nube blanca (e blanco, 9 lila claro de sombra, f contorno lila)
 PELO_NUBE = {
-    "frente": [".f.ff..ff.ff.f.",
-               "fef99fef9fef9eff",
-               "feeeeeeeeeeeeef.",
-               "fe9eeeeeeeee9eef",
+    # nube cerrada: bultos redondos por fuera y solo sombra lila (9) por dentro, sin rayas
+    "frente": ["..ff..ff..ff..ff",
+               ".feeffeeffeeffee",
                "feeeeeeeeeeeeeef",
-               "fee9eeeeeeee9eef",
-               ".feefeeeeeefeef.",
-               "..ff.feeeef.ff.."],
-    "espalda": [".f.ff..ff.ff.f.",
-                "fef99fef9fef9eff",
-                "feeeeeeeeeeeeef.",
-                "fe9eeeeeeeee9eef",
+               "fe9eeeeeeeeeee9f",
+               "feeeeeeeeeeeeeef",
+               "fe9eeeeeeeeee9ef",
+               ".feeeeeeeeeeeef.",
+               "..f9eeeeeeee9f.."],
+    "espalda": ["..ff..ff..ff..ff",
+                ".feeffeeffeeffee",
                 "feeeeeeeeeeeeeef",
-                "feeeeee9eeeeeeef",
+                "fe9eeeeeeeeeee9f",
+                "feeeeeee9eeeeeef",
+                "feeeeeeeeeeeeeef",
                 ".feeeeeeeeeeeef.",
                 "..feeeeeeeeeef.."],
-    "lado": ["....f.ff.ff.f..",
-             "...fef9fef9ff.f",
-             "..feeeeeeeeeefe",
-             ".fe9eeeeeeee9ef",
+    "lado": ["...ff..ff..ff..",
+             "..feeffeeffeef.",
              ".feeeeeeeeeeeef",
-             "..fee9eeeeee9ef",
+             ".fe9eeeeeeeeeef",
+             ".feeeeeeeeee9ef",
+             "..feeeeeeeeeeef",
              "...feeeeeeeeef.",
-             "....ffeeeefff.."],
+             "....f9eeeeeef.."],
 }
 
 PALETA_BASE = [(115, 197, 164), (255, 213, 180), (255, 197, 148), (222, 148, 115), (48, 40, 56),
@@ -139,10 +141,10 @@ def quitar_sombrero(c, vista, pelo):
             for x in range(32):
                 if c[y, x] not in (PELO, PELO_OSC):
                     continue
-                if vista == "espalda" or (vista == "lado" and x >= cx) or (vista == "frente" and y <= ala + 2):
-                    c[y, x] = AMAR_CL if c[y, x] == PELO else AMAR
+                if vista == "espalda" or y <= ala + 2 or (vista == "lado" and x >= cx):
+                    c[y, x] = AMAR_CL if (c[y, x] == PELO or vista == "lado") else AMAR
     else:
-        plantilla(c, PELO_PUNTA[vista], ala, cx + (1 if vista == "lado" else 0),
+        plantilla(c, PELO_PUNTA[vista], ala, cx,
                   {"f": NEGRO, "4": PELO, "6": PELO_OSC, "5": PELO_OSC})
     return ala, cx
 
