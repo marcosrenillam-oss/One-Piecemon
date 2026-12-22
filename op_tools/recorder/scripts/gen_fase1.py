@@ -38,8 +38,14 @@ andar('RIGHT', 1); andar('DOWN', 5); salir()
 textos(65)
 # Salir de casa de Luffy (cama junto a la pared, mesa en el centro)
 andar('DOWN', 3); andar('RIGHT', 1); andar('DOWN', 2); salir()
+# Nuevos vecinos: el marinero retirado y los niños que juegan a piratas
+andar('RIGHT', 4); l.append('wait 20')
+textos(5)
+andar('UP', 7); l.append('hold LEFT 8'); l.append('wait 20'); face[0] = 'LEFT'
+textos(3)
+andar('DOWN', 7)
 # Paseo por el pueblo hasta la casa del pescador
-andar('LEFT', 4); andar('DOWN', 6); andar('RIGHT', 4); andar('UP', 1); entrar()
+andar('LEFT', 8); andar('DOWN', 6); andar('RIGHT', 4); andar('UP', 1); entrar()
 andar('UP', 2); andar('RIGHT', 2); andar('UP', 1); l.append('wait 20')
 textos(4)
 andar('DOWN', 1); andar('LEFT', 2); andar('DOWN', 3); salir()

@@ -43,10 +43,14 @@ que recolorean y dibujan encima. Los archivos reales que usa el juego son:
 | Red Force (barco de Shanks, 128×64) | `graphics/object_events/pics/onepiece/red_force.png` | `op_tools/sprites/red_force.py` |
 | Luffy en combate (frente, espalda, icono) | `graphics/pokemon/onepiece/luffy/` | `op_tools/sprites/luffy_combate.py` |
 | Luffy en la tarjeta y al lanzar en combate | `graphics/trainers/onepiece/` | `op_tools/sprites/luffy_combate.py` |
-| Señor de la Costa (Rey Marino) | `graphics/pokemon/onepiece/senor_costa/` (dibujo de Gyarados con paleta verde) | `op_tools/sprites/senor_costa.py` |
+| Señor de la Costa (rey marino inventado: combate, espalda, icono y mapa) | `graphics/pokemon/onepiece/senor_costa/` | `op_tools/sprites/rey_marino.py` |
 | Logo del título (antiguo, ya no se usa) | `graphics/title_screen/pokemon_logo.png` y `emerald_version.png` | `op_tools/sprites/titulo.py` |
 | Arranque: aviso, amanecer, bandera, título y mapa del tesoro del menú | `graphics/intro/copyright.png`, `graphics/onepiece/arranque/*.png` | `op_tools/sprites/arranque.py` (código en `src/op_intro.c`) |
 | Marcos de texto, cartel y paletas de menús | `graphics/text_window/*.png`, `graphics/interface/*.pal` | `op_tools/sprites/marcos.py` |
+| Combate: fondo de playa y cuadro de mensajes de madera | `graphics/battle_environment/sand/*`, `graphics/battle_interface/textbox*` | `op_tools/sprites/combate_ui.py` |
+| Rótulos de la ficha del personaje (PERFIL, HABILIDAD, BITÁCORA…) | `graphics/summary_screen/tiles.png` | `op_tools/sprites/etiquetas_ficha.py` |
+| Etiquetas de tipo One Piece | `graphics/types/*.png` y nombres en `src/data/types_info.h` | `op_tools/sprites/tipos.py` |
+| Cartel «SE BUSCA» de la tarjeta del jugador | `graphics/trainer_card/tiles.png` | `op_tools/sprites/tarjeta.py` |
 | Utilidades de pixel art (texto con la fuente del juego, degradados, guardado 4bpp/8bpp) | — | `op_tools/sprites/pixel.py` |
 
 Los sprites de personajes del mapa son de 16×32: 9 fotogramas en una tira de 144×32.
@@ -63,6 +67,7 @@ Los mapas de Villa Foosha se generan con scripts que reutilizan baldosas de Esme
 | Interior del PARTYS BAR + tileset `foosha_bar` | `op_tools/maps/build_bar.py` |
 | Interiores de las casas | `op_tools/maps/build_casas.py` |
 | Compilador de tilesets (paletas, baldosas, metatiles) | `op_tools/maps/compilador.py` |
+| Paleta de colores propia de cada lugar (Foosha) | `op_tools/maps/paletas_lugar.py` |
 
 ### Si editas uno a mano
 
@@ -78,3 +83,10 @@ Si me pasas el PNG, lo hago yo.
 4. Lo integro en el juego y te devuelvo un vídeo.
 
 Si te es más fácil, dibuja libremente (aunque no cumpla las reglas). Yo lo adapto a 16 colores y al tamaño correcto.
+
+### Música y textos
+
+| Qué | Lo genera |
+|---|---|
+| Canciones propias (MIDI + voicegroup `onepiece`) | `op_tools/musica/componer.py` |
+| Traducción de menús, tienda, opciones, guardar, caracteres y mensajes de combate | `op_tools/textos/traducir.py` |

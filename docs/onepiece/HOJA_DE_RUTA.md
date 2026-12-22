@@ -63,9 +63,38 @@ Láminas: [`sprites/arranque_v1.png`](sprites/arranque_v1.png),
 - [x] Escena de la cicatriz: Luffy se clava el cuchillo bajo el ojo para demostrar que es valiente
 - [x] Alcalde Woop Slap con sprite propio; Luffy con el chaleco abierto (brazos al aire)
 
-Pendiente para más adelante: música propia (ahora suena la de Esmeralda), interfaz de
-combate pirata, tipos propios de One Piece (Goma, Espadachín…), traducir el resto de
-menús (Mochila, Equipo, Opciones…).
+### Ronda 2: combate, música, menús y vecinos ✅
+
+Láminas: [`sprites/rey_marino_v1.png`](sprites/rey_marino_v1.png),
+[`sprites/combate_ui_v1.png`](sprites/combate_ui_v1.png), [`sprites/luffy_combate_v2.png`](sprites/luffy_combate_v2.png),
+[`sprites/red_force_v2.png`](sprites/red_force_v2.png), [`sprites/menus_v1.png`](sprites/menus_v1.png),
+[`sprites/tipos_v1.png`](sprites/tipos_v1.png), [`sprites/foosha_vecinos_v1.png`](sprites/foosha_vecinos_v1.png).
+Vídeos: [`videos/fase1_prologo.mp4`](videos/fase1_prologo.mp4) (partida) y
+[`videos/fase1_menus.mp4`](videos/fase1_menus.mp4) (recorrido por los menús).
+
+- [x] El Señor de la Costa ya no es Gyarados: rey marino inventado (anguila gigante con
+  aletas rojas, colmillos y bigotes), en combate, en el mapa y en el icono
+- [x] Paleta de colores propia de Foosha (hierba más cálida, mar más turquesa, arena dorada)
+  sin tocar las demás zonas: cada lugar puede tener la suya (`op_tools/maps/paletas_lugar.py`)
+- [x] Interfaz de combate pirata: fondo de playa con la isla y el molino, plataforma de
+  espuma y arena, cuadro de mensajes de madera con remaches dorados
+- [x] Música propia: «Mar del East Blue» (navegar y despedida), «Villa Foosha» (vals),
+  «Taberna» (giga en el bar) y «¡Al abordaje!» (combate)
+- [x] Luffy en combate: cicatriz, bajo del pantalón y golpe con el brazo estirado
+- [x] Red Force con tablones, friso dorado, velas con costuras y bandera; en la despedida
+  se despiden Benn, Lucky Roux y Yasopp y la cámara sigue al barco
+- [x] Menús traducidos: NAKAMAS (equipo), MOCHILA, FICHA PIRATA, tienda, opciones,
+  guardar, caracteres (naturalezas) y la habilidad «Cuerpo Goma»
+- [x] Menú START pirata: CARTELES (recompensas, aún sin activar), NAKAMAS, MOCHILA,
+  el nombre del jugador, GUARDAR, OPCIONES, SALIR. La tarjeta pasa a ser el cartel «SE BUSCA»
+- [x] Tipos One Piece (conservan la tabla de eficacias): LUCHA, CIELO, VENENO, TIERRA,
+  ROCA, BICHO, ALMA, ESPADA, FUEGO, MAR, PLANTA, RAYO, HAKI, HIELO, DRAGÓN, SOMBRA y
+  FRUTA (Fruta del Diablo). Luffy es LUCHA/FRUTA y Pistola Goma es de tipo LUCHA
+- [x] Más vecinos: la molinera, dos niños que juegan a piratas, un marinero retirado,
+  el nieto del alcalde, la hija del aldeano y la mujer del pescador
+
+Pendiente para más adelante: que los usuarios de Fruta sean débiles al MAR (tabla de
+tipos propia), dibujo de la mochila y textos de combate menos comunes aún en inglés.
 
 ## Fase 2: Shells Town
 

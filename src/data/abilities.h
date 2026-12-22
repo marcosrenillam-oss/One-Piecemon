@@ -709,8 +709,8 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
 
     [ABILITY_IRON_FIST] =
     {
-        .name = _("Iron Fist"),
-        .description = COMPOUND_STRING("Powers up punching moves."),
+        .name = _("Cuerpo Goma"),
+        .description = COMPOUND_STRING("Golpes de goma más fuertes."),
         .aiRating = 6,
     },
 

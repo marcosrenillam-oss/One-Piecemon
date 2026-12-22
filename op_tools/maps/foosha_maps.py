@@ -58,6 +58,10 @@ m["object_events"] = [
     obj(P + "WOMAN_2", 16, 17, "VillaFoosha_EventScript_Aldeana", move="MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT", rx=1),
     obj(P + "BOY_1", 27, 13, "VillaFoosha_EventScript_Nino", move="MOVEMENT_TYPE_WANDER_AROUND", rx=1, ry=1),
     obj(P + "FISHERMAN", 27, 25, "VillaFoosha_EventScript_Pescador", move="MOVEMENT_TYPE_FACE_DOWN"),
+    obj(P + "WOMAN_4", 24, 4, "VillaFoosha_EventScript_Molinera", move="MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT", rx=2),
+    obj(P + "LITTLE_BOY", 34, 8, "VillaFoosha_EventScript_NinoCapitan", move="MOVEMENT_TYPE_FACE_RIGHT"),
+    obj(P + "LITTLE_GIRL", 35, 8, "VillaFoosha_EventScript_NinaGrumete", move="MOVEMENT_TYPE_FACE_LEFT"),
+    obj(P + "SAILOR", 37, 15, "VillaFoosha_EventScript_MarineroViejo", move="MOVEMENT_TYPE_FACE_LEFT"),
 ]
 m["warp_events"] = [
     warp(19, 11, "MAP_VILLA_FOOSHA_BAR_MAKINO", 0),
@@ -97,12 +101,15 @@ def house(name, id_, layout, door, warp_id, objs):
     MAPS[name] = m
 
 house("VillaFoosha_CasaAlcalde", "MAP_VILLA_FOOSHA_CASA_ALCALDE", "LAYOUT_VILLA_FOOSHA_CASA_ALCALDE", (4, 8), 1,
-      [obj(P + "OLD_WOMAN", 6, 4, "VillaFoosha_CasaAlcalde_EventScript_Anciana", move="MOVEMENT_TYPE_FACE_LEFT")])
+      [obj(P + "OLD_WOMAN", 6, 4, "VillaFoosha_CasaAlcalde_EventScript_Anciana", move="MOVEMENT_TYPE_FACE_LEFT"),
+       obj(P + "BOY_2", 8, 6, "VillaFoosha_CasaAlcalde_EventScript_Nieto", move="MOVEMENT_TYPE_WANDER_UP_AND_DOWN", ry=1)])
 house("VillaFoosha_CasaLuffy", "MAP_VILLA_FOOSHA_CASA_LUFFY", "LAYOUT_VILLA_FOOSHA_CASA_LUFFY", (4, 8), 2, [])
 house("VillaFoosha_CasaAldeano", "MAP_VILLA_FOOSHA_CASA_ALDEANO", "LAYOUT_VILLA_FOOSHA_CASA_ALDEANO", (4, 8), 3,
-      [obj(P + "MAN_1", 7, 6, "VillaFoosha_CasaAldeano_EventScript_Aldeano", move="MOVEMENT_TYPE_WANDER_AROUND", rx=1, ry=1)])
+      [obj(P + "MAN_1", 7, 6, "VillaFoosha_CasaAldeano_EventScript_Aldeano", move="MOVEMENT_TYPE_WANDER_AROUND", rx=1, ry=1),
+       obj(P + "GIRL_1", 2, 3, "VillaFoosha_CasaAldeano_EventScript_Hija", move="MOVEMENT_TYPE_FACE_DOWN")])
 house("VillaFoosha_CasaPescador", "MAP_VILLA_FOOSHA_CASA_PESCADOR", "LAYOUT_VILLA_FOOSHA_CASA_PESCADOR", (4, 8), 4,
-      [obj(P + "FISHERMAN", 6, 4, "VillaFoosha_CasaPescador_EventScript_Pescador", move="MOVEMENT_TYPE_FACE_LEFT")])
+      [obj(P + "FISHERMAN", 6, 4, "VillaFoosha_CasaPescador_EventScript_Pescador", move="MOVEMENT_TYPE_FACE_LEFT"),
+       obj(P + "WOMAN_1", 2, 3, "VillaFoosha_CasaPescador_EventScript_Esposa", move="MOVEMENT_TYPE_FACE_RIGHT")])
 
 GROUP = "gMapGroup_OnePiece"
 

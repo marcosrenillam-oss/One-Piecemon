@@ -346,6 +346,22 @@ VillaFoosha_EventScript_Pescador::
 	msgbox VillaFoosha_Text_Pescador, MSGBOX_NPC
 	end
 
+VillaFoosha_EventScript_Molinera::
+	msgbox VillaFoosha_Text_Molinera, MSGBOX_NPC
+	end
+
+VillaFoosha_EventScript_NinoCapitan::
+	msgbox VillaFoosha_Text_NinoCapitan, MSGBOX_NPC
+	end
+
+VillaFoosha_EventScript_NinaGrumete::
+	msgbox VillaFoosha_Text_NinaGrumete, MSGBOX_NPC
+	end
+
+VillaFoosha_EventScript_MarineroViejo::
+	msgbox VillaFoosha_Text_MarineroViejo, MSGBOX_NPC
+	end
+
 VillaFoosha_EventScript_Cartel::
 	msgbox VillaFoosha_Text_Cartel, MSGBOX_SIGN
 	end
@@ -557,3 +573,31 @@ VillaFoosha_Text_CartelColubo:
 VillaFoosha_Text_Cartel:
 	.string "VILLA FOOSHA\n"
 	.string "“Un pueblo tranquilo del EAST BLUE”$"
+
+VillaFoosha_Text_Molinera:
+	.string "El molino no para ni un día.\n"
+	.string "Con esta harina hace MAKINO el pan\l"
+	.string "que acompaña a la carne del bar.\p"
+	.string "¿Tú comes de todo, verdad, LUFFY?\n"
+	.string "Se te nota en la cara.$"
+
+VillaFoosha_Text_NinoCapitan:
+	.string "¡Arr! ¡Soy el capitán SHANKS\n"
+	.string "y este es mi barco!\p"
+	.string "¡Grumete, a toda vela\n"
+	.string "rumbo al GRAND LINE!$"
+
+VillaFoosha_Text_NinaGrumete:
+	.string "¡Yo no quiero ser grumete!\n"
+	.string "¡Quiero ser la capitana!\p"
+	.string "...Bueno, vale. Pero mañana\n"
+	.string "el barco es mío.$"
+
+VillaFoosha_Text_MarineroViejo:
+	.string "Navegué muchos años con la MARINA.\p"
+	.string "En el GRAND LINE el tiempo cambia\n"
+	.string "en un abrir y cerrar de ojos.\p"
+	.string "Y en el mar viven monstruos tan\n"
+	.string "grandes como islas: los REYES MARINOS.\p"
+	.string "Si de verdad quieres ser pirata,\n"
+	.string "primero aprende a nadar, chaval.$"

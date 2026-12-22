@@ -14,6 +14,7 @@ VillaFoosha_CasaLuffy_EventScript_Despierta::
 	waitmovement 0
 	msgbox VillaFoosha_CasaLuffy_Text_Despierta, MSGBOX_DEFAULT
 	givemon SPECIES_OP_LUFFY, 5
+	setflag FLAG_SYS_POKEMON_GET
 	playfanfare MUS_OBTAIN_ITEM
 	msgbox VillaFoosha_CasaLuffy_Text_Tripulacion, MSGBOX_DEFAULT
 	waitfanfare
@@ -34,7 +35,7 @@ VillaFoosha_CasaLuffy_Text_Tripulacion:
 	.string "la TRIPULACIÓN!$"
 
 VillaFoosha_CasaLuffy_Text_Consejo:
-	.string "Pulsa START para ver a tu\n"
-	.string "TRIPULACIÓN.\p"
+	.string "Pulsa START y elige NAKAMAS\n"
+	.string "para ver a tu tripulación.\p"
 	.string "LUFFY combate él mismo. ¡Recluta\n"
 	.string "compañeros por el camino!$"
