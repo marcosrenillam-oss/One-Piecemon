@@ -202,3 +202,11 @@ solo como referencia; no hay que volver a ejecutarlos.
 - Datos: `op_tools/combate/tripulacion_formas.py` (formas, estadísticas, Nv. 50 y 70) y
   `op_tools/combate/tripulacion_tecnicas.py` (42 técnicas, textos y aprendizaje). Animaciones en
   `op_tools/combate/anims.py` (`OP_Lk*`, `OP_Bn*`).
+- **Combate v2** (`retoque_combate.py`): todas las formas salen del sprite de combate grande de
+  la lámina, nunca del muñeco del mapa ampliado. LUCKY: Base con su carne con hueso, Combate con
+  la pistola, Máximo con capa negra y charreteras; su espalda sin capa (Base y Combate) se dibuja
+  con la camiseta de rayas, y la de Combate lleva bandolera y pistola. BENN: las tres formas son
+  el Benn de la lámina, y el Haki se ve en el aura morada. Cada personaje tiene el mismo tamaño en
+  todas sus formas; el aura se pinta ya reducida, en lenguas finas, y la figura lleva su contorno.
+  SHANKS: misma escala en las 4 formas; la espalda tapa el brazo con la capa, que cae en diagonal
+  por los dos lados (`espalda_limpia`). Lámina: [`sprites/combate_tripulacion_v2.png`](sprites/combate_tripulacion_v2.png).

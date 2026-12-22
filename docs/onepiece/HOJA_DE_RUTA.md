@@ -217,6 +217,10 @@ Pendiente: una pantalla propia para las transformaciones (Gears) cuando lleguen.
   [`sprites/lucky_benn_efectos.png`](sprites/lucky_benn_efectos.png); capturas:
   [`sprites/lucky_juego.png`](sprites/lucky_juego.png), [`sprites/benn_juego.png`](sprites/benn_juego.png).
 - Vídeo solo de lo nuevo: [`videos/lucky_benn_y_espaldas_shanks.mp4`](videos/lucky_benn_y_espaldas_shanks.mp4).
+- Combate rehecho (v2): todas las formas desde el sprite de combate de la lámina, el mismo
+  tamaño en cada forma y Shanks con la capa bien caída y sin el brazo raro:
+  [`sprites/combate_tripulacion_v2.png`](sprites/combate_tripulacion_v2.png),
+  [`videos/combate_shanks_lucky_benn_v2.mp4`](videos/combate_shanks_lucky_benn_v2.mp4).
 - Vitrina de pruebas: `OP_VITRINA_TRIPULACION` (1 Lucky, 2 Benn) en `include/config/op_vitrina.h`.
 - Pendiente: el resto de personajes cuando lleguen los dibujos.
 

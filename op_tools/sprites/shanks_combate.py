@@ -16,6 +16,7 @@ import numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import desde_lamina as L
+import retoque_combate as R
 import luffy_combate_usuario as LC
 
 RAIZ = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
@@ -58,10 +59,71 @@ def corta(A, caja, suelo=None):
     return Image.fromarray(rgba, "RGBA")
 
 
+NIVEL_AURA = {"haki": 1, "haki_av": 2, "emperador": 3}
+
+
+def sin_aura(pieza):
+    """Quita las lenguas de aura roja de fuera de la figura (son hilos finos); el pelo rojo,
+    que es una mancha gruesa, y el aura que va por dentro de la capa se quedan."""
+    a = np.array(pieza)
+    r, g, b = (a[..., k].astype(int) for k in range(3))
+    op = a[..., 3] > 0
+    rojo = op & (r > 140) & (g < 110) & (b < 130)
+    grueso = rojo.copy()
+    for _ in range(2):
+        n = grueso.copy()
+        n[1:] &= grueso[:-1]; n[:-1] &= grueso[1:]; n[:, 1:] &= grueso[:, :-1]; n[:, :-1] &= grueso[:, 1:]
+        grueso = n
+    grueso = R.dilata(grueso, 2) & rojo
+    cuerpo = op & (~rojo | grueso)
+    etq, tam = L._componentes(cuerpo)
+    fig = etq == (1 + int(np.argmax(tam[1:])))
+    fig = R.dilata(fig, 1) & op & (~rojo | R.dilata(fig, 1))
+    a[~fig, 3] = 0
+    ys, xs = np.nonzero(a[..., 3])
+    return Image.fromarray(a[ys.min():ys.max() + 1, xs.min():xs.max() + 1], "RGBA")
+
+
 def esc_es_base(A):
     """Escala de las espaldas: la de la base, que llena el alto del recuadro."""
-    p = cerrar_capa(corta(A, FORMAS["base"][2]))
+    p = espalda_limpia(A, "base")
     return 62 / p.size[1]
+
+
+def espalda_limpia(A, forma):
+    """Espalda de la lámina arreglada: la capa cae en diagonal por los dos lados (en la lámina
+    acababa en recto contra el marco) y tapa el brazo: el trozo de manga blanca que asomaba
+    entre la capa se veía como un brazo raro."""
+    import retoque_combate as R
+    a = np.array(corta(A, FORMAS[forma][2])).astype(int)
+    H, W = a.shape[:2]
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    op = a[..., 3] > 0
+    aura = (r > 150) & (g < 100) & (b < 120)
+    # el pelo: la mancha roja más grande de la parte de arriba (el aura son hilos finos)
+    rojo = op & (r > 110) & (r > g * 1.6)
+    rojo[int(H * 0.6):] = False
+    etq, tam = L._componentes(rojo)
+    pelo = etq == (1 + int(np.argmax(tam[1:])))
+    ys_p, xs_p = np.nonzero(pelo)
+    yc = int(np.percentile(ys_p, 97)) + 2                               # debajo del pelo, la capa
+    cx = (np.percentile(xs_p, 3) + np.percentile(xs_p, 97)) / 2
+    a = a.astype(np.uint8)
+    desde = next((y for y in range(H) if a[y, 0, 3] and not aura[y, 0]), H)
+    pieza, extra = R.capa_que_cae(Image.fromarray(a, "RGBA"), desde, lados=(True, False), pendiente=0.55)
+    p = np.array(pieza)
+    # el lado derecho es el izquierdo en espejo: la capa cae igual por los dos lados y no asoma
+    # la manga (Shanks tapa su brazo con la capa)
+    c = int(round(cx + extra))
+    H2, W2 = p.shape[:2]
+    q = np.zeros((H2, max(W2, 2 * c + 2), 4), np.uint8)
+    q[:, :W2] = p
+    for y in range(yc, H2):
+        for x in range(c + 1, q.shape[1]):
+            q[y, x] = q[y, 2 * c - x] if 0 <= 2 * c - x < W2 else 0
+    p = q
+    ys, xs = np.nonzero(p[..., 3])
+    return Image.fromarray(p[ys.min():ys.max() + 1, xs.min():xs.max() + 1], "RGBA")
 
 
 def cerrar_capa(pieza):
@@ -143,11 +205,17 @@ def main():
     for forma, (fcaja, suelo, ecaja) in FORMAS.items():
         dest = os.path.join(RAIZ, "graphics/pokemon/onepiece", DIR[forma])
         os.makedirs(dest, exist_ok=True)
-        pf = corta(A, fcaja, suelo)
-        # entero dentro del recuadro de 64x64, sin que nada toque el borde (ni el aura)
-        fr = L.colocar(L.escalar(pf, min(62 / pf.size[0], 62 / pf.size[1])), 64, 64, abajo=1)
+        # Shanks igual de grande en las 4 formas; el aura de fuera se pinta ya reducida, en
+        # lenguas finas dentro del recuadro (la de la lámina, al reducirla, quedaba en ruido)
+        if esc_fr is None:
+            b0 = sin_aura(corta(A, FORMAS["base"][0], FORMAS["base"][1]))
+            esc_fr = min(60 / b0.size[0], 54 / b0.size[1])
+        pf = L.escalar(sin_aura(corta(A, fcaja, suelo)), esc_fr)
+        fr = R.contorno(L.colocar(pf, 64, 64, abajo=1))
+        if forma in NIVEL_AURA:
+            fr = R.aura(fr, (200, 24, 40), (248, 120, 112), nivel=NIVEL_AURA[forma], semilla=4)
         fr2 = L.colocar(fr, 64, 64, abajo=0)
-        es = espalda_ancha(cerrar_capa(corta(A, ecaja)), esc_es_base(A))
+        es = espalda_ancha(espalda_limpia(A, forma), esc_es_base(A))
         pal = L.paleta_croma([fr, fr, es])
         L.guardar(np.vstack([L.indexar(fr, pal), L.indexar(fr2, pal)]), TRANSP, pal, os.path.join(dest, "anim_front.png"))
         idx = L.indexar(es, pal)

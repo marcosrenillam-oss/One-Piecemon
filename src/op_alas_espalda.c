@@ -22,10 +22,13 @@ static const u32 sLados_G2[] = INCGFX_U32("graphics/pokemon/onepiece/luffy_g2/ba
 static const u32 sLados_G3[] = INCGFX_U32("graphics/pokemon/onepiece/luffy_g3/back_lados.png", ".4bpp");
 static const u32 sLados_G4[] = INCGFX_U32("graphics/pokemon/onepiece/luffy_g4/back_lados.png", ".4bpp");
 static const u32 sLados_G5[] = INCGFX_U32("graphics/pokemon/onepiece/luffy_g5/back_lados.png", ".4bpp");
-// SHANKS: el aura de Haki que sale del recuadro
+// SHANKS: la capa que cae por los lados y el aura de Haki que sale del recuadro
+static const u32 sLados_Shanks[] = INCGFX_U32("graphics/pokemon/onepiece/shanks/back_lados.png", ".4bpp");
+static const u32 sLados_ShanksEmperador[] = INCGFX_U32("graphics/pokemon/onepiece/shanks_emperador/back_lados.png", ".4bpp");
 static const u32 sLados_ShanksHaki[] = INCGFX_U32("graphics/pokemon/onepiece/shanks_haki/back_lados.png", ".4bpp");
 static const u32 sLados_ShanksHakiAv[] = INCGFX_U32("graphics/pokemon/onepiece/shanks_haki_av/back_lados.png", ".4bpp");
 // LUCKY ROUX y BENN: la capa y el abrigo, más anchos que el recuadro
+static const u32 sLados_Lucky[] = INCGFX_U32("graphics/pokemon/onepiece/luckyroux/back_lados.png", ".4bpp");
 static const u32 sLados_LuckyCombate[] = INCGFX_U32("graphics/pokemon/onepiece/luckyroux_combate/back_lados.png", ".4bpp");
 static const u32 sLados_LuckyMaximo[] = INCGFX_U32("graphics/pokemon/onepiece/luckyroux_maximo/back_lados.png", ".4bpp");
 static const u32 sLados_Benn[] = INCGFX_U32("graphics/pokemon/onepiece/benn/back_lados.png", ".4bpp");
@@ -40,6 +43,9 @@ static const u8 *DibujoLados(u16 species)
     case SPECIES_OP_LUFFY_G3: return (const u8 *)sLados_G3;
     case SPECIES_OP_LUFFY_G4: return (const u8 *)sLados_G4;
     case SPECIES_OP_LUFFY_G5: return (const u8 *)sLados_G5;
+    case SPECIES_OP_SHANKS:         return (const u8 *)sLados_Shanks;
+    case SPECIES_OP_SHANKS_EMPERADOR: return (const u8 *)sLados_ShanksEmperador;
+    case SPECIES_OP_LUCKY_ROUX:     return (const u8 *)sLados_Lucky;
     case SPECIES_OP_SHANKS_HAKI:    return (const u8 *)sLados_ShanksHaki;
     case SPECIES_OP_SHANKS_HAKI_AV: return (const u8 *)sLados_ShanksHakiAv;
     case SPECIES_OP_LUCKY_ROUX_COMBATE: return (const u8 *)sLados_LuckyCombate;
