@@ -177,8 +177,8 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
 
     [ABILITY_INTIMIDATE] =
     {
-        .name = _("Intimidate"),
-        .description = COMPOUND_STRING("Lowers foes' Atk on entry."),
+        .name = _("Intimidación"),   // ONE PIECE
+        .description = COMPOUND_STRING("Al salir baja el Ataque rival."),
         .aiRating = 7,
     },
 
@@ -373,15 +373,15 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
 
     [ABILITY_PRESSURE] =
     {
-        .name = _("Pressure"),
-        .description = COMPOUND_STRING("Raises foe's PP usage."),
+        .name = _("Presión"),   // ONE PIECE
+        .description = COMPOUND_STRING("El rival gasta más PP."),
         .aiRating = 5,
     },
 
     [ABILITY_THICK_FAT] =
     {
-        .name = _("Thick Fat"),
-        .description = COMPOUND_STRING("Halves Fire and Ice damage."),
+        .name = _("Sebo"),   // ONE PIECE
+        .description = COMPOUND_STRING("Aguanta el fuego y el hielo."),
         .aiRating = 7,
         .breakable = TRUE,
     },
@@ -409,8 +409,8 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
 
     [ABILITY_KEEN_EYE] =
     {
-        .name = _("Keen Eye"),
-        .description = COMPOUND_STRING("Accuracy can't be lowered."),
+        .name = _("Vista Lince"),   // ONE PIECE
+        .description = COMPOUND_STRING("No le baja la Precisión."),
         .aiRating = 1,
         .breakable = TRUE,
     },
@@ -657,8 +657,8 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
 
     [ABILITY_GLUTTONY] =
     {
-        .name = _("Gluttony"),
-        .description = COMPOUND_STRING("Eats Berries at half HP."),
+        .name = _("Gula"),   // ONE PIECE
+        .description = COMPOUND_STRING("Se come la baya antes."),
         .aiRating = 3,
     },
 
@@ -730,8 +730,8 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
 
     [ABILITY_SKILL_LINK] =
     {
-        .name = _("Skill Link"),
-        .description = COMPOUND_STRING("Maxes multistrike hits."),
+        .name = _("Encadenado"),   // ONE PIECE
+        .description = COMPOUND_STRING("Los golpes múltiples, a tope."),
         .aiRating = 7,
     },
 
@@ -765,8 +765,8 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
 
     [ABILITY_SNIPER] =
     {
-        .name = _("Sniper"),
-        .description = COMPOUND_STRING("Powers up critical hits."),
+        .name = _("Francotirador"),   // ONE PIECE
+        .description = COMPOUND_STRING("Sus críticos hacen más daño."),
         .aiRating = 3,
     },
 
@@ -1006,8 +1006,8 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
 
     [ABILITY_UNNERVE] =
     {
-        .name = _("Unnerve"),
-        .description = COMPOUND_STRING("Foes can't eat Berries."),
+        .name = _("Nerviosismo"),   // ONE PIECE
+        .description = COMPOUND_STRING("El rival no se come sus bayas."),
         .aiRating = 3,
     },
 

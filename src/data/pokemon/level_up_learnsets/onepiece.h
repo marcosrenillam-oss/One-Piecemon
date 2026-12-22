@@ -97,3 +97,55 @@ static const struct LevelUpMove sOP_ShanksLevelUpLearnset[] = {
     LEVEL_UP_MOVE(100, MOVE_ATTACK_ORDER),          // Fin del Combate
     LEVEL_UP_END
 };
+
+// ONE PIECE: LUCKY ROUX (op_tools/combate/tripulacion_tecnicas.py)
+static const struct LevelUpMove sOP_LuckyRouxLevelUpLearnset[] = {
+    LEVEL_UP_MOVE(  1, MOVE_SNIPE_SHOT),            // Disparo de Pistola
+    LEVEL_UP_MOVE(  5, MOVE_BOLT_BEAK),             // Placaje
+    LEVEL_UP_MOVE( 10, MOVE_FISHIOUS_REND),         // Embestida
+    LEVEL_UP_MOVE( 15, MOVE_PYRO_BALL),             // Disparo Disperso
+    LEVEL_UP_MOVE( 20, MOVE_TAR_SHOT),              // Intimidación
+    LEVEL_UP_MOVE( 25, MOVE_BREAKING_SWIPE),        // Golpe de Cuerpo
+    LEVEL_UP_MOVE( 30, MOVE_LIFE_DEW),              // Recuperación
+    LEVEL_UP_MOVE( 35, MOVE_DECORATE),              // Apoyo
+    LEVEL_UP_MOVE( 40, MOVE_OVERDRIVE),             // Cañonazo Cercano
+    LEVEL_UP_MOVE( 45, MOVE_DRUM_BEATING),          // Disparo Preciso
+    LEVEL_UP_MOVE( 50, MOVE_SKITTER_SMACK),         // Ráfaga de Tiros
+    LEVEL_UP_MOVE( 55, MOVE_NO_RETREAT),            // Refuerzo
+    LEVEL_UP_MOVE( 60, MOVE_JUNGLE_HEALING),        // Comida Rápida
+    LEVEL_UP_MOVE( 65, MOVE_TEATIME),               // Provocación
+    LEVEL_UP_MOVE( 70, MOVE_SCORCHING_SANDS),       // Disparo Cargado
+    LEVEL_UP_MOVE( 75, MOVE_LASH_OUT),              // Tiro Implacable
+    LEVEL_UP_MOVE( 80, MOVE_FIERY_WRATH),           // Fuego de Cobertura
+    LEVEL_UP_MOVE( 85, MOVE_MAGIC_POWDER),          // Defensa de la Tripulación
+    LEVEL_UP_MOVE( 90, MOVE_COACHING),              // Precisión Total
+    LEVEL_UP_MOVE( 95, MOVE_STUFF_CHEEKS),          // Carne Gigante
+    LEVEL_UP_MOVE(100, MOVE_BURNING_JEALOUSY),      // Comandante
+    LEVEL_UP_END
+};
+
+// ONE PIECE: BENN BECKMAN (op_tools/combate/tripulacion_tecnicas.py)
+static const struct LevelUpMove sOP_BennLevelUpLearnset[] = {
+    LEVEL_UP_MOVE(  1, MOVE_TRAILBLAZE),            // Disparo
+    LEVEL_UP_MOVE(  5, MOVE_TAKE_HEART),            // apuntar
+    LEVEL_UP_MOVE( 10, MOVE_ICE_SPINNER),           // Tiro Rápido
+    LEVEL_UP_MOVE( 15, MOVE_AQUA_CUTTER),           // Corte de Tiro
+    LEVEL_UP_MOVE( 20, MOVE_CHILLING_WATER),        // Intimidación
+    LEVEL_UP_MOVE( 25, MOVE_PSYBLADE),              // Disparo Preciso
+    LEVEL_UP_MOVE( 30, MOVE_ESPER_WING),            // Supresión
+    LEVEL_UP_MOVE( 35, MOVE_TRIPLE_ARROWS),         // Haki de Observación
+    LEVEL_UP_MOVE( 40, MOVE_POUNCE),                // Doble Disparo
+    LEVEL_UP_MOVE( 45, MOVE_MATCHA_GOTCHA),         // Marcado
+    LEVEL_UP_MOVE( 50, MOVE_ARMOR_CANNON),          // Disparo Cargado
+    LEVEL_UP_MOVE( 55, MOVE_THUNDERCLAP),           // Contraataque
+    LEVEL_UP_MOVE( 60, MOVE_HARD_PRESS),            // Precisión Total
+    LEVEL_UP_MOVE( 65, MOVE_TEMPER_FLARE),          // Ráfaga de Haki
+    LEVEL_UP_MOVE( 70, MOVE_SUPERCELL_SLAM),        // Haki del Conquistador
+    LEVEL_UP_MOVE( 75, MOVE_PSYCHIC_NOISE),         // Tiro Implacable
+    LEVEL_UP_MOVE( 80, MOVE_ALLURING_VOICE),        // Tiro de Larga Distancia
+    LEVEL_UP_MOVE( 85, MOVE_DIRE_CLAW),             // Presión Constante
+    LEVEL_UP_MOVE( 90, MOVE_GRAV_APPLE),            // estratega
+    LEVEL_UP_MOVE( 95, MOVE_APPLE_ACID),            // Interrupción
+    LEVEL_UP_MOVE(100, MOVE_STRANGE_STEAM),         // Dominio del Haki
+    LEVEL_UP_END
+};

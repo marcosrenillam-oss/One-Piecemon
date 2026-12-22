@@ -69,6 +69,10 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_BalsaMue
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_ShanksHaki;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_ShanksHakiAv;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_ShanksEmperador;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_LuckyRouxCombate;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_LuckyRouxMaximo;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_BennHaki;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_BennHakiAv;
 // ONE PIECE FORMAS END EXTERN
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Hiker;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CyclingTriathleteM;
@@ -490,6 +494,10 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_OP_SHANKS_HAKI] = &gObjectEventGraphicsInfo_OP_ShanksHaki,
     [OBJ_EVENT_GFX_OP_SHANKS_HAKI_AV] = &gObjectEventGraphicsInfo_OP_ShanksHakiAv,
     [OBJ_EVENT_GFX_OP_SHANKS_EMPERADOR] = &gObjectEventGraphicsInfo_OP_ShanksEmperador,
+    [OBJ_EVENT_GFX_OP_LUCKYROUX_COMBATE] = &gObjectEventGraphicsInfo_OP_LuckyRouxCombate,
+    [OBJ_EVENT_GFX_OP_LUCKYROUX_MAXIMO] = &gObjectEventGraphicsInfo_OP_LuckyRouxMaximo,
+    [OBJ_EVENT_GFX_OP_BENN_HAKI] = &gObjectEventGraphicsInfo_OP_BennHaki,
+    [OBJ_EVENT_GFX_OP_BENN_HAKI_AV] = &gObjectEventGraphicsInfo_OP_BennHakiAv,
 // ONE PIECE FORMAS END TABLA
     [OBJ_EVENT_GFX_HIKER] =                    &gObjectEventGraphicsInfo_Hiker,
     [OBJ_EVENT_GFX_CYCLING_TRIATHLETE_M] =     &gObjectEventGraphicsInfo_CyclingTriathleteM,

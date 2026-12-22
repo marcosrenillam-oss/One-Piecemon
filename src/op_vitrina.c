@@ -38,6 +38,25 @@ static const u16 sRondasShanks[][5] = {
     {SPECIES_OP_SHANKS_EMPERADOR, MOVE_KOWTOW_CLEAVE, MOVE_EXTRASENSORY, MOVE_ORIGIN_PULSE, MOVE_ATTACK_ORDER},
 };
 
+// LUCKY ROUX y BENN BECKMAN: forma, y las 4 técnicas de cada ronda (sus 21 en 6 rondas;
+// las que repiten no se usan: gen_vitrina.py elige cuáles)
+static const u16 sRondasLucky[][5] = {
+    {SPECIES_OP_LUCKY_ROUX,         MOVE_SNIPE_SHOT, MOVE_BOLT_BEAK, MOVE_FISHIOUS_REND, MOVE_PYRO_BALL},
+    {SPECIES_OP_LUCKY_ROUX,         MOVE_TAR_SHOT, MOVE_BREAKING_SWIPE, MOVE_LIFE_DEW, MOVE_DECORATE},
+    {SPECIES_OP_LUCKY_ROUX,         MOVE_OVERDRIVE, MOVE_DRUM_BEATING, MOVE_SNIPE_SHOT, MOVE_PYRO_BALL},
+    {SPECIES_OP_LUCKY_ROUX_COMBATE, MOVE_SKITTER_SMACK, MOVE_NO_RETREAT, MOVE_JUNGLE_HEALING, MOVE_TEATIME},
+    {SPECIES_OP_LUCKY_ROUX_MAXIMO,  MOVE_SCORCHING_SANDS, MOVE_LASH_OUT, MOVE_FIERY_WRATH, MOVE_MAGIC_POWDER},
+    {SPECIES_OP_LUCKY_ROUX_MAXIMO,  MOVE_COACHING, MOVE_STUFF_CHEEKS, MOVE_BURNING_JEALOUSY, MOVE_LASH_OUT},
+};
+static const u16 sRondasBenn[][5] = {
+    {SPECIES_OP_BENN,         MOVE_TRAILBLAZE, MOVE_TAKE_HEART, MOVE_ICE_SPINNER, MOVE_AQUA_CUTTER},
+    {SPECIES_OP_BENN,         MOVE_CHILLING_WATER, MOVE_PSYBLADE, MOVE_ESPER_WING, MOVE_TRIPLE_ARROWS},
+    {SPECIES_OP_BENN,         MOVE_POUNCE, MOVE_MATCHA_GOTCHA, MOVE_TRAILBLAZE, MOVE_ICE_SPINNER},
+    {SPECIES_OP_BENN_HAKI,    MOVE_ARMOR_CANNON, MOVE_THUNDERCLAP, MOVE_HARD_PRESS, MOVE_TEMPER_FLARE},
+    {SPECIES_OP_BENN_HAKI_AV, MOVE_SUPERCELL_SLAM, MOVE_PSYCHIC_NOISE, MOVE_ALLURING_VOICE, MOVE_DIRE_CLAW},
+    {SPECIES_OP_BENN_HAKI_AV, MOVE_GRAV_APPLE, MOVE_APPLE_ACID, MOVE_STRANGE_STEAM, MOVE_SUPERCELL_SLAM},
+};
+
 static void Ensena(struct Pokemon *mon, const u16 *moves)
 {
     u32 i;
@@ -53,7 +72,30 @@ void OP_VitrinaEquipo(void)
     struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][0];
 
     ZeroPlayerPartyMons();
-#if OP_VITRINA_SHANKS
+#if OP_VITRINA_TRIPULACION
+    const u16 (*rondas)[5] = (OP_VITRINA_TRIPULACION == 1) ? sRondasLucky : sRondasBenn;
+    if (ronda < ARRAY_COUNT(sRondasLucky))
+    {
+        u16 ps;
+        CreateMon(mon, rondas[ronda][0], 50, Random32(), OTID_STRUCT_PLAYER_ID);
+        Ensena(mon, &rondas[ronda][1]);
+        CalculateMonStats(mon);
+        ps = GetMonData(mon, MON_DATA_MAX_HP) / 2;      // a media vida: así se ven las curas
+        SetMonData(mon, MON_DATA_HP, &ps);
+        CalculatePlayerPartyCount();
+        return;
+    }
+    else
+    {
+        // última ronda: la forma base Nv. 49 a un punto de subir; al ganar cambia de forma
+        u16 base = rondas[0][0];
+        u32 exp;
+        CreateMon(mon, base, 49, Random32(), OTID_STRUCT_PLAYER_ID);
+        Ensena(mon, &rondas[0][1]);
+        exp = gExperienceTables[gSpeciesInfo[base].growthRate][50] - 1;
+        SetMonData(mon, MON_DATA_EXP, &exp);
+    }
+#elif OP_VITRINA_SHANKS
     if (ronda < ARRAY_COUNT(sRondasShanks))
     {
         CreateMon(mon, sRondasShanks[ronda][0], 50, Random32(), OTID_STRUCT_PLAYER_ID);
@@ -110,7 +152,17 @@ void OP_VitrinaRival(void)
 // Vuelve a dibujar al jugador con la forma de LUFFY que haya ahora en el equipo
 void OP_VitrinaRefrescarJugador(void)
 {
-#if OP_VITRINA && OP_VITRINA_SHANKS
+#if OP_VITRINA && OP_VITRINA_TRIPULACION
+    // LUCKY o BENN pasean con el muñeco de la forma de esta ronda
+    static const u16 sMunecos[2][6] = {
+        {OBJ_EVENT_GFX_OP_LUCKY_ROUX, OBJ_EVENT_GFX_OP_LUCKY_ROUX, OBJ_EVENT_GFX_OP_LUCKY_ROUX,
+         OBJ_EVENT_GFX_OP_LUCKYROUX_COMBATE, OBJ_EVENT_GFX_OP_LUCKYROUX_MAXIMO, OBJ_EVENT_GFX_OP_LUCKYROUX_MAXIMO},
+        {OBJ_EVENT_GFX_OP_BENN, OBJ_EVENT_GFX_OP_BENN, OBJ_EVENT_GFX_OP_BENN,
+         OBJ_EVENT_GFX_OP_BENN_HAKI, OBJ_EVENT_GFX_OP_BENN_HAKI_AV, OBJ_EVENT_GFX_OP_BENN_HAKI_AV}};
+    u16 ronda = VarGet(VAR_0x8004);
+    ObjectEventSetGraphicsId(&gObjectEvents[gPlayerAvatar.objectEventId],
+                             sMunecos[OP_VITRINA_TRIPULACION - 1][ronda < 6 ? ronda : 0]);
+#elif OP_VITRINA && OP_VITRINA_SHANKS
     // SHANKS pasea con el muñeco de la forma de esta ronda
     static const u16 sMunecos[] = {OBJ_EVENT_GFX_OP_SHANKS, OBJ_EVENT_GFX_OP_SHANKS, OBJ_EVENT_GFX_OP_SHANKS,
         OBJ_EVENT_GFX_OP_SHANKS_HAKI, OBJ_EVENT_GFX_OP_SHANKS_HAKI_AV, OBJ_EVENT_GFX_OP_SHANKS_EMPERADOR};

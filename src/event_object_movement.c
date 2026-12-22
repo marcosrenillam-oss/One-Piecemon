@@ -527,6 +527,10 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_OP_ShanksHaki, OBJ_EVENT_PAL_TAG_OP_SHANKS_HAKI},
     {gObjectEventPal_OP_ShanksHakiAv, OBJ_EVENT_PAL_TAG_OP_SHANKS_HAKI_AV},
     {gObjectEventPal_OP_ShanksEmperador, OBJ_EVENT_PAL_TAG_OP_SHANKS_EMPERADOR},
+    {gObjectEventPal_OP_LuckyRouxCombate, OBJ_EVENT_PAL_TAG_OP_LUCKYROUX_COMBATE},
+    {gObjectEventPal_OP_LuckyRouxMaximo, OBJ_EVENT_PAL_TAG_OP_LUCKYROUX_MAXIMO},
+    {gObjectEventPal_OP_BennHaki, OBJ_EVENT_PAL_TAG_OP_BENN_HAKI},
+    {gObjectEventPal_OP_BennHakiAv, OBJ_EVENT_PAL_TAG_OP_BENN_HAKI_AV},
 // ONE PIECE FORMAS END
     {gObjectEventPal_BrendanReflection,     OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION},
     {gObjectEventPal_BridgeReflection,      OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION},

@@ -506,6 +506,169 @@ def generar():
                + golpe(0, 0, anim=0, sonido="SE_M_EXPLOSION", sacudida=(12, 0, 16, 1))
                + ["\tdelay 10"] + sin_tinte(ATQ, "RGB(31, 0, 0)", 6) + fondo("RGB(2, 0, 0)", 8, vuelta=True))
 
+    # --- técnicas de LUCKY ROUX y BENN BECKMAN con los efectos de sus láminas ("VFX de combate") ---
+    LKe = lambda n: "gOPLk%sSpriteTemplate" % n
+    BNe = lambda n: "gOPBn%sSpriteTemplate" % n
+
+    def tiro(fogonazo, bala=None, impacto=None, se="SE_M_EXPLOSION", n=7, y=-6):
+        """Fogonazo en el cañón, la bala cruza y estalla en el rival."""
+        bala = bala or fogonazo
+        impacto = impacto or LKe("Impacto")
+        return (suena(se) + fijo(fogonazo, ATQ, 22, y, 5)
+                + lineal(bala, ATQ, 22, y, RIV, 0, 0, n, 0) + [f"\tdelay {n}"]
+                + fijo(impacto, RIV, 0, 0, 8) + golpe(0, 0, anim=1, sonido=None, sacudida=(4, 0, 6, 1)))
+
+    # LUCKY ROUX
+    g += guion("OP_LkDisparo", tiro(LKe("Disparo"), se="SE_M_DOUBLE_SLAP") + fijo(LKe("Humo"), ATQ, 22, -10, 10))
+    g += guion("OP_LkPlacaje", suena("SE_M_TAKE_DOWN") + embiste(8, 6) + ["\tdelay 5"]
+               + fijo(LKe("Onda"), RIV, -6, 0, 8) + golpe(0, 0, anim=0, sonido="SE_M_MEGA_KICK", sacudida=(5, 0, 8, 1)))
+    g += guion("OP_LkEmbestida", suena("SE_M_DOUBLE_TEAM")
+               + lineal(LKe("Carga"), ATQ, -10, 0, ATQ, -40, 0, 6, 0, sobre=ATQ) + embiste(12, 4) + ["\tdelay 4"]
+               + fijo(LKe("Polvo"), RIV, 0, 12, 10) + golpe(0, 0, anim=0, sonido="SE_M_MEGA_KICK2", sacudida=(7, 0, 8, 1)))
+    g += guion("OP_LkDisperso", suena("SE_M_EXPLOSION") + fijo(LKe("Rafaga"), ATQ, 22, -6, 6)
+               + lineal(LKe("Disparo"), ATQ, 22, -6, RIV, -14, -12, 7, 0) + ["\tdelay 2"]
+               + lineal(LKe("Disparo"), ATQ, 22, -6, RIV, 0, 0, 7, 0) + ["\tdelay 2"]
+               + lineal(LKe("Disparo"), ATQ, 22, -6, RIV, 14, 10, 7, 0) + ["\tdelay 6"]
+               + fijo(LKe("Impacto"), RIV, -10, -8, 8) + fijo(LKe("Impacto"), RIV, 10, 8, 8)
+               + golpe(0, 0, anim=1, sonido=None, sacudida=(4, 0, 8, 1)))
+    g += guion("OP_LkIntimidacion", suena("SE_M_LEER")
+               + ["\tcreatevisualtask AnimTask_ScaleMonAndRestore, 5, -3, -3, 14, ANIM_ATTACKER, 0"]
+               + tinte(RIV, "RGB(2, 2, 8)", 6) + ["\tcreatevisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 3, 0, 14, 1",
+                                                     "\tdelay 16"] + sin_tinte(RIV, "RGB(2, 2, 8)", 6))
+    g += guion("OP_LkGolpeCuerpo", suena("SE_M_JUMP_KICK")
+               + ["\tcreatevisualtask AnimTask_ShakeMon2, 2, ANIM_ATTACKER, 2, 0, 6, 1"] + embiste(10, 6) + ["\tdelay 6"]
+               + fijo(LKe("Derribo"), RIV, 0, 12, 12) + fijo(LKe("Choque"), RIV, 0, 4, 10)
+               + ["\tcreatevisualtask AnimTask_ShakeBattlePlatforms, 2, 5, 0, 10, 1"]
+               + golpe(0, 0, anim=0, sonido="SE_M_MEGA_KICK", sacudida=(8, 0, 10, 1)))
+    g += guion("OP_LkRecuperacion", suena("SE_M_MORNING_SUN") + fijo(LKe("Carne"), ATQ, 10, -16, 14) + ["\tdelay 10"]
+               + suena("SE_M_MILK_DRINK") + fijo(LKe("Cura"), ATQ, 0, -8, 16)
+               + tinte(ATQ, "RGB(12, 31, 12)", 6) + ["\tdelay 14"] + sin_tinte(ATQ, "RGB(12, 31, 12)", 6))
+    g += guion("OP_LkApoyo", suena("SE_M_HARDEN") + fijo(LKe("Cura"), ATQ, -12, -12, 14) + fijo(LKe("Cura"), ATQ, 12, -6, 14)
+               + tinte(ATQ, "RGB(31, 26, 8)", 6) + ["\tdelay 14"] + sin_tinte(ATQ, "RGB(31, 26, 8)", 6))
+    g += guion("OP_LkCanonazo", suena("SE_M_EXPLOSION") + embiste(10, 5) + ["\tdelay 3"]
+               + fijo(LKe("Escopeta"), RIV, -18, 0, 8) + ["\tdelay 4"] + fijo(LKe("Explosion"), RIV, 0, 0, 12)
+               + fijo(LKe("Humo"), ATQ, 22, -10, 12)
+               + golpe(0, 0, anim=0, sonido="SE_M_SELF_DESTRUCT", sacudida=(8, 0, 10, 1)))
+    g += guion("OP_LkPreciso", fijo(LKe("Mira"), RIV, 0, 0, 14) + ["\tdelay 10"]
+               + tiro(LKe("Disparo"), se="SE_M_DOUBLE_SLAP", n=5))
+    g += guion("OP_LkRafaga", sum([suena("SE_M_DOUBLE_SLAP") + fijo(LKe("Rafaga"), ATQ, 22, -6, 3)
+                                   + lineal(LKe("Disparo"), ATQ, 22, -6, RIV, (k % 3 - 1) * 10, (k % 2) * 8 - 4, 5, 0)
+                                   + ["\tdelay 3"] for k in range(5)], [])
+               + ["\tdelay 4"] + fijo(LKe("Impacto"), RIV, 0, 0, 8) + fijo(LKe("Humo"), ATQ, 22, -10, 10)
+               + golpe(0, 0, anim=1, sonido="SE_M_EXPLOSION", sacudida=(5, 0, 10, 1)))
+    g += guion("OP_LkRefuerzo", suena("SE_M_HARDEN")
+               + ["\tcreatevisualtask AnimTask_ScaleMonAndRestore, 5, -4, -4, 12, ANIM_ATTACKER, 0"]
+               + tinte(ATQ, "RGB(31, 12, 4)", 6) + fijo(LKe("Fuego"), ATQ, 0, 10, 14) + ["\tdelay 14"]
+               + sin_tinte(ATQ, "RGB(31, 12, 4)", 6))
+    g += guion("OP_LkComida", suena("SE_M_MILK_DRINK") + lineal(LKe("Carne"), ATQ, 24, -20, ATQ, 4, -12, 5, 4, sobre=ATQ)
+               + ["\tdelay 8"] + fijo(LKe("Cura"), ATQ, 0, -8, 12)
+               + tinte(ATQ, "RGB(12, 31, 12)", 4) + ["\tdelay 10"] + sin_tinte(ATQ, "RGB(12, 31, 12)", 4))
+    g += guion("OP_LkProvocacion", suena("SE_M_SWAGGER")
+               + ["\tcreatevisualtask AnimTask_ShakeMon2, 2, ANIM_ATTACKER, 1, 0, 14, 1"]
+               + fijo(LKe("Carne"), ATQ, 14, -18, 14) + ["\tdelay 14"]
+               + suena("SE_M_SWAGGER2", "SOUND_PAN_TARGET") + tinte(RIV, "RGB(31, 6, 6)", 8)
+               + ["\tdelay 8"] + sin_tinte(RIV, "RGB(31, 6, 6)", 8))
+    g += guion("OP_LkCargado", suena("SE_M_CHARGE") + tinte(ATQ, "RGB(31, 20, 4)", 8) + ["\tdelay 12"]
+               + tiro(LKe("Escopeta"), impacto=LKe("Explosion"), se="SE_M_SELF_DESTRUCT", n=8)
+               + ["\tcreatevisualtask AnimTask_ShakeBattlePlatforms, 2, 4, 0, 10, 1"] + sin_tinte(ATQ, "RGB(31, 20, 4)", 6))
+    g += guion("OP_LkImplacable", sum([suena("SE_M_DOUBLE_SLAP") + fijo(LKe("Disparo"), ATQ, 22, -6, 3)
+                                       + lineal(LKe("Disparo"), ATQ, 22, -6, RIV, 0, (k % 3 - 1) * 6, 5, 0)
+                                       + ["\tdelay 2"] for k in range(7)], [])
+               + ["\tdelay 4"] + fijo(LKe("Explosion"), RIV, 0, 0, 10)
+               + golpe(0, 0, anim=0, sonido="SE_M_EXPLOSION", sacudida=(7, 0, 12, 1)))
+    g += guion("OP_LkCobertura", fondo("RGB(10, 4, 0)", 8) + sum([suena("SE_M_EXPLOSION")
+               + lineal(LKe("Escopeta"), ATQ, 20, -8 + k * 6, RIV, (k - 1) * 14, (k - 1) * 8, 7, 0) + ["\tdelay 3"]
+               for k in range(3)], []) + ["\tdelay 6"]
+               + fijo(LKe("Explosion"), RIV, -12, 0, 10) + fijo(LKe("Explosion"), RIV, 12, 4, 10)
+               + ["\tcreatevisualtask AnimTask_ShakeBattlePlatforms, 2, 5, 0, 12, 1"]
+               + golpe(0, 0, anim=0, sonido="SE_M_SELF_DESTRUCT", sacudida=(8, 0, 12, 1))
+               + ["\tdelay 6"] + fondo("RGB(10, 4, 0)", 8, vuelta=True))
+    g += guion("OP_LkDefensa", suena("SE_M_REFLECT") + tinte(ATQ, "RGB(31, 28, 12)", 6)
+               + fijo(LKe("Onda"), ATQ, 16, -4, 14) + ["\tdelay 14"] + sin_tinte(ATQ, "RGB(31, 28, 12)", 6))
+    g += guion("OP_LkPrecision", suena("SE_M_LOCK_ON") + fijo(LKe("Mira"), ATQ, 0, -6, 18)
+               + tinte(ATQ, "RGB(31, 24, 4)", 6) + ["\tdelay 16"] + sin_tinte(ATQ, "RGB(31, 24, 4)", 6))
+    g += guion("OP_LkCarne", suena("SE_M_MORNING_SUN") + lineal(LKe("Carne"), ATQ, 0, -40, ATQ, 6, -14, 10, 10, sobre=ATQ)
+               + ["\tdelay 10", "\tcreatevisualtask AnimTask_ScaleMonAndRestore, 5, -4, -4, 12, ANIM_ATTACKER, 0"]
+               + suena("SE_M_MILK_DRINK") + fijo(LKe("Cura"), ATQ, -8, -10, 14) + fijo(LKe("Cura"), ATQ, 8, -2, 14)
+               + tinte(ATQ, "RGB(12, 31, 12)", 6) + ["\tdelay 14"] + sin_tinte(ATQ, "RGB(12, 31, 12)", 6))
+    g += guion("OP_LkComandante", fondo("RGB(8, 0, 0)", 10) + suena("SE_M_UPROAR") + fijo(LKe("Fuego"), ATQ, 0, 8, 16)
+               + tinte(ATQ, "RGB(31, 4, 4)", 6) + ["\tdelay 12"]
+               + sum([suena("SE_M_EXPLOSION") + lineal(LKe("Escopeta"), ATQ, 20, -10 + (k % 3) * 8, RIV, (k % 3 - 1) * 12, (k % 2) * 10 - 5, 6, 0)
+                      + ["\tdelay 3"] for k in range(6)], [])
+               + ["\tdelay 4"] + fijo(LKe("Explosion"), RIV, 0, 0, 14) + fijo(LKe("Derribo"), RIV, 0, 14, 14)
+               + ["\tcreatevisualtask AnimTask_ShakeBattlePlatforms, 2, 8, 0, 16, 1"]
+               + golpe(0, 0, anim=0, sonido="SE_M_SELF_DESTRUCT", sacudida=(12, 0, 16, 1))
+               + ["\tdelay 8"] + sin_tinte(ATQ, "RGB(31, 4, 4)", 6) + fondo("RGB(8, 0, 0)", 10, vuelta=True))
+
+    # BENN BECKMAN
+    MOR = "RGB(18, 6, 28)"
+    g += guion("OP_BnDisparo", tiro(BNe("Disparo"), impacto=BNe("Impacto"), se="SE_M_DOUBLE_SLAP") + fijo(BNe("Humo"), ATQ, 22, -10, 10))
+    g += guion("OP_BnApuntar", suena("SE_M_LOCK_ON") + fijo(BNe("Observacion"), RIV, 0, 0, 20)
+               + ["\tcreatevisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 1, 0, 6, 1", "\tdelay 16"])
+    g += guion("OP_BnRapido", suena("SE_M_DOUBLE_TEAM") + tiro(BNe("Disparo"), impacto=BNe("Destello"), se="SE_M_DOUBLE_SLAP", n=4))
+    g += guion("OP_BnCorteTiro", suena("SE_M_RAZOR_WIND") + lineal(BNe("Viento"), ATQ, 20, -6, RIV, 0, 0, 7, 4)
+               + ["\tdelay 7"] + fijo(BNe("Destello"), RIV, 0, 0, 8) + golpe(0, 0, anim=1, sonido="SE_M_CUT", sacudida=(4, 0, 8, 1)))
+    g += guion("OP_BnIntimidacion", suena("SE_M_LEER") + tinte(ATQ, MOR, 6) + fijo(BNe("Presion"), RIV, 0, 4, 16)
+               + ["\tcreatevisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 3, 0, 14, 1", "\tdelay 16"] + sin_tinte(ATQ, MOR, 6))
+    g += guion("OP_BnPreciso", fijo(BNe("Observacion"), RIV, 0, 0, 12) + ["\tdelay 8"]
+               + tiro(BNe("Precision"), impacto=BNe("Destello"), se="SE_M_DOUBLE_SLAP", n=5))
+    g += guion("OP_BnSupresion", sum([suena("SE_M_DOUBLE_SLAP") + fijo(BNe("Disparo"), ATQ, 22, -6, 3)
+                                      + lineal(BNe("Disparo"), ATQ, 22, -6, RIV, 0, 12 - k * 6, 5, 0) + ["\tdelay 3"]
+                                      for k in range(4)], [])
+               + ["\tdelay 4"] + fijo(LKe("Polvo"), RIV, 0, 12, 10) + golpe(0, 0, anim=1, sonido=None, sacudida=(4, 0, 8, 1)))
+    g += guion("OP_BnObservacion", suena("SE_M_DETECT") + tinte(ATQ, "RGB(6, 12, 31)", 6)
+               + fijo(BNe("Observacion"), ATQ, 0, -8, 14) + ["\tdelay 14"] + sin_tinte(ATQ, "RGB(6, 12, 31)", 6))
+    g += guion("OP_BnDoble", tiro(BNe("Disparo"), impacto=BNe("Impacto"), se="SE_M_DOUBLE_SLAP", n=5)
+               + ["\tdelay 4"] + tiro(BNe("Disparo"), impacto=BNe("Impacto"), se="SE_M_DOUBLE_SLAP", n=5))
+    g += guion("OP_BnMarcado", suena("SE_M_LOCK_ON") + fijo(BNe("Observacion"), RIV, 0, 0, 10) + ["\tdelay 8"]
+               + fijo(BNe("Destello"), RIV, 0, 0, 10) + tinte(RIV, MOR, 6) + ["\tdelay 10"] + sin_tinte(RIV, MOR, 6))
+    g += guion("OP_BnCargado", suena("SE_M_CHARGE") + fijo(BNe("Aura"), ATQ, 0, 6, 16) + tinte(ATQ, MOR, 8) + ["\tdelay 14"]
+               + tiro(BNe("Precision"), impacto=BNe("Impacto"), se="SE_M_SELF_DESTRUCT", n=8)
+               + ["\tcreatevisualtask AnimTask_ShakeBattlePlatforms, 2, 4, 0, 10, 1"] + sin_tinte(ATQ, MOR, 6))
+    g += guion("OP_BnContra", suena("SE_M_DETECT") + fijo(BNe("Destello"), ATQ, 10, -10, 8) + ["\tdelay 6"]
+               + suena("SE_M_RAZOR_WIND") + embiste(10, 4) + lineal(BNe("Viento"), ATQ, 10, 0, RIV, 0, 0, 4, 4)
+               + ["\tdelay 4"] + golpe(0, 0, anim=0, sonido="SE_M_MEGA_KICK", sacudida=(6, 0, 8, 1)))
+    g += guion("OP_BnPrecision", suena("SE_M_LOCK_ON") + fijo(BNe("Observacion"), ATQ, 0, -6, 18)
+               + tinte(ATQ, "RGB(6, 12, 31)", 6) + ["\tdelay 16"] + sin_tinte(ATQ, "RGB(6, 12, 31)", 6))
+    g += guion("OP_BnRafagaHaki", suena("SE_M_PSYBEAM") + tinte(ATQ, MOR, 6) + fijo(BNe("Aura"), ATQ, -14, 6, 14)
+               + fijo(BNe("Aura"), ATQ, 14, 6, 14) + ["\tdelay 10"] + suena("SE_M_PSYBEAM2", "SOUND_PAN_TARGET")
+               + fijo(BNe("Presion"), RIV, 0, 4, 14) + fijo(BNe("Impacto"), RIV, 0, -6, 10)
+               + golpe(0, 0, anim=0, sonido=None, sacudida=(6, 0, 12, 1)) + ["\tdelay 6"] + sin_tinte(ATQ, MOR, 6))
+    g += guion("OP_BnConquistador", fondo("RGB(4, 0, 0)", 10) + suena("SE_M_UPROAR") + tinte(ATQ, "RGB(31, 0, 0)", 8)
+               + lineal(BNe("Conquistador"), ATQ, 16, -6, RIV, 0, 0, 10, 6) + ["\tdelay 8"]
+               + lineal(BNe("Conquistador"), ATQ, 16, -6, RIV, 0, 0, 10, 6) + ["\tdelay 10"]
+               + ["\tcreatevisualtask AnimTask_ShakeBattlePlatforms, 2, 6, 0, 14, 1",
+                  "\tcreatevisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 4, 0, 14, 1", "\tdelay 14"]
+               + sin_tinte(ATQ, "RGB(31, 0, 0)", 8) + fondo("RGB(4, 0, 0)", 10, vuelta=True))
+    g += guion("OP_BnImplacable", sum([suena("SE_M_DOUBLE_SLAP") + fijo(BNe("Disparo"), ATQ, 22, -6, 3)
+                                       + lineal(BNe("Disparo"), ATQ, 22, -6, RIV, 0, (k % 3 - 1) * 6, 5, 0)
+                                       + ["\tdelay 2"] for k in range(7)], [])
+               + ["\tdelay 4"] + fijo(BNe("Impacto"), RIV, 0, 0, 10)
+               + golpe(0, 0, anim=0, sonido="SE_M_EXPLOSION", sacudida=(7, 0, 12, 1)))
+    g += guion("OP_BnLejano", fijo(BNe("Observacion"), RIV, 0, 0, 10) + ["\tdelay 8"]
+               + suena("SE_M_SELF_DESTRUCT") + fijo(BNe("Precision"), ATQ, 24, -6, 6)
+               + lineal(BNe("Precision"), ATQ, 24, -6, RIV, 0, 0, 12, 0) + ["\tdelay 12"]
+               + fijo(BNe("Destello"), RIV, 0, 0, 8) + fijo(BNe("Impacto"), RIV, 0, 0, 10)
+               + golpe(0, 0, anim=0, sonido=None, sacudida=(8, 0, 10, 1)))
+    g += guion("OP_BnPresion", fondo("RGB(6, 0, 10)", 8) + suena("SE_M_UPROAR") + tinte(ATQ, MOR, 8)
+               + fijo(BNe("Presion"), RIV, -10, 6, 18) + fijo(BNe("Presion"), RIV, 10, 6, 18)
+               + ["\tcreatevisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 4, 0, 18, 1", "\tdelay 18"]
+               + sin_tinte(ATQ, MOR, 8) + fondo("RGB(6, 0, 10)", 8, vuelta=True))
+    g += guion("OP_BnEstratega", suena("SE_M_DETECT") + fijo(BNe("Observacion"), ATQ, 0, -10, 12) + ["\tdelay 8"]
+               + suena("SE_M_HARDEN") + fijo(BNe("Aura"), ATQ, 0, 8, 14) + tinte(ATQ, MOR, 6) + ["\tdelay 14"]
+               + sin_tinte(ATQ, MOR, 6))
+    g += guion("OP_BnInterrupcion", suena("SE_M_DOUBLE_TEAM") + fijo(BNe("Destello"), ATQ, 20, -6, 4)
+               + lineal(BNe("Precision"), ATQ, 22, -6, RIV, 0, 0, 4, 0) + ["\tdelay 4"]
+               + fijo(BNe("Impacto"), RIV, 0, 0, 8) + golpe(0, 0, anim=1, sonido="SE_M_EXPLOSION", sacudida=(5, 0, 8, 1)))
+    g += guion("OP_BnDominio", fondo("RGB(4, 0, 8)", 10) + suena("SE_M_UPROAR") + tinte(ATQ, MOR, 8)
+               + fijo(BNe("Aura"), ATQ, -14, 6, 20) + fijo(BNe("Aura"), ATQ, 14, 6, 20) + fijo(BNe("Observacion"), ATQ, 0, -14, 20)
+               + ["\tdelay 16"] + suena("SE_M_SELF_DESTRUCT", "SOUND_PAN_TARGET")
+               + lineal(BNe("Conquistador"), ATQ, 16, -6, RIV, 0, 0, 8, 4) + lineal(BNe("Precision"), ATQ, 22, -6, RIV, 0, 0, 8, 0)
+               + ["\tdelay 8"] + fijo(BNe("Presion"), RIV, 0, 6, 16) + fijo(BNe("Impacto"), RIV, 0, -4, 12)
+               + ["\tcreatevisualtask AnimTask_ShakeBattlePlatforms, 2, 8, 0, 16, 1"]
+               + golpe(0, 0, anim=0, sonido="SE_M_EXPLOSION", sacudida=(12, 0, 16, 1))
+               + ["\tdelay 8"] + sin_tinte(ATQ, MOR, 8) + fondo("RGB(4, 0, 8)", 10, vuelta=True))
+
     cab = ["@ ONE PIECE: guiones de animación propios.",
            "@ Generado por op_tools/combate/anims.py. No editar a mano.", ""]
     return "\n".join(cab + g)
@@ -520,7 +683,15 @@ NOMBRES = ["PistolaGoma", "GloboGoma", "MetralletaGoma", "LatigoGoma", "BazookaG
            # técnicas de Shanks
            "Corte", "Tajo", "Espadazo", "Desarme", "Agilidad", "GolpePreciso", "Provocacion", "Intimidar",
            "Embestida", "Amago", "HakiObservacion", "HakiArmadura", "CorteRojo", "TajoPresion", "HakiEmision",
-           "RupturaInterna", "OndaHaki", "Kamusari", "HakiConquistador", "RedForce", "FinCombate"]
+           "RupturaInterna", "OndaHaki", "Kamusari", "HakiConquistador", "RedForce", "FinCombate",
+           # técnicas de Lucky Roux
+           "LkDisparo", "LkPlacaje", "LkEmbestida", "LkDisperso", "LkIntimidacion", "LkGolpeCuerpo", "LkRecuperacion",
+           "LkApoyo", "LkCanonazo", "LkPreciso", "LkRafaga", "LkRefuerzo", "LkComida", "LkProvocacion", "LkCargado",
+           "LkImplacable", "LkCobertura", "LkDefensa", "LkPrecision", "LkCarne", "LkComandante",
+           # técnicas de Benn Beckman
+           "BnDisparo", "BnApuntar", "BnRapido", "BnCorteTiro", "BnIntimidacion", "BnPreciso", "BnSupresion",
+           "BnObservacion", "BnDoble", "BnMarcado", "BnCargado", "BnContra", "BnPrecision", "BnRafagaHaki",
+           "BnConquistador", "BnImplacable", "BnLejano", "BnPresion", "BnEstratega", "BnInterrupcion", "BnDominio"]
 
 if __name__ == "__main__":
     with open(SALIDA, "w") as f:

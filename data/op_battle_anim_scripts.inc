@@ -1066,3 +1066,648 @@ gBattleAnimMove_OP_FinCombate::
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 2, 8, 0, RGB(2, 0, 0)
 	waitforvisualfinish
 	end
+
+gBattleAnimMove_OP_LkDisparo::
+	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_ATTACKER
+	createsprite gOPLkDisparoSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 22, -6, ANIM_ATTACKER, 22, -6, 1, 5
+	createsprite gOPLkDisparoSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 22, -6, ANIM_TARGET, 0, 0, 7, 0
+	delay 7
+	createsprite gOPLkImpactoSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 0, 0, ANIM_TARGET, 0, 0, 1, 8
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 4, 0, 6, 1
+	createsprite gOPLkHumoSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 22, -10, ANIM_ATTACKER, 22, -10, 1, 10
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_LkPlacaje::
+	playsewithpan SE_M_TAKE_DOWN, SOUND_PAN_ATTACKER
+	createsprite gHorizontalLungeSpriteTemplate, ANIM_ATTACKER, 2, 8, 6
+	delay 5
+	createsprite gOPLkOndaSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, -6, 0, ANIM_TARGET, -6, 0, 1, 8
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=0
+	playsewithpan SE_M_MEGA_KICK, SOUND_PAN_TARGET
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 5, 0, 8, 1
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_LkEmbestida::
+	playsewithpan SE_M_DOUBLE_TEAM, SOUND_PAN_ATTACKER
+	createsprite gOPLkCargaSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, -10, 0, ANIM_ATTACKER, -40, 0, 6, 0
+	createsprite gHorizontalLungeSpriteTemplate, ANIM_ATTACKER, 2, 12, 4
+	delay 4
+	createsprite gOPLkPolvoSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 0, 12, ANIM_TARGET, 0, 12, 1, 10
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=0
+	playsewithpan SE_M_MEGA_KICK2, SOUND_PAN_TARGET
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 7, 0, 8, 1
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_LkDisperso::
+	playsewithpan SE_M_EXPLOSION, SOUND_PAN_ATTACKER
+	createsprite gOPLkRafagaSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 22, -6, ANIM_ATTACKER, 22, -6, 1, 6
+	createsprite gOPLkDisparoSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 22, -6, ANIM_TARGET, -14, -12, 7, 0
+	delay 2
+	createsprite gOPLkDisparoSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 22, -6, ANIM_TARGET, 0, 0, 7, 0
+	delay 2
+	createsprite gOPLkDisparoSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 22, -6, ANIM_TARGET, 14, 10, 7, 0
+	delay 6
+	createsprite gOPLkImpactoSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, -10, -8, ANIM_TARGET, -10, -8, 1, 8
+	createsprite gOPLkImpactoSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 10, 8, ANIM_TARGET, 10, 8, 1, 8
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 4, 0, 8, 1
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_LkIntimidacion::
+	playsewithpan SE_M_LEER, SOUND_PAN_ATTACKER
+	createvisualtask AnimTask_ScaleMonAndRestore, 5, -3, -3, 14, ANIM_ATTACKER, 0
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_TARGET, 2, 0, 6, RGB(2, 2, 8)
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 3, 0, 14, 1
+	delay 16
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_TARGET, 2, 6, 0, RGB(2, 2, 8)
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_LkGolpeCuerpo::
+	playsewithpan SE_M_JUMP_KICK, SOUND_PAN_ATTACKER
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_ATTACKER, 2, 0, 6, 1
+	createsprite gHorizontalLungeSpriteTemplate, ANIM_ATTACKER, 2, 10, 6
+	delay 6
+	createsprite gOPLkDerriboSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 0, 12, ANIM_TARGET, 0, 12, 1, 12
+	createsprite gOPLkChoqueSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 0, 4, ANIM_TARGET, 0, 4, 1, 10
+	createvisualtask AnimTask_ShakeBattlePlatforms, 2, 5, 0, 10, 1
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=0
+	playsewithpan SE_M_MEGA_KICK, SOUND_PAN_TARGET
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 8, 0, 10, 1
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_LkRecuperacion::
+	playsewithpan SE_M_MORNING_SUN, SOUND_PAN_ATTACKER
+	createsprite gOPLkCarneSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 10, -16, ANIM_ATTACKER, 10, -16, 1, 14
+	delay 10
+	playsewithpan SE_M_MILK_DRINK, SOUND_PAN_ATTACKER
+	createsprite gOPLkCuraSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 0, -8, ANIM_ATTACKER, 0, -8, 1, 16
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 0, 6, RGB(12, 31, 12)
+	delay 14
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 6, 0, RGB(12, 31, 12)
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_LkApoyo::
+	playsewithpan SE_M_HARDEN, SOUND_PAN_ATTACKER
+	createsprite gOPLkCuraSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, -12, -12, ANIM_ATTACKER, -12, -12, 1, 14
+	createsprite gOPLkCuraSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 12, -6, ANIM_ATTACKER, 12, -6, 1, 14
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 0, 6, RGB(31, 26, 8)
+	delay 14
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 6, 0, RGB(31, 26, 8)
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_LkCanonazo::
+	playsewithpan SE_M_EXPLOSION, SOUND_PAN_ATTACKER
+	createsprite gHorizontalLungeSpriteTemplate, ANIM_ATTACKER, 2, 10, 5
+	delay 3
+	createsprite gOPLkEscopetaSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, -18, 0, ANIM_TARGET, -18, 0, 1, 8
+	delay 4
+	createsprite gOPLkExplosionSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 0, 0, ANIM_TARGET, 0, 0, 1, 12
+	createsprite gOPLkHumoSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 22, -10, ANIM_ATTACKER, 22, -10, 1, 12
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=0
+	playsewithpan SE_M_SELF_DESTRUCT, SOUND_PAN_TARGET
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 8, 0, 10, 1
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_LkPreciso::
+	createsprite gOPLkMiraSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 0, 0, ANIM_TARGET, 0, 0, 1, 14
+	delay 10
+	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_ATTACKER
+	createsprite gOPLkDisparoSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 22, -6, ANIM_ATTACKER, 22, -6, 1, 5
+	createsprite gOPLkDisparoSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 22, -6, ANIM_TARGET, 0, 0, 5, 0
+	delay 5
+	createsprite gOPLkImpactoSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 0, 0, ANIM_TARGET, 0, 0, 1, 8
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 4, 0, 6, 1
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_LkRafaga::
+	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_ATTACKER
+	createsprite gOPLkRafagaSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 22, -6, ANIM_ATTACKER, 22, -6, 1, 3
+	createsprite gOPLkDisparoSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 22, -6, ANIM_TARGET, -10, -4, 5, 0
+	delay 3
+	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_ATTACKER
+	createsprite gOPLkRafagaSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 22, -6, ANIM_ATTACKER, 22, -6, 1, 3
+	createsprite gOPLkDisparoSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 22, -6, ANIM_TARGET, 0, 4, 5, 0
+	delay 3
+	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_ATTACKER
+	createsprite gOPLkRafagaSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 22, -6, ANIM_ATTACKER, 22, -6, 1, 3
+	createsprite gOPLkDisparoSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 22, -6, ANIM_TARGET, 10, -4, 5, 0
+	delay 3
+	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_ATTACKER
+	createsprite gOPLkRafagaSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 22, -6, ANIM_ATTACKER, 22, -6, 1, 3
+	createsprite gOPLkDisparoSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 22, -6, ANIM_TARGET, -10, 4, 5, 0
+	delay 3
+	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_ATTACKER
+	createsprite gOPLkRafagaSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 22, -6, ANIM_ATTACKER, 22, -6, 1, 3
+	createsprite gOPLkDisparoSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 22, -6, ANIM_TARGET, 0, -4, 5, 0
+	delay 3
+	delay 4
+	createsprite gOPLkImpactoSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 0, 0, ANIM_TARGET, 0, 0, 1, 8
+	createsprite gOPLkHumoSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 22, -10, ANIM_ATTACKER, 22, -10, 1, 10
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	playsewithpan SE_M_EXPLOSION, SOUND_PAN_TARGET
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 5, 0, 10, 1
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_LkRefuerzo::
+	playsewithpan SE_M_HARDEN, SOUND_PAN_ATTACKER
+	createvisualtask AnimTask_ScaleMonAndRestore, 5, -4, -4, 12, ANIM_ATTACKER, 0
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 0, 6, RGB(31, 12, 4)
+	createsprite gOPLkFuegoSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 0, 10, ANIM_ATTACKER, 0, 10, 1, 14
+	delay 14
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 6, 0, RGB(31, 12, 4)
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_LkComida::
+	playsewithpan SE_M_MILK_DRINK, SOUND_PAN_ATTACKER
+	createsprite gOPLkCarneSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 24, -20, ANIM_ATTACKER, 4, -12, 5, 4
+	delay 8
+	createsprite gOPLkCuraSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 0, -8, ANIM_ATTACKER, 0, -8, 1, 12
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 0, 4, RGB(12, 31, 12)
+	delay 10
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 4, 0, RGB(12, 31, 12)
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_LkProvocacion::
+	playsewithpan SE_M_SWAGGER, SOUND_PAN_ATTACKER
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_ATTACKER, 1, 0, 14, 1
+	createsprite gOPLkCarneSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 14, -18, ANIM_ATTACKER, 14, -18, 1, 14
+	delay 14
+	playsewithpan SE_M_SWAGGER2, SOUND_PAN_TARGET
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_TARGET, 2, 0, 8, RGB(31, 6, 6)
+	delay 8
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_TARGET, 2, 8, 0, RGB(31, 6, 6)
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_LkCargado::
+	playsewithpan SE_M_CHARGE, SOUND_PAN_ATTACKER
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 0, 8, RGB(31, 20, 4)
+	delay 12
+	playsewithpan SE_M_SELF_DESTRUCT, SOUND_PAN_ATTACKER
+	createsprite gOPLkEscopetaSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 22, -6, ANIM_ATTACKER, 22, -6, 1, 5
+	createsprite gOPLkEscopetaSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 22, -6, ANIM_TARGET, 0, 0, 8, 0
+	delay 8
+	createsprite gOPLkExplosionSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 0, 0, ANIM_TARGET, 0, 0, 1, 8
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 4, 0, 6, 1
+	createvisualtask AnimTask_ShakeBattlePlatforms, 2, 4, 0, 10, 1
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 6, 0, RGB(31, 20, 4)
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_LkImplacable::
+	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_ATTACKER
+	createsprite gOPLkDisparoSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 22, -6, ANIM_ATTACKER, 22, -6, 1, 3
+	createsprite gOPLkDisparoSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 22, -6, ANIM_TARGET, 0, -6, 5, 0
+	delay 2
+	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_ATTACKER
+	createsprite gOPLkDisparoSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 22, -6, ANIM_ATTACKER, 22, -6, 1, 3
+	createsprite gOPLkDisparoSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 22, -6, ANIM_TARGET, 0, 0, 5, 0
+	delay 2
+	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_ATTACKER
+	createsprite gOPLkDisparoSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 22, -6, ANIM_ATTACKER, 22, -6, 1, 3
+	createsprite gOPLkDisparoSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 22, -6, ANIM_TARGET, 0, 6, 5, 0
+	delay 2
+	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_ATTACKER
+	createsprite gOPLkDisparoSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 22, -6, ANIM_ATTACKER, 22, -6, 1, 3
+	createsprite gOPLkDisparoSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 22, -6, ANIM_TARGET, 0, -6, 5, 0
+	delay 2
+	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_ATTACKER
+	createsprite gOPLkDisparoSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 22, -6, ANIM_ATTACKER, 22, -6, 1, 3
+	createsprite gOPLkDisparoSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 22, -6, ANIM_TARGET, 0, 0, 5, 0
+	delay 2
+	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_ATTACKER
+	createsprite gOPLkDisparoSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 22, -6, ANIM_ATTACKER, 22, -6, 1, 3
+	createsprite gOPLkDisparoSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 22, -6, ANIM_TARGET, 0, 6, 5, 0
+	delay 2
+	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_ATTACKER
+	createsprite gOPLkDisparoSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 22, -6, ANIM_ATTACKER, 22, -6, 1, 3
+	createsprite gOPLkDisparoSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 22, -6, ANIM_TARGET, 0, -6, 5, 0
+	delay 2
+	delay 4
+	createsprite gOPLkExplosionSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 0, 0, ANIM_TARGET, 0, 0, 1, 10
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=0
+	playsewithpan SE_M_EXPLOSION, SOUND_PAN_TARGET
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 7, 0, 12, 1
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_LkCobertura::
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 2, 0, 8, RGB(10, 4, 0)
+	playsewithpan SE_M_EXPLOSION, SOUND_PAN_ATTACKER
+	createsprite gOPLkEscopetaSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 20, -8, ANIM_TARGET, -14, -8, 7, 0
+	delay 3
+	playsewithpan SE_M_EXPLOSION, SOUND_PAN_ATTACKER
+	createsprite gOPLkEscopetaSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 20, -2, ANIM_TARGET, 0, 0, 7, 0
+	delay 3
+	playsewithpan SE_M_EXPLOSION, SOUND_PAN_ATTACKER
+	createsprite gOPLkEscopetaSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 20, 4, ANIM_TARGET, 14, 8, 7, 0
+	delay 3
+	delay 6
+	createsprite gOPLkExplosionSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, -12, 0, ANIM_TARGET, -12, 0, 1, 10
+	createsprite gOPLkExplosionSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 12, 4, ANIM_TARGET, 12, 4, 1, 10
+	createvisualtask AnimTask_ShakeBattlePlatforms, 2, 5, 0, 12, 1
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=0
+	playsewithpan SE_M_SELF_DESTRUCT, SOUND_PAN_TARGET
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 8, 0, 12, 1
+	delay 6
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 2, 8, 0, RGB(10, 4, 0)
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_LkDefensa::
+	playsewithpan SE_M_REFLECT, SOUND_PAN_ATTACKER
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 0, 6, RGB(31, 28, 12)
+	createsprite gOPLkOndaSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 16, -4, ANIM_ATTACKER, 16, -4, 1, 14
+	delay 14
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 6, 0, RGB(31, 28, 12)
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_LkPrecision::
+	playsewithpan SE_M_LOCK_ON, SOUND_PAN_ATTACKER
+	createsprite gOPLkMiraSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 0, -6, ANIM_ATTACKER, 0, -6, 1, 18
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 0, 6, RGB(31, 24, 4)
+	delay 16
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 6, 0, RGB(31, 24, 4)
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_LkCarne::
+	playsewithpan SE_M_MORNING_SUN, SOUND_PAN_ATTACKER
+	createsprite gOPLkCarneSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 0, -40, ANIM_ATTACKER, 6, -14, 10, 10
+	delay 10
+	createvisualtask AnimTask_ScaleMonAndRestore, 5, -4, -4, 12, ANIM_ATTACKER, 0
+	playsewithpan SE_M_MILK_DRINK, SOUND_PAN_ATTACKER
+	createsprite gOPLkCuraSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, -8, -10, ANIM_ATTACKER, -8, -10, 1, 14
+	createsprite gOPLkCuraSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 8, -2, ANIM_ATTACKER, 8, -2, 1, 14
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 0, 6, RGB(12, 31, 12)
+	delay 14
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 6, 0, RGB(12, 31, 12)
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_LkComandante::
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 2, 0, 10, RGB(8, 0, 0)
+	playsewithpan SE_M_UPROAR, SOUND_PAN_ATTACKER
+	createsprite gOPLkFuegoSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 0, 8, ANIM_ATTACKER, 0, 8, 1, 16
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 0, 6, RGB(31, 4, 4)
+	delay 12
+	playsewithpan SE_M_EXPLOSION, SOUND_PAN_ATTACKER
+	createsprite gOPLkEscopetaSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 20, -10, ANIM_TARGET, -12, -5, 6, 0
+	delay 3
+	playsewithpan SE_M_EXPLOSION, SOUND_PAN_ATTACKER
+	createsprite gOPLkEscopetaSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 20, -2, ANIM_TARGET, 0, 5, 6, 0
+	delay 3
+	playsewithpan SE_M_EXPLOSION, SOUND_PAN_ATTACKER
+	createsprite gOPLkEscopetaSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 20, 6, ANIM_TARGET, 12, -5, 6, 0
+	delay 3
+	playsewithpan SE_M_EXPLOSION, SOUND_PAN_ATTACKER
+	createsprite gOPLkEscopetaSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 20, -10, ANIM_TARGET, -12, 5, 6, 0
+	delay 3
+	playsewithpan SE_M_EXPLOSION, SOUND_PAN_ATTACKER
+	createsprite gOPLkEscopetaSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 20, -2, ANIM_TARGET, 0, -5, 6, 0
+	delay 3
+	playsewithpan SE_M_EXPLOSION, SOUND_PAN_ATTACKER
+	createsprite gOPLkEscopetaSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 20, 6, ANIM_TARGET, 12, 5, 6, 0
+	delay 3
+	delay 4
+	createsprite gOPLkExplosionSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 0, 0, ANIM_TARGET, 0, 0, 1, 14
+	createsprite gOPLkDerriboSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 0, 14, ANIM_TARGET, 0, 14, 1, 14
+	createvisualtask AnimTask_ShakeBattlePlatforms, 2, 8, 0, 16, 1
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=0
+	playsewithpan SE_M_SELF_DESTRUCT, SOUND_PAN_TARGET
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 12, 0, 16, 1
+	delay 8
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 6, 0, RGB(31, 4, 4)
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 2, 10, 0, RGB(8, 0, 0)
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_BnDisparo::
+	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_ATTACKER
+	createsprite gOPBnDisparoSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 22, -6, ANIM_ATTACKER, 22, -6, 1, 5
+	createsprite gOPBnDisparoSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 22, -6, ANIM_TARGET, 0, 0, 7, 0
+	delay 7
+	createsprite gOPBnImpactoSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 0, 0, ANIM_TARGET, 0, 0, 1, 8
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 4, 0, 6, 1
+	createsprite gOPBnHumoSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 22, -10, ANIM_ATTACKER, 22, -10, 1, 10
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_BnApuntar::
+	playsewithpan SE_M_LOCK_ON, SOUND_PAN_ATTACKER
+	createsprite gOPBnObservacionSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 0, 0, ANIM_TARGET, 0, 0, 1, 20
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 1, 0, 6, 1
+	delay 16
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_BnRapido::
+	playsewithpan SE_M_DOUBLE_TEAM, SOUND_PAN_ATTACKER
+	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_ATTACKER
+	createsprite gOPBnDisparoSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 22, -6, ANIM_ATTACKER, 22, -6, 1, 5
+	createsprite gOPBnDisparoSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 22, -6, ANIM_TARGET, 0, 0, 4, 0
+	delay 4
+	createsprite gOPBnDestelloSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 0, 0, ANIM_TARGET, 0, 0, 1, 8
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 4, 0, 6, 1
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_BnCorteTiro::
+	playsewithpan SE_M_RAZOR_WIND, SOUND_PAN_ATTACKER
+	createsprite gOPBnVientoSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 20, -6, ANIM_TARGET, 0, 0, 7, 4
+	delay 7
+	createsprite gOPBnDestelloSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 0, 0, ANIM_TARGET, 0, 0, 1, 8
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	playsewithpan SE_M_CUT, SOUND_PAN_TARGET
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 4, 0, 8, 1
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_BnIntimidacion::
+	playsewithpan SE_M_LEER, SOUND_PAN_ATTACKER
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 0, 6, RGB(18, 6, 28)
+	createsprite gOPBnPresionSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 0, 4, ANIM_TARGET, 0, 4, 1, 16
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 3, 0, 14, 1
+	delay 16
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 6, 0, RGB(18, 6, 28)
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_BnPreciso::
+	createsprite gOPBnObservacionSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 0, 0, ANIM_TARGET, 0, 0, 1, 12
+	delay 8
+	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_ATTACKER
+	createsprite gOPBnPrecisionSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 22, -6, ANIM_ATTACKER, 22, -6, 1, 5
+	createsprite gOPBnPrecisionSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 22, -6, ANIM_TARGET, 0, 0, 5, 0
+	delay 5
+	createsprite gOPBnDestelloSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 0, 0, ANIM_TARGET, 0, 0, 1, 8
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 4, 0, 6, 1
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_BnSupresion::
+	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_ATTACKER
+	createsprite gOPBnDisparoSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 22, -6, ANIM_ATTACKER, 22, -6, 1, 3
+	createsprite gOPBnDisparoSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 22, -6, ANIM_TARGET, 0, 12, 5, 0
+	delay 3
+	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_ATTACKER
+	createsprite gOPBnDisparoSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 22, -6, ANIM_ATTACKER, 22, -6, 1, 3
+	createsprite gOPBnDisparoSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 22, -6, ANIM_TARGET, 0, 6, 5, 0
+	delay 3
+	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_ATTACKER
+	createsprite gOPBnDisparoSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 22, -6, ANIM_ATTACKER, 22, -6, 1, 3
+	createsprite gOPBnDisparoSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 22, -6, ANIM_TARGET, 0, 0, 5, 0
+	delay 3
+	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_ATTACKER
+	createsprite gOPBnDisparoSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 22, -6, ANIM_ATTACKER, 22, -6, 1, 3
+	createsprite gOPBnDisparoSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 22, -6, ANIM_TARGET, 0, -6, 5, 0
+	delay 3
+	delay 4
+	createsprite gOPLkPolvoSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 0, 12, ANIM_TARGET, 0, 12, 1, 10
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 4, 0, 8, 1
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_BnObservacion::
+	playsewithpan SE_M_DETECT, SOUND_PAN_ATTACKER
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 0, 6, RGB(6, 12, 31)
+	createsprite gOPBnObservacionSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 0, -8, ANIM_ATTACKER, 0, -8, 1, 14
+	delay 14
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 6, 0, RGB(6, 12, 31)
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_BnDoble::
+	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_ATTACKER
+	createsprite gOPBnDisparoSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 22, -6, ANIM_ATTACKER, 22, -6, 1, 5
+	createsprite gOPBnDisparoSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 22, -6, ANIM_TARGET, 0, 0, 5, 0
+	delay 5
+	createsprite gOPBnImpactoSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 0, 0, ANIM_TARGET, 0, 0, 1, 8
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 4, 0, 6, 1
+	delay 4
+	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_ATTACKER
+	createsprite gOPBnDisparoSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 22, -6, ANIM_ATTACKER, 22, -6, 1, 5
+	createsprite gOPBnDisparoSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 22, -6, ANIM_TARGET, 0, 0, 5, 0
+	delay 5
+	createsprite gOPBnImpactoSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 0, 0, ANIM_TARGET, 0, 0, 1, 8
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 4, 0, 6, 1
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_BnMarcado::
+	playsewithpan SE_M_LOCK_ON, SOUND_PAN_ATTACKER
+	createsprite gOPBnObservacionSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 0, 0, ANIM_TARGET, 0, 0, 1, 10
+	delay 8
+	createsprite gOPBnDestelloSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 0, 0, ANIM_TARGET, 0, 0, 1, 10
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_TARGET, 2, 0, 6, RGB(18, 6, 28)
+	delay 10
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_TARGET, 2, 6, 0, RGB(18, 6, 28)
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_BnCargado::
+	playsewithpan SE_M_CHARGE, SOUND_PAN_ATTACKER
+	createsprite gOPBnAuraSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 0, 6, ANIM_ATTACKER, 0, 6, 1, 16
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 0, 8, RGB(18, 6, 28)
+	delay 14
+	playsewithpan SE_M_SELF_DESTRUCT, SOUND_PAN_ATTACKER
+	createsprite gOPBnPrecisionSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 22, -6, ANIM_ATTACKER, 22, -6, 1, 5
+	createsprite gOPBnPrecisionSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 22, -6, ANIM_TARGET, 0, 0, 8, 0
+	delay 8
+	createsprite gOPBnImpactoSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 0, 0, ANIM_TARGET, 0, 0, 1, 8
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 4, 0, 6, 1
+	createvisualtask AnimTask_ShakeBattlePlatforms, 2, 4, 0, 10, 1
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 6, 0, RGB(18, 6, 28)
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_BnContra::
+	playsewithpan SE_M_DETECT, SOUND_PAN_ATTACKER
+	createsprite gOPBnDestelloSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 10, -10, ANIM_ATTACKER, 10, -10, 1, 8
+	delay 6
+	playsewithpan SE_M_RAZOR_WIND, SOUND_PAN_ATTACKER
+	createsprite gHorizontalLungeSpriteTemplate, ANIM_ATTACKER, 2, 10, 4
+	createsprite gOPBnVientoSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 10, 0, ANIM_TARGET, 0, 0, 4, 4
+	delay 4
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=0
+	playsewithpan SE_M_MEGA_KICK, SOUND_PAN_TARGET
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 6, 0, 8, 1
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_BnPrecision::
+	playsewithpan SE_M_LOCK_ON, SOUND_PAN_ATTACKER
+	createsprite gOPBnObservacionSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 0, -6, ANIM_ATTACKER, 0, -6, 1, 18
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 0, 6, RGB(6, 12, 31)
+	delay 16
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 6, 0, RGB(6, 12, 31)
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_BnRafagaHaki::
+	playsewithpan SE_M_PSYBEAM, SOUND_PAN_ATTACKER
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 0, 6, RGB(18, 6, 28)
+	createsprite gOPBnAuraSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, -14, 6, ANIM_ATTACKER, -14, 6, 1, 14
+	createsprite gOPBnAuraSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 14, 6, ANIM_ATTACKER, 14, 6, 1, 14
+	delay 10
+	playsewithpan SE_M_PSYBEAM2, SOUND_PAN_TARGET
+	createsprite gOPBnPresionSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 0, 4, ANIM_TARGET, 0, 4, 1, 14
+	createsprite gOPBnImpactoSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 0, -6, ANIM_TARGET, 0, -6, 1, 10
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=0
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 6, 0, 12, 1
+	delay 6
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 6, 0, RGB(18, 6, 28)
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_BnConquistador::
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 2, 0, 10, RGB(4, 0, 0)
+	playsewithpan SE_M_UPROAR, SOUND_PAN_ATTACKER
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 0, 8, RGB(31, 0, 0)
+	createsprite gOPBnConquistadorSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 16, -6, ANIM_TARGET, 0, 0, 10, 6
+	delay 8
+	createsprite gOPBnConquistadorSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 16, -6, ANIM_TARGET, 0, 0, 10, 6
+	delay 10
+	createvisualtask AnimTask_ShakeBattlePlatforms, 2, 6, 0, 14, 1
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 4, 0, 14, 1
+	delay 14
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 8, 0, RGB(31, 0, 0)
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 2, 10, 0, RGB(4, 0, 0)
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_BnImplacable::
+	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_ATTACKER
+	createsprite gOPBnDisparoSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 22, -6, ANIM_ATTACKER, 22, -6, 1, 3
+	createsprite gOPBnDisparoSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 22, -6, ANIM_TARGET, 0, -6, 5, 0
+	delay 2
+	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_ATTACKER
+	createsprite gOPBnDisparoSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 22, -6, ANIM_ATTACKER, 22, -6, 1, 3
+	createsprite gOPBnDisparoSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 22, -6, ANIM_TARGET, 0, 0, 5, 0
+	delay 2
+	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_ATTACKER
+	createsprite gOPBnDisparoSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 22, -6, ANIM_ATTACKER, 22, -6, 1, 3
+	createsprite gOPBnDisparoSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 22, -6, ANIM_TARGET, 0, 6, 5, 0
+	delay 2
+	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_ATTACKER
+	createsprite gOPBnDisparoSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 22, -6, ANIM_ATTACKER, 22, -6, 1, 3
+	createsprite gOPBnDisparoSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 22, -6, ANIM_TARGET, 0, -6, 5, 0
+	delay 2
+	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_ATTACKER
+	createsprite gOPBnDisparoSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 22, -6, ANIM_ATTACKER, 22, -6, 1, 3
+	createsprite gOPBnDisparoSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 22, -6, ANIM_TARGET, 0, 0, 5, 0
+	delay 2
+	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_ATTACKER
+	createsprite gOPBnDisparoSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 22, -6, ANIM_ATTACKER, 22, -6, 1, 3
+	createsprite gOPBnDisparoSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 22, -6, ANIM_TARGET, 0, 6, 5, 0
+	delay 2
+	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_ATTACKER
+	createsprite gOPBnDisparoSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 22, -6, ANIM_ATTACKER, 22, -6, 1, 3
+	createsprite gOPBnDisparoSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 22, -6, ANIM_TARGET, 0, -6, 5, 0
+	delay 2
+	delay 4
+	createsprite gOPBnImpactoSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 0, 0, ANIM_TARGET, 0, 0, 1, 10
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=0
+	playsewithpan SE_M_EXPLOSION, SOUND_PAN_TARGET
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 7, 0, 12, 1
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_BnLejano::
+	createsprite gOPBnObservacionSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 0, 0, ANIM_TARGET, 0, 0, 1, 10
+	delay 8
+	playsewithpan SE_M_SELF_DESTRUCT, SOUND_PAN_ATTACKER
+	createsprite gOPBnPrecisionSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 24, -6, ANIM_ATTACKER, 24, -6, 1, 6
+	createsprite gOPBnPrecisionSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 24, -6, ANIM_TARGET, 0, 0, 12, 0
+	delay 12
+	createsprite gOPBnDestelloSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 0, 0, ANIM_TARGET, 0, 0, 1, 8
+	createsprite gOPBnImpactoSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 0, 0, ANIM_TARGET, 0, 0, 1, 10
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=0
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 8, 0, 10, 1
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_BnPresion::
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 2, 0, 8, RGB(6, 0, 10)
+	playsewithpan SE_M_UPROAR, SOUND_PAN_ATTACKER
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 0, 8, RGB(18, 6, 28)
+	createsprite gOPBnPresionSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, -10, 6, ANIM_TARGET, -10, 6, 1, 18
+	createsprite gOPBnPresionSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 10, 6, ANIM_TARGET, 10, 6, 1, 18
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 4, 0, 18, 1
+	delay 18
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 8, 0, RGB(18, 6, 28)
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 2, 8, 0, RGB(6, 0, 10)
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_BnEstratega::
+	playsewithpan SE_M_DETECT, SOUND_PAN_ATTACKER
+	createsprite gOPBnObservacionSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 0, -10, ANIM_ATTACKER, 0, -10, 1, 12
+	delay 8
+	playsewithpan SE_M_HARDEN, SOUND_PAN_ATTACKER
+	createsprite gOPBnAuraSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 0, 8, ANIM_ATTACKER, 0, 8, 1, 14
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 0, 6, RGB(18, 6, 28)
+	delay 14
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 6, 0, RGB(18, 6, 28)
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_BnInterrupcion::
+	playsewithpan SE_M_DOUBLE_TEAM, SOUND_PAN_ATTACKER
+	createsprite gOPBnDestelloSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 20, -6, ANIM_ATTACKER, 20, -6, 1, 4
+	createsprite gOPBnPrecisionSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 22, -6, ANIM_TARGET, 0, 0, 4, 0
+	delay 4
+	createsprite gOPBnImpactoSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 0, 0, ANIM_TARGET, 0, 0, 1, 8
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	playsewithpan SE_M_EXPLOSION, SOUND_PAN_TARGET
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 5, 0, 8, 1
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_BnDominio::
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 2, 0, 10, RGB(4, 0, 8)
+	playsewithpan SE_M_UPROAR, SOUND_PAN_ATTACKER
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 0, 8, RGB(18, 6, 28)
+	createsprite gOPBnAuraSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, -14, 6, ANIM_ATTACKER, -14, 6, 1, 20
+	createsprite gOPBnAuraSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 14, 6, ANIM_ATTACKER, 14, 6, 1, 20
+	createsprite gOPBnObservacionSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 0, -14, ANIM_ATTACKER, 0, -14, 1, 20
+	delay 16
+	playsewithpan SE_M_SELF_DESTRUCT, SOUND_PAN_TARGET
+	createsprite gOPBnConquistadorSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 16, -6, ANIM_TARGET, 0, 0, 8, 4
+	createsprite gOPBnPrecisionSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 22, -6, ANIM_TARGET, 0, 0, 8, 0
+	delay 8
+	createsprite gOPBnPresionSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 0, 6, ANIM_TARGET, 0, 6, 1, 16
+	createsprite gOPBnImpactoSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 0, -4, ANIM_TARGET, 0, -4, 1, 12
+	createvisualtask AnimTask_ShakeBattlePlatforms, 2, 8, 0, 16, 1
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=0
+	playsewithpan SE_M_EXPLOSION, SOUND_PAN_TARGET
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 12, 0, 16, 1
+	delay 8
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 8, 0, RGB(18, 6, 28)
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 2, 10, 0, RGB(4, 0, 8)
+	waitforvisualfinish
+	end

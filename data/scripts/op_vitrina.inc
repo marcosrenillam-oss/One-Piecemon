@@ -14,7 +14,7 @@ OP_Vitrina_Paseo:
 	applymovement OBJ_EVENT_ID_PLAYER, OP_Vitrina_Movimiento_Andar
 	waitmovement 0
 	delay 20
-#if OP_VITRINA_SHANKS
+#if OP_VITRINA_NPC
 	applymovement OBJ_EVENT_ID_PLAYER, OP_Vitrina_Movimiento_Rapido
 #else
 	applymovement OBJ_EVENT_ID_PLAYER, OP_Vitrina_Movimiento_Correr
@@ -22,7 +22,7 @@ OP_Vitrina_Paseo:
 	waitmovement 0
 	delay 30
 	addvar VAR_0x8004, 1
-#if OP_VITRINA_SHANKS
+#if OP_VITRINA_NPC
 	goto_if_lt VAR_0x8004, 3, OP_Vitrina_Paseo_SaltaShanks
 #endif
 	goto_if_eq VAR_0x8004, 1, OP_Vitrina_Paseo_Salta
@@ -37,7 +37,7 @@ OP_Vitrina_Paseo_SaltaShanks:
 	setvar VAR_0x8004, 3
 	goto OP_Vitrina_Paseo
 
-@ SHANKS no usa las zapatillas de Brendan: anda deprisa con su andar de NPC
+@ SHANKS (y LUCKY y BENN) no usan las zapatillas de Brendan: anda deprisa con su andar de NPC
 OP_Vitrina_Movimiento_Rapido:
 	walk_fast_down
 	walk_fast_down

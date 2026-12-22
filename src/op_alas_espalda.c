@@ -1,4 +1,4 @@
-// ONE PIECE: espalda ancha de las Gears de LUFFY en combate.
+// ONE PIECE: espalda ancha de las Gears de LUFFY (y del aura de SHANKS...) en combate.
 //
 // La espalda de un luchador en la GBA mide 64x64, pero las Gears del dibujo del usuario son
 // más anchas (vapor de Gear Second, brazo gigante de Gear Third, puños de Haki de Gear Fourth,
@@ -22,6 +22,15 @@ static const u32 sLados_G2[] = INCGFX_U32("graphics/pokemon/onepiece/luffy_g2/ba
 static const u32 sLados_G3[] = INCGFX_U32("graphics/pokemon/onepiece/luffy_g3/back_lados.png", ".4bpp");
 static const u32 sLados_G4[] = INCGFX_U32("graphics/pokemon/onepiece/luffy_g4/back_lados.png", ".4bpp");
 static const u32 sLados_G5[] = INCGFX_U32("graphics/pokemon/onepiece/luffy_g5/back_lados.png", ".4bpp");
+// SHANKS: el aura de Haki que sale del recuadro
+static const u32 sLados_ShanksHaki[] = INCGFX_U32("graphics/pokemon/onepiece/shanks_haki/back_lados.png", ".4bpp");
+static const u32 sLados_ShanksHakiAv[] = INCGFX_U32("graphics/pokemon/onepiece/shanks_haki_av/back_lados.png", ".4bpp");
+// LUCKY ROUX y BENN: la capa y el abrigo, más anchos que el recuadro
+static const u32 sLados_LuckyCombate[] = INCGFX_U32("graphics/pokemon/onepiece/luckyroux_combate/back_lados.png", ".4bpp");
+static const u32 sLados_LuckyMaximo[] = INCGFX_U32("graphics/pokemon/onepiece/luckyroux_maximo/back_lados.png", ".4bpp");
+static const u32 sLados_Benn[] = INCGFX_U32("graphics/pokemon/onepiece/benn/back_lados.png", ".4bpp");
+static const u32 sLados_BennHaki[] = INCGFX_U32("graphics/pokemon/onepiece/benn_haki/back_lados.png", ".4bpp");
+static const u32 sLados_BennHakiAv[] = INCGFX_U32("graphics/pokemon/onepiece/benn_haki_av/back_lados.png", ".4bpp");
 
 static const u8 *DibujoLados(u16 species)
 {
@@ -31,6 +40,13 @@ static const u8 *DibujoLados(u16 species)
     case SPECIES_OP_LUFFY_G3: return (const u8 *)sLados_G3;
     case SPECIES_OP_LUFFY_G4: return (const u8 *)sLados_G4;
     case SPECIES_OP_LUFFY_G5: return (const u8 *)sLados_G5;
+    case SPECIES_OP_SHANKS_HAKI:    return (const u8 *)sLados_ShanksHaki;
+    case SPECIES_OP_SHANKS_HAKI_AV: return (const u8 *)sLados_ShanksHakiAv;
+    case SPECIES_OP_LUCKY_ROUX_COMBATE: return (const u8 *)sLados_LuckyCombate;
+    case SPECIES_OP_LUCKY_ROUX_MAXIMO: return (const u8 *)sLados_LuckyMaximo;
+    case SPECIES_OP_BENN: return (const u8 *)sLados_Benn;
+    case SPECIES_OP_BENN_HAKI: return (const u8 *)sLados_BennHaki;
+    case SPECIES_OP_BENN_HAKI_AV: return (const u8 *)sLados_BennHakiAv;
     default:                  return NULL;
     }
 }

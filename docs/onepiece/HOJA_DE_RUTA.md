@@ -193,6 +193,31 @@ Pendiente: una pantalla propia para las transformaciones (Gears) cuando lleguen.
   melena): [`sprites/shanks_mapa_v2.png`](sprites/shanks_mapa_v2.png) y
   [`videos/shanks_mapa_formas_v2.mp4`](videos/shanks_mapa_formas_v2.mp4).
 - Textos del combate que quedaban en inglés: «Sí/No» al aprender una técnica, «Y…» y «¡tachán!».
+- Combate sin recuadro: el frente cabe entero en su recuadro (aura incluida) y la espalda solo se
+  corta por abajo, como en Esmeralda; la capa cae en curva y el aura que sale por los lados se
+  pinta aparte (`back_lados.png`, igual que las Gears de Luffy):
+  [`sprites/shanks_combate_v2.png`](sprites/shanks_combate_v2.png) y
+  [`sprites/shanks_espaldas_juego.png`](sprites/shanks_espaldas_juego.png).
+
+## LUCKY ROUX y BENN BECKMAN desde los dibujos del usuario ✅
+
+- LUCKY ROUX: Base → Combate (Nv. 50) → Máximo (Nv. 70). Tipo FUEGO/NORMAL, habilidades Sebo,
+  Gula y Encadenado. 21 técnicas: Disparo de Pistola, Placaje, Embestida, Disparo Disperso,
+  Intimidación, Golpe de Cuerpo, Recuperación, Apoyo, Cañonazo Cercano, Disparo Preciso, Ráfaga de
+  Tiros, Refuerzo, Comida Rápida, Provocación, Disparo Cargado, Tiro Implacable, Fuego de
+  Cobertura, Defensa de la Tripulación, Precisión Total, Carne Gigante y Comandante.
+- BENN BECKMAN: Base → Haki (Nv. 50) → Haki Avanzado (Nv. 70). Tipo FUEGO/HAKI, habilidades
+  Francotirador, Vista Lince y Presión. 21 técnicas: Disparo, Apuntar, Tiro Rápido, Corte de Tiro,
+  Intimidación, Disparo Preciso, Supresión, Haki de Observación, Doble Disparo, Marcado, Disparo
+  Cargado, Contraataque, Precisión Total, Ráfaga de Haki, Haki del Conquistador, Tiro Implacable,
+  Tiro de Larga Distancia, Presión Constante, Estratega, Interrupción y Dominio del Haki.
+- Muñecos de Esmeralda en el mapa (los de Villa Foosha usan la forma base):
+  [`sprites/lucky_mapa.png`](sprites/lucky_mapa.png), [`sprites/benn_mapa.png`](sprites/benn_mapa.png).
+  Combate (sin recortes) y efectos: [`sprites/lucky_benn_combate.png`](sprites/lucky_benn_combate.png),
+  [`sprites/lucky_benn_efectos.png`](sprites/lucky_benn_efectos.png); capturas:
+  [`sprites/lucky_juego.png`](sprites/lucky_juego.png), [`sprites/benn_juego.png`](sprites/benn_juego.png).
+- Vídeo solo de lo nuevo: [`videos/lucky_benn_y_espaldas_shanks.mp4`](videos/lucky_benn_y_espaldas_shanks.mp4).
+- Vitrina de pruebas: `OP_VITRINA_TRIPULACION` (1 Lucky, 2 Benn) en `include/config/op_vitrina.h`.
 - Pendiente: el resto de personajes cuando lleguen los dibujos.
 
 ## Navegación (idea para la Fase 2)

@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Efectos de las técnicas de LUCKY ROUX y BENN BECKMAN a partir de los paneles
+"VFX de combate" de las láminas del usuario (op_tools/sprites/referencias/
+lucky_roux_completo.webp y benn_completo.webp, arriba a la izquierda, fondo oscuro).
+
+Genera en graphics/battle_anims/sprites/onepiece/ un png + pal por efecto y los da de alta
+en el juego (se puede volver a ejecutar; reescribe los bloques marcados):
+  include/constants/battle_anim.h   ANIM_TAG_OP_LK_* / ANIM_TAG_OP_BN_*
+  include/op_battle_anims.h         OP_PIEZA(...) (gráficos, paleta y plantilla)
+  src/data/battle_anim.h            BATTLE_ANIMATION(...)
+  src/op_battle_anims.c             gráficos y plantillas gOPLk*/gOPBn*SpriteTemplate
+Todos miran a la derecha: OP_AnimLineal los voltea cuando ataca el rival.
+"""
+import os, re, sys
+import numpy as np
+from PIL import Image
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import desde_lamina as L
+import efectos_shanks as ES
+
+RAIZ = ES.RAIZ
+REF = os.path.join(RAIZ, "op_tools/sprites/referencias")
+LK = os.path.join(REF, "lucky_roux_completo.webp")
+BN = os.path.join(REF, "benn_completo.webp")
+DEST = ES.DEST
+TRANSP = ES.TRANSP
+
+# nombre: (lámina, caja, ancho, alto, fondo oscuro)
+EFECTOS = {
+    # LUCKY ROUX
+    "lk_disparo":   (LK, (218, 88, 268, 120), 32, 32, True),    # disparo de pistola (4)
+    "lk_escopeta":  (LK, (658, 82, 730, 122), 64, 32, True),    # disparo potente (6)
+    "lk_impacto":   (LK, (298, 155, 352, 197), 32, 32, True),   # impacto de bala (5)
+    "lk_humo":      (LK, (693, 152, 748, 195), 32, 32, True),   # humo y pólvora (6)
+    "lk_onda":      (LK, (205, 232, 247, 275), 32, 32, True),   # onda de impacto (5)
+    "lk_carga":     (LK, (433, 238, 497, 270), 64, 32, True),   # carga / embestida (4)
+    "lk_choque":    (LK, (703, 235, 750, 272), 32, 32, True),   # choque de cuerpo (5)
+    "lk_rafaga":    (LK, (198, 312, 250, 347), 32, 32, True),   # ráfaga de disparos (5)
+    "lk_polvo":     (LK, (448, 308, 505, 347), 32, 32, True),   # polvo / escombros (5)
+    "lk_derribo":   (LK, (268, 393, 320, 430), 32, 32, True),   # derribo por el peso (5)
+    "lk_mira":      (LK, (370, 390, 425, 442), 32, 32, True),   # mira (efectos extra)
+    "lk_explosion": (LK, (505, 385, 567, 432), 32, 32, True),   # explosión (efectos extra)
+    "lk_cura":      (LK, (588, 380, 647, 435), 32, 32, True),   # cruces verdes (efectos extra)
+    "lk_fuego":     (LK, (663, 383, 732, 435), 32, 32, True),   # fuego rojo (efectos extra)
+    "lk_carne":     (LK, (1070, 414, 1104, 448), 32, 32, False),  # la carne (interacciones)
+    # BENN BECKMAN
+    "bn_disparo":   (BN, (218, 84, 270, 120), 32, 32, True),    # disparo de pistola (5)
+    "bn_precision": (BN, (653, 82, 737, 120), 64, 32, True),    # disparo de precisión (5)
+    "bn_observacion": (BN, (280, 155, 342, 207), 32, 32, True), # Haki de Observación (4)
+    "bn_conquistador": (BN, (628, 155, 685, 205), 32, 32, True),  # Haki del Conquistador (5)
+    "bn_presion":   (BN, (290, 230, 342, 277), 32, 32, True),   # intimidación / presión (5)
+    "bn_viento":    (BN, (683, 240, 747, 277), 64, 32, True),   # corte de viento (6)
+    "bn_impacto":   (BN, (290, 310, 350, 359), 32, 32, True),   # impacto / explosión (5)
+    "bn_destello":  (BN, (355, 398, 392, 437), 32, 32, True),   # destello / crítico (4)
+    "bn_aura":      (BN, (538, 383, 582, 442), 32, 32, True),   # aura de Haki (5)
+    "bn_humo":      (BN, (170, 398, 220, 437), 32, 32, True),   # humo tras el disparo (5)
+}
+CONTORNO = {"lk_onda": (56, 64, 104), "lk_carga": (56, 64, 104), "bn_viento": (56, 64, 104),
+            "lk_humo": (72, 72, 88), "bn_humo": (72, 72, 88)}
+
+
+def simbolo(nombre):
+    """lk_mira -> LkMira (para gBattleAnimSpriteGfx_OP_LkMira y gOPLkMiraSpriteTemplate)."""
+    return "".join(p.capitalize() for p in nombre.split("_"))
+
+
+def tag(nombre):
+    return "ANIM_TAG_OP_" + nombre.upper()
+
+
+def bloque(texto, ini, fin, nuevo, ancla, antes=False):
+    """Pone 'nuevo' entre las marcas ini/fin; la primera vez, junto a la línea 'ancla'."""
+    if ini in texto:
+        i = texto.index(ini)
+        j = texto.index(fin, i) + len(fin)
+        return texto[:i] + ini + nuevo + fin + texto[j:]
+    k = texto.index(ancla)
+    if not antes:
+        k += len(ancla)
+    return texto[:k] + ini + nuevo + fin + texto[k:]
+
+
+def registrar(hechos):
+    # constantes: van detrás del último efecto de Shanks y ANIM_TAG_COUNT apunta al último
+    p = os.path.join(RAIZ, "include/constants/battle_anim.h")
+    t = open(p).read()
+    base = int(re.search(r"#define ANIM_TAG_OP_SH_BARCO\s+\(ANIM_SPRITES_START \+ (\d+)\)", t).group(1))
+    nuevo = "".join("#define %-40s(ANIM_SPRITES_START + %d)\n" % (tag(n), base + 1 + i) for i, n in enumerate(hechos))
+    t = bloque(t, "// ONE PIECE TRIPULACION BEGIN\n", "// ONE PIECE TRIPULACION END\n", nuevo,
+               "#define ANIM_TAG_COUNT", antes=True)
+    t = re.sub(r"#define ANIM_TAG_COUNT(\s+)GET_TRUE_SPRITE_INDEX\(\w+ \+ 1\)",
+               r"#define ANIM_TAG_COUNT\1GET_TRUE_SPRITE_INDEX(%s + 1)" % tag(hechos[-1]), t)
+    open(p, "w").write(t)
+
+    p = os.path.join(RAIZ, "include/op_battle_anims.h")
+    t = open(p).read()
+    t = bloque(t, "// ONE PIECE TRIPULACION BEGIN\n", "// ONE PIECE TRIPULACION END\n",
+               "".join("OP_PIEZA(%s)\n" % simbolo(n) for n in hechos), "OP_PIEZA(ShBarco)\n")
+    open(p, "w").write(t)
+
+    p = os.path.join(RAIZ, "src/data/battle_anim.h")
+    t = open(p).read()
+    tam = {(32, 32): "0x200", (64, 32): "0x400", (64, 64): "0x800"}
+    nuevo = "".join("    BATTLE_ANIMATION(%s, gBattleAnimSpriteGfx_OP_%s, %s, gBattleAnimSpritePal_OP_%s),\n"
+                    % (tag(n), simbolo(n), tam[EFECTOS[n][2:4]], simbolo(n)) for n in hechos)
+    ancla = re.search(r"    BATTLE_ANIMATION\(ANIM_TAG_OP_SH_BARCO,[^\n]*\n", t).group(0)
+    t = bloque(t, "    // ONE PIECE TRIPULACION BEGIN\n", "    // ONE PIECE TRIPULACION END\n", nuevo, ancla)
+    open(p, "w").write(t)
+
+    p = os.path.join(RAIZ, "src/op_battle_anims.c")
+    t = open(p).read()
+    gfx = "".join(
+        'const u32 gBattleAnimSpriteGfx_OP_%s[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/%s.png", ".4bpp.smol");\n'
+        'const u16 gBattleAnimSpritePal_OP_%s[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/%s.pal", ".gbapal");\n'
+        % (simbolo(n), n, simbolo(n), n) for n in hechos)
+    ancla = re.search(r"const u16 gBattleAnimSpritePal_OP_ShBarco\[\][^\n]*\n", t).group(0)
+    t = bloque(t, "// ONE PIECE TRIPULACION GFX BEGIN (op_tools/sprites/efectos_tripulacion.py)\n",
+               "// ONE PIECE TRIPULACION GFX END\n", gfx, ancla)
+    pl = "".join("PLANTILLA(gOP%sSpriteTemplate, %s, %dx%d, OP_AnimLineal);\n"
+                 % (simbolo(n), tag(n), EFECTOS[n][2], EFECTOS[n][3]) for n in hechos)
+    ancla = re.search(r"PLANTILLA\(gOPShBarcoSpriteTemplate[^\n]*\n", t).group(0)
+    t = bloque(t, "// ONE PIECE TRIPULACION PLANTILLAS BEGIN\n", "// ONE PIECE TRIPULACION PLANTILLAS END\n", pl, ancla)
+    open(p, "w").write(t)
+
+
+def main():
+    laminas = {LK: np.array(Image.open(LK).convert("RGB")).astype(int),
+               BN: np.array(Image.open(BN).convert("RGB")).astype(int)}
+    os.makedirs(DEST, exist_ok=True)
+    hechas = []
+    for nombre, (lam, caja, w, h, oscuro) in EFECTOS.items():
+        im = L.reducir(ES.recorta(laminas[lam], caja, oscuro), w, h, margen=1 if nombre in CONTORNO else 0, abajo=False)
+        if nombre in CONTORNO:
+            im = ES.contorno(im, CONTORNO[nombre])
+        pal = L.paleta_croma([im])
+        L.guardar(L.indexar(im, pal), TRANSP, pal, os.path.join(DEST, nombre + ".png"))
+        L.jasc(os.path.join(DEST, nombre + ".pal"), [TRANSP] + pal)
+        hechas.append(im)
+    registrar(list(EFECTOS))
+    print("efectos de Lucky y Benn:", len(EFECTOS))
+    if "--preview" in sys.argv:
+        c = Image.new("RGB", (9 * 136, 3 * 72), (150, 190, 230))
+        for i, im in enumerate(hechas):
+            g = im.resize((im.width * 2, im.height * 2), 0)
+            c.paste(g, ((i % 9) * 136, (i // 9) * 72), g)
+        c.save(sys.argv[-1])
+
+
+if __name__ == "__main__":
+    main()

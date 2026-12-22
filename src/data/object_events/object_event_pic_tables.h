@@ -275,11 +275,11 @@ static const struct SpriteFrameImage sPicTable_OP_Bandido[] = {
 };
 
 static const struct SpriteFrameImage sPicTable_OP_Benn[] = {
-    overworld_ascending_frames(gObjectEventPic_OP_Benn, 2, 4),
+    overworld_ascending_frames(gObjectEventPic_OP_Benn, 4, 4),
 };
 
 static const struct SpriteFrameImage sPicTable_OP_LuckyRoux[] = {
-    overworld_ascending_frames(gObjectEventPic_OP_LuckyRoux, 2, 4),
+    overworld_ascending_frames(gObjectEventPic_OP_LuckyRoux, 4, 4),
 };
 
 static const struct SpriteFrameImage sPicTable_OP_Yasopp[] = {
@@ -359,6 +359,22 @@ static const struct SpriteFrameImage sPicTable_OP_ShanksHakiAv[] = {
 
 static const struct SpriteFrameImage sPicTable_OP_ShanksEmperador[] = {
     overworld_ascending_frames(gObjectEventPic_OP_ShanksEmperador, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_LuckyRouxCombate[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_LuckyRouxCombate, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_LuckyRouxMaximo[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_LuckyRouxMaximo, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_BennHaki[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_BennHaki, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_BennHakiAv[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_BennHakiAv, 4, 4),
 };
 
 // ONE PIECE FORMAS END

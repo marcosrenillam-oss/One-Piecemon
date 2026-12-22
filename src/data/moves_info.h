@@ -18875,27 +18875,28 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_DynamaxCannon,
     },
 
+    // ONE PIECE: técnica de LUCKY ROUX (Nv. 1)
     [MOVE_SNIPE_SHOT] =
     {
-        .name = COMPOUND_STRING("Snipe Shot"),
+        .name = COMPOUND_STRING("Disparo Pistola"),
         .description = COMPOUND_STRING(
-            "The user ignores effects\n"
-            "that draw in moves."),
-        .effect = EFFECT_SNIPE_SHOT,
-        .power = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 85 : 80,
-        .type = TYPE_WATER,
+            "Un tiro con su pistola. Lo\n"
+            "primero que aprende."),
+        .effect = EFFECT_HIT,
+        .power = 40,
+        .type = TYPE_FIRE,
         .accuracy = 100,
-        .criticalHitStage = B_UPDATED_MOVE_DATA >= GEN_3 ? 1 : 2,
-        .pp = 15,
+        .pp = 35,
         .target = TARGET_SELECTED,
         .priority = 0,
-        .category = DAMAGE_CATEGORY_SPECIAL,
-        .contestEffect = CONTEST_EFFECT_STARTLE_MONS_SAME_TYPE_APPEAL,
-        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_SnipeShot,
+        .battleAnimScript = gBattleAnimMove_OP_LkDisparo,
     },
+
 
     [MOVE_JAW_LOCK] =
     {
@@ -18923,119 +18924,126 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_JawLock,
     },
 
+    // ONE PIECE: técnica de LUCKY ROUX (Nv. 95)
     [MOVE_STUFF_CHEEKS] =
     {
-        .name = COMPOUND_STRING("Stuff Cheeks"),
+        .name = COMPOUND_STRING("Carne Gigante"),
         .description = COMPOUND_STRING(
-            "Consumes the user's Berry,\n"
-            "then sharply raises Defense."),
-        .effect = EFFECT_STUFF_CHEEKS,
+            "Una pata de carne enorme.\n"
+            "Recupera todos sus PS."),
+        .effect = EFFECT_RESTORE_HP,
         .power = 0,
         .type = TYPE_NORMAL,
-        .accuracy = 0,
-        .pp = 10,
-        .target = TARGET_USER,
-        .priority = 0,
-        .category = DAMAGE_CATEGORY_STATUS,
-        .snatchAffected = TRUE,
-        .ignoresProtect = TRUE,
-        .mirrorMoveBanned = TRUE,
-        .contestEffect = CONTEST_EFFECT_IMPROVE_CONDITION_PREVENT_NERVOUSNESS,
-        .contestCategory = CONTEST_CATEGORY_CUTE,
-        .contestComboStarterId = 0,
-        .contestComboMoves = {0},
-        .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = STAT_CHANGE_EFFECT_PLUS,
-            .defense = 2,
-        }),
-        .battleAnimScript = gBattleAnimMove_StuffCheeks,
-    },
-
-    [MOVE_NO_RETREAT] =
-    {
-        .name = COMPOUND_STRING("No Retreat"),
-        .description = COMPOUND_STRING(
-            "Raises all of the user's\n"
-            "stats but prevents escape."),
-        .effect = EFFECT_NO_RETREAT,
-        .power = 0,
-        .type = TYPE_FIGHTING,
         .accuracy = 0,
         .pp = 5,
         .target = TARGET_USER,
         .priority = 0,
         .category = DAMAGE_CATEGORY_STATUS,
-        .snatchAffected = TRUE,
         .ignoresProtect = TRUE,
         .mirrorMoveBanned = TRUE,
-        .contestEffect = CONTEST_EFFECT_IMPROVE_CONDITION_PREVENT_NERVOUSNESS,
+        .healingMove = TRUE,
+        .snatchAffected = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_RESTORE_HP,
+            .argument.maxHpFraction = 1,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
         .contestCategory = CONTEST_CATEGORY_TOUGH,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_LkCarne,
+    },
+
+
+    // ONE PIECE: técnica de LUCKY ROUX (Nv. 55)
+    [MOVE_NO_RETREAT] =
+    {
+        .name = COMPOUND_STRING("Refuerzo"),
+        .description = COMPOUND_STRING(
+            "Saca músculo. Sube su\n"
+            "Ataque y su Defensa."),
+        .effect = EFFECT_STAT_CHANGE,
+        .power = 0,
+        .type = TYPE_NORMAL,
+        .accuracy = 0,
+        .pp = 20,
+        .target = TARGET_USER,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .snatchAffected = TRUE,
+        .ignoresProtect = TRUE,
+        .mirrorMoveBanned = TRUE,
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = STAT_CHANGE_EFFECT_PLUS,
             .attack = 1,
             .defense = 1,
-            .spDef = 1,
-            .spAtk = 1,
-            .speed = 1,
         }),
-        .battleAnimScript = gBattleAnimMove_NoRetreat,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_LkRefuerzo,
     },
 
+
+    // ONE PIECE: técnica de LUCKY ROUX (Nv. 20)
     [MOVE_TAR_SHOT] =
     {
-        .name = COMPOUND_STRING("Tar Shot"),
+        .name = COMPOUND_STRING("Intimidación"),
         .description = COMPOUND_STRING(
-            "Lowers the foe's Speed and\n"
-            "makes it weak to Fire."),
-        .effect = EFFECT_TAR_SHOT,
+            "Su tamaño asusta al rival.\n"
+            "Le baja el Ataque."),
+        .effect = EFFECT_STAT_CHANGE,
         .power = 0,
-        .type = TYPE_ROCK,
+        .type = TYPE_NORMAL,
         .accuracy = 100,
-        .pp = 15,
+        .pp = 30,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_STATUS,
-        .magicCoatAffected = TRUE,
-        .contestEffect = CONTEST_EFFECT_BADLY_STARTLE_PREV_MONS,
-        .contestCategory = CONTEST_CATEGORY_BEAUTY,
-        .contestComboStarterId = 0,
-        .contestComboMoves = {0},
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = STAT_CHANGE_EFFECT_MINUS,
-            .speed = 1,
+            .attack = 1,
         }),
-        .battleAnimScript = gBattleAnimMove_TarShot,
-    },
-
-    [MOVE_MAGIC_POWDER] =
-    {
-        .name = COMPOUND_STRING("Magic Powder"),
-        .description = COMPOUND_STRING(
-            "Magic powder changes the\n"
-            "target into a Psychic-type."),
-        .effect = EFFECT_OVERWRITE_TYPE,
-        .power = 0,
-        .type = TYPE_PSYCHIC,
-        .accuracy = 100,
-        .pp = 20,
-        .target = TARGET_SELECTED,
-        .priority = 0,
-        .category = DAMAGE_CATEGORY_STATUS,
-        .argument = { .type = TYPE_PSYCHIC },
-        .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_OVERWRITE_TYPE,
-            .argument = { .type = TYPE_PSYCHIC },
-        }),
-        .magicCoatAffected = TRUE,
-        .powderMove = TRUE,
-        .contestEffect = CONTEST_EFFECT_STARTLE_MON_WITH_JUDGES_ATTENTION,
-        .contestCategory = CONTEST_CATEGORY_CUTE,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_MagicPowder,
+        .battleAnimScript = gBattleAnimMove_OP_LkIntimidacion,
     },
+
+
+    // ONE PIECE: técnica de LUCKY ROUX (Nv. 85)
+    [MOVE_MAGIC_POWDER] =
+    {
+        .name = COMPOUND_STRING("Defensa Grupal"),
+        .description = COMPOUND_STRING(
+            "Se pone delante y lo para\n"
+            "todo ese turno."),
+        .effect = EFFECT_PROTECT,
+        .power = 0,
+        .type = TYPE_NORMAL,
+        .accuracy = 0,
+        .pp = 10,
+        .target = TARGET_USER,
+        .priority = 4,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .argument = { .protectMethod = PROTECT_NORMAL },
+        .ignoresProtect = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .metronomeBanned = TRUE,
+        .copycatBanned = TRUE,
+        .assistBanned = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_PROTECT,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_LkDefensa,
+    },
+
 
     [MOVE_DRAGON_DARTS] =
     {
@@ -19060,32 +19068,28 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_DragonDarts,
     },
 
+    // ONE PIECE: técnica de LUCKY ROUX (Nv. 65)
     [MOVE_TEATIME] =
     {
-        .name = COMPOUND_STRING("Teatime"),
+        .name = COMPOUND_STRING("Provocación"),
         .description = COMPOUND_STRING(
-            "All Pokémon have teatime\n"
-            "and eat their Berries."),
-        .effect = EFFECT_TEATIME,
+            "Se ríe del rival, que solo\n"
+            "piensa en atacarle."),
+        .effect = EFFECT_TAUNT,
         .power = 0,
         .type = TYPE_NORMAL,
-        .accuracy = 0,
-        .pp = 10,
-        .target = TARGET_ALL_BATTLERS,
+        .accuracy = 100,
+        .pp = 20,
+        .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_STATUS,
-        .ignoresProtect = TRUE,
-        .ignoresSubstitute = TRUE,
-        .mirrorMoveBanned = TRUE,
-        .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_TEATIME,
-        }),
-        .contestEffect = CONTEST_EFFECT_MAKE_FOLLOWING_MONS_NERVOUS,
-        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_Teatime,
+        .battleAnimScript = gBattleAnimMove_OP_LkProvocacion,
     },
+
 
     [MOVE_OCTOLOCK] =
     {
@@ -19111,50 +19115,53 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_Octolock,
     },
 
+    // ONE PIECE: técnica de LUCKY ROUX (Nv. 5)
     [MOVE_BOLT_BEAK] =
     {
-        .name = COMPOUND_STRING("Bolt Beak"),
+        .name = COMPOUND_STRING("Placaje"),
         .description = COMPOUND_STRING(
-            "Power is doubled if the\n"
-            "user moves before the foe."),
-        .effect = EFFECT_BOLT_BEAK,
-        .power = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 80 : 85,
-        .type = TYPE_ELECTRIC,
+            "Se lanza con todo su peso\n"
+            "contra el rival."),
+        .effect = EFFECT_HIT,
+        .power = 45,
+        .type = TYPE_NORMAL,
         .accuracy = 100,
-        .pp = 10,
+        .pp = 35,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
         .makesContact = TRUE,
-        .contestEffect = CONTEST_EFFECT_BETTER_IF_FIRST,
-        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_BoltBeak,
+        .battleAnimScript = gBattleAnimMove_OP_LkPlacaje,
     },
 
+
+    // ONE PIECE: técnica de LUCKY ROUX (Nv. 10)
     [MOVE_FISHIOUS_REND] =
     {
-        .name = COMPOUND_STRING("Fishious Rend"),
+        .name = COMPOUND_STRING("Embestida"),
         .description = COMPOUND_STRING(
-            "Power is doubled if the\n"
-            "user moves before the foe."),
-        .effect = EFFECT_BOLT_BEAK,
-        .power = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 80 : 85,
-        .type = TYPE_WATER,
+            "Carga como un barril antes\n"
+            "de que el rival se mueva."),
+        .effect = EFFECT_HIT,
+        .power = 60,
+        .type = TYPE_NORMAL,
         .accuracy = 100,
-        .pp = 10,
+        .pp = 20,
         .target = TARGET_SELECTED,
-        .priority = 0,
+        .priority = 1,
         .category = DAMAGE_CATEGORY_PHYSICAL,
         .makesContact = TRUE,
-        .bitingMove = TRUE,
-        .contestEffect = CONTEST_EFFECT_BETTER_IF_FIRST,
-        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_FishiousRend,
+        .battleAnimScript = gBattleAnimMove_OP_LkEmbestida,
     },
+
 
     [MOVE_COURT_CHANGE] =
     {
@@ -19230,61 +19237,60 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_BodyPress,
     },
 
+    // ONE PIECE: técnica de LUCKY ROUX (Nv. 35)
     [MOVE_DECORATE] =
     {
-        .name = COMPOUND_STRING("Decorate"),
+        .name = COMPOUND_STRING("Apoyo"),
         .description = COMPOUND_STRING(
-            "The user sharply raises the\n"
-            "target's Attack and Sp. Atk."),
+            "Cubre a la tripulación. Sube\n"
+            "su Defensa y su Def. Esp."),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
-        .type = TYPE_FAIRY,
+        .type = TYPE_NORMAL,
         .accuracy = 0,
-        .pp = 15,
-        .target = TARGET_SELECTED,
+        .pp = 20,
+        .target = TARGET_USER,
         .priority = 0,
         .category = DAMAGE_CATEGORY_STATUS,
+        .snatchAffected = TRUE,
         .ignoresProtect = TRUE,
         .mirrorMoveBanned = TRUE,
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = STAT_CHANGE_EFFECT_PLUS,
-            .attack = 2,
-            .spAtk = 2,
+            .defense = 1,
+            .spDef = 1,
         }),
-        .metronomeBanned = TRUE,
-        .contestEffect = CONTEST_EFFECT_IMPROVE_CONDITION_PREVENT_NERVOUSNESS,
-        .contestCategory = CONTEST_CATEGORY_CUTE,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_Decorate,
+        .battleAnimScript = gBattleAnimMove_OP_LkApoyo,
     },
 
+
+    // ONE PIECE: técnica de LUCKY ROUX (Nv. 45)
     [MOVE_DRUM_BEATING] =
     {
-        .name = COMPOUND_STRING("Drum Beating"),
+        .name = COMPOUND_STRING("Disparo Preciso"),
         .description = COMPOUND_STRING(
-            "Plays a drum to attack.\n"
-            "The foe's Speed is lowered."),
+            "Apunta con calma. Nunca\n"
+            "falla y busca el punto débil."),
         .effect = EFFECT_HIT,
-        .power = 80,
-        .type = TYPE_GRASS,
-        .accuracy = 100,
-        .pp = 10,
+        .power = 75,
+        .type = TYPE_FIRE,
+        .accuracy = 0,
+        .pp = 15,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
-        .metronomeBanned = TRUE,
-        .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_STAT_MINUS,
-            .speed = 1,
-            .chance = 100,
-        }),
-        .contestEffect = CONTEST_EFFECT_BADLY_STARTLE_PREV_MONS,
-        .contestCategory = CONTEST_CATEGORY_SMART,
+        .criticalHitStage = 1,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_DrumBeating,
+        .battleAnimScript = gBattleAnimMove_OP_LkPreciso,
     },
+
 
     [MOVE_SNAP_TRAP] =
     {
@@ -19314,33 +19320,28 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_SnapTrap,
     },
 
+    // ONE PIECE: técnica de LUCKY ROUX (Nv. 15)
     [MOVE_PYRO_BALL] =
     {
-        .name = COMPOUND_STRING("Pyro Ball"),
+        .name = COMPOUND_STRING("Disparo Disperso"),
         .description = COMPOUND_STRING(
-            "Launches a fiery ball at the\n"
-            "target. It may cause a burn."),
+            "Tiros en abanico que dan a\n"
+            "los dos rivales."),
         .effect = EFFECT_HIT,
-        .power = 120,
+        .power = 55,
         .type = TYPE_FIRE,
         .accuracy = 90,
-        .pp = 5,
-        .target = TARGET_SELECTED,
+        .pp = 20,
+        .target = TARGET_BOTH,
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
-        .thawsUser = TRUE,
-        .ballisticMove = TRUE,
-        .metronomeBanned = TRUE,
-        .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_BURN,
-            .chance = 10,
-        }),
-        .contestEffect = CONTEST_EFFECT_USER_MORE_EASILY_STARTLED,
-        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_PyroBall,
+        .battleAnimScript = gBattleAnimMove_OP_LkDisperso,
     },
+
 
     [MOVE_BEHEMOTH_BLADE] =
     {
@@ -19423,33 +19424,33 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_AuraWheel,
     },
 
+    // ONE PIECE: técnica de LUCKY ROUX (Nv. 25)
     [MOVE_BREAKING_SWIPE] =
     {
-        .name = COMPOUND_STRING("Breaking Swipe"),
+        .name = COMPOUND_STRING("Golpe de Cuerpo"),
         .description = COMPOUND_STRING(
-            "Swings its tail and attacks.\n"
-            "This lowers Attack stats."),
+            "Cae encima con su peso.\n"
+            "Puede amedrentar."),
         .effect = EFFECT_HIT,
-        .power = 60,
-        .type = TYPE_DRAGON,
+        .power = 85,
+        .type = TYPE_NORMAL,
         .accuracy = 100,
         .pp = 15,
-        .target = TARGET_BOTH,
+        .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
         .makesContact = TRUE,
-        .metronomeBanned = TRUE,
         .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_STAT_MINUS,
-            .attack = 1,
-            .chance = 100,
+            .moveEffect = MOVE_EFFECT_FLINCH,
+            .chance = 30,
         }),
-        .contestEffect = CONTEST_EFFECT_BADLY_STARTLE_PREV_MONS,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
         .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_BreakingSwipe,
+        .battleAnimScript = gBattleAnimMove_OP_LkGolpeCuerpo,
     },
+
 
     [MOVE_BRANCH_POKE] =
     {
@@ -19474,83 +19475,83 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_BranchPoke,
     },
 
+    // ONE PIECE: técnica de LUCKY ROUX (Nv. 40)
     [MOVE_OVERDRIVE] =
     {
-        .name = COMPOUND_STRING("Overdrive"),
+        .name = COMPOUND_STRING("Cañonazo Cercano"),
         .description = COMPOUND_STRING(
-            "The user twangs its guitar,\n"
-            "causing strong vibrations."),
+            "Dispara a bocajarro con\n"
+            "todo el cañón."),
         .effect = EFFECT_HIT,
-        .power = 80,
-        .type = TYPE_ELECTRIC,
-        .accuracy = 100,
-        .pp = 10,
-        .target = TARGET_BOTH,
-        .priority = 0,
-        .category = DAMAGE_CATEGORY_SPECIAL,
-        .soundMove = TRUE,
-        .ignoresSubstitute = B_UPDATED_MOVE_FLAGS >= GEN_6,
-        .metronomeBanned = TRUE,
-        .contestEffect = CONTEST_EFFECT_BADLY_STARTLE_PREV_MONS,
-        .contestCategory = CONTEST_CATEGORY_COOL,
-        .contestComboStarterId = 0,
-        .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_Overdrive,
-    },
-
-    [MOVE_APPLE_ACID] =
-    {
-        .name = COMPOUND_STRING("Apple Acid"),
-        .description = COMPOUND_STRING(
-            "Attacks with tart apple acid\n"
-            "to lower the foe's Sp. Def."),
-        .effect = EFFECT_HIT,
-        .power = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 90 : 80,
-        .type = TYPE_GRASS,
-        .accuracy = 100,
-        .pp = 10,
-        .target = TARGET_SELECTED,
-        .priority = 0,
-        .category = DAMAGE_CATEGORY_SPECIAL,
-        .metronomeBanned = TRUE,
-        .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_STAT_MINUS,
-            .spDef = 1,
-            .chance = 100,
-        }),
-        .contestEffect = CONTEST_EFFECT_STARTLE_PREV_MONS,
-        .contestCategory = CONTEST_CATEGORY_TOUGH,
-        .contestComboStarterId = 0,
-        .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_AppleAcid,
-    },
-
-    [MOVE_GRAV_APPLE] =
-    {
-        .name = COMPOUND_STRING("Grav Apple"),
-        .description = COMPOUND_STRING(
-            "Drops an apple from above.\n"
-            "Lowers the foe's Defense."),
-        .effect = EFFECT_GRAV_APPLE,
-        .power = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 90 : 80,
-        .type = TYPE_GRASS,
+        .power = 90,
+        .type = TYPE_FIRE,
         .accuracy = 100,
         .pp = 10,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
-        .metronomeBanned = TRUE,
-        .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_STAT_MINUS,
-            .defense = 1,
-            .chance = 100,
-        }),
-        .contestEffect = CONTEST_EFFECT_STARTLE_PREV_MONS,
-        .contestCategory = CONTEST_CATEGORY_CUTE,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_GravApple,
+        .battleAnimScript = gBattleAnimMove_OP_LkCanonazo,
     },
+
+
+    // ONE PIECE: técnica de BENN BECKMAN (Nv. 95)
+    [MOVE_APPLE_ACID] =
+    {
+        .name = COMPOUND_STRING("Interrupción"),
+        .description = COMPOUND_STRING(
+            "Corta el ataque del rival\n"
+            "antes de que empiece."),
+        .effect = EFFECT_HIT,
+        .power = 80,
+        .type = TYPE_PSYCHIC,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 1,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_BnInterrupcion,
+    },
+
+
+    // ONE PIECE: técnica de BENN BECKMAN (Nv. 90)
+    [MOVE_GRAV_APPLE] =
+    {
+        .name = COMPOUND_STRING("Estratega"),
+        .description = COMPOUND_STRING(
+            "Planea cada paso. Sube\n"
+            "Ataque, Defensa y Vel."),
+        .effect = EFFECT_STAT_CHANGE,
+        .power = 0,
+        .type = TYPE_NORMAL,
+        .accuracy = 0,
+        .pp = 10,
+        .target = TARGET_USER,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .snatchAffected = TRUE,
+        .ignoresProtect = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = STAT_CHANGE_EFFECT_PLUS,
+            .attack = 1,
+            .defense = 1,
+            .speed = 1,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_BnEstratega,
+    },
+
 
     // ONE PIECE: técnica de SHANKS (Nv. 75)
     [MOVE_SPIRIT_BREAK] =
@@ -19581,62 +19582,63 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
 
 
+    // ONE PIECE: técnica de BENN BECKMAN (Nv. 100)
     [MOVE_STRANGE_STEAM] =
     {
-        .name = COMPOUND_STRING("Strange Steam"),
+        .name = COMPOUND_STRING("Dominio del Haki"),
         .description = COMPOUND_STRING(
-            "Emits a strange steam to\n"
-            "potentially confuse the foe."),
+            "Todo su Haki de golpe. El\n"
+            "rival no puede ni moverse."),
         .effect = EFFECT_HIT,
-        .power = 90,
-        .type = TYPE_FAIRY,
-        .accuracy = 95,
-        .pp = 10,
+        .power = 150,
+        .type = TYPE_PSYCHIC,
+        .accuracy = 100,
+        .pp = 5,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_SPECIAL,
-        .metronomeBanned = TRUE,
         .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_CONFUSION,
+            .moveEffect = MOVE_EFFECT_FLINCH,
             .chance = 20,
         }),
-        .contestEffect = CONTEST_EFFECT_BADLY_STARTLE_FRONT_MON,
-        .contestCategory = CONTEST_CATEGORY_SMART,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_StrangeSteam,
+        .battleAnimScript = gBattleAnimMove_OP_BnDominio,
     },
 
+
+    // ONE PIECE: técnica de LUCKY ROUX (Nv. 30)
     [MOVE_LIFE_DEW] =
     {
-        .name = COMPOUND_STRING("Life Dew"),
+        .name = COMPOUND_STRING("Recuperación"),
         .description = COMPOUND_STRING(
-            "Scatters water to restore\n"
-            "the HP of itself and allies."),
-        .effect = EFFECT_LIFE_DEW,
+            "Se come un buen trozo de\n"
+            "carne. Recupera PS."),
+        .effect = EFFECT_RESTORE_HP,
         .power = 0,
-        .type = TYPE_WATER,
+        .type = TYPE_NORMAL,
         .accuracy = 0,
         .pp = 10,
-        .target = TARGET_USER_AND_ALLY,
+        .target = TARGET_USER,
         .priority = 0,
         .category = DAMAGE_CATEGORY_STATUS,
-        .snatchAffected = TRUE,
         .ignoresProtect = TRUE,
-        .ignoresSubstitute = TRUE,
         .mirrorMoveBanned = TRUE,
         .healingMove = TRUE,
+        .snatchAffected = TRUE,
         .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_LIFE_DEW,
-            .argument.maxHpFraction = 4,
+            .moveEffect = MOVE_EFFECT_RESTORE_HP,
+            .argument.maxHpFraction = 2,
         }),
-        .metronomeBanned = TRUE,
-        .contestEffect = CONTEST_EFFECT_QUALITY_DEPENDS_ON_TIMING,
-        .contestCategory = CONTEST_CATEGORY_CUTE,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_LifeDew,
+        .battleAnimScript = gBattleAnimMove_OP_LkRecuperacion,
     },
+
 
     [MOVE_OBSTRUCT] =
     {
@@ -19991,80 +19993,80 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_TerrainPulse,
     },
 
+    // ONE PIECE: técnica de LUCKY ROUX (Nv. 50)
     [MOVE_SKITTER_SMACK] =
     {
-        .name = COMPOUND_STRING("Skitter Smack"),
+        .name = COMPOUND_STRING("Ráfaga de Tiros"),
         .description = COMPOUND_STRING(
-            "User skitters behind foe to\n"
-            "attack. Lowers foe's Sp. Atk."),
+            "Vacía el cargador sobre el\n"
+            "rival en un instante."),
         .effect = EFFECT_HIT,
-        .power = 70,
-        .type = TYPE_BUG,
-        .accuracy = 90,
+        .power = 90,
+        .type = TYPE_FIRE,
+        .accuracy = 95,
         .pp = 10,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
-        .makesContact = TRUE,
-        .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_STAT_MINUS,
-            .spAtk = 1,
-            .chance = 100,
-        }),
-        .contestEffect = CONTEST_EFFECT_BADLY_STARTLE_PREV_MONS,
-        .contestCategory = CONTEST_CATEGORY_CUTE,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_SkitterSmack,
+        .battleAnimScript = gBattleAnimMove_OP_LkRafaga,
     },
 
+
+    // ONE PIECE: técnica de LUCKY ROUX (Nv. 100)
     [MOVE_BURNING_JEALOUSY] =
     {
-        .name = COMPOUND_STRING("Burning Jealousy"),
+        .name = COMPOUND_STRING("Comandante"),
         .description = COMPOUND_STRING(
-            "Foes that have stats upped\n"
-            "during the turn get burned."),
+            "Toda la artillería a la vez.\n"
+            "No deja nada en pie."),
         .effect = EFFECT_HIT,
-        .power = 70,
+        .power = 150,
         .type = TYPE_FIRE,
-        .accuracy = 100,
-        .pp = 5,
-        .target = TARGET_BOTH,
-        .priority = 0,
-        .category = DAMAGE_CATEGORY_SPECIAL,
-        .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_BURN,
-            .onlyIfTargetRaisedStats = TRUE,
-            .chance = 100,
-        }),
-        .contestEffect = CONTEST_EFFECT_STARTLE_MON_WITH_JUDGES_ATTENTION,
-        .contestCategory = CONTEST_CATEGORY_BEAUTY,
-        .contestComboStarterId = 0,
-        .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_BurningJealousy,
-    },
-
-    [MOVE_LASH_OUT] =
-    {
-        .name = COMPOUND_STRING("Lash Out"),
-        .description = COMPOUND_STRING(
-            "If user's stats were lowered\n"
-            "this turn, power is doubled."),
-        .effect = EFFECT_LASH_OUT,
-        .power = 75,
-        .type = TYPE_DARK,
         .accuracy = 100,
         .pp = 5,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
-        .makesContact = TRUE,
-        .contestEffect = CONTEST_EFFECT_STARTLE_PREV_MON,
+        .criticalHitStage = 1,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
         .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_LashOut,
+        .battleAnimScript = gBattleAnimMove_OP_LkComandante,
     },
+
+
+    // ONE PIECE: técnica de LUCKY ROUX (Nv. 75)
+    [MOVE_LASH_OUT] =
+    {
+        .name = COMPOUND_STRING("Tiro Implacable"),
+        .description = COMPOUND_STRING(
+            "Tiros sin parar. Puede\n"
+            "bajar la Defensa."),
+        .effect = EFFECT_HIT,
+        .power = 100,
+        .type = TYPE_FIRE,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_STAT_MINUS,
+            .defense = 1,
+            .chance = 30,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_LkImplacable,
+    },
+
 
     [MOVE_POLTERGEIST] =
     {
@@ -20116,34 +20118,36 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_CorrosiveGas,
     },
 
+    // ONE PIECE: técnica de LUCKY ROUX (Nv. 90)
     [MOVE_COACHING] =
     {
-        .name = COMPOUND_STRING("Coaching"),
+        .name = COMPOUND_STRING("Precisión Total"),
         .description = COMPOUND_STRING(
-            "Properly coaches allies to\n"
-            "up their Attack and Defense."),
+            "Afina la puntería. Sube\n"
+            "mucho Precisión y el Ataque."),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
-        .type = TYPE_FIGHTING,
+        .type = TYPE_NORMAL,
         .accuracy = 0,
-        .pp = 10,
-        .target = TARGET_ALLY,
+        .pp = 15,
+        .target = TARGET_USER,
         .priority = 0,
         .category = DAMAGE_CATEGORY_STATUS,
+        .snatchAffected = TRUE,
         .ignoresProtect = TRUE,
-        .ignoresSubstitute = TRUE,
         .mirrorMoveBanned = TRUE,
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = STAT_CHANGE_EFFECT_PLUS,
+            .accuracy = 2,
             .attack = 1,
-            .defense = 1,
         }),
-        .contestEffect = CONTEST_EFFECT_IMPROVE_CONDITION_PREVENT_NERVOUSNESS,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
         .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_Coaching,
+        .battleAnimScript = gBattleAnimMove_OP_LkPrecision,
     },
+
 
     [MOVE_FLIP_TURN] =
     {
@@ -20213,64 +20217,59 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_DualWingbeat,
     },
 
+    // ONE PIECE: técnica de LUCKY ROUX (Nv. 70)
     [MOVE_SCORCHING_SANDS] =
     {
-        .name = COMPOUND_STRING("Scorching Sands"),
+        .name = COMPOUND_STRING("Disparo Cargado"),
         .description = COMPOUND_STRING(
-            "Throws scorching sand at\n"
-            "the target. May leave a burn."),
+            "Carga el arma hasta arriba\n"
+            "y suelta un tiro enorme."),
         .effect = EFFECT_HIT,
-        .power = 70,
-        .type = TYPE_GROUND,
-        .accuracy = 100,
+        .power = 110,
+        .type = TYPE_FIRE,
+        .accuracy = 90,
         .pp = 10,
         .target = TARGET_SELECTED,
         .priority = 0,
-        .category = DAMAGE_CATEGORY_SPECIAL,
-        .thawsUser = TRUE,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_LkCargado,
+    },
+
+
+    // ONE PIECE: técnica de LUCKY ROUX (Nv. 60)
+    [MOVE_JUNGLE_HEALING] =
+    {
+        .name = COMPOUND_STRING("Comida Rápida"),
+        .description = COMPOUND_STRING(
+            "Engulle algo antes que\n"
+            "nadie. Recupera PS."),
+        .effect = EFFECT_RESTORE_HP,
+        .power = 0,
+        .type = TYPE_NORMAL,
+        .accuracy = 0,
+        .pp = 10,
+        .target = TARGET_USER,
+        .priority = 1,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .ignoresProtect = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .healingMove = TRUE,
+        .snatchAffected = TRUE,
         .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_BURN,
-            .chance = 30,
+            .moveEffect = MOVE_EFFECT_RESTORE_HP,
+            .argument.maxHpFraction = 3,
         }),
         .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
         .contestCategory = CONTEST_CATEGORY_TOUGH,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_ScorchingSands,
+        .battleAnimScript = gBattleAnimMove_OP_LkComida,
     },
 
-    [MOVE_JUNGLE_HEALING] =
-    {
-        .name = COMPOUND_STRING("Jungle Healing"),
-        .description = COMPOUND_STRING(
-            "Heals HP and status of\n"
-            "itself and allies in battle."),
-        .effect = EFFECT_JUNGLE_HEALING,
-        .power = 0,
-        .type = TYPE_GRASS,
-        .accuracy = 0,
-        .pp = 10,
-        .target = TARGET_USER_AND_ALLY,
-        .priority = 0,
-        .category = DAMAGE_CATEGORY_STATUS,
-        .ignoresProtect = TRUE,
-        .ignoresSubstitute = TRUE,
-        .mirrorMoveBanned = TRUE,
-        .healingMove = TRUE,
-        .metronomeBanned = TRUE,
-        .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_LIFE_DEW,
-            .argument.maxHpFraction = 4,
-        },
-        {
-            .moveEffect = MOVE_EFFECT_CURE_NON_VOLATILE,
-        }),
-        .contestEffect = CONTEST_EFFECT_QUALITY_DEPENDS_ON_TIMING,
-        .contestCategory = CONTEST_CATEGORY_SMART,
-        .contestComboStarterId = 0,
-        .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_JungleHealing,
-    },
 
     [MOVE_WICKED_BLOW] =
     {
@@ -20401,31 +20400,32 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_FreezingGlare,
     },
 
+    // ONE PIECE: técnica de LUCKY ROUX (Nv. 80)
     [MOVE_FIERY_WRATH] =
     {
-        .name = COMPOUND_STRING("Fiery Wrath"),
+        .name = COMPOUND_STRING("Fuego Cobertura"),
         .description = COMPOUND_STRING(
-            "An attack fueled by your\n"
-            "wrath. May cause flinching."),
+            "Fuego de cobertura contra\n"
+            "los dos rivales."),
         .effect = EFFECT_HIT,
-        .power = 90,
-        .type = TYPE_DARK,
+        .power = 95,
+        .type = TYPE_FIRE,
         .accuracy = 100,
         .pp = 10,
         .target = TARGET_BOTH,
         .priority = 0,
-        .category = DAMAGE_CATEGORY_SPECIAL,
-        .metronomeBanned = TRUE,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_FLINCH,
             .chance = 20,
         }),
         .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
-        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_FieryWrath,
+        .battleAnimScript = gBattleAnimMove_OP_LkCobertura,
     },
+
 
     [MOVE_THUNDEROUS_KICK] =
     {
@@ -20526,29 +20526,34 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_EerieSpell,
     },
 
+    // ONE PIECE: técnica de BENN BECKMAN (Nv. 85)
     [MOVE_DIRE_CLAW] =
     {
-        .name = COMPOUND_STRING("Dire Claw"),
+        .name = COMPOUND_STRING("Presión Continua"),
         .description = COMPOUND_STRING(
-            "High critical-hit ratio. May\n"
-            "paralyze, poison or sleep."),
-        .effect = EFFECT_HIT,
-        .power = B_UPDATED_MOVE_DATA >= GEN_9 ? 80 : 60,
-        .type = TYPE_POISON,
+            "Su Haki aplasta al rival.\n"
+            "Baja Ataque, At. Esp. y Vel."),
+        .effect = EFFECT_STAT_CHANGE,
+        .power = 0,
+        .type = TYPE_PSYCHIC,
         .accuracy = 100,
-        .pp = 15,
+        .pp = 10,
         .target = TARGET_SELECTED,
         .priority = 0,
-        .category = DAMAGE_CATEGORY_PHYSICAL,
-        .makesContact = TRUE,
-        .slicingMove = B_UPDATED_MOVE_FLAGS >= GEN_CHAMPIONS,
+        .category = DAMAGE_CATEGORY_STATUS,
         .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_RANDOM_FROM_LIST,
-            .chance = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 30 : 50,
-            .argument.randomMoveEffects = { MOVE_EFFECT_POISON, MOVE_EFFECT_PARALYSIS, MOVE_EFFECT_SLEEP },
+            .moveEffect = STAT_CHANGE_EFFECT_MINUS,
+            .attack = 1,
+            .spAtk = 1,
+            .speed = 1,
         }),
-        .battleAnimScript = gBattleAnimMove_DireClaw,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_BnPresion,
     },
+
 
     [MOVE_PSYSHIELD_BASH] =
     {
@@ -20832,29 +20837,33 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_BarbBarrage,
     },
 
+    // ONE PIECE: técnica de BENN BECKMAN (Nv. 30)
     [MOVE_ESPER_WING] =
     {
-        .name = COMPOUND_STRING("Esper Wing"),
+        .name = COMPOUND_STRING("Supresión"),
         .description = COMPOUND_STRING(
-            "High critical-hit ratio.\n"
-            "Raises the user's Speed."),
+            "Fuego de supresión. Puede\n"
+            "bajar la Velocidad."),
         .effect = EFFECT_HIT,
-        .power = B_UPDATED_MOVE_DATA >= GEN_9 ? 80 : 75,
-        .type = TYPE_PSYCHIC,
-        .accuracy = B_UPDATED_MOVE_DATA >= GEN_9 ? 100 : 90,
-        .criticalHitStage = B_UPDATED_MOVE_DATA >= GEN_3 ? 1 : 2,
-        .pp = 10,
+        .power = 70,
+        .type = TYPE_FIRE,
+        .accuracy = 100,
+        .pp = 15,
         .target = TARGET_SELECTED,
         .priority = 0,
-        .category = DAMAGE_CATEGORY_SPECIAL,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
         .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_STAT_PLUS,
+            .moveEffect = MOVE_EFFECT_STAT_MINUS,
             .speed = 1,
-            .self = TRUE,
-            .chance = 100,
+            .chance = 50,
         }),
-        .battleAnimScript = gBattleAnimMove_EsperWing,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_BnSupresion,
     },
+
 
     [MOVE_BITTER_MALICE] =
     {
@@ -20902,32 +20911,36 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_Shelter,
     },
 
+    // ONE PIECE: técnica de BENN BECKMAN (Nv. 35)
     [MOVE_TRIPLE_ARROWS] =
     {
-        .name = COMPOUND_STRING("Triple Arrows"),
+        .name = COMPOUND_STRING("Haki Observación"),
         .description = COMPOUND_STRING(
-            "High critical-hit ratio.\n"
-            "May lower Defense or flinch."),
-        .effect = EFFECT_HIT,
-        .power = B_UPDATED_MOVE_DATA >= GEN_9 ? 90 : 50,
-        .type = TYPE_FIGHTING,
-        .accuracy = 100,
-        .pp = B_UPDATED_MOVE_DATA >= GEN_9 ? 10 : 15,
-        .criticalHitStage = B_UPDATED_MOVE_DATA >= GEN_3 ? 1 : 2,
-        .target = TARGET_SELECTED,
+            "Lee al rival. Sube su\n"
+            "Precisión y su Evasión."),
+        .effect = EFFECT_STAT_CHANGE,
+        .power = 0,
+        .type = TYPE_PSYCHIC,
+        .accuracy = 0,
+        .pp = 15,
+        .target = TARGET_USER,
         .priority = 0,
-        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .snatchAffected = TRUE,
+        .ignoresProtect = TRUE,
+        .mirrorMoveBanned = TRUE,
         .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_STAT_MINUS,
-            .defense = 1,
-            .chance = 50,
-        },
-        {
-            .moveEffect = MOVE_EFFECT_FLINCH,
-            .chance = 30,
+            .moveEffect = STAT_CHANGE_EFFECT_PLUS,
+            .accuracy = 1,
+            .evasion = 1,
         }),
-        .battleAnimScript = gBattleAnimMove_TripleArrows,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_BnObservacion,
     },
+
 
     [MOVE_INFERNAL_PARADE] =
     {
@@ -21070,30 +21083,28 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_LunarBlessing,
     },
 
+    // ONE PIECE: técnica de BENN BECKMAN (Nv. 5)
     [MOVE_TAKE_HEART] =
     {
-        .name = COMPOUND_STRING("Take Heart"),
+        .name = COMPOUND_STRING("Apuntar"),
         .description = COMPOUND_STRING(
-            "Cures status problems and\n"
-            "raises offensive stats."),
-        .effect = EFFECT_TAKE_HEART,
+            "Fija el blanco. El próximo\n"
+            "ataque no fallará."),
+        .effect = EFFECT_LOCK_ON,
         .power = 0,
-        .type = TYPE_PSYCHIC,
+        .type = TYPE_NORMAL,
         .accuracy = 0,
-        .pp = B_UPDATED_MOVE_DATA >= GEN_9 ? 15 : 10,
-        .target = TARGET_USER,
+        .pp = 20,
+        .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_STATUS,
-        .snatchAffected = TRUE,
-        .ignoresProtect = TRUE,
-        .mirrorMoveBanned = TRUE,
-        .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = STAT_CHANGE_EFFECT_PLUS,
-            .spAtk = 1,
-            .spDef = 1,
-        }),
-        .battleAnimScript = gBattleAnimMove_TakeHeart,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_BnApuntar,
     },
+
 
     [MOVE_TERA_BLAST] =
     {
@@ -21327,24 +21338,28 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_PopulationBomb,
     },
 
+    // ONE PIECE: técnica de BENN BECKMAN (Nv. 10)
     [MOVE_ICE_SPINNER] =
     {
-        .name = COMPOUND_STRING("Ice Spinner"),
+        .name = COMPOUND_STRING("Tiro Rápido"),
         .description = COMPOUND_STRING(
-            "Ice-covered feet hit a foe\n"
-            "and destroy the terrain."),
-        .effect = EFFECT_ICE_SPINNER,
-        .power = 80,
-        .type = TYPE_ICE,
+            "Desenfunda y dispara antes\n"
+            "que nadie."),
+        .effect = EFFECT_HIT,
+        .power = 40,
+        .type = TYPE_FIRE,
         .accuracy = 100,
-        .pp = 15,
+        .pp = 30,
         .target = TARGET_SELECTED,
-        .priority = 0,
+        .priority = 1,
         .category = DAMAGE_CATEGORY_PHYSICAL,
-        .makesContact = TRUE,
-        .skyBattleBanned = B_EXTRAPOLATED_MOVE_FLAGS,
-        .battleAnimScript = gBattleAnimMove_IceSpinner,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_BnRapido,
     },
+
 
     [MOVE_GLAIVE_RUSH] =
     {
@@ -21826,83 +21841,78 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = (B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_HAIL) ? gBattleAnimMove_Hail : gBattleAnimMove_Snowscape,
     },
 
+    // ONE PIECE: técnica de BENN BECKMAN (Nv. 40)
     [MOVE_POUNCE] =
     {
-        .name = COMPOUND_STRING("Pounce"),
+        .name = COMPOUND_STRING("Doble Disparo"),
         .description = COMPOUND_STRING(
-            "The user pounces on the foe,\n"
-            "lowering its Speed."),
+            "Dos tiros seguidos al mismo\n"
+            "punto."),
         .effect = EFFECT_HIT,
-        .power = 50,
-        .type = TYPE_BUG,
-        .accuracy = 100,
-        .pp = 20,
+        .power = 80,
+        .type = TYPE_FIRE,
+        .accuracy = 90,
+        .pp = 15,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
-        .makesContact = TRUE,
-        .metronomeBanned = TRUE,
-        .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_STAT_MINUS,
-            .speed = 1,
-            .chance = 100,
-        }),
-        .battleAnimScript = gBattleAnimMove_Pounce,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_BnDoble,
     },
 
+
+    // ONE PIECE: técnica de BENN BECKMAN (Nv. 1)
     [MOVE_TRAILBLAZE] =
     {
-        .name = COMPOUND_STRING("Trailblaze"),
+        .name = COMPOUND_STRING("Disparo"),
         .description = COMPOUND_STRING(
-            "The user attacks suddenly,\n"
-            "raising its Speed."),
+            "Un tiro seco con la\n"
+            "escopeta."),
         .effect = EFFECT_HIT,
-        .power = 50,
-        .type = TYPE_GRASS,
+        .power = 40,
+        .type = TYPE_FIRE,
         .accuracy = 100,
-        .pp = 20,
+        .pp = 35,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
-        .makesContact = TRUE,
-        .metronomeBanned = TRUE,
-        .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_STAT_PLUS,
-            .speed = 1,
-            .self = TRUE,
-            .chance = 100,
-        }),
-        .contestEffect = CONTEST_EFFECT_BETTER_WITH_GOOD_CONDITION,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_Trailblaze,
+        .battleAnimScript = gBattleAnimMove_OP_BnDisparo,
     },
 
+
+    // ONE PIECE: técnica de BENN BECKMAN (Nv. 20)
     [MOVE_CHILLING_WATER] =
     {
-        .name = COMPOUND_STRING("Chilling Water"),
+        .name = COMPOUND_STRING("Intimidación"),
         .description = COMPOUND_STRING(
-            "A shower with ice-cold water\n"
-            "lowers the target's Attack."),
-        .effect = EFFECT_HIT,
-        .power = 50,
-        .type = TYPE_WATER,
+            "Una mirada fría. Baja el\n"
+            "Ataque del rival."),
+        .effect = EFFECT_STAT_CHANGE,
+        .power = 0,
+        .type = TYPE_PSYCHIC,
         .accuracy = 100,
-        .pp = 20,
+        .pp = 30,
         .target = TARGET_SELECTED,
         .priority = 0,
-        .category = DAMAGE_CATEGORY_SPECIAL,
-        .metronomeBanned = TRUE,
+        .category = DAMAGE_CATEGORY_STATUS,
         .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_STAT_MINUS,
+            .moveEffect = STAT_CHANGE_EFFECT_MINUS,
             .attack = 1,
-            .chance = 100,
         }),
-        .contestEffect = CONTEST_EFFECT_BETTER_IF_LAST,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_ChillingWater,
+        .battleAnimScript = gBattleAnimMove_OP_BnIntimidacion,
     },
+
 
     [MOVE_HYPER_DRILL] =
     {
@@ -21963,32 +21973,28 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_RageFist,
     },
 
+    // ONE PIECE: técnica de BENN BECKMAN (Nv. 50)
     [MOVE_ARMOR_CANNON] =
     {
-        .name = COMPOUND_STRING("Armor Cannon"),
+        .name = COMPOUND_STRING("Disparo Cargado"),
         .description = COMPOUND_STRING(
-            "Shoots armor. This lowers\n"
-            "the user's defensive stats."),
+            "Carga el disparo de Haki y\n"
+            "lo suelta de golpe."),
         .effect = EFFECT_HIT,
-        .power = 120,
+        .power = 100,
         .type = TYPE_FIRE,
-        .accuracy = 100,
-        .pp = 5,
+        .accuracy = 90,
+        .pp = 10,
         .target = TARGET_SELECTED,
         .priority = 0,
-        .category = DAMAGE_CATEGORY_SPECIAL,
-        .metronomeBanned = TRUE,
-        .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_STAT_MINUS,
-            .defense = 1,
-            .spDef = 1,
-            .self = TRUE,
-        }),
-        .contestEffect = CONTEST_EFFECT_USER_MORE_EASILY_STARTLED,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_ArmorCannon,
+        .battleAnimScript = gBattleAnimMove_OP_BnCargado,
     },
+
 
     [MOVE_BITTER_BLADE] =
     {
@@ -22091,24 +22097,29 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_Comeuppance,
     },
 
+    // ONE PIECE: técnica de BENN BECKMAN (Nv. 15)
     [MOVE_AQUA_CUTTER] =
     {
-        .name = COMPOUND_STRING("Aqua Cutter"),
+        .name = COMPOUND_STRING("Corte de Tiro"),
         .description = COMPOUND_STRING(
-            "Pressurized water cut with a\n"
-            "high critical-hit ratio."),
+            "Una bala que corta el aire.\n"
+            "Suele dar en el punto débil."),
         .effect = EFFECT_HIT,
-        .power = 70,
-        .type = TYPE_WATER,
+        .power = 60,
+        .type = TYPE_FIRE,
         .accuracy = 100,
-        .criticalHitStage = B_UPDATED_MOVE_DATA >= GEN_3 ? 1 : 2,
-        .pp = 20,
+        .pp = 25,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
-        .slicingMove = TRUE,
-        .battleAnimScript = gBattleAnimMove_AquaCutter,
+        .criticalHitStage = 1,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_BnCorteTiro,
     },
+
 
     [MOVE_BLAZING_TORQUE] =
     {
@@ -22255,29 +22266,29 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_MagicalTorque,
     },
 
+    // ONE PIECE: técnica de BENN BECKMAN (Nv. 25)
     [MOVE_PSYBLADE] =
     {
-        .name = COMPOUND_STRING("Psyblade"),
+        .name = COMPOUND_STRING("Disparo Preciso"),
         .description = COMPOUND_STRING(
-            "This move's power increases\n"
-            "when on Electric Terrain."),
-        .effect = EFFECT_TERRAIN_BOOST,
-        .power = 80,
-        .type = TYPE_PSYCHIC,
-        .accuracy = 100,
+            "Un tiro que nunca falla y\n"
+            "busca el punto débil."),
+        .effect = EFFECT_HIT,
+        .power = 75,
+        .type = TYPE_FIRE,
+        .accuracy = 0,
         .pp = 15,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
-        .argument.terrainBoost = {
-            .terrain = B_TERRAIN_ELECTRIC,
-            .percent = 50,
-            .groundCheck = GROUND_CHECK_NONE,
-        },
-        .makesContact = TRUE,
-        .slicingMove = TRUE,
-        .battleAnimScript = gBattleAnimMove_Psyblade,
+        .criticalHitStage = 1,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_BnPreciso,
     },
+
 
     [MOVE_HYDRO_STEAM] =
     {
@@ -22315,32 +22326,32 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_BloodMoon,
     },
 
+    // ONE PIECE: técnica de BENN BECKMAN (Nv. 45)
     [MOVE_MATCHA_GOTCHA] =
     {
-        .name = COMPOUND_STRING("Matcha Gotcha"),
+        .name = COMPOUND_STRING("Marcado"),
         .description = COMPOUND_STRING(
-            "Absorbs half the damage\n"
-            "inflicted. May cause a burn."),
-        .effect = EFFECT_HIT,
-        .power = 80,
-        .type = TYPE_GRASS,
-        .accuracy = 90,
-        .pp = 15,
-        .target = TARGET_BOTH,
+            "Marca al rival con su Haki.\n"
+            "Baja mucho su Evasión."),
+        .effect = EFFECT_STAT_CHANGE,
+        .power = 0,
+        .type = TYPE_PSYCHIC,
+        .accuracy = 100,
+        .pp = 20,
+        .target = TARGET_SELECTED,
         .priority = 0,
-        .category = DAMAGE_CATEGORY_SPECIAL,
-        .thawsUser = TRUE,
-        .healingMove = TRUE,
+        .category = DAMAGE_CATEGORY_STATUS,
         .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_ABSORB,
-            .argument.absorbPercentage = 50,
-        },
-        {
-            .moveEffect = MOVE_EFFECT_BURN,
-            .chance = 20,
+            .moveEffect = STAT_CHANGE_EFFECT_MINUS,
+            .evasion = 2,
         }),
-        .battleAnimScript = gBattleAnimMove_MatchaGotcha,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_BnMarcado,
     },
+
 
     [MOVE_SYRUP_BOMB] =
     {
@@ -22473,25 +22484,33 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_BurningBulwark,
     },
 
+    // ONE PIECE: técnica de BENN BECKMAN (Nv. 55)
     [MOVE_THUNDERCLAP] =
     {
-        .name = COMPOUND_STRING("Thunderclap"),
+        .name = COMPOUND_STRING("Contraataque"),
         .description = COMPOUND_STRING(
-            "Attacks first if the foe\n"
-            "is readying an attack."),
-        .effect = EFFECT_SUCKER_PUNCH,
-        .power = 70,
-        .type = TYPE_ELECTRIC,
+            "Para el golpe y devuelve la\n"
+            "jugada. Puede amedrentar."),
+        .effect = EFFECT_HIT,
+        .power = 85,
+        .type = TYPE_PSYCHIC,
         .accuracy = 100,
-        .pp = 5,
+        .pp = 10,
         .target = TARGET_SELECTED,
-        .priority = 1,
-        .category = DAMAGE_CATEGORY_SPECIAL,
-        .contestEffect = CONTEST_EFFECT_BETTER_IF_FIRST,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_FLINCH,
+            .chance = 20,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_Thunderclap,
+        .battleAnimScript = gBattleAnimMove_OP_BnContra,
     },
+
 
     [MOVE_MIGHTY_CLEAVE] =
     {
@@ -22532,23 +22551,36 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_TachyonCutter,
     },
 
+    // ONE PIECE: técnica de BENN BECKMAN (Nv. 60)
     [MOVE_HARD_PRESS] =
     {
-        .name = COMPOUND_STRING("Hard Press"),
+        .name = COMPOUND_STRING("Precisión Total"),
         .description = COMPOUND_STRING(
-            "The more HP the foe has,\n"
-            "the greater the power."),
-        .effect = EFFECT_POWER_BASED_ON_TARGET_HP,
-        .power = 100,
-        .type = TYPE_STEEL,
-        .accuracy = 100,
-        .pp = 10,
-        .target = TARGET_SELECTED,
+            "Afina la puntería. Sube\n"
+            "mucho Precisión y el Ataque."),
+        .effect = EFFECT_STAT_CHANGE,
+        .power = 0,
+        .type = TYPE_NORMAL,
+        .accuracy = 0,
+        .pp = 15,
+        .target = TARGET_USER,
         .priority = 0,
-        .category = DAMAGE_CATEGORY_PHYSICAL,
-        .makesContact = TRUE,
-        .battleAnimScript = gBattleAnimMove_HardPress,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .snatchAffected = TRUE,
+        .ignoresProtect = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = STAT_CHANGE_EFFECT_PLUS,
+            .accuracy = 2,
+            .attack = 1,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_BnPrecision,
     },
+
 
     [MOVE_DRAGON_CHEER] =
     {
@@ -22572,92 +22604,111 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_DragonCheer,
     },
 
+    // ONE PIECE: técnica de BENN BECKMAN (Nv. 80)
     [MOVE_ALLURING_VOICE] =
     {
-        .name = COMPOUND_STRING("Alluring Voice"),
+        .name = COMPOUND_STRING("Tiro Lejano"),
         .description = COMPOUND_STRING(
-            "Confuses foe if its stats\n"
-            "were raised this turn."),
+            "Desde muy lejos y sin\n"
+            "fallar el punto débil."),
         .effect = EFFECT_HIT,
-        .power = 80,
-        .type = TYPE_FAIRY,
-        .accuracy = 100,
-        .pp = 10,
-        .target = TARGET_SELECTED,
-        .priority = 0,
-        .category = DAMAGE_CATEGORY_SPECIAL,
-        .soundMove = TRUE,
-        .ignoresSubstitute = B_UPDATED_MOVE_FLAGS >= GEN_6,
-        .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_CONFUSION,
-            .onlyIfTargetRaisedStats = TRUE,
-            .chance = 100,
-        }),
-        .battleAnimScript = gBattleAnimMove_AlluringVoice,
-    },
-
-    [MOVE_TEMPER_FLARE] =
-    {
-        .name = COMPOUND_STRING("Temper Flare"),
-        .description = COMPOUND_STRING(
-            "Power is doubled if the\n"
-            "user's previous move failed."),
-        .effect = EFFECT_STOMPING_TANTRUM,
-        .power = 75,
+        .power = 110,
         .type = TYPE_FIRE,
-        .accuracy = 100,
+        .accuracy = 95,
         .pp = 10,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
-        .makesContact = TRUE,
-        .battleAnimScript = gBattleAnimMove_TemperFlare,
-    },
-
-    [MOVE_SUPERCELL_SLAM] =
-    {
-        .name = COMPOUND_STRING("Supercell Slam"),
-        .description = COMPOUND_STRING(
-            "An electrified slam. If it\n"
-            "misses, the user is hurt."),
-        .effect = EFFECT_RECOIL_IF_MISS,
-        .power = 100,
-        .type = TYPE_ELECTRIC,
-        .accuracy = 95,
-        .pp = 15,
-        .target = TARGET_SELECTED,
-        .priority = 0,
-        .category = DAMAGE_CATEGORY_PHYSICAL,
-        .makesContact = TRUE,
-        .minimizeDoubleDamage = TRUE,
-        .contestEffect = CONTEST_EFFECT_USER_MORE_EASILY_STARTLED,
+        .criticalHitStage = 1,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_SupercellSlam,
+        .battleAnimScript = gBattleAnimMove_OP_BnLejano,
     },
 
-    [MOVE_PSYCHIC_NOISE] =
+
+    // ONE PIECE: técnica de BENN BECKMAN (Nv. 65)
+    [MOVE_TEMPER_FLARE] =
     {
-        .name = COMPOUND_STRING("Psychic Noise"),
+        .name = COMPOUND_STRING("Ráfaga de Haki"),
         .description = COMPOUND_STRING(
-            "Sound waves that damage and\n"
-            "prevent healing for 2 turns."),
+            "Haki que estalla alrededor.\n"
+            "Puede amedrentar."),
         .effect = EFFECT_HIT,
-        .power = 75,
+        .power = 95,
         .type = TYPE_PSYCHIC,
         .accuracy = 100,
         .pp = 10,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_SPECIAL,
-        .soundMove = TRUE,
-        .ignoresSubstitute = B_UPDATED_MOVE_FLAGS >= GEN_6,
         .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_PSYCHIC_NOISE,
-            .chance = 100,
+            .moveEffect = MOVE_EFFECT_FLINCH,
+            .chance = 20,
         }),
-        .battleAnimScript = gBattleAnimMove_PsychicNoise,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_BnRafagaHaki,
     },
+
+
+    // ONE PIECE: técnica de BENN BECKMAN (Nv. 70)
+    [MOVE_SUPERCELL_SLAM] =
+    {
+        .name = COMPOUND_STRING("Haki del Rey"),
+        .description = COMPOUND_STRING(
+            "La voluntad del rey: tumba\n"
+            "a los rivales. Amedrenta."),
+        .effect = EFFECT_HIT,
+        .power = 110,
+        .type = TYPE_PSYCHIC,
+        .accuracy = 100,
+        .pp = 5,
+        .target = TARGET_BOTH,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_FLINCH,
+            .chance = 30,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_BnConquistador,
+    },
+
+
+    // ONE PIECE: técnica de BENN BECKMAN (Nv. 75)
+    [MOVE_PSYCHIC_NOISE] =
+    {
+        .name = COMPOUND_STRING("Tiro Implacable"),
+        .description = COMPOUND_STRING(
+            "Tiros sin parar. Puede\n"
+            "bajar la Defensa."),
+        .effect = EFFECT_HIT,
+        .power = 100,
+        .type = TYPE_FIRE,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_STAT_MINUS,
+            .defense = 1,
+            .chance = 30,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_BnImplacable,
+    },
+
 
     [MOVE_UPPER_HAND] =
     {

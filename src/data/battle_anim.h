@@ -1469,6 +1469,33 @@ const struct BattleAnimation gBattleAnimTable[ANIM_TAG_COUNT] =
     BATTLE_ANIMATION(ANIM_TAG_OP_SH_VELOCIDAD, gBattleAnimSpriteGfx_OP_ShVelocidad, 0x200, gBattleAnimSpritePal_OP_ShVelocidad),
     BATTLE_ANIMATION(ANIM_TAG_OP_SH_DESTELLO, gBattleAnimSpriteGfx_OP_ShDestello, 0x200, gBattleAnimSpritePal_OP_ShDestello),
     BATTLE_ANIMATION(ANIM_TAG_OP_SH_BARCO, gBattleAnimSpriteGfx_OP_ShBarco, 0x400, gBattleAnimSpritePal_OP_ShBarco),
+    // ONE PIECE TRIPULACION BEGIN
+    BATTLE_ANIMATION(ANIM_TAG_OP_LK_DISPARO, gBattleAnimSpriteGfx_OP_LkDisparo, 0x200, gBattleAnimSpritePal_OP_LkDisparo),
+    BATTLE_ANIMATION(ANIM_TAG_OP_LK_ESCOPETA, gBattleAnimSpriteGfx_OP_LkEscopeta, 0x400, gBattleAnimSpritePal_OP_LkEscopeta),
+    BATTLE_ANIMATION(ANIM_TAG_OP_LK_IMPACTO, gBattleAnimSpriteGfx_OP_LkImpacto, 0x200, gBattleAnimSpritePal_OP_LkImpacto),
+    BATTLE_ANIMATION(ANIM_TAG_OP_LK_HUMO, gBattleAnimSpriteGfx_OP_LkHumo, 0x200, gBattleAnimSpritePal_OP_LkHumo),
+    BATTLE_ANIMATION(ANIM_TAG_OP_LK_ONDA, gBattleAnimSpriteGfx_OP_LkOnda, 0x200, gBattleAnimSpritePal_OP_LkOnda),
+    BATTLE_ANIMATION(ANIM_TAG_OP_LK_CARGA, gBattleAnimSpriteGfx_OP_LkCarga, 0x400, gBattleAnimSpritePal_OP_LkCarga),
+    BATTLE_ANIMATION(ANIM_TAG_OP_LK_CHOQUE, gBattleAnimSpriteGfx_OP_LkChoque, 0x200, gBattleAnimSpritePal_OP_LkChoque),
+    BATTLE_ANIMATION(ANIM_TAG_OP_LK_RAFAGA, gBattleAnimSpriteGfx_OP_LkRafaga, 0x200, gBattleAnimSpritePal_OP_LkRafaga),
+    BATTLE_ANIMATION(ANIM_TAG_OP_LK_POLVO, gBattleAnimSpriteGfx_OP_LkPolvo, 0x200, gBattleAnimSpritePal_OP_LkPolvo),
+    BATTLE_ANIMATION(ANIM_TAG_OP_LK_DERRIBO, gBattleAnimSpriteGfx_OP_LkDerribo, 0x200, gBattleAnimSpritePal_OP_LkDerribo),
+    BATTLE_ANIMATION(ANIM_TAG_OP_LK_MIRA, gBattleAnimSpriteGfx_OP_LkMira, 0x200, gBattleAnimSpritePal_OP_LkMira),
+    BATTLE_ANIMATION(ANIM_TAG_OP_LK_EXPLOSION, gBattleAnimSpriteGfx_OP_LkExplosion, 0x200, gBattleAnimSpritePal_OP_LkExplosion),
+    BATTLE_ANIMATION(ANIM_TAG_OP_LK_CURA, gBattleAnimSpriteGfx_OP_LkCura, 0x200, gBattleAnimSpritePal_OP_LkCura),
+    BATTLE_ANIMATION(ANIM_TAG_OP_LK_FUEGO, gBattleAnimSpriteGfx_OP_LkFuego, 0x200, gBattleAnimSpritePal_OP_LkFuego),
+    BATTLE_ANIMATION(ANIM_TAG_OP_LK_CARNE, gBattleAnimSpriteGfx_OP_LkCarne, 0x200, gBattleAnimSpritePal_OP_LkCarne),
+    BATTLE_ANIMATION(ANIM_TAG_OP_BN_DISPARO, gBattleAnimSpriteGfx_OP_BnDisparo, 0x200, gBattleAnimSpritePal_OP_BnDisparo),
+    BATTLE_ANIMATION(ANIM_TAG_OP_BN_PRECISION, gBattleAnimSpriteGfx_OP_BnPrecision, 0x400, gBattleAnimSpritePal_OP_BnPrecision),
+    BATTLE_ANIMATION(ANIM_TAG_OP_BN_OBSERVACION, gBattleAnimSpriteGfx_OP_BnObservacion, 0x200, gBattleAnimSpritePal_OP_BnObservacion),
+    BATTLE_ANIMATION(ANIM_TAG_OP_BN_CONQUISTADOR, gBattleAnimSpriteGfx_OP_BnConquistador, 0x200, gBattleAnimSpritePal_OP_BnConquistador),
+    BATTLE_ANIMATION(ANIM_TAG_OP_BN_PRESION, gBattleAnimSpriteGfx_OP_BnPresion, 0x200, gBattleAnimSpritePal_OP_BnPresion),
+    BATTLE_ANIMATION(ANIM_TAG_OP_BN_VIENTO, gBattleAnimSpriteGfx_OP_BnViento, 0x400, gBattleAnimSpritePal_OP_BnViento),
+    BATTLE_ANIMATION(ANIM_TAG_OP_BN_IMPACTO, gBattleAnimSpriteGfx_OP_BnImpacto, 0x200, gBattleAnimSpritePal_OP_BnImpacto),
+    BATTLE_ANIMATION(ANIM_TAG_OP_BN_DESTELLO, gBattleAnimSpriteGfx_OP_BnDestello, 0x200, gBattleAnimSpritePal_OP_BnDestello),
+    BATTLE_ANIMATION(ANIM_TAG_OP_BN_AURA, gBattleAnimSpriteGfx_OP_BnAura, 0x200, gBattleAnimSpritePal_OP_BnAura),
+    BATTLE_ANIMATION(ANIM_TAG_OP_BN_HUMO, gBattleAnimSpriteGfx_OP_BnHumo, 0x200, gBattleAnimSpritePal_OP_BnHumo),
+    // ONE PIECE TRIPULACION END
 };
 
 const struct BattleAnimBackground gBattleAnimBackgroundTable[] =

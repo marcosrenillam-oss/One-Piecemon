@@ -58,6 +58,72 @@ def corta(A, caja, suelo=None):
     return Image.fromarray(rgba, "RGBA")
 
 
+def esc_es_base(A):
+    """Escala de las espaldas: la de la base, que llena el alto del recuadro."""
+    p = cerrar_capa(corta(A, FORMAS["base"][2]))
+    return 62 / p.size[1]
+
+
+def cerrar_capa(pieza):
+    """En la lámina la espalda es un busto cortado por el marco: la capa acaba en recto a los
+    lados. Aquí se redondean los hombros (la capa cae en curva y no toca los lados) y se le
+    pone contorno oscuro por donde se ha cerrado. El aura roja de fuera se queda. Abajo sí
+    puede cortarse, como cualquier espalda de Esmeralda."""
+    a = np.array(pieza).astype(int)
+    H, W = a.shape[:2]
+    op = a[..., 3] > 0
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    aura = (r > 150) & (g < 90) & (b < 110)
+    filas = np.nonzero(op.any(axis=1))[0]
+    cab = op[filas[0]:filas[0] + max(4, H // 5)]
+    xs = np.nonzero(cab.any(axis=0))[0]
+    cx = (xs.min() + xs.max()) / 2
+    cuerpo = op & ~aura
+    ancho = cuerpo.sum(axis=1)
+    y0 = next((y for y in range(H) if ancho[y] > 0.55 * W), H)     # los hombros
+    if y0 >= H:
+        return pieza
+    semi = min(cx, W - 1 - cx) - 3
+    hw0 = max(abs(x - cx) for x in np.nonzero(cuerpo[y0])[0]) * 0.8
+    hw0 = min(hw0, semi * 0.8)
+    quita = np.zeros_like(op)
+    for y in range(y0, H):
+        t_ = (y - y0) / max(1, H - 1 - y0)
+        hw = hw0 + (semi - hw0) * np.sqrt(t_)
+        for x in range(W):
+            if cuerpo[y, x] and abs(x - cx) > hw:
+                quita[y, x] = True
+    a[quita, 3] = 0
+    op = a[..., 3] > 0
+    oscuro = np.array([24, 20, 36])
+    for y in range(y0, H):
+        for x in range(W):
+            if op[y, x] and not aura[y, x]:
+                vec = [(y, x - 1), (y, x + 1), (y - 1, x)]
+                if any(0 <= yy < H and 0 <= xx < W and quita[yy, xx] for yy, xx in vec):
+                    a[y, x, :3] = oscuro
+    return Image.fromarray(a.astype(np.uint8), "RGBA")
+
+
+def espalda_ancha(pieza, esc):
+    """Espalda en un lienzo de 128x64, con la cabeza en el centro: las columnas 32-95 van a
+    back.png y lo que sobresale (la capa al vuelo, el aura) a back_lados.png, que
+    src/op_alas_espalda.c pinta a los lados en combate. Así nada queda cortado en recto."""
+    w, h = pieza.size
+    esc = min(esc, 61 / h, 126 / w)
+    a = np.array(pieza)
+    filas = np.nonzero(a[..., 3].any(axis=1))[0]
+    cab = a[filas[0]:filas[0] + max(4, h // 5), :, 3] > 0     # el centro de la cabeza
+    xs = np.nonzero(cab.any(axis=0))[0]
+    cx = (xs.min() + xs.max()) / 2 * esc
+    p = L.escalar(pieza, esc)
+    lienzo = Image.new("RGBA", (128, 64), (0, 0, 0, 0))
+    x = int(round(64 - cx))
+    x = max(1, min(127 - p.size[0], x))
+    lienzo.paste(p, (x, 64 - p.size[1]), p)
+    return lienzo
+
+
 def shiny(cols):
     """Variocolor: el pelo rojo pasa a rubio platino."""
     out = []
@@ -78,20 +144,19 @@ def main():
         dest = os.path.join(RAIZ, "graphics/pokemon/onepiece", DIR[forma])
         os.makedirs(dest, exist_ok=True)
         pf = corta(A, fcaja, suelo)
-        ajuste = min(62 / pf.size[0], 62 / pf.size[1])
-        if esc_fr is None:
-            esc_fr = ajuste
-        # Shanks no encoge por llevar aura: como mucho un poco; las puntas del aura pueden rozar el borde
-        fr = L.colocar(L.escalar(pf, max(ajuste, esc_fr * 0.9)), 64, 64, abajo=1)
-        fr2 = L.colocar(fr, 64, 64, abajo=-1)
-        p = corta(A, ecaja)
-        if esc_es is None:                                     # las 4 espaldas a la misma escala
-            esc_es = min(64 / p.size[0], 64 / p.size[1])
-        e = L.escalar(p, min(esc_es, 64 / p.size[0], 64 / p.size[1]))
-        es = L.colocar(e, 64, 64, abajo=0)
+        # entero dentro del recuadro de 64x64, sin que nada toque el borde (ni el aura)
+        fr = L.colocar(L.escalar(pf, min(62 / pf.size[0], 62 / pf.size[1])), 64, 64, abajo=1)
+        fr2 = L.colocar(fr, 64, 64, abajo=0)
+        es = espalda_ancha(cerrar_capa(corta(A, ecaja)), esc_es_base(A))
         pal = L.paleta_croma([fr, fr, es])
         L.guardar(np.vstack([L.indexar(fr, pal), L.indexar(fr2, pal)]), TRANSP, pal, os.path.join(dest, "anim_front.png"))
-        L.guardar(L.indexar(es, pal), TRANSP, pal, os.path.join(dest, "back.png"))
+        idx = L.indexar(es, pal)
+        L.guardar(np.ascontiguousarray(idx[:, 32:96]), TRANSP, pal, os.path.join(dest, "back.png"))
+        lados = os.path.join(dest, "back_lados.png")
+        if (idx[:, :32] != 0).any() or (idx[:, 96:] != 0).any():
+            L.guardar(np.vstack([idx[:, :32], idx[:, 96:]]), TRANSP, pal, lados)
+        elif os.path.exists(lados):
+            os.remove(lados)
         L.jasc(os.path.join(dest, "normal.pal"), [TRANSP] + pal)
         L.jasc(os.path.join(dest, "shiny.pal"), [TRANSP] + shiny(pal))
         # icono: el muñeco del mapa mirando de frente

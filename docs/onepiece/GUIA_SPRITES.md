@@ -171,8 +171,11 @@ solo como referencia; no hay que volver a ejecutarlos.
   capa al viento y llamas; Emperador con abrigo de Yonkō (hombreras doradas), melena larga y capa
   hasta el suelo. Va en lienzos de 32x32 para que todo quepa entero. Láminas:
   [`sprites/shanks_mapa_v2.png`](sprites/shanks_mapa_v2.png) (antes: `shanks_mapa_v1.png`).
-- En combate, la escala de las formas con aura no baja del 90 % de la base, para que el aura no
-  haga más pequeño a Shanks. Lámina: [`sprites/shanks_combate_v1.png`](sprites/shanks_combate_v1.png).
+- En combate nada queda en un recuadro: el frente cabe entero en 64x64 sin tocar el borde (aura
+  incluida) y la espalda se monta en 128x64; el centro va a `back.png` y lo que sale por los lados
+  a `back_lados.png`, que `src/op_alas_espalda.c` pinta junto al luchador. Abajo sí se corta, como
+  cualquier espalda de Esmeralda, y la capa del busto se redondea en curva (`cerrar_capa`).
+  Lámina: [`sprites/shanks_combate_v2.png`](sprites/shanks_combate_v2.png).
 - Efectos: [`sprites/shanks_efectos_v1.png`](sprites/shanks_efectos_v1.png). Los cortes blancos
   llevan contorno oscuro para que se vean sobre el cielo claro del combate.
 - Datos de combate: `op_tools/combate/shanks_formas.py` (formas, estadísticas y niveles de
@@ -182,3 +185,20 @@ solo como referencia; no hay que volver a ejecutarlos.
   Las formas de Luffy, la balsa y las de Shanks van en los bloques `ONE PIECE FORMAS`, fuera de
   las regiones de `npcs.py`, así que volver a ejecutarlo no las borra.
 
+### LUCKY ROUX y BENN BECKMAN desde los dibujos del usuario
+
+| Qué | Lámina | Script | Sale en |
+|---|---|---|---|
+| 3 formas en el mapa: muñeco de Esmeralda | `lucky_roux_mapa.webp`, `benn_mapa.webp` | `lucky_monigote.py`, `benn_monigote.py` (con `monigote_comun.py`) | `graphics/object_events/pics/onepiece/luckyroux*.png`, `benn*.png` |
+| 3 formas en combate: frente, espalda (con lados) e icono | `lucky_roux_completo.webp`, `benn_completo.webp` | `tripulacion_combate.py lucky\|benn` | `graphics/pokemon/onepiece/luckyroux*/`, `benn*/` |
+| Efectos de las técnicas (tiros, humo, mira, carne, Haki...) | panel "VFX de combate" de las mismas láminas | `efectos_tripulacion.py` | `graphics/battle_anims/sprites/onepiece/lk_*.png`, `bn_*.png` |
+
+- LUCKY va sobre el gordo de Esmeralda (`people/fat_man.png`): pañuelo y camiseta de rayas verdes,
+  gafas redondas doradas. Combate: capa negra, charreteras doradas y puro. Máximo: capa teñida y
+  llamas rojas. BENN va sobre `people/man_4.png`: pelo gris hacia atrás, camisa azul marino y
+  cigarro. Haki: abrigo largo con dibujos morados. Haki Avanzado: abrigo al viento y llamas moradas.
+- En combate se siguen las mismas reglas que Shanks (nada cortado en recto). Donde la lámina no
+  trae espalda con aura, se le pinta el aura alrededor (`con_aura`).
+- Datos: `op_tools/combate/tripulacion_formas.py` (formas, estadísticas, Nv. 50 y 70) y
+  `op_tools/combate/tripulacion_tecnicas.py` (42 técnicas, textos y aprendizaje). Animaciones en
+  `op_tools/combate/anims.py` (`OP_Lk*`, `OP_Bn*`).
