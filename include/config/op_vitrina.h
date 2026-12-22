@@ -12,5 +12,8 @@
 // Con 1 (y OP_VITRINA a 1) no hay combates: LUFFY pasea por el bar con cada forma, andando
 // y corriendo, para ver cómo se mueve en el mapa.
 #define OP_VITRINA_PASEO 0
+// Con 1 (y OP_VITRINA a 1) la vitrina es de SHANKS: sus 4 formas y sus 21 técnicas, y al
+// final un SHANKS de Nv. 49 sube al 50 y despierta el Haki. Con OP_VITRINA_PASEO pasea él.
+#define OP_VITRINA_SHANKS 0
 
 #endif // GUARD_CONFIG_OP_VITRINA_H

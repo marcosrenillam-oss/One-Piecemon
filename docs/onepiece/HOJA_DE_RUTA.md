@@ -170,7 +170,27 @@ Pendiente: una pantalla propia para las transformaciones (Gears) cuando lleguen.
   Vídeo solo de lo nuevo: [`videos/luffy_gears_espaldas.mp4`](videos/luffy_gears_espaldas.mp4).
 - Tamaño en el mapa decidido: Luffy pequeño como los demás (opción B de
   [`sprites/tamanos_opciones_v1.png`](sprites/tamanos_opciones_v1.png)).
-- Pendiente: el resto de la tripulación cuando lleguen los dibujos (el siguiente, Shanks).
+- Arreglado el tajo del pelo de lado en todas las Gears (también en Gear 5) y G4/G5 enteros en combate.
+
+## SHANKS completo desde los dibujos del usuario ✅
+
+- Shanks en el mapa con 4 formas (base, Haki, Haki Avanzado y Emperador): muñeco de Esmeralda del
+  tamaño de los demás, con su aura en 32x32. El Shanks de Villa Foosha usa la forma base.
+- Las formas son **evoluciones permanentes**: Nv. 50 Haki, 70 Haki Avanzado y 85 Emperador.
+  Tipo ESPADA/HAKI, habilidad Espadachín (sus cortes son más fuertes).
+- 21 técnicas, una cada 5 niveles del 1 al 100: Corte, Tajo, Espadazo, Desarme, Agilidad,
+  Golpe Preciso, Provocación, Intimidar, Embestida, Amago, Haki de Observación, Haki de Armadura,
+  Corte Rojo, Tajo de Presión, Haki de Emisión, Ruptura Interna, Onda de Haki, Kamusari,
+  Haki del Conquistador, Red Force y Fin del Combate, cada una con su animación sacada de la
+  lámina de efectos.
+- Láminas: [`sprites/shanks_mapa_v1.png`](sprites/shanks_mapa_v1.png),
+  [`sprites/shanks_combate_v1.png`](sprites/shanks_combate_v1.png),
+  [`sprites/shanks_efectos_v1.png`](sprites/shanks_efectos_v1.png) y
+  [`sprites/shanks_capturas_v1.png`](sprites/shanks_capturas_v1.png).
+  Vídeo solo de lo nuevo: [`videos/shanks_formas_y_tecnicas.mp4`](videos/shanks_formas_y_tecnicas.mp4).
+- Vitrina de pruebas: `OP_VITRINA_SHANKS` en `include/config/op_vitrina.h` (a 0 en el juego).
+- Textos del combate que quedaban en inglés: «Sí/No» al aprender una técnica, «Y…» y «¡tachán!».
+- Pendiente: el resto de personajes cuando lleguen los dibujos.
 
 ## Navegación (idea para la Fase 2)
 

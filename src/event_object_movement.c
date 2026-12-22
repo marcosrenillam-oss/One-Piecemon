@@ -516,13 +516,18 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_OP_Yasopp, OBJ_EVENT_PAL_TAG_OP_YASOPP},
     {gObjectEventPal_OP_WoopSlap, OBJ_EVENT_PAL_TAG_OP_WOOP_SLAP},
     {gObjectEventPal_OP_RedForce, OBJ_EVENT_PAL_TAG_OP_RED_FORCE},
+// ONE PIECE NPCS END
+// ONE PIECE FORMAS BEGIN
     {gObjectEventPal_OP_LuffyBase, OBJ_EVENT_PAL_TAG_OP_LUFFY_BASE},
     {gObjectEventPal_OP_LuffyG2, OBJ_EVENT_PAL_TAG_OP_LUFFY_G2},
     {gObjectEventPal_OP_LuffyG3, OBJ_EVENT_PAL_TAG_OP_LUFFY_G3},
     {gObjectEventPal_OP_LuffyG4, OBJ_EVENT_PAL_TAG_OP_LUFFY_G4},
     {gObjectEventPal_OP_LuffyG5, OBJ_EVENT_PAL_TAG_OP_LUFFY_G5},
     {gObjectEventPal_OP_Balsa, OBJ_EVENT_PAL_TAG_OP_BALSA},
-// ONE PIECE NPCS END
+    {gObjectEventPal_OP_ShanksHaki, OBJ_EVENT_PAL_TAG_OP_SHANKS_HAKI},
+    {gObjectEventPal_OP_ShanksHakiAv, OBJ_EVENT_PAL_TAG_OP_SHANKS_HAKI_AV},
+    {gObjectEventPal_OP_ShanksEmperador, OBJ_EVENT_PAL_TAG_OP_SHANKS_EMPERADOR},
+// ONE PIECE FORMAS END
     {gObjectEventPal_BrendanReflection,     OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION},
     {gObjectEventPal_BridgeReflection,      OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION},
     {gObjectEventPal_PlayerUnderwater,      OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER},

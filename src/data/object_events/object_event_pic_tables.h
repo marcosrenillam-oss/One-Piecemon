@@ -259,7 +259,7 @@ static const struct SpriteFrameImage sPicTable_TuberM[] = {
 
 // ONE PIECE NPCS BEGIN
 static const struct SpriteFrameImage sPicTable_OP_Shanks[] = {
-    overworld_ascending_frames(gObjectEventPic_OP_Shanks, 2, 4),
+    overworld_ascending_frames(gObjectEventPic_OP_Shanks, 4, 4),
 };
 
 static const struct SpriteFrameImage sPicTable_OP_Makino[] = {
@@ -303,6 +303,8 @@ static const struct SpriteFrameImage sPicTable_OP_RedForce[] = {
     overworld_frame(gObjectEventPic_OP_RedForce, 8, 16, 8),
 };
 
+// ONE PIECE NPCS END
+// ONE PIECE FORMAS BEGIN
 static const struct SpriteFrameImage sPicTable_OP_LuffyBase[] = {
     overworld_ascending_frames(gObjectEventPic_OP_LuffyBase, 4, 4),
 };
@@ -347,7 +349,19 @@ static const struct SpriteFrameImage sPicTable_OP_BalsaMuelle[] = {
     overworld_ascending_frames(gObjectEventPic_OP_BalsaMuelle, 8, 8),
 };
 
-// ONE PIECE NPCS END
+static const struct SpriteFrameImage sPicTable_OP_ShanksHaki[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_ShanksHaki, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_ShanksHakiAv[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_ShanksHakiAv, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_ShanksEmperador[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_ShanksEmperador, 4, 4),
+};
+
+// ONE PIECE FORMAS END
 static const struct SpriteFrameImage sPicTable_Hiker[] = {
     overworld_ascending_frames(gObjectEventPic_Hiker, 2, 4),
 };

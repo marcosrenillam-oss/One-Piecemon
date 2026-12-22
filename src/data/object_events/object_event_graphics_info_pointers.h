@@ -63,8 +63,13 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_LuckyRou
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Yasopp;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_WoopSlap;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_RedForce;
-extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_BalsaMuelle;
 // ONE PIECE NPCS END EXTERN
+// ONE PIECE FORMAS BEGIN EXTERN
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_BalsaMuelle;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_ShanksHaki;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_ShanksHakiAv;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_ShanksEmperador;
+// ONE PIECE FORMAS END EXTERN
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Hiker;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CyclingTriathleteM;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CyclingTriathleteF;
@@ -479,8 +484,13 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_OP_YASOPP] = &gObjectEventGraphicsInfo_OP_Yasopp,
     [OBJ_EVENT_GFX_OP_WOOP_SLAP] = &gObjectEventGraphicsInfo_OP_WoopSlap,
     [OBJ_EVENT_GFX_OP_RED_FORCE] = &gObjectEventGraphicsInfo_OP_RedForce,
-    [OBJ_EVENT_GFX_OP_BALSA] = &gObjectEventGraphicsInfo_OP_BalsaMuelle,
 // ONE PIECE NPCS END TABLA
+// ONE PIECE FORMAS BEGIN TABLA
+    [OBJ_EVENT_GFX_OP_BALSA] = &gObjectEventGraphicsInfo_OP_BalsaMuelle,
+    [OBJ_EVENT_GFX_OP_SHANKS_HAKI] = &gObjectEventGraphicsInfo_OP_ShanksHaki,
+    [OBJ_EVENT_GFX_OP_SHANKS_HAKI_AV] = &gObjectEventGraphicsInfo_OP_ShanksHakiAv,
+    [OBJ_EVENT_GFX_OP_SHANKS_EMPERADOR] = &gObjectEventGraphicsInfo_OP_ShanksEmperador,
+// ONE PIECE FORMAS END TABLA
     [OBJ_EVENT_GFX_HIKER] =                    &gObjectEventGraphicsInfo_Hiker,
     [OBJ_EVENT_GFX_CYCLING_TRIATHLETE_M] =     &gObjectEventGraphicsInfo_CyclingTriathleteM,
     [OBJ_EVENT_GFX_CYCLING_TRIATHLETE_F] =     &gObjectEventGraphicsInfo_CyclingTriathleteF,

@@ -635,7 +635,7 @@ const u16 gObjectEventPic_ClefairyOld[] = INCGFX_U16("graphics/object_events/pic
 
 #endif // IS_FRLG
 // ONE PIECE NPCS BEGIN
-const u16 gObjectEventPic_OP_Shanks[] = INCGFX_U16("graphics/object_events/pics/onepiece/shanks.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_OP_Shanks[] = INCGFX_U16("graphics/object_events/pics/onepiece/shanks.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u16 gObjectEventPal_OP_Shanks[] = INCGFX_U16("graphics/object_events/palettes/onepiece/shanks.pal", ".gbapal");
 const u16 gObjectEventPic_OP_Makino[] = INCGFX_U16("graphics/object_events/pics/onepiece/makino.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_OP_Makino[] = INCGFX_U16("graphics/object_events/palettes/onepiece/makino.pal", ".gbapal");
@@ -653,6 +653,8 @@ const u16 gObjectEventPic_OP_WoopSlap[] = INCGFX_U16("graphics/object_events/pic
 const u16 gObjectEventPal_OP_WoopSlap[] = INCGFX_U16("graphics/object_events/palettes/onepiece/woopslap.pal", ".gbapal");
 const u16 gObjectEventPic_OP_RedForce[] = INCGFX_U16("graphics/object_events/pics/onepiece/red_force.png", ".4bpp", "-mwidth 8 -mheight 4");
 const u16 gObjectEventPal_OP_RedForce[] = INCGFX_U16("graphics/object_events/palettes/onepiece/red_force.pal", ".gbapal");
+// ONE PIECE NPCS END
+// ONE PIECE FORMAS BEGIN
 const u16 gObjectEventPic_OP_LuffyBase[] = INCGFX_U16("graphics/object_events/pics/onepiece/luffy_base.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u16 gObjectEventPic_OP_LuffyBalsaBase[] = INCGFX_U16("graphics/object_events/pics/onepiece/luffy_base_balsa.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u16 gObjectEventPal_OP_LuffyBase[] = INCGFX_U16("graphics/object_events/palettes/onepiece/luffy_base.pal", ".gbapal");
@@ -670,4 +672,10 @@ const u16 gObjectEventPic_OP_LuffyBalsaG5[] = INCGFX_U16("graphics/object_events
 const u16 gObjectEventPal_OP_LuffyG5[] = INCGFX_U16("graphics/object_events/palettes/onepiece/luffy_g5.pal", ".gbapal");
 const u16 gObjectEventPic_OP_BalsaMuelle[] = INCGFX_U16("graphics/object_events/pics/onepiece/balsa_muelle.png", ".4bpp", "-mwidth 8 -mheight 8");
 const u16 gObjectEventPal_OP_Balsa[] = INCGFX_U16("graphics/object_events/palettes/onepiece/balsa.pal", ".gbapal");
-// ONE PIECE NPCS END
+const u16 gObjectEventPic_OP_ShanksHaki[] = INCGFX_U16("graphics/object_events/pics/onepiece/shanks_haki.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_OP_ShanksHaki[] = INCGFX_U16("graphics/object_events/palettes/onepiece/shanks_haki.pal", ".gbapal");
+const u16 gObjectEventPic_OP_ShanksHakiAv[] = INCGFX_U16("graphics/object_events/pics/onepiece/shanks_haki_av.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_OP_ShanksHakiAv[] = INCGFX_U16("graphics/object_events/palettes/onepiece/shanks_haki_av.pal", ".gbapal");
+const u16 gObjectEventPic_OP_ShanksEmperador[] = INCGFX_U16("graphics/object_events/pics/onepiece/shanks_emperador.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_OP_ShanksEmperador[] = INCGFX_U16("graphics/object_events/palettes/onepiece/shanks_emperador.pal", ".gbapal");
+// ONE PIECE FORMAS END

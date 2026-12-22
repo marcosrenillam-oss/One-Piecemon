@@ -71,3 +71,29 @@ static const struct LevelUpMove sOP_SenorCostaLevelUpLearnset[] = {
     LEVEL_UP_MOVE(12, MOVE_WATER_PULSE),
     LEVEL_UP_END
 };
+
+// ONE PIECE: SHANKS (op_tools/combate/shanks_tecnicas.py)
+static const struct LevelUpMove sOP_ShanksLevelUpLearnset[] = {
+    LEVEL_UP_MOVE(  1, MOVE_X_SCISSOR),             // Corte
+    LEVEL_UP_MOVE(  5, MOVE_NIGHT_SLASH),           // Tajo
+    LEVEL_UP_MOVE( 10, MOVE_LEAF_BLADE),            // Espadazo
+    LEVEL_UP_MOVE( 15, MOVE_TICKLE),                // Desarme
+    LEVEL_UP_MOVE( 20, MOVE_ROCK_POLISH),           // Agilidad
+    LEVEL_UP_MOVE( 25, MOVE_SMART_STRIKE),          // Golpe Preciso
+    LEVEL_UP_MOVE( 30, MOVE_TAUNT),                 // Provocación
+    LEVEL_UP_MOVE( 35, MOVE_NOBLE_ROAR),            // Intimidar
+    LEVEL_UP_MOVE( 40, MOVE_ACCELEROCK),            // Embestida
+    LEVEL_UP_MOVE( 45, MOVE_SHADOW_CLAW),           // Amago
+    LEVEL_UP_MOVE( 50, MOVE_HONE_CLAWS),            // Haki de Observación
+    LEVEL_UP_MOVE( 55, MOVE_ACID_ARMOR),            // Haki de Armadura
+    LEVEL_UP_MOVE( 60, MOVE_SACRED_SWORD),          // Corte Rojo
+    LEVEL_UP_MOVE( 65, MOVE_PSYCHO_CUT),            // Tajo de Presión
+    LEVEL_UP_MOVE( 70, MOVE_BARRIER),               // Haki de Emisión
+    LEVEL_UP_MOVE( 75, MOVE_SPIRIT_BREAK),          // Ruptura Interna
+    LEVEL_UP_MOVE( 80, MOVE_AURA_SPHERE),           // Onda de Haki
+    LEVEL_UP_MOVE( 85, MOVE_KOWTOW_CLEAVE),         // Kamusari
+    LEVEL_UP_MOVE( 90, MOVE_EXTRASENSORY),          // Haki del Conquistador
+    LEVEL_UP_MOVE( 95, MOVE_ORIGIN_PULSE),          // Red Force
+    LEVEL_UP_MOVE(100, MOVE_ATTACK_ORDER),          // Fin del Combate
+    LEVEL_UP_END
+};

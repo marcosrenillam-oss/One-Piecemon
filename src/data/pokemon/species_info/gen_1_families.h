@@ -16366,192 +16366,133 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 #endif //P_FAMILY_MR_MIME
 
 #if P_FAMILY_SCYTHER
+    // ONE PIECE: SPECIES_OP_SHANKS (SHANKS PELIRROJO, desde el Nv. 1)
     [SPECIES_SCYTHER] =
     {
-        .baseHP        = 70,
+        .baseHP        = 90,
         .baseAttack    = 110,
-        .baseDefense   = 80,
+        .baseDefense   = 95,
         .baseSpeed     = 105,
-        .baseSpAttack  = 55,
-        .baseSpDefense = P_UPDATED_STATS >= GEN_2 ? 80 : 55,
-        .types = MON_TYPES(TYPE_BUG, TYPE_FLYING),
-        .catchRate = 45,
-        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 100 : 187,
+        .baseSpAttack  = 80,
+        .baseSpDefense = 90,
+        .types = MON_TYPES(TYPE_STEEL, TYPE_PSYCHIC), // Espada / Haki
+        .catchRate = 0,
+        .expYield = 122,
         .evYield_Attack = 1,
-        .genderRatio = PERCENT_FEMALE(50),
-        .eggCycles = 25,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_BUG),
-    #if P_UPDATED_ABILITIES >= GEN_4
-        .abilities = { ABILITY_SWARM, ABILITY_TECHNICIAN, ABILITY_STEADFAST },
-    #else
-        .abilities = { ABILITY_SWARM, ABILITY_NONE, ABILITY_STEADFAST },
-    #endif
-        .bodyColor = BODY_COLOR_GREEN,
-        .speciesName = _("Scyther"),
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_SHARPNESS, ABILITY_NONE, ABILITY_INTIMIDATE },
+        .bodyColor = BODY_COLOR_RED,
+        .speciesName = _("SHANKS"),
         .cryId = CRY_SCYTHER,
         .natDexNum = NATIONAL_DEX_SCYTHER,
-        .categoryName = _("Mantis"),
-        .height = 15,
-        .weight = 560,
+        .categoryName = _("Pelirrojo"),
+        .height = 19,
+        .weight = 820,
         .description = COMPOUND_STRING(
-            "Its blindingly fast speed adds to the\n"
-            "sharpness of its twin forearm scythes.\n"
-            "The scythes can slice through thick logs\n"
-            "in one wicked stroke."),
-        .pokemonScale = 256,
-        .pokemonOffset = 1,
-        .trainerScale = 293,
-        .trainerOffset = 2,
-        .frontPic = gMonFrontPic_Scyther,
-        .frontPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(64, 64) : MON_COORDS_SIZE(56, 64),
-        .frontPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 0 : 1,
+            "Capitán de los Piratas del Pelirrojo.\n"
+            "Se juega la vida por sus amigos y le\n"
+            "basta una mirada para que un rey del\n"
+            "mar huya con el rabo entre las aletas."),
+        .pokemonScale = 404,
+        .pokemonOffset = 19,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_OP_Shanks,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(1, 5),
             ANIMCMD_FRAME(0, 5),
-            ANIMCMD_FRAME(1, 25),
-            ANIMCMD_FRAME(0, 5),
             ANIMCMD_FRAME(1, 5),
-            ANIMCMD_FRAME(0, 5),
-            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 28),
+            ANIMCMD_FRAME(1, 20),
             ANIMCMD_FRAME(0, 5),
         ),
-        .frontAnimId = ANIM_H_VIBRATE,
-        .frontAnimDelay = 10,
-        .backPic = gMonBackPic_Scyther,
-        .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(56, 56) : MON_COORDS_SIZE(64, 64),
-        .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 7 : 3,
-        .backAnimId = BACK_ANIM_TRIANGLE_DOWN,
-        .palette = gMonPalette_Scyther,
-        .shinyPalette = gMonShinyPalette_Scyther,
-        .iconSprite = gMonIcon_Scyther,
+        .frontAnimId = ANIM_H_SLIDE,
+        .frontAnimDelay = 20,
+        .backPic = gMonBackPic_OP_Shanks,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_H_SLIDE,
+        .palette = gMonPalette_OP_Shanks,
+        .shinyPalette = gMonShinyPalette_OP_Shanks,
+        .iconSprite = gMonIcon_OP_Shanks,
         .iconPalIndex = 1,
-#if P_GENDER_DIFFERENCES
-        .frontPicFemale = gMonFrontPic_ScytherF,
-        .frontPicSizeFemale = MON_COORDS_SIZE(56, 64),
-#endif //P_GENDER_DIFFERENCES
-        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
-        SHADOW(0, 7, SHADOW_SIZE_L)
-        FOOTPRINT(Scyther)
-        OVERWORLD(
-            sPicTable_Scyther,
-            SIZE_32x32,
-            SHADOW_SIZE_M,
-            TRACKS_FOOT,
-            sAnimTable_Following,
-            gOverworldPalette_Scyther,
-            gShinyOverworldPalette_Scyther
-        )
-        OVERWORLD_FEMALE(
-            sPicTable_ScytherF,
-            SIZE_32x32,
-            SHADOW_SIZE_M,
-            TRACKS_FOOT,
-            sAnimTable_Following
-        )
-        .levelUpLearnset = sScytherLevelUpLearnset,
-        .teachableLearnset = sScytherTeachableLearnset,
-        .eggMoveLearnset = sScytherEggMoveLearnset,
-    #if P_GEN_2_CROSS_EVOS || P_GEN_8_CROSS_EVOS
-        .evolutions = EVOLUTION(
-                            #if P_GEN_2_CROSS_EVOS
-                                {EVO_TRADE, 0, SPECIES_SCIZOR, CONDITIONS({IF_HOLD_ITEM, ITEM_METAL_COAT})},
-                                {EVO_ITEM, ITEM_METAL_COAT, SPECIES_SCIZOR}
-                            #if P_GEN_8_CROSS_EVOS
-                                ,
-                            #endif
-                            #endif
-                            #if P_GEN_8_CROSS_EVOS
-                                {EVO_ITEM, ITEM_BLACK_AUGURITE, SPECIES_KLEAVOR}
-                            #endif
-                            ),
-    #endif
+        .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
+        SHADOW(-1, 1, SHADOW_SIZE_M)
+        FOOTPRINT(Mankey)
+        .levelUpLearnset = sOP_ShanksLevelUpLearnset,
+        .teachableLearnset = sMankeyTeachableLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 50, SPECIES_OP_SHANKS_HAKI}),
     },
 
 #if P_GEN_2_CROSS_EVOS
+    // ONE PIECE: SPECIES_OP_SHANKS_HAKI (SHANKS HAKI, desde el Nv. 50)
     [SPECIES_SCIZOR] =
     {
-        .baseHP        = 70,
-        .baseAttack    = 130,
-        .baseDefense   = 100,
-        .baseSpeed     = 65,
-        .baseSpAttack  = 55,
-        .baseSpDefense = 80,
-        .types = MON_TYPES(TYPE_BUG, TYPE_STEEL),
-        .catchRate = 25,
-        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 175 : 200,
-        .evYield_Attack = 2,
-        .genderRatio = PERCENT_FEMALE(50),
-        .eggCycles = 25,
+        .baseHP        = 100,
+        .baseAttack    = 135,
+        .baseDefense   = 105,
+        .baseSpeed     = 120,
+        .baseSpAttack  = 95,
+        .baseSpDefense = 110,
+        .types = MON_TYPES(TYPE_STEEL, TYPE_PSYCHIC), // Espada / Haki
+        .catchRate = 0,
+        .expYield = 220,
+        .evYield_Attack = 1,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_BUG),
-    #if P_UPDATED_ABILITIES >= GEN_4
-        .abilities = { ABILITY_SWARM, ABILITY_TECHNICIAN, ABILITY_LIGHT_METAL },
-    #else
-        .abilities = { ABILITY_SWARM, ABILITY_NONE, ABILITY_LIGHT_METAL },
-    #endif
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_SHARPNESS, ABILITY_NONE, ABILITY_INTIMIDATE },
         .bodyColor = BODY_COLOR_RED,
-        .speciesName = _("Scizor"),
+        .speciesName = _("SHANKS"),
         .cryId = CRY_SCIZOR,
         .natDexNum = NATIONAL_DEX_SCIZOR,
-        .categoryName = _("Pincer"),
-        .height = 18,
-        .weight = 1180,
+        .categoryName = _("Haki"),
+        .height = 19,
+        .weight = 820,
         .description = COMPOUND_STRING(
-            "A Scizor has a body with the hardness of\n"
-            "steel. It is not easily fazed by ordinary\n"
-            "sorts of attacks. It flaps its wings to\n"
-            "regulate its body temperature."),
-        .pokemonScale = 278,
-        .pokemonOffset = 1,
+            "Envuelve el sable en Haki de\n"
+            "Armadura y adivina cada golpe con el\n"
+            "de Observación. Un aura roja le\n"
+            "rodea cuando lucha en serio."),
+        .pokemonScale = 404,
+        .pokemonOffset = 19,
         .trainerScale = 256,
         .trainerOffset = 0,
-        .frontPic = gMonFrontPic_Scizor,
+        .frontPic = gMonFrontPic_OP_ShanksHaki,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
-        .frontPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 0 : 2,
+        .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 5),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 28),
             ANIMCMD_FRAME(1, 20),
-            ANIMCMD_FRAME(0, 20),
+            ANIMCMD_FRAME(0, 5),
         ),
-        .frontAnimId = ANIM_H_VIBRATE,
-        .frontAnimDelay = 19,
-        .backPic = gMonBackPic_Scizor,
-        .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(56, 56) : MON_COORDS_SIZE(64, 56),
-        .backPicYOffset = 4,
-        .backAnimId = BACK_ANIM_JOLT_RIGHT,
-        .palette = gMonPalette_Scizor,
-        .shinyPalette = gMonShinyPalette_Scizor,
-        .iconSprite = gMonIcon_Scizor,
-        .iconPalIndex = 0,
-#if P_GENDER_DIFFERENCES
-        .frontPicFemale = gMonFrontPic_ScizorF,
-        .frontPicSizeFemale = MON_COORDS_SIZE(64, 64),
-#endif //P_GENDER_DIFFERENCES
-        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
-        SHADOW(3, 9, SHADOW_SIZE_XL_BATTLE_ONLY)
-        FOOTPRINT(Scizor)
-        OVERWORLD(
-            sPicTable_Scizor,
-            SIZE_32x32,
-            SHADOW_SIZE_M,
-            TRACKS_FOOT,
-            sAnimTable_Following,
-            gOverworldPalette_Scizor,
-            gShinyOverworldPalette_Scizor
-        )
-        OVERWORLD_FEMALE(
-            sPicTable_ScizorF,
-            SIZE_32x32,
-            SHADOW_SIZE_M,
-            TRACKS_FOOT,
-            sAnimTable_Following
-        )
-        .levelUpLearnset = sScizorLevelUpLearnset,
-        .teachableLearnset = sScizorTeachableLearnset,
-        .formSpeciesIdTable = sScizorFormSpeciesIdTable,
-        .formChangeTable = sScizorFormChangeTable,
+        .frontAnimId = ANIM_H_SLIDE,
+        .frontAnimDelay = 20,
+        .backPic = gMonBackPic_OP_ShanksHaki,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_H_SLIDE,
+        .palette = gMonPalette_OP_ShanksHaki,
+        .shinyPalette = gMonShinyPalette_OP_ShanksHaki,
+        .iconSprite = gMonIcon_OP_ShanksHaki,
+        .iconPalIndex = 1,
+        .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
+        SHADOW(-1, 1, SHADOW_SIZE_M)
+        FOOTPRINT(Mankey)
+        .levelUpLearnset = sOP_ShanksLevelUpLearnset,
+        .teachableLearnset = sMankeyTeachableLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 70, SPECIES_OP_SHANKS_HAKI_AV}),
     },
 
 #if P_MEGA_EVOLUTIONS
@@ -16630,67 +16571,68 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 #endif //P_GEN_2_CROSS_EVOS
 
 #if P_GEN_8_CROSS_EVOS
+    // ONE PIECE: SPECIES_OP_SHANKS_HAKI_AV (SHANKS HAKI AV., desde el Nv. 70)
     [SPECIES_KLEAVOR] =
     {
-        .baseHP        = 70,
-        .baseAttack    = 135,
-        .baseDefense   = 95,
-        .baseSpeed     = 85,
-        .baseSpAttack  = 45,
-        .baseSpDefense = 70,
-        .types = MON_TYPES(TYPE_BUG, TYPE_ROCK),
-        .catchRate = 15,
-        .expYield = 175,
-        .evYield_Attack = 3,
-        .genderRatio = PERCENT_FEMALE(50),
+        .baseHP        = 110,
+        .baseAttack    = 160,
+        .baseDefense   = 120,
+        .baseSpeed     = 140,
+        .baseSpAttack  = 115,
+        .baseSpDefense = 130,
+        .types = MON_TYPES(TYPE_STEEL, TYPE_PSYCHIC), // Espada / Haki
+        .catchRate = 0,
+        .expYield = 260,
+        .evYield_Attack = 1,
+        .genderRatio = MON_GENDERLESS,
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_BUG),
-        .abilities = { ABILITY_SWARM, ABILITY_SHEER_FORCE, ABILITY_SHARPNESS },
-        .bodyColor = BODY_COLOR_BROWN,
-        .speciesName = _("Kleavor"),
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_SHARPNESS, ABILITY_NONE, ABILITY_INTIMIDATE },
+        .bodyColor = BODY_COLOR_RED,
+        .speciesName = _("SHANKS"),
         .cryId = CRY_KLEAVOR,
         .natDexNum = NATIONAL_DEX_KLEAVOR,
-        .categoryName = _("Axe"),
-        .height = 18,
-        .weight = 890,
+        .categoryName = _("Haki Av."),
+        .height = 19,
+        .weight = 820,
         .description = COMPOUND_STRING(
-            "A violent creature that fells trees with\n"
-            "its crude axes and shields itself with hard\n"
-            "stone. Should one encounter this Pokémon\n"
-            "in the wild, one's only recourse is to flee."),
-        .pokemonScale = 267,
-        .pokemonOffset = 2,
-        .trainerScale = 286,
-        .trainerOffset = 1,
-        .frontPic = gMonFrontPic_Kleavor,
+            "Su Haki sale del cuerpo y rompe por\n"
+            "dentro lo que toca sin rozarlo. Los\n"
+            "rayos rojos que lo rodean parten el\n"
+            "cielo en dos."),
+        .pokemonScale = 404,
+        .pokemonOffset = 19,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_OP_ShanksHakiAv,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
         .frontPicYOffset = 0,
-        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
-        //.frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
-        .backPic = gMonBackPic_Kleavor,
-        .backPicSize = MON_COORDS_SIZE(64, 56),
-        .backPicYOffset = 4,
-        //.backAnimId = BACK_ANIM_NONE,
-        .palette = gMonPalette_Kleavor,
-        .shinyPalette = gMonShinyPalette_Kleavor,
-        .iconSprite = gMonIcon_Kleavor,
-        .iconPalIndex = 2,
-        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
-        SHADOW(2, 12, SHADOW_SIZE_XL_BATTLE_ONLY)
-        FOOTPRINT(Kleavor)
-        OVERWORLD(
-            sPicTable_Kleavor,
-            SIZE_32x32,
-            SHADOW_SIZE_M,
-            TRACKS_FOOT,
-            sAnimTable_Following,
-            gOverworldPalette_Kleavor,
-            gShinyOverworldPalette_Kleavor
-        )
-        .levelUpLearnset = sKleavorLevelUpLearnset,
-        .teachableLearnset = sKleavorTeachableLearnset,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 5),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 28),
+            ANIMCMD_FRAME(1, 20),
+            ANIMCMD_FRAME(0, 5),
+        ),
+        .frontAnimId = ANIM_H_SLIDE,
+        .frontAnimDelay = 20,
+        .backPic = gMonBackPic_OP_ShanksHakiAv,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_H_SLIDE,
+        .palette = gMonPalette_OP_ShanksHakiAv,
+        .shinyPalette = gMonShinyPalette_OP_ShanksHakiAv,
+        .iconSprite = gMonIcon_OP_ShanksHakiAv,
+        .iconPalIndex = 1,
+        .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
+        SHADOW(-1, 1, SHADOW_SIZE_M)
+        FOOTPRINT(Mankey)
+        .levelUpLearnset = sOP_ShanksLevelUpLearnset,
+        .teachableLearnset = sMankeyTeachableLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 85, SPECIES_OP_SHANKS_EMPERADOR}),
     },
 #endif //P_GEN_8_CROSS_EVOS
 #endif //P_FAMILY_SCYTHER
@@ -17295,80 +17237,67 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 #endif //P_FAMILY_MAGMAR
 
 #if P_FAMILY_PINSIR
+    // ONE PIECE: SPECIES_OP_SHANKS_EMPERADOR (SHANKS EMPERADOR, desde el Nv. 85)
     [SPECIES_PINSIR] =
     {
-        .baseHP        = 65,
-        .baseAttack    = 125,
-        .baseDefense   = 100,
-        .baseSpeed     = 85,
-        .baseSpAttack  = 55,
-        .baseSpDefense = P_UPDATED_STATS >= GEN_2 ? 70 : 55,
-        .types = MON_TYPES(TYPE_BUG),
-        .catchRate = 45,
-        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 175 : 200,
-        .evYield_Attack = 2,
-        .genderRatio = PERCENT_FEMALE(50),
-        .eggCycles = 25,
+        .baseHP        = 125,
+        .baseAttack    = 185,
+        .baseDefense   = 135,
+        .baseSpeed     = 155,
+        .baseSpAttack  = 140,
+        .baseSpDefense = 155,
+        .types = MON_TYPES(TYPE_STEEL, TYPE_PSYCHIC), // Espada / Haki
+        .catchRate = 0,
+        .expYield = 290,
+        .evYield_Attack = 1,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_SLOW,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_BUG),
-    #if P_UPDATED_ABILITIES >= GEN_4
-        .abilities = { ABILITY_HYPER_CUTTER, ABILITY_MOLD_BREAKER, ABILITY_MOXIE },
-    #else
-        .abilities = { ABILITY_HYPER_CUTTER, ABILITY_NONE, ABILITY_MOXIE },
-    #endif
-        .bodyColor = BODY_COLOR_BROWN,
-        .speciesName = _("Pinsir"),
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_SHARPNESS, ABILITY_NONE, ABILITY_INTIMIDATE },
+        .bodyColor = BODY_COLOR_RED,
+        .speciesName = _("SHANKS"),
         .cryId = CRY_PINSIR,
         .natDexNum = NATIONAL_DEX_PINSIR,
-        .categoryName = _("Stag Beetle"),
-        .height = 15,
-        .weight = 550,
+        .categoryName = _("Emperador"),
+        .height = 19,
+        .weight = 820,
         .description = COMPOUND_STRING(
-            "Their pincers are strong enough to\n"
-            "shatter thick logs. Because they dislike\n"
-            "cold, Pinsir burrow and sleep under\n"
-            "the ground on chilly nights."),
-        .pokemonScale = 256,
-        .pokemonOffset = 2,
-        .trainerScale = 257,
+            "Uno de los Cuatro Emperadores del\n"
+            "mar. Su Haki del Conquistador derriba\n"
+            "a flotas enteras y su espada, Gryphon,\n"
+            "corta incluso el Haki de los demás."),
+        .pokemonScale = 404,
+        .pokemonOffset = 19,
+        .trainerScale = 256,
         .trainerOffset = 0,
-        .frontPic = gMonFrontPic_Pinsir,
-        .frontPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(56, 56) : MON_COORDS_SIZE(64, 64),
-        .frontPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 4 : 5,
+        .frontPic = gMonFrontPic_OP_ShanksEmperador,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
-            ANIMCMD_FRAME(0, 11),
-            ANIMCMD_FRAME(1, 10),
-            ANIMCMD_FRAME(0, 10),
-            ANIMCMD_FRAME(1, 10),
-            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 5),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 28),
+            ANIMCMD_FRAME(1, 20),
+            ANIMCMD_FRAME(0, 5),
         ),
-        .frontAnimId = P_GBA_STYLE_SPECIES_GFX ? ANIM_GROW_VIBRATE : ANIM_V_SQUISH_AND_BOUNCE,
-        .backPic = gMonBackPic_Pinsir,
-        .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(48, 48) : MON_COORDS_SIZE(64, 56),
-        .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 9 : 6,
-        .backAnimId = BACK_ANIM_V_SHAKE_LOW,
-        .palette = gMonPalette_Pinsir,
-        .shinyPalette = gMonShinyPalette_Pinsir,
-        .iconSprite = gMonIcon_Pinsir,
-        .iconPalIndex = 2,
-        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
-        SHADOW(5, 7, SHADOW_SIZE_L)
-        FOOTPRINT(Pinsir)
-        OVERWORLD(
-            sPicTable_Pinsir,
-            SIZE_32x32,
-            SHADOW_SIZE_M,
-            TRACKS_FOOT,
-            sAnimTable_Following,
-            gOverworldPalette_Pinsir,
-            gShinyOverworldPalette_Pinsir
-        )
-        .levelUpLearnset = sPinsirLevelUpLearnset,
-        .teachableLearnset = sPinsirTeachableLearnset,
-        .eggMoveLearnset = sPinsirEggMoveLearnset,
-        .formSpeciesIdTable = sPinsirFormSpeciesIdTable,
-        .formChangeTable = sPinsirFormChangeTable,
+        .frontAnimId = ANIM_H_SLIDE,
+        .frontAnimDelay = 20,
+        .backPic = gMonBackPic_OP_ShanksEmperador,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_H_SLIDE,
+        .palette = gMonPalette_OP_ShanksEmperador,
+        .shinyPalette = gMonShinyPalette_OP_ShanksEmperador,
+        .iconSprite = gMonIcon_OP_ShanksEmperador,
+        .iconPalIndex = 1,
+        .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
+        SHADOW(-1, 1, SHADOW_SIZE_M)
+        FOOTPRINT(Mankey)
+        .levelUpLearnset = sOP_ShanksLevelUpLearnset,
+        .teachableLearnset = sMankeyTeachableLearnset,
     },
 
 #if P_MEGA_EVOLUTIONS

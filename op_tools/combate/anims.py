@@ -367,6 +367,145 @@ def generar():
                + lineal("gOPPeriodicoSpriteTemplate", "ANIM_ATTACKER", 0, -8, "ANIM_TARGET", 0, -4, 9, 4)
                + ["\tdelay 9"] + golpe(0, -4, anim=1, sonido="SE_M_DOUBLE_SLAP", sacudida=(3, 0, 6, 1)))
 
+    # --- técnicas de SHANKS con los efectos de su lámina (shanks_vfx.webp) ---
+    SH = lambda n: "gOPSh%sSpriteTemplate" % n
+    ATQ, RIV = "ANIM_ATTACKER", "ANIM_TARGET"
+
+    def embiste(lejos=4, dur=6):
+        return [f"\tcreatesprite gHorizontalLungeSpriteTemplate, ANIM_ATTACKER, 2, {lejos}, {dur}"]
+
+    def suena(se, lado="SOUND_PAN_ATTACKER"):
+        return [f"\tplaysewithpan {se}, {lado}"]
+
+    def fondo(color, ida=8, vuelta=False):
+        a, b = (ida, 0) if vuelta else (0, ida)
+        return [f"\tcreatevisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 2, {a}, {b}, {color}"]
+
+    # Corte: un tajo blanco de sable.
+    g += guion("OP_Corte", suena("SE_M_CUT") + embiste() + ["\tdelay 3"]
+               + fijo(SH("Corte"), RIV, 0, 0, 10) + golpe(4, 0, anim=2, sonido=None, sacudida=(3, 0, 6, 1)))
+    # Tajo: dos tajos en diagonal muy seguidos.
+    g += guion("OP_Tajo", suena("SE_M_CUT") + embiste(5, 5) + ["\tdelay 2"]
+               + lineal(SH("Corte"), RIV, -14, -14, RIV, 10, 10, 5, 6)
+               + ["\tdelay 4"] + suena("SE_M_RAZOR_WIND", "SOUND_PAN_TARGET")
+               + lineal(SH("Corte"), RIV, 14, -12, RIV, -10, 10, 5, 6)
+               + ["\tdelay 3"] + golpe(0, 0, anim=1, sonido=None, sacudida=(4, 0, 8, 1)))
+    # Espadazo: el sable cae con todo su peso y chocan los aceros.
+    g += guion("OP_Espadazo", suena("SE_M_SWORDS_DANCE") + embiste(6, 8) + ["\tdelay 4"]
+               + lineal(SH("Corte"), RIV, 0, -24, RIV, 0, 4, 6, 6) + ["\tdelay 6"]
+               + fijo(SH("Choque"), RIV, 0, 0, 10)
+               + golpe(0, 0, anim=0, sonido="SE_M_CUT", sacudida=(6, 0, 10, 1)))
+    # Desarme: choque de espadas y el rival pierde el arma.
+    g += guion("OP_Desarme", suena("SE_M_CUT") + embiste(3, 5) + ["\tdelay 3"]
+               + fijo(SH("Choque"), RIV, -6, -6, 12) + ["\tdelay 4"]
+               + lineal(SH("Destello"), RIV, -6, -6, RIV, 20, -30, 10, 0)
+               + suena("SE_M_SKETCH", "SOUND_PAN_TARGET")
+               + ["\tcreatevisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 8, 1"])
+    # Agilidad: líneas de velocidad y Shanks desaparece y vuelve.
+    g += guion("OP_Agilidad", suena("SE_M_DOUBLE_TEAM")
+               + lineal(SH("Velocidad"), ATQ, 24, 0, ATQ, -24, 0, 8, 0, sobre=ATQ)
+               + ["\tdelay 4"] + lineal(SH("Velocidad"), ATQ, 24, -10, ATQ, -24, -10, 8, 0, sobre=ATQ)
+               + ["\tcreatevisualtask AnimTask_ShakeMon2, 2, ANIM_ATTACKER, 3, 0, 10, 1"])
+    # Golpe Preciso: una estocada recta y un destello justo en el hueco.
+    g += guion("OP_GolpePreciso", fijo(SH("Destello"), RIV, 0, -4, 8) + ["\tdelay 6"]
+               + suena("SE_M_RAZOR_WIND") + embiste(8, 4)
+               + lineal(SH("Rafaga"), ATQ, 10, 0, RIV, 0, 0, 5, 4) + ["\tdelay 5"]
+               + golpe(0, -4, anim=0, sonido="SE_M_CUT", sacudida=(5, 0, 8, 1)))
+    # Provocación: se ríe y le guiña al rival.
+    g += guion("OP_Provocacion", suena("SE_M_SWAGGER")
+               + fijo(SH("Destello"), ATQ, 0, -30, 14)
+               + ["\tcreatevisualtask AnimTask_ShakeMon2, 2, ANIM_ATTACKER, 1, 0, 14, 1", "\tdelay 14"]
+               + suena("SE_M_SWAGGER2", "SOUND_PAN_TARGET") + tinte(RIV, "RGB(31, 6, 6)", 8)
+               + ["\tdelay 8"] + sin_tinte(RIV, "RGB(31, 6, 6)", 8))
+    # Intimidar: rayos rojos alrededor del rival, que tiembla.
+    g += guion("OP_Intimidar", suena("SE_M_LEER") + tinte(ATQ, "RGB(31, 0, 0)", 6)
+               + fijo(SH("Rayo"), RIV, 0, -20, 16) + fijo(SH("Rayo"), RIV, 0, 14, 16)
+               + ["\tcreatevisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 3, 0, 16, 1"]
+               + tinte(RIV, "RGB(4, 0, 0)", 6) + ["\tdelay 16"]
+               + sin_tinte(RIV, "RGB(4, 0, 0)", 6) + sin_tinte(ATQ, "RGB(31, 0, 0)", 6))
+    # Embestida: carga de hombro con líneas de velocidad.
+    g += guion("OP_Embestida", suena("SE_M_DOUBLE_TEAM")
+               + lineal(SH("Velocidad"), ATQ, -10, 0, ATQ, -36, 0, 6, 0, sobre=ATQ)
+               + embiste(10, 4) + ["\tdelay 4"]
+               + golpe(0, 0, anim=0, sonido="SE_M_MEGA_KICK", sacudida=(6, 0, 8, 1)))
+    # Amago: amaga arriba (el tajo se desvanece) y corta abajo.
+    g += guion("OP_Amago", suena("SE_M_FAINT_ATTACK") + fijo(SH("Corte"), RIV, 0, -22, 5) + ["\tdelay 5"]
+               + embiste(6, 4) + suena("SE_M_CUT", "SOUND_PAN_TARGET")
+               + lineal(SH("Corte"), RIV, -16, 10, RIV, 12, 4, 4, 5) + ["\tdelay 4"]
+               + golpe(0, 6, anim=1, sonido=None, sacudida=(4, 0, 6, 1)))
+    # Haki de Observación: ondas que salen de Shanks; lo ve todo.
+    g += guion("OP_HakiObservacion", suena("SE_M_DETECT") + tinte(ATQ, "RGB(31, 4, 4)", 6)
+               + fijo(SH("Pulso"), ATQ, 0, -10, 10) + ["\tdelay 8"]
+               + fijo(SH("Pulso"), ATQ, 0, -18, 10) + ["\tdelay 12"]
+               + sin_tinte(ATQ, "RGB(31, 4, 4)", 6))
+    # Haki de Armadura: el cuerpo se vuelve negro como el acero.
+    g += guion("OP_HakiArmadura", suena("SE_M_HARDEN") + tinte(ATQ, "RGB(2, 2, 4)", 10)
+               + fijo(SH("Aura"), ATQ, -14, 6, 16) + fijo(SH("Aura"), ATQ, 14, 6, 16)
+               + ["\tcreatevisualtask AnimTask_ShakeMon2, 2, ANIM_ATTACKER, 1, 0, 12, 1", "\tdelay 18"]
+               + sin_tinte(ATQ, "RGB(2, 2, 4)", 10))
+    # Corte Rojo: el tajo rojo cruza el campo y deja estela.
+    g += guion("OP_CorteRojo", suena("SE_M_RAZOR_WIND") + embiste(6, 6)
+               + lineal(SH("CorteRojo"), ATQ, 16, -4, RIV, 0, 0, 8, 4) + ["\tdelay 8"]
+               + fijo(SH("Rafaga"), RIV, 0, 0, 8)
+               + golpe(0, 0, anim=0, sonido="SE_M_CUT", sacudida=(6, 0, 10, 1)))
+    # Tajo de Presión: un tajo rojo y la onda de presión en el suelo.
+    g += guion("OP_TajoPresion", suena("SE_M_RAZOR_WIND2") + embiste(5, 6) + ["\tdelay 3"]
+               + fijo(SH("CorteRojo"), RIV, 0, -6, 10) + fijo(SH("Onda"), RIV, 0, 16, 14)
+               + ["\tcreatevisualtask AnimTask_ShakeBattlePlatforms, 2, 4, 0, 10, 1"]
+               + golpe(0, 0, anim=0, sonido="SE_M_MEGA_KICK", sacudida=(7, 0, 10, 1)))
+    # Haki de Emisión: llamas de Haki y un rayo encima.
+    g += guion("OP_HakiEmision", suena("SE_M_PSYBEAM") + tinte(ATQ, "RGB(31, 0, 2)", 8)
+               + fijo(SH("Aura"), ATQ, -16, 4, 18) + fijo(SH("Aura"), ATQ, 16, 4, 18)
+               + fijo(SH("Rayo"), ATQ, 0, -30, 18)
+               + ["\tcreatevisualtask AnimTask_ShakeMon2, 2, ANIM_ATTACKER, 2, 0, 14, 1", "\tdelay 20"]
+               + sin_tinte(ATQ, "RGB(31, 0, 2)", 8))
+    # Ruptura Interna: no toca al rival; el golpe le estalla por dentro.
+    g += guion("OP_RupturaInterna", suena("SE_M_SWAGGER") + embiste(3, 6) + ["\tdelay 6"]
+               + fijo(SH("Destello"), RIV, 0, 0, 6) + ["\tdelay 4"]
+               + tinte(RIV, "RGB(31, 0, 0)", 4) + fijo(SH("Rafaga"), RIV, -6, 4, 10) + fijo(SH("Choque"), RIV, 6, -6, 10)
+               + golpe(0, 0, anim=0, sonido="SE_M_MEGA_KICK2", sacudida=(9, 0, 12, 1))
+               + ["\tdelay 8"] + sin_tinte(RIV, "RGB(31, 0, 0)", 6))
+    # Onda de Haki: la onda roja cruza el campo.
+    g += guion("OP_OndaHaki", suena("SE_M_PSYBEAM2") + tinte(ATQ, "RGB(31, 0, 0)", 6)
+               + lineal(SH("Pulso"), ATQ, 16, -6, RIV, 0, 0, 10, 4) + ["\tdelay 6"]
+               + lineal(SH("Pulso"), ATQ, 16, -6, RIV, 0, 0, 10, 4) + ["\tdelay 10"]
+               + golpe(0, 0, anim=0, sonido="SE_M_GUST", sacudida=(6, 0, 12, 1))
+               + sin_tinte(ATQ, "RGB(31, 0, 0)", 6))
+    # Kamusari: carga rayos de Haki en el sable y parte el cielo.
+    g += guion("OP_Kamusari", suena("SE_M_THUNDERBOLT") + fijo(SH("Rayo"), ATQ, 0, -26, 14)
+               + fondo("RGB(6, 0, 0)", 8) + ["\tdelay 12"] + suena("SE_M_RAZOR_WIND")
+               + embiste(8, 6) + lineal(SH("CorteRojo"), ATQ, 16, -10, RIV, 0, -2, 7, 4) + ["\tdelay 7"]
+               + fijo(SH("Rayo"), RIV, 0, -4, 14) + fijo(SH("Rafaga"), RIV, 0, 2, 12)
+               + ["\tcreatevisualtask AnimTask_ShakeBattlePlatforms, 2, 6, 0, 14, 1"]
+               + golpe(0, 0, anim=0, sonido="SE_M_THUNDERBOLT2", sacudida=(10, 0, 14, 1))
+               + ["\tdelay 8"] + fondo("RGB(6, 0, 0)", 8, vuelta=True))
+    # Haki del Conquistador: el cielo se oscurece, estalla el Haki y los rivales caen de rodillas.
+    g += guion("OP_HakiConquistador", fondo("RGB(4, 0, 0)", 10) + suena("SE_M_UPROAR")
+               + tinte(ATQ, "RGB(31, 0, 0)", 8) + fijo(SH("Conquistador"), ATQ, 0, -6, 20)
+               + ["\tcreatevisualtask AnimTask_ShakeMon2, 2, ANIM_ATTACKER, 2, 0, 18, 1", "\tdelay 18"]
+               + suena("SE_M_EXPLOSION", "SOUND_PAN_TARGET") + fijo(SH("Conquistador"), RIV, 0, -4, 16)
+               + fijo(SH("Onda"), RIV, 0, 18, 16)
+               + ["\tcreatevisualtask AnimTask_ShakeBattlePlatforms, 2, 8, 0, 18, 1",
+                  "\tcreatevisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 4, 0, 18, 1", "\tdelay 18"]
+               + sin_tinte(ATQ, "RGB(31, 0, 0)", 8) + fondo("RGB(4, 0, 0)", 10, vuelta=True))
+    # Red Force: el barco de Shanks embiste entre las olas.
+    g += guion("OP_RedForce", suena("SE_M_SURF") + fondo("RGB(4, 10, 24)", 8)
+               + lineal(SH("Barco"), ATQ, -40, 6, RIV, 0, 4, 18, 6, sub=3) + ["\tdelay 16"]
+               + suena("SE_M_WATERFALL", "SOUND_PAN_TARGET") + fijo(SH("Onda"), RIV, 0, 16, 12)
+               + ["\tcreatevisualtask AnimTask_ShakeBattlePlatforms, 2, 6, 0, 12, 1"]
+               + golpe(0, 0, anim=0, sonido="SE_M_MEGA_KICK", sacudida=(10, 0, 14, 1))
+               + ["\tdelay 6"] + fondo("RGB(4, 10, 24)", 8, vuelta=True))
+    # Fin del Combate: un último tajo con todo el Haki del Emperador.
+    g += guion("OP_FinCombate", fondo("RGB(2, 0, 0)", 8) + suena("SE_M_DOUBLE_TEAM")
+               + fijo(SH("Aura"), ATQ, 0, 6, 14) + tinte(ATQ, "RGB(31, 0, 0)", 6) + ["\tdelay 10"]
+               + suena("SE_M_RAZOR_WIND") + embiste(10, 4)
+               + lineal(SH("Velocidad"), ATQ, 0, 0, RIV, -20, 0, 5, 0)
+               + lineal(SH("CorteRojo"), ATQ, 16, -6, RIV, 0, 0, 5, 6) + ["\tdelay 5"]
+               + fijo(SH("Rafaga"), RIV, 0, 0, 10) + fijo(SH("Conquistador"), RIV, 0, 0, 16)
+               + ["\tcreatevisualtask AnimTask_ShakeBattlePlatforms, 2, 8, 0, 16, 1"]
+               + golpe(0, 0, anim=0, sonido="SE_M_EXPLOSION", sacudida=(12, 0, 16, 1))
+               + ["\tdelay 10"] + sin_tinte(ATQ, "RGB(31, 0, 0)", 6) + fondo("RGB(2, 0, 0)", 8, vuelta=True))
+
     cab = ["@ ONE PIECE: guiones de animación propios.",
            "@ Generado por op_tools/combate/anims.py. No editar a mano.", ""]
     return "\n".join(cab + g)
@@ -377,7 +516,11 @@ NOMBRES = ["PistolaGoma", "GloboGoma", "MetralletaGoma", "LatigoGoma", "BazookaG
            "Botellazo", "TragoRon", "Periodicazo",
            # técnicas de Luffy con los efectos de la lámina del usuario
            "CanonGoma", "StampGoma", "HammerGoma", "RocketGoma", "JetPistol", "JetGatling",
-           "JetCannon", "GigantPistol", "GigantStamp", "KingKongGun", "DawnRocket", "JetBazooka", "GigantAxe", "ElephantGun", "LeoBazooka", "BajrangGun"]
+           "JetCannon", "GigantPistol", "GigantStamp", "KingKongGun", "DawnRocket", "JetBazooka", "GigantAxe", "ElephantGun", "LeoBazooka", "BajrangGun",
+           # técnicas de Shanks
+           "Corte", "Tajo", "Espadazo", "Desarme", "Agilidad", "GolpePreciso", "Provocacion", "Intimidar",
+           "Embestida", "Amago", "HakiObservacion", "HakiArmadura", "CorteRojo", "TajoPresion", "HakiEmision",
+           "RupturaInterna", "OndaHaki", "Kamusari", "HakiConquistador", "RedForce", "FinCombate"]
 
 if __name__ == "__main__":
     with open(SALIDA, "w") as f:

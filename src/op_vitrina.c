@@ -28,6 +28,16 @@ static const u16 sRondas[][5] = {
     {SPECIES_OP_LUFFY_G5, MOVE_CLANGOROUS_SOUL, MOVE_DRAIN_PUNCH, MOVE_GIGATON_HAMMER, MOVE_ARM_THRUST},
 };
 
+// SHANKS: forma, y las 4 técnicas de cada ronda (sus 21 en 6 rondas)
+static const u16 sRondasShanks[][5] = {
+    {SPECIES_OP_SHANKS,           MOVE_X_SCISSOR, MOVE_NIGHT_SLASH, MOVE_LEAF_BLADE, MOVE_TICKLE},
+    {SPECIES_OP_SHANKS,           MOVE_ROCK_POLISH, MOVE_SMART_STRIKE, MOVE_TAUNT, MOVE_NOBLE_ROAR},
+    {SPECIES_OP_SHANKS,           MOVE_ACCELEROCK, MOVE_SHADOW_CLAW, MOVE_X_SCISSOR, MOVE_LEAF_BLADE},
+    {SPECIES_OP_SHANKS_HAKI,      MOVE_HONE_CLAWS, MOVE_ACID_ARMOR, MOVE_SACRED_SWORD, MOVE_PSYCHO_CUT},
+    {SPECIES_OP_SHANKS_HAKI_AV,   MOVE_BARRIER, MOVE_SPIRIT_BREAK, MOVE_AURA_SPHERE, MOVE_SACRED_SWORD},
+    {SPECIES_OP_SHANKS_EMPERADOR, MOVE_KOWTOW_CLEAVE, MOVE_EXTRASENSORY, MOVE_ORIGIN_PULSE, MOVE_ATTACK_ORDER},
+};
+
 static void Ensena(struct Pokemon *mon, const u16 *moves)
 {
     u32 i;
@@ -43,6 +53,23 @@ void OP_VitrinaEquipo(void)
     struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][0];
 
     ZeroPlayerPartyMons();
+#if OP_VITRINA_SHANKS
+    if (ronda < ARRAY_COUNT(sRondasShanks))
+    {
+        CreateMon(mon, sRondasShanks[ronda][0], 50, Random32(), OTID_STRUCT_PLAYER_ID);
+        Ensena(mon, &sRondasShanks[ronda][1]);
+    }
+    else
+    {
+        // última ronda: SHANKS Nv. 49 a un punto de subir; al ganar despierta el Haki
+        static const u16 sBase[] = {MOVE_X_SCISSOR, MOVE_NIGHT_SLASH, MOVE_LEAF_BLADE, MOVE_NONE};
+        u32 exp;
+        CreateMon(mon, SPECIES_OP_SHANKS, 49, Random32(), OTID_STRUCT_PLAYER_ID);
+        Ensena(mon, sBase);
+        exp = gExperienceTables[gSpeciesInfo[SPECIES_OP_SHANKS].growthRate][50] - 1;
+        SetMonData(mon, MON_DATA_EXP, &exp);
+    }
+#else
     if (ronda < ARRAY_COUNT(sRondas))
     {
         CreateMon(mon, sRondas[ronda][0], 50, Random32(), OTID_STRUCT_PLAYER_ID);
@@ -58,6 +85,7 @@ void OP_VitrinaEquipo(void)
         exp = gExperienceTables[gSpeciesInfo[SPECIES_OP_LUFFY].growthRate][45] - 1;
         SetMonData(mon, MON_DATA_EXP, &exp);
     }
+#endif
     CalculateMonStats(mon);
     CalculatePlayerPartyCount();
 #endif
@@ -82,7 +110,13 @@ void OP_VitrinaRival(void)
 // Vuelve a dibujar al jugador con la forma de LUFFY que haya ahora en el equipo
 void OP_VitrinaRefrescarJugador(void)
 {
-#if OP_VITRINA
+#if OP_VITRINA && OP_VITRINA_SHANKS
+    // SHANKS pasea con el muñeco de la forma de esta ronda
+    static const u16 sMunecos[] = {OBJ_EVENT_GFX_OP_SHANKS, OBJ_EVENT_GFX_OP_SHANKS, OBJ_EVENT_GFX_OP_SHANKS,
+        OBJ_EVENT_GFX_OP_SHANKS_HAKI, OBJ_EVENT_GFX_OP_SHANKS_HAKI_AV, OBJ_EVENT_GFX_OP_SHANKS_EMPERADOR};
+    u16 ronda = VarGet(VAR_0x8004);
+    ObjectEventSetGraphicsId(&gObjectEvents[gPlayerAvatar.objectEventId], sMunecos[ronda < ARRAY_COUNT(sMunecos) ? ronda : 0]);
+#elif OP_VITRINA
     ObjectEventSetGraphicsId(&gObjectEvents[gPlayerAvatar.objectEventId], OBJ_EVENT_GFX_BRENDAN_NORMAL);
 #endif
 }

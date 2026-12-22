@@ -27696,6 +27696,27 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u32 gMonBackPic_OP_Luffy[] = INCGFX_U32("graphics/pokemon/onepiece/luffy/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_OP_Luffy[] = INCGFX_U16("graphics/pokemon/onepiece/luffy/shiny.pal", ".gbapal");
     const u8 gMonIcon_OP_Luffy[] = INCGFX_U8("graphics/pokemon/onepiece/luffy/icon.png", ".4bpp.rlfast");
+    // ONE PIECE: SHANKS
+    const u32 gMonFrontPic_OP_Shanks[] = INCGFX_U32("graphics/pokemon/onepiece/shanks/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_OP_Shanks[] = INCGFX_U16("graphics/pokemon/onepiece/shanks/normal.pal", ".gbapal");
+    const u32 gMonBackPic_OP_Shanks[] = INCGFX_U32("graphics/pokemon/onepiece/shanks/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_OP_Shanks[] = INCGFX_U16("graphics/pokemon/onepiece/shanks/shiny.pal", ".gbapal");
+    const u8 gMonIcon_OP_Shanks[] = INCGFX_U8("graphics/pokemon/onepiece/shanks/icon.png", ".4bpp.rlfast");
+    const u32 gMonFrontPic_OP_ShanksHaki[] = INCGFX_U32("graphics/pokemon/onepiece/shanks_haki/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_OP_ShanksHaki[] = INCGFX_U16("graphics/pokemon/onepiece/shanks_haki/normal.pal", ".gbapal");
+    const u32 gMonBackPic_OP_ShanksHaki[] = INCGFX_U32("graphics/pokemon/onepiece/shanks_haki/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_OP_ShanksHaki[] = INCGFX_U16("graphics/pokemon/onepiece/shanks_haki/shiny.pal", ".gbapal");
+    const u8 gMonIcon_OP_ShanksHaki[] = INCGFX_U8("graphics/pokemon/onepiece/shanks_haki/icon.png", ".4bpp.rlfast");
+    const u32 gMonFrontPic_OP_ShanksHakiAv[] = INCGFX_U32("graphics/pokemon/onepiece/shanks_haki_av/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_OP_ShanksHakiAv[] = INCGFX_U16("graphics/pokemon/onepiece/shanks_haki_av/normal.pal", ".gbapal");
+    const u32 gMonBackPic_OP_ShanksHakiAv[] = INCGFX_U32("graphics/pokemon/onepiece/shanks_haki_av/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_OP_ShanksHakiAv[] = INCGFX_U16("graphics/pokemon/onepiece/shanks_haki_av/shiny.pal", ".gbapal");
+    const u8 gMonIcon_OP_ShanksHakiAv[] = INCGFX_U8("graphics/pokemon/onepiece/shanks_haki_av/icon.png", ".4bpp.rlfast");
+    const u32 gMonFrontPic_OP_ShanksEmperador[] = INCGFX_U32("graphics/pokemon/onepiece/shanks_emperador/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_OP_ShanksEmperador[] = INCGFX_U16("graphics/pokemon/onepiece/shanks_emperador/normal.pal", ".gbapal");
+    const u32 gMonBackPic_OP_ShanksEmperador[] = INCGFX_U32("graphics/pokemon/onepiece/shanks_emperador/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_OP_ShanksEmperador[] = INCGFX_U16("graphics/pokemon/onepiece/shanks_emperador/shiny.pal", ".gbapal");
+    const u8 gMonIcon_OP_ShanksEmperador[] = INCGFX_U8("graphics/pokemon/onepiece/shanks_emperador/icon.png", ".4bpp.rlfast");
     // ONE PIECE: Gears de LUFFY
     const u32 gMonFrontPic_OP_LuffyG2[] = INCGFX_U32("graphics/pokemon/onepiece/luffy_g2/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_OP_LuffyG2[] = INCGFX_U16("graphics/pokemon/onepiece/luffy_g2/normal.pal", ".gbapal");

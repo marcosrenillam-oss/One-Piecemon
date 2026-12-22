@@ -68,6 +68,31 @@ const u32 gBattleAnimSpriteGfx_OP_Nube[] = INCGFX_U32("graphics/battle_anims/spr
 const u16 gBattleAnimSpritePal_OP_Nube[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/nube.pal", ".gbapal");
 const u32 gBattleAnimSpriteGfx_OP_Gigante[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/gigante.png", ".4bpp.smol");
 const u16 gBattleAnimSpritePal_OP_Gigante[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/gigante.pal", ".gbapal");
+// efectos de las técnicas de Shanks (dibujos del usuario)
+const u32 gBattleAnimSpriteGfx_OP_ShCorte[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/sh_corte.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_ShCorte[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/sh_corte.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_ShCorteRojo[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/sh_corte_rojo.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_ShCorteRojo[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/sh_corte_rojo.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_ShConquistador[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/sh_conquistador.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_ShConquistador[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/sh_conquistador.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_ShPulso[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/sh_pulso.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_ShPulso[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/sh_pulso.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_ShAura[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/sh_aura.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_ShAura[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/sh_aura.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_ShRayo[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/sh_rayo.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_ShRayo[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/sh_rayo.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_ShChoque[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/sh_choque.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_ShChoque[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/sh_choque.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_ShRafaga[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/sh_rafaga.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_ShRafaga[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/sh_rafaga.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_ShOnda[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/sh_onda.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_ShOnda[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/sh_onda.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_ShVelocidad[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/sh_velocidad.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_ShVelocidad[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/sh_velocidad.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_ShDestello[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/sh_destello.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_ShDestello[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/sh_destello.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_ShBarco[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/sh_barco.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_ShBarco[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/sh_barco.pal", ".gbapal");
 
 // ---------------------------------------------------------------- estado compartido
 struct PuntaGoma
@@ -132,6 +157,18 @@ PLANTILLA(gOPAuraSpriteTemplate, ANIM_TAG_OP_AURA, 32x32, OP_AnimLineal);
 PLANTILLA(gOPHakiSpriteTemplate, ANIM_TAG_OP_HAKI, 64x64, OP_AnimLineal);
 PLANTILLA(gOPNubeSpriteTemplate, ANIM_TAG_OP_NUBE, 64x64, OP_AnimLineal);
 PLANTILLA(gOPGiganteSpriteTemplate, ANIM_TAG_OP_GIGANTE, 64x32, OP_AnimLineal);
+PLANTILLA(gOPShCorteSpriteTemplate, ANIM_TAG_OP_SH_CORTE, 32x32, OP_AnimLineal);
+PLANTILLA(gOPShCorteRojoSpriteTemplate, ANIM_TAG_OP_SH_CORTE_ROJO, 32x32, OP_AnimLineal);
+PLANTILLA(gOPShConquistadorSpriteTemplate, ANIM_TAG_OP_SH_CONQUISTADOR, 64x64, OP_AnimLineal);
+PLANTILLA(gOPShPulsoSpriteTemplate, ANIM_TAG_OP_SH_PULSO, 64x32, OP_AnimLineal);
+PLANTILLA(gOPShAuraSpriteTemplate, ANIM_TAG_OP_SH_AURA, 32x32, OP_AnimLineal);
+PLANTILLA(gOPShRayoSpriteTemplate, ANIM_TAG_OP_SH_RAYO, 64x32, OP_AnimLineal);
+PLANTILLA(gOPShChoqueSpriteTemplate, ANIM_TAG_OP_SH_CHOQUE, 32x32, OP_AnimLineal);
+PLANTILLA(gOPShRafagaSpriteTemplate, ANIM_TAG_OP_SH_RAFAGA, 32x32, OP_AnimLineal);
+PLANTILLA(gOPShOndaSpriteTemplate, ANIM_TAG_OP_SH_ONDA, 64x32, OP_AnimLineal);
+PLANTILLA(gOPShVelocidadSpriteTemplate, ANIM_TAG_OP_SH_VELOCIDAD, 32x32, OP_AnimLineal);
+PLANTILLA(gOPShDestelloSpriteTemplate, ANIM_TAG_OP_SH_DESTELLO, 32x32, OP_AnimLineal);
+PLANTILLA(gOPShBarcoSpriteTemplate, ANIM_TAG_OP_SH_BARCO, 64x32, OP_AnimLineal);
 
 const struct SpriteTemplate gOPMandibulaAbajoSpriteTemplate =
 {

@@ -2337,8 +2337,8 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
 
     [ABILITY_SHARPNESS] =
     {
-        .name = _("Sharpness"),
-        .description = COMPOUND_STRING("Powers up slicing moves."),
+        .name = _("Espadachín"),   // ONE PIECE: la habilidad de SHANKS
+        .description = COMPOUND_STRING("Sus cortes son más fuertes."),
         .aiRating = 7,
     },
 

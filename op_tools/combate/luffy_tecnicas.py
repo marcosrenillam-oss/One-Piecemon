@@ -10,7 +10,9 @@ Escribe:
 Las animaciones (gBattleAnimMove_OP_*) están en op_tools/combate/anims.py.
 Se puede volver a ejecutar.
 """
-import os, re
+import os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 RAIZ = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 MOVES = os.path.join(RAIZ, "src/data/moves_info.h")
@@ -144,14 +146,9 @@ def main():
     cuerpo += "    LEVEL_UP_END\n};\n"
     open(LEARN, "w").write(l[:i] + cuerpo + l[j:])
 
-    # mensajes largos
-    m = ["// ONE PIECE: generado por op_tools/combate/luffy_tecnicas.py",
-         "// Mensaje de combate de las técnicas de LUFFY con su nombre completo.",
-         "static const u8 *OP_MensajeUsoMovimiento(u32 move)", "{", "    switch (move)", "    {"]
-    for tec in TECNICAS:
-        m.append('    case MOVE_%s: return COMPOUND_STRING("¡{B_ATK_NAME_WITH_PREFIX} %s\\n%s!");' % (tec[1], tec[4], tec[3]))
-    m += ["    default: return NULL;", "    }", "}", ""]
-    open(MENSAJES, "w").write("\n".join(m))
+    # mensajes largos (los de SHANKS van en el mismo archivo)
+    import shanks_tecnicas
+    shanks_tecnicas.escribir_mensajes()
     print("LUFFY: %d técnicas" % len(TECNICAS))
 
 

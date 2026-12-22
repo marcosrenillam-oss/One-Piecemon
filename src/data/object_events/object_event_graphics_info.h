@@ -1011,16 +1011,16 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Shanks = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_OP_SHANKS,
     .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
-    .size = 256,
-    .width = 16,
+    .size = 512,
+    .width = 32,
     .height = 32,
     .paletteSlot = PALSLOT_NPC_1,
     .shadowSize = SHADOW_SIZE_M,
     .inanimate = FALSE,
     .tracks = TRACKS_FOOT,
     .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
-    .oam = &gObjectEventBaseOam_16x32,
-    .subspriteTables = sOamTables_16x32,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
     .anims = sAnimTable_Standard,
     .images = sPicTable_OP_Shanks,
 };
@@ -1169,6 +1169,8 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_RedForce = {
     .images = sPicTable_OP_RedForce,
 };
 
+// ONE PIECE NPCS END
+// ONE PIECE FORMAS BEGIN
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_LuffyBase = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_OP_LUFFY_BASE,
@@ -1376,7 +1378,61 @@ const struct ObjectEventGraphicsInfo *const gOPLuffyGraphicsInfos[][2] = {
     {&gObjectEventGraphicsInfo_OP_LuffyG5, &gObjectEventGraphicsInfo_OP_LuffyBalsaG5},
 };
 
-// ONE PIECE NPCS END
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_ShanksHaki = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_OP_SHANKS_HAKI,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_1,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_OP_ShanksHaki,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_ShanksHakiAv = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_OP_SHANKS_HAKI_AV,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_1,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_OP_ShanksHakiAv,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_ShanksEmperador = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_OP_SHANKS_EMPERADOR,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_1,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_OP_ShanksEmperador,
+};
+
+// ONE PIECE FORMAS END
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Hiker = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_NPC_1,

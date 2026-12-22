@@ -451,7 +451,20 @@
 #define ANIM_TAG_OP_HAKI                        (ANIM_SPRITES_START + 434)
 #define ANIM_TAG_OP_NUBE                        (ANIM_SPRITES_START + 435)
 #define ANIM_TAG_OP_GIGANTE                     (ANIM_SPRITES_START + 436)
-#define ANIM_TAG_COUNT                      GET_TRUE_SPRITE_INDEX(ANIM_TAG_OP_GIGANTE + 1)
+// ONE PIECE: efectos de SHANKS
+#define ANIM_TAG_OP_SH_CORTE                    (ANIM_SPRITES_START + 437)
+#define ANIM_TAG_OP_SH_CORTE_ROJO               (ANIM_SPRITES_START + 438)
+#define ANIM_TAG_OP_SH_CONQUISTADOR             (ANIM_SPRITES_START + 439)
+#define ANIM_TAG_OP_SH_PULSO                    (ANIM_SPRITES_START + 440)
+#define ANIM_TAG_OP_SH_AURA                     (ANIM_SPRITES_START + 441)
+#define ANIM_TAG_OP_SH_RAYO                     (ANIM_SPRITES_START + 442)
+#define ANIM_TAG_OP_SH_CHOQUE                   (ANIM_SPRITES_START + 443)
+#define ANIM_TAG_OP_SH_RAFAGA                   (ANIM_SPRITES_START + 444)
+#define ANIM_TAG_OP_SH_ONDA                     (ANIM_SPRITES_START + 445)
+#define ANIM_TAG_OP_SH_VELOCIDAD                (ANIM_SPRITES_START + 446)
+#define ANIM_TAG_OP_SH_DESTELLO                 (ANIM_SPRITES_START + 447)
+#define ANIM_TAG_OP_SH_BARCO                    (ANIM_SPRITES_START + 448)
+#define ANIM_TAG_COUNT                      GET_TRUE_SPRITE_INDEX(ANIM_TAG_OP_SH_BARCO + 1)
 
 // battlers
 enum AnimBattler

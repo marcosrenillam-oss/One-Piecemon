@@ -19,6 +19,9 @@ OUT_PALS = os.path.join(ROOT, "graphics/object_events/palettes/onepiece")
 # PNG retocados a mano que el script no debe pisar
 EDITADOS = set()
 
+# Muñecos de 32x32 que dibuja otro script (con sus formas): aquí solo se registran
+MUNECOS_32 = {"Shanks"}   # op_tools/sprites/shanks_monigote.py
+
 # (CONSTANTE, NombreC, archivo base, {índice: (r,g,b)} [, [(fila0, fila1, {índice: índice_nuevo})]])
 NPCS = [
     # Shanks: pelo rojo, capa negra sobre camisa blanca (base: Magno)
@@ -74,6 +77,8 @@ def build_pngs():
     for const, cname, base, repl, *rest in NPCS:
         fname = cname.lower()
         png = os.path.join(OUT_PICS, fname + ".png")
+        if cname in MUNECOS_32:
+            continue
         if fname in EDITADOS and os.path.exists(png):
             im = Image.open(png)
         else:
@@ -121,38 +126,41 @@ def register():
     region("include/constants/event_objects.h", r"^#define OBJ_EVENT_PAL_TAG_NONE",
            "".join("#define OBJ_EVENT_PAL_TAG_OP_%s 0x%04X\n" % (c, tag0 + i) for i, (c, *_r) in enumerate(NPCS + GRANDES)), nombre="PAL_TAGS")
     region("src/data/object_events/object_event_graphics.h", r"\Z",
-           "".join('const u16 gObjectEventPic_OP_%s[] = INCGFX_U16("graphics/object_events/pics/onepiece/%s.png", ".4bpp", "-mwidth 2 -mheight 4");\n'
+           "".join('const u16 gObjectEventPic_OP_%s[] = INCGFX_U16("graphics/object_events/pics/onepiece/%s.png", ".4bpp", "%s");\n'
                    'const u16 gObjectEventPal_OP_%s[] = INCGFX_U16("graphics/object_events/palettes/onepiece/%s.pal", ".gbapal");\n'
-                   % (n, n.lower(), n, n.lower()) for _, n, *_r in NPCS)
+                   % (n, n.lower(), "-mwidth 4 -mheight 4" if n in MUNECOS_32 else "-mwidth 2 -mheight 4", n, n.lower()) for _, n, *_r in NPCS)
            + "".join('const u16 gObjectEventPic_OP_%s[] = INCGFX_U16("graphics/object_events/pics/onepiece/%s.png", ".4bpp", "-mwidth 8 -mheight 4");\n'
                      'const u16 gObjectEventPal_OP_%s[] = INCGFX_U16("graphics/object_events/palettes/onepiece/%s.pal", ".gbapal");\n'
                      % (n, f, n, f) for _, n, f in GRANDES), before=False)
     region("src/event_object_movement.c", r"^\s*\{gObjectEventPal_BrendanReflection,",
            "".join("    {gObjectEventPal_OP_%s, OBJ_EVENT_PAL_TAG_OP_%s},\n" % (n, c) for c, n, *_ in NPCS + GRANDES))
     region("src/data/object_events/object_event_pic_tables.h", r"^static const struct SpriteFrameImage sPicTable_Hiker\[\]",
-           "".join("static const struct SpriteFrameImage sPicTable_OP_%s[] = {\n    overworld_ascending_frames(gObjectEventPic_OP_%s, 2, 4),\n};\n\n" % (n, n) for _, n, *_r in NPCS)
-           + "".join("static const struct SpriteFrameImage sPicTable_OP_%s[] = {\n%s};\n\n" % (n, "    overworld_frame(gObjectEventPic_OP_%s, 8, 16, 0),\n" % n * 9) for _, n, _f in GRANDES))
+           "".join("static const struct SpriteFrameImage sPicTable_OP_%s[] = {\n    overworld_ascending_frames(gObjectEventPic_OP_%s, %s),\n};\n\n" % (n, n, "4, 4" if n in MUNECOS_32 else "2, 4") for _, n, *_r in NPCS)
+           + "".join("static const struct SpriteFrameImage sPicTable_OP_%s[] = {\n"
+                     "    // 0 de frente, 1 de popa, 2 de lado (izquierda; la derecha es su espejo), 3-8 pasos\n%s};\n\n"
+                     % (n, "".join("    overworld_frame(gObjectEventPic_OP_%s, 8, 16, %d),\n" % (n, i) for i in range(9))) for _, n, _f in GRANDES))
     infos = ""
     for c, n, *_ in NPCS:
+        g = n in MUNECOS_32
         infos += """const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_%s = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_OP_%s,
     .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
-    .size = 256,
-    .width = 16,
+    .size = %d,
+    .width = %d,
     .height = 32,
     .paletteSlot = PALSLOT_NPC_1,
     .shadowSize = SHADOW_SIZE_M,
     .inanimate = FALSE,
     .tracks = TRACKS_FOOT,
     .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
-    .oam = &gObjectEventBaseOam_16x32,
-    .subspriteTables = sOamTables_16x32,
+    .oam = &gObjectEventBaseOam_%s,
+    .subspriteTables = sOamTables_%s,
     .anims = sAnimTable_Standard,
     .images = sPicTable_OP_%s,
 };
 
-""" % (n, c, n)
+""" % (n, c, 512 if g else 256, 32 if g else 16, "32x32" if g else "16x32", "32x32" if g else "16x32", n)
     for c, n, _f in GRANDES:
         infos += """const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_%s = {
     .tileTag = TAG_NONE,

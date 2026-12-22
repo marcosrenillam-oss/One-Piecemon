@@ -1457,6 +1457,18 @@ const struct BattleAnimation gBattleAnimTable[ANIM_TAG_COUNT] =
     BATTLE_ANIMATION(ANIM_TAG_OP_HAKI, gBattleAnimSpriteGfx_OP_Haki, 0x800, gBattleAnimSpritePal_OP_Haki),
     BATTLE_ANIMATION(ANIM_TAG_OP_NUBE, gBattleAnimSpriteGfx_OP_Nube, 0x800, gBattleAnimSpritePal_OP_Nube),
     BATTLE_ANIMATION(ANIM_TAG_OP_GIGANTE, gBattleAnimSpriteGfx_OP_Gigante, 0x400, gBattleAnimSpritePal_OP_Gigante),
+    BATTLE_ANIMATION(ANIM_TAG_OP_SH_CORTE, gBattleAnimSpriteGfx_OP_ShCorte, 0x200, gBattleAnimSpritePal_OP_ShCorte),
+    BATTLE_ANIMATION(ANIM_TAG_OP_SH_CORTE_ROJO, gBattleAnimSpriteGfx_OP_ShCorteRojo, 0x200, gBattleAnimSpritePal_OP_ShCorteRojo),
+    BATTLE_ANIMATION(ANIM_TAG_OP_SH_CONQUISTADOR, gBattleAnimSpriteGfx_OP_ShConquistador, 0x800, gBattleAnimSpritePal_OP_ShConquistador),
+    BATTLE_ANIMATION(ANIM_TAG_OP_SH_PULSO, gBattleAnimSpriteGfx_OP_ShPulso, 0x400, gBattleAnimSpritePal_OP_ShPulso),
+    BATTLE_ANIMATION(ANIM_TAG_OP_SH_AURA, gBattleAnimSpriteGfx_OP_ShAura, 0x200, gBattleAnimSpritePal_OP_ShAura),
+    BATTLE_ANIMATION(ANIM_TAG_OP_SH_RAYO, gBattleAnimSpriteGfx_OP_ShRayo, 0x400, gBattleAnimSpritePal_OP_ShRayo),
+    BATTLE_ANIMATION(ANIM_TAG_OP_SH_CHOQUE, gBattleAnimSpriteGfx_OP_ShChoque, 0x200, gBattleAnimSpritePal_OP_ShChoque),
+    BATTLE_ANIMATION(ANIM_TAG_OP_SH_RAFAGA, gBattleAnimSpriteGfx_OP_ShRafaga, 0x200, gBattleAnimSpritePal_OP_ShRafaga),
+    BATTLE_ANIMATION(ANIM_TAG_OP_SH_ONDA, gBattleAnimSpriteGfx_OP_ShOnda, 0x400, gBattleAnimSpritePal_OP_ShOnda),
+    BATTLE_ANIMATION(ANIM_TAG_OP_SH_VELOCIDAD, gBattleAnimSpriteGfx_OP_ShVelocidad, 0x200, gBattleAnimSpritePal_OP_ShVelocidad),
+    BATTLE_ANIMATION(ANIM_TAG_OP_SH_DESTELLO, gBattleAnimSpriteGfx_OP_ShDestello, 0x200, gBattleAnimSpritePal_OP_ShDestello),
+    BATTLE_ANIMATION(ANIM_TAG_OP_SH_BARCO, gBattleAnimSpriteGfx_OP_ShBarco, 0x400, gBattleAnimSpritePal_OP_ShBarco),
 };
 
 const struct BattleAnimBackground gBattleAnimBackgroundTable[] =

@@ -155,3 +155,28 @@ solo como referencia; no hay que volver a ejecutarlos.
 - Comparación: [`sprites/luffy_espaldas_gears_v2.png`](sprites/luffy_espaldas_gears_v2.png),
   [`sprites/luffy_formas_usuario_v1.png`](sprites/luffy_formas_usuario_v1.png) y
   [`sprites/luffy_usuario_v1.png`](sprites/luffy_usuario_v1.png).
+
+### SHANKS desde los dibujos del usuario
+
+| Qué | Lámina | Script | Sale en |
+|---|---|---|---|
+| 4 formas en el mapa (base, Haki, Haki Avanzado, Emperador): muñeco de Esmeralda | `shanks_mapa_animaciones.webp`, `shanks_mapa_variantes.webp` | `shanks_monigote.py` | `graphics/object_events/pics/onepiece/shanks*.png` |
+| 4 formas en combate: frente, espalda e icono | `shanks_combate_formas.webp` | `shanks_combate.py` | `graphics/pokemon/onepiece/shanks*/` |
+| Efectos de las técnicas (cortes, Haki, rayos, ondas, el Red Force...) | `shanks_vfx.webp`, `shanks_combate_formas.webp` | `efectos_shanks.py` | `graphics/battle_anims/sprites/onepiece/sh_*.png` |
+
+- En el mapa SHANKS es un **muñeco de Esmeralda** hecho sobre los 9 fotogramas de Máximo/Steven
+  (`people/steven.png`): pelo rojo, cicatriz, capa negra, camisa blanca y sandalias. Las formas
+  añaden chispas de Haki (Haki), un anillo alrededor de la cabeza (Haki Avanzado) y un anillo por
+  todo el cuerpo con vetas rojas en la capa (Emperador). Va en lienzos de 32x32 para que el aura
+  quepa entera. Lámina: [`sprites/shanks_mapa_v1.png`](sprites/shanks_mapa_v1.png).
+- En combate, la escala de las formas con aura no baja del 90 % de la base, para que el aura no
+  haga más pequeño a Shanks. Lámina: [`sprites/shanks_combate_v1.png`](sprites/shanks_combate_v1.png).
+- Efectos: [`sprites/shanks_efectos_v1.png`](sprites/shanks_efectos_v1.png). Los cortes blancos
+  llevan contorno oscuro para que se vean sobre el cielo claro del combate.
+- Datos de combate: `op_tools/combate/shanks_formas.py` (formas, estadísticas y niveles de
+  evolución: 50, 70 y 85) y `op_tools/combate/shanks_tecnicas.py` (las 21 técnicas, sus textos y
+  la tabla de aprendizaje). Las animaciones están en `op_tools/combate/anims.py`.
+- `npcs.py` ya sabe que Shanks es de 32x32 (`MUNECOS_32`): no dibuja su PNG, solo lo registra.
+  Las formas de Luffy, la balsa y las de Shanks van en los bloques `ONE PIECE FORMAS`, fuera de
+  las regiones de `npcs.py`, así que volver a ejecutarlo no las borra.
+
