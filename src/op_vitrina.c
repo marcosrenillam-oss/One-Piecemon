@@ -5,6 +5,9 @@
 #include "event_data.h"
 #include "pokemon.h"
 #include "random.h"
+#include "event_object_movement.h"
+#include "field_player_avatar.h"
+#include "constants/event_objects.h"
 #include "config/op_vitrina.h"
 #include "constants/battle.h"
 #include "constants/moves.h"
@@ -12,16 +15,17 @@
 
 void OP_VitrinaEquipo(void);
 void OP_VitrinaRival(void);
+void OP_VitrinaRefrescarJugador(void);
 
 #if OP_VITRINA
 static const u16 sRondas[][5] = {
     // forma, y las 4 técnicas que enseña en esa ronda
     {SPECIES_OP_LUFFY,    MOVE_MACH_PUNCH, MOVE_COMET_PUNCH, MOVE_MEGA_PUNCH, MOVE_LOW_KICK},
     {SPECIES_OP_LUFFY,    MOVE_DOUBLE_IRON_BASH, MOVE_STOMPING_TANTRUM, MOVE_AXE_KICK, MOVE_JET_PUNCH},
-    {SPECIES_OP_LUFFY_G2, MOVE_HEADBUTT, MOVE_SHIFT_GEAR, MOVE_BULLET_PUNCH, MOVE_ARM_THRUST},
-    {SPECIES_OP_LUFFY_G3, MOVE_METEOR_MASH, MOVE_COIL, MOVE_HAMMER_ARM, MOVE_HEAVY_SLAM},
-    {SPECIES_OP_LUFFY_G4, MOVE_BULK_UP, MOVE_GIGATON_HAMMER, MOVE_AUTOTOMIZE, MOVE_DRAIN_PUNCH},
-    {SPECIES_OP_LUFFY_G5, MOVE_CLANGOROUS_SOUL, MOVE_GIGATON_HAMMER, MOVE_DRAIN_PUNCH, MOVE_ARM_THRUST},
+    {SPECIES_OP_LUFFY_G2, MOVE_SHIFT_GEAR, MOVE_BULLET_PUNCH, MOVE_ARM_THRUST, MOVE_METEOR_MASH},
+    {SPECIES_OP_LUFFY_G3, MOVE_COIL, MOVE_HAMMER_ARM, MOVE_HEAVY_SLAM, MOVE_HEADBUTT},
+    {SPECIES_OP_LUFFY_G4, MOVE_BULK_UP, MOVE_AUTOTOMIZE, MOVE_GIGATON_HAMMER, MOVE_DRAIN_PUNCH},
+    {SPECIES_OP_LUFFY_G5, MOVE_CLANGOROUS_SOUL, MOVE_DRAIN_PUNCH, MOVE_GIGATON_HAMMER, MOVE_ARM_THRUST},
 };
 
 static void Ensena(struct Pokemon *mon, const u16 *moves)
@@ -72,5 +76,13 @@ void OP_VitrinaRival(void)
     SetMonData(mon, MON_DATA_MAX_HP, &ps);
     SetMonData(mon, MON_DATA_HP, &ps);
     SetMonData(mon, MON_DATA_SPEED, &vel);
+#endif
+}
+
+// Vuelve a dibujar al jugador con la forma de LUFFY que haya ahora en el equipo
+void OP_VitrinaRefrescarJugador(void)
+{
+#if OP_VITRINA
+    ObjectEventSetGraphicsId(&gObjectEvents[gPlayerAvatar.objectEventId], OBJ_EVENT_GFX_BRENDAN_NORMAL);
 #endif
 }

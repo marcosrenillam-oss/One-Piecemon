@@ -162,17 +162,6 @@ def generar():
                + ["\tdelay 18"] + destello(0, 0, 8)
                + golpe(0, 0, anim=0, sonido="SE_M_MEGA_KICK", sacudida=(6, 0, 10, 1)))
 
-    # Gear Second: echa vapor y se pone rosa.
-    g += guion("OP_GearSecond",
-               ["\tplaysewithpan SE_M_SWAGGER, SOUND_PAN_ATTACKER"]
-               + tinte("ANIM_ATTACKER", "RGB(31, 14, 18)")
-               + fijo("gOPHumoSpriteTemplate", "ANIM_ATTACKER", -14, 6, 30)
-               + fijo("gOPHumoSpriteTemplate", "ANIM_ATTACKER", 14, 0, 30)
-               + ["\tdelay 6"] + fijo("gOPHumoSpriteTemplate", "ANIM_ATTACKER", 0, -16, 24)
-               + ["\tcreatevisualtask AnimTask_ShakeMon2, 2, ANIM_ATTACKER, 1, 0, 18, 1",
-                  "\tloopsewithpan SE_M_SWAGGER, SOUND_PAN_ATTACKER, 8, 3", "\tdelay 24"]
-               + sin_tinte("ANIM_ATTACKER", "RGB(31, 14, 18)"))
-
     # Jet Pistol: el puño sale con estela de fuego y casi no se ve.
     g += guion("OP_JetPistol",
                ["\tplaysewithpan SE_M_JUMP_KICK, SOUND_PAN_ATTACKER"]
@@ -201,16 +190,6 @@ def generar():
                + golpe(0, 0, anim=0, sonido="SE_M_MEGA_KICK", sacudida=(8, 0, 12, 1))
                + ["\tcreatevisualtask AnimTask_ShakeBattlePlatforms, 2, 4, 0, 10, 1"])
 
-    # Gear Third: se muerde el pulgar, se hincha y aparece el puño gigante.
-    g += guion("OP_GearThird",
-               ["\tplaysewithpan SE_BALLOON_RED, SOUND_PAN_ATTACKER",
-                "\tcreatevisualtask AnimTask_ScaleMonAndRestore, 5, -5, -5, 20, ANIM_ATTACKER, 0"]
-               + fijo("gOPHumoSpriteTemplate", "ANIM_ATTACKER", -16, 8, 36)
-               + fijo("gOPHumoSpriteTemplate", "ANIM_ATTACKER", 16, 8, 36)
-               + ["\tdelay 10", "\tplaysewithpan SE_BALLOON_RED, SOUND_PAN_ATTACKER"]
-               + fijo("gOPGiganteSpriteTemplate", "ANIM_ATTACKER", 18, 0, 24)
-               + ["\tcreatevisualtask AnimTask_ShakeMon2, 2, ANIM_ATTACKER, 2, 0, 16, 1", "\tdelay 20"])
-
     # Gigant Pistol: el puño gigante cruza la pantalla.
     g += guion("OP_GigantPistol",
                ["\tplaysewithpan SE_M_SWAGGER, SOUND_PAN_ATTACKER", "\tdelay 4",
@@ -228,17 +207,6 @@ def generar():
                + fijo("gOPRocasSpriteTemplate", "ANIM_TARGET", 14, 16, 16)
                + destello(0, 4, 10) + golpe(0, 4, anim=0, sonido="SE_M_MEGA_KICK", sacudida=(0, 8, 14, 1)))
 
-    # Gear Fourth: Boundman. Haki rojo en los brazos y se infla.
-    g += guion("OP_Boundman",
-               ["\tplaysewithpan SE_M_SWAGGER, SOUND_PAN_ATTACKER"]
-               + tinte("ANIM_ATTACKER", "RGB(20, 0, 4)", 8)
-               + ["\tcreatevisualtask AnimTask_ScaleMonAndRestore, 5, -4, -4, 18, ANIM_ATTACKER, 0"]
-               + fijo("gOPAuraSpriteTemplate", "ANIM_ATTACKER", -18, 4, 34)
-               + fijo("gOPAuraSpriteTemplate", "ANIM_ATTACKER", 18, 4, 34)
-               + fijo("gOPHumoSpriteTemplate", "ANIM_ATTACKER", 0, -18, 30)
-               + ["\tloopsewithpan SE_M_SWAGGER, SOUND_PAN_ATTACKER, 8, 3", "\tdelay 30"]
-               + sin_tinte("ANIM_ATTACKER", "RGB(20, 0, 4)", 8))
-
     # King Kong Gun: el puño de Haki gigante.
     g += guion("OP_KingKongGun",
                ["\tplaysewithpan SE_M_SWAGGER, SOUND_PAN_ATTACKER"]
@@ -248,16 +216,6 @@ def generar():
                + ["\tdelay 12", "\tcreatevisualtask AnimTask_ShakeBattlePlatforms, 2, 8, 0, 18, 1"]
                + destello(-6, 0, 10) + destello(8, -10, 8)
                + golpe(0, 0, anim=0, sonido="SE_M_MEGA_KICK", sacudida=(12, 0, 18, 1)))
-
-    # Gear Fourth: Snake Man. Los puños serpentean alrededor del rival.
-    cuerpo = ["\tplaysewithpan SE_M_SWAGGER, SOUND_PAN_ATTACKER"]
-    cuerpo += tinte("ANIM_ATTACKER", "RGB(20, 0, 4)", 8)
-    cuerpo += fijo("gOPTorbellinoSpriteTemplate", "ANIM_ATTACKER", 0, 10, 30)
-    for k, (x, y) in enumerate(((0, -20), (20, 0), (0, 18), (-20, 0))):
-        cuerpo += lineal("gOPEstelaSpriteTemplate", "ANIM_ATTACKER", 0, 0, "ANIM_ATTACKER", x, y, 6, 2, sobre="ANIM_ATTACKER")
-        cuerpo += ["\tdelay 5", "\tplaysewithpan SE_M_SWAGGER, SOUND_PAN_ATTACKER"]
-    cuerpo += ["\tdelay 10"] + sin_tinte("ANIM_ATTACKER", "RGB(20, 0, 4)", 8)
-    g += guion("OP_SnakeMan", cuerpo)
 
     # Gomu Gomu no Dawn Rocket: sale disparado envuelto en fuego.
     cuerpo = ["\tplaysewithpan SE_M_SWAGGER, SOUND_PAN_ATTACKER"]
@@ -271,15 +229,66 @@ def generar():
     cuerpo += ["\tcreatevisualtask AnimTask_ShakeBattlePlatforms, 2, 6, 0, 12, 1"]
     g += guion("OP_DawnRocket", cuerpo)
 
-    # Gear Fifth: el pelo y la ropa se vuelven blancos, nubes de Nika y risa.
-    g += guion("OP_GearFifth",
-               ["\tplaysewithpan SE_M_DRAGON_RAGE, SOUND_PAN_ATTACKER"]
-               + tinte("ANIM_ATTACKER", "RGB_WHITE", 10)
-               + fijo("gOPNubeSpriteTemplate", "ANIM_ATTACKER", 0, 0, 44)
-               + ["\tcreatevisualtask AnimTask_ScaleMonAndRestore, 5, -3, -3, 16, ANIM_ATTACKER, 0",
-                  "\tdelay 16", "\tplaysewithpan SE_M_TEETER_DANCE, SOUND_PAN_ATTACKER",
-                  "\tcreatevisualtask AnimTask_ShakeMon2, 2, ANIM_ATTACKER, 2, 0, 18, 1", "\tdelay 24"]
-               + sin_tinte("ANIM_ATTACKER", "RGB_WHITE", 10))
+    # Jet Bazooka: las dos palmas salen de golpe con estela de fuego.
+    cuerpo = ["\tplaysewithpan SE_M_JUMP_KICK, SOUND_PAN_ATTACKER"]
+    cuerpo += lineal("gOPFuegoSpriteTemplate", "ANIM_ATTACKER", 10, -8, "ANIM_TARGET", -20, -8, 5, 2)
+    cuerpo += lineal("gOPFuegoSpriteTemplate", "ANIM_ATTACKER", 10, 8, "ANIM_TARGET", -20, 8, 5, 2)
+    cuerpo += brazo("gOPPalmaSpriteTemplate", RECTO, 0, 5, 8, -2, -8)
+    cuerpo += brazo("gOPPalmaSpriteTemplate", RECTO, 1, 5, 8, -2, 8)
+    cuerpo += ["\tdelay 6", "\tcreatevisualtask AnimTask_ShakeBattlePlatforms, 2, 5, 0, 10, 1"]
+    cuerpo += destello(0, 0, 10) + golpe(0, 0, anim=0, sonido="SE_M_MEGA_KICK", sacudida=(9, 0, 12, 1))
+    g += guion("OP_JetBazooka", cuerpo)
+
+    # Gigant Axe: la pierna gigante sube y cae como un hacha sobre el rival.
+    cuerpo = ["\tplaysewithpan SE_M_SWAGGER, SOUND_PAN_ATTACKER"]
+    cuerpo += fijo("gOPHumoSpriteTemplate", "ANIM_ATTACKER", 0, 10, 14)
+    cuerpo += ["\tdelay 6", "\tplaysewithpan SE_M_JUMP_KICK, SOUND_PAN_ATTACKER"]
+    cuerpo += lineal("gOPGiganteSpriteTemplate", "ANIM_TARGET", -30, -72, "ANIM_TARGET", -2, -6, 9, 8)
+    cuerpo += ["\tdelay 9", "\tcreatevisualtask AnimTask_ShakeBattlePlatforms, 2, 0, 7, 16, 1"]
+    cuerpo += fijo("gOPRocasSpriteTemplate", "ANIM_TARGET", -16, 16, 16)
+    cuerpo += fijo("gOPRocasSpriteTemplate", "ANIM_TARGET", 16, 16, 16)
+    cuerpo += destello(0, 0, 10) + golpe(0, 0, anim=0, sonido="SE_M_MEGA_KICK", sacudida=(0, 9, 14, 1))
+    g += guion("OP_GigantAxe", cuerpo)
+
+    # Elephant Gun: el puño gigante se cubre de Haki negro y cae sobre el rival.
+    cuerpo = ["\tplaysewithpan SE_M_SWAGGER, SOUND_PAN_ATTACKER"]
+    cuerpo += tinte("ANIM_ATTACKER", "RGB(6, 0, 2)", 6)
+    cuerpo += fijo("gOPAuraSpriteTemplate", "ANIM_ATTACKER", 12, 0, 14)
+    cuerpo += ["\tdelay 12", "\tplaysewithpan SE_M_MEGA_KICK, SOUND_PAN_ATTACKER"]
+    cuerpo += lineal("gOPHakiSpriteTemplate", "ANIM_ATTACKER", 10, -24, "ANIM_TARGET", -4, -2, 11, 10)
+    cuerpo += ["\tdelay 11", "\tcreatevisualtask AnimTask_ShakeBattlePlatforms, 2, 7, 0, 16, 1"]
+    cuerpo += fijo("gOPRocasSpriteTemplate", "ANIM_TARGET", 0, 18, 14)
+    cuerpo += destello(-4, 0, 10) + golpe(0, 0, anim=0, sonido="SE_M_MEGA_KICK", sacudida=(11, 0, 16, 1))
+    cuerpo += sin_tinte("ANIM_ATTACKER", "RGB(6, 0, 2)", 6)
+    g += guion("OP_ElephantGun", cuerpo)
+
+    # Leo Bazooka: las dos palmas con Haki, como una zarpa.
+    cuerpo = ["\tplaysewithpan SE_M_SWAGGER, SOUND_PAN_ATTACKER"]
+    cuerpo += tinte("ANIM_ATTACKER", "RGB(20, 0, 4)", 8)
+    cuerpo += fijo("gOPAuraSpriteTemplate", "ANIM_ATTACKER", -20, 4, 16)
+    cuerpo += fijo("gOPAuraSpriteTemplate", "ANIM_ATTACKER", 20, 4, 16)
+    cuerpo += ["\tdelay 10", "\tplaysewithpan SE_M_JUMP_KICK, SOUND_PAN_ATTACKER"]
+    cuerpo += brazo("gOPPalmaSpriteTemplate", RECTO, 0, 7, 10, -4, -10)
+    cuerpo += brazo("gOPPalmaSpriteTemplate", RECTO, 1, 7, 10, -4, 10)
+    cuerpo += ["\tdelay 7"] + fijo("gOPAuraSpriteTemplate", "ANIM_TARGET", 0, 0, 14)
+    cuerpo += ["\tcreatevisualtask AnimTask_ShakeBattlePlatforms, 2, 8, 0, 14, 1"]
+    cuerpo += destello(0, -8, 10) + destello(0, 8, 10)
+    cuerpo += golpe(0, 0, anim=0, sonido="SE_M_MEGA_KICK", sacudida=(10, 0, 14, 1))
+    cuerpo += sin_tinte("ANIM_ATTACKER", "RGB(20, 0, 4)", 8)
+    g += guion("OP_LeoBazooka", cuerpo)
+
+    # Bajrang Gun: el puño colosal entre nubes de Nika y rayos; la pantalla destella.
+    cuerpo = ["\tplaysewithpan SE_M_DRAGON_RAGE, SOUND_PAN_ATTACKER"]
+    cuerpo += fijo("gOPHumoSpriteTemplate", "ANIM_ATTACKER", -30, -10, 24)
+    cuerpo += fijo("gOPHumoSpriteTemplate", "ANIM_ATTACKER", 30, -10, 24)
+    cuerpo += ["\tdelay 14", "\tplaysewithpan SE_M_MEGA_KICK, SOUND_PAN_ATTACKER"]
+    cuerpo += lineal("gOPHakiSpriteTemplate", "ANIM_ATTACKER", 10, -16, "ANIM_TARGET", -4, -4, 14, 12)
+    cuerpo += ["\tdelay 6", "\tplaysewithpan SE_M_THUNDERBOLT2, SOUND_PAN_TARGET"]
+    cuerpo += ["\tdelay 8", "\tcreatevisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 0, 16, 0, RGB_WHITE",
+               "\tcreatevisualtask AnimTask_ShakeBattlePlatforms, 2, 10, 4, 24, 1"]
+    cuerpo += destello(-8, -8, 12) + destello(8, 6, 12) + destello(0, -16, 10)
+    cuerpo += golpe(0, 0, anim=0, sonido="SE_M_MEGA_KICK", sacudida=(14, 0, 22, 1))
+    g += guion("OP_BajrangGun", cuerpo)
 
     # --- rey marino ---
     # Constricción: anillos del cuerpo bajan sobre el rival y lo aprietan.
@@ -367,9 +376,8 @@ NOMBRES = ["PistolaGoma", "GloboGoma", "MetralletaGoma", "LatigoGoma", "BazookaG
            "CampanaGoma", "Constriccion", "Mordisco", "Culatazo", "Disparo", "Firmes", "Navajazo", "Robo",
            "Botellazo", "TragoRon", "Periodicazo",
            # técnicas de Luffy con los efectos de la lámina del usuario
-           "CanonGoma", "StampGoma", "HammerGoma", "RocketGoma", "GearSecond", "JetPistol", "JetGatling",
-           "JetCannon", "GearThird", "GigantPistol", "GigantStamp", "Boundman", "KingKongGun", "SnakeMan",
-           "DawnRocket", "GearFifth"]
+           "CanonGoma", "StampGoma", "HammerGoma", "RocketGoma", "JetPistol", "JetGatling",
+           "JetCannon", "GigantPistol", "GigantStamp", "KingKongGun", "DawnRocket", "JetBazooka", "GigantAxe", "ElephantGun", "LeoBazooka", "BajrangGun"]
 
 if __name__ == "__main__":
     with open(SALIDA, "w") as f:

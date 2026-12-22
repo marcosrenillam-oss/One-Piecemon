@@ -1183,7 +1183,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_LuffyBase = {
     .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
     .oam = &gObjectEventBaseOam_32x32,
     .subspriteTables = sOamTables_32x32,
-    .anims = sAnimTable_OP_Luffy,
+    .anims = sAnimTable_BrendanMayNormal,   // anda y corre como Brendan (18 fotogramas)
     .images = sPicTable_OP_LuffyBase,
 };
 
@@ -1219,7 +1219,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_LuffyG2 = {
     .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
     .oam = &gObjectEventBaseOam_32x32,
     .subspriteTables = sOamTables_32x32,
-    .anims = sAnimTable_OP_Luffy,
+    .anims = sAnimTable_BrendanMayNormal,   // anda y corre como Brendan (18 fotogramas)
     .images = sPicTable_OP_LuffyG2,
 };
 
@@ -1255,7 +1255,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_LuffyG3 = {
     .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
     .oam = &gObjectEventBaseOam_32x32,
     .subspriteTables = sOamTables_32x32,
-    .anims = sAnimTable_OP_Luffy,
+    .anims = sAnimTable_BrendanMayNormal,   // anda y corre como Brendan (18 fotogramas)
     .images = sPicTable_OP_LuffyG3,
 };
 
@@ -1291,7 +1291,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_LuffyG4 = {
     .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
     .oam = &gObjectEventBaseOam_32x32,
     .subspriteTables = sOamTables_32x32,
-    .anims = sAnimTable_OP_Luffy,
+    .anims = sAnimTable_BrendanMayNormal,   // anda y corre como Brendan (18 fotogramas)
     .images = sPicTable_OP_LuffyG4,
 };
 
@@ -1327,7 +1327,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_LuffyG5 = {
     .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
     .oam = &gObjectEventBaseOam_32x32,
     .subspriteTables = sOamTables_32x32,
-    .anims = sAnimTable_OP_Luffy,
+    .anims = sAnimTable_BrendanMayNormal,   // anda y corre como Brendan (18 fotogramas)
     .images = sPicTable_OP_LuffyG5,
 };
 

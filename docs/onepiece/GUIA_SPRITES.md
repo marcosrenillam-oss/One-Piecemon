@@ -133,10 +133,17 @@ solo como referencia; no hay que volver a ejecutarlos.
 
 | Qué | Lámina | Script | Sale en |
 |---|---|---|---|
-| 5 formas en el mapa (base y Gears) y la balsa | `luffy_mapa_5_formas.webp`, `luffy_mapa_balsa.webp`, `balsa_mapa.webp` | `luffy_mapa_usuario.py` | `graphics/object_events/pics/onepiece/` |
+| 5 formas en el mapa (base y Gears): muñeco de Esmeralda | `luffy_mapa_4_formas.webp`, `luffy_mapa_5_formas.webp` | `luffy_monigote.py` | `graphics/object_events/pics/onepiece/luffy_*.png` |
+| La balsa | `luffy_mapa_balsa.webp`, `balsa_mapa.webp` | `luffy_mapa_usuario.py` | `graphics/object_events/pics/onepiece/` |
 | 5 formas en combate: frente, espalda e icono | `luffy_formas_combate.webp` | `luffy_combate_usuario.py` | `graphics/pokemon/onepiece/luffy*/` |
 | Efectos de las técnicas (fuego, humo, Haki, nubes de Nika...) | `luffy_formas_combate.webp` (panel de efectos) | `efectos_luffy.py` | `graphics/battle_anims/sprites/onepiece/` |
 
+- En el mapa LUFFY es un **muñeco de Esmeralda**: el cuerpo de Brendan pasado a Luffy
+  (`people/brendan/walking.png` y `running.png`, 9 + 9 fotogramas, la misma altura que los demás)
+  y cada Gear es ese muñeco con lo de la lámina: sin sombrero y pelo de punta, vapor rosa (G2),
+  puños gigantes (G3), puños de Haki y vapor lila (G4), pelo de nube y ropa blanca (G5). Va en
+  lienzos de 32x32 para que el vapor y los puños quepan enteros, y usa las animaciones de Brendan,
+  así que anda y corre con B igual que en Esmeralda. Lámina: `sprites/luffy_mapa_munecos_v1.png`.
 - Al navegar **solo se ve el barco**: los fotogramas de la balsa con Luffy encima están vacíos.
 - Las espaldas de las Gears van a la misma escala que la base y enteras, como en la lámina (vapor,
   brazo gigante, puños de Haki, nubes de Nika). Como son más anchas que los 64x64 de la GBA, el

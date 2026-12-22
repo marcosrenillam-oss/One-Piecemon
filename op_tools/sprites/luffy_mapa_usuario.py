@@ -31,7 +31,7 @@ PALS = os.path.join(RAIZ, "graphics/object_events/palettes/onepiece")
 FLD = os.path.join(RAIZ, "graphics/field_effects/pics/onepiece")
 TRANSP = (115, 197, 164)
 BLANCOS = [(254, 254, 254), (249, 249, 249), (244, 244, 244), (238, 238, 238)]
-ALTO_LUFFY = 29            # altura de Luffy (forma base) en el mapa
+ALTO_LUFFY = 21            # altura de Luffy (forma base) en el mapa: la de Brendan en Esmeralda
 BASE_BALSA = 14            # navegando: la base de la balsa queda a estos píxeles del borde de abajo
 BASE_MUELLE = 1            # amarrada en el muelle
 
@@ -74,11 +74,11 @@ def luffy():
         por_dir = [abajo, arriba, izquierda, derecha]
         quietos = [d[q] for d in por_dir]
         pasos = [x for d in por_dir for x in (d[p1], d[p2])]
-        andar = [L.colocar(f, 32, 32) for f in quietos + pasos]
+        andar = [L.colocar(f, 32, 32, abajo=1) for f in quietos + pasos]   # pies a 1 px del borde, como Brendan
         # navegando solo se ve el barco (petición del usuario): Luffy no se dibuja encima;
         # de cuerpo entero solo al subir y al bajar de la balsa
         dentro = [Image.new("RGBA", (32, 32), (0, 0, 0, 0)) for _ in quietos]
-        balsa = dentro + [L.colocar(f, 32, 32) for f in quietos]
+        balsa = dentro + [L.colocar(f, 32, 32, abajo=1) for f in quietos]
         pal = L.paleta_comun(andar + balsa)
         L.guardar(np.vstack([L.indexar(f, pal) for f in andar]), TRANSP, pal, os.path.join(PICS, "luffy_%s.png" % forma))
         L.guardar(np.vstack([L.indexar(f, pal) for f in balsa]), TRANSP, pal, os.path.join(PICS, "luffy_%s_balsa.png" % forma))
@@ -109,7 +109,8 @@ def balsa():
 
 
 def main():
-    hechas = luffy()
+    # LUFFY en el mapa ya no sale de aquí: es un muñeco de Esmeralda (op_tools/sprites/luffy_monigote.py)
+    hechas = luffy() if "--luffy-antiguo" in sys.argv else {}
     peq = balsa()
     print("Luffy en el mapa:", ", ".join(hechas), "| balsa: 12 fotogramas 64x64")
     if "--preview" in sys.argv:

@@ -25,9 +25,9 @@ def turno(slot):
     if slot in (2, 3): l.append('press DOWN')
     l.append('wait 10'); shot()                                    # menú de técnicas
     l.append('press A')
-    for w in (24, 24, 24, 24, 24, 24, 30, 30, 40, 60, 80):         # mensaje "usó...", animación e impacto
+    for w in ((6,) * 40 if os.environ.get('DENSO') else (24, 24, 24, 24, 24, 24, 30, 30, 40, 60, 80)):         # mensaje "usó...", animación e impacto
         l.append('wait %d' % w); shot()
-    l.append('wait 520')                                           # Salpicadura del rival y vuelta al menú
+    l.append('wait %d' % (520 - (240 - 352) if os.environ.get('DENSO') else 520))                                           # Salpicadura del rival y vuelta al menú
 
 
 def sincronizar(veces=16):

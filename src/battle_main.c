@@ -1,4 +1,3 @@
-#include "op_alas_espalda.h"
 #include "global.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -296,6 +295,7 @@ const struct OamData gOamData_BattleSpritePlayerSide =
 static const s8 sCenterToCornerVecXs[8] ={-32, -16, -16, -32, -32};
 
 #include "data/types_info.h"
+#include "op_alas_espalda.h"
 
 // [TRAINER_CLASS_XYZ] = { _("name"), <money=5>, <ball=BALL_POKE> }
 const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =

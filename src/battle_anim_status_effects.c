@@ -10,6 +10,10 @@
 #include "util.h"
 #include "constants/battle_anim.h"
 #include "constants/rgb.h"
+#include "sound.h"
+#include "constants/songs.h"
+#include "op_alas_espalda.h"
+void AnimTask_BlendColorCycle(u8 taskId);
 
 extern const struct BattleAnimation gBattleAnimTable[ANIM_TAG_COUNT];
 extern const struct OamData gOamData_AffineOff_ObjNormal_8x8;
@@ -571,6 +575,25 @@ void AnimTask_StatsChange(u8 taskId)
         return;
     }
 
+    if (OP_AlasEsGear(gBattleAnimAttacker))
+    {
+        // ONE PIECE: las Gears de LUFFY brillan enteras (con sus lados) del color de la característica
+        static const u16 sColorStat[] = {
+            [STAT_ANIM_PAL_ATK] = RGB(31, 6, 4),     [STAT_ANIM_PAL_DEF] = RGB(6, 12, 31),
+            [STAT_ANIM_PAL_SPEED] = RGB(6, 28, 31),  [STAT_ANIM_PAL_SPATK] = RGB(31, 8, 28),
+            [STAT_ANIM_PAL_SPDEF] = RGB(31, 28, 6),  [STAT_ANIM_PAL_ACC] = RGB(31, 31, 31),
+            [STAT_ANIM_PAL_EVASION] = RGB(31, 31, 31), [STAT_ANIM_PAL_MULTIPLE] = RGB(31, 26, 8),
+        };
+        gBattleAnimArgs[0] = F_PAL_ATTACKER;
+        gBattleAnimArgs[1] = 2;
+        gBattleAnimArgs[2] = sharply ? 6 : 4;
+        gBattleAnimArgs[3] = 0;
+        gBattleAnimArgs[4] = goesDown ? 8 : 12;
+        gBattleAnimArgs[5] = goesDown ? RGB(6, 6, 12) : sColorStat[animStatId];
+        PlaySE12WithPanning(goesDown ? SE_M_STAT_DECREASE : SE_M_STAT_INCREASE, BattleAnimAdjustPanning(SOUND_PAN_ATTACKER));
+        AnimTask_BlendColorCycle(taskId);
+        return;
+    }
     gBattleAnimArgs[0] = goesDown;
     gBattleAnimArgs[1] = animStatId;
     gBattleAnimArgs[2] = FALSE; // Whether it's the target, rather than attacker

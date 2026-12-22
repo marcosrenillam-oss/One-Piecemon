@@ -8300,7 +8300,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .validApprenticeMove = TRUE,
     },
 
-    // ONE PIECE: técnica de LUFFY (Nv. 55)
+    // ONE PIECE: técnica de LUFFY (Nv. 50)
     [MOVE_ARM_THRUST] =
     {
         .name = COMPOUND_STRING("Jet Gatling"),
@@ -9609,32 +9609,25 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     // ONE PIECE: técnica de LUFFY (Nv. 80)
     [MOVE_BULK_UP] =
     {
-        .name = COMPOUND_STRING("Boundman"),
+        .name = COMPOUND_STRING("Elephant Gun"),
         .description = COMPOUND_STRING(
-            "Músculos de goma con Haki:\n"
-            "sube Ataque, Defensa y Vel."),
-        .effect = EFFECT_STAT_CHANGE,
-        .power = 0,
-        .type = TYPE_FAIRY,
-        .accuracy = 0,
+            "Un puño gigante cubierto\n"
+            "de Haki negro."),
+        .effect = EFFECT_HIT,
+        .power = 130,
+        .type = TYPE_FIGHTING,
+        .accuracy = 85,
         .pp = 5,
-        .target = TARGET_USER,
+        .target = TARGET_SELECTED,
         .priority = 0,
-        .category = DAMAGE_CATEGORY_STATUS,
-        .snatchAffected = TRUE,
-        .ignoresProtect = TRUE,
-        .mirrorMoveBanned = TRUE,
-        .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = STAT_CHANGE_EFFECT_PLUS,
-            .attack = 1,
-            .defense = 1,
-            .speed = 1,
-        }),
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .punchingMove = TRUE,
         .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
         .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_OP_Boundman,
+        .battleAnimScript = gBattleAnimMove_OP_ElephantGun,
     },
 
 
@@ -10166,7 +10159,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_WakeUpSlap,
     },
 
-    // ONE PIECE: técnica de LUFFY (Nv. 70)
+    // ONE PIECE: técnica de LUFFY (Nv. 65)
     [MOVE_HAMMER_ARM] =
     {
         .name = COMPOUND_STRING("Gigant Pistol"),
@@ -11684,7 +11677,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_NastyPlot,
     },
 
-    // ONE PIECE: técnica de LUFFY (Nv. 50)
+    // ONE PIECE: técnica de LUFFY (Nv. 45)
     [MOVE_BULLET_PUNCH] =
     {
         .name = COMPOUND_STRING("Jet Pistol"),
@@ -13179,31 +13172,24 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     // ONE PIECE: técnica de LUFFY (Nv. 90)
     [MOVE_AUTOTOMIZE] =
     {
-        .name = COMPOUND_STRING("Snake Man"),
+        .name = COMPOUND_STRING("Leo Bazooka"),
         .description = COMPOUND_STRING(
-            "Puños que serpentean: sube\n"
-            "mucho la Vel. y la precisión."),
-        .effect = EFFECT_STAT_CHANGE,
-        .power = 0,
-        .type = TYPE_FAIRY,
-        .accuracy = 0,
+            "Las dos palmas con Haki,\n"
+            "como la zarpa de un león."),
+        .effect = EFFECT_HIT,
+        .power = 140,
+        .type = TYPE_FIGHTING,
+        .accuracy = 90,
         .pp = 5,
-        .target = TARGET_USER,
+        .target = TARGET_SELECTED,
         .priority = 0,
-        .category = DAMAGE_CATEGORY_STATUS,
-        .snatchAffected = TRUE,
-        .ignoresProtect = TRUE,
-        .mirrorMoveBanned = TRUE,
-        .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = STAT_CHANGE_EFFECT_PLUS,
-            .speed = 2,
-            .accuracy = 1,
-        }),
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
         .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
         .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_OP_SnakeMan,
+        .battleAnimScript = gBattleAnimMove_OP_LeoBazooka,
     },
 
 
@@ -13419,7 +13405,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_QuiverDance,
     },
 
-    // ONE PIECE: técnica de LUFFY (Nv. 75)
+    // ONE PIECE: técnica de LUFFY (Nv. 70)
     [MOVE_HEAVY_SLAM] =
     {
         .name = COMPOUND_STRING("Gigant Stamp"),
@@ -13546,33 +13532,31 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_FlameCharge,
     },
 
-    // ONE PIECE: técnica de LUFFY (Nv. 65)
+    // ONE PIECE: técnica de LUFFY (Nv. 75)
     [MOVE_COIL] =
     {
-        .name = COMPOUND_STRING("Gear Third"),
+        .name = COMPOUND_STRING("Gigant Axe"),
         .description = COMPOUND_STRING(
-            "Hincha los huesos de aire:\n"
-            "sube mucho el Ataque."),
-        .effect = EFFECT_STAT_CHANGE,
-        .power = 0,
+            "Hachazo descendente con una\n"
+            "pierna gigante."),
+        .effect = EFFECT_HIT,
+        .power = 125,
         .type = TYPE_FAIRY,
-        .accuracy = 0,
-        .pp = 5,
-        .target = TARGET_USER,
+        .accuracy = 85,
+        .pp = 10,
+        .target = TARGET_SELECTED,
         .priority = 0,
-        .category = DAMAGE_CATEGORY_STATUS,
-        .snatchAffected = TRUE,
-        .ignoresProtect = TRUE,
-        .mirrorMoveBanned = TRUE,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
         .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = STAT_CHANGE_EFFECT_PLUS,
-            .attack = 2,
+            .moveEffect = MOVE_EFFECT_FLINCH,
+            .chance = 20,
         }),
         .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
         .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_OP_GearThird,
+        .battleAnimScript = gBattleAnimMove_OP_GigantAxe,
     },
 
 
@@ -14048,34 +14032,27 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_SkyDrop,
     },
 
-    // ONE PIECE: técnica de LUFFY (Nv. 45)
+    // ONE PIECE: técnica de LUFFY (Nv. 55)
     [MOVE_SHIFT_GEAR] =
     {
-        .name = COMPOUND_STRING("Gear Second"),
+        .name = COMPOUND_STRING("Jet Bazooka"),
         .description = COMPOUND_STRING(
-            "Bombea la sangre: sube el\n"
-            "Ataque y mucho la Velocidad."),
-        .effect = EFFECT_STAT_CHANGE,
-        .power = 0,
-        .type = TYPE_FAIRY,
-        .accuracy = 0,
+            "Las dos palmas a la\n"
+            "velocidad del Gear Second."),
+        .effect = EFFECT_HIT,
+        .power = 95,
+        .type = TYPE_FIGHTING,
+        .accuracy = 95,
         .pp = 10,
-        .target = TARGET_USER,
+        .target = TARGET_SELECTED,
         .priority = 0,
-        .category = DAMAGE_CATEGORY_STATUS,
-        .snatchAffected = TRUE,
-        .ignoresProtect = TRUE,
-        .mirrorMoveBanned = TRUE,
-        .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = STAT_CHANGE_EFFECT_PLUS,
-            .attack = 1,
-            .speed = 2,
-        }),
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
         .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
         .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_OP_GearSecond,
+        .battleAnimScript = gBattleAnimMove_OP_JetBazooka,
     },
 
 
@@ -19197,34 +19174,25 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     // ONE PIECE: técnica de LUFFY (Nv. 100)
     [MOVE_CLANGOROUS_SOUL] =
     {
-        .name = COMPOUND_STRING("Gear Fifth"),
+        .name = COMPOUND_STRING("Bajrang Gun"),
         .description = COMPOUND_STRING(
-            "Despierta al dios Nika: gasta\n"
-            "PS y sube todas las stats."),
-        .effect = EFFECT_CLANGOROUS_SOUL,
-        .power = 0,
-        .type = TYPE_FAIRY,
-        .accuracy = 0,
-        .pp = 5,
-        .target = TARGET_USER,
+            "El golpe final: un puño\n"
+            "colosal envuelto en rayos."),
+        .effect = EFFECT_HIT,
+        .power = 150,
+        .type = TYPE_FIGHTING,
+        .accuracy = 90,
+        .pp = 1,
+        .target = TARGET_SELECTED,
         .priority = 0,
-        .category = DAMAGE_CATEGORY_STATUS,
-        .snatchAffected = TRUE,
-        .ignoresProtect = TRUE,
-        .mirrorMoveBanned = TRUE,
-        .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = STAT_CHANGE_EFFECT_PLUS,
-            .attack = 1,
-            .defense = 1,
-            .spAtk = 1,
-            .spDef = 1,
-            .speed = 1,
-        }),
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .punchingMove = TRUE,
         .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
         .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_OP_GearFifth,
+        .battleAnimScript = gBattleAnimMove_OP_BajrangGun,
     },
 
 

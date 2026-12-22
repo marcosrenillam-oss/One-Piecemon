@@ -12,18 +12,18 @@ static const struct LevelUpMove sOP_LuffyLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 30, MOVE_AXE_KICK),              // Goma-Goma no Hammer
     LEVEL_UP_MOVE( 35, MOVE_JET_PUNCH),             // Goma-Goma no Rocket
     LEVEL_UP_MOVE( 40, MOVE_HEADBUTT),              // Goma-Goma no Bell
-    LEVEL_UP_MOVE( 45, MOVE_SHIFT_GEAR),            // Gear Second
-    LEVEL_UP_MOVE( 50, MOVE_BULLET_PUNCH),          // Goma-Goma no Jet Pistol
-    LEVEL_UP_MOVE( 55, MOVE_ARM_THRUST),            // Goma-Goma no Jet Gatling
+    LEVEL_UP_MOVE( 45, MOVE_BULLET_PUNCH),          // Goma-Goma no Jet Pistol
+    LEVEL_UP_MOVE( 50, MOVE_ARM_THRUST),            // Goma-Goma no Jet Gatling
+    LEVEL_UP_MOVE( 55, MOVE_SHIFT_GEAR),            // Goma-Goma no Jet Bazooka
     LEVEL_UP_MOVE( 60, MOVE_METEOR_MASH),           // Goma-Goma no Jet Cannon
-    LEVEL_UP_MOVE( 65, MOVE_COIL),                  // Gear Third
-    LEVEL_UP_MOVE( 70, MOVE_HAMMER_ARM),            // Goma-Goma no Gigant Pistol
-    LEVEL_UP_MOVE( 75, MOVE_HEAVY_SLAM),            // Goma-Goma no Gigant Stamp
-    LEVEL_UP_MOVE( 80, MOVE_BULK_UP),               // Gear Fourth: Boundman
+    LEVEL_UP_MOVE( 65, MOVE_HAMMER_ARM),            // Goma-Goma no Gigant Pistol
+    LEVEL_UP_MOVE( 70, MOVE_HEAVY_SLAM),            // Goma-Goma no Gigant Stamp
+    LEVEL_UP_MOVE( 75, MOVE_COIL),                  // Goma-Goma no Gigant Axe
+    LEVEL_UP_MOVE( 80, MOVE_BULK_UP),               // Goma-Goma no Elephant Gun
     LEVEL_UP_MOVE( 85, MOVE_GIGATON_HAMMER),        // Goma-Goma no King Kong Gun
-    LEVEL_UP_MOVE( 90, MOVE_AUTOTOMIZE),            // Gear Fourth: Snake Man
+    LEVEL_UP_MOVE( 90, MOVE_AUTOTOMIZE),            // Goma-Goma no Leo Bazooka
     LEVEL_UP_MOVE( 95, MOVE_DRAIN_PUNCH),           // Goma-Goma no Dawn Rocket
-    LEVEL_UP_MOVE(100, MOVE_CLANGOROUS_SOUL),       // Gear Fifth
+    LEVEL_UP_MOVE(100, MOVE_CLANGOROUS_SOUL),       // Goma-Goma no Bajrang Gun
     LEVEL_UP_END
 };
 

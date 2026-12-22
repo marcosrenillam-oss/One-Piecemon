@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Las 21 técnicas de LUFFY (lámina "Formas de Luffy en combate" del usuario: progresión
-de movimientos Nv. 1 - 100).
+"""Las 21 técnicas de LUFFY: una cada 5 niveles del 1 al 100, todas de ataque (láminas del
+usuario). Las Gears no son técnicas: son las evoluciones de LUFFY (Nv. 45, 65, 75 y 85, como en la lámina del mapa).
 
 Escribe:
   - las entradas de src/data/moves_info.h de los huecos que se reutilizan (TECNICAS),
@@ -41,31 +41,33 @@ TECNICAS = [
      "OP_RocketGoma", "Se lanza como un cohete.\nSuele dar en un punto débil."),
     (40, "HEADBUTT", "Goma Bell", "Goma-Goma no Bell", "usó", FRUTA, F, 85, 100, 15, 0, {"confuse": 20},
      "OP_CampanaGoma", "Cabezazo como el badajo de\nuna campana. Puede confundir."),
-    (45, "SHIFT_GEAR", "Gear Second", "Gear Second", "activó", FRUTA, E, 0, 0, 10, 0, {"stats": {"attack": 1, "speed": 2}},
-     "OP_GearSecond", "Bombea la sangre: sube el\nAtaque y mucho la Velocidad."),
-    (50, "BULLET_PUNCH", "Jet Pistol", "Goma-Goma no Jet Pistol", "usó", LUCHA, F, 75, 100, 15, 1, {},
+    # Las Gears son evoluciones (Nv. 45, 65, 75 y 85), no técnicas
+    (45, "BULLET_PUNCH", "Jet Pistol", "Goma-Goma no Jet Pistol", "usó", LUCHA, F, 75, 100, 15, 1, {},
      "OP_JetPistol", "Pistol a la velocidad del\nGear Second. Golpea primero."),
-    (55, "ARM_THRUST", "Jet Gatling", "Goma-Goma no Jet Gatling", "usó", LUCHA, F, 25, 100, 10, 0, {"multi": True},
+    (50, "ARM_THRUST", "Jet Gatling", "Goma-Goma no Jet Gatling", "usó", LUCHA, F, 25, 100, 10, 0, {"multi": True},
      "OP_JetGatling", "Ráfaga de puños ardiendo:\ngolpea de 2 a 5 veces."),
+    (55, "SHIFT_GEAR", "Jet Bazooka", "Goma-Goma no Jet Bazooka", "usó", LUCHA, F, 95, 95, 10, 0, {},
+     "OP_JetBazooka", "Las dos palmas a la\nvelocidad del Gear Second."),
     (60, "METEOR_MASH", "Jet Cannon", "Goma-Goma no Jet Cannon", "usó", LUCHA, F, 100, 90, 10, 0, {},
      "OP_JetCannon", "Golpe masivo con la máxima\npresión de la sangre."),
-    (65, "COIL", "Gear Third", "Gear Third", "activó", FRUTA, E, 0, 0, 5, 0, {"stats": {"attack": 2}},
-     "OP_GearThird", "Hincha los huesos de aire:\nsube mucho el Ataque."),
-    (70, "HAMMER_ARM", "Gigant Pistol", "Goma-Goma no Gigant Pistol", "usó", LUCHA, F, 120, 85, 10, 0, {},
+
+    (65, "HAMMER_ARM", "Gigant Pistol", "Goma-Goma no Gigant Pistol", "usó", LUCHA, F, 120, 85, 10, 0, {},
      "OP_GigantPistol", "Un puño gigante que lo\naplasta todo."),
-    (75, "HEAVY_SLAM", "Gigant Stamp", "Goma-Goma no Gigant Stamp", "usó", FRUTA, F, 120, 85, 10, 0, {"flinch": 20},
+    (70, "HEAVY_SLAM", "Gigant Stamp", "Goma-Goma no Gigant Stamp", "usó", FRUTA, F, 120, 85, 10, 0, {"flinch": 20},
      "OP_GigantStamp", "Pisotón de un pie gigante.\nPuede amedrentar."),
-    (80, "BULK_UP", "Boundman", "Gear Fourth: Boundman", "activó", FRUTA, E, 0, 0, 5, 0,
-     {"stats": {"attack": 1, "defense": 1, "speed": 1}},
-     "OP_Boundman", "Músculos de goma con Haki:\nsube Ataque, Defensa y Vel."),
+    (75, "COIL", "Gigant Axe", "Goma-Goma no Gigant Axe", "usó", FRUTA, F, 125, 85, 10, 0, {"flinch": 20},
+     "OP_GigantAxe", "Hachazo descendente con una\npierna gigante."),
+    (80, "BULK_UP", "Elephant Gun", "Goma-Goma no Elephant Gun", "usó", LUCHA, F, 130, 85, 5, 0, {},
+     "OP_ElephantGun", "Un puño gigante cubierto\nde Haki negro."),
     (85, "GIGATON_HAMMER", "King Kong Gun", "Goma-Goma no King Kong Gun", "usó", LUCHA, F, 140, 90, 5, 0, {},
      "OP_KingKongGun", "Un puño de Haki del tamaño\nde una isla."),
-    (90, "AUTOTOMIZE", "Snake Man", "Gear Fourth: Snake Man", "activó", FRUTA, E, 0, 0, 5, 0, {"stats": {"speed": 2, "accuracy": 1}},
-     "OP_SnakeMan", "Puños que serpentean: sube\nmucho la Vel. y la precisión."),
+    (90, "AUTOTOMIZE", "Leo Bazooka", "Goma-Goma no Leo Bazooka", "usó", LUCHA, F, 140, 90, 5, 0, {},
+     "OP_LeoBazooka", "Las dos palmas con Haki,\ncomo la zarpa de un león."),
+
     (95, "DRAIN_PUNCH", "Dawn Rocket", "Goma-Goma no Dawn Rocket", "usó", FRUTA, F, 130, 90, 5, 0, {"crit": 1},
      "OP_DawnRocket", "Se lanza envuelto en fuego\ncontra el rival."),
-    (100, "CLANGOROUS_SOUL", "Gear Fifth", "Gear Fifth", "activó", FRUTA, E, 0, 0, 5, 0, {"soul": True},
-     "OP_GearFifth", "Despierta al dios Nika: gasta\nPS y sube todas las stats."),
+    (100, "CLANGOROUS_SOUL", "Bajrang Gun", "Goma-Goma no Bajrang Gun", "usó", LUCHA, F, 150, 90, 1, 0, {},
+     "OP_BajrangGun", "El golpe final: un puño\ncolosal envuelto en rayos."),
 ]
 
 

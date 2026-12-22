@@ -52,6 +52,7 @@ static void SpriteCB_OPLado(struct Sprite *sprite)
 #define sPos     data[1]
 #define sLado    data[2]
 #define sEspecie data[3]
+#define sMatriz  data[4]
 #define MARCA    0x4C41  // "LA"
 
 static EWRAM_DATA u8 sSpriteLado[2][2];   // [posición del jugador][izquierda, derecha]
@@ -87,17 +88,50 @@ static u8 CrearLado(u32 pos, u32 lado)
     gSprites[id].sPos = pos;
     gSprites[id].sLado = lado;
     gSprites[id].sEspecie = SPECIES_NONE;
+    gSprites[id].sMatriz = 0xFF;
+    gSprites[id].affineAnimBeginning = FALSE;
+    gSprites[id].affineAnimPaused = TRUE;   // su matriz la pone OP_AlasEspaldaActualizar
     gSprites[id].invisible = TRUE;
     return id;
 }
 
-static bool32 SinEscalar(struct Sprite *s)
+// Copia al lado la escala o el giro del luchador (cuando se hincha al activar una Gear,
+// encoge, etc.) con una matriz propia, para que el lado crezca con él y no se vea el recorte.
+static void SeguirAfin(struct Sprite *s, struct Sprite *luch, s32 tx, s16 *dx, s16 *dy)
 {
     struct OamMatrix *m;
-    if (s->oam.affineMode == ST_OAM_AFFINE_OFF || s->oam.affineMode == ST_OAM_AFFINE_ERASE)
-        return TRUE;
-    m = &gOamMatrices[s->oam.matrixNum];
-    return m->a == 0x100 && m->d == 0x100 && m->b == 0 && m->c == 0;
+    s32 det;
+    u8 modo = luch->oam.affineMode;
+
+    if (modo == ST_OAM_AFFINE_ERASE)
+        modo = ST_OAM_AFFINE_OFF;
+    if (modo != ST_OAM_AFFINE_OFF && s->sMatriz == 0xFF)
+    {
+        u8 mat = AllocOamMatrix();
+        if (mat == 0xFF)
+            modo = ST_OAM_AFFINE_OFF;
+        else
+            s->sMatriz = mat;
+    }
+    if (s->oam.affineMode != modo)
+    {
+        s->oam.affineMode = modo;
+        CalcCenterToCornerVec(s, SPRITE_SHAPE(32x64), SPRITE_SIZE(32x64), modo);
+    }
+    *dx = tx;
+    *dy = 0;
+    if (modo == ST_OAM_AFFINE_OFF)
+        return;
+    m = &gOamMatrices[luch->oam.matrixNum];
+    gOamMatrices[s->sMatriz] = *m;
+    s->oam.matrixNum = s->sMatriz;
+    // la matriz pasa de pantalla a dibujo: el centro del lado está en la inversa
+    det = m->a * m->d - m->b * m->c;
+    if (det != 0)
+    {
+        *dx = (m->d * tx * 256) / det;
+        *dy = (-m->c * tx * 256) / det;
+    }
 }
 
 void OP_AlasEspaldaActualizar(void)
@@ -134,7 +168,7 @@ void OP_AlasEspaldaActualizar(void)
                     continue;
             }
             s = &gSprites[sSpriteLado[pos][lado]];
-            if (dibujo == NULL || luch == NULL || luch->invisible || !SinEscalar(luch))
+            if (dibujo == NULL || luch == NULL || luch->invisible)
             {
                 s->invisible = TRUE;
                 continue;
@@ -145,8 +179,12 @@ void OP_AlasEspaldaActualizar(void)
                 s->sEspecie = especie;
             }
             // el luchador es de 64x64 con el centro en (x, y): cada lado, a 48 píxeles
-            s->x = luch->x + luch->x2 + (lado == 0 ? -48 : 48);
-            s->y = luch->y + luch->y2;
+            {
+                s16 dx, dy;
+                SeguirAfin(s, luch, lado == 0 ? -48 : 48, &dx, &dy);
+                s->x = luch->x + luch->x2 + dx;
+                s->y = luch->y + luch->y2 + dy;
+            }
             s->x2 = s->y2 = 0;
             s->oam.paletteNum = luch->oam.paletteNum;
             s->oam.priority = luch->oam.priority;
@@ -156,4 +194,15 @@ void OP_AlasEspaldaActualizar(void)
             s->invisible = FALSE;
         }
     }
+}
+
+// ¿El luchador lleva una Gear con lados? (battle_anim_status_effects.c: la animación de subir
+// o bajar características copia solo el recuadro de 64x64 al fondo y se vería el corte)
+bool32 OP_AlasEsGear(u32 battler)
+{
+    if (battler >= gBattlersCount || gBattlerSpriteIds[battler] >= MAX_SPRITES || !gSprites[gBattlerSpriteIds[battler]].inUse)
+        return FALSE;
+    if (GetBattlerSide(battler) != B_SIDE_PLAYER)
+        return FALSE;
+    return DibujoLados(gSprites[gBattlerSpriteIds[battler]].data[2]) != NULL;
 }

@@ -9,5 +9,8 @@
 #define OP_VITRINA 0
 // Primera ronda de la vitrina: 0 empieza por la forma base; 2 va directo a las Gears.
 #define OP_VITRINA_DESDE 0
+// Con 1 (y OP_VITRINA a 1) no hay combates: LUFFY pasea por el bar con cada forma, andando
+// y corriendo, para ver cómo se mueve en el mapa.
+#define OP_VITRINA_PASEO 0
 
 #endif // GUARD_CONFIG_OP_VITRINA_H

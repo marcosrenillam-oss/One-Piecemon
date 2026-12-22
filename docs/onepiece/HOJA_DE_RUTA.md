@@ -148,19 +148,23 @@ Pendiente: una pantalla propia para las transformaciones (Gears) cuando lleguen.
 
 - Luffy en el mapa con sus 5 formas (base, Gear 2, 3, 4 y 5): la forma que se ve es la más alta del equipo.
 - La balsa para navegar desde el principio; navegando solo se ve el barco.
-- En combate, 5 formas que se alcanzan subiendo de nivel (45 Gear Second, 65 Gear Third,
-  75 Gear Fourth, 85 Gear Fifth). La pantalla de evolución dice "se está transformando" y
-  "ha alcanzado una nueva forma".
-- 21 técnicas con el nivel de la lámina "Formas de Luffy en combate": Pistol, Gatling, Bazooka,
-  Whip, Cannon, Stamp, Hammer, Rocket, Bell, Gear Second, Jet Pistol/Gatling/Cannon,
-  Gear Third, Gigant Pistol/Stamp, Boundman, King Kong Gun, Snake Man, Dawn Rocket y
-  Gear Fifth. Cada una dice "¡LUFFY usó Goma-Goma no...!" o "activó Gear...".
+- Las Gears son **evoluciones permanentes**, como Charmander → Charmeleon → Charizard: Nv. 45
+  Gear Second, 65 Gear Third, 75 Gear Fourth y 85 Gear Fifth (los niveles de la lámina del mapa).
+  La pantalla de evolución dice "se está transformando" y "ha alcanzado una nueva forma".
+- 21 técnicas, una cada 5 niveles del 1 al 100: Pistol, Gatling, Bazooka, Whip, Cannon, Stamp,
+  Hammer, Rocket, Bell, Jet Pistol, Jet Gatling, Jet Bazooka, Jet Cannon, Gigant Pistol,
+  Gigant Stamp, Gigant Axe, Elephant Gun, King Kong Gun, Leo Bazooka, Dawn Rocket y Bajrang Gun.
+  Ninguna es "activar Gear": eso es la evolución.
+- En el mapa, LUFFY es un muñeco de Esmeralda de verdad (del tamaño de los demás, anda y corre con
+  B igual) y cada Gear es ese muñeco con su pelo, puños y vapor. Lámina:
+  [`sprites/luffy_mapa_munecos_v1.png`](sprites/luffy_mapa_munecos_v1.png); vídeo solo de lo nuevo:
+  [`videos/luffy_munecos_y_ataques.mp4`](videos/luffy_munecos_y_ataques.mp4).
 - Vitrina de pruebas (`include/config/op_vitrina.h`, a 0 en el juego): muestra todas las técnicas y la
   transformación. Vídeo: [`videos/luffy_tecnicas_formas.mp4`](videos/luffy_tecnicas_formas.mp4).
 - Espaldas de las Gears enteras como en la lámina (con alas a los lados del recuadro de 64x64).
   Vídeo solo de lo nuevo: [`videos/luffy_gears_espaldas.mp4`](videos/luffy_gears_espaldas.mp4).
-- Por decidir: tamaño de los personajes en el mapa (Luffy 29 px frente a 20 px de los demás);
-  opciones en [`sprites/tamanos_opciones_v1.png`](sprites/tamanos_opciones_v1.png).
+- Tamaño en el mapa decidido: Luffy pequeño como los demás (opción B de
+  [`sprites/tamanos_opciones_v1.png`](sprites/tamanos_opciones_v1.png)).
 - Pendiente: bici y pesca (no se usan todavía) y el resto de la tripulación cuando lleguen los dibujos.
 
 ## Navegación (idea para la Fase 2)
