@@ -11,12 +11,14 @@ sus 9 fotogramas de andar), y encima se pinta a Shanks píxel a píxel:
     lo tapa todo; de lado cae por detrás),
   - camisa blanca abierta, pantalón marrón con fajín y sandalias.
 
-Las 4 formas (lámina: Base, Haki, Haki Avanzado, Emperador) comparten el muñeco y se
-diferencian por el aura de Haki que lo rodea y cambia en cada fotograma:
-  base       sin aura
-  haki       chispas rojas a los lados
-  haki_av    chispas + anillo rojo discontinuo alrededor de la cabeza
-  emperador  chispas + anillo alrededor de todo el cuerpo + vetas rojas en la capa
+Las 4 formas (lámina: Base, Haki, Haki Avanzado, Emperador; ideas de la lámina de
+variantes) cambian la silueta, no solo el aura, para que se note al andar:
+  base       tal cual (es el Shanks de Villa Foosha)
+  haki       el Haki le levanta el pelo en puntas; estelas rojas que suben por los costados
+  haki_av    puntas más altas y pelo brillante, la capa ondea al viento, llamas a los pies
+             y dos estelas por lado
+  emperador  abrigo de Yonkō con hombreras doradas, melena larga, capa hasta el suelo con
+             vetas rojas, llamas a los pies y estelas altas
 
 Escribe en graphics/object_events/pics/onepiece/ shanks_<forma>.png (lienzo de 32x32,
 9 fotogramas en el orden de Esmeralda: 0 abajo, 1 arriba, 2 izquierda, 3-4 andar abajo,
@@ -48,6 +50,7 @@ PALETA = {
 }
 PALETA["haki"] = list(PALETA["base"])
 PALETA["haki_av"] = list(PALETA["base"])
+PALETA["haki_av"][ROJO_CL] = (255, 144, 120)       # el pelo brilla con el Haki
 PALETA["emperador"] = list(PALETA["base"])
 PALETA["emperador"][CAPA_CL] = (120, 24, 40)       # la capa del Emperador tiene vetas rojas
 PALETA["emperador"][CAPA] = (40, 32, 48)
@@ -206,50 +209,214 @@ def cabeza(c, vista, arriba):
 
 
 def shanks_16():
-    """Los 9 fotogramas de 16x32 de Shanks base."""
-    out = []
+    """Los 9 fotogramas de 16x32 de Shanks base, con sus filas clave (vista, arriba, ini, fin)."""
+    out, meta = [], []
     for f, s in enumerate(steven()):
         vista = VISTA[f]
         c, ini, fin = cuerpo(s, vista)
         c = capa(c, vista, ini, fin)
-        c = cabeza(c, vista, min(y for y in range(32) if s[y].any()))
+        arriba = min(y for y in range(32) if s[y].any())
+        c = cabeza(c, vista, arriba)
         out.append(c)
-    return out
+        meta.append((vista, arriba, ini, fin))
+    return out, meta
 
 
-def aura(c, forma, f):
-    """El Haki en el lienzo de 32x32 (cambia con el fotograma)."""
+PELO = (ROJO_OSC, ROJO, ROJO_CL)
+
+
+def pon(c, y, x, v, solo_vacio=True):
+    if 0 <= y < 32 and 0 <= x < 32 and (not solo_vacio or c[y, x] == T):
+        c[y, x] = v
+
+
+def contorno_pelo(c, y0, y1):
+    """El pelo que toca el vacío lleva el rojo oscuro de contorno."""
+    m = c.copy()
+    for y in range(max(0, y0), min(32, y1)):
+        for x in range(32):
+            if m[y, x] in (ROJO, ROJO_CL):
+                for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                    yy, xx = y + dy, x + dx
+                    if not (0 <= yy < 32 and 0 <= xx < 32) or m[yy, xx] == T:
+                        c[y, x] = ROJO_OSC
+                        break
+
+
+def puntas(c, vista, arriba, f, alturas, inclina=0):
+    """El Haki levanta el pelo: mechones de punta que se mueven al andar."""
+    filas = c[arriba:arriba + 4]
+    xs = [x for x in range(32) if any(v in PELO for v in filas[:, x])]
+    hx0, hx1 = min(xs), max(xs)
+    ytop = {x: min(y for y in range(arriba, arriba + 6) if c[y, x] in PELO) for x in xs}
+    if vista == "lado":
+        centros = list(range(hx0 + 4, hx1 + 1, 3))
+        inclina += 2                                   # de lado, el pelo se va hacia atrás
+    else:
+        centros = list(range(hx0 + 2, hx1 - 1, 3))
+    vaiven = (0, 1, 0, -1)[f % 4] if f >= 3 else 0
+    for n, xc in enumerate(centros):
+        h = alturas[n % len(alturas)]
+        base = ytop.get(xc, arriba)
+        for k in range(0, h + 1):
+            y = base - k
+            ancho = 1 if k < h - 1 else 0
+            x = xc + int(round((inclina + vaiven) * k / max(h, 1)))
+            for dx in range(-ancho, ancho + 1):
+                col = ROJO_CL if dx == 0 and 0 < k < h - 1 else ROJO
+                pon(c, y, x + dx, col)
+                for yy in range(y + 1, ytop.get(x + dx, base) + 1):   # sin huecos hasta la cabeza
+                    pon(c, yy, x + dx, ROJO)
+    contorno_pelo(c, arriba - 8, arriba + 5)
+
+
+def melena(c, vista, arriba):
+    """Emperador: melena larga que cae sobre los hombros y la espalda."""
+    filas = c[arriba:arriba + 10]
+    xs = [x for x in range(32) if any(v in PELO for v in filas[:, x])]
+    hx0, hx1 = min(xs), max(xs)
+    y0 = arriba + 10
+    if vista == "frente":
+        return
+        for lado in (0, 1):
+            for k in range(6):
+                y = y0 + k
+                cols = (hx0, hx0 + 1, hx0 + 2) if lado == 0 else (hx1 - 2, hx1 - 1, hx1)
+                if k >= 4:
+                    cols = cols[:2] if lado == 0 else cols[1:]
+                for x in cols:
+                    c[y, x] = ROJO_OSC if x in (hx0, hx1) or k == 5 else ROJO
+    elif vista == "espalda":
+        for k in range(8):
+            y = y0 + k
+            m = k // 3
+            for x in range(hx0 + 1 + m, hx1 - m):
+                borde_ = x in (hx0 + 1 + m, hx1 - m - 1) or k == 7
+                c[y, x] = ROJO_OSC if borde_ or (x - hx0) % 3 == 0 and k > 1 else ROJO
+            if k == 7:
+                for x in range(hx0 + 1 + m, hx1 - m, 2):
+                    pon(c, y + 1, x, ROJO_OSC)
+    else:
+        for k in range(7):
+            y = y0 + k
+            for x in range(hx1 - 5 + k // 3, hx1 + 1):
+                c[y, x] = ROJO_OSC if x in (hx1 - 5 + k // 3, hx1) or k == 6 else ROJO
+    contorno_pelo(c, y0, y0 + 9)
+
+
+def hombreras(c, vista, ini):
+    """Emperador: el abrigo de Yonkō con hombreras doradas y flecos sobre los hombros."""
+    G, g = SANDALIA, PIEL_OSC
+    cod = {"N": NEGRO, "G": G, "g": g}
+    if vista in ("frente", "espalda"):
+        izq = ["NGGGG", "NGgGg", ".g.g."]
+        for k, fila in enumerate(izq):
+            for d, ch in enumerate(fila):
+                if ch != ".":
+                    c[ini + k, 7 + d] = cod[ch]
+            for d, ch in enumerate(fila[::-1]):
+                if ch != ".":
+                    c[ini + k, 20 + d] = cod[ch]
+    else:
+        for k, fila in enumerate(["GGGGN", "gGgGN", "g.g.."]):
+            for d, ch in enumerate(fila):
+                if ch != ".":
+                    c[ini + k, 15 + d] = cod[ch]
+
+
+def capa_viento(c, vista, ini, fin, f, largo):
+    """La capa ondea (Haki Avanzado) o cae larga hasta el suelo (Emperador)."""
+    capa_ = (CAPA, CAPA_CL, NEGRO)
+    for y in range(ini + 3, fin + 1):
+        fila = [x for x in range(32) if c[y, x] in capa_]
+        if not fila:
+            continue
+        if vista == "lado":
+            x1 = max(fila)
+            extra = (1 + (y + f) % 4 + (y - ini) // 3) if not largo else 1 + (y - ini) // 4
+            for d in range(1, extra + 1):
+                pon(c, y, x1 + d, NEGRO if d == extra else CAPA)
+                if d < extra:
+                    c[y, x1 + d - 1] = CAPA if c[y, x1 + d - 1] == NEGRO else c[y, x1 + d - 1]
+        else:
+            x0, x1 = min(fila), max(fila)
+            if largo:
+                extra = (y - ini) // 6
+            else:
+                extra = (0, 1, 2, 1)[(y + f) % 4] if y > ini + 4 else 0
+            for lado, xb in ((-1, x0), (1, x1)):
+                for d in range(1, extra + 1):
+                    pon(c, y, xb + lado * d, NEGRO)
+                    if c[y, xb + lado * (d - 1)] == NEGRO:
+                        c[y, xb + lado * (d - 1)] = CAPA
+    if largo:                                         # el bajo de la capa llega al suelo
+        for y in (fin - 1, fin):
+            for x in range(32):
+                if c[y - 1, x] in (CAPA, CAPA_CL) and c[y, x] == T:
+                    c[y, x] = NEGRO
+
+
+LLAMA = ["..l..", ".lr..", ".rlr.", "rrRr.", "rRRrr", ".RRr."]
+
+
+def llama(c, x, ybase, alto, espejo=False):
+    """Lengua de fuego de Haki (como en la fila «Haki del Rey» de la lámina)."""
+    filas = LLAMA[-alto:] if alto <= len(LLAMA) else LLAMA
+    for k, fila in enumerate(filas[::-1]):
+        if espejo:
+            fila = fila[::-1]
+        for d, ch in enumerate(fila):
+            if ch != ".":
+                pon(c, ybase - k, x + d - 2, {"l": ROJO_CL, "r": ROJO, "R": ROJO_OSC}[ch])
+
+
+def estela(c, x, ybase, alto, f, lado):
+    """Estela de Haki que sube ondulando por el costado (fila «Haki del Rey» de la lámina)."""
+    onda = (0, 1, 1, 0, -1, -1)
+    for k in range(alto):
+        xx = x + lado * onda[(k + f) % 6]
+        col = ROJO_OSC if k < alto // 3 else (ROJO if k < alto - 2 else ROJO_CL)
+        pon(c, ybase - k, xx, col)
+        if alto // 4 <= k < alto - 3:
+            pon(c, ybase - k, xx - lado, ROJO if col != ROJO_OSC else ROJO_OSC)
+
+
+def aura(c, forma, f, meta):
+    """Lo que distingue cada forma en el mapa (cambia con el fotograma)."""
+    vista, arriba, ini, fin = meta
     if forma == "base":
         return c
-    rng = np.random.default_rng(f * 7 + len(forma))
-    fig = c != T
-    ys, xs = np.nonzero(fig)
-    y0, y1, x0, x1 = ys.min(), ys.max(), xs.min(), xs.max()
-    # chispas: rayitos rojos en zigzag a los lados
-    for lado in (-1, 1):
-        bx = (x0 - 3) if lado < 0 else (x1 + 3)
-        by = int(rng.integers(y0 + 2, y0 + 10))
-        for k in range(5):
-            x = bx + (k % 2) * lado
-            y = by + k
-            if 0 <= x < 32 and 0 <= y < 32 and c[y, x] == T:
-                c[y, x] = ROJO if k % 2 else ROJO_CL
-    if forma in ("haki_av", "emperador"):
-        # anillo discontinuo: alrededor de la cabeza (Haki Avanzado) o de todo el cuerpo (Emperador)
-        alto = (y1 - y0) if forma == "emperador" else 13
-        cy, cx = y0 + alto / 2, (x0 + x1) / 2
-        ry, rx = alto / 2 + 2, (x1 - x0) / 2 + 3
-        for t in range(0, 360, 6):
-            if (t // 18 + f) % 2:
-                continue
-            ang = np.radians(t)
-            y, x = int(round(cy + ry * np.sin(ang))), int(round(cx + rx * np.cos(ang)))
-            if 0 <= x < 32 and 0 <= y < 32 and c[y, x] == T:
-                c[y, x] = ROJO
-    if forma == "emperador":
-        for (y, x) in zip(ys, xs):            # vetas rojas en la capa
-            if c[y, x] == CAPA and (y + x + f) % 5 == 0:
+    if forma == "haki":
+        puntas(c, vista, arriba, f, (2, 3, 2, 3, 2))
+    elif forma == "haki_av":
+        capa_viento(c, vista, ini, fin, f, largo=False)
+        puntas(c, vista, arriba, f, (3, 5, 4, 5, 3))
+    else:
+        capa_viento(c, vista, ini, fin, f, largo=True)
+        melena(c, vista, arriba)
+        puntas(c, vista, arriba, f, (2, 3, 2, 3, 2))
+        hombreras(c, vista, ini)
+        for (y, x) in zip(*np.nonzero(c == CAPA)):      # vetas rojas en la capa
+            if (y + x + f) % 5 == 0:
                 c[y, x] = CAPA_CL
+    ys, xs = np.nonzero(c != T)
+    x0, x1 = xs.min(), xs.max()
+    sube = f % 2
+    if forma == "haki":
+        estela(c, x0 - 2, fin - 2, 11 + sube, f, -1)
+        estela(c, x1 + 2, fin - 2, 12 - sube, f + 3, 1)
+    elif forma == "haki_av":
+        llama(c, x0 - 2, fin, 4 + sube)
+        llama(c, x1 + 2, fin, 5 - sube, espejo=True)
+        estela(c, x0 - 2, fin - 4, 14 + sube, f, -1)
+        estela(c, x1 + 2, fin - 4, 15 - sube, f + 3, 1)
+        estela(c, x0 - 5, fin - 2, 9, f + 2, -1)
+        estela(c, x1 + 5, fin - 2, 9, f + 5, 1)
+    else:
+        llama(c, x0 - 1, fin, 6 - sube)
+        llama(c, x1 + 1, fin, 5 + sube, espejo=True)
+        estela(c, x0 - 3, fin - 3, 19 + sube, f, -1)
+        estela(c, x1 + 3, fin - 3, 20 - sube, f + 3, 1)
     return c
 
 
@@ -270,14 +437,14 @@ def jasc(ruta, pal):
 
 
 def main():
-    base = shanks_16()
+    base, meta = shanks_16()
     hechas = {}
     for forma in ("base", "haki", "haki_av", "emperador"):
         fotos = []
         for f, c16 in enumerate(base):
             c = np.zeros((32, 32), np.uint8)
             c[:, 8:24] = c16
-            fotos.append(aura(c, forma, f))
+            fotos.append(aura(c, forma, f, meta[f]))
         nombre = "shanks" if forma == "base" else "shanks_" + forma
         guardar(fotos, PALETA[forma], os.path.join(PICS, nombre + ".png"))
         jasc(os.path.join(PALS, nombre + ".pal"), PALETA[forma])

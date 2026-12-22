@@ -164,11 +164,13 @@ solo como referencia; no hay que volver a ejecutarlos.
 | 4 formas en combate: frente, espalda e icono | `shanks_combate_formas.webp` | `shanks_combate.py` | `graphics/pokemon/onepiece/shanks*/` |
 | Efectos de las técnicas (cortes, Haki, rayos, ondas, el Red Force...) | `shanks_vfx.webp`, `shanks_combate_formas.webp` | `efectos_shanks.py` | `graphics/battle_anims/sprites/onepiece/sh_*.png` |
 
-- En el mapa SHANKS es un **muñeco de Esmeralda** hecho sobre los 9 fotogramas de Máximo/Steven
-  (`people/steven.png`): pelo rojo, cicatriz, capa negra, camisa blanca y sandalias. Las formas
-  añaden chispas de Haki (Haki), un anillo alrededor de la cabeza (Haki Avanzado) y un anillo por
-  todo el cuerpo con vetas rojas en la capa (Emperador). Va en lienzos de 32x32 para que el aura
-  quepa entera. Lámina: [`sprites/shanks_mapa_v1.png`](sprites/shanks_mapa_v1.png).
+- En el mapa SHANKS es un **muñeco de Esmeralda** hecho sobre los 9 fotogramas de Steven
+  (`people/steven.png`): pelo rojo, cicatriz, capa negra, camisa blanca y sandalias. Cada forma
+  cambia la silueta para que se note al andar (ideas de `shanks_mapa_variantes.webp`): Haki con el
+  pelo levantado en puntas y estelas rojas; Haki Avanzado con puntas más altas, pelo brillante,
+  capa al viento y llamas; Emperador con abrigo de Yonkō (hombreras doradas), melena larga y capa
+  hasta el suelo. Va en lienzos de 32x32 para que todo quepa entero. Láminas:
+  [`sprites/shanks_mapa_v2.png`](sprites/shanks_mapa_v2.png) (antes: `shanks_mapa_v1.png`).
 - En combate, la escala de las formas con aura no baja del 90 % de la base, para que el aura no
   haga más pequeño a Shanks. Lámina: [`sprites/shanks_combate_v1.png`](sprites/shanks_combate_v1.png).
 - Efectos: [`sprites/shanks_efectos_v1.png`](sprites/shanks_efectos_v1.png). Los cortes blancos

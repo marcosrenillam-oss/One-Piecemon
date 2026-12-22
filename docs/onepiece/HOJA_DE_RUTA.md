@@ -189,6 +189,9 @@ Pendiente: una pantalla propia para las transformaciones (Gears) cuando lleguen.
   [`sprites/shanks_capturas_v1.png`](sprites/shanks_capturas_v1.png).
   Vídeo solo de lo nuevo: [`videos/shanks_formas_y_tecnicas.mp4`](videos/shanks_formas_y_tecnicas.mp4).
 - Vitrina de pruebas: `OP_VITRINA_SHANKS` en `include/config/op_vitrina.h` (a 0 en el juego).
+- Formas del mapa más distintas andando (pelo de punta, capa al viento, hombreras de Yonkō,
+  melena): [`sprites/shanks_mapa_v2.png`](sprites/shanks_mapa_v2.png) y
+  [`videos/shanks_mapa_formas_v2.mp4`](videos/shanks_mapa_formas_v2.mp4).
 - Textos del combate que quedaban en inglés: «Sí/No» al aprender una técnica, «Y…» y «¡tachán!».
 - Pendiente: el resto de personajes cuando lleguen los dibujos.
 
