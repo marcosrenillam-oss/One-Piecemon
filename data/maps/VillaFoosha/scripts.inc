@@ -153,7 +153,7 @@ VillaFoosha_EventScript_Orilla::
 	fadescreen FADE_TO_BLACK
 	msgbox VillaFoosha_Text_DiaDespedida, MSGBOX_DEFAULT
 	closemessage
-	playbgm MUS_ROUTE120, FALSE
+	playbgm MUS_SAILING, FALSE
 	fadescreen FADE_FROM_BLACK
 	msgbox VillaFoosha_Text_ShanksVienes, MSGBOX_DEFAULT
 	msgbox VillaFoosha_Text_LuffyPromesa, MSGBOX_DEFAULT
@@ -165,6 +165,9 @@ VillaFoosha_EventScript_Orilla::
 	msgbox VillaFoosha_Text_RecibeSombrero, MSGBOX_DEFAULT
 	waitfanfare
 	msgbox VillaFoosha_Text_ShanksAdios, MSGBOX_DEFAULT
+	msgbox VillaFoosha_Text_BennAdios, MSGBOX_DEFAULT
+	msgbox VillaFoosha_Text_LuckyAdios, MSGBOX_DEFAULT
+	msgbox VillaFoosha_Text_YasoppAdios, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_FOOSHA_SHANKS, Common_Movement_FaceDown
 	waitmovement 0
@@ -177,9 +180,13 @@ VillaFoosha_EventScript_Orilla::
 	applymovement LOCALID_CAMERA, VillaFoosha_Movement_CamaraPuerto
 	waitmovement 0
 	fadescreen FADE_FROM_BLACK
+	playse SE_SHIP
 	applymovement LOCALID_FOOSHA_RED_FORCE, VillaFoosha_Movement_BarcoZarpa
+	applymovement LOCALID_CAMERA, VillaFoosha_Movement_CamaraSigueBarco
 	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
 	waitmovement LOCALID_FOOSHA_RED_FORCE
+	waitmovement LOCALID_CAMERA
+	msgbox VillaFoosha_Text_LuffyGrita, MSGBOX_DEFAULT
 	msgbox VillaFoosha_Text_ShanksSeVa, MSGBOX_DEFAULT
 	closemessage
 	fadescreen FADE_TO_BLACK
@@ -211,6 +218,17 @@ VillaFoosha_Movement_CamaraPuerto:
 	walk_faster_right
 	walk_faster_down
 	walk_faster_down
+	step_end
+
+VillaFoosha_Movement_CamaraSigueBarco:
+	delay_16
+	delay_16
+	walk_slow_right
+	walk_slow_right
+	walk_slow_right
+	walk_slow_right
+	walk_slow_right
+	walk_slow_right
 	step_end
 
 VillaFoosha_Movement_BarcoZarpa:
@@ -438,6 +456,23 @@ VillaFoosha_Text_RecibeSombrero:
 
 VillaFoosha_Text_ShanksAdios:
 	.string "SHANKS: Cuídalo bien, LUFFY.$"
+
+VillaFoosha_Text_BennAdios:
+	.string "BENN BECKMAN: Hasta la vista,\n"
+	.string "chaval. Hazte fuerte.$"
+
+VillaFoosha_Text_LuckyAdios:
+	.string "LUCKY ROUX: ¡Y come mucha carne!\n"
+	.string "¡Ñam, ñam!$"
+
+VillaFoosha_Text_YasoppAdios:
+	.string "YASOPP: Si algún día ves a mi hijo,\n"
+	.string "dile que su padre es un gran pirata.$"
+
+VillaFoosha_Text_LuffyGrita:
+	.string "LUFFY: ¡¡SHANKS!!\p"
+	.string "¡¡Te lo devolveré!!\n"
+	.string "¡¡Ya lo verás!!$"
 
 VillaFoosha_Text_ShanksSeVa:
 	.string "Y así, SHANKS EL PELIRROJO\n"

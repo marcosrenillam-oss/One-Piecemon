@@ -35,7 +35,7 @@ textos(53)
 l.append('wait 60')
 andar('RIGHT', 1); andar('DOWN', 5); salir()
 # Escenas 2 y 3: Higuma en la plaza, el Señor de la Costa y el Red Force (+ casa de Luffy)
-textos(60)
+textos(65)
 # Salir de casa de Luffy (cama junto a la pared, mesa en el centro)
 andar('DOWN', 3); andar('RIGHT', 1); andar('DOWN', 2); salir()
 # Paseo por el pueblo hasta la casa del pescador

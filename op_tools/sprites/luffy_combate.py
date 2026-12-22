@@ -173,10 +173,45 @@ def icono(front):
     return a_imagen(g, ipal)
 
 
+def retocar_frente(f):
+    """Cicatriz bajo el ojo, bajos blancos del pantalón y, en el 2.º fotograma,
+    el brazo estirándose (Goma Goma)."""
+    for base in (0, 64):
+        g = f[base:base + 64]
+        g[20][32] = 4; g[20][33] = 4                       # cicatriz bajo el ojo izquierdo
+        for x in range(20, 40):                            # bajos del pantalón remangados
+            if g[46][x] in (5, 6, 8):
+                g[46][x] = 14
+    g = f[64:128]
+    puno = [row[41:51] for row in g[26:38]]
+    for y in range(26, 38):
+        for x in range(41, 51):
+            g[y][x] = 0
+    for x in range(38, 53):                                # brazo de goma
+        for y, c in ((30, 4), (31, 1), (32, 2), (33, 3), (34, 4)):
+            if g[y][x] in (0, 4, 15) or x > 40:
+                g[y][x] = c
+    for y in range(12):
+        for x in range(10):
+            if puno[y][x]:
+                g[26 + y][51 + x] = puno[y][x]
+    return f
+
+
+def retocar_espalda(b):
+    """Chaleco sin mangas: la muñequera roja del brazo de la cadera pasa a ser piel."""
+    tabla = {13: 2, 12: 1, 7: 3}
+    for y in range(53, 61):
+        for x in range(44, 60):
+            if b[y][x] in tabla:
+                b[y][x] = tabla[b[y][x]]
+    return b
+
+
 def main():
     os.makedirs(DEST, exist_ok=True)
-    f = frente()
-    b = espalda()
+    f = retocar_frente(frente())
+    b = retocar_espalda(espalda())
     salidas = {
         "anim_front.png": a_imagen(f, PAL),
         "back.png": a_imagen(b, PAL),

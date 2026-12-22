@@ -72,9 +72,15 @@ for x in range(X0, X1 + 1):
     for y in range(t, b + 1):
         d = y - t
         c = 2 if d < 5 else (3 if d < 14 else 4)
+        if d >= 5 and (d - 5) % 3 == 2:     # tablones del casco
+            c = 4 if c == 3 else 15
+        if d >= 5 and (x * 5 + (d // 3) * 11) % 23 == 0 and (d - 5) % 3 != 2:
+            c = 4 if c == 3 else 15         # juntas de los tablones
+        if d == 1 and x % 2 == 0:
+            c = 14 if x % 6 == 0 else 2     # brillo del barniz
         put(x, y, c)
     put(x, t, 1); put(x, b, 1)
-    put(x, t + 2, 5)                       # friso dorado
+    put(x, t + 2, 5 if x % 4 else 6)       # friso dorado con remaches
     if t + 13 < b:
         put(x, t + 13, 6)
 for y in range(27, bot(X0) + 1):
@@ -123,8 +129,10 @@ def sail(cx, y0, y1, half, emblem=False):
         x0, x1 = cx - half - bulge, cx + half + bulge
         for x in range(x0, x1 + 1):
             edge = x in (x0, x1) or y == y1
-            shade = (x - x0) / max(1, x1 - x0) > 0.7
-            put(x, y, 11 if edge else (10 if shade else 9))
+            u = (x - x0) / max(1, x1 - x0)
+            shade = u > 0.72 or (u < 0.1 and f > 0.2) or (f > 0.85 and 0.2 < u < 0.8)
+            costura = (x - cx) % 6 == 3 and 0.15 < f < 0.95
+            put(x, y, 11 if edge else (10 if shade or costura else 9))
     line(cx - half - 1, y0 - 1, cx + half + 1, y0 - 1, 8)   # verga
     if emblem:
         ex, ey = cx, (y0 + y1) // 2
@@ -141,11 +149,15 @@ def sail(cx, y0, y1, half, emblem=False):
         put(ex - 2, ey - 1, 14); put(ex - 1, ey - 1, 14)
         put(ex + 1, ey - 1, 14); put(ex + 2, ey - 1, 14)
         put(ex, ey + 1, 14)
-        line(ex - 3, ey - 4, ex - 1, ey + 1, 3)             # cicatrices
-        line(ex - 2, ey - 4, ex, ey + 1, 3) if False else None
+        for k in range(3):                                   # las tres cicatrices del Pelirrojo
+            line(ex - 5 + 2 * k, ey - 5, ex - 4 + 2 * k, ey, 3)
 
 
-# jarcias
+# jarcias (obenques con flechastes hasta la borda)
+for mx, my, mb in MASTS:
+    for k in (-1, 1):
+        x_b = mx + k * 9
+        line(mx, my + 3, x_b, 37 if 30 < mx < 94 else 30, 11)
 line(64, 2, 112, 30, 11)
 line(88, 6, 124, 23, 11)
 line(40, 9, 9, 24, 11)
@@ -156,9 +168,15 @@ sail(64, 17, 34, 14, emblem=True)
 sail(88, 9, 17, 9)
 sail(88, 20, 33, 12)
 # bandera en lo alto del palo mayor
-rect(66, 0, 75, 5, 12)
-put(70, 2, 14); put(71, 2, 14); put(70, 3, 14); put(71, 3, 14)
-put(72, 1, 3)
+rect(66, 0, 76, 6, 12)
+for (x, y) in ((70, 2), (71, 2), (72, 2), (70, 3), (72, 3), (71, 4)):
+    put(x, y, 14)
+line(68, 1, 74, 5, 11); line(74, 1, 68, 5, 11)
+for (x, y) in ((70, 2), (71, 2), (72, 2), (71, 4)):
+    put(x, y, 14)
+put(70, 1, 3); put(70, 3, 12)
+for x in range(77, 80):                    # gallardete ondeando
+    put(x, 1 + (x % 2), 3)
 
 if __name__ == "__main__":
     out = Image.new("P", (W, H))

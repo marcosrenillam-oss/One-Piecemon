@@ -75,7 +75,7 @@ MAPS["VillaFoosha"] = m
 
 # ---------------- Bar de Makino ----------------
 m = header("MAP_VILLA_FOOSHA_BAR_MAKINO", "VillaFoosha_BarMakino", "LAYOUT_VILLA_FOOSHA_BAR_MAKINO",
-           "MUS_LITTLEROOT", "MAP_TYPE_INDOOR", "WEATHER_NONE", False)
+           "MUS_DEWFORD", "MAP_TYPE_INDOOR", "WEATHER_NONE", False)
 m["object_events"] = [
     obj(P + "OP_MAKINO", 7, 2, "VillaFoosha_BarMakino_EventScript_Makino", "FLAG_OP_HIDE_BAR_MAKINO", local_id="LOCALID_BAR_MAKINO"),
     obj(P + "OP_SHANKS", 6, 4, "VillaFoosha_BarMakino_EventScript_Shanks", "FLAG_OP_HIDE_BAR_CREW", "MOVEMENT_TYPE_FACE_LEFT", "LOCALID_BAR_SHANKS"),
@@ -129,7 +129,7 @@ def main():
     pet = T.layouts()["LAYOUT_PETALBURG_CITY"]
     new = [
         {"id": "LAYOUT_VILLA_FOOSHA", "name": "VillaFoosha_Layout", "width": 40, "height": 34,
-         "primary_tileset": "gTileset_General", "secondary_tileset": "gTileset_Foosha",
+         "primary_tileset": "gTileset_GeneralFoosha", "secondary_tileset": "gTileset_Foosha",
          "border_filepath": "data/layouts/VillaFoosha/border.bin", "blockdata_filepath": "data/layouts/VillaFoosha/map.bin",
          "layout_version": "emerald"},
         {"id": "LAYOUT_VILLA_FOOSHA_BAR_MAKINO", "name": "VillaFoosha_BarMakino_Layout", "width": 14, "height": 9,

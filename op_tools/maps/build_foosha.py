@@ -324,6 +324,9 @@ out_tileset = os.path.join(T.ROOT, "data/tilesets/secondary/foosha")
 def save():
     n = C.escribir(out_tileset)
     K.registrar("Foosha", "foosha", n)
+    import paletas_lugar     # colores propios de Foosha (hierba viva, mar turquesa)
+    paletas_lugar.aplicar_primario("foosha")
+    paletas_lugar.aplicar_secundario("foosha", out_tileset)
     d = os.path.join(T.ROOT, "data/layouts/VillaFoosha")
     os.makedirs(d, exist_ok=True)
     open(os.path.join(d, "map.bin"), "wb").write(struct.pack("<%dH" % len(out), *out))
@@ -335,6 +338,6 @@ if __name__ == "__main__":
     if "--preview" in sys.argv:
         import importlib
         T.load_tileset.cache_clear()
-        L = {"width": W, "height": H, "primary_tileset": GEN, "secondary_tileset": "gTileset_Foosha"}
+        L = {"width": W, "height": H, "primary_tileset": "gTileset_GeneralFoosha", "secondary_tileset": "gTileset_Foosha"}
         T.render_layout(L, out, grid=True).save(sys.argv[sys.argv.index("--preview") + 1])
     print("Villa Foosha: %dx%d" % (W, H))

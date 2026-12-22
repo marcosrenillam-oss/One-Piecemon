@@ -1229,7 +1229,8 @@ static const struct DoorGraphics *GetDoorGraphics(const struct DoorGraphics *gfx
 {
     while (gfx->tiles != NULL)
     {
-        if (gfx->metatileNum == metatileNum && (gfx->tileset == gMapHeader.mapLayout->primaryTileset || gfx->tileset == gMapHeader.mapLayout->secondaryTileset))
+        // ONE PIECE: se compara por los dibujos para que valgan las copias recoloreadas de un tileset
+        if (gfx->metatileNum == metatileNum && (gfx->tileset->tiles == gMapHeader.mapLayout->primaryTileset->tiles || gfx->tileset->tiles == gMapHeader.mapLayout->secondaryTileset->tiles))
             return gfx;
         gfx++;
     }

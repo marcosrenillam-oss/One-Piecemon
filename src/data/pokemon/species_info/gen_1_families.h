@@ -17900,47 +17900,34 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .pokemonOffset = 6,
         .trainerScale = 481,
         .trainerOffset = 13,
-        .frontPic = gMonFrontPic_Gyarados,
+        .frontPic = gMonFrontPic_OP_SenorCosta,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
-        .frontPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 8 : 2,
+        .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 8),
             ANIMCMD_FRAME(1, 32),
             ANIMCMD_FRAME(0, 10),
         ),
-        .frontAnimId = ANIM_BOUNCE_ROTATE_TO_SIDES_SMALL,
-        .backPic = gMonBackPic_Gyarados,
-        .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(56, 64) : MON_COORDS_SIZE(64, 64),
-        .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 0 : 5,
+        .frontAnimId = ANIM_V_STRETCH,
+        .backPic = gMonBackPic_OP_SenorCosta,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_V_SHAKE,
         .palette = gMonPalette_OP_SenorCosta,
         .shinyPalette = gMonShinyPalette_OP_SenorCosta,
-        .iconSprite = gMonIcon_Gyarados,
-        .iconPalIndex = 0,
-#if P_GENDER_DIFFERENCES && !P_GBA_STYLE_SPECIES_GFX
-        .frontPicFemale = gMonFrontPic_GyaradosF,
-        .frontPicSizeFemale = MON_COORDS_SIZE(64, 64),
-        .backPicFemale = gMonBackPic_GyaradosF,
-        .backPicSizeFemale = MON_COORDS_SIZE(64, 64),
-#endif //P_GENDER_DIFFERENCES && !P_GBA_STYLE_SPECIES_GFX
+        .iconSprite = gMonIcon_OP_SenorCosta,
+        .iconPalIndex = 4,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(5, 9, SHADOW_SIZE_XL_BATTLE_ONLY)
         FOOTPRINT(Gyarados)
         OVERWORLD(
-            sPicTable_Gyarados,
+            sPicTable_OP_SenorCosta,
             SIZE_32x32,
             SHADOW_SIZE_M,
             TRACKS_SLITHER,
             sAnimTable_Following,
             gOverworldPalette_OP_SenorCosta,
             gShinyOverworldPalette_OP_SenorCosta
-        )
-        OVERWORLD_FEMALE(
-            sPicTable_GyaradosF,
-            SIZE_32x32,
-            SHADOW_SIZE_M,
-            TRACKS_SLITHER,
-            sAnimTable_Following
         )
         .levelUpLearnset = sOP_SenorCostaLevelUpLearnset,
         .teachableLearnset = sGyaradosTeachableLearnset,

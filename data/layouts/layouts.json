@@ -9329,7 +9329,7 @@
       "name": "VillaFoosha_Layout",
       "width": 40,
       "height": 34,
-      "primary_tileset": "gTileset_General",
+      "primary_tileset": "gTileset_GeneralFoosha",
       "secondary_tileset": "gTileset_Foosha",
       "border_filepath": "data/layouts/VillaFoosha/border.bin",
       "blockdata_filepath": "data/layouts/VillaFoosha/map.bin",

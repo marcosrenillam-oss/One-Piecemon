@@ -2,7 +2,7 @@
   "id": "MAP_VILLA_FOOSHA_BAR_MAKINO",
   "name": "VillaFoosha_BarMakino",
   "layout": "LAYOUT_VILLA_FOOSHA_BAR_MAKINO",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_DEWFORD",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_VILLA_FOOSHA",
   "requires_flash": false,

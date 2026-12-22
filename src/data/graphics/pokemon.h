@@ -27697,6 +27697,10 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u16 gMonShinyPalette_OP_Luffy[] = INCGFX_U16("graphics/pokemon/onepiece/luffy/shiny.pal", ".gbapal");
     const u8 gMonIcon_OP_Luffy[] = INCGFX_U8("graphics/pokemon/onepiece/luffy/icon.png", ".4bpp.rlfast");
 
+    const u32 gMonFrontPic_OP_SenorCosta[] = INCGFX_U32("graphics/pokemon/onepiece/senor_costa/anim_front.png", ".4bpp.smol");
+    const u32 gMonBackPic_OP_SenorCosta[] = INCGFX_U32("graphics/pokemon/onepiece/senor_costa/back.png", ".4bpp.smol");
+    const u8 gMonIcon_OP_SenorCosta[] = INCGFX_U8("graphics/pokemon/onepiece/senor_costa/icon.png", ".4bpp.rlfast");
+    const u32 gObjectEventPic_OP_SenorCosta[] = INCGFX_COMP("graphics/pokemon/onepiece/senor_costa/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
     const u16 gMonPalette_OP_SenorCosta[] = INCGFX_U16("graphics/pokemon/onepiece/senor_costa/normal.pal", ".gbapal");
     const u16 gMonShinyPalette_OP_SenorCosta[] = INCGFX_U16("graphics/pokemon/onepiece/senor_costa/shiny.pal", ".gbapal");
 #if OW_POKEMON_OBJECT_EVENTS && OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE

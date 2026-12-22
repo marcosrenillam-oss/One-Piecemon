@@ -1177,6 +1177,9 @@ static const struct SpriteFrameImage sPicTable_MagikarpF[] = {
     overworld_ascending_frames(gObjectEventPic_MagikarpF, 4, 4),
 };
 #endif //P_GENDER_DIFFERENCES
+static const struct SpriteFrameImage sPicTable_OP_SenorCosta[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_SenorCosta, 4, 4),
+};
 static const struct SpriteFrameImage sPicTable_Gyarados[] = {
     overworld_ascending_frames(gObjectEventPic_Gyarados, 4, 4),
 };

@@ -23,6 +23,17 @@ def read_pal(path):
     vals = list(map(int, lines[3:3 + 3 * n]))
     return [tuple(vals[i:i + 3]) for i in range(0, 3 * n, 3)]
 
+def paletas_dir(symbol):
+    """Copias recoloreadas (p. ej. gTileset_GeneralFoosha): sus paletas están en otra carpeta."""
+    hdr = open(os.path.join(ROOT, "src/data/tilesets/headers.h")).read()
+    m = re.search(r"%s =\s*\{[^}]*?\.palettes = gTilesetPalettes_(\w+)" % re.escape(symbol), hdr)
+    if not m:
+        return None
+    src = open(os.path.join(ROOT, "src/data/tilesets/graphics.h")).read() + open(os.path.join(ROOT, "src/graphics.c")).read()
+    m = re.search(r"gTilesetPalettes_%s\[\]\[16\]\s*=\s*\{\s*INC\w+\(\"(data/tilesets/[^\"]+)/palettes" % m.group(1), src)
+    return os.path.join(ROOT, m.group(1)) if m else None
+
+
 @lru_cache(None)
 def load_tileset(symbol):
     d = tileset_dir(symbol)
@@ -36,7 +47,7 @@ def load_tileset(symbol):
         tdata.append([[idx[tx + x, ty + y] & 0xF for x in range(8)] for y in range(8)])
     raw = open(os.path.join(d, "metatiles.bin"), "rb").read()
     mts = [struct.unpack_from("<8H", raw, i) for i in range(0, len(raw) - 15, 16)]
-    pals = [read_pal(os.path.join(d, "palettes", "%02d.pal" % i)) for i in range(16)]
+    pals = [read_pal(os.path.join(paletas_dir(symbol) or d, "palettes", "%02d.pal" % i)) for i in range(16)]
     attrs = open(os.path.join(d, "metatile_attributes.bin"), "rb").read()
     return {"tiles": tdata, "metatiles": mts, "pals": pals, "attrs": attrs}
 
