@@ -196,31 +196,45 @@ const struct SpriteTemplate gFieldEffectObjectTemplate_Ash = {
     .callback = UpdateAshFieldEffect,
 };
 
+// ONE PIECE: la balsa de Luffy (dibujo del usuario). 12 fotogramas de 64x64:
+// abajo, arriba, izquierda y derecha, tres cada una (las olas se mueven).
 static const struct SpriteFrameImage sPicTable_SurfBlob[] = {
-    overworld_ascending_frames(gFieldEffectObjectPic_SurfBlob, 4, 4),
+    overworld_ascending_frames(gFieldEffectObjectPic_SurfBlob, 8, 8),
 };
 
 static const union AnimCmd sSurfBlobAnim_FaceSouth[] =
 {
-    ANIMCMD_FRAME(0, 1),
+    ANIMCMD_FRAME(0, 14),
+    ANIMCMD_FRAME(1, 14),
+    ANIMCMD_FRAME(2, 14),
+    ANIMCMD_FRAME(1, 14),
     ANIMCMD_JUMP(0),
 };
 
 static const union AnimCmd sSurfBlobAnim_FaceNorth[] =
 {
-    ANIMCMD_FRAME(1, 1),
+    ANIMCMD_FRAME(3, 14),
+    ANIMCMD_FRAME(4, 14),
+    ANIMCMD_FRAME(5, 14),
+    ANIMCMD_FRAME(4, 14),
     ANIMCMD_JUMP(0),
 };
 
 static const union AnimCmd sSurfBlobAnim_FaceWest[] =
 {
-    ANIMCMD_FRAME(2, 1),
+    ANIMCMD_FRAME(6, 14),
+    ANIMCMD_FRAME(7, 14),
+    ANIMCMD_FRAME(8, 14),
+    ANIMCMD_FRAME(7, 14),
     ANIMCMD_JUMP(0),
 };
 
 static const union AnimCmd sSurfBlobAnim_FaceEast[] =
 {
-    ANIMCMD_FRAME(2, 1, .hFlip = TRUE),
+    ANIMCMD_FRAME(9, 14),
+    ANIMCMD_FRAME(10, 14),
+    ANIMCMD_FRAME(11, 14),
+    ANIMCMD_FRAME(10, 14),
     ANIMCMD_JUMP(0),
 };
 
@@ -234,8 +248,8 @@ static const union AnimCmd *const sAnimTable_SurfBlob[] =
 
 const struct SpriteTemplate gFieldEffectObjectTemplate_SurfBlob = {
     .tileTag = TAG_NONE,
-    .paletteTag = OBJ_EVENT_PAL_TAG_MAY,
-    .oam = &gObjectEventBaseOam_32x32,
+    .paletteTag = OBJ_EVENT_PAL_TAG_OP_BALSA,
+    .oam = &gObjectEventBaseOam_64x64,
     .anims = sAnimTable_SurfBlob,
     .images = sPicTable_SurfBlob,
     .callback = UpdateSurfBlobFieldEffect,

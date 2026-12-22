@@ -303,6 +303,50 @@ static const struct SpriteFrameImage sPicTable_OP_RedForce[] = {
     overworld_frame(gObjectEventPic_OP_RedForce, 8, 16, 8),
 };
 
+static const struct SpriteFrameImage sPicTable_OP_LuffyBase[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_LuffyBase, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_LuffyBalsaBase[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_LuffyBalsaBase, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_LuffyG2[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_LuffyG2, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_LuffyBalsaG2[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_LuffyBalsaG2, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_LuffyG3[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_LuffyG3, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_LuffyBalsaG3[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_LuffyBalsaG3, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_LuffyG4[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_LuffyG4, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_LuffyBalsaG4[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_LuffyBalsaG4, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_LuffyG5[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_LuffyG5, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_LuffyBalsaG5[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_LuffyBalsaG5, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_BalsaMuelle[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_BalsaMuelle, 8, 8),
+};
+
 // ONE PIECE NPCS END
 static const struct SpriteFrameImage sPicTable_Hiker[] = {
     overworld_ascending_frames(gObjectEventPic_Hiker, 2, 4),

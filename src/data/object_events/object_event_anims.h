@@ -1655,3 +1655,351 @@ static const union AnimCmd *const sAnimTable_RedGreenVSSeeker[] = {
 static const union AnimCmd *const sAnimTable_RedGreenVSSeekerBike[] = {
     sAnim_VSSeekerBike,
 };
+
+// ONE PIECE: Luffy en el mapa (12 fotogramas: 0-3 quieto abajo/arriba/izquierda/derecha,
+// 4-11 dos pasos por dirección) y dentro de su balsa (0-3 dentro, 4-7 de cuerpo entero).
+static const union AnimCmd sAnim_OP_Luffy_FaceSouth[] =
+{
+    ANIMCMD_FRAME(0, 16),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_OP_Luffy_GoSouth[] =
+{
+    ANIMCMD_FRAME(4, 8),
+    ANIMCMD_FRAME(0, 8),
+    ANIMCMD_FRAME(5, 8),
+    ANIMCMD_FRAME(0, 8),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_OP_Luffy_GoFastSouth[] =
+{
+    ANIMCMD_FRAME(4, 4),
+    ANIMCMD_FRAME(0, 4),
+    ANIMCMD_FRAME(5, 4),
+    ANIMCMD_FRAME(0, 4),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_OP_Luffy_GoFasterSouth[] =
+{
+    ANIMCMD_FRAME(4, 2),
+    ANIMCMD_FRAME(0, 2),
+    ANIMCMD_FRAME(5, 2),
+    ANIMCMD_FRAME(0, 2),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_OP_Luffy_GoFastestSouth[] =
+{
+    ANIMCMD_FRAME(4, 1),
+    ANIMCMD_FRAME(0, 1),
+    ANIMCMD_FRAME(5, 1),
+    ANIMCMD_FRAME(0, 1),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_OP_Luffy_RunSouth[] =
+{
+    ANIMCMD_FRAME(4, 5),
+    ANIMCMD_FRAME(0, 3),
+    ANIMCMD_FRAME(5, 5),
+    ANIMCMD_FRAME(0, 3),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_OP_LuffyBalsa_FaceSouth[] =
+{
+    ANIMCMD_FRAME(0, 16),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_OP_LuffyBalsa_SaltaSouth[] =
+{
+    ANIMCMD_FRAME(4, 32),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_OP_Luffy_FaceNorth[] =
+{
+    ANIMCMD_FRAME(1, 16),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_OP_Luffy_GoNorth[] =
+{
+    ANIMCMD_FRAME(6, 8),
+    ANIMCMD_FRAME(1, 8),
+    ANIMCMD_FRAME(7, 8),
+    ANIMCMD_FRAME(1, 8),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_OP_Luffy_GoFastNorth[] =
+{
+    ANIMCMD_FRAME(6, 4),
+    ANIMCMD_FRAME(1, 4),
+    ANIMCMD_FRAME(7, 4),
+    ANIMCMD_FRAME(1, 4),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_OP_Luffy_GoFasterNorth[] =
+{
+    ANIMCMD_FRAME(6, 2),
+    ANIMCMD_FRAME(1, 2),
+    ANIMCMD_FRAME(7, 2),
+    ANIMCMD_FRAME(1, 2),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_OP_Luffy_GoFastestNorth[] =
+{
+    ANIMCMD_FRAME(6, 1),
+    ANIMCMD_FRAME(1, 1),
+    ANIMCMD_FRAME(7, 1),
+    ANIMCMD_FRAME(1, 1),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_OP_Luffy_RunNorth[] =
+{
+    ANIMCMD_FRAME(6, 5),
+    ANIMCMD_FRAME(1, 3),
+    ANIMCMD_FRAME(7, 5),
+    ANIMCMD_FRAME(1, 3),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_OP_LuffyBalsa_FaceNorth[] =
+{
+    ANIMCMD_FRAME(1, 16),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_OP_LuffyBalsa_SaltaNorth[] =
+{
+    ANIMCMD_FRAME(5, 32),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_OP_Luffy_FaceWest[] =
+{
+    ANIMCMD_FRAME(2, 16),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_OP_Luffy_GoWest[] =
+{
+    ANIMCMD_FRAME(8, 8),
+    ANIMCMD_FRAME(2, 8),
+    ANIMCMD_FRAME(9, 8),
+    ANIMCMD_FRAME(2, 8),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_OP_Luffy_GoFastWest[] =
+{
+    ANIMCMD_FRAME(8, 4),
+    ANIMCMD_FRAME(2, 4),
+    ANIMCMD_FRAME(9, 4),
+    ANIMCMD_FRAME(2, 4),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_OP_Luffy_GoFasterWest[] =
+{
+    ANIMCMD_FRAME(8, 2),
+    ANIMCMD_FRAME(2, 2),
+    ANIMCMD_FRAME(9, 2),
+    ANIMCMD_FRAME(2, 2),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_OP_Luffy_GoFastestWest[] =
+{
+    ANIMCMD_FRAME(8, 1),
+    ANIMCMD_FRAME(2, 1),
+    ANIMCMD_FRAME(9, 1),
+    ANIMCMD_FRAME(2, 1),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_OP_Luffy_RunWest[] =
+{
+    ANIMCMD_FRAME(8, 5),
+    ANIMCMD_FRAME(2, 3),
+    ANIMCMD_FRAME(9, 5),
+    ANIMCMD_FRAME(2, 3),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_OP_LuffyBalsa_FaceWest[] =
+{
+    ANIMCMD_FRAME(2, 16),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_OP_LuffyBalsa_SaltaWest[] =
+{
+    ANIMCMD_FRAME(6, 32),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_OP_Luffy_FaceEast[] =
+{
+    ANIMCMD_FRAME(3, 16),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_OP_Luffy_GoEast[] =
+{
+    ANIMCMD_FRAME(10, 8),
+    ANIMCMD_FRAME(3, 8),
+    ANIMCMD_FRAME(11, 8),
+    ANIMCMD_FRAME(3, 8),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_OP_Luffy_GoFastEast[] =
+{
+    ANIMCMD_FRAME(10, 4),
+    ANIMCMD_FRAME(3, 4),
+    ANIMCMD_FRAME(11, 4),
+    ANIMCMD_FRAME(3, 4),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_OP_Luffy_GoFasterEast[] =
+{
+    ANIMCMD_FRAME(10, 2),
+    ANIMCMD_FRAME(3, 2),
+    ANIMCMD_FRAME(11, 2),
+    ANIMCMD_FRAME(3, 2),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_OP_Luffy_GoFastestEast[] =
+{
+    ANIMCMD_FRAME(10, 1),
+    ANIMCMD_FRAME(3, 1),
+    ANIMCMD_FRAME(11, 1),
+    ANIMCMD_FRAME(3, 1),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_OP_Luffy_RunEast[] =
+{
+    ANIMCMD_FRAME(10, 5),
+    ANIMCMD_FRAME(3, 3),
+    ANIMCMD_FRAME(11, 5),
+    ANIMCMD_FRAME(3, 3),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_OP_LuffyBalsa_FaceEast[] =
+{
+    ANIMCMD_FRAME(3, 16),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_OP_LuffyBalsa_SaltaEast[] =
+{
+    ANIMCMD_FRAME(7, 32),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_OP_Luffy_SpinSouth[] = {
+    ANIMCMD_FRAME(0, 2),
+    ANIMCMD_FRAME(3, 2),
+    ANIMCMD_FRAME(1, 2),
+    ANIMCMD_FRAME(2, 2),
+    ANIMCMD_LOOP(1),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd sAnim_OP_Luffy_SpinNorth[] = {
+    ANIMCMD_FRAME(1, 2),
+    ANIMCMD_FRAME(2, 2),
+    ANIMCMD_FRAME(0, 2),
+    ANIMCMD_FRAME(3, 2),
+    ANIMCMD_LOOP(1),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd sAnim_OP_Luffy_SpinWest[] = {
+    ANIMCMD_FRAME(2, 2),
+    ANIMCMD_FRAME(0, 2),
+    ANIMCMD_FRAME(3, 2),
+    ANIMCMD_FRAME(1, 2),
+    ANIMCMD_LOOP(1),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd sAnim_OP_Luffy_SpinEast[] = {
+    ANIMCMD_FRAME(3, 2),
+    ANIMCMD_FRAME(1, 2),
+    ANIMCMD_FRAME(2, 2),
+    ANIMCMD_FRAME(0, 2),
+    ANIMCMD_LOOP(1),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd *const sAnimTable_OP_Luffy[] = {
+    [ANIM_STD_FACE_SOUTH] = sAnim_OP_Luffy_FaceSouth,
+    [ANIM_STD_FACE_NORTH] = sAnim_OP_Luffy_FaceNorth,
+    [ANIM_STD_FACE_WEST] = sAnim_OP_Luffy_FaceWest,
+    [ANIM_STD_FACE_EAST] = sAnim_OP_Luffy_FaceEast,
+    [ANIM_STD_GO_SOUTH] = sAnim_OP_Luffy_GoSouth,
+    [ANIM_STD_GO_NORTH] = sAnim_OP_Luffy_GoNorth,
+    [ANIM_STD_GO_WEST] = sAnim_OP_Luffy_GoWest,
+    [ANIM_STD_GO_EAST] = sAnim_OP_Luffy_GoEast,
+    [ANIM_STD_GO_FAST_SOUTH] = sAnim_OP_Luffy_GoFastSouth,
+    [ANIM_STD_GO_FAST_NORTH] = sAnim_OP_Luffy_GoFastNorth,
+    [ANIM_STD_GO_FAST_WEST] = sAnim_OP_Luffy_GoFastWest,
+    [ANIM_STD_GO_FAST_EAST] = sAnim_OP_Luffy_GoFastEast,
+    [ANIM_STD_GO_FASTER_SOUTH] = sAnim_OP_Luffy_GoFasterSouth,
+    [ANIM_STD_GO_FASTER_NORTH] = sAnim_OP_Luffy_GoFasterNorth,
+    [ANIM_STD_GO_FASTER_WEST] = sAnim_OP_Luffy_GoFasterWest,
+    [ANIM_STD_GO_FASTER_EAST] = sAnim_OP_Luffy_GoFasterEast,
+    [ANIM_STD_GO_FASTEST_SOUTH] = sAnim_OP_Luffy_GoFastestSouth,
+    [ANIM_STD_GO_FASTEST_NORTH] = sAnim_OP_Luffy_GoFastestNorth,
+    [ANIM_STD_GO_FASTEST_WEST] = sAnim_OP_Luffy_GoFastestWest,
+    [ANIM_STD_GO_FASTEST_EAST] = sAnim_OP_Luffy_GoFastestEast,
+    [ANIM_RUN_SOUTH] = sAnim_OP_Luffy_RunSouth,
+    [ANIM_RUN_NORTH] = sAnim_OP_Luffy_RunNorth,
+    [ANIM_RUN_WEST] = sAnim_OP_Luffy_RunWest,
+    [ANIM_RUN_EAST] = sAnim_OP_Luffy_RunEast,
+    [ANIM_SPIN_SOUTH] = sAnim_OP_Luffy_SpinSouth,
+    [ANIM_SPIN_NORTH] = sAnim_OP_Luffy_SpinNorth,
+    [ANIM_SPIN_WEST] = sAnim_OP_Luffy_SpinWest,
+    [ANIM_SPIN_EAST] = sAnim_OP_Luffy_SpinEast,
+};
+
+static const union AnimCmd *const sAnimTable_OP_LuffyBalsa[] = {
+    [ANIM_STD_FACE_SOUTH] = sAnim_OP_LuffyBalsa_FaceSouth,
+    [ANIM_STD_FACE_NORTH] = sAnim_OP_LuffyBalsa_FaceNorth,
+    [ANIM_STD_FACE_WEST] = sAnim_OP_LuffyBalsa_FaceWest,
+    [ANIM_STD_FACE_EAST] = sAnim_OP_LuffyBalsa_FaceEast,
+    [ANIM_STD_GO_SOUTH] = sAnim_OP_LuffyBalsa_FaceSouth,
+    [ANIM_STD_GO_NORTH] = sAnim_OP_LuffyBalsa_FaceNorth,
+    [ANIM_STD_GO_WEST] = sAnim_OP_LuffyBalsa_FaceWest,
+    [ANIM_STD_GO_EAST] = sAnim_OP_LuffyBalsa_FaceEast,
+    [ANIM_STD_GO_FAST_SOUTH] = sAnim_OP_LuffyBalsa_FaceSouth,
+    [ANIM_STD_GO_FAST_NORTH] = sAnim_OP_LuffyBalsa_FaceNorth,
+    [ANIM_STD_GO_FAST_WEST] = sAnim_OP_LuffyBalsa_FaceWest,
+    [ANIM_STD_GO_FAST_EAST] = sAnim_OP_LuffyBalsa_FaceEast,
+    [ANIM_STD_GO_FASTER_SOUTH] = sAnim_OP_LuffyBalsa_FaceSouth,
+    [ANIM_STD_GO_FASTER_NORTH] = sAnim_OP_LuffyBalsa_FaceNorth,
+    [ANIM_STD_GO_FASTER_WEST] = sAnim_OP_LuffyBalsa_FaceWest,
+    [ANIM_STD_GO_FASTER_EAST] = sAnim_OP_LuffyBalsa_FaceEast,
+    [ANIM_STD_GO_FASTEST_SOUTH] = sAnim_OP_LuffyBalsa_FaceSouth,
+    [ANIM_STD_GO_FASTEST_NORTH] = sAnim_OP_LuffyBalsa_FaceNorth,
+    [ANIM_STD_GO_FASTEST_WEST] = sAnim_OP_LuffyBalsa_FaceWest,
+    [ANIM_STD_GO_FASTEST_EAST] = sAnim_OP_LuffyBalsa_FaceEast,
+    [ANIM_GET_ON_OFF_POKEMON_SOUTH] = sAnim_OP_LuffyBalsa_SaltaSouth,
+    [ANIM_GET_ON_OFF_POKEMON_NORTH] = sAnim_OP_LuffyBalsa_SaltaNorth,
+    [ANIM_GET_ON_OFF_POKEMON_WEST] = sAnim_OP_LuffyBalsa_SaltaWest,
+    [ANIM_GET_ON_OFF_POKEMON_EAST] = sAnim_OP_LuffyBalsa_SaltaEast,
+};

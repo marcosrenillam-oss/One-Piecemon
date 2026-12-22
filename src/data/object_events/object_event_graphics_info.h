@@ -1169,6 +1169,213 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_RedForce = {
     .images = sPicTable_OP_RedForce,
 };
 
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_LuffyBase = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_OP_LUFFY_BASE,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_PLAYER,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_OP_Luffy,
+    .images = sPicTable_OP_LuffyBase,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_LuffyBalsaBase = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_OP_LUFFY_BASE,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_PLAYER,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_OP_LuffyBalsa,
+    .images = sPicTable_OP_LuffyBalsaBase,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_LuffyG2 = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_OP_LUFFY_G2,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_PLAYER,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_OP_Luffy,
+    .images = sPicTable_OP_LuffyG2,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_LuffyBalsaG2 = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_OP_LUFFY_G2,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_PLAYER,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_OP_LuffyBalsa,
+    .images = sPicTable_OP_LuffyBalsaG2,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_LuffyG3 = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_OP_LUFFY_G3,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_PLAYER,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_OP_Luffy,
+    .images = sPicTable_OP_LuffyG3,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_LuffyBalsaG3 = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_OP_LUFFY_G3,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_PLAYER,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_OP_LuffyBalsa,
+    .images = sPicTable_OP_LuffyBalsaG3,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_LuffyG4 = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_OP_LUFFY_G4,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_PLAYER,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_OP_Luffy,
+    .images = sPicTable_OP_LuffyG4,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_LuffyBalsaG4 = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_OP_LUFFY_G4,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_PLAYER,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_OP_LuffyBalsa,
+    .images = sPicTable_OP_LuffyBalsaG4,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_LuffyG5 = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_OP_LUFFY_G5,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_PLAYER,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_OP_Luffy,
+    .images = sPicTable_OP_LuffyG5,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_LuffyBalsaG5 = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_OP_LUFFY_G5,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_PLAYER,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_OP_LuffyBalsa,
+    .images = sPicTable_OP_LuffyBalsaG5,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_BalsaMuelle = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_OP_BALSA,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 2048,
+    .width = 64,
+    .height = 64,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_64x64,
+    .subspriteTables = sOamTables_64x64,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_OP_BalsaMuelle,
+};
+
+// Luffy (el jugador con el sombrero) cambia de aspecto según su forma
+const struct ObjectEventGraphicsInfo *const gOPLuffyGraphicsInfos[][2] = {
+    {&gObjectEventGraphicsInfo_OP_LuffyBase, &gObjectEventGraphicsInfo_OP_LuffyBalsaBase},
+    {&gObjectEventGraphicsInfo_OP_LuffyG2, &gObjectEventGraphicsInfo_OP_LuffyBalsaG2},
+    {&gObjectEventGraphicsInfo_OP_LuffyG3, &gObjectEventGraphicsInfo_OP_LuffyBalsaG3},
+    {&gObjectEventGraphicsInfo_OP_LuffyG4, &gObjectEventGraphicsInfo_OP_LuffyBalsaG4},
+    {&gObjectEventGraphicsInfo_OP_LuffyG5, &gObjectEventGraphicsInfo_OP_LuffyBalsaG5},
+};
+
 // ONE PIECE NPCS END
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Hiker = {
     .tileTag = TAG_NONE,

@@ -516,6 +516,12 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_OP_Yasopp, OBJ_EVENT_PAL_TAG_OP_YASOPP},
     {gObjectEventPal_OP_WoopSlap, OBJ_EVENT_PAL_TAG_OP_WOOP_SLAP},
     {gObjectEventPal_OP_RedForce, OBJ_EVENT_PAL_TAG_OP_RED_FORCE},
+    {gObjectEventPal_OP_LuffyBase, OBJ_EVENT_PAL_TAG_OP_LUFFY_BASE},
+    {gObjectEventPal_OP_LuffyG2, OBJ_EVENT_PAL_TAG_OP_LUFFY_G2},
+    {gObjectEventPal_OP_LuffyG3, OBJ_EVENT_PAL_TAG_OP_LUFFY_G3},
+    {gObjectEventPal_OP_LuffyG4, OBJ_EVENT_PAL_TAG_OP_LUFFY_G4},
+    {gObjectEventPal_OP_LuffyG5, OBJ_EVENT_PAL_TAG_OP_LUFFY_G5},
+    {gObjectEventPal_OP_Balsa, OBJ_EVENT_PAL_TAG_OP_BALSA},
 // ONE PIECE NPCS END
     {gObjectEventPal_BrendanReflection,     OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION},
     {gObjectEventPal_BridgeReflection,      OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION},
@@ -3221,6 +3227,33 @@ static void SetBerryTreeGraphics(struct ObjectEvent *objectEvent, struct Sprite 
     }
 }
 
+// ONE PIECE: forma de Luffy (0 base, 1-4 Gear Second..Fifth): la del primer Luffy del
+// equipo. Se mira como mucho una vez cada 32 fotogramas para no leer el equipo a cada paso.
+u8 OP_FormaLuffy(void)
+{
+    static EWRAM_DATA u8 sForma = 0;
+    static EWRAM_DATA u16 sTick = 0;   // tick + 1 (0 = sin calcular)
+    u16 tick = ((gMain.vblankCounter1 >> 5) & 0xFF) + 1;
+    u32 i;
+
+    if (tick == sTick)
+        return sForma;
+    sTick = tick;
+    sForma = 0;
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        switch (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES))
+        {
+        case SPECIES_OP_LUFFY:    sForma = 0; return sForma;
+        case SPECIES_OP_LUFFY_G2: sForma = 1; return sForma;
+        case SPECIES_OP_LUFFY_G3: sForma = 2; return sForma;
+        case SPECIES_OP_LUFFY_G4: sForma = 3; return sForma;
+        case SPECIES_OP_LUFFY_G5: sForma = 4; return sForma;
+        }
+    }
+    return sForma;
+}
+
 const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u16 graphicsId)
 {
     if (graphicsId >= OBJ_EVENT_GFX_VARS && graphicsId <= OBJ_EVENT_GFX_VAR_F)
@@ -3228,6 +3261,12 @@ const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u16 graphicsId)
 
     if (graphicsId == OBJ_EVENT_GFX_BARD)
         return gMauvilleOldManGraphicsInfoPointers[GetCurrentMauvilleOldMan()];
+
+    // ONE PIECE: Luffy con el sombrero se ve según su forma (base, Gear 2..5)
+    if (graphicsId == OBJ_EVENT_GFX_BRENDAN_NORMAL)
+        return gOPLuffyGraphicsInfos[OP_FormaLuffy()][0];
+    if (graphicsId == OBJ_EVENT_GFX_BRENDAN_SURFING)
+        return gOPLuffyGraphicsInfos[OP_FormaLuffy()][1];
 
     if (graphicsId & OBJ_EVENT_MON)
         return SpeciesToGraphicsInfo(graphicsId & OBJ_EVENT_MON_SPECIES_MASK, graphicsId & OBJ_EVENT_MON_SHINY, graphicsId & OBJ_EVENT_MON_FEMALE);
@@ -10043,6 +10082,13 @@ static void ObjectEventUpdateSubpriority(struct ObjectEvent *objEvent, struct Sp
     if (!objEvent->currentElevation && (objEvent->localId == OBJ_EVENT_ID_FOLLOWER || objEvent->localId == OBJ_EVENT_ID_NPC_FOLLOWER))
         objEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
 
+    // ONE PIECE: la balsa amarrada (64x64, con mástil) se dibuja detrás de los personajes
+    if (objEvent->graphicsId == OBJ_EVENT_GFX_OP_BALSA)
+    {
+        SetObjectSubpriorityByElevation(objEvent->previousElevation, sprite, 1);
+        sprite->subpriority += 40;
+        return;
+    }
     SetObjectSubpriorityByElevation(objEvent->previousElevation, sprite, 1);
 }
 

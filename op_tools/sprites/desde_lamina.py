@@ -34,12 +34,14 @@ def _componentes(mascara):
     return etiq, tam
 
 
-def recortar(img, caja, fondos, tolerancia=30, minimo=0.04, desde_borde=False):
+def recortar(img, caja, fondos, tolerancia=30, minimo=0.04, desde_borde=False, huecos=True):
     """Quita los colores de fondo y las manchas sueltas pequeñas (otras figuras
     que se cuelan en la caja); devuelve el RGBA recortado a lo dibujado.
     desde_borde: solo es fondo lo que se alcanza desde el borde de la caja (para
     fondos blancos con figuras que también tienen blanco dentro, como las velas)."""
     a = np.array(img.convert("RGB").crop(caja)).astype(int)
+    if fondos is None:                      # los colores de las esquinas de la caja
+        fondos = [tuple(a[2, 2]), tuple(a[2, -3]), tuple(a[-3, 2]), tuple(a[-3, -3])]
     fondo = np.zeros(a.shape[:2], bool)
     for f in fondos:
         fondo |= (np.abs(a - np.array(f)).sum(axis=2) < tolerancia)
@@ -48,7 +50,7 @@ def recortar(img, caja, fondos, tolerancia=30, minimo=0.04, desde_borde=False):
         borde = set(np.unique(np.concatenate([etiq[0], etiq[-1], etiq[:, 0], etiq[:, -1]]))) - {0}
         # huecos cerrados (entre cabos, en la barandilla) que son del gris neutro
         # del fondo y no del blanco cálido de las velas
-        for i in range(1, etiq.max() + 1):
+        for i in (range(1, etiq.max() + 1) if huecos else ()):
             if i in borde:
                 continue
             px = a[etiq == i]
@@ -76,6 +78,27 @@ def reducir(rgba, ancho, alto, margen=0, abajo=True):
     """Reduce manteniendo la proporción y lo coloca en un lienzo ancho x alto."""
     w, h = rgba.size
     esc = min((ancho - 2 * margen) / w, (alto - 2 * margen) / h)
+    pieza = escalar(rgba, esc)
+    nw, nh = pieza.size
+    lienzo = Image.new("RGBA", (ancho, alto), (0, 0, 0, 0))
+    x = (ancho - nw) // 2
+    y = alto - nh - margen if abajo else (alto - nh) // 2
+    lienzo.paste(pieza, (x, y))
+    return lienzo
+
+
+def colocar(pieza, ancho, alto, abajo=0, dx=0):
+    """Pone una pieza ya escalada centrada en horizontal y con su base a 'abajo'
+    píxeles del borde inferior; lo que se salga del lienzo se recorta."""
+    lienzo = Image.new("RGBA", (ancho, alto), (0, 0, 0, 0))
+    nw, nh = pieza.size
+    lienzo.paste(pieza, ((ancho - nw) // 2 + dx, alto - abajo - nh), pieza)
+    return lienzo
+
+
+def escalar(rgba, esc):
+    """Reduce con una escala fija (la misma para todos los fotogramas de una lámina)."""
+    w, h = rgba.size
     nw, nh = max(1, round(w * esc)), max(1, round(h * esc))
     arr = np.array(rgba).astype(float)
     al = arr[..., 3:4] / 255.0
@@ -85,12 +108,7 @@ def reducir(rgba, ancho, alto, margen=0, abajo=True):
     rgb = np.where(a2 > 0, peq[..., :3] / np.maximum(a2, 1e-6), 0)
     rgb = np.clip(rgb, 0, 255)
     alfa = (peq[..., 3] >= 110) * 255
-    pieza = Image.fromarray(np.dstack([rgb, alfa]).astype(np.uint8), "RGBA")
-    lienzo = Image.new("RGBA", (ancho, alto), (0, 0, 0, 0))
-    x = (ancho - nw) // 2
-    y = alto - nh - margen if abajo else (alto - nh) // 2
-    lienzo.paste(pieza, (x, y))
-    return lienzo
+    return Image.fromarray(np.dstack([rgb, alfa]).astype(np.uint8), "RGBA")
 
 
 def paleta_comun(imgs, n=15):
@@ -131,3 +149,39 @@ def guardar(idx, transparente, paleta, ruta):
 def jasc(ruta, cols):
     with open(ruta, "w", newline="\r\n") as f:
         f.write("JASC-PAL\n0100\n16\n" + "".join("%d %d %d\n" % tuple(c) for c in cols))
+
+
+def _dilatar(m, n):
+    for _ in range(n):
+        m2 = m.copy()
+        m2[1:] |= m[:-1]; m2[:-1] |= m[1:]; m2[:, 1:] |= m[:, :-1]; m2[:, :-1] |= m[:, 1:]
+        m = m2
+    return m
+
+
+def figuras(img, caja, tolerancia=40, area_min=900, dilatar=2):
+    """Cajas de los dibujos sueltos dentro de 'caja' (el fondo es el color de las
+    esquinas), ordenadas de izquierda a derecha."""
+    a = np.array(img.convert("RGB").crop(caja)).astype(int)
+    m = np.ones(a.shape[:2], bool)
+    for c in (a[2, 2], a[2, -3], a[-3, 2], a[-3, -3]):
+        m &= np.abs(a - c).sum(axis=2) > tolerancia
+    etiq, _ = _componentes(_dilatar(m, dilatar))
+    out = []
+    for i in range(1, etiq.max() + 1):
+        ys, xs = np.nonzero(etiq == i)
+        if len(ys) and (xs.max() - xs.min()) * (ys.max() - ys.min()) >= area_min:
+            out.append((xs.min() + caja[0], ys.min() + caja[1], xs.max() + 1 + caja[0], ys.max() + 1 + caja[1]))
+    return sorted(out)
+
+
+def celdas(img, caja, n, **kw):
+    """n cajas de fotogramas en fila: las figuras sueltas si salen n; si no (auras o
+    puños que se tocan), la caja que las une partida en n trozos iguales."""
+    f = figuras(img, caja, **kw)
+    if len(f) == n:
+        return f
+    x0 = min(b[0] for b in f); x1 = max(b[2] for b in f)
+    y0 = min(b[1] for b in f); y1 = max(b[3] for b in f)
+    w = (x1 - x0) / n
+    return [(round(x0 + i * w), y0, round(x0 + (i + 1) * w), y1) for i in range(n)]

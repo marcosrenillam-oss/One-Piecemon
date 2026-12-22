@@ -1702,6 +1702,10 @@ enum __attribute__((packed)) Species
 
 // ONE PIECE: alias de los personajes de combate (reutilizan huecos de especies)
 #define SPECIES_OP_LUFFY        SPECIES_MANKEY
+#define SPECIES_OP_LUFFY_G2     SPECIES_PRIMEAPE    // Gear Second (Nv. 45)
+#define SPECIES_OP_LUFFY_G3     SPECIES_HITMONLEE   // Gear Third (Nv. 65)
+#define SPECIES_OP_LUFFY_G4     SPECIES_HITMONCHAN  // Gear Fourth (Nv. 75)
+#define SPECIES_OP_LUFFY_G5     SPECIES_ANNIHILAPE  // Gear Fifth (Nv. 85)
 #define SPECIES_OP_SENOR_COSTA  SPECIES_GYARADOS
 #define SPECIES_OP_MARINE       SPECIES_MACHOP
 #define SPECIES_OP_BANDIDO      SPECIES_EKANS

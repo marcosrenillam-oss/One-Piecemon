@@ -63,6 +63,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_LuckyRou
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Yasopp;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_WoopSlap;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_RedForce;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_BalsaMuelle;
 // ONE PIECE NPCS END EXTERN
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Hiker;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CyclingTriathleteM;
@@ -478,6 +479,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_OP_YASOPP] = &gObjectEventGraphicsInfo_OP_Yasopp,
     [OBJ_EVENT_GFX_OP_WOOP_SLAP] = &gObjectEventGraphicsInfo_OP_WoopSlap,
     [OBJ_EVENT_GFX_OP_RED_FORCE] = &gObjectEventGraphicsInfo_OP_RedForce,
+    [OBJ_EVENT_GFX_OP_BALSA] = &gObjectEventGraphicsInfo_OP_BalsaMuelle,
 // ONE PIECE NPCS END TABLA
     [OBJ_EVENT_GFX_HIKER] =                    &gObjectEventGraphicsInfo_Hiker,
     [OBJ_EVENT_GFX_CYCLING_TRIATHLETE_M] =     &gObjectEventGraphicsInfo_CyclingTriathleteM,
