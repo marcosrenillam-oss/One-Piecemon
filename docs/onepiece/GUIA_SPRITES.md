@@ -210,9 +210,6 @@ solo como referencia; no hay que volver a ejecutarlos.
   todas sus formas; el aura se pinta ya reducida, en lenguas finas, y la figura lleva su contorno.
   SHANKS: misma escala en las 4 formas; la espalda tapa el brazo con la capa, que cae en diagonal
   por los dos lados (`espalda_limpia`). Lámina: [`sprites/combate_tripulacion_v2.png`](sprites/combate_tripulacion_v2.png).
-- **LUCKY v3**: el brazo estirado con la pistola lo hacía diminuto en el recuadro. Ahora su lado
-  izquierdo de la lámina (brazo doblado, puño en la cadera) se refleja al derecho y la cara se
-  queda tal cual: sale mucho más grande. Combate lleva la pistola de la lámina colgando en la mano,
-  Máximo la capa y las charreteras. Su espalda es ese mismo cuerpo visto por detrás: pañuelo de
-  rayas con el nudo a un lado, pelo, nuca y, en Máximo, la capa con cuello dorado y pliegues.
-  Lámina: [`sprites/lucky_combate_v3.png`](sprites/lucky_combate_v3.png).
+- **LUCKY v4**: el frente (con su pistola) y la espalda (con su capa) son los de la lámina tal
+  cual, en las tres formas, igual que Benn; la forma solo se nota en el aura roja (Combate poca,
+  Máximo más). Lámina: [`sprites/lucky_combate_v4.png`](sprites/lucky_combate_v4.png).

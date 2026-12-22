@@ -27,8 +27,8 @@ RAIZ = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 REF = os.path.join(RAIZ, "op_tools/sprites/referencias")
 TRANSP = (115, 197, 164)
 
-# Todas las formas salen del sprite de combate grande de la lámina ("SPRITES DE COMBATE"):
-# nada de muñecos del mapa ampliados. Cada forma cambia lo que dice la lámina de formas.
+# Todas las formas usan el sprite de combate de la lámina ("SPRITES DE COMBATE") tal cual,
+# de frente y de espaldas; la forma solo se nota en el aura, como en Shanks.
 LUCKY_FRENTE = ("lucky_roux_completo", (456, 638, 592, 732))
 LUCKY_ESPALDA = ("lucky_roux_completo", (611, 638, 742, 732))
 BENN_FRENTE = ("benn_completo", (448, 645, 588, 750))
@@ -39,12 +39,13 @@ MORADO = ((128, 48, 192), (216, 160, 255))
 PERSONAJES = {
     "lucky": {
         "simbolo": "LuckyRoux", "shiny": "verde_a_azul",
-        "esc_frente": 62, "esc_espalda": 0.72,
+        "esc_frente": 58, "esc_espalda": 0.74,
         "formas": {
             "base": dict(carpeta="luckyroux", mapa="luckyroux"),
-            "combate": dict(carpeta="luckyroux_combate", mapa="luckyroux_combate"),
-            "maximo": dict(carpeta="luckyroux_maximo", mapa="luckyroux_maximo", aura=ROJO, nivel=1,
-                           muestra=[(232, 168, 24), (14, 16, 30), (64, 70, 112)]),
+            "combate": dict(carpeta="luckyroux_combate", mapa="luckyroux_combate", aura=ROJO, nivel=1,
+                            muestra=[(232, 168, 24)]),
+            "maximo": dict(carpeta="luckyroux_maximo", mapa="luckyroux_maximo", aura=ROJO, nivel=2,
+                           muestra=[(232, 168, 24)]),
         },
     },
     "benn": {
@@ -80,186 +81,15 @@ def cortar(nombre, caja):
     return Image.fromarray(pieza[ys.min():ys.max() + 1, xs.min():xs.max() + 1], "RGBA")
 
 
-# ---------------------------------------------------------------- colores de Lucky
-VERDE, VERDE_O = (72, 160, 64), (40, 104, 40)
-BLANCO, BLANCO_O = (248, 244, 224), (196, 196, 176)
-PIEL, PIEL_O = (248, 184, 128), (208, 128, 80)
-AZUL, AZUL_O = (48, 56, 104), (28, 32, 64)
-MARRON, MARRON_O = (152, 92, 40), (96, 56, 24)
-ORO, ORO_O = (240, 184, 56), (176, 112, 24)
-CAPA, CAPA_O, CAPA_C = (40, 44, 72), (26, 28, 48), (68, 74, 112)
-LINEA = (24, 20, 28)
-CARNE, CARNE_O, CARNE_C = (184, 96, 48), (120, 56, 24), (232, 152, 88)
-HUESO, HUESO_O = (248, 240, 216), (200, 184, 152)
-
-
-def _lienzo(pieza, izq=0, der=0, arriba=0, abajo=0):
-    a = np.array(pieza)
-    H, W = a.shape[:2]
-    b = np.zeros((H + arriba + abajo, W + izq + der, 4), np.uint8)
-    b[arriba:arriba + H, izq:izq + W] = a
-    return b
-
-
-EJE_LUCKY = 45.5          # centro del cuerpo de Lucky en la lámina
-
-
-def lucky_cuerpo():
-    """El Lucky de la lámina con los dos brazos: su lado izquierdo (brazo doblado, puño en la
-    cadera) se refleja al derecho; la cara se queda como la dibujó el usuario. Así cabe grande
-    en el recuadro, sin el brazo estirado que lo hacía diminuto."""
-    a = np.array(cortar(*LUCKY_FRENTE))
-    H, W = a.shape[:2]
-    Wn = int(2 * EJE_LUCKY) + 2
-    b = np.zeros((H, Wn, 4), np.uint8)
-    b[:, :min(W, Wn)] = a[:, :min(W, Wn)]
-    cara = R.elipse(H, Wn, 46, 19, 27, 20)
-    for x in range(int(EJE_LUCKY) + 1, Wn):
-        xs = int(round(2 * EJE_LUCKY - x))
-        for y in range(H):
-            if cara[y, x] and x < W and a[y, x, 3]:
-                continue
-            b[y, x] = a[y, xs]
-    ys, xs = np.nonzero(b[..., 3])
-    return b[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
-
-
-def _pistola():
-    """La pistola de la lámina (sin la mano), girada para llevarla colgando junto a la pierna."""
-    a = np.array(cortar(*LUCKY_FRENTE))[18:40, 88:]
-    r, g, b = (a[..., k].astype(int) for k in range(3))
-    piel = (r > 200) & (g > 130) & (b > 70) & (r - b > 60)
-    a[piel, 3] = 0
-    ys, xs = np.nonzero(a[..., 3])
-    a = a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
-    return np.rot90(a, -1)
-
-
 def lucky_frente(forma):
-    """Base: los puños en la cadera; Combate: además la pistola en la mano, apuntando al suelo;
-    Máximo: la capa negra de capitán con charreteras doradas (lámina de formas)."""
-    a = lucky_cuerpo()
-    H, W = a.shape[:2]
-    if forma in ("combate", "maximo"):
-        g = _pistola()
-        gh, gw = g.shape[:2]
-        b = np.zeros((H, W + 8, 4), np.uint8)
-        b[:, :W] = a
-        x0, y0 = W - 16, 34
-        m = g[..., 3] > 0
-        zona = b[y0:y0 + gh, x0:x0 + gw]
-        zona[m[:zona.shape[0], :zona.shape[1]]] = g[:zona.shape[0], :zona.shape[1]][m[:zona.shape[0], :zona.shape[1]]]
-        # la mano por encima de la culata
-        mano = a[y0:y0 + 14, x0:min(W, x0 + gw)]
-        mm = mano[..., 3] > 0
-        b[y0:y0 + 14, x0:min(W, x0 + gw)][mm] = mano[mm]
-        a = b
-        H, W = a.shape[:2]
-    if forma == "maximo":
-        pad = 5
-        b = np.zeros((H + 2, W + 2 * pad, 4), np.uint8)
-        b[2:, pad:pad + W] = a
-        a = b
-        H, W = a.shape[:2]
-        cx = EJE_LUCKY + pad
-        c = np.zeros_like(a)
-        capa = R.poligono(H, W, [(cx - 30, 16), (cx + 30, 16), (cx + 50, H - 8), (cx + 46, H - 1),
-                                 (cx - 46, H - 1), (cx - 50, H - 8)])
-        yy, xx = np.mgrid[:H, :W]
-        R.pinta(c, capa, lambda y, x: CAPA_C if (abs(x - cx) * 2 + y) % 19 < 2 else (CAPA_O if abs(x - cx) > 38 else CAPA), LINEA, 2)
-        m = a[..., 3] > 0
-        c[m] = a[m]
-        for sx in (-1, 1):                    # charreteras doradas con flecos
-            hx = cx + sx * 37
-            hom = R.elipse(H, W, hx, 30, 7, 3.5)
-            R.pinta(c, hom, lambda y, x: (252, 224, 120) if y < 29 else (ORO if y < 32 else ORO_O), LINEA, 1)
-            for k in range(-4, 5, 2):
-                X = int(round(hx + k))
-                c[33:37, X, :3] = ORO
-                c[36, X, :3] = ORO_O
-                c[33:37, X, 3] = 255
-        a = c
-    return Image.fromarray(a, "RGBA")
+    """Las tres formas son el Lucky de la lámina tal cual (con su pistola); la forma se nota
+    en el aura roja."""
+    return cortar(*LUCKY_FRENTE)
 
 
 def lucky_espalda(forma):
-    """El mismo cuerpo del frente visto por detrás: la cabeza con el pañuelo de rayas y su nudo, la nuca y el pelo, la
-    camiseta de rayas y los puños en la cadera; Combate lleva la pistola en la mano y Máximo la
-    capa negra con el cuello y las charreteras doradas (como la espalda de la lámina)."""
-    a = np.array(lucky_frente("base" if forma == "maximo" else forma)).copy()
-    H, W = a.shape[:2]
-    a = a[:, ::-1].copy()                     # de espaldas, la mano de la pistola cambia de lado
-    cx = W - 1 - EJE_LUCKY
-    if forma == "maximo":
-        # la capa negra de la lámina tapa la espalda y los brazos; arriba, el cuello dorado
-        pad = 6
-        b = np.zeros((H, W + 2 * pad, 4), np.uint8)
-        b[:, pad:pad + W] = a
-        a, W, cx = b, W + 2 * pad, cx + pad
-        yy, xx = np.mgrid[:H, :W]
-        bajo = H - 9                           # el bajo de la capa: se ven los zapatos debajo
-        ancho = 43 + (yy - 30) * 0.32
-        ondas = bajo + 2.0 * np.abs(np.sin((xx - cx) * np.pi / 10))
-        capa = (yy >= 30) & (np.abs(xx - cx) <= ancho) & (yy <= ondas)
-        capa &= ~((yy < 40) & (np.abs(xx - cx) > 32 + (yy - 30) * 1.6))   # hombros redondos
-
-        def tela(y, x):
-            k = int(x - cx + 5.5)
-            d = k % 13
-            arranque = 44 + (k // 13 % 3) * 5     # cada pliegue empieza a una altura
-            if y > arranque and d in (0, 1):
-                return (14, 16, 30)            # pliegues
-            if y > arranque + 2 and d == 2:
-                return (64, 70, 112)
-            return CAPA_O if abs(x - cx) > 38 + (y - 30) * 0.32 else CAPA
-        R.pinta(a, capa, tela, LINEA, 2)
-        cuello = R.elipse(H, W, cx, 32, 38, 5) & (np.mgrid[:H, :W][0] >= 29)
-        R.pinta(a, cuello, lambda y, x: (248, 216, 88) if y < 31 else ((232, 168, 24) if y < 34 else (168, 104, 16)), LINEA, 1)
-        for sx in (-1, 1):
-            for k in range(-4, 5, 2):
-                X = int(round(cx + sx * 35 + k))
-                a[36:41, X, :3] = ORO
-                a[40, X, :3] = ORO_O
-                a[36:41, X, 3] = 255
-    r, g, b = (a[..., k].astype(int) for k in range(3))
-    op = a[..., 3] > 0
-    cab = R.elipse(H, W, cx, 19, 27, 20) & op
-    yy, xx = np.mgrid[:H, :W]
-    camiseta = ((g > r + 25) | ((r > 215) & (g > 215) & (b > 190))) & (yy > 15)
-    cab &= ~camiseta
-    # que la cabeza sea una sola mancha redonda
-    cab = R.elipse(H, W, cx, 19, 26, 19) & (op | R.elipse(H, W, cx, 19, 25, 18))
-    cab &= ~(camiseta & (yy > 30))
-
-    def color(y, x):
-        if y < 27:                            # el pañuelo tapa toda la parte de arriba
-            claro = int((x - cx + 200) // 6) % 2 == 0
-            lat = abs(x - cx) > 19 or y > 23
-            if claro:
-                return BLANCO_O if lat else BLANCO
-            return VERDE_O if lat else VERDE
-        if y < 33:                            # pelo oscuro bajo el pañuelo
-            return (88, 64, 52) if (x * 2 + y) % 7 == 0 else (52, 38, 34)
-        return PIEL_O if abs(x - cx) > 17 or y > 37 else PIEL
-    R.pinta(a, cab, color, LINEA, 2)
-    a[cab & (yy == 27), :3] = LINEA
-    # nudo del pañuelo a un lado (en la lámina lo lleva en el lado izquierdo), con las puntas
-    kx = int(round(cx + 22))
-    for dx, ln in ((0, 7), (3, 6)):
-        for s in range(ln):
-            X0 = kx + dx + s // 3
-            for w in range(3):
-                X = X0 + w - 1
-                a[24 + s, X, :3] = LINEA if w != 1 and s < ln - 1 else (VERDE if (s // 2) % 2 else BLANCO)
-                a[24 + s, X, 3] = 255
-    nudo = R.elipse(H, W, kx, 24, 3.5, 3)
-    R.pinta(a, nudo, VERDE, LINEA, 1)
-    # pliegue de la nuca
-    for x in range(int(cx) - 12, int(cx) + 13):
-        y = 38 - int(round(((x - cx) / 12) ** 2 * 2))
-        if cab[y, x]:
-            a[y, x, :3] = PIEL_O
-    return Image.fromarray(a, "RGBA")
+    """La espalda de la lámina tal cual (con su capa) en las tres formas."""
+    return cortar(*LUCKY_ESPALDA)
 
 
 def benn_frente(forma):
