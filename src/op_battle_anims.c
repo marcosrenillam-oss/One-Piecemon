@@ -1,0 +1,333 @@
+// ONE PIECE: animaciones de ataque propias.
+//
+// Idea: un "controlador" (el puño, el pie, la cabeza o la palma de Luffy) se mueve
+// según un modo (recto, barrido, hacha, metralleta, campana) y deja su posición en
+// sPunta[slot]. Los tramos de goma (OP_AnimTramo) se colocan cada fotograma en línea
+// entre el hombro del atacante y esa punta: así el brazo se estira y se recoge.
+// Hay dos ranuras para poder estirar dos brazos a la vez (Bazooka Goma).
+//
+// También hay un proyectil lineal genérico (bala, fusil, navaja, saco, anillos y
+// mandíbulas del rey marino, insignia de la Marina).
+
+#include "global.h"
+#include "battle_anim.h"
+#include "random.h"
+#include "sprite.h"
+#include "op_battle_anims.h"
+#include "constants/battle_anim.h"
+
+// ---------------------------------------------------------------- gráficos
+const u32 gBattleAnimSpriteGfx_OP_Puno[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/puno.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_Puno[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/puno.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_Goma[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/goma.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_Goma[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/goma.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_Pie[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/pie.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_Pie[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/pie.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_Cabeza[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/cabeza.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_Cabeza[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/cabeza.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_Palma[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/palma.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_Palma[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/palma.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_Anillo[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/anillo.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_Anillo[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/anillo.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_Mandibula[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/mandibula.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_Mandibula[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/mandibula.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_Bala[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/bala.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_Bala[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/bala.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_Fusil[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/fusil.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_Fusil[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/fusil.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_Navaja[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/navaja.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_Navaja[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/navaja.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_Saco[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/saco.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_Saco[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/saco.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_Insignia[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/insignia.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_Insignia[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/insignia.pal", ".gbapal");
+
+// ---------------------------------------------------------------- estado compartido
+struct PuntaGoma
+{
+    s16 x, y;      // punta (puño, pie...)
+    s16 ox, oy;    // hombro del atacante
+    s16 tx, ty;    // objetivo
+    s16 px, py;    // punto intermedio (barrido, hacha, campana)
+    s16 modo, ida, espera, t;
+    bool8 activa;
+};
+
+static EWRAM_DATA struct PuntaGoma sPunta[2] = {0};
+
+static void OP_AnimControlador(struct Sprite *sprite);
+static void OP_AnimTramo(struct Sprite *sprite);
+static void OP_AnimLineal(struct Sprite *sprite);
+
+// ---------------------------------------------------------------- plantillas
+static const union AnimCmd sAnim_Frame0[] = { ANIMCMD_FRAME(0, 1), ANIMCMD_END };
+static const union AnimCmd sAnim_Frame1_16x16[] = { ANIMCMD_FRAME(4, 1), ANIMCMD_END };
+static const union AnimCmd sAnim_Frame1_64x32[] = { ANIMCMD_FRAME(32, 1), ANIMCMD_END };
+static const union AnimCmd *const sAnims_Frame0[] = { sAnim_Frame0 };
+static const union AnimCmd *const sAnims_Fogonazo[] = { sAnim_Frame1_16x16 };
+static const union AnimCmd *const sAnims_MandibulaAbajo[] = { sAnim_Frame1_64x32 };
+
+#define PLANTILLA(nombre, tag, tam, cb) \
+const struct SpriteTemplate nombre = \
+{ \
+    .tileTag = tag, \
+    .paletteTag = tag, \
+    .oam = &gOamData_AffineOff_ObjNormal_##tam, \
+    .anims = sAnims_Frame0, \
+    .images = NULL, \
+    .affineAnims = gDummySpriteAffineAnimTable, \
+    .callback = cb, \
+}
+
+PLANTILLA(gOPPunoSpriteTemplate, ANIM_TAG_OP_PUNO, 32x32, OP_AnimControlador);
+PLANTILLA(gOPPieSpriteTemplate, ANIM_TAG_OP_PIE, 32x32, OP_AnimControlador);
+PLANTILLA(gOPCabezaSpriteTemplate, ANIM_TAG_OP_CABEZA, 32x32, OP_AnimControlador);
+PLANTILLA(gOPPalmaSpriteTemplate, ANIM_TAG_OP_PALMA, 32x32, OP_AnimControlador);
+PLANTILLA(gOPTramoSpriteTemplate, ANIM_TAG_OP_GOMA, 8x8, OP_AnimTramo);
+PLANTILLA(gOPPunoLinealSpriteTemplate, ANIM_TAG_OP_PUNO, 32x32, OP_AnimLineal);
+PLANTILLA(gOPAnilloSpriteTemplate, ANIM_TAG_OP_ANILLO, 64x32, OP_AnimLineal);
+PLANTILLA(gOPMandibulaArribaSpriteTemplate, ANIM_TAG_OP_MANDIBULA, 64x32, OP_AnimLineal);
+PLANTILLA(gOPBalaSpriteTemplate, ANIM_TAG_OP_BALA, 16x16, OP_AnimLineal);
+PLANTILLA(gOPFusilSpriteTemplate, ANIM_TAG_OP_FUSIL, 32x32, OP_AnimLineal);
+PLANTILLA(gOPNavajaSpriteTemplate, ANIM_TAG_OP_NAVAJA, 32x32, OP_AnimLineal);
+PLANTILLA(gOPSacoSpriteTemplate, ANIM_TAG_OP_SACO, 32x32, OP_AnimLineal);
+PLANTILLA(gOPInsigniaSpriteTemplate, ANIM_TAG_OP_INSIGNIA, 16x16, OP_AnimLineal);
+
+const struct SpriteTemplate gOPMandibulaAbajoSpriteTemplate =
+{
+    .tileTag = ANIM_TAG_OP_MANDIBULA,
+    .paletteTag = ANIM_TAG_OP_MANDIBULA,
+    .oam = &gOamData_AffineOff_ObjNormal_64x32,
+    .anims = sAnims_MandibulaAbajo,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = OP_AnimLineal,
+};
+
+const struct SpriteTemplate gOPFogonazoSpriteTemplate =
+{
+    .tileTag = ANIM_TAG_OP_BALA,
+    .paletteTag = ANIM_TAG_OP_BALA,
+    .oam = &gOamData_AffineOff_ObjNormal_16x16,
+    .anims = sAnims_Fogonazo,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = OP_AnimLineal,
+};
+
+// ---------------------------------------------------------------- utilidades
+static bool8 AtacanteEsRival(void)
+{
+    return GetBattlerSide(gBattleAnimAttacker) == B_SIDE_OPPONENT;
+}
+
+// Dirección "hacia el rival": +1 si el atacante es nuestro (abajo a la izquierda).
+static s16 Sentido(void)
+{
+    return AtacanteEsRival() ? -1 : 1;
+}
+
+static s16 Interp(s16 a, s16 b, s32 t, s32 total)
+{
+    if (total <= 0)
+        return b;
+    return a + (s16)(((s32)(b - a) * t) / total);
+}
+
+// ---------------------------------------------------------------- controlador
+// arg0 modo, arg1 ranura, arg2 fotogramas de ida, arg3 fotogramas de espera,
+// arg4/arg5 desplazamiento sobre el objetivo (x se invierte si ataca el rival).
+enum
+{
+    MODO_RECTO,
+    MODO_BARRIDO,
+    MODO_HACHA,
+    MODO_METRALLETA,
+    MODO_CAMPANA,
+};
+
+static void OP_AnimControlador(struct Sprite *sprite)
+{
+    struct PuntaGoma *p;
+    s16 sentido = Sentido();
+    s16 t, ida, espera, fin;
+
+    if (sprite->data[7] == 0)
+    {
+        sprite->data[7] = 1;
+        sprite->data[0] = gBattleAnimArgs[1] & 1;
+        p = &sPunta[sprite->data[0]];
+        p->modo = gBattleAnimArgs[0];
+        p->ida = gBattleAnimArgs[2] > 0 ? gBattleAnimArgs[2] : 1;
+        p->espera = gBattleAnimArgs[3];
+        p->t = 0;
+        p->tx = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2) + gBattleAnimArgs[4] * sentido;
+        p->ty = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET) + gBattleAnimArgs[5];
+        p->ox = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2) + 10 * sentido;
+        p->oy = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET) - 4 * sentido;
+        if (sprite->data[0] == 1)
+            p->oy += 10;
+        p->x = p->ox;
+        p->y = p->oy;
+        p->activa = TRUE;
+        if (AtacanteEsRival())
+            sprite->oam.matrixNum |= ST_OAM_HFLIP;
+        switch (p->modo)
+        {
+        case MODO_BARRIDO:
+            p->px = p->tx - 30 * sentido;
+            p->py = p->ty + 18;
+            break;
+        case MODO_HACHA:
+            p->px = p->tx;
+            p->py = p->ty - 60;
+            break;
+        case MODO_CAMPANA:
+            p->px = p->ox - 22 * sentido;
+            p->py = p->oy + 10;
+            break;
+        default:
+            p->px = p->tx;
+            p->py = p->ty;
+            break;
+        }
+    }
+
+    p = &sPunta[sprite->data[0]];
+    t = p->t;
+    ida = p->ida;
+    espera = p->espera;
+    switch (p->modo)
+    {
+    case MODO_RECTO:
+    default:
+        fin = ida * 2 + espera;
+        if (t < ida)
+            p->x = Interp(p->ox, p->tx, t, ida), p->y = Interp(p->oy, p->ty, t, ida);
+        else if (t < ida + espera)
+            p->x = p->tx, p->y = p->ty;
+        else
+            p->x = Interp(p->tx, p->ox, t - ida - espera, ida), p->y = Interp(p->ty, p->oy, t - ida - espera, ida);
+        break;
+    case MODO_BARRIDO:
+    {
+        // ida hasta un lado del objetivo, barrido de lado a lado y vuelta
+        s16 qx = p->tx + 30 * sentido, qy = p->ty - 10;
+        fin = ida * 2 + espera;
+        if (t < ida)
+            p->x = Interp(p->ox, p->px, t, ida), p->y = Interp(p->oy, p->py, t, ida);
+        else if (t < ida + espera)
+            p->x = Interp(p->px, qx, t - ida, espera), p->y = Interp(p->py, qy, t - ida, espera);
+        else
+            p->x = Interp(qx, p->ox, t - ida - espera, ida), p->y = Interp(qy, p->oy, t - ida - espera, ida);
+        break;
+    }
+    case MODO_HACHA:
+        // sube muy alto, cae de golpe sobre el objetivo, espera y vuelve
+        fin = ida + 6 + espera + ida;
+        if (t < ida)
+            p->x = Interp(p->ox, p->px, t, ida), p->y = Interp(p->oy, p->py, t, ida);
+        else if (t < ida + 6)
+            p->x = p->tx, p->y = Interp(p->py, p->ty, t - ida, 6);
+        else if (t < ida + 6 + espera)
+            p->x = p->tx, p->y = p->ty;
+        else
+            p->x = Interp(p->tx, p->ox, t - ida - 6 - espera, ida), p->y = Interp(p->ty, p->oy, t - ida - 6 - espera, ida);
+        break;
+    case MODO_METRALLETA:
+        // puñetazos a sitios distintos del objetivo, uno cada 2 fotogramas
+        fin = espera;
+        if ((t & 1) == 0)
+        {
+            p->x = p->tx + (s16)(Random() % 41) - 20;
+            p->y = p->ty + (s16)(Random() % 37) - 20;
+        }
+        break;
+    case MODO_CAMPANA:
+        // la cabeza se va hacia atrás (se estira el cuello) y sale disparada
+        fin = ida * 3 + espera;
+        if (t < ida)
+            p->x = Interp(p->ox, p->px, t, ida), p->y = Interp(p->oy - 6, p->py, t, ida);
+        else if (t < ida * 2)
+            p->x = Interp(p->px, p->tx, t - ida, ida), p->y = Interp(p->py, p->ty, t - ida, ida);
+        else if (t < ida * 2 + espera)
+            p->x = p->tx, p->y = p->ty;
+        else
+            p->x = Interp(p->tx, p->ox, t - ida * 2 - espera, ida), p->y = Interp(p->ty, p->oy, t - ida * 2 - espera, ida);
+        break;
+    }
+
+    sprite->x = p->x;
+    sprite->y = p->y;
+    sprite->x2 = sprite->y2 = 0;
+    if (++p->t > fin)
+    {
+        p->activa = FALSE;
+        DestroyAnimSprite(sprite);
+    }
+}
+
+// ---------------------------------------------------------------- tramo de goma
+// arg0 ranura, arg1 índice i, arg2 total n.  Se coloca en la recta hombro-punta.
+static void OP_AnimTramo(struct Sprite *sprite)
+{
+    struct PuntaGoma *p;
+
+    if (sprite->data[7] == 0)
+    {
+        sprite->data[7] = 1;
+        sprite->data[0] = gBattleAnimArgs[0] & 1;
+        sprite->data[1] = gBattleAnimArgs[1];
+        sprite->data[2] = gBattleAnimArgs[2] > 0 ? gBattleAnimArgs[2] : 1;
+    }
+    p = &sPunta[sprite->data[0]];
+    if (!p->activa)
+    {
+        DestroyAnimSprite(sprite);
+        return;
+    }
+    sprite->x = Interp(p->ox, p->x, sprite->data[1], sprite->data[2]);
+    sprite->y = Interp(p->oy, p->y, sprite->data[1], sprite->data[2]);
+    // si el brazo está recogido, los tramos se esconden
+    {
+        s32 dx = p->x - p->ox, dy = p->y - p->oy;
+        sprite->invisible = (dx * dx + dy * dy) < 64;
+    }
+}
+
+// ---------------------------------------------------------------- proyectil lineal
+// arg0 desde (ANIM_ATTACKER/ANIM_TARGET), arg1 x, arg2 y,
+// arg3 hasta (ANIM_ATTACKER/ANIM_TARGET), arg4 x, arg5 y,
+// arg6 fotogramas del viaje, arg7 fotogramas de espera al llegar.
+// Las x se invierten si ataca el rival. Coordenadas sobre el centro del dibujo.
+static void OP_AnimLineal(struct Sprite *sprite)
+{
+    if (sprite->data[7] == 0)
+    {
+        s16 sentido = Sentido();
+        u8 desde = gBattleAnimArgs[0] == ANIM_ATTACKER ? gBattleAnimAttacker : gBattleAnimTarget;
+        u8 hasta = gBattleAnimArgs[3] == ANIM_ATTACKER ? gBattleAnimAttacker : gBattleAnimTarget;
+
+        sprite->data[7] = 1;
+        sprite->data[0] = GetBattlerSpriteCoord(desde, BATTLER_COORD_X_2) + gBattleAnimArgs[1] * sentido;
+        sprite->data[1] = GetBattlerSpriteCoord(desde, BATTLER_COORD_Y_PIC_OFFSET) + gBattleAnimArgs[2];
+        sprite->data[2] = GetBattlerSpriteCoord(hasta, BATTLER_COORD_X_2) + gBattleAnimArgs[4] * sentido;
+        sprite->data[3] = GetBattlerSpriteCoord(hasta, BATTLER_COORD_Y_PIC_OFFSET) + gBattleAnimArgs[5];
+        sprite->data[4] = gBattleAnimArgs[6] > 0 ? gBattleAnimArgs[6] : 1;
+        sprite->data[5] = gBattleAnimArgs[7];
+        sprite->data[6] = 0;
+        if (AtacanteEsRival())
+            sprite->oam.matrixNum |= ST_OAM_HFLIP;
+    }
+    {
+        s16 t = sprite->data[6];
+        s16 n = sprite->data[4];
+
+        if (t > n)
+            t = n;
+        sprite->x = Interp(sprite->data[0], sprite->data[2], t, n);
+        sprite->y = Interp(sprite->data[1], sprite->data[3], t, n);
+        if (++sprite->data[6] > n + sprite->data[5])
+            DestroyAnimSprite(sprite);
+    }
+}

@@ -13,6 +13,7 @@
 #include <mgba/core/blip_buf.h>
 #include <mgba/core/config.h>
 #include <mgba/core/log.h>
+#include <mgba/core/interface.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -89,6 +90,10 @@ int main(int argc, char** argv) {
 	blip_set_rates(core->getAudioChannel(core, 1), core->frequency(core), 32768);
 	if (!mCoreLoadFile(core, argv[1])) { fprintf(stderr, "load failed\n"); return 1; }
 	mCoreAutoloadSave(core);
+	// Reloj fijo (1 de junio de 2026, 10:00) que avanza con el tiempo emulado:
+	// así el azar del juego no depende de la hora real y los vídeos se repiten igual.
+	core->rtc.override = RTC_FAKE_EPOCH;
+	core->rtc.value = 1780308000000LL;
 	core->reset(core);
 	vout = fopen(argv[3], "wb");
 	aout = fopen(argv[4], "wb");

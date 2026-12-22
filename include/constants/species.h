@@ -1703,5 +1703,9 @@ enum __attribute__((packed)) Species
 // ONE PIECE: alias de los personajes de combate (reutilizan huecos de especies)
 #define SPECIES_OP_LUFFY        SPECIES_MANKEY
 #define SPECIES_OP_SENOR_COSTA  SPECIES_GYARADOS
+#define SPECIES_OP_MARINE       SPECIES_MACHOP
+#define SPECIES_OP_BANDIDO      SPECIES_EKANS
+#define SPECIES_OP_FRUTA_GOMA   SPECIES_VOLTORB   // solo para showmonpic
+#define SPECIES_OP_LUFFY_GOMA   SPECIES_ELECTRODE // solo para showmonpic
 
 #endif  // GUARD_CONSTANTS_SPECIES_H

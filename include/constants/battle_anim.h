@@ -425,7 +425,20 @@
 #define ANIM_TAG_TATSUGIRI_DROOPY           (ANIM_SPRITES_START + 410)
 #define ANIM_TAG_TATSUGIRI_STRETCHY         (ANIM_SPRITES_START + 411)
 #define ANIM_TAG_SAFARI_BAIT                (ANIM_SPRITES_START + 412)
-#define ANIM_TAG_COUNT                      GET_TRUE_SPRITE_INDEX(ANIM_TAG_SAFARI_BAIT + 1)
+// ONE PIECE
+#define ANIM_TAG_OP_PUNO                        (ANIM_SPRITES_START + 413)
+#define ANIM_TAG_OP_GOMA                        (ANIM_SPRITES_START + 414)
+#define ANIM_TAG_OP_PIE                         (ANIM_SPRITES_START + 415)
+#define ANIM_TAG_OP_CABEZA                      (ANIM_SPRITES_START + 416)
+#define ANIM_TAG_OP_PALMA                       (ANIM_SPRITES_START + 417)
+#define ANIM_TAG_OP_ANILLO                      (ANIM_SPRITES_START + 418)
+#define ANIM_TAG_OP_MANDIBULA                   (ANIM_SPRITES_START + 419)
+#define ANIM_TAG_OP_BALA                        (ANIM_SPRITES_START + 420)
+#define ANIM_TAG_OP_FUSIL                       (ANIM_SPRITES_START + 421)
+#define ANIM_TAG_OP_NAVAJA                      (ANIM_SPRITES_START + 422)
+#define ANIM_TAG_OP_SACO                        (ANIM_SPRITES_START + 423)
+#define ANIM_TAG_OP_INSIGNIA                    (ANIM_SPRITES_START + 424)
+#define ANIM_TAG_COUNT                      GET_TRUE_SPRITE_INDEX(ANIM_TAG_OP_INSIGNIA + 1)
 
 // battlers
 enum AnimBattler

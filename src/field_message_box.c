@@ -1,4 +1,5 @@
 #include "global.h"
+#include "op_retratos.h"
 #include "menu.h"
 #include "string_util.h"
 #include "task.h"
@@ -130,6 +131,7 @@ bool8 ShowFieldMessageFromBuffer(void)
 static void ExpandStringAndStartDrawFieldMessage(const u8 *str, bool32 allowSkippingDelayWithButtonPress)
 {
     StringExpandPlaceholders(gStringVar4, str);
+    OP_Retrato_DesdeTexto(gStringVar4); // ONE PIECE: retrato del que habla
     TrySpawnNamebox(gStringVar4, NAME_BOX_BASE_TILE_NUM);
     AddTextPrinterForMessage(allowSkippingDelayWithButtonPress);
     CreateTask_DrawFieldMessage();
@@ -146,6 +148,7 @@ void HideFieldMessageBox(void)
     DestroyTask_DrawFieldMessage();
     ClearDialogWindowAndFrame(0, TRUE);
     DestroyNamebox();
+    OP_Retrato_Ocultar();
     sFieldMessageBoxMode = FIELD_MESSAGE_BOX_HIDDEN;
 }
 

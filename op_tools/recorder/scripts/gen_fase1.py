@@ -43,6 +43,15 @@ andar('RIGHT', 4); l.append('wait 20')
 textos(5)
 andar('UP', 7); l.append('hold LEFT 8'); l.append('wait 20'); face[0] = 'LEFT'
 textos(3)
+# La hierba del huerto: aparece un enemigo (marine o bandido) y Luffy pelea
+for d, f in (('UP', 30), ('UP', 20), ('DOWN', 20), ('LEFT', 20), ('UP', 20)):
+    l.append('hold %s %d' % (d, f)); l.append('wait 10')
+face[0] = 'UP'
+l.append('wait 60'); shot()
+for _ in range(36):              # A: LUCHAR -> Pistola Goma -> textos, hasta ganar
+    l.extend(['press A', 'wait 54']); shot()
+l.append('wait 60'); shot()
+andar('RIGHT', 1); andar('DOWN', 2)
 andar('DOWN', 7)
 # Paseo por el pueblo hasta la casa del pescador
 andar('LEFT', 8); andar('DOWN', 6); andar('RIGHT', 4); andar('UP', 1); entrar()

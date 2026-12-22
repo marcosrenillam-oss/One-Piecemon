@@ -1432,6 +1432,19 @@ const struct BattleAnimation gBattleAnimTable[ANIM_TAG_COUNT] =
     BATTLE_ANIMATION(ANIM_TAG_TATSUGIRI_CURLY, gBattleAnimSpriteGfx_TatsugiriCurly, 0x200, gBattleAnimSpritePal_TatsugiriCurly),
     BATTLE_ANIMATION(ANIM_TAG_TATSUGIRI_DROOPY, gBattleAnimSpriteGfx_TatsugiriDroopy, 0x200, gBattleAnimSpritePal_TatsugiriDroopy),
     BATTLE_ANIMATION(ANIM_TAG_TATSUGIRI_STRETCHY, gBattleAnimSpriteGfx_TatsugiriStretchy, 0x200, gBattleAnimSpritePal_TatsugiriStretchy),
+    // ONE PIECE
+    BATTLE_ANIMATION(ANIM_TAG_OP_PUNO, gBattleAnimSpriteGfx_OP_Puno, 0x200, gBattleAnimSpritePal_OP_Puno),
+    BATTLE_ANIMATION(ANIM_TAG_OP_GOMA, gBattleAnimSpriteGfx_OP_Goma, 0x20, gBattleAnimSpritePal_OP_Goma),
+    BATTLE_ANIMATION(ANIM_TAG_OP_PIE, gBattleAnimSpriteGfx_OP_Pie, 0x200, gBattleAnimSpritePal_OP_Pie),
+    BATTLE_ANIMATION(ANIM_TAG_OP_CABEZA, gBattleAnimSpriteGfx_OP_Cabeza, 0x200, gBattleAnimSpritePal_OP_Cabeza),
+    BATTLE_ANIMATION(ANIM_TAG_OP_PALMA, gBattleAnimSpriteGfx_OP_Palma, 0x200, gBattleAnimSpritePal_OP_Palma),
+    BATTLE_ANIMATION(ANIM_TAG_OP_ANILLO, gBattleAnimSpriteGfx_OP_Anillo, 0x400, gBattleAnimSpritePal_OP_Anillo),
+    BATTLE_ANIMATION(ANIM_TAG_OP_MANDIBULA, gBattleAnimSpriteGfx_OP_Mandibula, 0x800, gBattleAnimSpritePal_OP_Mandibula),
+    BATTLE_ANIMATION(ANIM_TAG_OP_BALA, gBattleAnimSpriteGfx_OP_Bala, 0x100, gBattleAnimSpritePal_OP_Bala),
+    BATTLE_ANIMATION(ANIM_TAG_OP_FUSIL, gBattleAnimSpriteGfx_OP_Fusil, 0x200, gBattleAnimSpritePal_OP_Fusil),
+    BATTLE_ANIMATION(ANIM_TAG_OP_NAVAJA, gBattleAnimSpriteGfx_OP_Navaja, 0x200, gBattleAnimSpritePal_OP_Navaja),
+    BATTLE_ANIMATION(ANIM_TAG_OP_SACO, gBattleAnimSpriteGfx_OP_Saco, 0x200, gBattleAnimSpritePal_OP_Saco),
+    BATTLE_ANIMATION(ANIM_TAG_OP_INSIGNIA, gBattleAnimSpriteGfx_OP_Insignia, 0x80, gBattleAnimSpritePal_OP_Insignia),
 };
 
 const struct BattleAnimBackground gBattleAnimBackgroundTable[] =

@@ -93,8 +93,37 @@ Vídeos: [`videos/fase1_prologo.mp4`](videos/fase1_prologo.mp4) (partida) y
 - [x] Más vecinos: la molinera, dos niños que juegan a piratas, un marinero retirado,
   el nieto del alcalde, la hija del aldeano y la mujer del pescador
 
-Pendiente para más adelante: que los usuarios de Fruta sean débiles al MAR (tabla de
-tipos propia), dibujo de la mochila y textos de combate menos comunes aún en inglés.
+### Ronda 3 de retoques (hecha)
+
+- [x] Hierba alta en los huertos de Foosha: salen MARINES y BANDIDOS (nivel 2-5), solo dan
+  experiencia. Tienen dibujo propio de combate, tipo, habilidad y técnicas
+- [x] Fruta débil al MAR: el tipo MAR hace el doble a FRUTA; la goma aguanta el RAYO
+- [x] Técnicas de Luffy por nivel: Pistola Goma, Malicioso, Globo (3), Metralleta (6),
+  Látigo (9), Campana (12), Bazooka (16) y Hacha (21)
+- [x] Animaciones propias: el brazo, la pierna o el cuello se estiran de verdad con trozos de
+  goma; Metralleta lanza muchos puños. También el rey marino (Constricción con anillos,
+  Mordisco con mandíbulas), el marine (Culatazo, Disparo con fusil y fogonazo, ¡Firmes!) y el
+  bandido (Navajazo, Robo con navaja voladora, Arena)
+- [x] Rey marino redibujado como los del anime (cabeza de pez, aletas, sin cresta) y con un
+  sprite propio y distinto en el mapa
+- [x] Balsa de Luffy en vez del barco de Pokémon (con vela en el muelle, plana al navegar)
+- [x] Retratos en los diálogos de Luffy, Shanks, Makino, Higuma, Benn, Lucky Roux, Yasopp y
+  el alcalde
+- [x] Escena de la Fruta Goma Goma con dibujo de la fruta y de Luffy estirándose la mejilla
+- [x] Mochila pirata de cuero con calavera y pantalla con fondo de madera
+- [x] Combate en español: aprender técnicas, estados, eficacia, obediencia, berries, «un
+  pirata no huye» y la vuelta al bar tras perder
+- [x] Los nakamas propios siempre obedecen (aunque suban mucho de nivel)
+
+Pendiente: las etiquetas «BATTLE STATUS» y «MOVE INFO» del botón L, la Pokéball al sacar a
+Luffy y una pantalla propia para las transformaciones (Gears) cuando lleguen.
+
+## Navegación (idea para la Fase 2)
+
+- Mar abierto como en Pokémon Odyssey: se navega con el barco por un mar grande con
+  corrientes que empujan, y las islas aparecen por el camino
+- El barco cambia con la historia: balsa → bote de Coby → Going Merry → Thousand Sunny
+- El acceso al mar se abre por tramos según avanza la historia
 
 ## Fase 2: Shells Town
 

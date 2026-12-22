@@ -2,7 +2,7 @@
 @ Villa Foosha (exterior) - Prólogo, escenas 2, 3 y 5
 @ VAR_OP_PROLOGO = 1: Higuma en la villa
 @ VAR_OP_PROLOGO = 2: la orilla (Señor de la Costa, el brazo, el sombrero)
-@ VAR_OP_PROLOGO = 4: despedida, combate y partida en bote
+@ VAR_OP_PROLOGO = 4: despedida, combate y partida en balsa
 @ =====================================================================
 
 VillaFoosha_MapScripts::
@@ -251,7 +251,7 @@ VillaFoosha_Movement_SeaKingHuye:
 	walk_down
 	step_end
 
-@ ------------- Escena 5: la despedida, el combate y el bote -------------
+@ ------------- Escena 5: la despedida, el combate y la balsa -------------
 
 VillaFoosha_EventScript_MakinoOrilla::
 	lock
@@ -503,7 +503,7 @@ VillaFoosha_Text_MakinoAdios:
 	.string "viaje. ¡Ten mucho cuidado, LUFFY!$"
 
 VillaFoosha_Text_BotePregunta:
-	.string "Es el bote de LUFFY.\n"
+	.string "Es la balsa de LUFFY.\n"
 	.string "¿Zarpar hacia el mar?$"
 
 VillaFoosha_Text_BoteNo:

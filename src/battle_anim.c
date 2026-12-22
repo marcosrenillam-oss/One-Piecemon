@@ -12,6 +12,7 @@
 #include "dma3.h"
 #include "gpu_regs.h"
 #include "graphics.h"
+#include "op_battle_anims.h"
 #include "main.h"
 #include "malloc.h"
 #include "menu.h"

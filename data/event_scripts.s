@@ -1411,27 +1411,26 @@ gText_UnusedNicknameReceivedPokemon::
 	.string "the {STR_VAR_2} you received?$"
 
 gText_PlayerWhitedOut::
-	.string "{PLAYER} is out of usable\n"
-	.string "POKéMON!\p{PLAYER} whited out!$"
+	.string "¡A {PLAYER} no le quedan\n"
+	.string "nakamas en pie!\p{PLAYER} perdió el sentido…$"
 
 gText_FirstShouldRestoreMonsHealth::
-	.string "First, you should restore your\n"
-	.string "POKéMON to full health.$"
+	.string "Primero, que tu tripulación\n"
+	.string "recupere fuerzas.$"
 
 gText_MonsHealedShouldBuyPotions::
-	.string "Your POKéMON have been healed\n"
-	.string "to perfect health.\p"
-	.string "If your POKéMON's energy, HP,\n"
-	.string "is down, please come see us.\p"
-	.string "If you're planning to go far in the\n"
-	.string "field, you should buy some POTIONS\l"
-	.string "at the POKéMON MART.\p"
-	.string "We hope you excel!$"
+	.string "¡Listo! Tu tripulación está\n"
+	.string "como nueva.\p"
+	.string "Si os dan una paliza, volved\n"
+	.string "aquí a comer algo.\p"
+	.string "Y antes de zarpar lejos, llevad\n"
+	.string "comida en la mochila.\p"
+	.string "¡Suerte, piratas!$"
 
 gText_MonsHealed::
-	.string "Your POKéMON have been healed\n"
-	.string "to perfect health.\p"
-	.string "We hope you excel!$"
+	.string "¡Listo! Tu tripulación está\n"
+	.string "como nueva.\p"
+	.string "¡Suerte, piratas!$"
 
 gText_HadQuiteAnExperienceTakeRest::
 	.string "MOM: {PLAYER}!\n"

@@ -27697,6 +27697,24 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u16 gMonShinyPalette_OP_Luffy[] = INCGFX_U16("graphics/pokemon/onepiece/luffy/shiny.pal", ".gbapal");
     const u8 gMonIcon_OP_Luffy[] = INCGFX_U8("graphics/pokemon/onepiece/luffy/icon.png", ".4bpp.rlfast");
 
+    // Escena de la Fruta Goma Goma (op_tools/sprites/fruta_goma.py)
+    const u32 gMonFrontPic_OP_FrutaGoma[] = INCGFX_U32("graphics/pokemon/onepiece/fruta_goma/front.png", ".4bpp.smol");
+    const u16 gMonPalette_OP_FrutaGoma[] = INCGFX_U16("graphics/pokemon/onepiece/fruta_goma/normal.pal", ".gbapal");
+    const u32 gMonFrontPic_OP_LuffyGoma[] = INCGFX_U32("graphics/pokemon/onepiece/luffy_goma/front.png", ".4bpp.smol");
+    const u16 gMonPalette_OP_LuffyGoma[] = INCGFX_U16("graphics/pokemon/onepiece/luffy_goma/normal.pal", ".gbapal");
+
+    const u32 gMonFrontPic_OP_Marine[] = INCGFX_U32("graphics/pokemon/onepiece/marine/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_OP_Marine[] = INCGFX_U16("graphics/pokemon/onepiece/marine/normal.pal", ".gbapal");
+    const u32 gMonBackPic_OP_Marine[] = INCGFX_U32("graphics/pokemon/onepiece/marine/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_OP_Marine[] = INCGFX_U16("graphics/pokemon/onepiece/marine/shiny.pal", ".gbapal");
+    const u8 gMonIcon_OP_Marine[] = INCGFX_U8("graphics/pokemon/onepiece/marine/icon.png", ".4bpp.rlfast");
+
+    const u32 gMonFrontPic_OP_Bandido[] = INCGFX_U32("graphics/pokemon/onepiece/bandido/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_OP_Bandido[] = INCGFX_U16("graphics/pokemon/onepiece/bandido/normal.pal", ".gbapal");
+    const u32 gMonBackPic_OP_Bandido[] = INCGFX_U32("graphics/pokemon/onepiece/bandido/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_OP_Bandido[] = INCGFX_U16("graphics/pokemon/onepiece/bandido/shiny.pal", ".gbapal");
+    const u8 gMonIcon_OP_Bandido[] = INCGFX_U8("graphics/pokemon/onepiece/bandido/icon.png", ".4bpp.rlfast");
+
     const u32 gMonFrontPic_OP_SenorCosta[] = INCGFX_U32("graphics/pokemon/onepiece/senor_costa/anim_front.png", ".4bpp.smol");
     const u32 gMonBackPic_OP_SenorCosta[] = INCGFX_U32("graphics/pokemon/onepiece/senor_costa/back.png", ".4bpp.smol");
     const u8 gMonIcon_OP_SenorCosta[] = INCGFX_U8("graphics/pokemon/onepiece/senor_costa/icon.png", ".4bpp.rlfast");

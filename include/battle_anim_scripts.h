@@ -1025,4 +1025,20 @@ extern const u8 gBattleAnimSpecial_MonToSubstitute[];
 extern const u8 gBattleAnimSpecial_CriticalCaptureBallThrow[];
 extern const u8 gBattleAnimGeneral_ProtectedItself[];
 
+// ONE PIECE (data/op_battle_anim_scripts.inc)
+extern const u8 gBattleAnimMove_OP_PistolaGoma[];
+extern const u8 gBattleAnimMove_OP_GloboGoma[];
+extern const u8 gBattleAnimMove_OP_MetralletaGoma[];
+extern const u8 gBattleAnimMove_OP_LatigoGoma[];
+extern const u8 gBattleAnimMove_OP_BazookaGoma[];
+extern const u8 gBattleAnimMove_OP_HachaGoma[];
+extern const u8 gBattleAnimMove_OP_CampanaGoma[];
+extern const u8 gBattleAnimMove_OP_Constriccion[];
+extern const u8 gBattleAnimMove_OP_Mordisco[];
+extern const u8 gBattleAnimMove_OP_Culatazo[];
+extern const u8 gBattleAnimMove_OP_Disparo[];
+extern const u8 gBattleAnimMove_OP_Firmes[];
+extern const u8 gBattleAnimMove_OP_Navajazo[];
+extern const u8 gBattleAnimMove_OP_Robo[];
+
 #endif // GUARD_BATTLE_ANIM_SCRIPTS_H

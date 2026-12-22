@@ -267,9 +267,9 @@ put(21, 3, SIGN)
 # Colinas con molinos y huertos
 molino(4, 3); molino(9, 2); molino(31, 3)
 fill(4, 7, 3, 1, FLOWERS); fill(9, 6, 3, 1, FLOWERS); fill(31, 7, 3, 1, FLOWERS)
-fill(12, 3, 4, 3, blk(21)); valla(12, 6, 4)        # huerto junto a los molinos
-fill(25, 3, 5, 3, blk(21)); valla(25, 6, 5)
-fill(35, 6, 2, 3, blk(21))
+fill(12, 3, 4, 3, blk(13)); valla(12, 6, 4)        # hierba de encuentros (marines y bandidos)
+fill(25, 3, 5, 3, blk(13)); valla(25, 6, 5)
+fill(35, 5, 2, 3, blk(13))
 
 # Casas
 casa(3, 10, "marron")   # alcalde   (puerta 6,14)

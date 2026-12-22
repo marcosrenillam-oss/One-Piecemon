@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """SEÑOR DE LA COSTA: rey marino original (no es ningún Pokémon).
 
-Una anguila gigante verde que sale del mar: cabeza enorme con la boca llena de
-colmillos, ojos amarillos, bigotes largos, cresta y aletas rojas.
+Al estilo del rey marino del primer capítulo: una anguila gigante gris verdosa
+de cabeza ancha de pez, boca enorme llena de colmillos, ojos pequeños y
+amarillos, agallas a los lados y aletas del mismo tono que el cuerpo.
 Se dibuja con formas (cuerpo a lo largo de una curva, cabeza con elipses) a 4x
 y se reduce a la resolución de la GBA; luego se añaden contorno y detalles.
 
@@ -21,15 +22,15 @@ DEST = os.path.join(RAIZ, "graphics/pokemon/onepiece/senor_costa")
 PAL = [
     (152, 208, 160),  # 0 transparente
     (24, 32, 40),     # 1 contorno
-    (136, 200, 120),  # 2 verde claro (brillo)
-    (80, 152, 96),    # 3 verde
-    (48, 112, 80),    # 4 verde oscuro
-    (32, 72, 64),     # 5 verde sombra
-    (240, 224, 168),  # 6 vientre claro
-    (200, 168, 112),  # 7 vientre sombra
-    (248, 152, 72),   # 8 aleta clara
-    (216, 80, 48),    # 9 aleta
-    (136, 40, 40),    # 10 aleta oscura
+    (156, 196, 172),  # 2 gris verdoso claro (brillo)
+    (104, 150, 132),  # 3 gris verdoso
+    (70, 110, 102),   # 4 gris verdoso oscuro
+    (42, 72, 72),     # 5 sombra
+    (236, 228, 196),  # 6 vientre claro
+    (196, 184, 148),  # 7 vientre sombra
+    (128, 176, 176),  # 8 aleta clara
+    (84, 132, 140),   # 9 aleta
+    (52, 88, 100),    # 10 aleta oscura
     (88, 16, 32),     # 11 boca
     (224, 104, 112),  # 12 lengua
     (248, 248, 240),  # 13 dientes / espuma
@@ -38,7 +39,7 @@ PAL = [
 ]
 SHINY = list(PAL)
 SHINY[2:6] = [(200, 176, 120), (160, 128, 80), (120, 88, 56), (80, 56, 40)]   # pardo
-SHINY[8:11] = [(120, 200, 248), (64, 136, 216), (40, 72, 144)]
+SHINY[8:11] = [(232, 176, 112), (192, 128, 72), (128, 80, 48)]
 
 T, CONT, VC, VS, A1, A2, A3, BOCA, LENGUA, DIENTE, OJO, AGUA = 0, 1, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15
 LUZ = np.array([-0.55, -0.6, 0.58]); LUZ = LUZ / np.linalg.norm(LUZ)
@@ -92,7 +93,7 @@ class Lienzo:
         col = np.where(es_v, vcol, col)
         # manchas claras en el lomo
         mancha = (np.abs(s * vientre + 0.35) < 0.16) & (((arco[i] * 64 / 5.0) % 1.0) < 0.3)
-        col = np.where(mancha & ~es_v, 2, col)
+        col = np.where(mancha & ~es_v, 3, col)
         self.pintar(dentro, col, 1)
         if aletas:   # aletas dorsales en el lado contrario al vientre
             for k in range(20, len(pts) - 40, 34):
@@ -166,26 +167,22 @@ def px(a, x, y, c):
 def cabeza(L, cx, cy, esc, boca):
     """Cabeza mirando a la izquierda. boca: 0 cerrada .. 1 muy abierta."""
     S = lambda v: v * esc
-    # gorguera (aleta detrás de la cabeza)
-    for k in range(4):
-        a = -0.9 + k * 0.5
-        base = (cx + S(0.16), cy + S(0.02))
-        L.triangulo(base, (cx + S(0.16) + S(0.2) * math.cos(a), cy + S(0.02) + S(0.2) * math.sin(a)),
-                    (cx + S(0.16) + S(0.2) * math.cos(a + 0.4), cy + S(0.02) + S(0.2) * math.sin(a + 0.4)), 2)
-    # cresta
+    # agallas: tres láminas detrás de la cabeza, del color de las aletas
     for k in range(3):
-        bx = cx - S(0.02) + k * S(0.07)
-        L.triangulo((bx, cy - S(0.1)), (bx + S(0.05), cy - S(0.24) + k * S(0.02)), (bx + S(0.08), cy - S(0.08)), 3)
+        a = -0.5 + k * 0.45
+        base = (cx + S(0.15), cy + S(0.03))
+        L.triangulo(base, (cx + S(0.15) + S(0.13) * math.cos(a), cy + S(0.03) + S(0.13) * math.sin(a)),
+                    (cx + S(0.15) + S(0.13) * math.cos(a + 0.42), cy + S(0.03) + S(0.13) * math.sin(a + 0.42)), 2)
     ab = S(0.025 + 0.09 * boca)
     # mandíbula inferior
-    L.elipse(cx - S(0.07), cy + S(0.07) + ab, S(0.17), S(0.06), 0, 3, ang=-0.12 - 0.35 * boca, sombreado=True)
+    L.elipse(cx - S(0.08), cy + S(0.075) + ab, S(0.19), S(0.07), 0, 3, ang=-0.1 - 0.3 * boca, sombreado=True)
     # interior de la boca
     if boca > 0:
         L.triangulo((cx - S(0.25), cy + S(0.05)), (cx + S(0.1), cy + S(0.03)), (cx - S(0.2), cy + S(0.05) + ab * 1.6), 3, BOCA)
         L.elipse(cx - S(0.06), cy + S(0.06) + ab * 0.7, S(0.1), S(0.03), LENGUA, 3)
     # cráneo y hocico
-    L.elipse(cx, cy - S(0.02), S(0.17), S(0.12), 0, 3, sombreado=True)
-    L.elipse(cx - S(0.13), cy + S(0.02), S(0.14), S(0.065), 0, 3, ang=0.08, sombreado=True)
+    L.elipse(cx + S(0.01), cy - S(0.02), S(0.19), S(0.13), 0, 3, sombreado=True)
+    L.elipse(cx - S(0.12), cy + S(0.015), S(0.17), S(0.08), 0, 3, ang=0.05, sombreado=True)
 
 
 def detalles(a, cx, cy, esc, boca, tam):
@@ -220,12 +217,7 @@ def detalles(a, cx, cy, esc, boca, tam):
             px(a, lx, ly, DIENTE)
             if big and k % 2 == 1:
                 px(a, lx, ly - 1, DIENTE)
-    # bigotes largos
-    for (ox, oy, fx, fy) in ((-0.27, 0.03, -0.38, 0.30), (-0.2, 0.05, -0.24, 0.36)):
-        p0 = np.array([cx + S(ox), cy + S(oy)]); p3 = np.array([cx + S(fx), cy + S(fy)])
-        p1 = p0 + np.array([-S(0.12), S(0.02)]); p2 = p3 + np.array([S(0.05), -S(0.1)])
-        for x, y in bezier([p0, p1, p2, p3], 80):
-            px(a, *P(x, y), A1)
+
 
 
 def frente(boca, tam=64):

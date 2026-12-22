@@ -52,6 +52,13 @@ que recolorean y dibujan encima. Los archivos reales que usa el juego son:
 | Etiquetas de tipo One Piece | `graphics/types/*.png` y nombres en `src/data/types_info.h` | `op_tools/sprites/tipos.py` |
 | Cartel «SE BUSCA» de la tarjeta del jugador | `graphics/trainer_card/tiles.png` | `op_tools/sprites/tarjeta.py` |
 | Utilidades de pixel art (texto con la fuente del juego, degradados, guardado 4bpp/8bpp) | — | `op_tools/sprites/pixel.py` |
+| Enemigos de la hierba: MARINE y BANDIDO (frente, espalda, icono) | `graphics/pokemon/onepiece/marine/`, `bandido/` | `op_tools/sprites/salvajes.py` |
+| Piezas de las animaciones de ataque (puño, palma, pie, cabeza, brazo de goma, anillos, mandíbulas, bala, fusil, navaja, saco, insignia) | `graphics/battle_anims/sprites/onepiece/` | `op_tools/sprites/ataques.py` |
+| Rey marino (combate, espalda, icono y sprite propio del mapa) | `graphics/pokemon/onepiece/senor_costa/` | `op_tools/sprites/rey_marino.py` |
+| Balsa de Luffy (con vela en el muelle, sin mástil al navegar) | `graphics/object_events/pics/misc/mr_brineys_boat.png`, `graphics/field_effects/pics/surf_blob.png` | `op_tools/sprites/balsa.py` |
+| Retratos de los diálogos (Luffy, Shanks, Makino, Higuma, Benn, Lucky Roux, Yasopp, Alcalde) | `graphics/onepiece/retratos/` | `op_tools/sprites/retratos.py` |
+| Escena de la Fruta Goma Goma (la fruta y Luffy estirándose) | `graphics/pokemon/onepiece/fruta_goma/`, `luffy_goma/` | `op_tools/sprites/fruta_goma.py` |
+| Mochila pirata (cuero y calavera) y fondo de madera de la pantalla MOCHILA | `graphics/bag/` | `op_tools/sprites/mochila.py`, `mochila_fondo.py` |
 
 Los sprites de personajes del mapa son de 16×32: 9 fotogramas en una tira de 144×32.
 
@@ -90,3 +97,20 @@ Si te es más fácil, dibuja libremente (aunque no cumpla las reglas). Yo lo ada
 |---|---|
 | Canciones propias (MIDI + voicegroup `onepiece`) | `op_tools/musica/componer.py` |
 | Traducción de menús, tienda, opciones, guardar, caracteres y mensajes de combate | `op_tools/textos/traducir.py` |
+| Más mensajes de combate (aprender técnicas, estados, obediencia, berries, huir…) | `op_tools/textos/combate_es.py` |
+
+### Combate
+
+| Qué | Lo genera |
+|---|---|
+| Guiones de animación de las técnicas (`data/op_battle_anim_scripts.inc`) | `op_tools/combate/anims.py` |
+| Fichas de MARINE y BANDIDO (tipo, habilidad, técnicas) | `op_tools/combate/salvajes_especies.py` |
+
+Las animaciones usan código propio en `src/op_battle_anims.c`: un «controlador» mueve la
+punta del brazo (o de la pierna o del cuello) y una cadena de 15 tramos de goma la une al
+hombro de Luffy. Así Pistola Goma estira el brazo, Metralleta lanza dos brazos que golpean
+en sitios distintos cada pocos fotogramas, Látigo barre con la pierna, Hacha la levanta y la
+deja caer y Campana estira el cuello.
+
+Los retratos de los diálogos salen solos: si un texto empieza por `NOMBRE:` y hay retrato
+con ese nombre (`src/op_retratos.c`), se enseña encima del cuadro.

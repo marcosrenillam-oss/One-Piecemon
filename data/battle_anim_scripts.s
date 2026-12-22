@@ -35051,3 +35051,4 @@ gBattleAnimGeneral_ProtectedItself::
 	waitforvisualfinish
 	clearmonbg ANIM_ATTACKER
 	end
+	.include "data/op_battle_anim_scripts.inc"

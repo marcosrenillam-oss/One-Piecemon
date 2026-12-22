@@ -78,7 +78,10 @@ VillaFoosha_BarMakino_EventScript_Prologo::
 	@ --- La fruta ---
 	applymovement LOCALID_PLAYER, VillaFoosha_BarMakino_Movement_LuffyAlCofre
 	waitmovement 0
+	playse SE_M_HEAL_BELL
+	showmonpic SPECIES_OP_FRUTA_GOMA, 10, 3
 	msgbox VillaFoosha_BarMakino_Text_Fruta, MSGBOX_DEFAULT
+	hidemonpic
 	playse SE_M_BITE
 	waitse
 	msgbox VillaFoosha_BarMakino_Text_FrutaComida, MSGBOX_DEFAULT
@@ -92,7 +95,15 @@ VillaFoosha_BarMakino_EventScript_Prologo::
 	applymovement LOCALID_PLAYER, Common_Movement_FaceDown
 	waitmovement 0
 	playse SE_M_DIZZY_PUNCH
+	showmonpic SPECIES_OP_LUFFY_GOMA, 10, 3
+	setvar VAR_0x8004, 2
+	setvar VAR_0x8005, 0
+	setvar VAR_0x8006, 8
+	setvar VAR_0x8007, 2
+	special ShakeCamera
+	waitstate
 	msgbox VillaFoosha_BarMakino_Text_LuffyGoma, MSGBOX_DEFAULT
+	hidemonpic
 	closemessage
 	delay 20
 	@ --- Llegan los bandidos de Higuma ---

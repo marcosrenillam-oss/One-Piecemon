@@ -5,11 +5,27 @@
 static const struct LevelUpMove sOP_LuffyLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_MACH_PUNCH),    // Pistola Goma Goma
     LEVEL_UP_MOVE( 1, MOVE_LEER),          // Mirada desafiante
-    LEVEL_UP_MOVE( 4, MOVE_DEFENSE_CURL),  // Globo Goma Goma
-    LEVEL_UP_MOVE( 7, MOVE_COMET_PUNCH),   // Metralleta Goma Goma
-    LEVEL_UP_MOVE(10, MOVE_LOW_KICK),      // Látigo Goma Goma
-    LEVEL_UP_MOVE(15, MOVE_MEGA_PUNCH),    // Bazooka Goma Goma
+    LEVEL_UP_MOVE( 3, MOVE_DEFENSE_CURL),  // Globo Goma Goma
+    LEVEL_UP_MOVE( 6, MOVE_COMET_PUNCH),   // Metralleta Goma Goma
+    LEVEL_UP_MOVE( 9, MOVE_LOW_KICK),      // Látigo Goma Goma
+    LEVEL_UP_MOVE(12, MOVE_HEADBUTT),      // Campana Goma Goma
+    LEVEL_UP_MOVE(16, MOVE_MEGA_PUNCH),    // Bazooka Goma Goma
     LEVEL_UP_MOVE(21, MOVE_AXE_KICK),      // Hacha Goma Goma
+    LEVEL_UP_END
+};
+
+// Marines y bandidos de la hierba (solo dan experiencia)
+static const struct LevelUpMove sOP_MarineLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),        // Culatazo
+    LEVEL_UP_MOVE( 1, MOVE_FOCUS_ENERGY),  // ¡Firmes!
+    LEVEL_UP_MOVE( 4, MOVE_SONIC_BOOM),    // Disparo
+    LEVEL_UP_END
+};
+
+static const struct LevelUpMove sOP_BandidoLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_SCRATCH),       // Navajazo
+    LEVEL_UP_MOVE( 1, MOVE_SAND_ATTACK),   // Arena a los ojos
+    LEVEL_UP_MOVE( 4, MOVE_THIEF),         // Robo
     LEVEL_UP_END
 };
 
