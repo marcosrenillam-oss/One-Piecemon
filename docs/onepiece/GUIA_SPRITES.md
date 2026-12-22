@@ -212,4 +212,5 @@ solo como referencia; no hay que volver a ejecutarlos.
   por los dos lados (`espalda_limpia`). Lámina: [`sprites/combate_tripulacion_v2.png`](sprites/combate_tripulacion_v2.png).
 - **LUCKY v4**: el frente (con su pistola) y la espalda (con su capa) son los de la lámina tal
   cual, en las tres formas, igual que Benn; la forma solo se nota en el aura roja (Combate poca,
-  Máximo más). Lámina: [`sprites/lucky_combate_v4.png`](sprites/lucky_combate_v4.png).
+  Máximo más). De espaldas sale grande y cortado por abajo con el cuadro de texto, como Benn:
+  no se le ven los pies. Lámina: [`sprites/lucky_combate_v4.png`](sprites/lucky_combate_v4.png).

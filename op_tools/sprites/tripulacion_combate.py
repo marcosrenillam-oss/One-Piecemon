@@ -39,7 +39,9 @@ MORADO = ((128, 48, 192), (216, 160, 255))
 PERSONAJES = {
     "lucky": {
         "simbolo": "LuckyRoux", "shiny": "verde_a_azul",
-        "esc_frente": 58, "esc_espalda": 0.74,
+        # de espaldas, grande y cortado por abajo con el cuadro de texto, como Benn y Shanks:
+        # no se le ven los pies
+        "esc_frente": 58, "esc_espalda": 0.93,
         "formas": {
             "base": dict(carpeta="luckyroux", mapa="luckyroux"),
             "combate": dict(carpeta="luckyroux_combate", mapa="luckyroux_combate", aura=ROJO, nivel=1,
