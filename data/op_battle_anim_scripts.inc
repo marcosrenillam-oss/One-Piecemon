@@ -304,3 +304,34 @@ gBattleAnimMove_OP_Robo::
 	createsprite gOPSacoSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 0, -6, ANIM_ATTACKER, 0, -6, 14, 6
 	waitforvisualfinish
 	end
+
+gBattleAnimMove_OP_Botellazo::
+	playsewithpan SE_M_TAIL_WHIP, SOUND_PAN_ATTACKER
+	createsprite gOPBotellaSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 10, -16, ANIM_TARGET, 0, -12, 10, 2
+	delay 10
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=-12, relative_to=ANIM_TARGET, animation=0
+	playsewithpan SE_GLASS_FLUTE, SOUND_PAN_TARGET
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 4, 0, 8, 1
+	playsewithpan SE_M_COMET_PUNCH, SOUND_PAN_TARGET
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_TragoRon::
+	playsewithpan SE_M_SWAGGER, SOUND_PAN_ATTACKER
+	createsprite gOPBotellaSpriteTemplate, ANIM_ATTACKER, 0, ANIM_ATTACKER, 14, -4, ANIM_ATTACKER, 4, -20, 12, 24
+	delay 14
+	playsewithpan SE_M_SWAGGER2, SOUND_PAN_ATTACKER
+	blend_color_cycle selector=F_PAL_ATTACKER, delay=2, num_blends=3, initial_blend_y=0, target_blend_y=10, color=RGB(31, 4, 4)
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_ATTACKER, 2, 0, 12, 1
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_OP_Periodicazo::
+	playsewithpan SE_M_WING_ATTACK, SOUND_PAN_ATTACKER
+	createsprite gOPPeriodicoSpriteTemplate, ANIM_TARGET, 2, ANIM_ATTACKER, 0, -8, ANIM_TARGET, 0, -4, 9, 4
+	delay 9
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=-4, relative_to=ANIM_TARGET, animation=1
+	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_TARGET
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 6, 1
+	waitforvisualfinish
+	end

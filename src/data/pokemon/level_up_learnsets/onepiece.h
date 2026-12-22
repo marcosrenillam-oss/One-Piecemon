@@ -29,6 +29,28 @@ static const struct LevelUpMove sOP_BandidoLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
+// Perro callejero, gaviota mensajera y pirata borracho (ronda 4)
+static const struct LevelUpMove sOP_PerroLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_QUICK_ATTACK),  // Embestida
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),         // Ladrido
+    LEVEL_UP_MOVE( 4, MOVE_HYPER_FANG),    // Colmillazo
+    LEVEL_UP_END
+};
+
+static const struct LevelUpMove sOP_GaviotaLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_PECK),          // Picotazo
+    LEVEL_UP_MOVE( 1, MOVE_SUPERSONIC),    // Graznido
+    LEVEL_UP_MOVE( 3, MOVE_PAY_DAY),       // Periodicazo
+    LEVEL_UP_END
+};
+
+static const struct LevelUpMove sOP_PirataLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_POUND),         // Botellazo
+    LEVEL_UP_MOVE( 1, MOVE_HOWL),          // Trago de ron
+    LEVEL_UP_MOVE( 4, MOVE_DIZZY_PUNCH),   // Puño ebrio
+    LEVEL_UP_END
+};
+
 static const struct LevelUpMove sOP_SenorCostaLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_WRAP),
     LEVEL_UP_MOVE( 1, MOVE_LEER),

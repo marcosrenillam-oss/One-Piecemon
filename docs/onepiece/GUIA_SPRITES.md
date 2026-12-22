@@ -30,6 +30,9 @@ Láminas: [`sprites/fase1_sprites_v1.png`](sprites/fase1_sprites_v1.png) (person
 Red Force) y [`sprites/fase1_sprites_v0.png`](sprites/fase1_sprites_v0.png) (Luffy, combate y logo).
 Mapas: [`sprites/foosha_mapas_v1.png`](sprites/foosha_mapas_v1.png),
 [`sprites/foosha_exterior_v2.png`](sprites/foosha_exterior_v2.png) y [`sprites/foosha_bar_v2.png`](sprites/foosha_bar_v2.png).
+Ronda 4: [`sprites/rey_marino_v2.png`](sprites/rey_marino_v2.png), [`sprites/ataques_piezas_v2.png`](sprites/ataques_piezas_v2.png),
+[`sprites/enemigos_v2.png`](sprites/enemigos_v2.png), [`sprites/escenas_v1.png`](sprites/escenas_v1.png),
+[`sprites/titulo_animado_v1.png`](sprites/titulo_animado_v1.png), [`sprites/mar_este_v1.png`](sprites/mar_este_v1.png).
 Arranque y marcos: [`sprites/arranque_v1.png`](sprites/arranque_v1.png), [`sprites/marcos_v1.png`](sprites/marcos_v1.png).
 
 Todos son v0, hechos a partir de los sprites de Esmeralda (mismo estilo) con scripts
@@ -56,9 +59,13 @@ que recolorean y dibujan encima. Los archivos reales que usa el juego son:
 | Piezas de las animaciones de ataque (puño, palma, pie, cabeza, brazo de goma, anillos, mandíbulas, bala, fusil, navaja, saco, insignia) | `graphics/battle_anims/sprites/onepiece/` | `op_tools/sprites/ataques.py` |
 | Rey marino (combate, espalda, icono y sprite propio del mapa) | `graphics/pokemon/onepiece/senor_costa/` | `op_tools/sprites/rey_marino.py` |
 | Balsa de Luffy (con vela en el muelle, sin mástil al navegar) | `graphics/object_events/pics/misc/mr_brineys_boat.png`, `graphics/field_effects/pics/surf_blob.png` | `op_tools/sprites/balsa.py` |
-| Retratos de los diálogos (Luffy, Shanks, Makino, Higuma, Benn, Lucky Roux, Yasopp, Alcalde) | `graphics/onepiece/retratos/` | `op_tools/sprites/retratos.py` |
 | Escena de la Fruta Goma Goma (la fruta y Luffy estirándose) | `graphics/pokemon/onepiece/fruta_goma/`, `luffy_goma/` | `op_tools/sprites/fruta_goma.py` |
 | Mochila pirata (cuero y calavera) y fondo de madera de la pantalla MOCHILA | `graphics/bag/` | `op_tools/sprites/mochila.py`, `mochila_fondo.py` |
+| Enemigos PERRO, GAVIOTA y PIRATA (frente, espalda, icono) | `graphics/pokemon/onepiece/perro/`, `gaviota/`, `pirata/` | `op_tools/sprites/salvajes2.py` |
+| Viñetas de escenas (cuchillo, mordisco del rey marino, sombrero) | `graphics/pokemon/onepiece/navaja_escena/`, `mordisco/`, `sombrero/` | `op_tools/sprites/escenas.py` |
+| Bandera de la transición al combate | `graphics/battle_transitions/team_aqua.*`, `evil_team.pal` | `op_tools/sprites/transicion.py` |
+| Ficha pirata (pergamino y madera) | `graphics/summary_screen/tiles.png` | `op_tools/sprites/ficha_pirata.py` |
+| Título animado: capa del barco, sombrero y gaviota | `graphics/onepiece/arranque/titulo*.png/.bin` | `op_tools/sprites/arranque.py` |
 
 Los sprites de personajes del mapa son de 16×32: 9 fotogramas en una tira de 144×32.
 
@@ -75,6 +82,7 @@ Los mapas de Villa Foosha se generan con scripts que reutilizan baldosas de Esme
 | Interiores de las casas | `op_tools/maps/build_casas.py` |
 | Compilador de tilesets (paletas, baldosas, metatiles) | `op_tools/maps/compilador.py` |
 | Paleta de colores propia de cada lugar (Foosha) | `op_tools/maps/paletas_lugar.py` |
+| MAR DEL ESTE (corrientes con flechas, islotes) + tileset `mar_este` | `op_tools/maps/build_mar.py` |
 
 ### Si editas uno a mano
 
@@ -111,6 +119,3 @@ punta del brazo (o de la pierna o del cuello) y una cadena de 15 tramos de goma 
 hombro de Luffy. Así Pistola Goma estira el brazo, Metralleta lanza dos brazos que golpean
 en sitios distintos cada pocos fotogramas, Látigo barre con la pierna, Hacha la levanta y la
 deja caer y Campana estira el cuello.
-
-Los retratos de los diálogos salen solos: si un texto empieza por `NOMBRE:` y hay retrato
-con ese nombre (`src/op_retratos.c`), se enseña encima del cuadro.

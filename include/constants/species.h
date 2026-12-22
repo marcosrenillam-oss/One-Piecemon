@@ -1705,7 +1705,13 @@ enum __attribute__((packed)) Species
 #define SPECIES_OP_SENOR_COSTA  SPECIES_GYARADOS
 #define SPECIES_OP_MARINE       SPECIES_MACHOP
 #define SPECIES_OP_BANDIDO      SPECIES_EKANS
+#define SPECIES_OP_PERRO        SPECIES_GROWLITHE
+#define SPECIES_OP_GAVIOTA      SPECIES_SPEAROW
+#define SPECIES_OP_PIRATA       SPECIES_DROWZEE
 #define SPECIES_OP_FRUTA_GOMA   SPECIES_VOLTORB   // solo para showmonpic
 #define SPECIES_OP_LUFFY_GOMA   SPECIES_ELECTRODE // solo para showmonpic
+#define SPECIES_OP_SOMBRERO      SPECIES_KOFFING // solo para showmonpic
+#define SPECIES_OP_MORDISCO      SPECIES_MAGNETON // solo para showmonpic
+#define SPECIES_OP_NAVAJA_ESCENA SPECIES_MAGNEMITE // solo para showmonpic
 
 #endif  // GUARD_CONSTANTS_SPECIES_H

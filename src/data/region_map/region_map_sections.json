@@ -1638,6 +1638,14 @@
       "y": 13,
       "width": 1,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_MAR_DEL_ESTE",
+      "name": "EAST BLUE",
+      "x": 3,
+      "y": 13,
+      "width": 1,
+      "height": 1
     }
   ]
 }

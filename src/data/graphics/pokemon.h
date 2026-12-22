@@ -27698,6 +27698,12 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u8 gMonIcon_OP_Luffy[] = INCGFX_U8("graphics/pokemon/onepiece/luffy/icon.png", ".4bpp.rlfast");
 
     // Escena de la Fruta Goma Goma (op_tools/sprites/fruta_goma.py)
+    const u32 gMonFrontPic_OP_NavajaEscena[] = INCGFX_U32("graphics/pokemon/onepiece/navaja_escena/front.png", ".4bpp.smol");
+    const u16 gMonPalette_OP_NavajaEscena[] = INCGFX_U16("graphics/pokemon/onepiece/navaja_escena/normal.pal", ".gbapal");
+    const u32 gMonFrontPic_OP_Mordisco[] = INCGFX_U32("graphics/pokemon/onepiece/mordisco/front.png", ".4bpp.smol");
+    const u16 gMonPalette_OP_Mordisco[] = INCGFX_U16("graphics/pokemon/onepiece/mordisco/normal.pal", ".gbapal");
+    const u32 gMonFrontPic_OP_Sombrero[] = INCGFX_U32("graphics/pokemon/onepiece/sombrero/front.png", ".4bpp.smol");
+    const u16 gMonPalette_OP_Sombrero[] = INCGFX_U16("graphics/pokemon/onepiece/sombrero/normal.pal", ".gbapal");
     const u32 gMonFrontPic_OP_FrutaGoma[] = INCGFX_U32("graphics/pokemon/onepiece/fruta_goma/front.png", ".4bpp.smol");
     const u16 gMonPalette_OP_FrutaGoma[] = INCGFX_U16("graphics/pokemon/onepiece/fruta_goma/normal.pal", ".gbapal");
     const u32 gMonFrontPic_OP_LuffyGoma[] = INCGFX_U32("graphics/pokemon/onepiece/luffy_goma/front.png", ".4bpp.smol");
@@ -27714,6 +27720,24 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u32 gMonBackPic_OP_Bandido[] = INCGFX_U32("graphics/pokemon/onepiece/bandido/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_OP_Bandido[] = INCGFX_U16("graphics/pokemon/onepiece/bandido/shiny.pal", ".gbapal");
     const u8 gMonIcon_OP_Bandido[] = INCGFX_U8("graphics/pokemon/onepiece/bandido/icon.png", ".4bpp.rlfast");
+
+    const u32 gMonFrontPic_OP_Perro[] = INCGFX_U32("graphics/pokemon/onepiece/perro/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_OP_Perro[] = INCGFX_U16("graphics/pokemon/onepiece/perro/normal.pal", ".gbapal");
+    const u32 gMonBackPic_OP_Perro[] = INCGFX_U32("graphics/pokemon/onepiece/perro/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_OP_Perro[] = INCGFX_U16("graphics/pokemon/onepiece/perro/shiny.pal", ".gbapal");
+    const u8 gMonIcon_OP_Perro[] = INCGFX_U8("graphics/pokemon/onepiece/perro/icon.png", ".4bpp.rlfast");
+
+    const u32 gMonFrontPic_OP_Gaviota[] = INCGFX_U32("graphics/pokemon/onepiece/gaviota/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_OP_Gaviota[] = INCGFX_U16("graphics/pokemon/onepiece/gaviota/normal.pal", ".gbapal");
+    const u32 gMonBackPic_OP_Gaviota[] = INCGFX_U32("graphics/pokemon/onepiece/gaviota/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_OP_Gaviota[] = INCGFX_U16("graphics/pokemon/onepiece/gaviota/shiny.pal", ".gbapal");
+    const u8 gMonIcon_OP_Gaviota[] = INCGFX_U8("graphics/pokemon/onepiece/gaviota/icon.png", ".4bpp.rlfast");
+
+    const u32 gMonFrontPic_OP_Pirata[] = INCGFX_U32("graphics/pokemon/onepiece/pirata/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_OP_Pirata[] = INCGFX_U16("graphics/pokemon/onepiece/pirata/normal.pal", ".gbapal");
+    const u32 gMonBackPic_OP_Pirata[] = INCGFX_U32("graphics/pokemon/onepiece/pirata/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_OP_Pirata[] = INCGFX_U16("graphics/pokemon/onepiece/pirata/shiny.pal", ".gbapal");
+    const u8 gMonIcon_OP_Pirata[] = INCGFX_U8("graphics/pokemon/onepiece/pirata/icon.png", ".4bpp.rlfast");
 
     const u32 gMonFrontPic_OP_SenorCosta[] = INCGFX_U32("graphics/pokemon/onepiece/senor_costa/anim_front.png", ".4bpp.smol");
     const u32 gMonBackPic_OP_SenorCosta[] = INCGFX_U32("graphics/pokemon/onepiece/senor_costa/back.png", ".4bpp.smol");

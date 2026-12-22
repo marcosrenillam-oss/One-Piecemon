@@ -5,7 +5,8 @@ Genera:
   graphics/intro/copyright.png/.bin           aviso inicial (sustituye al copyright)
   graphics/onepiece/arranque/amanecer.png/.bin  intro 1: amanecer en el East Blue (240x224, se recorre)
   graphics/onepiece/arranque/bandera.png/.bin   intro 2: la bandera del Sombrero de Paja
-  graphics/onepiece/arranque/titulo.png/.bin    pantalla de título
+  graphics/onepiece/arranque/titulo.png/.bin, titulo_barco.bin   título animado (fondo + capa del barco)
+  graphics/onepiece/arranque/titulo_sombrero.png, titulo_gaviota.png  sprites del título
   include/op_arranque.h                          índices de paleta animados (olas, PULSA START)
 """
 import os, sys, math
@@ -281,6 +282,9 @@ def bandera():
 
 # ------------------------------------------------------------------ 4) título
 def titulo():
+    """Título animado en dos capas de 8bpp que comparten paleta:
+    BG0 = cielo, isla, mar y logo; BG1 = el Going Merry (entra navegando y se mece).
+    Además, sprites: el sombrero de paja que vuela con el viento y gaviotas."""
     W, H = 240, 160
     HOR = 112
     img = Image.new("RGB", (W, H))
@@ -295,11 +299,6 @@ def titulo():
         P.linea(img, [(25, HOR - 40), (25 + dx, HOR - 40 + dy + 4)], (56, 120, 56), 2)
     olas(img, 0, HOR, W, H, [(72, 136, 200), (64, 120, 192), (56, 104, 176), (48, 88, 160)],
          OLAS_DIA, densidad=7, semilla=8)
-    # Going Merry
-    merry(img, 128, 56, 1.15)
-    # espuma en el casco
-    for x in range(140, 232, 3):
-        img.putpixel((x, 134 + (x // 3) % 2), (240, 248, 248))
     # logo
     P.texto_grande(img, 104, 4, "ONE PIECE", 34, None, (24, 40, 104), grosor=3, fuente="DejaVuSans-Bold.ttf",
                    degradado=[(255, 248, 168), (255, 224, 72), (248, 176, 40), (232, 128, 24)], sombra=(16, 16, 48))
@@ -309,9 +308,64 @@ def titulo():
              paja_s=(200, 152, 48), cinta=(216, 40, 40), cont=(16, 16, 48))
     # PULSA START (con colores propios para parpadear)
     P.texto(img, 120, 140, "PULSA START", START_TINTA, START_SOMBRA, centrado=True)
-    P.guardar_8bpp(img, os.path.join(OUT, "titulo.png"), os.path.join(OUT, "titulo.bin"),
-                   paleta_fija=OLAS_DIA + [START_TINTA, START_SOMBRA], fondo=NEGRO)
-    img.save(os.path.join(OUT, "prev_titulo.png"))
+    fondo = img.convert("RGBA")
+
+    # Going Merry en su propia capa (transparente alrededor), un poco más bajo
+    # para no tapar el logo
+    barco = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    merry(barco, 128, BARCO_Y, 1.15)
+    for x in range(140, 232, 3):                 # espuma en el casco
+        barco.putpixel((x, BARCO_Y + 78 + (x // 3) % 2), (240, 248, 248, 255))
+    # el barco tapa el mar de debajo: no hace falta, el fondo ya tiene mar entero
+    n = P.guardar_8bpp_capas([fondo, barco], os.path.join(OUT, "titulo.png"),
+                             [os.path.join(OUT, "titulo.bin"), os.path.join(OUT, "titulo_barco.bin")],
+                             paleta_fija=OLAS_DIA + [START_TINTA, START_SOMBRA], fondo=NEGRO, anchos=[32, 64])
+    prev = fondo.copy(); prev.alpha_composite(barco)
+    prev.convert("RGB").save(os.path.join(OUT, "prev_titulo.png"))
+    print("titulo:", n, "baldosas de 8bpp (max 928)")
+    sprites_titulo()
+
+
+BARCO_Y = 60
+
+
+def sprites_titulo():
+    """Sombrero de paja (32x32) y gaviota (16x16, 2 fotogramas) para el título."""
+    TR = (0, 160, 160)
+    # sombrero visto un poco desde arriba
+    h = Image.new("RGB", (32, 32), TR)
+    PAJA, PAJA_S, PAJA_L, CINTA, CINTA_S, C = (248, 208, 88), (200, 152, 48), (255, 240, 160), (216, 40, 40), (152, 24, 32), (72, 48, 24)
+    P.elipse(h, 16, 20, 15, 6, C)                   # ala: contorno, sombra en el borde de abajo
+    P.elipse(h, 16, 20, 14, 5, PAJA_S)
+    P.elipse(h, 16, 19, 14, 5, PAJA)
+    P.elipse(h, 16, 13, 8, 8, C)
+    P.elipse(h, 16, 13, 7, 7, PAJA)
+    P.poligono(h, [(8, 14), (24, 14), (24, 22), (8, 22)], PAJA)   # borra el arco de abajo de la copa
+    P.poligono(h, [(8, 15), (24, 15), (24, 18), (8, 18)], CINTA)
+    P.poligono(h, [(8, 17), (24, 17), (24, 18), (8, 18)], CINTA_S)
+    P.elipse(h, 12, 9, 2, 1, PAJA_L)                # brillo en la copa
+    P.linea(h, [(5, 17), (7, 16)], PAJA_L)          # brillo en el ala
+    guardar_sprite(h, TR, "titulo_sombrero.png")
+    # gaviota: alas arriba / alas abajo
+    g = Image.new("RGB", (16, 32), TR)
+    B, G, PICO, C = (248, 248, 248), (160, 168, 184), (248, 176, 48), (56, 56, 72)
+    for f, alas in ((0, [(1, 4), (5, 7), (8, 8), (11, 7), (15, 4)]), (1, [(1, 10), (5, 8), (8, 8), (11, 8), (15, 10)])):
+        oy = f * 16
+        P.linea(g, [(x, y + oy) for x, y in alas], C, 2)
+        P.linea(g, [(x, y + oy - 1) for x, y in alas], B, 1)
+        P.elipse(g, 8, 9 + oy, 2, 1.5, B)
+        g.putpixel((7, 9 + oy), G)
+        g.putpixel((10, 9 + oy), PICO)
+    guardar_sprite(g, TR, "titulo_gaviota.png")
+
+
+def guardar_sprite(img, transparente, nombre):
+    pal, datos = P.a_indices(img, None, 16, transparente)
+    out = Image.new("P", img.size)
+    out.putdata([v for fila in datos for v in fila])
+    flat = [v for c in pal for v in c]
+    out.putpalette(flat + [0] * (768 - len(flat)))
+    out.save(os.path.join(OUT, nombre), bitmap_format="png", optimize=False)
 
 
 # ------------------------------------------------------------------ 5) fondo del menú principal

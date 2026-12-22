@@ -160,13 +160,38 @@ def generar():
                + ["\tdelay 6", "\tplaysewithpan SE_M_PAY_DAY, SOUND_PAN_TARGET"]
                + lineal("gOPSacoSpriteTemplate", "ANIM_TARGET", 0, -6, "ANIM_ATTACKER", 0, -6, 14, 6))
 
+    # --- pirata borracho ---
+    # Botellazo: la botella de ron vuela dando tumbos y se rompe en la cabeza.
+    g += guion("OP_Botellazo",
+               ["\tplaysewithpan SE_M_TAIL_WHIP, SOUND_PAN_ATTACKER"]
+               + lineal("gOPBotellaSpriteTemplate", "ANIM_ATTACKER", 10, -16, "ANIM_TARGET", 0, -12, 10, 2)
+               + ["\tdelay 10"] + golpe(0, -12, anim=0, sonido="SE_GLASS_FLUTE", sacudida=(4, 0, 8, 1))
+               + ["\tplaysewithpan SE_M_COMET_PUNCH, SOUND_PAN_TARGET"])
+
+    # Trago de ron: se lleva la botella a la boca, se pone colorado y se viene arriba.
+    g += guion("OP_TragoRon",
+               ["\tplaysewithpan SE_M_SWAGGER, SOUND_PAN_ATTACKER"]
+               + lineal("gOPBotellaSpriteTemplate", "ANIM_ATTACKER", 14, -4, "ANIM_ATTACKER", 4, -20, 12, 24, sobre="ANIM_ATTACKER", sub=0)
+               + ["\tdelay 14",
+                  "\tplaysewithpan SE_M_SWAGGER2, SOUND_PAN_ATTACKER",
+                  "\tblend_color_cycle selector=F_PAL_ATTACKER, delay=2, num_blends=3, initial_blend_y=0, target_blend_y=10, color=RGB(31, 4, 4)",
+                  "\tcreatevisualtask AnimTask_ShakeMon2, 2, ANIM_ATTACKER, 2, 0, 12, 1"])
+
+    # --- gaviota mensajera ---
+    # Periodicazo: tira el periódico enrollado a la cara del rival.
+    g += guion("OP_Periodicazo",
+               ["\tplaysewithpan SE_M_WING_ATTACK, SOUND_PAN_ATTACKER"]
+               + lineal("gOPPeriodicoSpriteTemplate", "ANIM_ATTACKER", 0, -8, "ANIM_TARGET", 0, -4, 9, 4)
+               + ["\tdelay 9"] + golpe(0, -4, anim=1, sonido="SE_M_DOUBLE_SLAP", sacudida=(3, 0, 6, 1)))
+
     cab = ["@ ONE PIECE: guiones de animación propios.",
            "@ Generado por op_tools/combate/anims.py. No editar a mano.", ""]
     return "\n".join(cab + g)
 
 
 NOMBRES = ["PistolaGoma", "GloboGoma", "MetralletaGoma", "LatigoGoma", "BazookaGoma", "HachaGoma",
-           "CampanaGoma", "Constriccion", "Mordisco", "Culatazo", "Disparo", "Firmes", "Navajazo", "Robo"]
+           "CampanaGoma", "Constriccion", "Mordisco", "Culatazo", "Disparo", "Firmes", "Navajazo", "Robo",
+           "Botellazo", "TragoRon", "Periodicazo"]
 
 if __name__ == "__main__":
     with open(SALIDA, "w") as f:

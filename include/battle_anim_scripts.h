@@ -1039,6 +1039,9 @@ extern const u8 gBattleAnimMove_OP_Culatazo[];
 extern const u8 gBattleAnimMove_OP_Disparo[];
 extern const u8 gBattleAnimMove_OP_Firmes[];
 extern const u8 gBattleAnimMove_OP_Navajazo[];
+extern const u8 gBattleAnimMove_OP_Botellazo[];
+extern const u8 gBattleAnimMove_OP_TragoRon[];
+extern const u8 gBattleAnimMove_OP_Periodicazo[];
 extern const u8 gBattleAnimMove_OP_Robo[];
 
 #endif // GUARD_BATTLE_ANIM_SCRIPTS_H

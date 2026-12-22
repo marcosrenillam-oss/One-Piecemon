@@ -3849,7 +3849,7 @@ static void PrintHeldItemName(void)
     }
     else if (sMonSummaryScreen->summary.item == ITEM_NONE)
     {
-        StringCopy(gStringVar1, COMPOUND_STRING("NONE"));
+        StringCopy(gStringVar1, COMPOUND_STRING("NADA"));
 
         if (!BXPY_SummaryScreen_ShouldShowFullItem(sMonSummaryScreen->mode))
             StringCopy(gStringVar1, BXPY_ReturnItemText(ITEM_NONE));
@@ -4758,6 +4758,7 @@ static void CreateCaughtBallSprite(struct Pokemon *mon)
     sMonSummaryScreen->spriteIds[SPRITE_ARR_ID_BALL] = CreateSprite(&gPokeBalls[ball].spriteTemplate, 16, 136, 0);
     gSprites[sMonSummaryScreen->spriteIds[SPRITE_ARR_ID_BALL]].callback = SpriteCallbackDummy;
     gSprites[sMonSummaryScreen->spriteIds[SPRITE_ARR_ID_BALL]].oam.priority = 3;
+    gSprites[sMonSummaryScreen->spriteIds[SPRITE_ARR_ID_BALL]].invisible = TRUE; // ONE PIECE: sin Pokéball
 }
 
 static void CreateSetStatusSprite(void)

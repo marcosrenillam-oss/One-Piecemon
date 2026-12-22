@@ -234,3 +234,57 @@ def guardar_4bpp_dedup(img, ruta_png, ruta_bin, fondo=(0, 0, 0), paleta=0):
     out.save(ruta_png, bits=4)
     open(ruta_bin, "wb").write(struct.pack("<1024H", *mapa))
     return len(tiles)
+
+
+def guardar_8bpp_capas(capas, ruta_png, rutas_bin, paleta_fija=None, fondo=None, anchos=None):
+    """Varias capas de fondo de 8bpp que comparten paleta y baldosas.
+
+    capas: imágenes RGBA (alfa < 128 = transparente -> índice 0).
+    Las baldosas iguales se guardan una vez (la 0 es la vacía) en una tira PNG;
+    cada capa recibe su mapa. anchos[i] = 64 da un mapa de 512x256 (dos bloques
+    de 32x32: la imagen en el izquierdo y el derecho vacío)."""
+    TRANS = (255, 0, 255)
+    rgbs = []
+    for c in capas:
+        c = c.convert("RGBA")
+        rgb = Image.new("RGB", c.size, TRANS)
+        rgb.paste(c, mask=c.split()[3].point(lambda a: 255 if a >= 128 else 0))
+        rgbs.append(rgb)
+    alto = sum(r.height for r in rgbs)
+    junta = Image.new("RGB", (rgbs[0].width, alto), TRANS)
+    y = 0
+    for r in rgbs:
+        junta.paste(r, (0, y)); y += r.height
+    pal, datos = a_indices(junta, paleta_fija, 257, TRANS)
+    # el índice 0 (transparente) se pinta del color de fondo pedido
+    pal[0] = q(fondo) if fondo is not None else (0, 0, 0)
+    if len(pal) > 256:
+        raise SystemExit("Demasiados colores: %d > 256" % len(pal))
+    tiles, lookup = [[0] * 64], {tuple([0] * 64): 0}
+    y0 = 0
+    for i, r in enumerate(rgbs):
+        tw, th = r.width // 8, r.height // 8
+        ancho = (anchos or [32] * len(capas))[i]
+        mapa = [0] * (ancho * 32)
+        for ty in range(th):
+            for tx in range(tw):
+                t = tuple(datos[y0 + ty * 8 + j][tx * 8 + k] for j in range(8) for k in range(8))
+                if t not in lookup:
+                    lookup[t] = len(tiles)
+                    tiles.append(list(t))
+                mapa[ty * 32 + tx] = lookup[t]      # siempre en el bloque izquierdo
+        y0 += r.height
+        open(rutas_bin[i], "wb").write(struct.pack("<%dH" % len(mapa), *mapa))
+    n = len(tiles)
+    filas = (n + 15) // 16
+    out = Image.new("P", (128, filas * 8))
+    px = out.load()
+    for i, t in enumerate(tiles):
+        ox, oy = (i % 16) * 8, (i // 16) * 8
+        for j in range(8):
+            for k in range(8):
+                px[ox + k, oy + j] = t[j * 8 + k]
+    flat = [v for c in pal for v in c]
+    out.putpalette(flat + [0] * (768 - len(flat)))
+    out.save(ruta_png, bitmap_format="png", optimize=False)
+    return n

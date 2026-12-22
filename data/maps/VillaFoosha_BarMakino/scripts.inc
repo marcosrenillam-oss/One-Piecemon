@@ -58,6 +58,7 @@ VillaFoosha_BarMakino_EventScript_Prologo::
 	@ --- La cicatriz bajo el ojo ---
 	msgbox VillaFoosha_BarMakino_Text_LuffyMirad, MSGBOX_DEFAULT
 	closemessage
+	showmonpic SPECIES_OP_NAVAJA_ESCENA, 10, 3
 	playse SE_M_CUT
 	setvar VAR_0x8004, 1
 	setvar VAR_0x8005, 1
@@ -66,6 +67,7 @@ VillaFoosha_BarMakino_EventScript_Prologo::
 	special ShakeCamera
 	waitstate
 	msgbox VillaFoosha_BarMakino_Text_Cicatriz, MSGBOX_DEFAULT
+	hidemonpic
 	closemessage
 	playse SE_PIN
 	applymovement LOCALID_BAR_SHANKS, Common_Movement_ExclamationMark

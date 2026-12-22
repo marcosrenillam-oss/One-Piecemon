@@ -4,6 +4,8 @@
 // según un modo (recto, barrido, hacha, metralleta, campana) y deja su posición en
 // sPunta[slot]. Los tramos de goma (OP_AnimTramo) se colocan cada fotograma en línea
 // entre el hombro del atacante y esa punta: así el brazo se estira y se recoge.
+// Todos los tramos de un brazo (y el puño) comparten una matriz afín que se gira hacia
+// donde apunta el brazo, así se ve un brazo continuo en vez de una cadena de bolas.
 // Hay dos ranuras para poder estirar dos brazos a la vez (Bazooka Goma).
 //
 // También hay un proyectil lineal genérico (bala, fusil, navaja, saco, anillos y
@@ -41,6 +43,10 @@ const u32 gBattleAnimSpriteGfx_OP_Saco[] = INCGFX_U32("graphics/battle_anims/spr
 const u16 gBattleAnimSpritePal_OP_Saco[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/saco.pal", ".gbapal");
 const u32 gBattleAnimSpriteGfx_OP_Insignia[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/insignia.png", ".4bpp.smol");
 const u16 gBattleAnimSpritePal_OP_Insignia[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/insignia.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_Botella[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/botella.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_Botella[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/botella.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_Periodico[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/periodico.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_Periodico[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/periodico.pal", ".gbapal");
 
 // ---------------------------------------------------------------- estado compartido
 struct PuntaGoma
@@ -51,6 +57,7 @@ struct PuntaGoma
     s16 px, py;    // punto intermedio (barrido, hacha, campana)
     s16 modo, ida, espera, t;
     bool8 activa;
+    u8 matriz;     // matriz afín compartida por los tramos (y el puño): gira el brazo
 };
 
 static EWRAM_DATA struct PuntaGoma sPunta[2] = {0};
@@ -83,7 +90,7 @@ PLANTILLA(gOPPunoSpriteTemplate, ANIM_TAG_OP_PUNO, 32x32, OP_AnimControlador);
 PLANTILLA(gOPPieSpriteTemplate, ANIM_TAG_OP_PIE, 32x32, OP_AnimControlador);
 PLANTILLA(gOPCabezaSpriteTemplate, ANIM_TAG_OP_CABEZA, 32x32, OP_AnimControlador);
 PLANTILLA(gOPPalmaSpriteTemplate, ANIM_TAG_OP_PALMA, 32x32, OP_AnimControlador);
-PLANTILLA(gOPTramoSpriteTemplate, ANIM_TAG_OP_GOMA, 8x8, OP_AnimTramo);
+PLANTILLA(gOPTramoSpriteTemplate, ANIM_TAG_OP_GOMA, 16x16, OP_AnimTramo);
 PLANTILLA(gOPPunoLinealSpriteTemplate, ANIM_TAG_OP_PUNO, 32x32, OP_AnimLineal);
 PLANTILLA(gOPAnilloSpriteTemplate, ANIM_TAG_OP_ANILLO, 64x32, OP_AnimLineal);
 PLANTILLA(gOPMandibulaArribaSpriteTemplate, ANIM_TAG_OP_MANDIBULA, 64x32, OP_AnimLineal);
@@ -92,6 +99,8 @@ PLANTILLA(gOPFusilSpriteTemplate, ANIM_TAG_OP_FUSIL, 32x32, OP_AnimLineal);
 PLANTILLA(gOPNavajaSpriteTemplate, ANIM_TAG_OP_NAVAJA, 32x32, OP_AnimLineal);
 PLANTILLA(gOPSacoSpriteTemplate, ANIM_TAG_OP_SACO, 32x32, OP_AnimLineal);
 PLANTILLA(gOPInsigniaSpriteTemplate, ANIM_TAG_OP_INSIGNIA, 16x16, OP_AnimLineal);
+PLANTILLA(gOPBotellaSpriteTemplate, ANIM_TAG_OP_BOTELLA, 32x32, OP_AnimLineal);
+PLANTILLA(gOPPeriodicoSpriteTemplate, ANIM_TAG_OP_PERIODICO, 32x32, OP_AnimLineal);
 
 const struct SpriteTemplate gOPMandibulaAbajoSpriteTemplate =
 {
@@ -125,6 +134,27 @@ static bool8 AtacanteEsRival(void)
 static s16 Sentido(void)
 {
     return AtacanteEsRival() ? -1 : 1;
+}
+
+// El puño y la palma giran con el brazo; el pie y la cabeza no.
+static bool8 GiraConElBrazo(struct Sprite *sprite)
+{
+    return sprite->template == &gOPPunoSpriteTemplate || sprite->template == &gOPPalmaSpriteTemplate;
+}
+
+// Usa la matriz compartida del brazo sin que el motor de sprites la toque.
+static void UsarMatriz(struct Sprite *sprite, u8 matriz)
+{
+    sprite->oam.affineMode = ST_OAM_AFFINE_NORMAL;
+    sprite->oam.matrixNum = matriz;
+    sprite->affineAnimPaused = TRUE;
+}
+
+// Antes de destruir: que DestroyAnimSprite no libere la matriz compartida.
+static void SoltarMatriz(struct Sprite *sprite)
+{
+    sprite->oam.affineMode = ST_OAM_AFFINE_OFF;
+    sprite->oam.matrixNum = 0;
 }
 
 static s16 Interp(s16 a, s16 b, s32 t, s32 total)
@@ -170,7 +200,10 @@ static void OP_AnimControlador(struct Sprite *sprite)
         p->x = p->ox;
         p->y = p->oy;
         p->activa = TRUE;
-        if (AtacanteEsRival())
+        p->matriz = AllocOamMatrix();
+        if (p->matriz != 0xFF && GiraConElBrazo(sprite))
+            UsarMatriz(sprite, p->matriz);
+        else if (AtacanteEsRival())
             sprite->oam.matrixNum |= ST_OAM_HFLIP;
         switch (p->modo)
         {
@@ -260,9 +293,22 @@ static void OP_AnimControlador(struct Sprite *sprite)
     sprite->x = p->x;
     sprite->y = p->y;
     sprite->x2 = sprite->y2 = 0;
+    if (p->matriz != 0xFF)
+    {
+        s16 dx = p->x - p->ox, dy = p->y - p->oy;
+        if (dx != 0 || dy != 0)
+            SetOamMatrixRotationScaling(p->matriz, 0x100, 0x100, ArcTan2Neg(dx, dy));
+    }
     if (++p->t > fin)
     {
         p->activa = FALSE;
+        if (p->matriz != 0xFF)
+        {
+            if (GiraConElBrazo(sprite))
+                SoltarMatriz(sprite);
+            FreeOamMatrix(p->matriz);
+            p->matriz = 0xFF;
+        }
         DestroyAnimSprite(sprite);
     }
 }
@@ -283,9 +329,13 @@ static void OP_AnimTramo(struct Sprite *sprite)
     p = &sPunta[sprite->data[0]];
     if (!p->activa)
     {
+        SoltarMatriz(sprite);
+        sprite->invisible = TRUE;
         DestroyAnimSprite(sprite);
         return;
     }
+    if (p->matriz != 0xFF && sprite->oam.affineMode == ST_OAM_AFFINE_OFF)
+        UsarMatriz(sprite, p->matriz);
     sprite->x = Interp(p->ox, p->x, sprite->data[1], sprite->data[2]);
     sprite->y = Interp(p->oy, p->y, sprite->data[1], sprite->data[2]);
     // si el brazo está recogido, los tramos se esconden

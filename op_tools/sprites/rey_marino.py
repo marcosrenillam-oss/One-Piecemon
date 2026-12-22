@@ -7,6 +7,10 @@ amarillos, agallas a los lados y aletas del mismo tono que el cuerpo.
 Se dibuja con formas (cuerpo a lo largo de una curva, cabeza con elipses) a 4x
 y se reduce a la resolución de la GBA; luego se añaden contorno y detalles.
 
+Ronda 4: dibujado como un sprite de Pokémon de GBA: el cuerpo entero enroscado (sin
+agua pintada), contorno de color, y en el mapa el formato de los Pokémon que te siguen
+(abajo, arriba y de lado, dos pasos cada uno).
+
 Genera en graphics/pokemon/onepiece/senor_costa/:
   anim_front.png (64x128, 2 fotogramas), back.png (64x64), icon.png (32x64),
   overworld.png (192x32, 6 fotogramas), normal.pal, shiny.pal, overworld_*.pal
@@ -21,7 +25,7 @@ DEST = os.path.join(RAIZ, "graphics/pokemon/onepiece/senor_costa")
 
 PAL = [
     (152, 208, 160),  # 0 transparente
-    (24, 32, 40),     # 1 contorno
+    (20, 40, 44),     # 1 contorno (verde muy oscuro, como en los sprites de GBA)
     (156, 196, 172),  # 2 gris verdoso claro (brillo)
     (104, 150, 132),  # 3 gris verdoso
     (70, 110, 102),   # 4 gris verdoso oscuro
@@ -103,13 +107,14 @@ class Lienzo:
                 self.triangulo(base, punta, atras, 2)
         return pts, perp, rad
 
-    def triangulo(self, a, b, c, parte, color=None):
+    def triangulo(self, a, b, c, parte, color=None, forzar=False):
         X, Y = self.X, self.Y
         def lado(p, q):
             return (X - q[0]) * (p[1] - q[1]) - (p[0] - q[0]) * (Y - q[1])
         d1, d2, d3 = lado(a, b), lado(b, c), lado(c, a)
         m = ~(((d1 < 0) | (d2 < 0) | (d3 < 0)) & ((d1 > 0) | (d2 > 0) | (d3 > 0)))
-        m &= self.parte == 0 if parte == 2 else True
+        if parte == 2 and not forzar:
+            m &= self.parte == 0
         if color is None:   # aleta: degradado del borde a la punta
             t = np.clip(np.hypot(X - b[0], Y - b[1]) / max(1e-6, np.hypot(a[0] - b[0], a[1] - b[1])), 0, 1)
             color = np.where(t < 0.35, A1, np.where(t < 0.75, A2, A3)).astype(np.uint8)
@@ -141,7 +146,8 @@ class Lienzo:
 
 
 def contorno(idx, parte):
-    """Contorno de 1 px: borde exterior y separación entre cabeza/cuerpo/aletas."""
+    """Contorno al estilo de los sprites de Pokémon de GBA: borde exterior oscuro (1) y
+    líneas interiores del tono más oscuro del cuerpo (5) entre cabeza, cuerpo y aletas."""
     h, w = idx.shape
     out = idx.copy()
     prio = {0: 0, 4: 1, 1: 2, 2: 2, 3: 3}
@@ -153,8 +159,11 @@ def contorno(idx, parte):
             for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                 xx, yy = x + dx, y + dy
                 q = parte[yy, xx] if 0 <= xx < w and 0 <= yy < h else 0
-                if q == 0 or (q != p and q != 4 and prio[q] > prio[p]):
+                if q == 0:
                     out[y, x] = CONT
+                    break
+                if q != p and q != 4 and prio[q] > prio[p]:
+                    out[y, x] = 5 if p != 2 else A3
                     break
     return out
 
@@ -172,7 +181,8 @@ def cabeza(L, cx, cy, esc, boca):
         a = -0.5 + k * 0.45
         base = (cx + S(0.15), cy + S(0.03))
         L.triangulo(base, (cx + S(0.15) + S(0.13) * math.cos(a), cy + S(0.03) + S(0.13) * math.sin(a)),
-                    (cx + S(0.15) + S(0.13) * math.cos(a + 0.42), cy + S(0.03) + S(0.13) * math.sin(a + 0.42)), 2)
+                    (cx + S(0.15) + S(0.13) * math.cos(a + 0.42), cy + S(0.03) + S(0.13) * math.sin(a + 0.42)), 2,
+                    forzar=True)
     ab = S(0.025 + 0.09 * boca)
     # mandíbula inferior
     L.elipse(cx - S(0.08), cy + S(0.075) + ab, S(0.19), S(0.07), 0, 3, ang=-0.1 - 0.3 * boca, sombreado=True)
@@ -220,32 +230,85 @@ def detalles(a, cx, cy, esc, boca, tam):
 
 
 
-def frente(boca, tam=64):
+def aleta_cola(L, base, ang, largo, abre=0.9):
+    """Aleta de la cola en abanico, con dos lóbulos."""
+    for d in (-abre / 2, abre / 2):
+        a1, a2 = ang + d - 0.22, ang + d + 0.22
+        L.triangulo(base, (base[0] + largo * math.cos(a1), base[1] + largo * math.sin(a1)),
+                    (base[0] + largo * math.cos(a2), base[1] + largo * math.sin(a2)), 2)
+
+
+def frente(boca, tam=64, bob=0.0):
+    """Cuerpo entero (como un sprite de Pokémon, sin agua): la cabeza abajo a la izquierda
+    rugiendo, el lomo se arquea por detrás hacia la derecha y la cola baja enroscada."""
     L = Lienzo(tam)
-    # cola que asoma del agua a la izquierda
-    L.cuerpo([(0.02, 1.02), (0.06, 0.62), (0.3, 0.62), (0.34, 1.02)], 0.06, 0.07, vientre=-1)
-    L.triangulo((0.02, 0.86), (-0.04, 0.68), (0.1, 0.8), 2)
-    # cuerpo en S hasta el cuello
-    L.cuerpo([(0.8, 1.05), (1.02, 0.6), (0.62, 0.66), (0.56, 0.34)], 0.12, 0.1, vientre=-1)
-    cabeza(L, 0.42, 0.3, 1.25, boca)
-    L.agua(0.86)
+    # lomo arqueado por detrás de la cabeza
+    L.cuerpo([(0.40, 0.55 + bob), (0.52, 0.30), (0.62, 0.10), (0.80, 0.12)], 0.12, 0.115, vientre=+1)
+    L.cuerpo([(0.80, 0.12), (1.00, 0.14), (1.02, 0.48), (0.84, 0.62)], 0.115, 0.09, vientre=+1)
+    # cola enroscada abajo a la derecha, acaba en abanico
+    L.cuerpo([(0.84, 0.62), (0.58, 0.76), (0.58, 0.98), (0.78, 0.88)], 0.09, 0.035, vientre=+1, aletas=False)
+    aleta_cola(L, (0.78, 0.88), -0.5, 0.19, abre=1.2)
+    cabeza(L, 0.30, 0.50 + bob, 1.15, boca)
     idx, parte = L.reducir()
     idx = contorno(idx, parte)
-    detalles(idx, 0.42, 0.3, 1.25, boca, tam)
+    detalles(idx, 0.30, 0.50 + bob, 1.15, boca, tam)
     return idx
 
 
-def pequeno(boca, mirar=-1, bob=0, tam=32):
-    """Cabeza y cuello asomando del agua (icono y sprite del mapa)."""
+def espalda(tam=64):
+    """De espaldas: el lomo arqueado y la nuca con las agallas, mirando hacia el rival."""
     L = Lienzo(tam)
-    L.cuerpo([(0.72, 1.05), (0.86, 0.7), (0.64, 0.62), (0.6, 0.4 + bob)], 0.15, 0.13, vientre=-1, aletas=False)
-    cabeza(L, 0.5, 0.36 + bob, 1.55, boca)
-    L.agua(0.84)
+    L.cuerpo([(0.62, 0.60), (0.50, 0.32), (0.40, 0.12), (0.22, 0.14)], 0.13, 0.12, vientre=-1)
+    L.cuerpo([(0.22, 0.14), (0.00, 0.16), (-0.02, 0.52), (0.16, 0.64)], 0.12, 0.09, vientre=-1)
+    L.cuerpo([(0.16, 0.64), (0.36, 0.80), (0.30, 0.99), (0.07, 0.92)], 0.09, 0.035, vientre=-1, aletas=False)
+    aleta_cola(L, (0.07, 0.92), -2.2, 0.22, abre=1.2)
+    cx, cy = 0.70, 0.62
+    for k in range(3):
+        for lado in (-1, 1):
+            ang = (-2.2 if lado < 0 else -0.95) + lado * 0.38 * k
+            L.triangulo((cx, cy), (cx + 0.2 * math.cos(ang - 0.17), cy + 0.2 * math.sin(ang - 0.17)),
+                        (cx + 0.2 * math.cos(ang + 0.17), cy + 0.2 * math.sin(ang + 0.17)), 2, forzar=True)
+    L.elipse(cx, cy, 0.2, 0.15, 0, 3, ang=0.1, sombreado=True)
+    L.elipse(cx + 0.02, cy + 0.12, 0.15, 0.08, 0, 3, sombreado=True)
+    idx, parte = L.reducir()
+    return contorno(idx, parte)
+
+
+def mapa(vista, paso, tam=32):
+    """Sprite del mapa (32x32) en el formato de los Pokémon que te siguen: cuerpo entero.
+    vista: 'abajo', 'arriba' o 'lado' (mirando a la izquierda)."""
+    L = Lienzo(tam)
+    b = 0.025 * paso
+    if vista == "abajo":
+        L.cuerpo([(0.12, 0.92), (0.05, 0.55), (0.40, 0.66), (0.40, 0.42 + b)], 0.15, 0.13, vientre=-1, aletas=False)
+        L.cuerpo([(0.92, 0.94), (0.96, 0.62), (0.70, 0.72), (0.78, 0.50)], 0.1, 0.05, vientre=+1, aletas=False)
+        aleta_cola(L, (0.78, 0.5), -1.6, 0.2)
+        cabeza(L, 0.46, 0.34 + b, 1.45, 0.7 + 0.3 * paso)
+        idx, parte = L.reducir()
+        idx = contorno(idx, parte)
+        detalles(idx, 0.46, 0.34 + b, 1.45, 0.7 + 0.3 * paso, tam)
+        return idx
+    if vista == "arriba":
+        L.cuerpo([(0.50, 1.0), (0.05, 0.85), (0.15, 0.45), (0.50, 0.50)], 0.12, 0.06, vientre=-1, aletas=False)
+        aleta_cola(L, (0.5, 0.5), -0.4, 0.2)
+        L.cuerpo([(0.95, 1.0), (0.55, 0.95), (0.55, 0.65), (0.55, 0.42 + b)], 0.17, 0.15, vientre=+1, aletas=False)
+        for k in range(3):
+            for lado in (-1, 1):
+                ang = (-2.0 if lado < 0 else -1.15) + lado * 0.4 * k
+                base = (0.55, 0.36 + b)
+                L.triangulo(base, (base[0] + 0.24 * math.cos(ang - 0.2), base[1] + 0.24 * math.sin(ang - 0.2)),
+                            (base[0] + 0.24 * math.cos(ang + 0.2), base[1] + 0.24 * math.sin(ang + 0.2)), 2,
+                            forzar=True)
+        L.elipse(0.55, 0.32 + b, 0.24, 0.17, 0, 3, sombreado=True)
+        idx, parte = L.reducir()
+        return contorno(idx, parte)
+    # lado: de perfil, mirando a la izquierda, con el cuerpo ondulando detrás
+    L.cuerpo([(0.40, 0.62 + b), (0.70, 0.95), (0.95, 0.55), (0.98, 0.32 - b)], 0.14, 0.06, vientre=+1, aletas=False)
+    aleta_cola(L, (0.97, 0.33 - b), -1.3, 0.2)
+    cabeza(L, 0.36, 0.42 + b, 1.45, 0.5 + 0.4 * paso)
     idx, parte = L.reducir()
     idx = contorno(idx, parte)
-    detalles(idx, 0.5, 0.36 + bob, 1.55, boca, tam)
-    if mirar > 0:
-        idx = idx[:, ::-1].copy()
+    detalles(idx, 0.36, 0.42 + b, 1.45, 0.5 + 0.4 * paso, tam)
     return idx
 
 
@@ -280,22 +343,22 @@ def a_paleta(arr, origen, destino):
 
 def main():
     os.makedirs(DEST, exist_ok=True)
-    f0, f1 = frente(0.55), frente(1.0)
+    f0, f1 = frente(0.55), frente(1.0, bob=-0.02)
     a_png(np.vstack([f0, f1]), PAL, os.path.join(DEST, "anim_front.png"))
-    a_png(f0[:, ::-1].copy(), PAL, os.path.join(DEST, "back.png"))
+    a_png(espalda(), PAL, os.path.join(DEST, "back.png"))
     icono_pal = leer_jasc(os.path.join(RAIZ, "graphics/pokemon/icon_palettes/pal4.pal"))
-    ic = np.vstack([pequeno(0.6), pequeno(1.0, bob=0.03)])
+    ic = np.vstack([mapa("abajo", 0), mapa("abajo", 1)])
     a_png(a_paleta(ic, PAL, icono_pal), icono_pal, os.path.join(DEST, "icon.png"))
-    ow = [pequeno(0.6), pequeno(1.0, bob=0.03), pequeno(0.2, mirar=1), pequeno(0.5, mirar=1, bob=0.03),
-          pequeno(0.6), pequeno(1.0, bob=0.03)]
+    ow = [mapa("abajo", 0), mapa("abajo", 1), mapa("arriba", 0), mapa("arriba", 1),
+          mapa("lado", 0), mapa("lado", 1)]
     a_png(np.hstack(ow), PAL, os.path.join(DEST, "overworld.png"))
     for nombre, pal in (("normal", PAL), ("shiny", SHINY)):
         jasc(os.path.join(DEST, nombre + ".pal"), pal)
         jasc(os.path.join(DEST, "overworld_%s.pal" % nombre), pal)
     print("Señor de la Costa ->", DEST)
     if "--preview" in sys.argv:
-        img = Image.new("RGB", (64 * 4 * 3 + 32 * 4 + 40, 64 * 4 + 32 * 4 + 20), (40, 40, 48))
-        for k, a in enumerate((f0, f1, f0[:, ::-1])):
+        img = Image.new("RGB", (64 * 4 * 3 + 32 * 4 + 40, 64 * 4 + 32 * 4 + 20), (152, 208, 160))
+        for k, a in enumerate((f0, f1, espalda())):
             im = Image.fromarray(a, "P"); im.putpalette([v for c in PAL for v in c])
             img.paste(im.convert("RGB").resize((256, 256), 0), (k * 266, 0))
         ici = Image.open(os.path.join(DEST, "icon.png")).convert("RGB")

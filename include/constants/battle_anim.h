@@ -438,7 +438,9 @@
 #define ANIM_TAG_OP_NAVAJA                      (ANIM_SPRITES_START + 422)
 #define ANIM_TAG_OP_SACO                        (ANIM_SPRITES_START + 423)
 #define ANIM_TAG_OP_INSIGNIA                    (ANIM_SPRITES_START + 424)
-#define ANIM_TAG_COUNT                      GET_TRUE_SPRITE_INDEX(ANIM_TAG_OP_INSIGNIA + 1)
+#define ANIM_TAG_OP_BOTELLA                     (ANIM_SPRITES_START + 425)
+#define ANIM_TAG_OP_PERIODICO                   (ANIM_SPRITES_START + 426)
+#define ANIM_TAG_COUNT                      GET_TRUE_SPRITE_INDEX(ANIM_TAG_OP_PERIODICO + 1)
 
 // battlers
 enum AnimBattler

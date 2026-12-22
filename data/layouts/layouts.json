@@ -9389,6 +9389,17 @@
       "border_filepath": "data/layouts/VillaFoosha_CasaPescador/border.bin",
       "blockdata_filepath": "data/layouts/VillaFoosha_CasaPescador/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MAR_ESTE",
+      "name": "MarEste_Layout",
+      "width": 64,
+      "height": 40,
+      "primary_tileset": "gTileset_GeneralFoosha",
+      "secondary_tileset": "gTileset_MarEste",
+      "border_filepath": "data/layouts/MarEste/border.bin",
+      "blockdata_filepath": "data/layouts/MarEste/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

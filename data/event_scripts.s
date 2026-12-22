@@ -138,6 +138,7 @@ gStdScripts_End::
 	.include "data/maps/VillaFoosha_CasaLuffy/scripts.inc"
 	.include "data/maps/VillaFoosha_CasaAldeano/scripts.inc"
 	.include "data/maps/VillaFoosha_CasaPescador/scripts.inc"
+	.include "data/maps/MarEste/scripts.inc"
 	.include "data/maps/PetalburgCity/scripts.inc"
 	.include "data/maps/SlateportCity/scripts.inc"
 	.include "data/maps/MauvilleCity/scripts.inc"

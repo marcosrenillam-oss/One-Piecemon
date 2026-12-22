@@ -1434,7 +1434,7 @@ const struct BattleAnimation gBattleAnimTable[ANIM_TAG_COUNT] =
     BATTLE_ANIMATION(ANIM_TAG_TATSUGIRI_STRETCHY, gBattleAnimSpriteGfx_TatsugiriStretchy, 0x200, gBattleAnimSpritePal_TatsugiriStretchy),
     // ONE PIECE
     BATTLE_ANIMATION(ANIM_TAG_OP_PUNO, gBattleAnimSpriteGfx_OP_Puno, 0x200, gBattleAnimSpritePal_OP_Puno),
-    BATTLE_ANIMATION(ANIM_TAG_OP_GOMA, gBattleAnimSpriteGfx_OP_Goma, 0x20, gBattleAnimSpritePal_OP_Goma),
+    BATTLE_ANIMATION(ANIM_TAG_OP_GOMA, gBattleAnimSpriteGfx_OP_Goma, 0x80, gBattleAnimSpritePal_OP_Goma),
     BATTLE_ANIMATION(ANIM_TAG_OP_PIE, gBattleAnimSpriteGfx_OP_Pie, 0x200, gBattleAnimSpritePal_OP_Pie),
     BATTLE_ANIMATION(ANIM_TAG_OP_CABEZA, gBattleAnimSpriteGfx_OP_Cabeza, 0x200, gBattleAnimSpritePal_OP_Cabeza),
     BATTLE_ANIMATION(ANIM_TAG_OP_PALMA, gBattleAnimSpriteGfx_OP_Palma, 0x200, gBattleAnimSpritePal_OP_Palma),
@@ -1445,6 +1445,8 @@ const struct BattleAnimation gBattleAnimTable[ANIM_TAG_COUNT] =
     BATTLE_ANIMATION(ANIM_TAG_OP_NAVAJA, gBattleAnimSpriteGfx_OP_Navaja, 0x200, gBattleAnimSpritePal_OP_Navaja),
     BATTLE_ANIMATION(ANIM_TAG_OP_SACO, gBattleAnimSpriteGfx_OP_Saco, 0x200, gBattleAnimSpritePal_OP_Saco),
     BATTLE_ANIMATION(ANIM_TAG_OP_INSIGNIA, gBattleAnimSpriteGfx_OP_Insignia, 0x80, gBattleAnimSpritePal_OP_Insignia),
+    BATTLE_ANIMATION(ANIM_TAG_OP_BOTELLA, gBattleAnimSpriteGfx_OP_Botella, 0x200, gBattleAnimSpritePal_OP_Botella),
+    BATTLE_ANIMATION(ANIM_TAG_OP_PERIODICO, gBattleAnimSpriteGfx_OP_Periodico, 0x200, gBattleAnimSpritePal_OP_Periodico),
 };
 
 const struct BattleAnimBackground gBattleAnimBackgroundTable[] =

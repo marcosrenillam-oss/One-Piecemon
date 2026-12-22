@@ -75,7 +75,18 @@ m["warp_events"] = [
 m["bg_events"] = [sign(14, 12, "VillaFoosha_EventScript_Cartel"),
                   sign(21, 3, "VillaFoosha_EventScript_CartelColubo"),
                   sign(12, 27, "VillaFoosha_EventScript_Bote")]
+m["connections"] = [{"map": "MAP_MAR_ESTE", "offset": -12, "direction": "down"}]
 MAPS["VillaFoosha"] = m
+
+# ---------------- Mar del Este (al sur de Foosha, op_tools/maps/build_mar.py) ----------------
+m = header("MAP_MAR_ESTE", "MarEste", "LAYOUT_MAR_ESTE", "MUS_SAILING",
+           "MAP_TYPE_OCEAN_ROUTE", "WEATHER_SUNNY", True)
+m["region_map_section"] = "MAPSEC_MAR_DEL_ESTE"
+m["connections"] = [{"map": "MAP_VILLA_FOOSHA", "offset": 12, "direction": "up"}]
+# la corriente del East Blue (columnas 56-63) empuja hacia atrás: aviso al llegar
+m["coord_events"] = [{"type": "trigger", "x": 55, "y": y, "elevation": 1, "var": "VAR_TEMP_1",
+                      "var_value": "0", "script": "MarEste_EventScript_CorrienteFuerte"} for y in range(40)]
+MAPS["MarEste"] = m
 
 # ---------------- Bar de Makino ----------------
 m = header("MAP_VILLA_FOOSHA_BAR_MAKINO", "VillaFoosha_BarMakino", "LAYOUT_VILLA_FOOSHA_BAR_MAKINO",
@@ -126,7 +137,8 @@ def main():
     g = json.load(open(p))
     if GROUP not in g["group_order"]:
         g["group_order"].append(GROUP)
-    g[GROUP] = list(MAPS)
+    # los mapas nuevos van al final para no cambiar los números de los que ya existían
+    g[GROUP] = [n for n in MAPS if n != "MarEste"] + ["MarEste"]
     json.dump(g, open(p, "w"), indent=2)
     # layouts
     p = os.path.join(R, "data/layouts/layouts.json")
@@ -147,7 +159,11 @@ def main():
           "primary_tileset": "gTileset_Building", "secondary_tileset": "gTileset_GenericBuilding",
           "border_filepath": "data/layouts/VillaFoosha_Casa%s/border.bin" % c,
           "blockdata_filepath": "data/layouts/VillaFoosha_Casa%s/map.bin" % c, "layout_version": "emerald"}
-         for c in ("Alcalde", "Luffy", "Aldeano", "Pescador")]
+         for c in ("Alcalde", "Luffy", "Aldeano", "Pescador")] + [
+        {"id": "LAYOUT_MAR_ESTE", "name": "MarEste_Layout", "width": 64, "height": 40,
+         "primary_tileset": "gTileset_GeneralFoosha", "secondary_tileset": "gTileset_MarEste",
+         "border_filepath": "data/layouts/MarEste/border.bin", "blockdata_filepath": "data/layouts/MarEste/map.bin",
+         "layout_version": "emerald"}]
     for l in new:
         if l["id"] not in ids:
             lj["layouts"].append(l)
@@ -170,6 +186,9 @@ def main():
     if not any(x["id"] == "MAPSEC_VILLA_FOOSHA" for x in rs["map_sections"]):
         # al final, para no desplazar los valores de las secciones existentes
         rs["map_sections"].append({"id": "MAPSEC_VILLA_FOOSHA", "name": "VILLA FOOSHA", "x": 2, "y": 13, "width": 1, "height": 1})
+        json.dump(rs, open(p, "w"), indent=2, ensure_ascii=False)
+    if not any(x["id"] == "MAPSEC_MAR_DEL_ESTE" for x in rs["map_sections"]):
+        rs["map_sections"].append({"id": "MAPSEC_MAR_DEL_ESTE", "name": "EAST BLUE", "x": 3, "y": 13, "width": 1, "height": 1})
         json.dump(rs, open(p, "w"), indent=2, ensure_ascii=False)
     # punto de curación
     p = os.path.join(R, "src/data/heal_locations.json")

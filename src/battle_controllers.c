@@ -1992,6 +1992,10 @@ static void SetBattlerMonData(enum BattlerId battler, struct Pokemon *party, enu
 static bool8 ShouldDoSlideInAnim(enum BattlerId battler)
 {
     struct ObjectEvent *followerObj = GetFollowerObject();
+
+    // ONE PIECE: los nakamas no salen de ninguna Pokéball, entran de un salto
+    if (IsOnPlayerSide(battler) && !HasAnyBattleFlags(BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED))
+        return TRUE;
     if (!followerObj || followerObj->invisible)
         return FALSE;
 
@@ -2016,7 +2020,7 @@ void StartSendOutAnim(enum BattlerId battler, bool32 dontClearTransform, bool32 
 
     if (IsOnPlayerSide(battler))
     {
-        if (doSlideIn)
+        if (doSlideIn || !HasAnyBattleFlags(BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED)) // ONE PIECE: sin Pokéball
             sendoutType = POKEBALL_PLAYER_SLIDEIN;
         else
             sendoutType = POKEBALL_PLAYER_SENDOUT;

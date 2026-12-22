@@ -2693,11 +2693,14 @@ void SpriteCB_PlayerMonSlideIn(struct Sprite *sprite)
     else if (sprite->data[3] < 27)
     {
         sprite->x += 4;
+        // ONE PIECE: entra de un brinco (arco de 24 px)
+        sprite->y2 = -Sin((sprite->data[3] - 2) * 128 / 24, 24);
         sprite->data[3]++;
     }
     else
     {
         sprite->data[3] = 0;
+        sprite->y2 = 0;
         sprite->x = sprite->data[4];
         sprite->data[4] = 0;
         sprite->callback = SpriteCB_PlayerMonFromBall;

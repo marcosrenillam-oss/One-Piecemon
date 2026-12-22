@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Convierte dos huecos de especie en los enemigos de la hierba de Foosha.
+"""Convierte huecos de especie en los enemigos de la hierba de Foosha.
 
-  SPECIES_OP_MARINE  = SPECIES_MACHOP  (marine raso con fusil)
-  SPECIES_OP_BANDIDO = SPECIES_EKANS   (bandido de montaña con navaja)
+  SPECIES_OP_MARINE  = SPECIES_MACHOP    (marine raso con fusil)
+  SPECIES_OP_BANDIDO = SPECIES_EKANS     (bandido de montaña con navaja)
+  SPECIES_OP_PERRO   = SPECIES_GROWLITHE (perro callejero del puerto)
+  SPECIES_OP_GAVIOTA = SPECIES_SPEAROW   (gaviota mensajera de las noticias)
+  SPECIES_OP_PIRATA  = SPECIES_DROWZEE   (pirata borracho de paso)
 
 Solo dan experiencia: no se pueden capturar (catchRate 0) y no evolucionan.
 Idempotente: reescribe la entrada entera cada vez.
@@ -93,6 +96,24 @@ ESPECIES = [
          desc=["Bandido de las montañas de la isla",
                "Dawn. Baja al pueblo a robar lo que",
                "puede con su navaja y su saco."]),
+    dict(hueco="GROWLITHE", orig="Growlithe", sim="Perro", nombre="PERRO", cat="Callejero",
+         hp=34, at=44, df=30, ve=52, sa=16, sd=26, tipos="TYPE_NORMAL", exp=44,
+         hab="ABILITY_RUN_AWAY", color="BODY_COLOR_BROWN",
+         desc=["Perro callejero del puerto de",
+               "Foosha. Ladra a todo el que pasa y",
+               "muerde si le pisas la cola."]),
+    dict(hueco="SPEAROW", orig="Spearow", sim="Gaviota", nombre="GAVIOTA", cat="Mensajera",
+         hp=32, at=40, df=30, ve=56, sa=30, sd=30, tipos="TYPE_FLYING", exp=46,
+         hab="ABILITY_KEEN_EYE", color="BODY_COLOR_WHITE",
+         desc=["Gaviota que reparte el periódico",
+               "por todo el mar. Si no le pagas,",
+               "te lo tira a la cara."]),
+    dict(hueco="DROWZEE", orig="Drowzee", sim="Pirata", nombre="PIRATA", cat="Borracho",
+         hp=46, at=50, df=36, ve=28, sa=18, sd=30, tipos="TYPE_FIGHTING", exp=56,
+         hab="ABILITY_OWN_TEMPO", color="BODY_COLOR_RED",
+         desc=["Pirata de poca monta que no sale",
+               "de la taberna. Con dos tragos de",
+               "ron se cree el Rey de los Piratas."]),
 ]
 
 
@@ -107,7 +128,7 @@ def main():
         bloque = PLANTILLA.format(desc=desc, **{k: v for k, v in e.items() if k != "desc"})
         s = s[:ini] + bloque + s[fin:]
     open(FAM, "w", encoding="utf-8").write(s)
-    print("Especies salvajes: MARINE (Machop), BANDIDO (Ekans)")
+    print("Especies salvajes:", ", ".join("%s (%s)" % (e["nombre"], e["orig"]) for e in ESPECIES))
 
 
 if __name__ == "__main__":

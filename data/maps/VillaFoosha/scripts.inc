@@ -21,7 +21,7 @@ VillaFoosha_OnTransition:
 	call_if_eq VAR_OP_PROLOGO, 1, VillaFoosha_EventScript_MostrarHiguma
 	call_if_eq VAR_OP_PROLOGO, 2, VillaFoosha_EventScript_MostrarOrilla
 	call_if_eq VAR_OP_PROLOGO, 4, VillaFoosha_EventScript_MostrarDespedida
-	call_if_ge VAR_OP_PROLOGO, 4, VillaFoosha_EventScript_MostrarBote
+	call_if_eq VAR_OP_PROLOGO, 4, VillaFoosha_EventScript_MostrarBote
 	end
 
 VillaFoosha_EventScript_MostrarHiguma::
@@ -133,6 +133,21 @@ VillaFoosha_EventScript_Orilla::
 	applymovement LOCALID_FOOSHA_SEA_KING, Common_Movement_WalkUpSlow
 	waitmovement 0
 	waitmoncry
+	msgbox VillaFoosha_Text_MonstruoAtaca, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_BITE
+	showmonpic SPECIES_OP_MORDISCO, 10, 3
+	setvar VAR_0x8004, 3
+	setvar VAR_0x8005, 3
+	setvar VAR_0x8006, 10
+	setvar VAR_0x8007, 3
+	special ShakeCamera
+	waitstate
+	playse SE_M_VITAL_THROW2
+	msgbox VillaFoosha_Text_Nyam, MSGBOX_DEFAULT
+	hidemonpic
+	closemessage
+	delay 30
 	msgbox VillaFoosha_Text_ShanksLargate, MSGBOX_DEFAULT
 	closemessage
 	playse SE_PIN
@@ -161,9 +176,11 @@ VillaFoosha_EventScript_Orilla::
 	closemessage
 	applymovement LOCALID_FOOSHA_SHANKS, Common_Movement_WalkInPlaceFasterUp
 	waitmovement 0
+	showmonpic SPECIES_OP_SOMBRERO, 10, 3
 	playfanfare MUS_OBTAIN_ITEM
 	msgbox VillaFoosha_Text_RecibeSombrero, MSGBOX_DEFAULT
 	waitfanfare
+	hidemonpic
 	msgbox VillaFoosha_Text_ShanksAdios, MSGBOX_DEFAULT
 	msgbox VillaFoosha_Text_BennAdios, MSGBOX_DEFAULT
 	msgbox VillaFoosha_Text_LuckyAdios, MSGBOX_DEFAULT
@@ -301,8 +318,10 @@ VillaFoosha_EventScript_GanaCombate::
 	removeobject LOCALID_FOOSHA_MAKINO_ORILLA
 	msgbox VillaFoosha_Text_FinPrologo, MSGBOX_DEFAULT
 	closemessage
-	fadedefaultbgm
-	fadescreen FADE_FROM_BLACK
+	@ LUFFY se sube a la balsa y sale al mar (al aparecer sobre el agua, navega)
+	setflag FLAG_OP_HIDE_FOOSHA_BOAT
+	warpsilent MAP_VILLA_FOOSHA, 12, 29
+	waitstate
 	release
 	end
 
@@ -314,8 +333,14 @@ VillaFoosha_EventScript_BoteNo::
 	release
 	end
 
+@ Después del prólogo: la balsa sigue en la orilla para volver a zarpar
 VillaFoosha_EventScript_BoteFinDemo::
-	msgbox VillaFoosha_Text_BoteFinDemo, MSGBOX_DEFAULT
+	msgbox VillaFoosha_Text_BoteFinDemo, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, VillaFoosha_EventScript_BoteNo
+	closemessage
+	setflag FLAG_OP_HIDE_FOOSHA_BOAT
+	warpsilent MAP_VILLA_FOOSHA, 12, 29
+	waitstate
 	release
 	end
 
@@ -419,6 +444,14 @@ VillaFoosha_Text_NarracionMar:
 	.string "DE LA COSTA y se tragó a HIGUMA!\p"
 	.string "LUFFY no podía nadar... ¡SHANKS se\n"
 	.string "lanzó al mar para salvarlo!$"
+
+VillaFoosha_Text_MonstruoAtaca:
+	.string "El SEÑOR DE LA COSTA abrió las\n"
+	.string "fauces sobre los dos...$"
+
+VillaFoosha_Text_Nyam:
+	.string "¡¡ÑAAAM!!\p"
+	.string "...$"
 
 VillaFoosha_Text_ShanksLargate:
 	.string "SHANKS: Lárgate.$"
@@ -535,12 +568,12 @@ VillaFoosha_Text_FinPrologo:
 	.string "Y así comenzó la gran aventura\n"
 	.string "de MONKEY D. LUFFY...\p"
 	.string "FIN DEL PRÓLOGO\p"
-	.string "Continuará en la FASE 2:\n"
-	.string "¡SHELLS TOWN y RORONOA ZORO!$"
+	.string "¡Sal al MAR DEL ESTE con tu balsa!\n"
+	.string "Las corrientes te llevarán...$"
 
 VillaFoosha_Text_BoteFinDemo:
-	.string "Ruta hacia SHELLS TOWN...\n"
-	.string "¡Disponible en la FASE 2!$"
+	.string "Desde aquí se sale al mar.\n"
+	.string "¿Zarpar en la balsa de LUFFY?$"
 
 VillaFoosha_Text_AlcaldeNino:
 	.string "ALCALDE: ¡LUFFY! ¡No te juntes con\n"

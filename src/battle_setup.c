@@ -106,12 +106,13 @@ EWRAM_DATA static u8 sNoOfPossibleTrainerRetScripts = 0;
 
 // The first transition is used if the enemy Pokémon are lower level than our Pokémon.
 // Otherwise, the second transition is used.
+// ONE PIECE: todos los combates salvajes empiezan con la bandera pirata ondeando
 static const u8 sBattleTransitionTable_Wild[][2] =
 {
-    [TRANSITION_TYPE_NORMAL] = {B_TRANSITION_SLICE,          B_TRANSITION_WHITE_BARS_FADE},
-    [TRANSITION_TYPE_CAVE]   = {B_TRANSITION_CLOCKWISE_WIPE, B_TRANSITION_GRID_SQUARES},
-    [TRANSITION_TYPE_FLASH]  = {B_TRANSITION_BLUR,           B_TRANSITION_GRID_SQUARES},
-    [TRANSITION_TYPE_WATER]  = {B_TRANSITION_WAVE,           B_TRANSITION_RIPPLE},
+    [TRANSITION_TYPE_NORMAL] = {B_TRANSITION_AQUA, B_TRANSITION_AQUA},
+    [TRANSITION_TYPE_CAVE]   = {B_TRANSITION_AQUA, B_TRANSITION_AQUA},
+    [TRANSITION_TYPE_FLASH]  = {B_TRANSITION_AQUA, B_TRANSITION_AQUA},
+    [TRANSITION_TYPE_WATER]  = {B_TRANSITION_AQUA, B_TRANSITION_AQUA},
 };
 
 static const u8 sBattleTransitionTable_Trainer[][2] =

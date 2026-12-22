@@ -18,6 +18,8 @@ OP_PIEZA(Fusil)
 OP_PIEZA(Navaja)
 OP_PIEZA(Saco)
 OP_PIEZA(Insignia)
+OP_PIEZA(Botella)
+OP_PIEZA(Periodico)
 
 #undef OP_PIEZA
 

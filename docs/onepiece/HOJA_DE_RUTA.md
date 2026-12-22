@@ -107,21 +107,40 @@ Vídeos: [`videos/fase1_prologo.mp4`](videos/fase1_prologo.mp4) (partida) y
 - [x] Rey marino redibujado como los del anime (cabeza de pez, aletas, sin cresta) y con un
   sprite propio y distinto en el mapa
 - [x] Balsa de Luffy en vez del barco de Pokémon (con vela en el muelle, plana al navegar)
-- [x] Retratos en los diálogos de Luffy, Shanks, Makino, Higuma, Benn, Lucky Roux, Yasopp y
-  el alcalde
+- [x] Retratos en los diálogos (se probaron y se quitaron en la ronda 4: mejor sin caras)
 - [x] Escena de la Fruta Goma Goma con dibujo de la fruta y de Luffy estirándose la mejilla
 - [x] Mochila pirata de cuero con calavera y pantalla con fondo de madera
 - [x] Combate en español: aprender técnicas, estados, eficacia, obediencia, berries, «un
   pirata no huye» y la vuelta al bar tras perder
 - [x] Los nakamas propios siempre obedecen (aunque suban mucho de nivel)
 
-Pendiente: las etiquetas «BATTLE STATUS» y «MOVE INFO» del botón L, la Pokéball al sacar a
-Luffy y una pantalla propia para las transformaciones (Gears) cuando lleguen.
+### Ronda 4 de retoques (hecha)
+
+- [x] Sin retratos en los diálogos
+- [x] Rey marino con aspecto de Pokémon serpiente y su sprite de acompañante en el agua
+- [x] Ataques con acabado de sprite (brazo de goma continuo y girado, puños con volumen);
+  botella y periódico nuevos
+- [x] Luffy sale al combate de un salto, sin Pokéball; «VER ESTADO» e «INFO. ATAQUE» en español
+- [x] Ficha pirata: pergamino y madera, sin página de concursos
+- [x] Transición al combate con la bandera del Sombrero de Paja ondeando
+- [x] Enemigos nuevos: PERRO, GAVIOTA y PIRATA borracho, con técnicas propias (Colmillazo,
+  Periodicazo, Botellazo, Trago de ron, Puño ebrio…)
+- [x] Más escenas: viñeta del cuchillo en la cicatriz, el mordisco del rey marino y el sombrero
+- [x] MAR DEL ESTE al sur de Foosha (estilo Pokémon Odyssey): al terminar el prólogo Luffy zarpa
+  en la balsa; un remolino de corrientes rodea los islotes y la corriente del East Blue no deja
+  pasar todavía. Desde la orilla se puede volver a zarpar
+- [x] Título animado: el Going Merry llega navegando y se mece, el sombrero vuela con el viento
+  y hay gaviotas
+
+Vídeos: [`videos/fase1_prologo.mp4`](videos/fase1_prologo.mp4) (partida entera con el mar) y
+[`videos/ronda4_enemigos.mp4`](videos/ronda4_enemigos.mp4) (perro, gaviota y pirata).
+
+Pendiente: una pantalla propia para las transformaciones (Gears) cuando lleguen.
 
 ## Navegación (idea para la Fase 2)
 
-- Mar abierto como en Pokémon Odyssey: se navega con el barco por un mar grande con
-  corrientes que empujan, y las islas aparecen por el camino
+- Mar abierto como en Pokémon Odyssey (primer tramo hecho: MAR DEL ESTE): se navega con el
+  barco por un mar grande con corrientes que empujan, y las islas aparecen por el camino
 - El barco cambia con la historia: balsa → bote de Coby → Going Merry → Thousand Sunny
 - El acceso al mar se abre por tramos según avanza la historia
 
