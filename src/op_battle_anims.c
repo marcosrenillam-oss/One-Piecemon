@@ -198,6 +198,36 @@ const u32 gBattleAnimSpriteGfx_OP_MoNube[] = INCGFX_U32("graphics/battle_anims/s
 const u16 gBattleAnimSpritePal_OP_MoNube[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/mo_nube.pal", ".gbapal");
 const u32 gBattleAnimSpriteGfx_OP_MoSalto[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/mo_salto.png", ".4bpp.smol");
 const u16 gBattleAnimSpritePal_OP_MoSalto[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/mo_salto.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_ScGota[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/sc_gota.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_ScGota[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/sc_gota.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_ScSalpica[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/sc_salpica.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_ScSalpica[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/sc_salpica.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_ScFauces[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/sc_fauces.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_ScFauces[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/sc_fauces.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_ScCierra[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/sc_cierra.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_ScCierra[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/sc_cierra.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_ScOla[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/sc_ola.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_ScOla[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/sc_ola.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_ScOleaje[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/sc_oleaje.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_ScOleaje[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/sc_oleaje.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_HgTajito[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/hg_tajito.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_HgTajito[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/hg_tajito.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_HgTajo[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/hg_tajo.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_HgTajo[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/hg_tajo.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_HgRafaga[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/hg_rafaga.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_HgRafaga[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/hg_rafaga.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_HgCarrera[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/hg_carrera.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_HgCarrera[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/hg_carrera.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_HgMedia[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/hg_media.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_HgMedia[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/hg_media.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_HgDestello[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/hg_destello.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_HgDestello[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/hg_destello.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_HgCorte[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/hg_corte.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_HgCorte[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/hg_corte.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_HgPolvo[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/hg_polvo.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_HgPolvo[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/hg_polvo.pal", ".gbapal");
+const u32 gBattleAnimSpriteGfx_OP_HgViento[] = INCGFX_U32("graphics/battle_anims/sprites/onepiece/hg_viento.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_OP_HgViento[] = INCGFX_U16("graphics/battle_anims/sprites/onepiece/hg_viento.pal", ".gbapal");
 // ONE PIECE TRIPULACION GFX END
 
 // ---------------------------------------------------------------- estado compartido
@@ -328,6 +358,21 @@ PLANTILLA(gOPMoHuellaSpriteTemplate, ANIM_TAG_OP_MO_HUELLA, 32x32, OP_AnimLineal
 PLANTILLA(gOPMoEspiralSpriteTemplate, ANIM_TAG_OP_MO_ESPIRAL, 32x32, OP_AnimLineal);
 PLANTILLA(gOPMoNubeSpriteTemplate, ANIM_TAG_OP_MO_NUBE, 32x32, OP_AnimLineal);
 PLANTILLA(gOPMoSaltoSpriteTemplate, ANIM_TAG_OP_MO_SALTO, 64x32, OP_AnimLineal);
+PLANTILLA(gOPScGotaSpriteTemplate, ANIM_TAG_OP_SC_GOTA, 32x32, OP_AnimLineal);
+PLANTILLA(gOPScSalpicaSpriteTemplate, ANIM_TAG_OP_SC_SALPICA, 32x32, OP_AnimLineal);
+PLANTILLA(gOPScFaucesSpriteTemplate, ANIM_TAG_OP_SC_FAUCES, 64x64, OP_AnimLineal);
+PLANTILLA(gOPScCierraSpriteTemplate, ANIM_TAG_OP_SC_CIERRA, 64x64, OP_AnimLineal);
+PLANTILLA(gOPScOlaSpriteTemplate, ANIM_TAG_OP_SC_OLA, 64x32, OP_AnimLineal);
+PLANTILLA(gOPScOleajeSpriteTemplate, ANIM_TAG_OP_SC_OLEAJE, 64x32, OP_AnimLineal);
+PLANTILLA(gOPHgTajitoSpriteTemplate, ANIM_TAG_OP_HG_TAJITO, 32x32, OP_AnimLineal);
+PLANTILLA(gOPHgTajoSpriteTemplate, ANIM_TAG_OP_HG_TAJO, 32x32, OP_AnimLineal);
+PLANTILLA(gOPHgRafagaSpriteTemplate, ANIM_TAG_OP_HG_RAFAGA, 32x32, OP_AnimLineal);
+PLANTILLA(gOPHgCarreraSpriteTemplate, ANIM_TAG_OP_HG_CARRERA, 32x32, OP_AnimLineal);
+PLANTILLA(gOPHgMediaSpriteTemplate, ANIM_TAG_OP_HG_MEDIA, 64x32, OP_AnimLineal);
+PLANTILLA(gOPHgDestelloSpriteTemplate, ANIM_TAG_OP_HG_DESTELLO, 32x32, OP_AnimLineal);
+PLANTILLA(gOPHgCorteSpriteTemplate, ANIM_TAG_OP_HG_CORTE, 64x32, OP_AnimLineal);
+PLANTILLA(gOPHgPolvoSpriteTemplate, ANIM_TAG_OP_HG_POLVO, 64x32, OP_AnimLineal);
+PLANTILLA(gOPHgVientoSpriteTemplate, ANIM_TAG_OP_HG_VIENTO, 64x32, OP_AnimLineal);
 // ONE PIECE TRIPULACION PLANTILLAS END
 
 const struct SpriteTemplate gOPMandibulaAbajoSpriteTemplate =

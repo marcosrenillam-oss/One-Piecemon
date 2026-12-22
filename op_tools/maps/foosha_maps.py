@@ -41,7 +41,7 @@ m["object_events"] = [
     # Escena 2: Higuma en la plaza, frente al PARTYS BAR
     obj(P + "OP_HIGUMA", 19, 14, "0x0", "FLAG_OP_HIDE_FOOSHA_HIGUMA", "MOVEMENT_TYPE_FACE_UP", "LOCALID_FOOSHA_HIGUMA"),
     obj(P + "OP_BANDIDO", 18, 14, "0x0", "FLAG_OP_HIDE_FOOSHA_HIGUMA", "MOVEMENT_TYPE_FACE_UP", "LOCALID_FOOSHA_BANDIDO_1"),
-    obj(P + "OP_BANDIDO", 20, 14, "0x0", "FLAG_OP_HIDE_FOOSHA_HIGUMA", "MOVEMENT_TYPE_FACE_UP", "LOCALID_FOOSHA_BANDIDO_2"),
+    obj(P + "OP_BANDIDO_4", 20, 14, "0x0", "FLAG_OP_HIDE_FOOSHA_HIGUMA", "MOVEMENT_TYPE_FACE_UP", "LOCALID_FOOSHA_BANDIDO_2"),
     # aparecen con addobject (ocultos al cargar)
     obj(P + "OP_SHANKS", 13, 13, "0x0", "FLAG_OP_HIDE_BAR_CREW", "MOVEMENT_TYPE_FACE_RIGHT", "LOCALID_FOOSHA_SHANKS_PUEBLO"),
     obj(P + "OP_BENN", 13, 14, "0x0", "FLAG_OP_HIDE_BAR_CREW", "MOVEMENT_TYPE_FACE_RIGHT", "LOCALID_FOOSHA_BENN_PUEBLO"),
@@ -55,13 +55,16 @@ m["object_events"] = [
     obj(P + "OP_RED_FORCE", 31, 31, "0x0", "FLAG_OP_HIDE_FOOSHA_RED_FORCE", "MOVEMENT_TYPE_FACE_RIGHT", "LOCALID_FOOSHA_RED_FORCE", elev=1),
     # Aldeanos
     obj(P + "OP_WOOP_SLAP", 9, 13, "VillaFoosha_EventScript_Alcalde", move="MOVEMENT_TYPE_WANDER_AROUND", rx=1, ry=1, local_id="LOCALID_FOOSHA_ALCALDE"),
-    obj(P + "WOMAN_2", 16, 17, "VillaFoosha_EventScript_Aldeana", move="MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT", rx=1),
-    obj(P + "BOY_1", 27, 13, "VillaFoosha_EventScript_Nino", move="MOVEMENT_TYPE_WANDER_AROUND", rx=1, ry=1),
-    obj(P + "FISHERMAN", 27, 25, "VillaFoosha_EventScript_Pescador", move="MOVEMENT_TYPE_FACE_DOWN"),
-    obj(P + "WOMAN_4", 24, 4, "VillaFoosha_EventScript_Molinera", move="MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT", rx=2),
-    obj(P + "LITTLE_BOY", 34, 8, "VillaFoosha_EventScript_NinoCapitan", move="MOVEMENT_TYPE_FACE_RIGHT"),
-    obj(P + "LITTLE_GIRL", 35, 8, "VillaFoosha_EventScript_NinaGrumete", move="MOVEMENT_TYPE_FACE_LEFT"),
-    obj(P + "SAILOR", 37, 15, "VillaFoosha_EventScript_MarineroViejo", move="MOVEMENT_TYPE_FACE_LEFT"),
+    obj(P + "OP_MUJER_2", 16, 17, "VillaFoosha_EventScript_Aldeana", move="MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT", rx=1),
+    obj(P + "OP_NINO", 27, 13, "VillaFoosha_EventScript_Nino", move="MOVEMENT_TYPE_WANDER_AROUND", rx=1, ry=1),
+    obj(P + "OP_GYORU", 27, 25, "VillaFoosha_EventScript_Pescador", move="MOVEMENT_TYPE_FACE_DOWN"),
+    obj(P + "OP_MUJER_1", 24, 4, "VillaFoosha_EventScript_Molinera", move="MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT", rx=2),
+    obj(P + "OP_NINO", 34, 8, "VillaFoosha_EventScript_NinoCapitan", move="MOVEMENT_TYPE_FACE_RIGHT"),
+    obj(P + "OP_NINA", 35, 8, "VillaFoosha_EventScript_NinaGrumete", move="MOVEMENT_TYPE_FACE_LEFT"),
+    obj(P + "OP_MINATOMO", 37, 15, "VillaFoosha_EventScript_MarineroViejo", move="MOVEMENT_TYPE_FACE_LEFT"),
+    obj(P + "OP_CHICKEN", 23, 12, "VillaFoosha_EventScript_Chicken", move="MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT", rx=1),
+    obj(P + "OP_HOMBRE_1", 9, 21, "VillaFoosha_EventScript_Hombre", move="MOVEMENT_TYPE_WANDER_AROUND", rx=1, ry=1),
+    obj(P + "OP_HOMBRE_2", 5, 24, "VillaFoosha_EventScript_Pescador2", move="MOVEMENT_TYPE_FACE_DOWN"),
 ]
 m["warp_events"] = [
     warp(19, 11, "MAP_VILLA_FOOSHA_BAR_MAKINO", 0),
@@ -99,7 +102,12 @@ m["object_events"] = [
     obj(P + "OP_YASOPP", 3, 6, "0x0", "FLAG_OP_HIDE_BAR_CREW", "MOVEMENT_TYPE_FACE_UP", "LOCALID_BAR_YASOPP"),
     obj(P + "OP_HIGUMA", 6, 8, "0x0", "FLAG_OP_HIDE_BAR_HIGUMA", "MOVEMENT_TYPE_FACE_UP", "LOCALID_BAR_HIGUMA"),
     obj(P + "OP_BANDIDO", 5, 8, "0x0", "FLAG_OP_HIDE_BAR_HIGUMA", "MOVEMENT_TYPE_FACE_UP", "LOCALID_BAR_BANDIDO_1"),
-    obj(P + "OP_BANDIDO", 7, 8, "0x0", "FLAG_OP_HIDE_BAR_HIGUMA", "MOVEMENT_TYPE_FACE_UP", "LOCALID_BAR_BANDIDO_2"),
+    obj(P + "OP_BANDIDO_3", 7, 8, "0x0", "FLAG_OP_HIDE_BAR_HIGUMA", "MOVEMENT_TYPE_FACE_UP", "LOCALID_BAR_BANDIDO_2"),
+    # el resto de la tripulación de Shanks en la fiesta
+    obj(P + "OP_MARINERO", 12, 4, "VillaFoosha_BarMakino_EventScript_Marinero", "FLAG_OP_HIDE_BAR_CREW", "MOVEMENT_TYPE_FACE_LEFT", "LOCALID_BAR_MARINERO"),
+    obj(P + "OP_VIGIA", 13, 6, "VillaFoosha_BarMakino_EventScript_Vigia", "FLAG_OP_HIDE_BAR_CREW", "MOVEMENT_TYPE_FACE_LEFT", "LOCALID_BAR_VIGIA"),
+    obj(P + "OP_ARTILLERO", 0, 4, "VillaFoosha_BarMakino_EventScript_Artillero", "FLAG_OP_HIDE_BAR_CREW", "MOVEMENT_TYPE_FACE_RIGHT", "LOCALID_BAR_ARTILLERO"),
+    obj(P + "OP_GRUMETE", 0, 6, "VillaFoosha_BarMakino_EventScript_Grumete", "FLAG_OP_HIDE_BAR_CREW", "MOVEMENT_TYPE_FACE_RIGHT", "LOCALID_BAR_GRUMETE"),
 ]
 m["warp_events"] = [warp(6, 8, "MAP_VILLA_FOOSHA", 0, 3), warp(7, 8, "MAP_VILLA_FOOSHA", 0, 3)]
 MAPS["VillaFoosha_BarMakino"] = m
@@ -113,14 +121,14 @@ def house(name, id_, layout, door, warp_id, objs):
 
 house("VillaFoosha_CasaAlcalde", "MAP_VILLA_FOOSHA_CASA_ALCALDE", "LAYOUT_VILLA_FOOSHA_CASA_ALCALDE", (4, 8), 1,
       [obj(P + "OLD_WOMAN", 6, 4, "VillaFoosha_CasaAlcalde_EventScript_Anciana", move="MOVEMENT_TYPE_FACE_LEFT"),
-       obj(P + "BOY_2", 8, 6, "VillaFoosha_CasaAlcalde_EventScript_Nieto", move="MOVEMENT_TYPE_WANDER_UP_AND_DOWN", ry=1)])
+       obj(P + "OP_NINO", 8, 6, "VillaFoosha_CasaAlcalde_EventScript_Nieto", move="MOVEMENT_TYPE_WANDER_UP_AND_DOWN", ry=1)])
 house("VillaFoosha_CasaLuffy", "MAP_VILLA_FOOSHA_CASA_LUFFY", "LAYOUT_VILLA_FOOSHA_CASA_LUFFY", (4, 8), 2, [])
 house("VillaFoosha_CasaAldeano", "MAP_VILLA_FOOSHA_CASA_ALDEANO", "LAYOUT_VILLA_FOOSHA_CASA_ALDEANO", (4, 8), 3,
-      [obj(P + "MAN_1", 7, 6, "VillaFoosha_CasaAldeano_EventScript_Aldeano", move="MOVEMENT_TYPE_WANDER_AROUND", rx=1, ry=1),
-       obj(P + "GIRL_1", 2, 3, "VillaFoosha_CasaAldeano_EventScript_Hija", move="MOVEMENT_TYPE_FACE_DOWN")])
+      [obj(P + "OP_HOMBRE_2", 7, 6, "VillaFoosha_CasaAldeano_EventScript_Aldeano", move="MOVEMENT_TYPE_WANDER_AROUND", rx=1, ry=1),
+       obj(P + "OP_NINA", 2, 3, "VillaFoosha_CasaAldeano_EventScript_Hija", move="MOVEMENT_TYPE_FACE_DOWN")])
 house("VillaFoosha_CasaPescador", "MAP_VILLA_FOOSHA_CASA_PESCADOR", "LAYOUT_VILLA_FOOSHA_CASA_PESCADOR", (4, 8), 4,
-      [obj(P + "FISHERMAN", 6, 4, "VillaFoosha_CasaPescador_EventScript_Pescador", move="MOVEMENT_TYPE_FACE_LEFT"),
-       obj(P + "WOMAN_1", 2, 3, "VillaFoosha_CasaPescador_EventScript_Esposa", move="MOVEMENT_TYPE_FACE_RIGHT")])
+      [obj(P + "OP_HOMBRE_1", 6, 4, "VillaFoosha_CasaPescador_EventScript_Pescador", move="MOVEMENT_TYPE_FACE_LEFT"),
+       obj(P + "OP_MUJER_1", 2, 3, "VillaFoosha_CasaPescador_EventScript_Esposa", move="MOVEMENT_TYPE_FACE_RIGHT")])
 
 GROUP = "gMapGroup_OnePiece"
 

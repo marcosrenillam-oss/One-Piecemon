@@ -39,7 +39,7 @@ MORADO = ((128, 48, 192), (216, 160, 255))
 ORO = ((216, 144, 8), (255, 232, 96))
 NARANJA = ((216, 88, 16), (255, 184, 72))
 # Yasopp, Bonk y Monster traen en la lámina un frente y una espalda por forma: se usan tal cual
-YA, BK, MO = "yasopp_completo", "bonk_completo", "monster_completo"
+YA, BK, MO, HG = "yasopp_completo", "bonk_completo", "monster_completo", "higuma_completo"
 
 PERSONAJES = {
     "lucky": {
@@ -88,6 +88,14 @@ PERSONAJES = {
                             frente=(BK, (440, 409, 595, 567)), espalda=(BK, (624, 409, 785, 567))),
             "maximo": dict(carpeta="bonk_maximo", mapa="bonk_maximo", aura=NARANJA, nivel=3,
                            frente=(BK, (812, 405, 1006, 567)), espalda=(BK, (1007, 405, 1195, 567))),
+        },
+    },
+    "higuma": {
+        "simbolo": "Higuma", "shiny": "marron_a_gris",
+        "esc_frente": 60, "alto_frente": 62, "esc_espalda": 0.31,
+        "formas": {
+            "base": dict(carpeta="higuma", mapa="higuma", icono=(HG, (15, 600, 128, 727)),
+                         frente=(HG, (268, 156, 545, 446)), espalda=(HG, (598, 156, 905, 446))),
         },
     },
     "monster": {
@@ -156,7 +164,7 @@ def de_lamina(clave):
             lambda f: cortar(*formas[f]["espalda"], filas_sombra=45))
 
 
-for _c in ("yasopp", "bonk", "monster"):
+for _c in ("yasopp", "bonk", "monster", "higuma"):
     DIBUJO[_c] = de_lamina(_c)
 
 
@@ -216,11 +224,24 @@ def hacer(clave, preview=None):
         L.jasc(os.path.join(dest, "shiny.pal"), [TRANSP] + shiny(pal, P["shiny"]))
         filas.append((fr, es, dest))
         ruta_mapa = os.path.join(RAIZ, "graphics/object_events/pics/onepiece/%s.png" % cfg["mapa"])
+        if "icono" in cfg:                           # el icono de la lámina ("Icono / Menú")
+            ic = L.reducir(R.contorno(L.reducir(cortar(*cfg["icono"], filas_sombra=0), 30, 30, margen=0)), 32, 32, margen=1)
+            n = LC.guardar_icono(ic, dest)
+            simbolo = "gMonIcon_OP_%s" % P["simbolo"]
+            m = re.search(r"\.iconSprite = %s,\s*\.iconPalIndex = \d+" % simbolo, t)
+            if m:
+                t = t[:m.start()] + re.sub(r"iconPalIndex = \d+", "iconPalIndex = %d" % n, m.group(0)) + t[m.end():]
+            print(clave, forma, "-> icono de la lámina con la paleta", n)
+            continue
         if not os.path.exists(ruta_mapa) or Image.open(ruta_mapa).size[1] != 32:
             print(clave, forma, "(sin icono todavía: falta su muñeco del mapa)")
             continue
         mapa = Image.open(ruta_mapa).convert("RGBA")
-        ic = mapa.crop((0, 0, 32, 32))
+        if mapa.size[0] == 144:                      # muñeco de 16x32: centrado en el icono
+            ic = Image.new("RGBA", (32, 32), mapa.getpixel((0, 0)))
+            ic.paste(mapa.crop((0, 0, 16, 32)), (8, 0))
+        else:
+            ic = mapa.crop((0, 0, 32, 32))
         px = np.array(ic)
         px[..., 3] = np.where((px[..., :3] == np.array(mapa.getpixel((0, 0)))[:3]).all(axis=2), 0, 255)
         n = LC.guardar_icono(Image.fromarray(px, "RGBA"), dest)

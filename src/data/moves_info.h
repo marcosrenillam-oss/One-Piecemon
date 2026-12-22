@@ -20794,146 +20794,157 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
 
 
+    // ONE PIECE: técnica de SEÑOR DE LA COSTA (Nv. 1)
     [MOVE_WAVE_CRASH] =
     {
-        .name = COMPOUND_STRING("Wave Crash"),
+        .name = COMPOUND_STRING("Mordisco"),
         .description = COMPOUND_STRING(
-            "A slam shrouded in water.\n"
-            "It also hurts the user."),
-        .effect = EFFECT_RECOIL,
-        .power = B_UPDATED_MOVE_DATA >= GEN_9 ? 120 : 75,
-        .type = TYPE_WATER,
+            "Abre las fauces y muerde.\n"
+            "Puede amedrentar."),
+        .effect = EFFECT_HIT,
+        .power = 40,
+        .type = TYPE_NORMAL,
         .accuracy = 100,
-        .pp = 10,
+        .pp = 35,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
-        .argument = { .recoilPercentage = 33 },
         .makesContact = TRUE,
-        .skyBattleBanned = B_EXTRAPOLATED_MOVE_FLAGS,
-        .contestEffect = CONTEST_EFFECT_USER_MORE_EASILY_STARTLED,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_FLINCH,
+            .chance = 10,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_WaveCrash,
+        .battleAnimScript = gBattleAnimMove_OP_ScMordisco,
     },
 
+
+    // ONE PIECE: técnica de SEÑOR DE LA COSTA (Nv. 5)
     [MOVE_CHLOROBLAST] =
     {
-        .name = COMPOUND_STRING("Chloroblast"),
+        .name = COMPOUND_STRING("Coletazo"),
         .description = COMPOUND_STRING(
-            "A user-hurting blast of\n"
-            "amassed chlorophyll."),
-        .effect = EFFECT_CHLOROBLAST,
-        .power = B_UPDATED_MOVE_DATA >= GEN_9 ? 150 : 120,
-        .type = TYPE_GRASS,
-        .accuracy = 95,
-        .pp = 5,
+            "Agita la cola en el agua.\n"
+            "Baja la Defensa del rival."),
+        .effect = EFFECT_STAT_CHANGE,
+        .power = 0,
+        .type = TYPE_NORMAL,
+        .accuracy = 100,
+        .pp = 30,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = STAT_CHANGE_EFFECT_MINUS,
+            .defense = 1,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_ScColetazo,
+    },
+
+
+    // ONE PIECE: técnica de SEÑOR DE LA COSTA (Nv. 10)
+    [MOVE_MOUNTAIN_GALE] =
+    {
+        .name = COMPOUND_STRING("Salpicadura"),
+        .description = COMPOUND_STRING(
+            "Levanta agua de golpe\n"
+            "contra el rival."),
+        .effect = EFFECT_HIT,
+        .power = 40,
+        .type = TYPE_WATER,
+        .accuracy = 100,
+        .pp = 30,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_SPECIAL,
-        .battleAnimScript = gBattleAnimMove_Chloroblast,
-    },
-
-    [MOVE_MOUNTAIN_GALE] =
-    {
-        .name = COMPOUND_STRING("Mountain Gale"),
-        .description = COMPOUND_STRING(
-            "Giant chunks of ice damage\n"
-            "the foe. It may flinch."),
-        .effect = EFFECT_HIT,
-        .power = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 120 : 100,
-        .type = TYPE_ICE,
-        .accuracy = 85,
-        .pp = B_UPDATED_MOVE_DATA >= GEN_9 ? 10 : 5,
-        .target = TARGET_SELECTED,
-        .priority = 0,
-        .category = DAMAGE_CATEGORY_PHYSICAL,
-        .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_FLINCH,
-            .chance = 30,
-        }),
-        .battleAnimScript = gBattleAnimMove_MountainGale,
-    },
-
-    [MOVE_VICTORY_DANCE] =
-    {
-        .name = COMPOUND_STRING("Victory Dance"),
-        .description = COMPOUND_STRING(
-            "Dances to raise Attack,\n"
-            "Defense and Speed."),
-        .effect = EFFECT_STAT_CHANGE,
-        .power = 0,
-        .type = TYPE_FIGHTING,
-        .accuracy = 0,
-        .pp = 20,
-        .target = TARGET_USER,
-        .priority = 0,
-        .category = DAMAGE_CATEGORY_STATUS,
-        .danceMove = TRUE,
-        .snatchAffected = TRUE,
-        .ignoresProtect = TRUE,
-        .mirrorMoveBanned = TRUE,
-        .contestEffect = CONTEST_EFFECT_IMPROVE_CONDITION_PREVENT_NERVOUSNESS,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = STAT_CHANGE_EFFECT_PLUS,
-            .attack = 1,
-            .defense = 1,
-            .speed = 1,
-        }),
-        .battleAnimScript = gBattleAnimMove_VictoryDance,
+        .battleAnimScript = gBattleAnimMove_OP_ScSalpicadura,
     },
 
+
+    // ONE PIECE: técnica de SEÑOR DE LA COSTA (Nv. 15)
+    [MOVE_VICTORY_DANCE] =
+    {
+        .name = COMPOUND_STRING("Gruñido"),
+        .description = COMPOUND_STRING(
+            "Ruge desde el fondo. Baja\n"
+            "el Ataque del rival."),
+        .effect = EFFECT_STAT_CHANGE,
+        .power = 0,
+        .type = TYPE_NORMAL,
+        .accuracy = 100,
+        .pp = 30,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = STAT_CHANGE_EFFECT_MINUS,
+            .attack = 1,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_ScGrunido,
+    },
+
+
+    // ONE PIECE: técnica de SEÑOR DE LA COSTA (Nv. 20)
     [MOVE_HEADLONG_RUSH] =
     {
-        .name = COMPOUND_STRING("Headlong Rush"),
+        .name = COMPOUND_STRING("Embestida"),
         .description = COMPOUND_STRING(
-            "A full-body tackle. Lowers\n"
-            "the user's defensive stats."),
+            "Se lanza con todo el\n"
+            "cuerpo contra el rival."),
         .effect = EFFECT_HIT,
-        .power = B_UPDATED_MOVE_DATA >= GEN_9 ? 120 : 100,
-        .type = TYPE_GROUND,
+        .power = 65,
+        .type = TYPE_NORMAL,
         .accuracy = 100,
-        .pp = 5,
+        .pp = 25,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
         .makesContact = TRUE,
-        .punchingMove = TRUE,
-        .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_STAT_MINUS,
-            .defense = 1,
-            .spDef = 1,
-            .self = TRUE,
-        }),
-        .contestEffect = CONTEST_EFFECT_USER_MORE_EASILY_STARTLED,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_HeadlongRush,
+        .battleAnimScript = gBattleAnimMove_OP_ScEmbestida,
     },
 
+
+    // ONE PIECE: técnica de SEÑOR DE LA COSTA (Nv. 25)
     [MOVE_BARB_BARRAGE] =
     {
-        .name = COMPOUND_STRING("Barb Barrage"),
+        .name = COMPOUND_STRING("Oleaje"),
         .description = COMPOUND_STRING(
-            "Can poison on impact. Powers\n"
-            "up against a poisoned foe."),
-        .effect = EFFECT_DOUBLE_POWER_ON_ARG_STATUS,
-        .power = 60,
-        .type = TYPE_POISON,
+            "Una ola que barre a los\n"
+            "dos rivales."),
+        .effect = EFFECT_HIT,
+        .power = 65,
+        .type = TYPE_WATER,
         .accuracy = 100,
-        .pp = B_UPDATED_MOVE_DATA >= GEN_9 ? 10 : 15,
-        .target = TARGET_SELECTED,
+        .pp = 20,
+        .target = TARGET_BOTH,
         .priority = 0,
-        .category = DAMAGE_CATEGORY_PHYSICAL,
-        .argument = { .status = STATUS1_PSN_ANY },
-        .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_POISON,
-            .chance = 50,
-        }),
-        .battleAnimScript = gBattleAnimMove_BarbBarrage,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_ScOleaje,
     },
+
 
     // ONE PIECE: técnica de BENN BECKMAN (Nv. 30)
     [MOVE_ESPER_WING] =
@@ -20985,29 +20996,37 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_BitterMalice,
     },
 
+    // ONE PIECE: técnica de SEÑOR DE LA COSTA (Nv. 30)
     [MOVE_SHELTER] =
     {
-        .name = COMPOUND_STRING("Shelter"),
+        .name = COMPOUND_STRING("Sumergirse"),
         .description = COMPOUND_STRING(
-            "The user hardens their skin,\n"
-            "sharply raising its Defense."),
-        .effect = EFFECT_STAT_CHANGE,
+            "Se hunde bajo el agua y\n"
+            "esquiva todo ese turno."),
+        .effect = EFFECT_PROTECT,
         .power = 0,
-        .type = TYPE_STEEL,
+        .type = TYPE_WATER,
         .accuracy = 0,
         .pp = 10,
         .target = TARGET_USER,
-        .priority = 0,
+        .priority = 4,
         .category = DAMAGE_CATEGORY_STATUS,
-        .snatchAffected = TRUE,
+        .argument = { .protectMethod = PROTECT_NORMAL },
         .ignoresProtect = TRUE,
         .mirrorMoveBanned = TRUE,
+        .metronomeBanned = TRUE,
+        .copycatBanned = TRUE,
+        .assistBanned = TRUE,
         .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = STAT_CHANGE_EFFECT_PLUS,
-            .defense = 2,
+            .moveEffect = MOVE_EFFECT_PROTECT,
         }),
-        .battleAnimScript = gBattleAnimMove_Shelter,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_ScSumergirse,
     },
+
 
     // ONE PIECE: técnica de BENN BECKMAN (Nv. 35)
     [MOVE_TRIPLE_ARROWS] =
@@ -21062,124 +21081,133 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_InfernalParade,
     },
 
+    // ONE PIECE: técnica de SEÑOR DE LA COSTA (Nv. 35)
     [MOVE_CEASELESS_EDGE] =
     {
-        .name = COMPOUND_STRING("Ceaseless Edge"),
+        .name = COMPOUND_STRING("Golpe de cola"),
         .description = COMPOUND_STRING(
-            "Leaves spikes under the foe."),
-        .effect = EFFECT_CEASELESS_EDGE,
-        .power = 65,
-        .type = TYPE_DARK,
-        .accuracy = 90,
+            "Un latigazo con la cola.\n"
+            "Puede amedrentar."),
+        .effect = EFFECT_HIT,
+        .power = 75,
+        .type = TYPE_NORMAL,
+        .accuracy = 100,
         .pp = 15,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
         .makesContact = TRUE,
-        .slicingMove = TRUE,
         .additionalEffects = ADDITIONAL_EFFECTS({
-            .sheerForceOverride = TRUE,
+            .moveEffect = MOVE_EFFECT_FLINCH,
+            .chance = 20,
         }),
-        .battleAnimScript = gBattleAnimMove_CeaselessEdge,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_ScGolpeCola,
     },
 
+
+    // ONE PIECE: técnica de SEÑOR DE LA COSTA (Nv. 40)
     [MOVE_BLEAKWIND_STORM] =
     {
-        .name = COMPOUND_STRING("Bleakwind Storm"),
+        .name = COMPOUND_STRING("Dentellada"),
         .description = COMPOUND_STRING(
-            "Hits with brutal, cold winds.\n"
-            "May lower foes' Speed."),
+            "Muerde donde más duele.\n"
+            "Suele dar un golpe crítico."),
         .effect = EFFECT_HIT,
-        .power = B_UPDATED_MOVE_DATA >= GEN_9 ? 100 : 95,
-        .type = TYPE_FLYING,
-        .accuracy = 80,
-        .pp = B_UPDATED_MOVE_DATA >= GEN_9 ? 10 : 5,
-        .target = TARGET_BOTH,
+        .power = 80,
+        .type = TYPE_NORMAL,
+        .accuracy = 100,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .criticalHitStage = 1,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_ScDentellada,
+    },
+
+
+    // ONE PIECE: técnica de SEÑOR DE LA COSTA (Nv. 45)
+    [MOVE_WILDBOLT_STORM] =
+    {
+        .name = COMPOUND_STRING("Carga acuática"),
+        .description = COMPOUND_STRING(
+            "Nada a toda velocidad y\n"
+            "golpea antes que nadie."),
+        .effect = EFFECT_HIT,
+        .power = 80,
+        .type = TYPE_WATER,
+        .accuracy = 100,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 1,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_ScCargaAcuatica,
+    },
+
+
+    // ONE PIECE: técnica de SEÑOR DE LA COSTA (Nv. 50)
+    [MOVE_SANDSEAR_STORM] =
+    {
+        .name = COMPOUND_STRING("Remolino"),
+        .description = COMPOUND_STRING(
+            "Un remolino que atrapa al\n"
+            "rival. Baja su Velocidad."),
+        .effect = EFFECT_HIT,
+        .power = 75,
+        .type = TYPE_WATER,
+        .accuracy = 100,
+        .pp = 15,
+        .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_SPECIAL,
-        .windMove = TRUE,
-        .alwaysHitsInRain = TRUE,
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_STAT_MINUS,
             .speed = 1,
-            .chance = 30,
+            .chance = 100,
         }),
-        .battleAnimScript = gBattleAnimMove_BleakwindStorm,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_ScRemolino,
     },
 
-    [MOVE_WILDBOLT_STORM] =
-    {
-        .name = COMPOUND_STRING("Wildbolt Storm"),
-        .description = COMPOUND_STRING(
-            "Hits with a brutal tempest.\n"
-            "May inflict paralysis."),
-        .effect = EFFECT_HIT,
-        .power = B_UPDATED_MOVE_DATA >= GEN_9 ? 100 : 95,
-        .type = TYPE_ELECTRIC,
-        .accuracy = 80,
-        .pp = B_UPDATED_MOVE_DATA >= GEN_9 ? 10 : 5,
-        .target = TARGET_BOTH,
-        .priority = 0,
-        .category = DAMAGE_CATEGORY_SPECIAL,
-        .windMove = TRUE,
-        .alwaysHitsInRain = TRUE,
-        .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_PARALYSIS,
-            .chance = 20,
-        }),
-        .battleAnimScript = gBattleAnimMove_WildboltStorm,
-    },
 
-    [MOVE_SANDSEAR_STORM] =
-    {
-        .name = COMPOUND_STRING("Sandsear Storm"),
-        .description = COMPOUND_STRING(
-            "Hits with brutally hot sand.\n"
-            "May inflict a burn."),
-        .effect = EFFECT_HIT,
-        .power = B_UPDATED_MOVE_DATA >= GEN_9 ? 100 : 95,
-        .type = TYPE_GROUND,
-        .accuracy = 80,
-        .pp = B_UPDATED_MOVE_DATA >= GEN_9 ? 10 : 5,
-        .target = TARGET_BOTH,
-        .priority = 0,
-        .category = DAMAGE_CATEGORY_SPECIAL,
-        .windMove = TRUE,
-        .alwaysHitsInRain = TRUE,
-        .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_BURN,
-            .chance = 20,
-        }),
-        .battleAnimScript = gBattleAnimMove_SandsearStorm,
-    },
-
+    // ONE PIECE: técnica de SEÑOR DE LA COSTA (Nv. 55)
     [MOVE_LUNAR_BLESSING] =
     {
-        .name = COMPOUND_STRING("Lunar Blessing"),
+        .name = COMPOUND_STRING("Oleada"),
         .description = COMPOUND_STRING(
-            "The user heals and cures\n"
-            "itself and its ally."),
-        .effect = EFFECT_JUNGLE_HEALING,
-        .power = 0,
-        .type = TYPE_PSYCHIC,
-        .accuracy = 0,
-        .pp = B_UPDATED_MOVE_DATA >= GEN_9 ? 5 : 10,
-        .target = TARGET_USER,
+            "Una oleada enorme contra\n"
+            "los dos rivales."),
+        .effect = EFFECT_HIT,
+        .power = 90,
+        .type = TYPE_WATER,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_BOTH,
         .priority = 0,
-        .category = DAMAGE_CATEGORY_STATUS,
-        .snatchAffected = TRUE,
-        .ignoresProtect = TRUE,
-        .mirrorMoveBanned = TRUE,
-        .healingMove = TRUE,
-        .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_LIFE_DEW,
-            .argument.maxHpFraction = 4,
-        },
-        {
-            .moveEffect = MOVE_EFFECT_CURE_NON_VOLATILE,
-        }),
-        .battleAnimScript = gBattleAnimMove_LunarBlessing,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_ScOleada,
     },
+
 
     // ONE PIECE: técnica de BENN BECKMAN (Nv. 5)
     [MOVE_TAKE_HEART] =
@@ -21226,29 +21254,36 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_TeraBlast,
     },
 
+    // ONE PIECE: técnica de SEÑOR DE LA COSTA (Nv. 60)
     [MOVE_SILK_TRAP] =
     {
-        .name = COMPOUND_STRING("Silk Trap"),
+        .name = COMPOUND_STRING("Agitación"),
         .description = COMPOUND_STRING(
-            "Protects itself, lowering\n"
-            "Speed on contact."),
-        .effect = EFFECT_PROTECT,
+            "Se agita en el mar. Sube\n"
+            "su Ataque y su Velocidad."),
+        .effect = EFFECT_STAT_CHANGE,
         .power = 0,
-        .type = TYPE_BUG,
+        .type = TYPE_WATER,
         .accuracy = 0,
-        .pp = 10,
+        .pp = 20,
         .target = TARGET_USER,
-        .priority = 4,
+        .priority = 0,
         .category = DAMAGE_CATEGORY_STATUS,
-        .argument = { .protectMethod = PROTECT_SILK_TRAP },
+        .snatchAffected = TRUE,
         .ignoresProtect = TRUE,
         .mirrorMoveBanned = TRUE,
-        .metronomeBanned = TRUE,
         .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_PROTECT,
+            .moveEffect = STAT_CHANGE_EFFECT_PLUS,
+            .attack = 1,
+            .speed = 1,
         }),
-        .battleAnimScript = gBattleAnimMove_SilkTrap,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_ScAgitacion,
     },
+
 
     // ONE PIECE
     // ONE PIECE: técnica de LUFFY (Nv. 30)
@@ -21293,27 +21328,28 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_LastRespects,
     },
 
+    // ONE PIECE: técnica de SEÑOR DE LA COSTA (Nv. 65)
     [MOVE_LUMINA_CRASH] =
     {
-        .name = COMPOUND_STRING("Lumina Crash"),
+        .name = COMPOUND_STRING("Acecho"),
         .description = COMPOUND_STRING(
-            "A mind-affecting light\n"
-            "harshly lowers Sp. Def."),
-        .effect = EFFECT_HIT,
-        .power = 80,
-        .type = TYPE_PSYCHIC,
-        .accuracy = 100,
-        .pp = 10,
+            "Fija la mirada en su\n"
+            "presa. No fallará."),
+        .effect = EFFECT_LOCK_ON,
+        .power = 0,
+        .type = TYPE_NORMAL,
+        .accuracy = 0,
+        .pp = 20,
         .target = TARGET_SELECTED,
         .priority = 0,
-        .category = DAMAGE_CATEGORY_SPECIAL,
-        .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_STAT_MINUS,
-            .spDef = 2,
-            .chance = 100,
-        }),
-        .battleAnimScript = gBattleAnimMove_LuminaCrash,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_ScAcecho,
     },
+
 
     [MOVE_ORDER_UP] =
     {
@@ -21364,77 +21400,80 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
 
 
+    // ONE PIECE: técnica de SEÑOR DE LA COSTA (Nv. 70)
     [MOVE_SPICY_EXTRACT] =
     {
-        .name = COMPOUND_STRING("Spicy Extract"),
+        .name = COMPOUND_STRING("Mordida feroz"),
         .description = COMPOUND_STRING(
-            "Sharply ups target's Attack,\n"
-            "harshly lowers its Defense."),
-        .effect = EFFECT_STAT_CHANGE,
-        .power = 0,
-        .type = TYPE_GRASS,
-        .accuracy = 0,
-        .pp = 15,
-        .target = TARGET_SELECTED,
-        .priority = 0,
-        .category = DAMAGE_CATEGORY_STATUS,
-        .magicCoatAffected = TRUE,
-        .metronomeBanned = TRUE,
-        .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = STAT_CHANGE_EFFECT_PLUS,
-            .attack = 2,
-        },
-        {
-            .moveEffect = STAT_CHANGE_EFFECT_MINUS,
-            .defense = 2,
-        }),
-        .battleAnimScript = gBattleAnimMove_SpicyExtract,
-    },
-
-    [MOVE_SPIN_OUT] =
-    {
-        .name = COMPOUND_STRING("Spin Out"),
-        .description = COMPOUND_STRING(
-            "Furiously strains its legs.\n"
-            "Harshly lowers user's Speed."),
+            "Cierra las fauces con\n"
+            "toda su fuerza."),
         .effect = EFFECT_HIT,
         .power = 100,
-        .type = TYPE_STEEL,
-        .accuracy = 100,
-        .pp = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 10 : 5,
-        .target = TARGET_SELECTED,
-        .priority = 0,
-        .category = DAMAGE_CATEGORY_PHYSICAL,
-        .makesContact = TRUE,
-        .skyBattleBanned = B_EXTRAPOLATED_MOVE_FLAGS,
-        .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_STAT_MINUS,
-            .speed = 2,
-            .self = TRUE,
-        }),
-        .battleAnimScript = gBattleAnimMove_SpinOut,
-    },
-
-    [MOVE_POPULATION_BOMB] =
-    {
-        .name = COMPOUND_STRING("Population Bomb"),
-        .description = COMPOUND_STRING(
-            "The user's fellows hit one\n"
-            "to ten times in a row."),
-        .effect = EFFECT_POPULATION_BOMB,
-        .power = 20,
         .type = TYPE_NORMAL,
-        .accuracy = 90,
+        .accuracy = 95,
         .pp = 10,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
         .makesContact = TRUE,
-        .slicingMove = TRUE,
-        .metronomeBanned = TRUE,
-        .strikeCount = 10,
-        .battleAnimScript = gBattleAnimMove_PopulationBomb,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_FLINCH,
+            .chance = 30,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_ScMordidaFeroz,
     },
+
+
+    // ONE PIECE: técnica de SEÑOR DE LA COSTA (Nv. 75)
+    [MOVE_SPIN_OUT] =
+    {
+        .name = COMPOUND_STRING("Barrido"),
+        .description = COMPOUND_STRING(
+            "Barre la superficie con\n"
+            "el cuerpo entero."),
+        .effect = EFFECT_HIT,
+        .power = 95,
+        .type = TYPE_NORMAL,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_BOTH,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_ScBarrido,
+    },
+
+
+    // ONE PIECE: técnica de SEÑOR DE LA COSTA (Nv. 80)
+    [MOVE_POPULATION_BOMB] =
+    {
+        .name = COMPOUND_STRING("Tifón"),
+        .description = COMPOUND_STRING(
+            "Viento y agua giran sobre\n"
+            "los dos rivales."),
+        .effect = EFFECT_HIT,
+        .power = 110,
+        .type = TYPE_WATER,
+        .accuracy = 80,
+        .pp = 5,
+        .target = TARGET_BOTH,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_ScTifon,
+    },
+
 
     // ONE PIECE: técnica de BENN BECKMAN (Nv. 10)
     [MOVE_ICE_SPINNER] =
@@ -21459,27 +21498,33 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
 
 
+    // ONE PIECE: técnica de SEÑOR DE LA COSTA (Nv. 85)
     [MOVE_GLAIVE_RUSH] =
     {
-        .name = COMPOUND_STRING("Glaive Rush"),
+        .name = COMPOUND_STRING("Embestida marina"),
         .description = COMPOUND_STRING(
-            "Foe attacks next turn can't\n"
-            "miss and do double damage."),
+            "Sale del agua y arrolla\n"
+            "al rival."),
         .effect = EFFECT_HIT,
         .power = 120,
-        .type = TYPE_DRAGON,
-        .accuracy = 100,
+        .type = TYPE_WATER,
+        .accuracy = 90,
         .pp = 5,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
         .makesContact = TRUE,
         .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_GLAIVE_RUSH,
-            .self = TRUE,
+            .moveEffect = MOVE_EFFECT_FLINCH,
+            .chance = 20,
         }),
-        .battleAnimScript = gBattleAnimMove_GlaiveRush,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_ScEmbestidaMarina,
     },
+
 
     [MOVE_REVIVAL_BLESSING] =
     {
@@ -21528,46 +21573,53 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_SaltCure,
     },
 
+    // ONE PIECE: técnica de SEÑOR DE LA COSTA (Nv. 90)
     [MOVE_TRIPLE_DIVE] =
     {
-        .name = COMPOUND_STRING("Triple Dive"),
+        .name = COMPOUND_STRING("Oleaje gigante"),
         .description = COMPOUND_STRING(
-            "Hits target with splashes\n"
-            "of water 3 times in a row."),
+            "Una ola gigante que lo\n"
+            "cubre todo."),
         .effect = EFFECT_HIT,
-        .power = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 35 : 30,
+        .power = 120,
         .type = TYPE_WATER,
+        .accuracy = 90,
+        .pp = 5,
+        .target = TARGET_BOTH,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_ScOleajeGigante,
+    },
+
+
+    // ONE PIECE: técnica de SEÑOR DE LA COSTA (Nv. 95)
+    [MOVE_MORTAL_SPIN] =
+    {
+        .name = COMPOUND_STRING("Fauces"),
+        .description = COMPOUND_STRING(
+            "Unas fauces enormes que se\n"
+            "tragan al rival."),
+        .effect = EFFECT_HIT,
+        .power = 130,
+        .type = TYPE_NORMAL,
         .accuracy = 95,
-        .pp = 10,
+        .pp = 5,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
         .makesContact = TRUE,
-        .strikeCount = 3,
-        .battleAnimScript = gBattleAnimMove_TripleDive,
+        .criticalHitStage = 1,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_ScFauces,
     },
 
-    [MOVE_MORTAL_SPIN] =
-    {
-        .name = COMPOUND_STRING("Mortal Spin"),
-        .description = COMPOUND_STRING(
-            "Erases trap moves and Leech\n"
-            "Seed. Poisons all foes."),
-        .effect = EFFECT_RAPID_SPIN,
-        .power = 30,
-        .type = TYPE_POISON,
-        .accuracy = 100,
-        .pp = 15,
-        .target = TARGET_BOTH,
-        .priority = 0,
-        .category = DAMAGE_CATEGORY_PHYSICAL,
-        .makesContact = TRUE,
-        .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_POISON,
-            .chance = 100,
-        }),
-        .battleAnimScript = gBattleAnimMove_MortalSpin,
-    },
 
     [MOVE_DOODLE] =
     {
@@ -21594,33 +21646,32 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_Doodle,
     },
 
+    // ONE PIECE: técnica de SEÑOR DE LA COSTA (Nv. 100)
     [MOVE_FILLET_AWAY] =
     {
-        .name = COMPOUND_STRING("Fillet Away"),
+        .name = COMPOUND_STRING("Furia del mar"),
         .description = COMPOUND_STRING(
-            "Sharply raises offenses and\n"
-            "Speed by using its own HP."),
-        .effect = EFFECT_STAT_CHANGE_HALF_HP,
-        .power = 0,
-        .type = TYPE_NORMAL,
-        .accuracy = 0,
-        .pp = 10,
-        .target = TARGET_USER,
+            "Todo el mar contra el\n"
+            "rival. Su golpe final."),
+        .effect = EFFECT_HIT,
+        .power = 150,
+        .type = TYPE_WATER,
+        .accuracy = 100,
+        .pp = 5,
+        .target = TARGET_SELECTED,
         .priority = 0,
-        .category = DAMAGE_CATEGORY_STATUS,
-        .zMove = { .effect = Z_EFFECT_RECOVER_HP },
-        .snatchAffected = TRUE,
-        .ignoresProtect = TRUE,
-        .mirrorMoveBanned = TRUE,
-        .metronomeBanned = TRUE,
+        .category = DAMAGE_CATEGORY_SPECIAL,
         .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = STAT_CHANGE_EFFECT_PLUS,
-            .attack = 2,
-            .spAtk = 2,
-            .speed = 2,
+            .moveEffect = MOVE_EFFECT_FLINCH,
+            .chance = 30,
         }),
-        .battleAnimScript = gBattleAnimMove_FilletAway,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_ScFuria,
     },
+
 
     // ONE PIECE: técnica de SHANKS (Nv. 85)
     [MOVE_KOWTOW_CLEAVE] =
@@ -21648,144 +21699,161 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
 
 
+    // ONE PIECE: técnica de HIGUMA (Nv. 1)
     [MOVE_FLOWER_TRICK] =
     {
-        .name = COMPOUND_STRING("Flower Trick"),
+        .name = COMPOUND_STRING("Tajo"),
         .description = COMPOUND_STRING(
-            "Rigged bouquet. Always gets\n"
-            "a critical hit, never missing."),
+            "Un tajo con su sable.\n"
+            "Lo primero que aprende."),
         .effect = EFFECT_HIT,
-        .power = 70,
-        .type = TYPE_GRASS,
-        .accuracy = 0,
-        .pp = 10,
-        .target = TARGET_SELECTED,
-        .priority = 0,
-        .category = DAMAGE_CATEGORY_PHYSICAL,
-        .alwaysCriticalHit = TRUE,
-        .battleAnimScript = gBattleAnimMove_FlowerTrick,
-    },
-
-    [MOVE_TORCH_SONG] =
-    {
-        .name = COMPOUND_STRING("Torch Song"),
-        .description = COMPOUND_STRING(
-            "Flames scorch the target.\n"
-            "Raises the user's Sp. Atk."),
-        .effect = EFFECT_HIT,
-        .power = 80,
-        .type = TYPE_FIRE,
-        .accuracy = 100,
-        .pp = 10,
-        .target = TARGET_SELECTED,
-        .priority = 0,
-        .category = DAMAGE_CATEGORY_SPECIAL,
-        .soundMove = TRUE,
-        .ignoresSubstitute = B_UPDATED_MOVE_FLAGS >= GEN_6,
-        .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_STAT_PLUS,
-            .spAtk = 1,
-            .self = TRUE,
-            .chance = 100,
-        }),
-        .battleAnimScript = gBattleAnimMove_TorchSong,
-    },
-
-    [MOVE_AQUA_STEP] =
-    {
-        .name = COMPOUND_STRING("Aqua Step"),
-        .description = COMPOUND_STRING(
-            "Hits with light, fluid dance\n"
-            "steps. Ups the user's Speed."),
-        .effect = EFFECT_HIT,
-        .power = 80,
-        .type = TYPE_WATER,
-        .accuracy = 100,
-        .pp = 10,
-        .target = TARGET_SELECTED,
-        .priority = 0,
-        .category = DAMAGE_CATEGORY_PHYSICAL,
-        .makesContact = TRUE,
-        .danceMove = TRUE,
-        .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_STAT_PLUS,
-            .speed = 1,
-            .self = TRUE,
-            .chance = 100,
-        }),
-        .battleAnimScript = gBattleAnimMove_AquaStep,
-    },
-
-    [MOVE_RAGING_BULL] =
-    {
-        .name = COMPOUND_STRING("Raging Bull"),
-        .description = COMPOUND_STRING(
-            "Tackle that breaks barriers.\n"
-            "User's form determines type."),
-        .effect = EFFECT_RAGING_BULL,
-        .power = 90,
-        .type = TYPE_NORMAL,
-        .accuracy = 100,
-        .pp = 10,
-        .target = TARGET_SELECTED,
-        .priority = 0,
-        .category = DAMAGE_CATEGORY_PHYSICAL,
-        .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_BREAK_SCREEN,
-            .preAttackEffect = TRUE,
-        }),
-        .makesContact = TRUE,
-        .metronomeBanned = TRUE,
-        .battleAnimScript = gBattleAnimMove_RagingBull,
-    },
-
-    [MOVE_MAKE_IT_RAIN] =
-    {
-        .name = COMPOUND_STRING("Make It Rain"),
-        .description = COMPOUND_STRING(
-            "Lowers the user's Sp. Atk.\n"
-            "Money is recovered after."),
-        .effect = EFFECT_HIT,
-        .power = 120,
+        .power = 40,
         .type = TYPE_STEEL,
-        .accuracy = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 95 : 100,
-        .pp = 5,
-        .target = TARGET_BOTH,
-        .priority = 0,
-        .category = DAMAGE_CATEGORY_SPECIAL,
-        .metronomeBanned = TRUE,
-        .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_PAYDAY,
-        },
-        {
-            .moveEffect = MOVE_EFFECT_STAT_MINUS,
-            .spAtk = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 2 : 1,
-            .self = TRUE,
-        }),
-        .battleAnimScript = gBattleAnimMove_MakeItRain,
-    },
-
-    [MOVE_RUINATION] =
-    {
-        .name = COMPOUND_STRING("Ruination"),
-        .description = COMPOUND_STRING(
-            "Summons a ruinous disaster\n"
-            "and cuts half the foe's HP."),
-        .effect = EFFECT_FIXED_PERCENT_DAMAGE,
-        .power = 1,
-        .type = TYPE_DARK,
-        .accuracy = 90,
-        .pp = 10,
+        .accuracy = 100,
+        .pp = 35,
         .target = TARGET_SELECTED,
         .priority = 0,
-        .category = DAMAGE_CATEGORY_SPECIAL,
-        .argument = { .damagePercentage = 50 },
-        .metronomeBanned = TRUE,
-        .contestEffect = CONTEST_EFFECT_BADLY_STARTLE_MONS_WITH_GOOD_APPEALS,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .slicingMove = TRUE,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_Ruination,
+        .battleAnimScript = gBattleAnimMove_OP_HgTajo,
     },
+
+
+    // ONE PIECE: técnica de HIGUMA (Nv. 5)
+    [MOVE_TORCH_SONG] =
+    {
+        .name = COMPOUND_STRING("Empujón"),
+        .description = COMPOUND_STRING(
+            "Aparta al rival de un\n"
+            "empujón."),
+        .effect = EFFECT_HIT,
+        .power = 45,
+        .type = TYPE_NORMAL,
+        .accuracy = 100,
+        .pp = 35,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_HgEmpujon,
+    },
+
+
+    // ONE PIECE: técnica de HIGUMA (Nv. 10)
+    [MOVE_AQUA_STEP] =
+    {
+        .name = COMPOUND_STRING("Intimidar"),
+        .description = COMPOUND_STRING(
+            "Se ríe con desprecio. Baja\n"
+            "el Ataque del rival."),
+        .effect = EFFECT_STAT_CHANGE,
+        .power = 0,
+        .type = TYPE_NORMAL,
+        .accuracy = 100,
+        .pp = 30,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = STAT_CHANGE_EFFECT_MINUS,
+            .attack = 1,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_HgIntimidar,
+    },
+
+
+    // ONE PIECE: técnica de HIGUMA (Nv. 15)
+    [MOVE_RAGING_BULL] =
+    {
+        .name = COMPOUND_STRING("Guardia"),
+        .description = COMPOUND_STRING(
+            "Pone el sable delante.\n"
+            "Sube su Defensa."),
+        .effect = EFFECT_STAT_CHANGE,
+        .power = 0,
+        .type = TYPE_NORMAL,
+        .accuracy = 0,
+        .pp = 30,
+        .target = TARGET_USER,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .snatchAffected = TRUE,
+        .ignoresProtect = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = STAT_CHANGE_EFFECT_PLUS,
+            .defense = 1,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_HgGuardia,
+    },
+
+
+    // ONE PIECE: técnica de HIGUMA (Nv. 20)
+    [MOVE_MAKE_IT_RAIN] =
+    {
+        .name = COMPOUND_STRING("Golpe bajo"),
+        .description = COMPOUND_STRING(
+            "Un golpe a traición antes\n"
+            "de que el rival se mueva."),
+        .effect = EFFECT_HIT,
+        .power = 55,
+        .type = TYPE_NORMAL,
+        .accuracy = 100,
+        .pp = 20,
+        .target = TARGET_SELECTED,
+        .priority = 1,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_HgGolpeBajo,
+    },
+
+
+    // ONE PIECE: técnica de HIGUMA (Nv. 25)
+    [MOVE_RUINATION] =
+    {
+        .name = COMPOUND_STRING("Estocada"),
+        .description = COMPOUND_STRING(
+            "Pincha con la punta. Suele\n"
+            "dar en el punto débil."),
+        .effect = EFFECT_HIT,
+        .power = 65,
+        .type = TYPE_STEEL,
+        .accuracy = 100,
+        .pp = 20,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .slicingMove = TRUE,
+        .criticalHitStage = 1,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_HgEstocada,
+    },
+
 
     [MOVE_COLLISION_COURSE] =
     {
@@ -21806,138 +21874,134 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_CollisionCourse,
     },
 
+    // ONE PIECE: técnica de HIGUMA (Nv. 30)
     [MOVE_ELECTRO_DRIFT] =
     {
-        .name = COMPOUND_STRING("Electro Drift"),
+        .name = COMPOUND_STRING("Finta"),
         .description = COMPOUND_STRING(
-            "Futuristic electricity. It's\n"
-            "stronger if super effective."),
-        .effect = EFFECT_COLLISION_COURSE,
-        .power = 100,
-        .type = TYPE_ELECTRIC,
-        .accuracy = 100,
-        .pp = 5,
+            "Amaga por un lado y ataca\n"
+            "por el otro. Nunca falla."),
+        .effect = EFFECT_HIT,
+        .power = 60,
+        .type = TYPE_NORMAL,
+        .accuracy = 0,
+        .pp = 20,
         .target = TARGET_SELECTED,
         .priority = 0,
-        .category = DAMAGE_CATEGORY_SPECIAL,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
         .makesContact = TRUE,
-        .metronomeBanned = TRUE,
-        .battleAnimScript = gBattleAnimMove_ElectroDrift,
-    },
-
-    [MOVE_SHED_TAIL] =
-    {
-        .name = COMPOUND_STRING("Shed Tail"),
-        .description = COMPOUND_STRING(
-            "Creates a Substitute for\n"
-            "itself before switching out."),
-        .effect = EFFECT_SHED_TAIL,
-        .power = 0,
-        .type = TYPE_NORMAL,
-        .accuracy = 0,
-        .pp = 10,
-        .target = TARGET_USER,
-        .priority = 0,
-        .category = DAMAGE_CATEGORY_STATUS,
-        .zMove = { .effect = Z_EFFECT_RESET_STATS },
-        .ignoresProtect = TRUE,
-        .mirrorMoveBanned = TRUE,
-        .metronomeBanned = TRUE,
-        .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_SHED_TAIL,
-            .argument.maxHpFraction = 2,
-        }),
-        .battleAnimScript = gBattleAnimMove_ShedTail,
-    },
-
-    [MOVE_CHILLY_RECEPTION] =
-    {
-        .name = COMPOUND_STRING("Chilly Reception"),
-        .description = COMPOUND_STRING(
-        #if B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_HAIL
-            "Bad joke summons hailstorm.\n"
-            "The user also switches out."),
-        #else
-            "Bad joke summons snowstorm.\n"
-            "The user also switches out."),
-        #endif
-        .effect = EFFECT_WEATHER_AND_SWITCH,
-        .power = 0,
-        .type = TYPE_ICE,
-        .accuracy = 0,
-        .pp = 10,
-        .target = TARGET_FIELD,
-        .priority = 0,
-        .category = DAMAGE_CATEGORY_STATUS,
-        .zMove = { .effect = Z_EFFECT_SPD_UP_1 },
-        .ignoresProtect = TRUE,
-        .mirrorMoveBanned = TRUE,
-        .metronomeBanned = TRUE,
-        .argument = { .weatherType = (B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_HAIL) ? BATTLE_WEATHER_HAIL : BATTLE_WEATHER_SNOW },
-        .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = (B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_HAIL) ? MOVE_EFFECT_HAIL : MOVE_EFFECT_SNOW,
-        }),
-        .battleAnimScript = gBattleAnimMove_ChillyReception,
-    },
-
-    [MOVE_TIDY_UP] =
-    {
-        .name = COMPOUND_STRING("Tidy Up"),
-        .description = COMPOUND_STRING(
-            "User tidies up hazards and\n"
-            "raises its Attack and Speed."),
-        .effect = EFFECT_TIDY_UP,
-        .power = 0,
-        .type = TYPE_NORMAL,
-        .accuracy = 0,
-        .pp = 10,
-        .target = TARGET_USER,
-        .priority = 0,
-        .category = DAMAGE_CATEGORY_STATUS,
-        .ignoresProtect = TRUE,
-        .mirrorMoveBanned = TRUE,
-        .metronomeBanned = TRUE,
-        .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = STAT_CHANGE_EFFECT_PLUS,
-            .attack = 1,
-            .speed = 1,
-        }),
-        .battleAnimScript = gBattleAnimMove_TidyUp,
-    },
-
-    [MOVE_SNOWSCAPE] =
-    {
-        .name = COMPOUND_STRING("Snowscape"),
-            .description = COMPOUND_STRING(
-        #if B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_HAIL
-            "Summons a hailstorm that\n"
-            "strikes every turn."),
-        #else
-            "Boosts the Defense of Ice-\n"
-            "type Pokémon for 5 turns."),
-        #endif
-        .effect = EFFECT_WEATHER,
-        .power = 0,
-        .type = TYPE_ICE,
-        .accuracy = 0,
-        .pp = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 5 : 10,
-        .target = TARGET_FIELD,
-        .priority = 0,
-        .category = DAMAGE_CATEGORY_STATUS,
-        .argument = { .weatherType = (B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_HAIL) ? BATTLE_WEATHER_HAIL : BATTLE_WEATHER_SNOW },
-        .zMove = { .effect = Z_EFFECT_SPD_UP_1 },
-        .ignoresProtect = TRUE,
-        .mirrorMoveBanned = TRUE,
-        .metronomeBanned = TRUE,
-        .contestEffect = C_UPDATED_MOVE_EFFECTS >= GEN_6 ? CONTEST_EFFECT_BADLY_STARTLE_MONS_WITH_GOOD_APPEALS : CONTEST_EFFECT_BADLY_STARTLE_PREV_MONS,
-        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = (B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_HAIL) ? MOVE_EFFECT_HAIL : MOVE_EFFECT_SNOW,
-        }),
-        .battleAnimScript = (B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_HAIL) ? gBattleAnimMove_Hail : gBattleAnimMove_Snowscape,
+        .battleAnimScript = gBattleAnimMove_OP_HgFinta,
     },
+
+
+    // ONE PIECE: técnica de HIGUMA (Nv. 35)
+    [MOVE_SHED_TAIL] =
+    {
+        .name = COMPOUND_STRING("Corte lateral"),
+        .description = COMPOUND_STRING(
+            "Un sablazo de lado con\n"
+            "todo el brazo."),
+        .effect = EFFECT_HIT,
+        .power = 75,
+        .type = TYPE_STEEL,
+        .accuracy = 100,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .slicingMove = TRUE,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_HgCorteLateral,
+    },
+
+
+    // ONE PIECE: técnica de HIGUMA (Nv. 40)
+    [MOVE_CHILLY_RECEPTION] =
+    {
+        .name = COMPOUND_STRING("Patada"),
+        .description = COMPOUND_STRING(
+            "Una patada sucia al\n"
+            "estómago. Amedrenta."),
+        .effect = EFFECT_HIT,
+        .power = 80,
+        .type = TYPE_FIGHTING,
+        .accuracy = 100,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_FLINCH,
+            .chance = 20,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_HgPatada,
+    },
+
+
+    // ONE PIECE: técnica de HIGUMA (Nv. 45)
+    [MOVE_TIDY_UP] =
+    {
+        .name = COMPOUND_STRING("Desarme"),
+        .description = COMPOUND_STRING(
+            "Le quita el arma al rival.\n"
+            "Baja mucho su Ataque."),
+        .effect = EFFECT_STAT_CHANGE,
+        .power = 0,
+        .type = TYPE_NORMAL,
+        .accuracy = 100,
+        .pp = 20,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = STAT_CHANGE_EFFECT_MINUS,
+            .attack = 2,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_HgDesarme,
+    },
+
+
+    // ONE PIECE: técnica de HIGUMA (Nv. 50)
+    [MOVE_SNOWSCAPE] =
+    {
+        .name = COMPOUND_STRING("Corte doble"),
+        .description = COMPOUND_STRING(
+            "Dos sablazos seguidos, ida\n"
+            "y vuelta."),
+        .effect = EFFECT_HIT,
+        .power = 85,
+        .type = TYPE_STEEL,
+        .accuracy = 95,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .slicingMove = TRUE,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_HgCorteDoble,
+    },
+
 
     // ONE PIECE: técnica de BENN BECKMAN (Nv. 40)
     [MOVE_POUNCE] =
@@ -22012,64 +22076,89 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
 
 
+    // ONE PIECE: técnica de HIGUMA (Nv. 55)
     [MOVE_HYPER_DRILL] =
     {
-        .name = COMPOUND_STRING("Hyper Drill"),
+        .name = COMPOUND_STRING("Embestida"),
         .description = COMPOUND_STRING(
-            "A spinning pointed part\n"
-            "bypasses a foe's Protect."),
+            "Carga con todo su cuerpo\n"
+            "contra el rival."),
         .effect = EFFECT_HIT,
-        .power = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 120 : 100,
+        .power = 90,
         .type = TYPE_NORMAL,
         .accuracy = 100,
-        .pp = 5,
+        .pp = 10,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
         .makesContact = TRUE,
-        .ignoresProtect = TRUE,
-        .metronomeBanned = TRUE,
-        .battleAnimScript = gBattleAnimMove_HyperDrill,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_HgEmbestida,
     },
 
+
+    // ONE PIECE: técnica de HIGUMA (Nv. 60)
     [MOVE_TWIN_BEAM] =
     {
-        .name = COMPOUND_STRING("Twin Beam"),
+        .name = COMPOUND_STRING("Parada"),
         .description = COMPOUND_STRING(
-            "Mystical eye-beams that hit\n"
-            "the target twice in a row."),
-        .effect = EFFECT_HIT,
-        .power = 40,
-        .type = TYPE_PSYCHIC,
-        .accuracy = 100,
+            "Para todos los golpes con\n"
+            "el sable ese turno."),
+        .effect = EFFECT_PROTECT,
+        .power = 0,
+        .type = TYPE_STEEL,
+        .accuracy = 0,
         .pp = 10,
-        .target = TARGET_SELECTED,
-        .priority = 0,
-        .category = DAMAGE_CATEGORY_SPECIAL,
-        .strikeCount = 2,
+        .target = TARGET_USER,
+        .priority = 4,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .argument = { .protectMethod = PROTECT_NORMAL },
+        .ignoresProtect = TRUE,
+        .mirrorMoveBanned = TRUE,
         .metronomeBanned = TRUE,
-        .battleAnimScript = gBattleAnimMove_TwinBeam,
+        .copycatBanned = TRUE,
+        .assistBanned = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_PROTECT,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_HgParada,
     },
 
+
+    // ONE PIECE: técnica de HIGUMA (Nv. 65)
     [MOVE_RAGE_FIST] =
     {
-        .name = COMPOUND_STRING("Rage Fist"),
+        .name = COMPOUND_STRING("Contraataque"),
         .description = COMPOUND_STRING(
-            "The more the user has been\n"
-            "hit, the stronger the move."),
-        .effect = EFFECT_RAGE_FIST,
-        .power = 50,
-        .type = TYPE_GHOST,
+            "Desvía el golpe y\n"
+            "responde. Amedrenta."),
+        .effect = EFFECT_HIT,
+        .power = 85,
+        .type = TYPE_NORMAL,
         .accuracy = 100,
         .pp = 10,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
         .makesContact = TRUE,
-        .punchingMove = TRUE,
-        .metronomeBanned = TRUE,
-        .battleAnimScript = gBattleAnimMove_RageFist,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_FLINCH,
+            .chance = 20,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_HgContra,
     },
+
 
     // ONE PIECE: técnica de BENN BECKMAN (Nv. 50)
     [MOVE_ARMOR_CANNON] =
@@ -22094,54 +22183,65 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
 
 
+    // ONE PIECE: técnica de HIGUMA (Nv. 70)
     [MOVE_BITTER_BLADE] =
     {
-        .name = COMPOUND_STRING("Bitter Blade"),
+        .name = COMPOUND_STRING("Tajo fuerte"),
         .description = COMPOUND_STRING(
-            "A slash that absorbs\n"
-            "half the damage inflicted."),
+            "Un tajo con todo. Puede\n"
+            "bajar la Defensa."),
         .effect = EFFECT_HIT,
-        .power = 90,
-        .type = TYPE_FIRE,
-        .accuracy = 100,
+        .power = 100,
+        .type = TYPE_STEEL,
+        .accuracy = 95,
         .pp = 10,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
         .makesContact = TRUE,
         .slicingMove = TRUE,
-        .healingMove = TRUE,
         .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_ABSORB,
-            .argument.absorbPercentage = 50,
+            .moveEffect = MOVE_EFFECT_STAT_MINUS,
+            .defense = 1,
+            .chance = 30,
         }),
-        .battleAnimScript = gBattleAnimMove_BitterBlade,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_HgTajoFuerte,
     },
 
+
+    // ONE PIECE: técnica de HIGUMA (Nv. 75)
     [MOVE_DOUBLE_SHOCK] =
     {
-        .name = COMPOUND_STRING("Double Shock"),
+        .name = COMPOUND_STRING("Paso rápido"),
         .description = COMPOUND_STRING(
-            "Discharges all electricity,\n"
-            "losing the Electric type."),
-        .effect = EFFECT_FAIL_IF_NOT_ARG_TYPE,
-        .power = 120,
-        .type = TYPE_ELECTRIC,
-        .accuracy = 100,
-        .pp = 5,
-        .target = TARGET_SELECTED,
+            "Se mueve como una sombra.\n"
+            "Sube mucho su Velocidad."),
+        .effect = EFFECT_STAT_CHANGE,
+        .power = 0,
+        .type = TYPE_NORMAL,
+        .accuracy = 0,
+        .pp = 20,
+        .target = TARGET_USER,
         .priority = 0,
-        .category = DAMAGE_CATEGORY_PHYSICAL,
-        .makesContact = TRUE,
-        .punchingMove = B_UPDATED_MOVE_FLAGS >= GEN_CHAMPIONS,
-        .metronomeBanned = TRUE,
-        .argument = { .type = TYPE_ELECTRIC },
+        .category = DAMAGE_CATEGORY_STATUS,
+        .snatchAffected = TRUE,
+        .ignoresProtect = TRUE,
+        .mirrorMoveBanned = TRUE,
         .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_REMOVE_ARG_TYPE,
-            .self = TRUE,
+            .moveEffect = STAT_CHANGE_EFFECT_PLUS,
+            .speed = 2,
         }),
-        .battleAnimScript = gBattleAnimMove_DoubleShock,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_HgPasoRapido,
     },
+
 
     // ONE PIECE: técnica de LUFFY (Nv. 85)
     [MOVE_GIGATON_HAMMER] =
@@ -22168,32 +22268,33 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
 
 
+    // ONE PIECE: técnica de HIGUMA (Nv. 80)
     [MOVE_COMEUPPANCE] =
     {
-        .name = COMPOUND_STRING("Comeuppance"),
+        .name = COMPOUND_STRING("Golpe de pomo"),
         .description = COMPOUND_STRING(
-            "Retaliates against the foe\n"
-            "that last damaged the user."),
-        .effect = EFFECT_REFLECT_DAMAGE,
-        .power = 1,
-        .type = TYPE_DARK,
+            "Golpea con la empuñadura.\n"
+            "Puede amedrentar."),
+        .effect = EFFECT_HIT,
+        .power = 95,
+        .type = TYPE_NORMAL,
         .accuracy = 100,
         .pp = 10,
-        .target = TARGET_DEPENDS,
+        .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
-        .argument = {
-            .reflectDamage.damagePercent = 150,
-            .reflectDamage.damageCategories = 1u << DAMAGE_CATEGORY_PHYSICAL | 1u << DAMAGE_CATEGORY_SPECIAL,
-        },
         .makesContact = TRUE,
-        .meFirstBanned = TRUE,
-        .metronomeBanned = TRUE,
-        .contestEffect = CONTEST_EFFECT_BETTER_IF_LAST,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_FLINCH,
+            .chance = 30,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_Comeuppance,
+        .battleAnimScript = gBattleAnimMove_OP_HgPomo,
     },
+
 
     // ONE PIECE: técnica de BENN BECKMAN (Nv. 15)
     [MOVE_AQUA_CUTTER] =
@@ -22388,41 +22489,59 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
 
 
+    // ONE PIECE: técnica de HIGUMA (Nv. 85)
     [MOVE_HYDRO_STEAM] =
     {
-        .name = COMPOUND_STRING("Hydro Steam"),
+        .name = COMPOUND_STRING("Corte cruzado"),
         .description = COMPOUND_STRING(
-            "This move's power increases\n"
-            "under harsh sunlight."),
-        .effect = EFFECT_HYDRO_STEAM,
-        .power = 80,
-        .type = TYPE_WATER,
-        .accuracy = 100,
-        .pp = 15,
+            "Dos tajos en cruz. Suele\n"
+            "dar en el punto débil."),
+        .effect = EFFECT_HIT,
+        .power = 110,
+        .type = TYPE_STEEL,
+        .accuracy = 95,
+        .pp = 10,
         .target = TARGET_SELECTED,
         .priority = 0,
-        .category = DAMAGE_CATEGORY_SPECIAL,
-        .thawsUser = TRUE,
-        .battleAnimScript = gBattleAnimMove_HydroSteam,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .slicingMove = TRUE,
+        .criticalHitStage = 1,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_HgCorteCruzado,
     },
 
+
+    // ONE PIECE: técnica de HIGUMA (Nv. 90)
     [MOVE_BLOOD_MOON] =
     {
-        .name = COMPOUND_STRING("Blood Moon"),
+        .name = COMPOUND_STRING("Ataque sorpresa"),
         .description = COMPOUND_STRING(
-            "Unleashes the blood moon.\n"
-            "Can't be used twice in a row."),
+            "Ataca a traición antes de\n"
+            "que nadie se mueva."),
         .effect = EFFECT_HIT,
-        .power = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 130 : 140,
+        .power = 90,
         .type = TYPE_NORMAL,
         .accuracy = 100,
-        .pp = 5,
+        .pp = 10,
         .target = TARGET_SELECTED,
-        .priority = 0,
-        .category = DAMAGE_CATEGORY_SPECIAL,
-        .cantUseTwice = TRUE,
-        .battleAnimScript = gBattleAnimMove_BloodMoon,
+        .priority = 1,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_FLINCH,
+            .chance = 20,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_HgSorpresa,
     },
+
 
     // ONE PIECE: técnica de BENN BECKMAN (Nv. 45)
     [MOVE_MATCHA_GOTCHA] =
@@ -22473,23 +22592,31 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_SyrupBomb,
     },
 
+    // ONE PIECE: técnica de HIGUMA (Nv. 95)
     [MOVE_IVY_CUDGEL] =
     {
-        .name = COMPOUND_STRING("Ivy Cudgel"),
+        .name = COMPOUND_STRING("Tajo certero"),
         .description = COMPOUND_STRING(
-            "Type changes with held mask.\n"
-            "High critical-hit ratio."),
-        .effect = EFFECT_IVY_CUDGEL,
-        .power = 100,
-        .type = TYPE_GRASS,
-        .accuracy = 100,
-        .pp = 10,
-        .criticalHitStage = B_UPDATED_MOVE_DATA >= GEN_3 ? 1 : 2,
+            "Un tajo que nunca falla y\n"
+            "busca el punto débil."),
+        .effect = EFFECT_HIT,
+        .power = 120,
+        .type = TYPE_STEEL,
+        .accuracy = 0,
+        .pp = 5,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
-        .battleAnimScript = gBattleAnimMove_IvyCudgel,
+        .makesContact = TRUE,
+        .slicingMove = TRUE,
+        .criticalHitStage = 1,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_HgCertero,
     },
+
 
     [MOVE_ELECTRO_SHOT] =
     {
@@ -22539,22 +22666,34 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_TeraStarstorm,
     },
 
+    // ONE PIECE: técnica de HIGUMA (Nv. 100)
     [MOVE_FICKLE_BEAM] =
     {
-        .name = COMPOUND_STRING("Fickle Beam"),
+        .name = COMPOUND_STRING("Corte Bandido"),
         .description = COMPOUND_STRING(
-            "Shoots a beam of light.\n"
-            "Sometimes twice as strong."),
-        .effect = EFFECT_FICKLE_BEAM,
-        .power = 80,
-        .type = TYPE_DRAGON,
+            "El sablazo del jefe de los\n"
+            "bandidos. Su golpe final."),
+        .effect = EFFECT_HIT,
+        .power = 150,
+        .type = TYPE_STEEL,
         .accuracy = 100,
         .pp = 5,
         .target = TARGET_SELECTED,
         .priority = 0,
-        .category = DAMAGE_CATEGORY_SPECIAL,
-        .battleAnimScript = gBattleAnimMove_FickleBeam,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .slicingMove = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_FLINCH,
+            .chance = 30,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_OP_HgBandido,
     },
+
 
     [MOVE_BURNING_BULWARK] =
     {

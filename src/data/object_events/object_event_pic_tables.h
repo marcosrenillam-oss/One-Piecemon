@@ -290,6 +290,70 @@ static const struct SpriteFrameImage sPicTable_OP_WoopSlap[] = {
     overworld_ascending_frames(gObjectEventPic_OP_WoopSlap, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_OP_Gyoru[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Gyoru, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_Chicken[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Chicken, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_Minatomo[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Minatomo, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_Nino[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Nino, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_Nina[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Nina, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_Hombre1[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Hombre1, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_Hombre2[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Hombre2, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_Mujer1[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Mujer1, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_Mujer2[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Mujer2, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_Bandido2[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Bandido2, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_Bandido3[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Bandido3, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_Bandido4[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Bandido4, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_Marinero[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Marinero, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_Vigia[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Vigia, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_Artillero[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Artillero, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_Grumete[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Grumete, 2, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_OP_RedForce[] = {
     // 0 de frente, 1 de popa, 2 de lado (izquierda; la derecha es su espejo), 3-8 pasos
     overworld_frame(gObjectEventPic_OP_RedForce, 8, 16, 0),

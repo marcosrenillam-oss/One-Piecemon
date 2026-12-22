@@ -61,6 +61,12 @@ NPCS = [
      {5: (176, 112, 72), 6: (128, 72, 40), 7: (72, 40, 24)}),
 ]
 
+# Habitantes, piratas y bandidos dibujados en aldeanos.py (los que ya estaban arriba, como
+# Makino o Higuma, se dibujan allí pero conservan aquí su sitio y su etiqueta de paleta)
+import aldeanos as AL
+NUEVOS = [(c, n, None, {}) for c, n, _d in AL.ALDEANOS if n not in {e[1] for e in NPCS}]
+TAG_NUEVOS = 0x1170
+
 # Objetos grandes dibujados aparte (no se recolorean): (CONSTANTE, NombreC, archivo)
 GRANDES = [("RED_FORCE", "RedForce", "red_force")]   # barco de Shanks, 128x64 (op_tools/sprites/red_force.py)
 
@@ -77,7 +83,7 @@ def build_pngs():
     for const, cname, base, repl, *rest in NPCS:
         fname = cname.lower()
         png = os.path.join(OUT_PICS, fname + ".png")
-        if cname in MUNECOS_32:
+        if cname in MUNECOS_32 or cname in AL.NOMBRES:
             continue
         if fname in EDITADOS and os.path.exists(png):
             im = Image.open(png)
@@ -122,25 +128,26 @@ def region(path, anchor_regex, body, before=True, nombre=""):
 def register():
     tag0 = 0x11A0
     region("include/constants/event_objects.h", r"^\s*NUM_OBJ_EVENT_GFX,",
-           "".join("    OBJ_EVENT_GFX_OP_%s,\n" % c for c, *_ in NPCS + GRANDES), nombre="GFX")
+           "".join("    OBJ_EVENT_GFX_OP_%s,\n" % c for c, *_ in NPCS + NUEVOS + GRANDES), nombre="GFX")
     region("include/constants/event_objects.h", r"^#define OBJ_EVENT_PAL_TAG_NONE",
-           "".join("#define OBJ_EVENT_PAL_TAG_OP_%s 0x%04X\n" % (c, tag0 + i) for i, (c, *_r) in enumerate(NPCS + GRANDES)), nombre="PAL_TAGS")
+           "".join("#define OBJ_EVENT_PAL_TAG_OP_%s 0x%04X\n" % (c, tag0 + i) for i, (c, *_r) in enumerate(NPCS + GRANDES))
+           + "".join("#define OBJ_EVENT_PAL_TAG_OP_%s 0x%04X\n" % (c, TAG_NUEVOS + i) for i, (c, *_r) in enumerate(NUEVOS)), nombre="PAL_TAGS")
     region("src/data/object_events/object_event_graphics.h", r"\Z",
            "".join('const u16 gObjectEventPic_OP_%s[] = INCGFX_U16("graphics/object_events/pics/onepiece/%s.png", ".4bpp", "%s");\n'
                    'const u16 gObjectEventPal_OP_%s[] = INCGFX_U16("graphics/object_events/palettes/onepiece/%s.pal", ".gbapal");\n'
-                   % (n, n.lower(), "-mwidth 4 -mheight 4" if n in MUNECOS_32 else "-mwidth 2 -mheight 4", n, n.lower()) for _, n, *_r in NPCS)
+                   % (n, n.lower(), "-mwidth 4 -mheight 4" if n in MUNECOS_32 else "-mwidth 2 -mheight 4", n, n.lower()) for _, n, *_r in NPCS + NUEVOS)
            + "".join('const u16 gObjectEventPic_OP_%s[] = INCGFX_U16("graphics/object_events/pics/onepiece/%s.png", ".4bpp", "-mwidth 8 -mheight 4");\n'
                      'const u16 gObjectEventPal_OP_%s[] = INCGFX_U16("graphics/object_events/palettes/onepiece/%s.pal", ".gbapal");\n'
                      % (n, f, n, f) for _, n, f in GRANDES), before=False)
     region("src/event_object_movement.c", r"^\s*\{gObjectEventPal_BrendanReflection,",
-           "".join("    {gObjectEventPal_OP_%s, OBJ_EVENT_PAL_TAG_OP_%s},\n" % (n, c) for c, n, *_ in NPCS + GRANDES))
+           "".join("    {gObjectEventPal_OP_%s, OBJ_EVENT_PAL_TAG_OP_%s},\n" % (n, c) for c, n, *_ in NPCS + NUEVOS + GRANDES))
     region("src/data/object_events/object_event_pic_tables.h", r"^static const struct SpriteFrameImage sPicTable_Hiker\[\]",
-           "".join("static const struct SpriteFrameImage sPicTable_OP_%s[] = {\n    overworld_ascending_frames(gObjectEventPic_OP_%s, %s),\n};\n\n" % (n, n, "4, 4" if n in MUNECOS_32 else "2, 4") for _, n, *_r in NPCS)
+           "".join("static const struct SpriteFrameImage sPicTable_OP_%s[] = {\n    overworld_ascending_frames(gObjectEventPic_OP_%s, %s),\n};\n\n" % (n, n, "4, 4" if n in MUNECOS_32 else "2, 4") for _, n, *_r in NPCS + NUEVOS)
            + "".join("static const struct SpriteFrameImage sPicTable_OP_%s[] = {\n"
                      "    // 0 de frente, 1 de popa, 2 de lado (izquierda; la derecha es su espejo), 3-8 pasos\n%s};\n\n"
                      % (n, "".join("    overworld_frame(gObjectEventPic_OP_%s, 8, 16, %d),\n" % (n, i) for i in range(9))) for _, n, _f in GRANDES))
     infos = ""
-    for c, n, *_ in NPCS:
+    for c, n, *_ in NPCS + NUEVOS:
         g = n in MUNECOS_32
         infos += """const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_%s = {
     .tileTag = TAG_NONE,
@@ -183,9 +190,9 @@ def register():
 """ % (n, c, n)
     region("src/data/object_events/object_event_graphics_info.h", r"^const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Hiker = ", infos)
     region("src/data/object_events/object_event_graphics_info_pointers.h", r"^extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Hiker;",
-           "".join("extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_%s;\n" % n for _, n, *_r in NPCS + GRANDES), nombre="EXTERN")
+           "".join("extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_%s;\n" % n for _, n, *_r in NPCS + NUEVOS + GRANDES), nombre="EXTERN")
     region("src/data/object_events/object_event_graphics_info_pointers.h", r"^\s*\[OBJ_EVENT_GFX_HIKER\]",
-           "".join("    [OBJ_EVENT_GFX_OP_%s] = &gObjectEventGraphicsInfo_OP_%s,\n" % (c, n) for c, n, *_ in NPCS + GRANDES), nombre="TABLA")
+           "".join("    [OBJ_EVENT_GFX_OP_%s] = &gObjectEventGraphicsInfo_OP_%s,\n" % (c, n) for c, n, *_ in NPCS + NUEVOS + GRANDES), nombre="TABLA")
 
 def preview(path, S=4):
     from PIL import ImageDraw
@@ -205,4 +212,4 @@ if __name__ == "__main__":
     register()
     if "--preview" in sys.argv:
         preview(sys.argv[sys.argv.index("--preview") + 1])
-    print("NPCs generados:", ", ".join(n for _, n, *_r in NPCS))
+    print("NPCs generados:", ", ".join(n for _, n, *_r in NPCS + NUEVOS))

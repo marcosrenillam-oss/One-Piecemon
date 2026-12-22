@@ -16633,76 +16633,62 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
     },
 #endif //P_GEN_2_CROSS_EVOS
 
+    // ONE PIECE: SPECIES_OP_HIGUMA (HIGUMA, jefe de los bandidos de la montaña; forma única)
     [SPECIES_JYNX] =
     {
-        .baseHP        = 65,
-        .baseAttack    = 50,
-        .baseDefense   = 35,
-        .baseSpeed     = 95,
-        .baseSpAttack  = P_UPDATED_STATS >= GEN_2 ? 115 : 95,
-        .baseSpDefense = 95,
-        .types = MON_TYPES(TYPE_ICE, TYPE_PSYCHIC),
-        .catchRate = 45,
-        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 159 : 137,
-        .evYield_SpAttack = 2,
-        .genderRatio = MON_FEMALE,
-        .eggCycles = 25,
+        .baseHP        = 70,
+        .baseAttack    = 85,
+        .baseDefense   = 55,
+        .baseSpeed     = 70,
+        .baseSpAttack  = 40,
+        .baseSpDefense = 50,
+        .types = MON_TYPES(TYPE_NORMAL, TYPE_STEEL), // Normal / Espada
+        .catchRate = 0,
+        .expYield = 140,
+        .evYield_Attack = 2,
+        .genderRatio = MON_MALE,
+        .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_HUMAN_LIKE),
-    #if P_UPDATED_ABILITIES >= GEN_4
-        .abilities = { ABILITY_OBLIVIOUS, ABILITY_FOREWARN, ABILITY_DRY_SKIN },
-    #else
-        .abilities = { ABILITY_OBLIVIOUS, ABILITY_NONE, ABILITY_DRY_SKIN },
-    #endif
+        .abilities = { ABILITY_INTIMIDATE, ABILITY_NONE, ABILITY_SHARPNESS },
         .bodyColor = BODY_COLOR_RED,
-        .speciesName = _("Jynx"),
-        .cryId = CRY_JYNX,
+        .speciesName = _("HIGUMA"),
+        .cryId = CRY_MACHAMP,
         .natDexNum = NATIONAL_DEX_JYNX,
-        .categoryName = _("Human Shape"),
-        .height = 14,
-        .weight = 406,
+        .categoryName = _("Bandido"),
+        .height = 19,
+        .weight = 900,
         .description = COMPOUND_STRING(
-            "A Jynx sashays rhythmically as if it were\n"
-            "dancing. Its motions are so bouncingly\n"
-            "alluring, people seeing it are compelled to\n"
-            "shake their hips without noticing."),
+            "Jefe de los bandidos de la montaña.\n"
+            "Ocho millones de berries por su\n"
+            "cabeza. Se ríe de los piratas y\n"
+            "ataca siempre a traición."),
         .pokemonScale = 256,
-        .pokemonOffset = 3,
-        .trainerScale = 300,
-        .trainerOffset = 1,
-        .frontPic = gMonFrontPic_Jynx,
-        .frontPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(56, 56) : MON_COORDS_SIZE(64, 48),
-        .frontPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 4 : 9,
+        .pokemonOffset = 0,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_OP_Higuma,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
-            ANIMCMD_FRAME(1, 40),
-            ANIMCMD_FRAME(0, 10),
-            ANIMCMD_FRAME(1, 50),
+            ANIMCMD_FRAME(0, 30),
             ANIMCMD_FRAME(1, 20),
             ANIMCMD_FRAME(0, 10),
         ),
-        .frontAnimId = ANIM_V_STRETCH,
-        .backPic = gMonBackPic_Jynx,
-        .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(64, 48) : MON_COORDS_SIZE(56, 64),
-        .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 10 : 3,
-        .backAnimId = BACK_ANIM_DIP_RIGHT_SIDE,
-        .palette = gMonPalette_Jynx,
-        .shinyPalette = gMonShinyPalette_Jynx,
-        .iconSprite = gMonIcon_Jynx,
-        .iconPalIndex = 2,
+        .frontAnimId = ANIM_H_SHAKE,
+        .backPic = gMonBackPic_OP_Higuma,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_H_SHAKE,
+        .palette = gMonPalette_OP_Higuma,
+        .shinyPalette = gMonShinyPalette_OP_Higuma,
+        .iconSprite = gMonIcon_OP_Higuma,
+        .iconPalIndex = 5,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
-        SHADOW(0, 3, SHADOW_SIZE_L)
+        SHADOW(0, 8, SHADOW_SIZE_M)
         FOOTPRINT(Jynx)
-        OVERWORLD(
-            sPicTable_Jynx,
-            SIZE_32x32,
-            SHADOW_SIZE_M,
-            TRACKS_FOOT,
-            sAnimTable_Following,
-            gOverworldPalette_Jynx,
-            gShinyOverworldPalette_Jynx
-        )
-        .levelUpLearnset = sJynxLevelUpLearnset,
+        .levelUpLearnset = sOP_HigumaLevelUpLearnset,
         .teachableLearnset = sJynxTeachableLearnset,
     },
 #endif //P_FAMILY_JYNX
@@ -17660,7 +17646,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_2, EGG_GROUP_DRAGON),
         .abilities = { ABILITY_SWIFT_SWIM, ABILITY_NONE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GREEN,
-        .speciesName = _("REY MARINO"),
+        .speciesName = _("SEÑOR COSTA"),
         .cryId = CRY_GYARADOS,
         .natDexNum = NATIONAL_DEX_GYARADOS,
         .categoryName = _("Rey Marino"),
@@ -17691,13 +17677,13 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .palette = gMonPalette_OP_SenorCosta,
         .shinyPalette = gMonShinyPalette_OP_SenorCosta,
         .iconSprite = gMonIcon_OP_SenorCosta,
-        .iconPalIndex = 5,
+        .iconPalIndex = 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(5, 9, SHADOW_SIZE_XL_BATTLE_ONLY)
         FOOTPRINT(Gyarados)
         OVERWORLD(
             sPicTable_OP_SenorCosta,
-            SIZE_32x32,
+            SIZE_64x64,
             SHADOW_SIZE_M,
             TRACKS_SLITHER,
             sAnimTable_Following,

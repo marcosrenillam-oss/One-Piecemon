@@ -1522,6 +1522,21 @@ const struct BattleAnimation gBattleAnimTable[ANIM_TAG_COUNT] =
     BATTLE_ANIMATION(ANIM_TAG_OP_MO_ESPIRAL, gBattleAnimSpriteGfx_OP_MoEspiral, 0x200, gBattleAnimSpritePal_OP_MoEspiral),
     BATTLE_ANIMATION(ANIM_TAG_OP_MO_NUBE, gBattleAnimSpriteGfx_OP_MoNube, 0x200, gBattleAnimSpritePal_OP_MoNube),
     BATTLE_ANIMATION(ANIM_TAG_OP_MO_SALTO, gBattleAnimSpriteGfx_OP_MoSalto, 0x400, gBattleAnimSpritePal_OP_MoSalto),
+    BATTLE_ANIMATION(ANIM_TAG_OP_SC_GOTA, gBattleAnimSpriteGfx_OP_ScGota, 0x200, gBattleAnimSpritePal_OP_ScGota),
+    BATTLE_ANIMATION(ANIM_TAG_OP_SC_SALPICA, gBattleAnimSpriteGfx_OP_ScSalpica, 0x200, gBattleAnimSpritePal_OP_ScSalpica),
+    BATTLE_ANIMATION(ANIM_TAG_OP_SC_FAUCES, gBattleAnimSpriteGfx_OP_ScFauces, 0x800, gBattleAnimSpritePal_OP_ScFauces),
+    BATTLE_ANIMATION(ANIM_TAG_OP_SC_CIERRA, gBattleAnimSpriteGfx_OP_ScCierra, 0x800, gBattleAnimSpritePal_OP_ScCierra),
+    BATTLE_ANIMATION(ANIM_TAG_OP_SC_OLA, gBattleAnimSpriteGfx_OP_ScOla, 0x400, gBattleAnimSpritePal_OP_ScOla),
+    BATTLE_ANIMATION(ANIM_TAG_OP_SC_OLEAJE, gBattleAnimSpriteGfx_OP_ScOleaje, 0x400, gBattleAnimSpritePal_OP_ScOleaje),
+    BATTLE_ANIMATION(ANIM_TAG_OP_HG_TAJITO, gBattleAnimSpriteGfx_OP_HgTajito, 0x200, gBattleAnimSpritePal_OP_HgTajito),
+    BATTLE_ANIMATION(ANIM_TAG_OP_HG_TAJO, gBattleAnimSpriteGfx_OP_HgTajo, 0x200, gBattleAnimSpritePal_OP_HgTajo),
+    BATTLE_ANIMATION(ANIM_TAG_OP_HG_RAFAGA, gBattleAnimSpriteGfx_OP_HgRafaga, 0x200, gBattleAnimSpritePal_OP_HgRafaga),
+    BATTLE_ANIMATION(ANIM_TAG_OP_HG_CARRERA, gBattleAnimSpriteGfx_OP_HgCarrera, 0x200, gBattleAnimSpritePal_OP_HgCarrera),
+    BATTLE_ANIMATION(ANIM_TAG_OP_HG_MEDIA, gBattleAnimSpriteGfx_OP_HgMedia, 0x400, gBattleAnimSpritePal_OP_HgMedia),
+    BATTLE_ANIMATION(ANIM_TAG_OP_HG_DESTELLO, gBattleAnimSpriteGfx_OP_HgDestello, 0x200, gBattleAnimSpritePal_OP_HgDestello),
+    BATTLE_ANIMATION(ANIM_TAG_OP_HG_CORTE, gBattleAnimSpriteGfx_OP_HgCorte, 0x400, gBattleAnimSpritePal_OP_HgCorte),
+    BATTLE_ANIMATION(ANIM_TAG_OP_HG_POLVO, gBattleAnimSpriteGfx_OP_HgPolvo, 0x400, gBattleAnimSpritePal_OP_HgPolvo),
+    BATTLE_ANIMATION(ANIM_TAG_OP_HG_VIENTO, gBattleAnimSpriteGfx_OP_HgViento, 0x400, gBattleAnimSpritePal_OP_HgViento),
     // ONE PIECE TRIPULACION END
 };
 

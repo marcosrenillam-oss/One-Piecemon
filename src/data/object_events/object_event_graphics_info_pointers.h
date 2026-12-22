@@ -62,6 +62,22 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Benn;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_LuckyRoux;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Yasopp;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_WoopSlap;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Gyoru;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Chicken;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Minatomo;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Nino;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Nina;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Hombre1;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Hombre2;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Mujer1;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Mujer2;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Bandido2;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Bandido3;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Bandido4;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Marinero;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Vigia;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Artillero;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Grumete;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_RedForce;
 // ONE PIECE NPCS END EXTERN
 // ONE PIECE FORMAS BEGIN EXTERN
@@ -496,6 +512,22 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_OP_LUCKY_ROUX] = &gObjectEventGraphicsInfo_OP_LuckyRoux,
     [OBJ_EVENT_GFX_OP_YASOPP] = &gObjectEventGraphicsInfo_OP_Yasopp,
     [OBJ_EVENT_GFX_OP_WOOP_SLAP] = &gObjectEventGraphicsInfo_OP_WoopSlap,
+    [OBJ_EVENT_GFX_OP_GYORU] = &gObjectEventGraphicsInfo_OP_Gyoru,
+    [OBJ_EVENT_GFX_OP_CHICKEN] = &gObjectEventGraphicsInfo_OP_Chicken,
+    [OBJ_EVENT_GFX_OP_MINATOMO] = &gObjectEventGraphicsInfo_OP_Minatomo,
+    [OBJ_EVENT_GFX_OP_NINO] = &gObjectEventGraphicsInfo_OP_Nino,
+    [OBJ_EVENT_GFX_OP_NINA] = &gObjectEventGraphicsInfo_OP_Nina,
+    [OBJ_EVENT_GFX_OP_HOMBRE_1] = &gObjectEventGraphicsInfo_OP_Hombre1,
+    [OBJ_EVENT_GFX_OP_HOMBRE_2] = &gObjectEventGraphicsInfo_OP_Hombre2,
+    [OBJ_EVENT_GFX_OP_MUJER_1] = &gObjectEventGraphicsInfo_OP_Mujer1,
+    [OBJ_EVENT_GFX_OP_MUJER_2] = &gObjectEventGraphicsInfo_OP_Mujer2,
+    [OBJ_EVENT_GFX_OP_BANDIDO_2] = &gObjectEventGraphicsInfo_OP_Bandido2,
+    [OBJ_EVENT_GFX_OP_BANDIDO_3] = &gObjectEventGraphicsInfo_OP_Bandido3,
+    [OBJ_EVENT_GFX_OP_BANDIDO_4] = &gObjectEventGraphicsInfo_OP_Bandido4,
+    [OBJ_EVENT_GFX_OP_MARINERO] = &gObjectEventGraphicsInfo_OP_Marinero,
+    [OBJ_EVENT_GFX_OP_VIGIA] = &gObjectEventGraphicsInfo_OP_Vigia,
+    [OBJ_EVENT_GFX_OP_ARTILLERO] = &gObjectEventGraphicsInfo_OP_Artillero,
+    [OBJ_EVENT_GFX_OP_GRUMETE] = &gObjectEventGraphicsInfo_OP_Grumete,
     [OBJ_EVENT_GFX_OP_RED_FORCE] = &gObjectEventGraphicsInfo_OP_RedForce,
 // ONE PIECE NPCS END TABLA
 // ONE PIECE FORMAS BEGIN TABLA

@@ -887,6 +887,145 @@ def generar():
                + golpe(0, 0, anim=0, sonido="SE_M_SELF_DESTRUCT", sacudida=(12, 0, 16, 1)) + ["\tdelay 8"]
                + sin_tinte(ATQ, "RGB(31, 6, 0)", 8) + fondo("RGB(12, 2, 0)", 10, vuelta=True))
 
+    # SEÑOR DE LA COSTA (efectos de su lámina: salpicadura, mordisco, onda de agua)
+    SCe = lambda n: "gOPSc%sSpriteTemplate" % n
+    HGe = lambda n: "gOPHg%sSpriteTemplate" % n
+    MARC, ROJO_SC = "RGB(4, 10, 26)", "RGB(31, 4, 2)"
+
+    def fauces(x=0, y=0, se="SE_M_BITE", sac=(4, 0, 8, 1)):
+        """Las fauces del rey marino: se abren sobre el rival y se cierran."""
+        return (suena("SE_M_TAKE_DOWN") + embiste(8, 4) + ["\tdelay 3"] + fijo(SCe("Fauces"), RIV, x, y - 4, 8)
+                + ["\tdelay 6"] + suena(se, "SOUND_PAN_TARGET") + fijo(SCe("Cierra"), RIV, x, y, 8)
+                + golpe(x, y, anim=1, sonido=None, sacudida=sac))
+
+    def agua(n=8, y=0, se="SE_M_SURF"):
+        """Salpicadura que sale del rey marino y rompe en el rival."""
+        return (suena(se) + fijo(SCe("Gota"), ATQ, 16, 10, 6) + lineal(SCe("Gota"), ATQ, 16, 6, RIV, 0, y, n, 0)
+                + [f"\tdelay {n}"] + fijo(SCe("Salpica"), RIV, 0, y + 4, 10)
+                + golpe(0, y, anim=1, sonido="SE_M_WATERFALL", sacudida=(4, 0, 6, 1)))
+
+    def ola(grande=False, ambos=False, ida=8):
+        """Onda de agua que se abre bajo el rival (oleaje)."""
+        pl = SCe("Oleaje" if grande else "Ola")
+        o = suena("SE_M_SURF") + lineal(SCe("Ola"), ATQ, 10, 16, RIV, 0, 16, ida, 0) + [f"\tdelay {ida}"]
+        o += fijo(pl, RIV, 0, 14, 14) + fijo(SCe("Salpica"), RIV, -10, 2, 10) + fijo(SCe("Salpica"), RIV, 10, 4, 10)
+        if ambos:
+            o += fijo(pl, RIV, 0, -6, 10)
+        return o + golpe(0, 4, anim=0, sonido="SE_M_WATERFALL", sacudida=(6, 0, 10, 1))
+
+    g += guion("OP_ScMordisco", fauces())
+    g += guion("OP_ScColetazo", suena("SE_M_TAIL_WHIP") + fijo(SCe("Gota"), ATQ, -16, 10, 10)
+               + ["\tcreatevisualtask AnimTask_ShakeMon2, 2, ANIM_ATTACKER, 3, 0, 8, 1", "\tdelay 8"]
+               + fijo(SCe("Salpica"), ATQ, -12, 6, 10) + ["\tdelay 8"])
+    g += guion("OP_ScSalpicadura", agua())
+    g += guion("OP_ScGrunido", suena("SE_M_LEER") + fijo(SCe("Fauces"), ATQ, 10, -10, 16)
+               + ["\tcreatevisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 10, 1", "\tdelay 16"])
+    g += guion("OP_ScEmbestida", suena("SE_M_TAKE_DOWN") + lineal(SCe("Gota"), ATQ, 0, 12, RIV, -10, 12, 5, 0) + embiste(16, 6)
+               + ["\tdelay 6"] + fijo(SCe("Salpica"), RIV, 0, 6, 10) + golpe(0, 0, anim=0, sonido="SE_M_MEGA_KICK", sacudida=(6, 0, 8, 1)))
+    g += guion("OP_ScOleaje", ola(ambos=True))
+    g += guion("OP_ScSumergirse", suena("SE_M_DIVE") + fijo(SCe("Ola"), ATQ, 0, 14, 16) + fijo(SCe("Salpica"), ATQ, 0, 6, 12)
+               + aura(ATQ, MARC, 8) + ["\tdelay 16"] + sin_tinte(ATQ, MARC, 8))
+    g += guion("OP_ScGolpeCola", suena("SE_M_TAIL_WHIP") + embiste(10, 5) + ["\tdelay 4"]
+               + lineal(SCe("Gota"), RIV, -20, -6, RIV, 10, 4, 5, 0) + ["\tdelay 5"] + fijo(SCe("Salpica"), RIV, 4, 4, 10)
+               + golpe(4, 0, anim=0, sonido="SE_M_VITAL_THROW", sacudida=(6, 0, 8, 1)))
+    g += guion("OP_ScDentellada", fauces(-4, -4, sac=(6, 0, 10, 1)) + fijo("gOPEstrellaSpriteTemplate", RIV, 6, -8, 8) + ["\tdelay 6"])
+    g += guion("OP_ScCargaAcuatica", suena("SE_M_SURF") + lineal(SCe("Oleaje"), ATQ, 0, 14, RIV, -10, 14, 6, 0) + embiste(18, 6)
+               + ["\tdelay 6"] + fijo(SCe("Salpica"), RIV, 0, 4, 10) + golpe(0, 0, anim=0, sonido="SE_M_WATERFALL", sacudida=(7, 0, 8, 1)))
+    g += guion("OP_ScRemolino", suena("SE_M_WHIRLPOOL", "SOUND_PAN_TARGET") + fijo(SCe("Ola"), RIV, 0, 12, 10) + ["\tdelay 4"]
+               + fijo(SCe("Oleaje"), RIV, 0, 8, 16) + fijo(SCe("Ola"), RIV, 0, -2, 14)
+               + ["\tcreatevisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 3, 0, 14, 1", "\tdelay 14"])
+    g += guion("OP_ScOleada", fondo(MARC, 8) + ola(True, True) + ["\tdelay 4"] + fondo(MARC, 8, vuelta=True))
+    g += guion("OP_ScAgitacion", suena("SE_M_DRAGON_RAGE") + aura(ATQ, "RGB(8, 16, 31)", 6) + fijo(SCe("Ola"), ATQ, 0, 14, 14)
+               + fijo(SCe("Salpica"), ATQ, -14, 4, 10) + fijo(SCe("Salpica"), ATQ, 14, 4, 10)
+               + ["\tcreatevisualtask AnimTask_ShakeMon2, 2, ANIM_ATTACKER, 2, 0, 12, 1", "\tdelay 14"]
+               + sin_tinte(ATQ, "RGB(8, 16, 31)", 6))
+    g += guion("OP_ScAcecho", suena("SE_M_LEER") + aura(ATQ, ROJO_SC, 4) + fijo(SCe("Cierra"), ATQ, 8, -10, 16) + ["\tdelay 14"]
+               + sin_tinte(ATQ, ROJO_SC, 4))
+    g += guion("OP_ScMordidaFeroz", aura(ATQ, ROJO_SC, 4) + fauces(0, 0, "SE_M_BITE", sac=(8, 0, 12, 1))
+               + fijo(SCe("Salpica"), RIV, 0, 10, 8) + ["\tdelay 4"] + sin_tinte(ATQ, ROJO_SC, 4))
+    g += guion("OP_ScBarrido", suena("SE_M_TAIL_WHIP") + embiste(10, 6) + ["\tdelay 4"]
+               + lineal(SCe("Oleaje"), RIV, -30, 12, RIV, 30, 12, 8, 0) + ["\tdelay 8"]
+               + fijo(SCe("Salpica"), RIV, -12, 4, 8) + fijo(SCe("Salpica"), RIV, 12, 4, 8)
+               + golpe(0, 4, anim=0, sonido="SE_M_WATERFALL", sacudida=(8, 0, 10, 1)))
+    g += guion("OP_ScTifon", fondo(MARC, 10) + suena("SE_M_GUST") + fijo(SCe("Oleaje"), RIV, 0, 14, 20) + fijo(SCe("Ola"), RIV, 0, 0, 18)
+               + fijo(SCe("Ola"), RIV, 0, -14, 16) + ["\tcreatevisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 4, 0, 18, 1", "\tdelay 6"]
+               + suena("SE_M_WHIRLPOOL", "SOUND_PAN_TARGET") + ["\tdelay 14"] + fondo(MARC, 10, vuelta=True))
+    g += guion("OP_ScEmbestidaMarina", fondo(MARC, 8) + suena("SE_M_DIVE") + fijo(SCe("Ola"), ATQ, 0, 14, 10) + ["\tdelay 8"]
+               + lineal(SCe("Oleaje"), ATQ, 0, 12, RIV, -8, 12, 6, 0) + embiste(20, 6) + ["\tdelay 6"]
+               + fijo(SCe("Salpica"), RIV, -8, 2, 12) + fijo(SCe("Salpica"), RIV, 8, 6, 12)
+               + golpe(0, 0, anim=0, sonido="SE_M_MEGA_KICK2", sacudida=(10, 0, 12, 1)) + fondo(MARC, 8, vuelta=True))
+    g += guion("OP_ScOleajeGigante", fondo(MARC, 10) + ola(True, True, 10) + fijo(SCe("Oleaje"), RIV, 0, -16, 12)
+               + ["\tcreatevisualtask AnimTask_ShakeBattlePlatforms, 2, 8, 0, 16, 1", "\tdelay 10"]
+               + fondo(MARC, 10, vuelta=True))
+    g += guion("OP_ScFauces", fondo("RGB(10, 0, 0)", 8) + fijo(SCe("Fauces"), RIV, 0, -10, 14) + suena("SE_M_LEER") + ["\tdelay 10"]
+               + fauces(0, 0, "SE_M_BITE", sac=(10, 0, 14, 1)) + ["\tdelay 4"] + fondo("RGB(10, 0, 0)", 8, vuelta=True))
+    g += guion("OP_ScFuria", fondo(MARC, 12) + suena("SE_M_DRAGON_RAGE") + aura(ATQ, ROJO_SC, 6)
+               + fijo(SCe("Ola"), ATQ, 0, 14, 14) + ["\tdelay 10"] + ola(True, True, 8)
+               + fauces(0, 0, "SE_M_BITE", sac=(12, 0, 16, 1))
+               + ["\tcreatevisualtask AnimTask_ShakeBattlePlatforms, 2, 10, 0, 18, 1", "\tdelay 10"]
+               + sin_tinte(ATQ, ROJO_SC, 6) + fondo(MARC, 12, vuelta=True))
+
+    # HIGUMA (efectos de su lámina: cortes, desplazamiento y efectos característicos)
+    def sablazo(pl="Tajo", x=0, y=0, lejos=8, se="SE_M_CUT", sac=(4, 0, 6, 1)):
+        return (suena(se) + embiste(lejos, 5) + ["\tdelay 3"] + fijo(HGe(pl), RIV, x, y, 10)
+                + golpe(x, y, anim=2, sonido=None, sacudida=sac))
+
+    def carrera(lejos=14, dur=5):
+        return (suena("SE_M_DOUBLE_TEAM") + lineal(HGe("Carrera"), ATQ, 0, 0, RIV, -16, 0, dur, 0)
+                + embiste(lejos, dur) + [f"\tdelay {dur}"])
+
+    g += guion("OP_HgTajo", sablazo("Tajito"))
+    g += guion("OP_HgEmpujon", suena("SE_M_TAKE_DOWN") + lineal(HGe("Rafaga"), ATQ, 0, 0, RIV, -12, 0, 4, 0) + embiste(12, 5)
+               + ["\tdelay 5"] + fijo(HGe("Polvo"), RIV, 0, 12, 10) + golpe(0, 0, anim=0, sonido="SE_M_COMET_PUNCH", sacudida=(5, 0, 6, 1)))
+    g += guion("OP_HgIntimidar", suena("SE_M_LEER") + aura(ATQ, "RGB(16, 0, 4)", 6) + fijo(HGe("Destello"), ATQ, 10, -16, 14)
+               + ["\tcreatevisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 10, 1", "\tdelay 14"]
+               + sin_tinte(ATQ, "RGB(16, 0, 4)", 6))
+    g += guion("OP_HgGuardia", suena("SE_M_HARDEN") + fijo(HGe("Media"), ATQ, 12, -4, 14) + aura(ATQ, "RGB(20, 20, 24)", 6)
+               + ["\tdelay 14"] + sin_tinte(ATQ, "RGB(20, 20, 24)", 6))
+    g += guion("OP_HgGolpeBajo", carrera(12, 4) + fijo(HGe("Destello"), RIV, 0, 8, 8)
+               + golpe(0, 8, anim=0, sonido="SE_M_COMET_PUNCH", sacudida=(5, 0, 8, 1)))
+    g += guion("OP_HgEstocada", suena("SE_M_DOUBLE_TEAM") + embiste(14, 5) + lineal(HGe("Corte"), ATQ, 10, 0, RIV, -4, 0, 5, 0)
+               + ["\tdelay 5"] + fijo(HGe("Destello"), RIV, 0, 0, 8) + golpe(0, 0, anim=2, sonido="SE_M_HORN_ATTACK", sacudida=(5, 0, 6, 1)))
+    g += guion("OP_HgFinta", suena("SE_M_DOUBLE_TEAM") + lineal(HGe("Rafaga"), ATQ, 0, -10, ATQ, -24, -10, 4, 0, sobre=ATQ)
+               + ["\tdelay 4"] + sablazo("Tajo", 6, -4, 14))
+    g += guion("OP_HgCorteLateral", suena("SE_M_RAZOR_WIND") + embiste(10, 5) + ["\tdelay 3"]
+               + lineal(HGe("Media"), RIV, -20, 0, RIV, 16, 0, 6, 0) + ["\tdelay 6"] + golpe(0, 0, anim=2, sonido="SE_M_CUT", sacudida=(6, 0, 8, 1)))
+    g += guion("OP_HgPatada", suena("SE_M_TAKE_DOWN") + embiste(12, 5) + ["\tdelay 5"] + fijo(HGe("Polvo"), RIV, 0, 10, 10)
+               + fijo("gOPEstrellaSpriteTemplate", RIV, 0, -2, 8) + golpe(0, 0, anim=0, sonido="SE_M_MEGA_KICK", sacudida=(6, 0, 8, 1)))
+    g += guion("OP_HgDesarme", suena("SE_M_CUT") + embiste(10, 5) + ["\tdelay 3"] + fijo(HGe("Tajito"), RIV, 8, 6, 8)
+               + ["\tdelay 4"] + suena("SE_M_SWORDS_DANCE", "SOUND_PAN_TARGET") + lineal(HGe("Destello"), RIV, 8, 6, RIV, 30, -24, 10, 0)
+               + ["\tdelay 10"])
+    g += guion("OP_HgCorteDoble", sablazo("Tajo", -6, -6) + ["\tdelay 3"] + sablazo("Media", 6, 6, 4, "SE_M_RAZOR_WIND", (6, 0, 8, 1)))
+    g += guion("OP_HgEmbestida", carrera(18, 6) + fijo(HGe("Polvo"), RIV, 0, 10, 12) + fijo("gOPEstrellaSpriteTemplate", RIV, 0, 0, 8)
+               + golpe(0, 0, anim=0, sonido="SE_M_MEGA_KICK2", sacudida=(8, 0, 10, 1)))
+    g += guion("OP_HgParada", suena("SE_M_REFLECT") + fijo(HGe("Media"), ATQ, 14, -6, 14) + fijo(HGe("Destello"), ATQ, 16, -10, 10)
+               + aura(ATQ, "RGB(24, 24, 28)", 6) + ["\tdelay 14"] + sin_tinte(ATQ, "RGB(24, 24, 28)", 6))
+    g += guion("OP_HgContra", suena("SE_M_SWORDS_DANCE") + fijo(HGe("Destello"), ATQ, 14, -6, 8) + ["\tdelay 8"]
+               + sablazo("Media", 0, 0, 14, "SE_M_RAZOR_WIND", (7, 0, 8, 1)))
+    g += guion("OP_HgTajoFuerte", aura(ATQ, "RGB(16, 0, 4)", 4) + sablazo("Viento", 0, 0, 14, "SE_M_RAZOR_WIND", (8, 0, 10, 1))
+               + fijo(HGe("Tajo"), RIV, 4, 4, 8) + ["\tdelay 6"] + sin_tinte(ATQ, "RGB(16, 0, 4)", 4))
+    g += guion("OP_HgPasoRapido", suena("SE_M_DOUBLE_TEAM") + lineal(HGe("Carrera"), ATQ, -20, 4, ATQ, 20, 4, 6, 0, sobre=ATQ)
+               + ["\tdelay 4"] + fijo(HGe("Rafaga"), ATQ, -10, 6, 10) + ["\tdelay 10"])
+    g += guion("OP_HgPomo", carrera(14, 5) + fijo("gOPEstrellaSpriteTemplate", RIV, 0, -6, 8) + fijo(HGe("Destello"), RIV, 0, -6, 8)
+               + golpe(0, -6, anim=0, sonido="SE_M_VITAL_THROW2", sacudida=(7, 0, 10, 1)))
+    g += guion("OP_HgCorteCruzado", suena("SE_M_RAZOR_WIND") + embiste(12, 5) + ["\tdelay 3"]
+               + lineal(HGe("Corte"), RIV, -16, -16, RIV, 8, 8, 5, 0) + lineal(HGe("Viento"), RIV, 16, -16, RIV, -8, 8, 5, 0)
+               + ["\tdelay 6"] + fijo(HGe("Destello"), RIV, 0, 0, 10) + golpe(0, 0, anim=2, sonido="SE_M_CUT", sacudida=(9, 0, 10, 1)))
+    g += guion("OP_HgSorpresa", suena("SE_M_DOUBLE_TEAM") + lineal(HGe("Rafaga"), ATQ, 0, 0, ATQ, -20, 0, 4, 0, sobre=ATQ)
+               + ["\tdelay 6"] + carrera(16, 4) + fijo(HGe("Tajo"), RIV, 0, 0, 8) + fijo(HGe("Polvo"), RIV, 0, 12, 10)
+               + golpe(0, 0, anim=2, sonido="SE_M_CUT", sacudida=(8, 0, 10, 1)))
+    g += guion("OP_HgCertero", fondo("RGB(2, 2, 8)", 8) + suena("SE_M_DETECT") + fijo(HGe("Destello"), RIV, 0, 0, 10) + ["\tdelay 10"]
+               + carrera(16, 4) + lineal(HGe("Viento"), RIV, -24, -8, RIV, 12, 6, 5, 0) + ["\tdelay 5"]
+               + fijo(HGe("Tajo"), RIV, 0, 0, 10) + golpe(0, 0, anim=2, sonido="SE_M_RAZOR_WIND", sacudida=(10, 0, 12, 1))
+               + fondo("RGB(2, 2, 8)", 8, vuelta=True))
+    g += guion("OP_HgBandido", fondo("RGB(12, 0, 2)", 10) + suena("SE_M_LEER") + aura(ATQ, "RGB(28, 2, 6)", 8)
+               + fijo(HGe("Destello"), ATQ, 10, -14, 12) + ["\tdelay 12"] + carrera(18, 5)
+               + lineal(HGe("Corte"), RIV, -16, -16, RIV, 8, 8, 4, 0) + lineal(HGe("Viento"), RIV, 16, -16, RIV, -8, 8, 4, 0)
+               + ["\tdelay 4"] + fijo(HGe("Media"), RIV, 0, 0, 10) + fijo(HGe("Polvo"), RIV, 0, 14, 14)
+               + ["\tcreatevisualtask AnimTask_ShakeBattlePlatforms, 2, 10, 0, 16, 1"]
+               + golpe(0, 0, anim=2, sonido="SE_M_SELF_DESTRUCT", sacudida=(12, 0, 16, 1)) + ["\tdelay 8"]
+               + sin_tinte(ATQ, "RGB(28, 2, 6)", 8) + fondo("RGB(12, 0, 2)", 10, vuelta=True))
+
     cab = ["@ ONE PIECE: guiones de animación propios.",
            "@ Generado por op_tools/combate/anims.py. No editar a mano.", ""]
     return "\n".join(cab + g)
@@ -921,7 +1060,15 @@ NOMBRES = ["PistolaGoma", "GloboGoma", "MetralletaGoma", "LatigoGoma", "BazookaG
            # técnicas de Monster
            "MoAranazo", "MoSalto", "MoMordisco", "MoColetazo", "MoAgilidad", "MoVoltereta", "MoGrito", "MoZarpazo",
            "MoFinta", "MoRebote", "MoVeloz", "MoPatada", "MoAcrobacia", "MoDistraccion", "MoPuno", "MoSaltoDoble",
-           "MoGiro", "MoCarrera", "MoCombo", "MoEmbestida", "MoFuria"]
+           "MoGiro", "MoCarrera", "MoCombo", "MoEmbestida", "MoFuria",
+           # técnicas del Señor de la Costa
+           "ScMordisco", "ScColetazo", "ScSalpicadura", "ScGrunido", "ScEmbestida", "ScOleaje", "ScSumergirse",
+           "ScGolpeCola", "ScDentellada", "ScCargaAcuatica", "ScRemolino", "ScOleada", "ScAgitacion", "ScAcecho",
+           "ScMordidaFeroz", "ScBarrido", "ScTifon", "ScEmbestidaMarina", "ScOleajeGigante", "ScFauces", "ScFuria",
+           # técnicas de Higuma
+           "HgTajo", "HgEmpujon", "HgIntimidar", "HgGuardia", "HgGolpeBajo", "HgEstocada", "HgFinta", "HgCorteLateral",
+           "HgPatada", "HgDesarme", "HgCorteDoble", "HgEmbestida", "HgParada", "HgContra", "HgTajoFuerte",
+           "HgPasoRapido", "HgPomo", "HgCorteCruzado", "HgSorpresa", "HgCertero", "HgBandido"]
 
 if __name__ == "__main__":
     with open(SALIDA, "w") as f:

@@ -25,6 +25,8 @@ BN = os.path.join(REF, "benn_completo.webp")
 YA = os.path.join(REF, "yasopp_completo.webp")
 BK = os.path.join(REF, "bonk_completo.webp")
 MO = os.path.join(REF, "monster_completo.webp")
+SC = os.path.join(REF, "senor_costa_completo.webp")
+HG = os.path.join(REF, "higuma_completo.webp")
 DEST = ES.DEST
 TRANSP = ES.TRANSP
 
@@ -87,6 +89,23 @@ EFECTOS = {
     "mo_espiral":   (MO, (897, 823, 970, 878), 32, 32, True),   # mareo
     "mo_nube":      (MO, (989, 823, 1077, 878), 32, 32, True),  # nube de polvo
     "mo_salto":     (MO, (1093, 830, 1196, 877), 64, 32, True), # saltos
+    # SEÑOR DE LA COSTA ("Secuencia de salpicadura", "de mordisco", "de onda de agua")
+    "sc_gota":      (SC, (178, 817, 251, 858), 32, 32, True),   # salpicadura (3)
+    "sc_salpica":   (SC, (337, 804, 415, 858), 32, 32, True),   # salpicadura (5)
+    "sc_fauces":    (SC, (631, 798, 710, 861), 64, 64, True),   # fauces abiertas (3)
+    "sc_cierra":    (SC, (797, 798, 881, 861), 64, 64, True),   # fauces cerradas (5)
+    "sc_ola":       (SC, (351, 950, 478, 990), 64, 32, True),   # onda de agua (3)
+    "sc_oleaje":    (SC, (683, 935, 869, 995), 64, 32, True),   # onda de agua (5)
+    # HIGUMA ("Secuencia de impacto", "Secuencia de movimiento", "Efectos característicos")
+    "hg_tajito":    (HG, (186, 806, 240, 852), 32, 32, True),   # corte (3)
+    "hg_tajo":      (HG, (346, 799, 419, 853), 32, 32, True),   # corte (5)
+    "hg_rafaga":    (HG, (532, 815, 610, 850), 32, 32, True),   # desplazamiento (2)
+    "hg_carrera":   (HG, (801, 803, 878, 853), 32, 32, True),   # desplazamiento (5)
+    "hg_media":     (HG, (37, 941, 174, 999), 64, 32, True),    # media luna
+    "hg_destello":  (HG, (214, 938, 301, 1004), 32, 32, True),  # destello
+    "hg_corte":     (HG, (337, 940, 483, 995), 64, 32, True),   # corte en el aire
+    "hg_polvo":     (HG, (501, 942, 674, 1004), 64, 32, True),  # golpe y polvo
+    "hg_viento":    (HG, (687, 942, 869, 999), 64, 32, True),   # tajo de viento
 }
 CONTORNO = {"lk_onda": (56, 64, 104), "lk_carga": (56, 64, 104), "bn_viento": (56, 64, 104),
             "ya_estela": (56, 64, 104), "ya_ondas": (56, 64, 104), "bk_estela": (56, 64, 104),
@@ -159,7 +178,7 @@ def registrar(hechos):
 
 
 def main():
-    laminas = {lam: np.array(Image.open(lam).convert("RGB")).astype(int) for lam in (LK, BN, YA, BK, MO)}
+    laminas = {lam: np.array(Image.open(lam).convert("RGB")).astype(int) for lam in (LK, BN, YA, BK, MO, SC, HG)}
     os.makedirs(DEST, exist_ok=True)
     hechas = []
     for nombre, (lam, caja, w, h, oscuro) in EFECTOS.items():
@@ -173,10 +192,10 @@ def main():
     registrar(list(EFECTOS))
     print("efectos de la tripulación:", len(EFECTOS))
     if "--preview" in sys.argv:
-        c = Image.new("RGB", (9 * 136, 7 * 72), (150, 190, 230))
+        c = Image.new("RGB", (9 * 136, 9 * 80), (150, 190, 230))
         for i, im in enumerate(hechas):
             g = im.resize((im.width * 2, im.height * 2), 0)
-            c.paste(g, ((i % 9) * 136, (i // 9) * 72), g)
+            c.paste(g, ((i % 9) * 136, (i // 9) * 80), g)
         c.save(sys.argv[-1])
 
 

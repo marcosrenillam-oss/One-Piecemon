@@ -517,8 +517,23 @@
 #define ANIM_TAG_OP_MO_ESPIRAL                  (ANIM_SPRITES_START + 498)
 #define ANIM_TAG_OP_MO_NUBE                     (ANIM_SPRITES_START + 499)
 #define ANIM_TAG_OP_MO_SALTO                    (ANIM_SPRITES_START + 500)
+#define ANIM_TAG_OP_SC_GOTA                     (ANIM_SPRITES_START + 501)
+#define ANIM_TAG_OP_SC_SALPICA                  (ANIM_SPRITES_START + 502)
+#define ANIM_TAG_OP_SC_FAUCES                   (ANIM_SPRITES_START + 503)
+#define ANIM_TAG_OP_SC_CIERRA                   (ANIM_SPRITES_START + 504)
+#define ANIM_TAG_OP_SC_OLA                      (ANIM_SPRITES_START + 505)
+#define ANIM_TAG_OP_SC_OLEAJE                   (ANIM_SPRITES_START + 506)
+#define ANIM_TAG_OP_HG_TAJITO                   (ANIM_SPRITES_START + 507)
+#define ANIM_TAG_OP_HG_TAJO                     (ANIM_SPRITES_START + 508)
+#define ANIM_TAG_OP_HG_RAFAGA                   (ANIM_SPRITES_START + 509)
+#define ANIM_TAG_OP_HG_CARRERA                  (ANIM_SPRITES_START + 510)
+#define ANIM_TAG_OP_HG_MEDIA                    (ANIM_SPRITES_START + 511)
+#define ANIM_TAG_OP_HG_DESTELLO                 (ANIM_SPRITES_START + 512)
+#define ANIM_TAG_OP_HG_CORTE                    (ANIM_SPRITES_START + 513)
+#define ANIM_TAG_OP_HG_POLVO                    (ANIM_SPRITES_START + 514)
+#define ANIM_TAG_OP_HG_VIENTO                   (ANIM_SPRITES_START + 515)
 // ONE PIECE TRIPULACION END
-#define ANIM_TAG_COUNT                      GET_TRUE_SPRITE_INDEX(ANIM_TAG_OP_MO_SALTO + 1)
+#define ANIM_TAG_COUNT                      GET_TRUE_SPRITE_INDEX(ANIM_TAG_OP_HG_VIENTO + 1)
 
 // battlers
 enum AnimBattler

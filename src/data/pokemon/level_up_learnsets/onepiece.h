@@ -65,10 +65,27 @@ static const struct LevelUpMove sOP_PirataLevelUpLearnset[] = {
 };
 
 static const struct LevelUpMove sOP_SenorCostaLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_WRAP),
-    LEVEL_UP_MOVE( 1, MOVE_LEER),
-    LEVEL_UP_MOVE( 5, MOVE_BITE),
-    LEVEL_UP_MOVE(12, MOVE_WATER_PULSE),
+    LEVEL_UP_MOVE(  1, MOVE_WAVE_CRASH),            // Mordisco
+    LEVEL_UP_MOVE(  5, MOVE_CHLOROBLAST),           // Coletazo
+    LEVEL_UP_MOVE( 10, MOVE_MOUNTAIN_GALE),         // Salpicadura
+    LEVEL_UP_MOVE( 15, MOVE_VICTORY_DANCE),         // Gruñido
+    LEVEL_UP_MOVE( 20, MOVE_HEADLONG_RUSH),         // Embestida
+    LEVEL_UP_MOVE( 25, MOVE_BARB_BARRAGE),          // Oleaje
+    LEVEL_UP_MOVE( 30, MOVE_SHELTER),               // Sumergirse
+    LEVEL_UP_MOVE( 35, MOVE_CEASELESS_EDGE),        // Golpe de cola
+    LEVEL_UP_MOVE( 40, MOVE_BLEAKWIND_STORM),       // Dentellada
+    LEVEL_UP_MOVE( 45, MOVE_WILDBOLT_STORM),        // Carga acuática
+    LEVEL_UP_MOVE( 50, MOVE_SANDSEAR_STORM),        // Remolino
+    LEVEL_UP_MOVE( 55, MOVE_LUNAR_BLESSING),        // Oleada
+    LEVEL_UP_MOVE( 60, MOVE_SILK_TRAP),             // Agitación
+    LEVEL_UP_MOVE( 65, MOVE_LUMINA_CRASH),          // Acecho
+    LEVEL_UP_MOVE( 70, MOVE_SPICY_EXTRACT),         // Mordida feroz
+    LEVEL_UP_MOVE( 75, MOVE_SPIN_OUT),              // Barrido
+    LEVEL_UP_MOVE( 80, MOVE_POPULATION_BOMB),       // Tifón
+    LEVEL_UP_MOVE( 85, MOVE_GLAIVE_RUSH),           // Embestida marina
+    LEVEL_UP_MOVE( 90, MOVE_TRIPLE_DIVE),           // Oleaje gigante
+    LEVEL_UP_MOVE( 95, MOVE_MORTAL_SPIN),           // Fauces
+    LEVEL_UP_MOVE(100, MOVE_FILLET_AWAY),           // Furia del mar
     LEVEL_UP_END
 };
 
@@ -225,5 +242,31 @@ static const struct LevelUpMove sOP_MonsterLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 90, MOVE_SPRINGTIDE_STORM),      // Combo Simio
     LEVEL_UP_MOVE( 95, MOVE_MYSTICAL_POWER),        // Embestida
     LEVEL_UP_MOVE(100, MOVE_RAGING_FURY),           // Furia de Monster
+    LEVEL_UP_END
+};
+
+// ONE PIECE: HIGUMA (op_tools/combate/tripulacion_tecnicas.py)
+static const struct LevelUpMove sOP_HigumaLevelUpLearnset[] = {
+    LEVEL_UP_MOVE(  1, MOVE_FLOWER_TRICK),          // Tajo
+    LEVEL_UP_MOVE(  5, MOVE_TORCH_SONG),            // Empujón
+    LEVEL_UP_MOVE( 10, MOVE_AQUA_STEP),             // Intimidar
+    LEVEL_UP_MOVE( 15, MOVE_RAGING_BULL),           // Guardia
+    LEVEL_UP_MOVE( 20, MOVE_MAKE_IT_RAIN),          // Golpe bajo
+    LEVEL_UP_MOVE( 25, MOVE_RUINATION),             // Estocada
+    LEVEL_UP_MOVE( 30, MOVE_ELECTRO_DRIFT),         // Finta
+    LEVEL_UP_MOVE( 35, MOVE_SHED_TAIL),             // Corte lateral
+    LEVEL_UP_MOVE( 40, MOVE_CHILLY_RECEPTION),      // Patada
+    LEVEL_UP_MOVE( 45, MOVE_TIDY_UP),               // Desarme
+    LEVEL_UP_MOVE( 50, MOVE_SNOWSCAPE),             // Corte doble
+    LEVEL_UP_MOVE( 55, MOVE_HYPER_DRILL),           // Embestida
+    LEVEL_UP_MOVE( 60, MOVE_TWIN_BEAM),             // Parada
+    LEVEL_UP_MOVE( 65, MOVE_RAGE_FIST),             // Contraataque
+    LEVEL_UP_MOVE( 70, MOVE_BITTER_BLADE),          // Tajo fuerte
+    LEVEL_UP_MOVE( 75, MOVE_DOUBLE_SHOCK),          // Paso rápido
+    LEVEL_UP_MOVE( 80, MOVE_COMEUPPANCE),           // Golpe de pomo
+    LEVEL_UP_MOVE( 85, MOVE_HYDRO_STEAM),           // Corte cruzado
+    LEVEL_UP_MOVE( 90, MOVE_BLOOD_MOON),            // Ataque sorpresa
+    LEVEL_UP_MOVE( 95, MOVE_IVY_CUDGEL),            // Tajo certero
+    LEVEL_UP_MOVE(100, MOVE_FICKLE_BEAM),           // Corte del Bandido
     LEVEL_UP_END
 };

@@ -251,6 +251,28 @@ Pendiente: una pantalla propia para las transformaciones (Gears) cuando lleguen.
   [`videos/yasopp_bonk_monster.mp4`](videos/yasopp_bonk_monster.mp4).
 - Pendiente: el resto de personajes cuando lleguen los dibujos.
 
+## Villa Foosha llena: aldeanos, piratas, bandidos, SEÑOR DE LA COSTA e HIGUMA ✅
+
+- 20 muñecos de Esmeralda repintados desde las láminas de habitantes (`op_tools/sprites/aldeanos.py`):
+  Makino, Woop Slap, Gyoru, Chicken, Minatomo, niño, niña, 2 hombres, 2 mujeres, los 4 bandidos
+  de Higuma, los 4 piratas de Shanks (marinero, vigía, artillero y grumete) e Higuma. Cada uno es
+  el personaje de Esmeralda que más se le parece con los colores de la lámina y, si lo lleva,
+  su sombrero o pañuelo.
+- El pueblo los usa: Woop Slap, Gyoru (pescador), Minatomo (marinero viejo), Chicken, niños,
+  hombres y mujeres por la plaza, la playa y las casas, con diálogos nuevos; en la fiesta del bar
+  están los 4 piratas de Shanks, y con Higuma vienen bandidos distintos.
+- SEÑOR DE LA COSTA (`op_tools/sprites/senor_costa_v2.py`, lámina corregida): frente, espalda
+  grande cortada por el cuadro de texto, icono, y en el mar a 64x64 en las 4 direcciones como los
+  Pokémon grandes. Nombre en combate: SEÑOR COSTA. 21 técnicas (Mordisco … Furia del mar) con los
+  efectos de salpicadura, mordisco y onda de agua de su lámina.
+- HIGUMA: especie nueva de forma única (Normal/Espada; hueco de Jynx), frente, espalda e icono de
+  su lámina, 21 técnicas (Tajo … Corte del Bandido) con sus cortes, carrera y efectos.
+- Vitrina de pruebas: `OP_VITRINA_TRIPULACION` 6 (Señor de la Costa) y 7 (Higuma).
+- Láminas: [`sprites/aldeanos_mapa.png`](sprites/aldeanos_mapa.png),
+  [`sprites/senor_costa_higuma_combate.png`](sprites/senor_costa_higuma_combate.png),
+  [`sprites/senor_costa_higuma_efectos.png`](sprites/senor_costa_higuma_efectos.png); vídeo solo
+  de lo nuevo: [`videos/aldeanos_senor_costa_higuma.mp4`](videos/aldeanos_senor_costa_higuma.mp4).
+
 ## Navegación (idea para la Fase 2)
 
 - Mar abierto como en Pokémon Odyssey (primer tramo hecho: MAR DEL ESTE): se navega con el

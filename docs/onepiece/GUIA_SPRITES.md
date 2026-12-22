@@ -44,7 +44,8 @@ que recolorean y dibujan encima. Los archivos reales que usa el juego son:
 |---|---|---|
 | Luffy en el mapa (con sombrero) | `graphics/object_events/pics/people/brendan/walking.png` y `running.png` | `op_tools/sprites/luffy_overworld.py` |
 | Luffy niño en el mapa | `graphics/object_events/pics/people/may/walking.png` y `running.png` | `op_tools/sprites/luffy_overworld.py` |
-| Shanks, Makino, Higuma, bandido, Benn, Lucky Roux, Yasopp, Woop Slap | `graphics/object_events/pics/onepiece/*.png` (paletas en `graphics/object_events/palettes/onepiece/`) | `op_tools/sprites/npcs.py` |
+| Shanks, Benn, Lucky Roux, Yasopp | `graphics/object_events/pics/onepiece/*.png` (paletas en `graphics/object_events/palettes/onepiece/`) | `op_tools/sprites/npcs.py` |
+| Makino, Woop Slap, Higuma, aldeanos, bandidos y piratas de Shanks (20) | `graphics/object_events/pics/onepiece/*.png` | `op_tools/sprites/aldeanos.py` (dibujo) + `npcs.py` (registro) |
 | Red Force (barco de Shanks, 128×64; frente, popa y lado, **dibujo del usuario**) | `graphics/object_events/pics/onepiece/red_force.png` | `op_tools/sprites/red_force_usuario.py` |
 | Luffy en combate (frente, espalda, icono) | `graphics/pokemon/onepiece/luffy/` | `op_tools/sprites/luffy_combate.py` |
 | Luffy en la tarjeta y al lanzar en combate | `graphics/trainers/onepiece/` | `op_tools/sprites/luffy_combate.py` |

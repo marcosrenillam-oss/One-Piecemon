@@ -398,6 +398,18 @@ VillaFoosha_EventScript_MarineroViejo::
 	msgbox VillaFoosha_Text_MarineroViejo, MSGBOX_NPC
 	end
 
+VillaFoosha_EventScript_Chicken::
+	msgbox VillaFoosha_Text_Chicken, MSGBOX_NPC
+	end
+
+VillaFoosha_EventScript_Hombre::
+	msgbox VillaFoosha_Text_Hombre, MSGBOX_NPC
+	end
+
+VillaFoosha_EventScript_Pescador2::
+	msgbox VillaFoosha_Text_Pescador2, MSGBOX_NPC
+	end
+
 VillaFoosha_EventScript_Cartel::
 	msgbox VillaFoosha_Text_Cartel, MSGBOX_SIGN
 	end
@@ -607,8 +619,10 @@ VillaFoosha_Text_Nino:
 	.string "como el del sombrero de paja!$"
 
 VillaFoosha_Text_Pescador:
-	.string "Hoy el mar está tranquilo.\n"
-	.string "Buen día para zarpar.$"
+	.string "GYORU: Hoy el mar está tranquilo.\n"
+	.string "Buen día para zarpar.\p"
+	.string "Si sales a navegar, lleva comida.\n"
+	.string "¡El mar es muy grande, LUFFY!$"
 
 VillaFoosha_Text_CartelColubo:
 	.string "MONTE COLUBO\n"
@@ -638,10 +652,29 @@ VillaFoosha_Text_NinaGrumete:
 	.string "el barco es mío.$"
 
 VillaFoosha_Text_MarineroViejo:
-	.string "Navegué muchos años con la MARINA.\p"
+	.string "MINATOMO: Navegué muchos años\n"
+	.string "con la MARINA.\p"
 	.string "En el GRAND LINE el tiempo cambia\n"
 	.string "en un abrir y cerrar de ojos.\p"
 	.string "Y en el mar viven monstruos tan\n"
 	.string "grandes como islas: los REYES MARINOS.\p"
 	.string "Si de verdad quieres ser pirata,\n"
 	.string "primero aprende a nadar, chaval.$"
+
+VillaFoosha_Text_Chicken:
+	.string "CHICKEN: ¡LUFFY! ¿Otra vez\n"
+	.string "corriendo descalzo por la plaza?\p"
+	.string "Pásate por el bar, que MAKINO\n"
+	.string "siempre pregunta por ti.$"
+
+VillaFoosha_Text_Hombre:
+	.string "Desde que se fueron los bandidos\n"
+	.string "de HIGUMA se duerme tranquilo.\p"
+	.string "Aunque el MONTE COLUBO sigue\n"
+	.string "lleno de fieras. ¡Ni te acerques!$"
+
+VillaFoosha_Text_Pescador2:
+	.string "Desde esta roca se pescan\n"
+	.string "los mejores peces de FOOSHA.\p"
+	.string "Pero si el agua se pone oscura...\n"
+	.string "¡corre! Es el SEÑOR DE LA COSTA.$"

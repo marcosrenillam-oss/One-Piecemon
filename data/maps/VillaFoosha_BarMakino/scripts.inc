@@ -159,6 +159,10 @@ VillaFoosha_BarMakino_EventScript_Prologo::
 	removeobject LOCALID_BAR_BENN
 	removeobject LOCALID_BAR_LUCKY_ROUX
 	removeobject LOCALID_BAR_YASOPP
+	removeobject LOCALID_BAR_MARINERO
+	removeobject LOCALID_BAR_VIGIA
+	removeobject LOCALID_BAR_ARTILLERO
+	removeobject LOCALID_BAR_GRUMETE
 	setflag FLAG_OP_HIDE_BAR_CREW
 	msgbox VillaFoosha_BarMakino_Text_DiasDespues, MSGBOX_DEFAULT
 	closemessage
@@ -379,3 +383,45 @@ VillaFoosha_BarMakino_Text_MakinoPuerto:
 
 VillaFoosha_BarMakino_Text_ShanksNPC:
 	.string "SHANKS: ¿Qué pasa, LUFFY?$"
+
+@ ------------- La tripulación de SHANKS en la fiesta -------------
+
+VillaFoosha_BarMakino_EventScript_Marinero::
+	msgbox VillaFoosha_BarMakino_Text_Marinero, MSGBOX_NPC
+	end
+
+VillaFoosha_BarMakino_EventScript_Vigia::
+	msgbox VillaFoosha_BarMakino_Text_Vigia, MSGBOX_NPC
+	end
+
+VillaFoosha_BarMakino_EventScript_Artillero::
+	msgbox VillaFoosha_BarMakino_Text_Artillero, MSGBOX_NPC
+	end
+
+VillaFoosha_BarMakino_EventScript_Grumete::
+	msgbox VillaFoosha_BarMakino_Text_Grumete, MSGBOX_NPC
+	end
+
+VillaFoosha_BarMakino_Text_Marinero:
+	.string "MARINERO: ¡Otra ronda para todos!\n"
+	.string "¡Invita el capitán!\p"
+	.string "¿Tú? ¿Pirata? ¡Ja, ja, ja!\n"
+	.string "Primero aprende a nadar, chaval.$"
+
+VillaFoosha_BarMakino_Text_Vigia:
+	.string "VIGÍA: Desde la cofa del RED FORCE\n"
+	.string "se ve todo el EAST BLUE.\p"
+	.string "Hoy no hay ni una nube...\n"
+	.string "ni un barco de la MARINA.$"
+
+VillaFoosha_BarMakino_Text_Artillero:
+	.string "ARTILLERO: Con los cañones del\n"
+	.string "RED FORCE hundo cualquier cosa.\p"
+	.string "Pero el capitán dice que en tierra\n"
+	.string "nada de pólvora. ¡Solo grog!$"
+
+VillaFoosha_BarMakino_Text_Grumete:
+	.string "GRUMETE: Yo entré en la tripulación\n"
+	.string "fregando la cubierta.\p"
+	.string "¡Si te portas bien, a lo mejor\n"
+	.string "el capitán te deja subir a bordo!$"
