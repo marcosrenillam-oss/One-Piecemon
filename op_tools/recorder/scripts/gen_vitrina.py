@@ -3,6 +3,7 @@
 las 5 formas de LUFFY usan sus 21 técnicas contra el Señor de la Costa y, al final,
 LUFFY sube al Nv. 45 y despierta el Gear Second.
 Uso: python3 gen_vitrina.py > vitrina.txt"""
+import os
 l = []
 n = [0]
 
@@ -42,15 +43,31 @@ def huir():
     shot()
 
 
-# arranque: aviso, intro, título y "nueva partida"
+# arranque: aviso, intro, título y "nueva partida" (con CORTO=1 no se graba lo que no es nuevo)
+CORTO = bool(os.environ.get('CORTO'))
+if CORTO: l.append('rec off')
 l += ['wait 150', 'wait 150', 'wait 150', 'wait 150', 'wait 650', 'press START', 'wait 90', 'press A', 'wait 150']
-for ronda in range(6):
-    l.append('wait 500'); shot(); sincronizar(); shot()   # entrada del combate
-    for slot in range(4):
+import os
+# VITRINA_TURNOS: técnicas de cada ronda separadas por "/" (p. ej. "1,3/1,2/0,1/0,2" con
+# OP_VITRINA_DESDE 2 para ver solo las Gears); por defecto las 4 de las 6 rondas
+TURNOS = [[int(x) for x in r.split(',')] for r in os.environ.get('VITRINA_TURNOS', '/'.join(['0,1,2,3'] * 6)).split('/')]
+for slots in TURNOS:
+    if CORTO: l.append('rec on')
+    l.append('wait 500'); shot()
+    if CORTO: l.append('rec off')
+    sincronizar()
+    if CORTO: l.append('rec on')
+    shot()   # entrada del combate
+    for slot in slots:
         turno(slot)
     huir()
 # última ronda: Pistol al marine, sube al Nv. 45, aprende Gear Second y despierta la forma
-l.append('wait 500'); shot(); sincronizar(); shot()
+if CORTO: l.append('rec on')
+l.append('wait 500'); shot()
+if CORTO: l.append('rec off')
+sincronizar()
+if CORTO: l.append('rec on')
+shot()
 turno(0)
 for _ in range(14):
     l += ['press A', 'wait 90']; shot()
@@ -58,4 +75,9 @@ for _ in range(16):                                  # escena de transformación
     l.append('wait 60'); shot()
 for _ in range(6):
     l += ['press A', 'wait 90']; shot()
+# de vuelta al mapa: LUFFY ya pasea con su nueva forma
+l.append('wait 60'); shot()
+for d, f in (('DOWN', 40), ('RIGHT', 56), ('UP', 40), ('LEFT', 56), ('DOWN', 24)):
+    l.append('hold %s %d' % (d, f)); l.append('wait 10'); shot()
+l.append('wait 90'); shot()
 print('\n'.join(l))

@@ -157,6 +157,10 @@ Pendiente: una pantalla propia para las transformaciones (Gears) cuando lleguen.
   Gear Fifth. Cada una dice "¡LUFFY usó Goma-Goma no...!" o "activó Gear...".
 - Vitrina de pruebas (`include/config/op_vitrina.h`, a 0 en el juego): muestra todas las técnicas y la
   transformación. Vídeo: [`videos/luffy_tecnicas_formas.mp4`](videos/luffy_tecnicas_formas.mp4).
+- Espaldas de las Gears enteras como en la lámina (con alas a los lados del recuadro de 64x64).
+  Vídeo solo de lo nuevo: [`videos/luffy_gears_espaldas.mp4`](videos/luffy_gears_espaldas.mp4).
+- Por decidir: tamaño de los personajes en el mapa (Luffy 29 px frente a 20 px de los demás);
+  opciones en [`sprites/tamanos_opciones_v1.png`](sprites/tamanos_opciones_v1.png).
 - Pendiente: bici y pesca (no se usan todavía) y el resto de la tripulación cuando lleguen los dibujos.
 
 ## Navegación (idea para la Fase 2)

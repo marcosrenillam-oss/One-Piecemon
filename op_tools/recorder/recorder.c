@@ -112,6 +112,7 @@ int main(int argc, char** argv) {
 		else if (!strcmp(cmd, "hold")) { uint32_t k = parseKeys(arg1); for (int i = 0; i < n; ++i) frame(k); total += n; }
 		else if (!strcmp(cmd, "mash")) { uint32_t k = parseKeys(arg1); for (int j = 0; j < n; ++j) { for (int i = 0; i < 6; ++i) frame(k); for (int i = 0; i < 10; ++i) frame(0); } total += 16 * n; }
 		else if (!strcmp(cmd, "shot")) shot(arg1);
+		else if (!strcmp(cmd, "rec")) recording = strcmp(arg1, "off") != 0;   /* rec off / rec on: tramos sin grabar */
 		else fprintf(stderr, "unknown command %s\n", cmd);
 	}
 	fprintf(stderr, "recorded %ld frames (%ux%u)\n", total, W, H);

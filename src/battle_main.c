@@ -1,3 +1,4 @@
+#include "op_alas_espalda.h"
 #include "global.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -1740,6 +1741,7 @@ static void CB2_HandleStartMultiBattle(void)
 void BattleMainCB2(void)
 {
     AnimateSprites();
+    OP_AlasEspaldaActualizar();   // ONE PIECE: lados de la espalda de las Gears
     BuildOamBuffer();
     RunTextPrinters();
     UpdatePaletteFade();

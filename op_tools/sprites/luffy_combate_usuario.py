@@ -60,14 +60,27 @@ def encajar(pieza, lado=64, margen=1):
     return L.colocar(L.escalar(pieza, esc), lado, lado, abajo=margen)
 
 
-def espalda(pieza, forma):
-    """La espalda va grande, como en Pokémon: la de las Gears (un busto ancho, con el aura a
-    los lados) se amplía hasta ocupar todo el alto del recuadro, apoyada abajo como la base;
-    lo que sobra del aura por los lados queda fuera."""
+def espalda(pieza, forma, esc_base):
+    """Espalda como en la lámina: las 5 están dibujadas a la misma escala, así que todas se
+    reducen igual que la base y se apoyan abajo. Las Gears son más anchas que el recuadro de
+    64x64 de la GBA (vapor, brazo gigante, puños de Haki, nubes de Nika): se devuelve un lienzo
+    de 128x64 con el sombrero (o la cabeza) en el centro; las columnas 32-95 son la espalda
+    normal y las de los lados van en back_lados.png (src/op_alas_espalda.c las pinta a los
+    lados de LUFFY en combate)."""
     if forma == "base":
         return encajar(pieza, margen=0)
-    p = L.escalar(pieza, 64 / pieza.size[1])
-    return L.colocar(p, 64, 64, abajo=0)
+    a = np.array(pieza).astype(int)
+    r, g, b, al = a[..., 0], a[..., 1], a[..., 2], a[..., 3]
+    som = (al > 0) & (r > 200) & (g > 150) & (b < 90)
+    som[a.shape[0] // 2:] = False
+    xs = np.nonzero(som)[1]
+    if len(xs) < 20:                          # Gear Fifth: sin sombrero, el centro de la figura
+        xs = np.nonzero(al.any(axis=0))[0]
+    cx = (xs.min() + xs.max()) / 2 * esc_base
+    p = L.escalar(pieza, esc_base)
+    lienzo = Image.new("RGBA", (128, 64), (0, 0, 0, 0))
+    lienzo.paste(p, (int(round(64 - cx)), 64 - p.size[1]), p)
+    return lienzo
 
 
 def shiny(cols):
@@ -106,15 +119,22 @@ def main():
     A = np.array(Image.open(os.path.join(REF, "luffy_formas_combate.webp")).convert("RGB")).astype(int)
     especie = os.path.join(RAIZ, "src/data/pokemon/species_info/gen_1_families.h")
     t = open(especie).read()
+    p = corta(A, FORMAS["base"][2])
+    esc_base = min(64 / p.size[0], 64 / p.size[1])     # la escala de la espalda base
     for forma, (fcaja, suelo, ecaja) in FORMAS.items():
         dest = os.path.join(RAIZ, "graphics/pokemon/onepiece", DIR[forma])
         os.makedirs(dest, exist_ok=True)
         fr = encajar(corta(A, fcaja, suelo))
         fr2 = L.colocar(fr, 64, 64, abajo=-1)              # respira: 1 píxel abajo
-        es = espalda(corta(A, ecaja), forma)
+        es = espalda(corta(A, ecaja), forma, esc_base)
         pal = L.paleta_croma([fr, fr, es])          # el frente pesa el doble
         L.guardar(np.vstack([L.indexar(fr, pal), L.indexar(fr2, pal)]), TRANSP, pal, os.path.join(dest, "anim_front.png"))
-        L.guardar(L.indexar(es, pal), TRANSP, pal, os.path.join(dest, "back.png"))
+        if es.size[0] == 128:
+            idx = L.indexar(es, pal)
+            L.guardar(np.ascontiguousarray(idx[:, 32:96]), TRANSP, pal, os.path.join(dest, "back.png"))
+            L.guardar(np.vstack([idx[:, :32], idx[:, 96:]]), TRANSP, pal, os.path.join(dest, "back_lados.png"))
+        else:
+            L.guardar(L.indexar(es, pal), TRANSP, pal, os.path.join(dest, "back.png"))
         L.jasc(os.path.join(dest, "normal.pal"), [TRANSP] + pal)
         L.jasc(os.path.join(dest, "shiny.pal"), [TRANSP] + shiny(pal))
         # icono: el que dibujó el usuario para la forma base; las Gears, su sprite de mapa de frente

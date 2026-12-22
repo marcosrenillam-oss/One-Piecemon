@@ -138,10 +138,13 @@ solo como referencia; no hay que volver a ejecutarlos.
 | Efectos de las técnicas (fuego, humo, Haki, nubes de Nika...) | `luffy_formas_combate.webp` (panel de efectos) | `efectos_luffy.py` | `graphics/battle_anims/sprites/onepiece/` |
 
 - Al navegar **solo se ve el barco**: los fotogramas de la balsa con Luffy encima están vacíos.
-- Las espaldas de las Gears se amplían hasta ocupar todo el alto, como la base; el aura sobrante
-  de los lados queda fuera.
+- Las espaldas de las Gears van a la misma escala que la base y enteras, como en la lámina (vapor,
+  brazo gigante, puños de Haki, nubes de Nika). Como son más anchas que los 64x64 de la GBA, el
+  centro va en `back.png` y los lados en `back_lados.png` (32x128); `src/op_alas_espalda.c` los
+  pinta a los lados de LUFFY en combate y los mueve, hace parpadear y tiñe con él.
 - Datos de combate: `op_tools/combate/luffy_formas.py` (formas, estadísticas y niveles de
   evolución: 45, 65, 75 y 85) y `op_tools/combate/luffy_tecnicas.py` (las 21 técnicas,
   sus textos y la tabla de aprendizaje).
-- Comparación: [`sprites/luffy_formas_usuario_v1.png`](sprites/luffy_formas_usuario_v1.png) y
+- Comparación: [`sprites/luffy_espaldas_gears_v2.png`](sprites/luffy_espaldas_gears_v2.png),
+  [`sprites/luffy_formas_usuario_v1.png`](sprites/luffy_formas_usuario_v1.png) y
   [`sprites/luffy_usuario_v1.png`](sprites/luffy_usuario_v1.png).

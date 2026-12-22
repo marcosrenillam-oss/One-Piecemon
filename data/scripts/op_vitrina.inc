@@ -4,7 +4,7 @@ OP_Vitrina_EventScript::
 	lockall
 	special OP_SetPlayerMale
 	setflag FLAG_SYS_POKEMON_GET
-	setvar VAR_0x8004, 0
+	setvar VAR_0x8004, OP_VITRINA_DESDE
 OP_Vitrina_Ronda:
 	special OP_VitrinaEquipo
 	setwildbattle SPECIES_OP_SENOR_COSTA, 50
