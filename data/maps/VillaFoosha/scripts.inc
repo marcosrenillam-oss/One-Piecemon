@@ -130,7 +130,7 @@ VillaFoosha_EventScript_Orilla::
 	msgbox VillaFoosha_Text_NarracionMar, MSGBOX_DEFAULT
 	closemessage
 	playmoncry SPECIES_OP_SENOR_COSTA, CRY_MODE_ENCOUNTER
-	applymovement LOCALID_FOOSHA_SEA_KING, Common_Movement_WalkUpSlow
+	applymovement LOCALID_FOOSHA_SEA_KING, VillaFoosha_Movement_SeaKingAsomaLento
 	waitmovement 0
 	waitmoncry
 	msgbox VillaFoosha_Text_MonstruoAtaca, MSGBOX_DEFAULT
@@ -261,6 +261,17 @@ VillaFoosha_Movement_BarcoZarpa:
 	walk_slow_right
 	step_end
 
+@ El rey marino sube nadando y se gira hacia la pantalla (vista de frente: ojos y colmillos)
+VillaFoosha_Movement_SeaKingAsoma:
+	jump_in_place_down
+	jump_in_place_down
+	step_end
+
+VillaFoosha_Movement_SeaKingAsomaLento:
+	walk_slow_up
+	face_down
+	step_end
+
 VillaFoosha_Movement_SeaKingHuye:
 	walk_down
 	walk_down
@@ -285,7 +296,7 @@ VillaFoosha_EventScript_Bote::
 	goto_if_eq VAR_RESULT, NO, VillaFoosha_EventScript_BoteNo
 	closemessage
 	playmoncry SPECIES_OP_SENOR_COSTA, CRY_MODE_ENCOUNTER
-	applymovement LOCALID_FOOSHA_SEA_KING, Common_Movement_WalkUp
+	applymovement LOCALID_FOOSHA_SEA_KING, VillaFoosha_Movement_SeaKingAsoma
 	waitmovement 0
 	waitmoncry
 	playse SE_PIN

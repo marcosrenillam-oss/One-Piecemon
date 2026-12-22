@@ -174,7 +174,9 @@ def guardar(img, pal, carpeta):
 
 def main():
     hechas = []
-    for nombre, fn in (("navaja_escena", navaja), ("mordisco", mordisco), ("sombrero", sombrero)):
+    # el mordisco ya no se dibuja aquí: es el rey marino del usuario rugiendo
+    # (op_tools/sprites/rey_marino_usuario.py)
+    for nombre, fn in (("navaja_escena", navaja), ("sombrero", sombrero)):
         img, pal = fn()
         hechas.append(guardar(img, pal, nombre))
         print(nombre, "->", os.path.relpath(os.path.join(D, nombre), RAIZ))

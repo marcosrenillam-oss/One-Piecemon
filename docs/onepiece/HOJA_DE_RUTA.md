@@ -137,6 +137,13 @@ Vídeos: [`videos/fase1_prologo.mp4`](videos/fase1_prologo.mp4) (partida entera 
 
 Pendiente: una pantalla propia para las transformaciones (Gears) cuando lleguen.
 
+## Dibujos del usuario (tras la ronda 4)
+
+- Señor de la Costa sacado de la lámina del usuario: combate (frente y espalda), icono, sprite del mapa
+  en el agua (de frente al asomarse) y viñeta del mordisco.
+- Red Force sacado del dibujo del usuario, con vistas de frente, popa y lado.
+- Vídeo: `docs/onepiece/videos/rey_marino_red_force.mp4`.
+
 ## Navegación (idea para la Fase 2)
 
 - Mar abierto como en Pokémon Odyssey (primer tramo hecho: MAR DEL ESTE): se navega con el

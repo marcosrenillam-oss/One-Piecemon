@@ -17874,7 +17874,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .palette = gMonPalette_OP_SenorCosta,
         .shinyPalette = gMonShinyPalette_OP_SenorCosta,
         .iconSprite = gMonIcon_OP_SenorCosta,
-        .iconPalIndex = 4,
+        .iconPalIndex = 5,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(5, 9, SHADOW_SIZE_XL_BATTLE_ONLY)
         FOOTPRINT(Gyarados)

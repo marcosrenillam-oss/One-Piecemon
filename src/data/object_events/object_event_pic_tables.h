@@ -291,15 +291,16 @@ static const struct SpriteFrameImage sPicTable_OP_WoopSlap[] = {
 };
 
 static const struct SpriteFrameImage sPicTable_OP_RedForce[] = {
+    // 0 de frente, 1 de popa, 2 de lado (izquierda; la derecha es su espejo), 3-8 pasos
     overworld_frame(gObjectEventPic_OP_RedForce, 8, 16, 0),
-    overworld_frame(gObjectEventPic_OP_RedForce, 8, 16, 0),
-    overworld_frame(gObjectEventPic_OP_RedForce, 8, 16, 0),
-    overworld_frame(gObjectEventPic_OP_RedForce, 8, 16, 0),
-    overworld_frame(gObjectEventPic_OP_RedForce, 8, 16, 0),
-    overworld_frame(gObjectEventPic_OP_RedForce, 8, 16, 0),
-    overworld_frame(gObjectEventPic_OP_RedForce, 8, 16, 0),
-    overworld_frame(gObjectEventPic_OP_RedForce, 8, 16, 0),
-    overworld_frame(gObjectEventPic_OP_RedForce, 8, 16, 0),
+    overworld_frame(gObjectEventPic_OP_RedForce, 8, 16, 1),
+    overworld_frame(gObjectEventPic_OP_RedForce, 8, 16, 2),
+    overworld_frame(gObjectEventPic_OP_RedForce, 8, 16, 3),
+    overworld_frame(gObjectEventPic_OP_RedForce, 8, 16, 4),
+    overworld_frame(gObjectEventPic_OP_RedForce, 8, 16, 5),
+    overworld_frame(gObjectEventPic_OP_RedForce, 8, 16, 6),
+    overworld_frame(gObjectEventPic_OP_RedForce, 8, 16, 7),
+    overworld_frame(gObjectEventPic_OP_RedForce, 8, 16, 8),
 };
 
 // ONE PIECE NPCS END

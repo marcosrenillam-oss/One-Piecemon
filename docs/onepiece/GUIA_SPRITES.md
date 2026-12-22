@@ -30,6 +30,8 @@ Láminas: [`sprites/fase1_sprites_v1.png`](sprites/fase1_sprites_v1.png) (person
 Red Force) y [`sprites/fase1_sprites_v0.png`](sprites/fase1_sprites_v0.png) (Luffy, combate y logo).
 Mapas: [`sprites/foosha_mapas_v1.png`](sprites/foosha_mapas_v1.png),
 [`sprites/foosha_exterior_v2.png`](sprites/foosha_exterior_v2.png) y [`sprites/foosha_bar_v2.png`](sprites/foosha_bar_v2.png).
+Dibujos del usuario: [`sprites/dibujos_usuario_v1.png`](sprites/dibujos_usuario_v1.png).
+
 Ronda 4: [`sprites/rey_marino_v2.png`](sprites/rey_marino_v2.png), [`sprites/ataques_piezas_v2.png`](sprites/ataques_piezas_v2.png),
 [`sprites/enemigos_v2.png`](sprites/enemigos_v2.png), [`sprites/escenas_v1.png`](sprites/escenas_v1.png),
 [`sprites/titulo_animado_v1.png`](sprites/titulo_animado_v1.png), [`sprites/mar_este_v1.png`](sprites/mar_este_v1.png).
@@ -43,10 +45,10 @@ que recolorean y dibujan encima. Los archivos reales que usa el juego son:
 | Luffy en el mapa (con sombrero) | `graphics/object_events/pics/people/brendan/walking.png` y `running.png` | `op_tools/sprites/luffy_overworld.py` |
 | Luffy niño en el mapa | `graphics/object_events/pics/people/may/walking.png` y `running.png` | `op_tools/sprites/luffy_overworld.py` |
 | Shanks, Makino, Higuma, bandido, Benn, Lucky Roux, Yasopp, Woop Slap | `graphics/object_events/pics/onepiece/*.png` (paletas en `graphics/object_events/palettes/onepiece/`) | `op_tools/sprites/npcs.py` |
-| Red Force (barco de Shanks, 128×64) | `graphics/object_events/pics/onepiece/red_force.png` | `op_tools/sprites/red_force.py` |
+| Red Force (barco de Shanks, 128×64; frente, popa y lado, **dibujo del usuario**) | `graphics/object_events/pics/onepiece/red_force.png` | `op_tools/sprites/red_force_usuario.py` |
 | Luffy en combate (frente, espalda, icono) | `graphics/pokemon/onepiece/luffy/` | `op_tools/sprites/luffy_combate.py` |
 | Luffy en la tarjeta y al lanzar en combate | `graphics/trainers/onepiece/` | `op_tools/sprites/luffy_combate.py` |
-| Señor de la Costa (rey marino inventado: combate, espalda, icono y mapa) | `graphics/pokemon/onepiece/senor_costa/` | `op_tools/sprites/rey_marino.py` |
+| Señor de la Costa (combate, espalda, icono, mapa y viñeta del mordisco, **dibujo del usuario**) | `graphics/pokemon/onepiece/senor_costa/` | `op_tools/sprites/rey_marino_usuario.py` |
 | Logo del título (antiguo, ya no se usa) | `graphics/title_screen/pokemon_logo.png` y `emerald_version.png` | `op_tools/sprites/titulo.py` |
 | Arranque: aviso, amanecer, bandera, título y mapa del tesoro del menú | `graphics/intro/copyright.png`, `graphics/onepiece/arranque/*.png` | `op_tools/sprites/arranque.py` (código en `src/op_intro.c`) |
 | Marcos de texto, cartel y paletas de menús | `graphics/text_window/*.png`, `graphics/interface/*.pal` | `op_tools/sprites/marcos.py` |
@@ -57,7 +59,6 @@ que recolorean y dibujan encima. Los archivos reales que usa el juego son:
 | Utilidades de pixel art (texto con la fuente del juego, degradados, guardado 4bpp/8bpp) | — | `op_tools/sprites/pixel.py` |
 | Enemigos de la hierba: MARINE y BANDIDO (frente, espalda, icono) | `graphics/pokemon/onepiece/marine/`, `bandido/` | `op_tools/sprites/salvajes.py` |
 | Piezas de las animaciones de ataque (puño, palma, pie, cabeza, brazo de goma, anillos, mandíbulas, bala, fusil, navaja, saco, insignia) | `graphics/battle_anims/sprites/onepiece/` | `op_tools/sprites/ataques.py` |
-| Rey marino (combate, espalda, icono y sprite propio del mapa) | `graphics/pokemon/onepiece/senor_costa/` | `op_tools/sprites/rey_marino.py` |
 | Balsa de Luffy (con vela en el muelle, sin mástil al navegar) | `graphics/object_events/pics/misc/mr_brineys_boat.png`, `graphics/field_effects/pics/surf_blob.png` | `op_tools/sprites/balsa.py` |
 | Escena de la Fruta Goma Goma (la fruta y Luffy estirándose) | `graphics/pokemon/onepiece/fruta_goma/`, `luffy_goma/` | `op_tools/sprites/fruta_goma.py` |
 | Mochila pirata (cuero y calavera) y fondo de madera de la pantalla MOCHILA | `graphics/bag/` | `op_tools/sprites/mochila.py`, `mochila_fondo.py` |
@@ -119,3 +120,11 @@ punta del brazo (o de la pierna o del cuello) y una cadena de 15 tramos de goma 
 hombro de Luffy. Así Pistola Goma estira el brazo, Metralleta lanza dos brazos que golpean
 en sitios distintos cada pocos fotogramas, Látigo barre con la pierna, Hacha la levanta y la
 deja caer y Campana estira el cuello.
+
+## Dibujos del usuario
+
+Cuando el usuario manda una lámina dibujada, **manda su dibujo**: se guarda en
+`op_tools/sprites/referencias/` y se convierte con `op_tools/sprites/desde_lamina.py`
+(recorta cada dibujo, quita el fondo, reduce a GBA y saca una paleta de 15 colores).
+Los scripts antiguos que dibujaban por código (`rey_marino.py`, `red_force.py`) quedan
+solo como referencia; no hay que volver a ejecutarlos.
