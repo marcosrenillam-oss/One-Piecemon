@@ -9499,6 +9499,17 @@
       "border_filepath": "data/layouts/VillaSyrup/border.bin",
       "blockdata_filepath": "data/layouts/VillaSyrup/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MAR_BARATIE",
+      "name": "MarBaratie_Layout",
+      "width": 64,
+      "height": 40,
+      "primary_tileset": "gTileset_GeneralFoosha",
+      "secondary_tileset": "gTileset_MarBaratie",
+      "border_filepath": "data/layouts/MarBaratie/border.bin",
+      "blockdata_filepath": "data/layouts/MarBaratie/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

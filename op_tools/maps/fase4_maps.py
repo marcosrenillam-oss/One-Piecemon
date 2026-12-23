@@ -21,6 +21,10 @@ m = h("MAP_MAR_SYRUP", "MarSyrup", "LAYOUT_MAR_SYRUP", "MUS_SAILING", "MAP_TYPE_
       "WEATHER_SUNNY", True, "MAPSEC_MAR_DEL_ESTE")
 m["connections"] = [{"map": "MAP_MAR_ORANGE", "offset": 0, "direction": "up"},
                     {"map": "MAP_VILLA_SYRUP", "offset": OFFSET_SYRUP, "direction": "left"}]
+if registro.existe("MarBaratie"):          # Fase 5: al este, el mar del Baratie
+    m["connections"].append({"map": "MAP_MAR_BARATIE", "offset": 0, "direction": "right"})
+    m["coord_events"] = [registro.trig(62, y, 0, "MarSyrup_EventScript_PasoBaratie", "VAR_OP_FASE5", 0)
+                         for y in range(36)]
 MAPS["MarSyrup"] = m
 
 m = h("MAP_VILLA_SYRUP", "VillaSyrup", "LAYOUT_VILLA_SYRUP", "MUS_PETALBURG", "MAP_TYPE_TOWN",

@@ -30,6 +30,18 @@ const struct Tileset *const gTilesetPointer_SecretBaseRedCave = &gTileset_Secret
 
 #if !IS_FRLG
 
+// ONE PIECE tileset MarBaratie
+const struct Tileset gTileset_MarBaratie =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MarBaratie,
+    .palettes = gTilesetPalettes_MarBaratie,
+    .metatiles = gMetatiles_MarBaratie,
+    .metatileAttributes = gMetatileAttributes_MarBaratie,
+    .callback = NULL,
+};
+
 // ONE PIECE tileset MarSyrup
 const struct Tileset gTileset_MarSyrup =
 {

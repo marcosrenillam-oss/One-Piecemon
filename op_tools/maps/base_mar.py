@@ -37,7 +37,7 @@ ROCA_G = [[blk(370, 1, 0), blk(379, 1, 0), blk(372, 1, 0)],
           [blk(386, 1, 0), blk(121, 1, 0), blk(388, 1, 0)]]
 
 
-def corriente(dx, dy, comportamiento):
+def corriente(dx, dy, comportamiento, C=C):
     """Agua del primario (animada) + espuma y una flecha encima, hacia (dx, dy)."""
     base, _ = K.capas(GEN, PAC, 368)
     top = Image.new("RGBA", (16, 16), (0, 0, 0, 0))

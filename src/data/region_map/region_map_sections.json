@@ -1678,6 +1678,14 @@
       "y": 13,
       "width": 1,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_BARATIE",
+      "name": "BARATIE",
+      "x": 10,
+      "y": 13,
+      "width": 1,
+      "height": 1
     }
   ]
 }

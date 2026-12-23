@@ -1,0 +1,70 @@
+{
+  "id": "MAP_MAR_BARATIE",
+  "name": "MarBaratie",
+  "layout": "LAYOUT_MAR_BARATIE",
+  "music": "MUS_SAILING",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_BARATIE",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_OCEAN_ROUTE",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_MAR_SYRUP",
+      "offset": 0,
+      "direction": "left"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 31,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_BARATIE_RESTAURANTE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 38,
+      "y": 16,
+      "elevation": 0,
+      "dest_map": "MAP_BARATIE_BODEGA",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 31,
+      "y": 18,
+      "elevation": 0,
+      "var": "VAR_OP_FASE5",
+      "var_value": "1",
+      "script": "MarBaratie_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 32,
+      "y": 18,
+      "elevation": 0,
+      "var": "VAR_OP_FASE5",
+      "var_value": "1",
+      "script": "MarBaratie_EventScript_Llegada"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 25,
+      "y": 16,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "MarBaratie_EventScript_Carta"
+    }
+  ]
+}

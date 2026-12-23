@@ -231,6 +231,22 @@ class Mapa:
                 self.put(x0 + xx, y0 - y, blk(body))
             self.put(x0 + xx, y0 - largo, blk(punta))
 
+    def corriente(self, x0, y0, w, h, d):
+        """Corriente de mar (E, W, N, S) como las de base_mar, en este tileset."""
+        import base_mar
+        if not hasattr(self, "_corr"):
+            self._corr = {k: base_mar.corriente(dx, dy, mb, self.C) for k, dx, dy, mb in
+                          (("E", 1, 0, base_mar.MB_E), ("W", -1, 0, base_mar.MB_W),
+                           ("N", 0, -1, base_mar.MB_N), ("S", 0, 1, base_mar.MB_S))}
+        self.fill(x0, y0, w, h, self._corr[d])
+
+    def pieza(self, tipo, x, y):
+        """Roca pequeña, roca grande o remolino del mar (tileset primario)."""
+        import base_mar
+        for j, fila in enumerate(base_mar.PIEZAS[tipo]):
+            for i, v in enumerate(fila):
+                self.put(x + i, y + j, v)
+
     # ------------------------------------------------------------ plano
     def c(self, x, y):
         if 0 <= x < self.W and 0 <= y < self.H:

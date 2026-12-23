@@ -11,6 +11,11 @@ from fase2_maps import h, guardar_json
 R = T.ROOT
 
 
+def existe(nombre):
+    """¿Ya está hecho el mapa (de una fase posterior)? Para conectar con él solo entonces."""
+    return os.path.exists(os.path.join(R, "data/layouts", nombre, "map.bin"))
+
+
 def trig(x, y, var_value, script, var, elevation=3):
     return {"type": "trigger", "x": x, "y": y, "elevation": elevation, "var": var, "var_value": str(var_value),
             "script": script}
