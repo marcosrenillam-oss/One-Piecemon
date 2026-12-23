@@ -1,0 +1,35 @@
+{
+  "key": 1126,
+  "messages": [
+    {
+      "id": "msg_0571_T23R0501_00000",
+      "en_US": [
+        "Shanks: ¡Ja, ja, ja! ¿Pirata tú, Luffy?\n",
+        "¡Si no aguantas ni un vaso de zumo!\r",
+        "Cuando seas mayor, ya hablaremos."
+      ]
+    },
+    {
+      "id": "msg_0571_T23R0501_00001",
+      "en_US": [
+        "Makino: ¡Bienvenido al Partys Bar, Luffy!\n",
+        "¿Te pongo un zumo, como siempre?"
+      ]
+    },
+    {
+      "id": "msg_0571_T23R0501_00002",
+      "en_US": [
+        "Lucky Roux: ¡Ñam, ñam! Esta carne\n",
+        "está buenísima...\r",
+        "¿Qué? ¿Quieres un trozo? ¡Ni hablar!"
+      ]
+    },
+    {
+      "id": "msg_0571_T23R0501_00003",
+      "en_US": [
+        "Benn Beckman: El capitán se ríe de ti,\n",
+        "pero ve algo en ese sombrero de paja."
+      ]
+    }
+  ]
+}
