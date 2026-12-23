@@ -477,6 +477,146 @@ static const struct SpriteFrameImage sPicTable_OP_MonsterMaximo[] = {
     overworld_ascending_frames(gObjectEventPic_OP_MonsterMaximo, 4, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_OP_Koby[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Koby, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_KobyRecluta[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_KobyRecluta, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_KobyCapitan[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_KobyCapitan, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_Helmeppo[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Helmeppo, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_HelmeppoRecluta[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_HelmeppoRecluta, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_HelmeppoOficial[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_HelmeppoOficial, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_Morgan[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Morgan, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_Alvida[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Alvida, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_AlvidaSube[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_AlvidaSube, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_Zoro[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Zoro, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_ZoroAsura[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_ZoroAsura, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_ZoroInfierno[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_ZoroInfierno, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_Nami[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Nami, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_NamiPosterior[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_NamiPosterior, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_Heppoko[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Heppoko, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_Peppoko[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Peppoko, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_Poppoko[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Poppoko, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_PirataA[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_PirataA, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_PirataB[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_PirataB, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_PirataC[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_PirataC, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_PirataD[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_PirataD, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_MarineA[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_MarineA, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_MarineB[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_MarineB, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_MarineC[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_MarineC, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_MarineD[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_MarineD, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_Ripper[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Ripper, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_Rokkaku[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Rokkaku, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_Ukkari[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Ukkari, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_Rika[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Rika, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_Ririka[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Ririka, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_Pescador[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Pescador, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_Carpintero[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Carpintero, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_Vendedora[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Vendedora, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_Costurera[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Costurera, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OP_Soro[] = {
+    overworld_ascending_frames(gObjectEventPic_OP_Soro, 4, 4),
+};
+
 // ONE PIECE FORMAS END
 static const struct SpriteFrameImage sPicTable_Hiker[] = {
     overworld_ascending_frames(gObjectEventPic_Hiker, 2, 4),

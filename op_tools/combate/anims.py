@@ -1026,6 +1026,13 @@ def generar():
                + golpe(0, 0, anim=2, sonido="SE_M_SELF_DESTRUCT", sacudida=(12, 0, 16, 1)) + ["\tdelay 8"]
                + sin_tinte(ATQ, "RGB(28, 2, 6)", 8) + fondo("RGB(12, 0, 2)", 10, vuelta=True))
 
+    # FASE 2: ZORO, NAMI, KOBY, HELMEPPO, MORGAN y ALVIDA (op_tools/combate/fase2_tecnicas.py)
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import fase2_tecnicas as F2
+    g += F2.guiones(dict(guion=guion, fijo=fijo, lineal=lineal, golpe=golpe, embiste=embiste, suena=suena,
+                         fondo=fondo, aura=aura, sin_tinte=sin_tinte))
+
     cab = ["@ ONE PIECE: guiones de animación propios.",
            "@ Generado por op_tools/combate/anims.py. No editar a mano.", ""]
     return "\n".join(cab + g)
@@ -1069,6 +1076,11 @@ NOMBRES = ["PistolaGoma", "GloboGoma", "MetralletaGoma", "LatigoGoma", "BazookaG
            "HgTajo", "HgEmpujon", "HgIntimidar", "HgGuardia", "HgGolpeBajo", "HgEstocada", "HgFinta", "HgCorteLateral",
            "HgPatada", "HgDesarme", "HgCorteDoble", "HgEmbestida", "HgParada", "HgContra", "HgTajoFuerte",
            "HgPasoRapido", "HgPomo", "HgCorteCruzado", "HgSorpresa", "HgCertero", "HgBandido"]
+# técnicas de la Fase 2 (Zoro, Nami, Koby, Helmeppo, Morgan y Alvida)
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import fase2_tecnicas as _F2
+NOMBRES += [n[3:] for n in _F2.NOMBRES]
 
 if __name__ == "__main__":
     with open(SALIDA, "w") as f:

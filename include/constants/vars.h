@@ -393,5 +393,8 @@
 // 0 bar (fruta, Higuma) | 1 Higuma en la villa | 2 orilla (Señor de la Costa, sombrero)
 // 3 diez años después (casa) | 4 despedida y bote | 5 demo terminada
 #define VAR_OP_PROLOGO                 VAR_UNUSED_0x404E
+// Fase 2: 0 llegar a la isla | 1 escena de la isla | 2 rumbo a Shells | 3 llegada hecha, falta el patio
+// 4 falta el restaurante | 5 falta la base | 6 falta el despacho | 7 Morgan | 8 despedida | 9 fin
+#define VAR_OP_FASE2                   VAR_UNUSED_0x4083
 
 #endif // GUARD_CONSTANTS_VARS_H

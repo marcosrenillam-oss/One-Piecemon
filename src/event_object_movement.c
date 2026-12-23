@@ -556,6 +556,41 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_OP_Monster, OBJ_EVENT_PAL_TAG_OP_MONSTER},
     {gObjectEventPal_OP_MonsterCombate, OBJ_EVENT_PAL_TAG_OP_MONSTER_COMBATE},
     {gObjectEventPal_OP_MonsterMaximo, OBJ_EVENT_PAL_TAG_OP_MONSTER_MAXIMO},
+    {gObjectEventPal_OP_Koby, OBJ_EVENT_PAL_TAG_OP_KOBY},
+    {gObjectEventPal_OP_KobyRecluta, OBJ_EVENT_PAL_TAG_OP_KOBY_RECLUTA},
+    {gObjectEventPal_OP_KobyCapitan, OBJ_EVENT_PAL_TAG_OP_KOBY_CAPITAN},
+    {gObjectEventPal_OP_Helmeppo, OBJ_EVENT_PAL_TAG_OP_HELMEPPO},
+    {gObjectEventPal_OP_HelmeppoRecluta, OBJ_EVENT_PAL_TAG_OP_HELMEPPO_RECLUTA},
+    {gObjectEventPal_OP_HelmeppoOficial, OBJ_EVENT_PAL_TAG_OP_HELMEPPO_OFICIAL},
+    {gObjectEventPal_OP_Morgan, OBJ_EVENT_PAL_TAG_OP_MORGAN},
+    {gObjectEventPal_OP_Alvida, OBJ_EVENT_PAL_TAG_OP_ALVIDA},
+    {gObjectEventPal_OP_AlvidaSube, OBJ_EVENT_PAL_TAG_OP_ALVIDA_SUBE},
+    {gObjectEventPal_OP_Zoro, OBJ_EVENT_PAL_TAG_OP_ZORO},
+    {gObjectEventPal_OP_ZoroAsura, OBJ_EVENT_PAL_TAG_OP_ZORO_ASURA},
+    {gObjectEventPal_OP_ZoroInfierno, OBJ_EVENT_PAL_TAG_OP_ZORO_INFIERNO},
+    {gObjectEventPal_OP_Nami, OBJ_EVENT_PAL_TAG_OP_NAMI},
+    {gObjectEventPal_OP_NamiPosterior, OBJ_EVENT_PAL_TAG_OP_NAMI_POSTERIOR},
+    {gObjectEventPal_OP_Heppoko, OBJ_EVENT_PAL_TAG_OP_HEPPOKO},
+    {gObjectEventPal_OP_Peppoko, OBJ_EVENT_PAL_TAG_OP_PEPPOKO},
+    {gObjectEventPal_OP_Poppoko, OBJ_EVENT_PAL_TAG_OP_POPPOKO},
+    {gObjectEventPal_OP_PirataA, OBJ_EVENT_PAL_TAG_OP_PIRATA_A},
+    {gObjectEventPal_OP_PirataB, OBJ_EVENT_PAL_TAG_OP_PIRATA_B},
+    {gObjectEventPal_OP_PirataC, OBJ_EVENT_PAL_TAG_OP_PIRATA_C},
+    {gObjectEventPal_OP_PirataD, OBJ_EVENT_PAL_TAG_OP_PIRATA_D},
+    {gObjectEventPal_OP_MarineA, OBJ_EVENT_PAL_TAG_OP_MARINE_A},
+    {gObjectEventPal_OP_MarineB, OBJ_EVENT_PAL_TAG_OP_MARINE_B},
+    {gObjectEventPal_OP_MarineC, OBJ_EVENT_PAL_TAG_OP_MARINE_C},
+    {gObjectEventPal_OP_MarineD, OBJ_EVENT_PAL_TAG_OP_MARINE_D},
+    {gObjectEventPal_OP_Ripper, OBJ_EVENT_PAL_TAG_OP_RIPPER},
+    {gObjectEventPal_OP_Rokkaku, OBJ_EVENT_PAL_TAG_OP_ROKKAKU},
+    {gObjectEventPal_OP_Ukkari, OBJ_EVENT_PAL_TAG_OP_UKKARI},
+    {gObjectEventPal_OP_Rika, OBJ_EVENT_PAL_TAG_OP_RIKA},
+    {gObjectEventPal_OP_Ririka, OBJ_EVENT_PAL_TAG_OP_RIRIKA},
+    {gObjectEventPal_OP_Pescador, OBJ_EVENT_PAL_TAG_OP_PESCADOR},
+    {gObjectEventPal_OP_Carpintero, OBJ_EVENT_PAL_TAG_OP_CARPINTERO},
+    {gObjectEventPal_OP_Vendedora, OBJ_EVENT_PAL_TAG_OP_VENDEDORA},
+    {gObjectEventPal_OP_Costurera, OBJ_EVENT_PAL_TAG_OP_COSTURERA},
+    {gObjectEventPal_OP_Soro, OBJ_EVENT_PAL_TAG_OP_SORO},
 // ONE PIECE FORMAS END
     {gObjectEventPal_BrendanReflection,     OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION},
     {gObjectEventPal_BridgeReflection,      OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION},
@@ -10261,9 +10296,11 @@ static void DoTracksGroundEffect_None(struct ObjectEvent *objEvent, struct Sprit
 {
 }
 
+// ONE PIECE: al saltar a la balsa desde la arena, el salto empieza con el gráfico de la balsa
+// (sin huellas) pero con los efectos del suelo de la arena: no se dejan huellas y ya está
+// (antes era un error que paraba el juego).
 static void DoTracksGroundEffect_Unused(struct ObjectEvent *objEvent, struct Sprite *sprite, bool8 isDeepSand)
 {
-    errorf("Unused. Ordinarily TRACKS_NONE should already have filtered out all ground effects in FilterOutFloorGroundEffects");
 }
 
 

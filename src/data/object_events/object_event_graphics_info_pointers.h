@@ -98,6 +98,41 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_BonkMaxi
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Monster;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_MonsterCombate;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_MonsterMaximo;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Koby;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_KobyRecluta;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_KobyCapitan;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Helmeppo;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_HelmeppoRecluta;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_HelmeppoOficial;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Morgan;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Alvida;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_AlvidaSube;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Zoro;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_ZoroAsura;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_ZoroInfierno;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Nami;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_NamiPosterior;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Heppoko;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Peppoko;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Poppoko;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_PirataA;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_PirataB;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_PirataC;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_PirataD;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_MarineA;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_MarineB;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_MarineC;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_MarineD;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Ripper;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Rokkaku;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Ukkari;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Rika;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Ririka;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Pescador;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Carpintero;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Vendedora;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Costurera;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OP_Soro;
 // ONE PIECE FORMAS END EXTERN
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Hiker;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CyclingTriathleteM;
@@ -548,6 +583,41 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_OP_MONSTER] = &gObjectEventGraphicsInfo_OP_Monster,
     [OBJ_EVENT_GFX_OP_MONSTER_COMBATE] = &gObjectEventGraphicsInfo_OP_MonsterCombate,
     [OBJ_EVENT_GFX_OP_MONSTER_MAXIMO] = &gObjectEventGraphicsInfo_OP_MonsterMaximo,
+    [OBJ_EVENT_GFX_OP_KOBY] = &gObjectEventGraphicsInfo_OP_Koby,
+    [OBJ_EVENT_GFX_OP_KOBY_RECLUTA] = &gObjectEventGraphicsInfo_OP_KobyRecluta,
+    [OBJ_EVENT_GFX_OP_KOBY_CAPITAN] = &gObjectEventGraphicsInfo_OP_KobyCapitan,
+    [OBJ_EVENT_GFX_OP_HELMEPPO] = &gObjectEventGraphicsInfo_OP_Helmeppo,
+    [OBJ_EVENT_GFX_OP_HELMEPPO_RECLUTA] = &gObjectEventGraphicsInfo_OP_HelmeppoRecluta,
+    [OBJ_EVENT_GFX_OP_HELMEPPO_OFICIAL] = &gObjectEventGraphicsInfo_OP_HelmeppoOficial,
+    [OBJ_EVENT_GFX_OP_MORGAN] = &gObjectEventGraphicsInfo_OP_Morgan,
+    [OBJ_EVENT_GFX_OP_ALVIDA] = &gObjectEventGraphicsInfo_OP_Alvida,
+    [OBJ_EVENT_GFX_OP_ALVIDA_SUBE] = &gObjectEventGraphicsInfo_OP_AlvidaSube,
+    [OBJ_EVENT_GFX_OP_ZORO] = &gObjectEventGraphicsInfo_OP_Zoro,
+    [OBJ_EVENT_GFX_OP_ZORO_ASURA] = &gObjectEventGraphicsInfo_OP_ZoroAsura,
+    [OBJ_EVENT_GFX_OP_ZORO_INFIERNO] = &gObjectEventGraphicsInfo_OP_ZoroInfierno,
+    [OBJ_EVENT_GFX_OP_NAMI] = &gObjectEventGraphicsInfo_OP_Nami,
+    [OBJ_EVENT_GFX_OP_NAMI_POSTERIOR] = &gObjectEventGraphicsInfo_OP_NamiPosterior,
+    [OBJ_EVENT_GFX_OP_HEPPOKO] = &gObjectEventGraphicsInfo_OP_Heppoko,
+    [OBJ_EVENT_GFX_OP_PEPPOKO] = &gObjectEventGraphicsInfo_OP_Peppoko,
+    [OBJ_EVENT_GFX_OP_POPPOKO] = &gObjectEventGraphicsInfo_OP_Poppoko,
+    [OBJ_EVENT_GFX_OP_PIRATA_A] = &gObjectEventGraphicsInfo_OP_PirataA,
+    [OBJ_EVENT_GFX_OP_PIRATA_B] = &gObjectEventGraphicsInfo_OP_PirataB,
+    [OBJ_EVENT_GFX_OP_PIRATA_C] = &gObjectEventGraphicsInfo_OP_PirataC,
+    [OBJ_EVENT_GFX_OP_PIRATA_D] = &gObjectEventGraphicsInfo_OP_PirataD,
+    [OBJ_EVENT_GFX_OP_MARINE_A] = &gObjectEventGraphicsInfo_OP_MarineA,
+    [OBJ_EVENT_GFX_OP_MARINE_B] = &gObjectEventGraphicsInfo_OP_MarineB,
+    [OBJ_EVENT_GFX_OP_MARINE_C] = &gObjectEventGraphicsInfo_OP_MarineC,
+    [OBJ_EVENT_GFX_OP_MARINE_D] = &gObjectEventGraphicsInfo_OP_MarineD,
+    [OBJ_EVENT_GFX_OP_RIPPER] = &gObjectEventGraphicsInfo_OP_Ripper,
+    [OBJ_EVENT_GFX_OP_ROKKAKU] = &gObjectEventGraphicsInfo_OP_Rokkaku,
+    [OBJ_EVENT_GFX_OP_UKKARI] = &gObjectEventGraphicsInfo_OP_Ukkari,
+    [OBJ_EVENT_GFX_OP_RIKA] = &gObjectEventGraphicsInfo_OP_Rika,
+    [OBJ_EVENT_GFX_OP_RIRIKA] = &gObjectEventGraphicsInfo_OP_Ririka,
+    [OBJ_EVENT_GFX_OP_PESCADOR] = &gObjectEventGraphicsInfo_OP_Pescador,
+    [OBJ_EVENT_GFX_OP_CARPINTERO] = &gObjectEventGraphicsInfo_OP_Carpintero,
+    [OBJ_EVENT_GFX_OP_VENDEDORA] = &gObjectEventGraphicsInfo_OP_Vendedora,
+    [OBJ_EVENT_GFX_OP_COSTURERA] = &gObjectEventGraphicsInfo_OP_Costurera,
+    [OBJ_EVENT_GFX_OP_SORO] = &gObjectEventGraphicsInfo_OP_Soro,
 // ONE PIECE FORMAS END TABLA
     [OBJ_EVENT_GFX_HIKER] =                    &gObjectEventGraphicsInfo_Hiker,
     [OBJ_EVENT_GFX_CYCLING_TRIATHLETE_M] =     &gObjectEventGraphicsInfo_CyclingTriathleteM,

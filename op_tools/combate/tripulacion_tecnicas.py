@@ -347,6 +347,10 @@ PERSONAJES = [("LUCKY ROUX", "sOP_LuckyRouxLevelUpLearnset", LUCKY), ("BENN BECK
               ("SEÑOR DE LA COSTA", "sOP_SenorCostaLevelUpLearnset", SENOR_COSTA),
               ("HIGUMA", "sOP_HigumaLevelUpLearnset", HIGUMA)]
 TODAS = LUCKY + BENN + YASOPP + BONK + MONSTER + SENOR_COSTA + HIGUMA
+# Fase 2: ZORO, NAMI, KOBY, HELMEPPO, MORGAN y ALVIDA (op_tools/combate/fase2_tecnicas.py)
+import fase2_tecnicas as F2
+PERSONAJES += F2.PERSONAJES
+TODAS += F2.TODAS
 
 
 def entrada(t):
@@ -408,10 +412,12 @@ def entrada(t):
 
 def mensaje(tec):
     """El mensaje de uso: '¡LUCKY ROUX usó\\nDisparo de Pistola!'."""
+    LARGO.update(F2.LARGO)
     return "%s\\n%s" % (tec[3], LARGO.get(tec[1], tec[2]))
 
 
 def main():
+    LARGO.update(F2.LARGO)
     t = open(ST.MOVES).read()
     for quien, _, lista in PERSONAJES:
         for tec in lista:

@@ -309,8 +309,51 @@ marines llegarán con los dibujos del usuario).
 - Lámina: [`sprites/fase2_mapas.png`](sprites/fase2_mapas.png) y
   [`sprites/fase2_en_juego.png`](sprites/fase2_en_juego.png); vídeo solo de lo nuevo:
   [`videos/fase2_shells_alvida.mp4`](videos/fase2_shells_alvida.mp4).
-- Pendiente de la Fase 2: personajes (Coby, Alvida y su banda, Zoro, Helmeppo, Morgan, Rika,
-  marines), la historia (Coby se une, Zoro se recluta) y el bote de Coby como nuevo barco.
+
+## Fase 2: personajes e historia ✅
+
+Con las 16 láminas del usuario (Zoro, Nami, Koby, Helmeppo, Morgan, Alvida, Soro, la banda de
+Alvida, los marines de Shells Town y los vecinos):
+
+- **Especies** (`op_tools/combate/fase2_especies.py`): ZORO (Base → Asura Nv. 50 → Rey del
+  Infierno Nv. 70), NAMI (East Blue → Clima-Tact Nv. 50), KOBY y HELMEPPO (Civil → Recluta
+  Nv. 25 → Capitán/Oficial Nv. 60), ALVIDA (→ Sube Sube Nv. 40), MORGAN, SORO, HEPPOKO, PEPPOKO,
+  POPPOKO, piratas A-D, RIPPER, ROKKAKU, UKKARI y soldados A-D. Cada uno con sus 21 técnicas (una
+  cada 5 niveles) y sus efectos sacados de las láminas.
+- **Sprites de combate** de frente y de espaldas desde las láminas, sin recortes
+  (`tripulacion_combate.py`), y **35 muñecos de mapa** de Esmeralda repintados
+  (`op_tools/sprites/fase2_monigotes.py`), con los vecinos de Shells Town (Rika, Ririka,
+  pescador, carpintero, vendedora, costurera…).
+- **Historia** (`VAR_OP_FASE2`, guiones en `data/maps/IslaAlvida` y `data/maps/ShellsTown*`):
+  1. Isla de Alvida: al desembarcar, KOBY cuenta su historia; combates contra HEPPOKO, PEPPOKO y
+     POPPOKO; llega ALVIDA ("¿quién es esta vieja gorda?") y LUFFY la manda volando. Su banda
+     huye y KOBY se va con LUFFY.
+  2. Shells Town: KOBY baja al muelle; en el patio, ZORO atado, RIKA y su bola de arroz,
+     HELMEPPO y RIPPER. RIKA sale volando por encima del muro y ZORO se come la bola de arroz.
+  3. Restaurante FOOD FOOD: HELMEPPO presume, combate contra SORO y contra HELMEPPO, RIRIKA cura.
+  4. Base de la Marina: soldados B y C. Despacho: ROKKAKU y HELMEPPO; LUFFY recupera las tres
+     espadas.
+  5. Patio: MORGAN va a ejecutar a ZORO; LUFFY le da las espadas y **ZORO se une a la
+     tripulación** (Nv. 8). Soldados A y D, LUFFY y ZORO recuperan el aliento y combate contra
+     MORGAN. ZORO para a HELMEPPO, banquete en el restaurante.
+  6. Despedida en el muelle: KOBY se queda para ser marine, los marines saludan, RIKA dice adiós
+     y LUFFY y ZORO zarpan. "Próximamente: ORANGE TOWN".
+- **Combates de historia** (`op_combate` y `op_rival` en `asm/macros/event.inc`): si pierdes, la
+  tripulación descansa, se cura y vuelves a intentarlo (no hay "has perdido" ni vuelta al
+  centro). Durante estos combates no se puede huir. Piratas opcionales en la isla y UKKARI en el
+  pueblo se pueden retar una vez.
+- Vecinos con frases distintas antes y después de derrotar a MORGAN, y tres casas con dos
+  vecinos cada una.
+- Arreglos: al zarpar desde la arena ya no se cuelga el juego (huellas de la balsa); más textos de
+  combate en español ("¡Es eficacísimo!", "¡Golpe crítico a…!", "¿Sacar a otro nakama?",
+  "¡… no puede seguir luchando!").
+- Láminas: [`sprites/fase2_combate.png`](sprites/fase2_combate.png),
+  [`sprites/fase2_munecos.png`](sprites/fase2_munecos.png) y
+  [`sprites/fase2_historia.png`](sprites/fase2_historia.png); vídeo de la historia jugada:
+  [`videos/fase2_historia.mp4`](videos/fase2_historia.mp4).
+- NAMI ya tiene sus sprites, técnicas y muñeco, pero entra en la historia en la Fase 3 (Orange
+  Town).
+- Pendiente: el bote de Coby como barco nuevo.
 
 ## Fases siguientes (East Blue)
 

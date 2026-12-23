@@ -17,6 +17,7 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import desde_lamina as L
 import efectos_shanks as ES
+import fase2_efectos as F2
 
 RAIZ = ES.RAIZ
 REF = os.path.join(RAIZ, "op_tools/sprites/referencias")
@@ -189,6 +190,8 @@ def main():
         L.guardar(L.indexar(im, pal), TRANSP, pal, os.path.join(DEST, nombre + ".png"))
         L.jasc(os.path.join(DEST, nombre + ".pal"), [TRANSP] + pal)
         hechas.append(im)
+    F2.generar()                                  # Fase 2: un efecto por técnica, de su fila de la tabla
+    EFECTOS.update(F2.EFECTOS)
     registrar(list(EFECTOS))
     print("efectos de la tripulación:", len(EFECTOS))
     if "--preview" in sys.argv:

@@ -731,7 +731,14 @@ static void CB2_EndScriptedWildBattle(void)
 
     if (IsPlayerDefeated(gBattleOutcome) == TRUE)
     {
-        if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
+        // ONE PIECE: en los combates de la historia no hay que volver a empezar: la tripulación
+        // se recupera y el guion repite el combate (FLAG_OP_COMBATE_HISTORIA)
+        if (FlagGet(FLAG_OP_COMBATE_HISTORIA))
+        {
+            HealPlayerParty();
+            SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+        }
+        else if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
             SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
         else
             SetMainCallback2(CB2_WhiteOut);

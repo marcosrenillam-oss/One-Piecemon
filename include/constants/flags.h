@@ -2459,5 +2459,28 @@
 #define FLAG_OP_HIDE_BAR_MAKINO        FLAG_UNUSED_0x026 // Makino en el bar
 #define FLAG_OP_HIDE_FOOSHA_BOAT       FLAG_UNUSED_0x027 // Bote de Luffy
 #define FLAG_OP_HIDE_FOOSHA_RED_FORCE  FLAG_UNUSED_0x028 // Barco de Shanks en el muelle
+// Fase 2 (Isla de Alvida y Shells Town)
+#define FLAG_OP_HIDE_ALVIDA_KOBY         FLAG_UNUSED_0x029 // Koby en la isla
+#define FLAG_OP_HIDE_ALVIDA_CREW         FLAG_UNUSED_0x02A // Heppoko, Peppoko y Poppoko
+#define FLAG_OP_HIDE_ALVIDA_ALVIDA       FLAG_UNUSED_0x02B // la capitana Alvida
+#define FLAG_OP_HIDE_SHELLS_KOBY         FLAG_UNUSED_0x02C // Koby en Shells Town
+#define FLAG_OP_HIDE_SHELLS_ZORO         FLAG_UNUSED_0x02D // Zoro atado en el patio
+#define FLAG_OP_HIDE_SHELLS_ESCENA       FLAG_UNUSED_0x02E // Rika, Helmeppo y Ripper en el patio
+#define FLAG_OP_HIDE_SHELLS_MORGAN       FLAG_UNUSED_0x02F // Morgan y sus marines
+#define FLAG_OP_HIDE_SHELLS_ZORO_LIBRE   FLAG_UNUSED_0x030 // Zoro suelto
+#define FLAG_OP_HIDE_SHELLS_HELMEPPO     FLAG_UNUSED_0x031 // Helmeppo al final
+#define FLAG_OP_HIDE_SHELLS_DESPEDIDA    FLAG_UNUSED_0x032 // despedida en el muelle
+#define FLAG_OP_HIDE_SHELLS_GUARDIA      FLAG_UNUSED_0x033 // guardia de la base
+#define FLAG_OP_HIDE_REST_RIKA           FLAG_UNUSED_0x034 // Rika en el restaurante
+#define FLAG_OP_HIDE_REST_KOBY           FLAG_UNUSED_0x035 // Koby en el restaurante
+#define FLAG_OP_HIDE_REST_HELMEPPO       FLAG_UNUSED_0x036 // Helmeppo y Soro en el restaurante
+#define FLAG_OP_HIDE_BASE_GUARDIAS       FLAG_UNUSED_0x037 // marines de la base
+#define FLAG_OP_HIDE_DESPACHO            FLAG_UNUSED_0x038 // Helmeppo y Rokkaku en el despacho
+#define FLAG_OP_F2_PIRATA_A              FLAG_UNUSED_0x039 // pirata A vencido
+#define FLAG_OP_F2_PIRATA_B              FLAG_UNUSED_0x03A // pirata B vencido
+#define FLAG_OP_F2_PIRATA_C              FLAG_UNUSED_0x03B // pirata C vencido
+#define FLAG_OP_F2_PIRATA_D              FLAG_UNUSED_0x03C // pirata D vencido
+#define FLAG_OP_F2_UKKARI                FLAG_UNUSED_0x03D // Ukkari vencido
+#define FLAG_OP_COMBATE_HISTORIA         FLAG_UNUSED_0x03E // combate de historia: no se huye y al perder se cura y se repite
 
 #endif // GUARD_CONSTANTS_FLAGS_H

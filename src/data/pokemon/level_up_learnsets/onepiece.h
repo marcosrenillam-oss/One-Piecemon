@@ -270,3 +270,159 @@ static const struct LevelUpMove sOP_HigumaLevelUpLearnset[] = {
     LEVEL_UP_MOVE(100, MOVE_FICKLE_BEAM),           // Corte del Bandido
     LEVEL_UP_END
 };
+
+// ONE PIECE: ZORO (op_tools/combate/tripulacion_tecnicas.py)
+static const struct LevelUpMove sOP_ZoroLevelUpLearnset[] = {
+    LEVEL_UP_MOVE(  1, MOVE_KARATE_CHOP),           // Onigiri
+    LEVEL_UP_MOVE(  5, MOVE_DOUBLE_SLAP),           // Tora Gari
+    LEVEL_UP_MOVE( 10, MOVE_VISE_GRIP),             // Sanzen Sekai
+    LEVEL_UP_MOVE( 15, MOVE_RAZOR_WIND),            // Tatsumaki
+    LEVEL_UP_MOVE( 20, MOVE_WING_ATTACK),           // Yaki Oni Giri
+    LEVEL_UP_MOVE( 25, MOVE_WHIRLWIND),             // Shishi Sonson
+    LEVEL_UP_MOVE( 30, MOVE_SLAM),                  // 36 Pound Ho
+    LEVEL_UP_MOVE( 35, MOVE_VINE_WHIP),             // 72 Pound Ho
+    LEVEL_UP_MOVE( 40, MOVE_DOUBLE_KICK),           // 108 Pound Ho
+    LEVEL_UP_MOVE( 45, MOVE_JUMP_KICK),             // Rashomon
+    LEVEL_UP_MOVE( 50, MOVE_ROLLING_KICK),          // Enbima Yonezu Oni Giri
+    LEVEL_UP_MOVE( 55, MOVE_HORN_ATTACK),           // Asura
+    LEVEL_UP_MOVE( 60, MOVE_TAKE_DOWN),             // Ichibugin
+    LEVEL_UP_MOVE( 65, MOVE_THRASH),                // Daishinkan
+    LEVEL_UP_MOVE( 70, MOVE_TWINEEDLE),             // Kokujo O Tatsumaki
+    LEVEL_UP_MOVE( 75, MOVE_PIN_MISSILE),           // 1080 Pound Ho
+    LEVEL_UP_MOVE( 80, MOVE_LEER),                  // Purgatory Oni Giri
+    LEVEL_UP_MOVE( 85, MOVE_ACID),                  // Enma
+    LEVEL_UP_MOVE( 90, MOVE_WATER_GUN),             // Asura Bakkei
+    LEVEL_UP_MOVE( 95, MOVE_PSYBEAM),               // Rey del Infierno
+    LEVEL_UP_MOVE(100, MOVE_AURORA_BEAM),           // Ippyakusanjo Hiryu Jigoku
+    LEVEL_UP_END
+};
+
+// ONE PIECE: NAMI (op_tools/combate/tripulacion_tecnicas.py)
+static const struct LevelUpMove sOP_NamiLevelUpLearnset[] = {
+    LEVEL_UP_MOVE(  1, MOVE_SUBMISSION),            // Bastonazo
+    LEVEL_UP_MOVE(  5, MOVE_ABSORB),                // Esquiva
+    LEVEL_UP_MOVE( 10, MOVE_MEGA_DRAIN),            // Golpe rápido
+    LEVEL_UP_MOVE( 15, MOVE_SLEEP_POWDER),          // Hurto
+    LEVEL_UP_MOVE( 20, MOVE_PETAL_DANCE),           // Guardia
+    LEVEL_UP_MOVE( 25, MOVE_DRAGON_RAGE),           // Barrido
+    LEVEL_UP_MOVE( 30, MOVE_ROCK_THROW),            // Cool Ball
+    LEVEL_UP_MOVE( 35, MOVE_AGILITY),               // Heat Ball
+    LEVEL_UP_MOVE( 40, MOVE_RAGE),                  // Thunder Ball
+    LEVEL_UP_MOVE( 45, MOVE_NIGHT_SHADE),           // Mirage Tempo
+    LEVEL_UP_MOVE( 50, MOVE_MINIMIZE),              // Cyclone Tempo
+    LEVEL_UP_MOVE( 55, MOVE_SMOKESCREEN),           // Thunderbolt Tempo
+    LEVEL_UP_MOVE( 60, MOVE_HAZE),                  // Rain Tempo
+    LEVEL_UP_MOVE( 65, MOVE_EGG_BOMB),              // Fog Tempo
+    LEVEL_UP_MOVE( 70, MOVE_LICK),                  // Thunder Lance Tempo
+    LEVEL_UP_MOVE( 75, MOVE_SMOG),                  // Gust Sword
+    LEVEL_UP_MOVE( 80, MOVE_SLUDGE),                // Black Ball
+    LEVEL_UP_MOVE( 85, MOVE_BONE_CLUB),             // Thunder Breed Tempo
+    LEVEL_UP_MOVE( 90, MOVE_SKULL_BASH),            // Weather Egg
+    LEVEL_UP_MOVE( 95, MOVE_SPIKE_CANNON),          // Zeus Breeze Tempo
+    LEVEL_UP_MOVE(100, MOVE_CONSTRICT),             // Raitei
+    LEVEL_UP_END
+};
+
+// ONE PIECE: KOBY (op_tools/combate/tripulacion_tecnicas.py)
+static const struct LevelUpMove sOP_KobyLevelUpLearnset[] = {
+    LEVEL_UP_MOVE(  1, MOVE_KINESIS),               // Empujón
+    LEVEL_UP_MOVE(  5, MOVE_HIGH_JUMP_KICK),        // Guardia
+    LEVEL_UP_MOVE( 10, MOVE_POISON_GAS),            // Esquiva
+    LEVEL_UP_MOVE( 15, MOVE_BARRAGE),               // Puñetazo
+    LEVEL_UP_MOVE( 20, MOVE_LEECH_LIFE),            // Paso rápido
+    LEVEL_UP_MOVE( 25, MOVE_LOVELY_KISS),           // Entrenamiento
+    LEVEL_UP_MOVE( 30, MOVE_SKY_ATTACK),            // Golpe firme
+    LEVEL_UP_MOVE( 35, MOVE_CRABHAMMER),            // Patada
+    LEVEL_UP_MOVE( 40, MOVE_FURY_SWIPES),           // Defensa
+    LEVEL_UP_MOVE( 45, MOVE_BONEMERANG),            // Contraataque
+    LEVEL_UP_MOVE( 50, MOVE_SHARPEN),               // Soru
+    LEVEL_UP_MOVE( 55, MOVE_SUPER_FANG),            // Golpe veloz
+    LEVEL_UP_MOVE( 60, MOVE_SLASH),                 // Desplazamiento
+    LEVEL_UP_MOVE( 65, MOVE_MIND_READER),           // Observación
+    LEVEL_UP_MOVE( 70, MOVE_NIGHTMARE),             // Evasión
+    LEVEL_UP_MOVE( 75, MOVE_FLAME_WHEEL),           // Determinación
+    LEVEL_UP_MOVE( 80, MOVE_AEROBLAST),             // Impacto
+    LEVEL_UP_MOVE( 85, MOVE_COTTON_SPORE),          // Golpe concentrado
+    LEVEL_UP_MOVE( 90, MOVE_SPITE),                 // Defensa de aliados
+    LEVEL_UP_MOVE( 95, MOVE_POWDER_SNOW),           // Puño de justicia
+    LEVEL_UP_MOVE(100, MOVE_SWEET_KISS),            // Honesty Impact
+    LEVEL_UP_END
+};
+
+// ONE PIECE: HELMEPPO (op_tools/combate/tripulacion_tecnicas.py)
+static const struct LevelUpMove sOP_HelmeppoLevelUpLearnset[] = {
+    LEVEL_UP_MOVE(  1, MOVE_OCTAZOOKA),             // Empujón
+    LEVEL_UP_MOVE(  5, MOVE_SPIKES),                // Guardia
+    LEVEL_UP_MOVE( 10, MOVE_ZAP_CANNON),            // Esquiva
+    LEVEL_UP_MOVE( 15, MOVE_FORESIGHT),             // Golpe torpe
+    LEVEL_UP_MOVE( 20, MOVE_BONE_RUSH),             // Patada
+    LEVEL_UP_MOVE( 25, MOVE_LOCK_ON),               // Amenaza
+    LEVEL_UP_MOVE( 30, MOVE_OUTRAGE),               // Tajo
+    LEVEL_UP_MOVE( 35, MOVE_CHARM),                 // Corte rápido
+    LEVEL_UP_MOVE( 40, MOVE_ROLLOUT),               // Paso lateral
+    LEVEL_UP_MOVE( 45, MOVE_FALSE_SWIPE),           // Parada
+    LEVEL_UP_MOVE( 50, MOVE_SPARK),                 // Doble corte
+    LEVEL_UP_MOVE( 55, MOVE_FURY_CUTTER),           // Kukri giratorio
+    LEVEL_UP_MOVE( 60, MOVE_HEAL_BELL),             // Contraataque
+    LEVEL_UP_MOVE( 65, MOVE_SACRED_FIRE),           // Embestida
+    LEVEL_UP_MOVE( 70, MOVE_DYNAMIC_PUNCH),         // Corte cruzado
+    LEVEL_UP_MOVE( 75, MOVE_DRAGON_BREATH),         // Barrido doble
+    LEVEL_UP_MOVE( 80, MOVE_PURSUIT),               // Agilidad
+    LEVEL_UP_MOVE( 85, MOVE_RAPID_SPIN),            // Ráfaga de cortes
+    LEVEL_UP_MOVE( 90, MOVE_VITAL_THROW),           // Intercepción
+    LEVEL_UP_MOVE( 95, MOVE_MORNING_SUN),           // Defensa marina
+    LEVEL_UP_MOVE(100, MOVE_SYNTHESIS),             // Doble kukri final
+    LEVEL_UP_END
+};
+
+// ONE PIECE: MORGAN (op_tools/combate/tripulacion_tecnicas.py)
+static const struct LevelUpMove sOP_MorganLevelUpLearnset[] = {
+    LEVEL_UP_MOVE(  1, MOVE_MOONLIGHT),             // Tajo
+    LEVEL_UP_MOVE(  5, MOVE_CROSS_CHOP),            // Empujón
+    LEVEL_UP_MOVE( 10, MOVE_TWISTER),               // Guardia
+    LEVEL_UP_MOVE( 15, MOVE_RAIN_DANCE),            // Hachazo
+    LEVEL_UP_MOVE( 20, MOVE_SUNNY_DAY),             // Barrido
+    LEVEL_UP_MOVE( 25, MOVE_BEAT_UP),               // Golpe fuerte
+    LEVEL_UP_MOVE( 30, MOVE_UPROAR),                // Intimidación
+    LEVEL_UP_MOVE( 35, MOVE_STOCKPILE),             // Orden
+    LEVEL_UP_MOVE( 40, MOVE_SPIT_UP),               // Carga
+    LEVEL_UP_MOVE( 45, MOVE_SWALLOW),               // Hacha giratoria
+    LEVEL_UP_MOVE( 50, MOVE_HAIL),                  // Corte vertical
+    LEVEL_UP_MOVE( 55, MOVE_TORMENT),               // Contraataque
+    LEVEL_UP_MOVE( 60, MOVE_FLATTER),               // Pisotón
+    LEVEL_UP_MOVE( 65, MOVE_MEMENTO),               // Ruptura
+    LEVEL_UP_MOVE( 70, MOVE_SMELLING_SALTS),        // Doble tajo
+    LEVEL_UP_MOVE( 75, MOVE_FOLLOW_ME),             // Furia
+    LEVEL_UP_MOVE( 80, MOVE_CHARGE),                // Golpe brutal
+    LEVEL_UP_MOVE( 85, MOVE_HELPING_HAND),          // Corte de justicia
+    LEVEL_UP_MOVE( 90, MOVE_TRICK),                 // Gran hachazo
+    LEVEL_UP_MOVE( 95, MOVE_ROLE_PLAY),             // Ejecución
+    LEVEL_UP_MOVE(100, MOVE_RECYCLE),               // Hacha colosal
+    LEVEL_UP_END
+};
+
+// ONE PIECE: ALVIDA (op_tools/combate/tripulacion_tecnicas.py)
+static const struct LevelUpMove sOP_AlvidaLevelUpLearnset[] = {
+    LEVEL_UP_MOVE(  1, MOVE_KNOCK_OFF),             // Mazazo
+    LEVEL_UP_MOVE(  5, MOVE_SKILL_SWAP),            // Empujón
+    LEVEL_UP_MOVE( 10, MOVE_IMPRISON),              // Barrido
+    LEVEL_UP_MOVE( 15, MOVE_REFRESH),               // Golpe pesado
+    LEVEL_UP_MOVE( 20, MOVE_GRUDGE),                // Intimidación
+    LEVEL_UP_MOVE( 25, MOVE_CAMOUFLAGE),            // Guardia
+    LEVEL_UP_MOVE( 30, MOVE_TAIL_GLOW),             // Carga
+    LEVEL_UP_MOVE( 35, MOVE_LUSTER_PURGE),          // Impacto doble
+    LEVEL_UP_MOVE( 40, MOVE_MIST_BALL),             // Pisotón
+    LEVEL_UP_MOVE( 45, MOVE_FEATHER_DANCE),         // Martillazo
+    LEVEL_UP_MOVE( 50, MOVE_TEETER_DANCE),          // Deslizamiento
+    LEVEL_UP_MOVE( 55, MOVE_BLAZE_KICK),            // Esquiva resbaladiza
+    LEVEL_UP_MOVE( 60, MOVE_MUD_SPORT),             // Golpe de retorno
+    LEVEL_UP_MOVE( 65, MOVE_ICE_BALL),              // Patinaje
+    LEVEL_UP_MOVE( 70, MOVE_NEEDLE_ARM),            // Giro deslizante
+    LEVEL_UP_MOVE( 75, MOVE_SLACK_OFF),             // Contraataque
+    LEVEL_UP_MOVE( 80, MOVE_HYPER_VOICE),           // Maza veloz
+    LEVEL_UP_MOVE( 85, MOVE_CRUSH_CLAW),            // Avalancha
+    LEVEL_UP_MOVE( 90, MOVE_ASTONISH),              // Impacto rasante
+    LEVEL_UP_MOVE( 95, MOVE_FAKE_TEARS),            // Colisión
+    LEVEL_UP_MOVE(100, MOVE_AIR_CUTTER),            // Gran mazazo
+    LEVEL_UP_END
+};

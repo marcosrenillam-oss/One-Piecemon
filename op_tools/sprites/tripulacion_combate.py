@@ -112,8 +112,104 @@ PERSONAJES = {
     },
 }
 
+# ---------------- FASE 2: Isla de Alvida y Shells Town ----------------
+ZO, NA, KO, KR, HE, MG, AL = ("zoro_completo", "nami_completo", "koby_completo", "koby_helmeppo_reclutas",
+                              "helmeppo_completo", "morgan_completo", "alvida_completo")
+TR, MA, SO = "alvida_tripulacion", "marines_shells", "shells_habitantes_soro"
 
-def cortar(nombre, caja, filas_sombra=10):
+
+def _uno(simbolo, carpeta, fr, es, shiny="marron_a_gris", **kw):
+    d = {"simbolo": simbolo, "shiny": shiny, "esc_frente": 58, "esc_espalda": "auto",
+         "formas": {"base": dict(carpeta=carpeta, mapa=carpeta, frente=fr, espalda=es)}}
+    d.update(kw)
+    return d
+
+
+PERSONAJES.update({
+    "zoro": {
+        "simbolo": "Zoro", "shiny": "verde_a_azul", "esc_frente": 60, "alto_frente": 58, "esc_espalda": "auto",
+        "formas": {
+            "base": dict(carpeta="zoro", mapa="zoro", frente=(ZO, (15, 103, 252, 306)), espalda=(ZO, (255, 103, 492, 306))),
+            "asura": dict(carpeta="zoro_asura", mapa="zoro_asura", quitar_morado=True,
+                          frente=(ZO, (503, 103, 757, 306)), espalda=(ZO, (758, 103, 1002, 306))),
+            "infierno": dict(carpeta="zoro_infierno", mapa="zoro_infierno",
+                             frente=(ZO, (1010, 98, 1272, 306)), espalda=(ZO, (1276, 98, 1527, 306))),
+        },
+    },
+    "nami": {
+        "simbolo": "Nami", "shiny": "marron_a_gris", "esc_frente": 58, "esc_espalda": "auto", "huecos": True,
+        "formas": {
+            "base": dict(carpeta="nami", mapa="nami", frente=(NA, (522, 153, 708, 328)), espalda=(NA, (710, 153, 902, 328))),
+            "posterior": dict(carpeta="nami_posterior", mapa="nami_posterior",
+                              frente=(NA, (518, 373, 708, 568)), espalda=(NA, (710, 373, 902, 568))),
+        },
+    },
+    "koby": {
+        "simbolo": "Koby", "shiny": "marron_a_gris", "esc_frente": 56, "esc_espalda": "auto",
+        "formas": {
+            "base": dict(carpeta="koby", mapa="koby", frente=(KO, (28, 98, 238, 318)), espalda=(KO, (245, 98, 440, 318))),
+            "recluta": dict(carpeta="koby_recluta", mapa="koby_recluta", esc_propia=True,
+                            frente=(KR, (252, 228, 548, 840)), espalda=(KR, (556, 228, 870, 840))),
+            "capitan": dict(carpeta="koby_capitan", mapa="koby_capitan", esc_propia=True,
+                            frente=(KO, (476, 98, 738, 318)), espalda=(KO, (740, 98, 985, 318))),
+        },
+    },
+    "helmeppo": {
+        "simbolo": "Helmeppo", "shiny": "marron_a_gris", "esc_frente": 56, "esc_espalda": "auto",
+        "formas": {
+            "base": dict(carpeta="helmeppo", mapa="helmeppo", frente=(HE, (50, 98, 250, 330)), espalda=(HE, (255, 98, 478, 330))),
+            "recluta": dict(carpeta="helmeppo_recluta", mapa="helmeppo_recluta", esc_propia=True,
+                            frente=(KR, (1146, 228, 1440, 840)), espalda=(KR, (1456, 228, 1750, 840))),
+            "oficial": dict(carpeta="helmeppo_oficial", mapa="helmeppo_oficial", esc_propia=True,
+                            frente=(HE, (742, 98, 1020, 326)), espalda=(HE, (1040, 98, 1318, 326))),
+        },
+    },
+    "morgan": _uno("Morgan", "morgan", (MG, (252, 103, 645, 448)), (MG, (668, 103, 1035, 448)), esc_frente=62, alto_frente=60),
+    "alvida": {
+        "simbolo": "Alvida", "shiny": "marron_a_gris", "esc_frente": 58, "esc_espalda": "auto",
+        "formas": {
+            "base": dict(carpeta="alvida", mapa="alvida", frente=(AL, (3, 80, 268, 400)), espalda=(AL, (270, 80, 515, 400))),
+            "sube": dict(carpeta="alvida_sube", mapa="alvida_sube", esc_propia=True, alto_frente=61,
+                         frente=(AL, (3, 458, 268, 838)), espalda=(AL, (270, 458, 515, 838))),
+        },
+    },
+    "soro": _uno("Soro", "soro", (SO, (1135, 128, 1420, 300)), (SO, (1135, 305, 1420, 505)), esc_frente=62,
+                 espejo_frente=True),
+    # tripulación de Alvida
+    "heppoko": _uno("Heppoko", "heppoko", (TR, (143, 188, 254, 383)), (TR, (252, 188, 344, 383))),
+    "peppoko": _uno("Peppoko", "peppoko", (TR, (366, 188, 454, 383)), (TR, (454, 188, 543, 383))),
+    "poppoko": _uno("Poppoko", "poppoko", (TR, (543, 188, 661, 383)), (TR, (659, 188, 760, 383))),
+    "pirata_a": _uno("PirataA", "pirata_a", (TR, (768, 188, 864, 383)), (TR, (866, 188, 952, 383))),
+    "pirata_b": _uno("PirataB", "pirata_b", (TR, (953, 188, 1067, 383)), (TR, (1064, 188, 1147, 383))),
+    "pirata_c": _uno("PirataC", "pirata_c", (TR, (1163, 188, 1252, 383)), (TR, (1253, 188, 1338, 383))),
+    "pirata_d": _uno("PirataD", "pirata_d", (TR, (1346, 188, 1443, 383)), (TR, (1443, 188, 1536, 383))),
+    # marines de Shells Town
+    "ripper": _uno("Ripper", "ripper", (MA, (3, 800, 142, 1002)), (MA, (140, 800, 258, 1002))),
+    "rokkaku": _uno("Rokkaku", "rokkaku", (MA, (268, 800, 382, 1002)), (MA, (380, 800, 488, 1002))),
+    "ukkari": _uno("Ukkari", "ukkari", (MA, (493, 800, 612, 1002)), (MA, (608, 800, 712, 1002))),
+    "marine_a": _uno("MarineA", "marine_a", (MA, (718, 800, 818, 1002)), (MA, (813, 800, 908, 1002))),
+    "marine_b": _uno("MarineB", "marine_b", (MA, (918, 800, 1028, 1002)), (MA, (1023, 800, 1117, 1002))),
+    "marine_c": _uno("MarineC", "marine_c", (MA, (1123, 800, 1232, 1002)), (MA, (1228, 800, 1328, 1002))),
+    "marine_d": _uno("MarineD", "marine_d", (MA, (1333, 800, 1437, 1002)), (MA, (1433, 800, 1533, 1002))),
+})
+FASE2 = ["zoro", "nami", "koby", "helmeppo", "morgan", "alvida", "soro", "heppoko", "peppoko", "poppoko",
+         "pirata_a", "pirata_b", "pirata_c", "pirata_d", "ripper", "rokkaku", "ukkari",
+         "marine_a", "marine_b", "marine_c", "marine_d"]
+
+
+def huecos_crema(img, fondo=(253, 246, 238), tol=9, minimo=25):
+    """Quita los trozos de fondo crema que quedan encerrados (entre las piernas, bajo un brazo)."""
+    a = np.array(img).copy()
+    rgb = a[..., :3].astype(int)
+    crema = (np.abs(rgb - np.array(fondo)).max(axis=2) <= tol) & (a[..., 3] > 0)
+    etq, tam = L._componentes(crema)
+    for i in range(1, len(tam)):
+        if tam[i] >= minimo:
+            a[etq == i, 3] = 0
+    return Image.fromarray(a, "RGBA")
+
+
+def cortar(nombre, caja, filas_sombra=10, quitar_morado=False):
     """Recorta la figura de la lámina sin el fondo ni la sombra gris de los pies."""
     A = np.array(Image.open(os.path.join(REF, nombre + ".webp")).convert("RGB")).astype(int)
     x0, y0, x1, y1 = caja
@@ -123,12 +219,20 @@ def cortar(nombre, caja, filas_sombra=10):
     sombra[: max(0, (y1 - y0) - filas_sombra)] = False
     B = A.copy()
     B[y0:y1, x0:x1][sombra] = (250, 246, 236)
+    r_, g_, b_ = a[..., 0], a[..., 1], a[..., 2]
+    marco = (g_ > r_ + 40) & (b_ > r_ + 25) & (np.abs(g_ - b_) < 45) & (a.max(axis=2) < 150)
+    B[y0:y1, x0:x1][marco] = (250, 246, 236)    # las rayas verde azulado de los marcos de la lámina
+    if quitar_morado:                    # el fantasma lila de Asura detrás de las cabezas
+        r, g, b = a[..., 0], a[..., 1], a[..., 2]
+        lila = (b > r + 12) & (b > g + 30) & (r > g + 5)
+        B[y0:y1, x0:x1][lila] = (250, 246, 236)
     pieza = np.array(SC.corta(B, caja))
     # fuera las rayas de los marcos y etiquetas de la lámina (trozos planos y anchos)
     etq, tam = L._componentes(pieza[..., 3] > 0)
     for i in range(1, len(tam)):
         ys, xs = np.nonzero(etq == i)
-        if ys.max() - ys.min() <= 3 and xs.max() - xs.min() >= 12:
+        if (ys.max() - ys.min() <= 3 and xs.max() - xs.min() >= 12) or \
+                (xs.max() - xs.min() <= 3 and ys.max() - ys.min() >= 12):
             pieza[etq == i, 3] = 0
     ys, xs = np.nonzero(pieza[..., 3])
     return Image.fromarray(pieza[ys.min():ys.max() + 1, xs.min():xs.max() + 1], "RGBA")
@@ -159,12 +263,22 @@ DIBUJO = {"lucky": (lucky_frente, lucky_espalda), "benn": (benn_frente, benn_esp
 
 def de_lamina(clave):
     """Frente y espalda de cada forma con su caja de la lámina."""
-    formas = PERSONAJES[clave]["formas"]
-    return (lambda f: cortar(*formas[f]["frente"], filas_sombra=45),
-            lambda f: cortar(*formas[f]["espalda"], filas_sombra=45))
+    P_ = PERSONAJES[clave]
+    formas = P_["formas"]
+
+    def fr(f):
+        im = cortar(*formas[f]["frente"], filas_sombra=45, quitar_morado=formas[f].get("quitar_morado", False))
+        if P_.get("huecos"):
+            im = huecos_crema(im)
+        return im.transpose(Image.FLIP_LEFT_RIGHT) if P_.get("espejo_frente") else im
+
+    def es(f):
+        im = cortar(*formas[f]["espalda"], filas_sombra=45, quitar_morado=formas[f].get("quitar_morado", False))
+        return huecos_crema(im) if P_.get("huecos") else im
+    return fr, es
 
 
-for _c in ("yasopp", "bonk", "monster", "higuma"):
+for _c in ["yasopp", "bonk", "monster", "higuma"] + FASE2:
     DIBUJO[_c] = de_lamina(_c)
 
 
@@ -187,20 +301,27 @@ def hacer(clave, preview=None):
     especie = os.path.join(RAIZ, "src/data/pokemon/species_info/gen_1_families.h")
     t = open(especie).read()
     fn_fr, fn_es = DIBUJO[clave]
-    esc_fr = min(min(P["esc_frente"] / f.size[0], P.get("alto_frente", 56) / f.size[1]) for f in map(fn_fr, P["formas"]))
+    def _esc(img, alto=None):
+        return min(P["esc_frente"] / img.size[0], (alto or P.get("alto_frente", 56)) / img.size[1])
+    comunes = [f for f in P["formas"] if not P["formas"][f].get("esc_propia")]
+    esc_fr = min(_esc(fn_fr(f)) for f in comunes)
     filas = []
     for forma, cfg in P["formas"].items():
         dest = os.path.join(RAIZ, "graphics/pokemon/onepiece", cfg["carpeta"])
         os.makedirs(dest, exist_ok=True)
         # frente: misma escala en todas las formas; el aura se pinta ya reducida, dentro del recuadro
-        pf = L.escalar(fn_fr(forma), esc_fr)
+        im_fr = fn_fr(forma)
+        pf = L.escalar(im_fr, _esc(im_fr, cfg.get("alto_frente")) if cfg.get("esc_propia") else esc_fr)
         fr = R.contorno(L.colocar(pf, 64, 64, abajo=1))
         if "aura" in cfg:
             fr = R.aura(fr, *cfg["aura"], nivel=cfg["nivel"], semilla=3)
         fr2 = L.colocar(fr, 64, 64, abajo=0)
         # espalda: más cerca (como las de Esmeralda), cortada solo por abajo
         pe = fn_es(forma)
-        p = R.contorno(L.escalar(pe, P["esc_espalda"]))
+        ee = cfg.get("esc_espalda", P["esc_espalda"])
+        if ee == "auto":                       # unos 86 px de alto: grande y cortada por abajo
+            ee = min(86 / pe.size[1], 124 / pe.size[0])
+        p = R.contorno(L.escalar(pe, ee))
         es = Image.new("RGBA", (128, 64), (0, 0, 0, 0))
         es.paste(p, (64 - p.size[0] // 2, max(1, 64 - int(p.size[1] * 0.8))), p)
         if "aura" in cfg:

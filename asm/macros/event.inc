@@ -3143,3 +3143,34 @@
 	.2byte \partnerId
 	waitstate
 	.endm
+
+	@ ONE PIECE: combate de la historia contra un personaje (combate "salvaje", solo da experiencia).
+	@ No se puede huir y, si la tripulación cae, se recupera y el combate se repite.
+	.macro op_combate species:req, level:req
+	setflag FLAG_OP_COMBATE_HISTORIA
+.Lop_combate_\@:
+	setwildbattle \species, \level
+	dowildbattle
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, .Lop_combate_fin_\@
+	msgbox OP_Text_OtraVez, MSGBOX_DEFAULT
+	closemessage
+	goto .Lop_combate_\@
+.Lop_combate_fin_\@:
+	clearflag FLAG_OP_COMBATE_HISTORIA
+	.endm
+
+	@ ONE PIECE: personaje que reta al hablarle, una sola vez (la bandera guarda que ya perdió)
+	.macro op_rival flag:req, species:req, level:req, texto:req, texto_fin:req
+	lock
+	faceplayer
+	goto_if_set \flag, .Lop_rival_fin_\@
+	msgbox \texto, MSGBOX_DEFAULT
+	closemessage
+	op_combate \species, \level
+	setflag \flag
+.Lop_rival_fin_\@:
+	msgbox \texto_fin, MSGBOX_DEFAULT
+	release
+	end
+	.endm
