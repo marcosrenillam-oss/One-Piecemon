@@ -355,6 +355,35 @@ Alvida, los marines de Shells Town y los vecinos):
   Town).
 - Pendiente: el bote de Coby como barco nuevo.
 
+## Fase 3: Orange Town (mapas) ✅
+
+Los mapas de la Fase 3, todavía sin personajes nuevos. Lo que falta por dibujar (Buggy, Mohji y
+Richie, Cabaji, el alcalde Boodle, Chouchou, los piratas de Buggy y los objetos) está en
+[`SPRITES_FASE3.md`](SPRITES_FASE3.md).
+
+- **Paso al este**: en el borde derecho del Mar de Alvida, una corriente muy fuerte devuelve la
+  balsa hasta terminar la Fase 2. Después, LUFFY y ZORO ponen rumbo al este (`VAR_OP_FASE3`).
+- **Mar de Orange** (64x36): la corriente del Mar de Alvida sigue hacia el este, otra sube hacia
+  el puerto de Orange Town y otra baja hacia el sur (las islas que vendrán), con más rocas y
+  remolinos. Enemigos del mar 3 niveles más fuertes que en el Mar de Alvida.
+- **Orange Town** (44x44): pueblo de tejados naranjas (casas de Malvalona repintadas), vacío. Arriba,
+  la plaza y el BAR que Buggy ha tomado (el Casino de Malvalona en naranja con la bandera de la
+  calavera de nariz roja y banderines por la plaza). En medio, la casa del alcalde, la tienda PET
+  FOOD de Chouchou y las casas. A la izquierda, la calle arrasada por la Bala Buggy (montones de
+  tablones, tejas y piedras). Abajo, el puerto con su muelle y veleros.
+- **Llegada**: al pisar el puerto, el pueblo está en silencio y ZORO huele a pólvora.
+- **Interiores**: el bar de Buggy (la casa de playa de la Ruta 109 con la bandera, carteles de SE
+  BUSCA a BUGGY y barriles), la tienda de Chouchou (herboristería de Lavacalda), la casa del
+  alcalde y dos casas.
+- Herramientas: `op_tools/maps/build_mar_orange.py`, `build_orange.py`,
+  `build_orange_interiores.py`, `arte_orange.py` (repintar en naranja, bandera de Buggy,
+  escombros) y `fase3_maps.py`. El grabador acepta `peek` y `record.sh` puede empezar desde una
+  partida guardada (`OPSAV=`) y guardarla al acabar (`OPSAVOUT=`).
+- Láminas: [`sprites/fase3_mapas.png`](sprites/fase3_mapas.png) y
+  [`sprites/fase3_juego.png`](sprites/fase3_juego.png); vídeo solo de lo nuevo:
+  [`videos/fase3_orange_mapas.mp4`](videos/fase3_orange_mapas.mp4).
+- Pendiente: personajes e historia de Orange Town en cuanto lleguen los dibujos.
+
 ## Fases siguientes (East Blue)
 
 3. Orange Town: Buggy, se une Nami

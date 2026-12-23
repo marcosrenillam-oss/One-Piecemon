@@ -29,7 +29,12 @@ m = h("MAP_MAR_ALVIDA", "MarAlvida", "LAYOUT_MAR_ALVIDA", "MUS_SAILING", "MAP_TY
       "WEATHER_SUNNY", True, "MAPSEC_MAR_DEL_ESTE")
 m["connections"] = [{"map": "MAP_MAR_ESTE", "offset": 0, "direction": "left"},
                     {"map": "MAP_SHELLS_TOWN", "offset": 18, "direction": "up"},
-                    {"map": "MAP_ISLA_ALVIDA", "offset": 2, "direction": "down"}]
+                    {"map": "MAP_ISLA_ALVIDA", "offset": 2, "direction": "down"},
+                    {"map": "MAP_MAR_ORANGE", "offset": 0, "direction": "right"}]   # Fase 3
+# Fase 3: el paso al Mar de Orange (columna 62). Hasta acabar en Shells Town la corriente
+# devuelve la balsa; después avisa una vez de que se va rumbo a Orange Town.
+m["coord_events"] = [{"type": "trigger", "x": 62, "y": y, "elevation": 0, "var": "VAR_OP_FASE3", "var_value": "0",
+                      "script": "MarAlvida_EventScript_PasoOrange"} for y in range(36)]
 MAPS["MarAlvida"] = m
 
 def orilla(layout, prim, sec, anillos=2):

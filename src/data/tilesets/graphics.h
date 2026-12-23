@@ -44,6 +44,78 @@ const u16 gTilesetPalettes_SecretBaseRedCave[][16] =
 
 #if !IS_FRLG
 
+// ONE PIECE tileset OrangeBar
+const u32 gTilesetTiles_OrangeBar[] = INCGFX_U32("data/tilesets/secondary/orange_bar/tiles.png", ".4bpp.fastSmol", "-num_tiles 87 -Wnum_tiles");
+
+const u16 gTilesetPalettes_OrangeBar[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/orange_bar/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/orange_bar/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/orange_bar/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/orange_bar/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/orange_bar/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/orange_bar/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/orange_bar/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/orange_bar/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/orange_bar/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/orange_bar/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/orange_bar/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/orange_bar/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/orange_bar/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/orange_bar/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/orange_bar/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/orange_bar/palettes/15.pal", ".gbapal"),
+};
+// ONE PIECE tileset OrangeBar END
+
+// ONE PIECE tileset OrangeTown
+const u32 gTilesetTiles_OrangeTown[] = INCGFX_U32("data/tilesets/secondary/orange_town/tiles.png", ".4bpp.fastSmol", "-num_tiles 303 -Wnum_tiles");
+
+const u16 gTilesetPalettes_OrangeTown[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/orange_town/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/orange_town/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/orange_town/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/orange_town/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/orange_town/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/orange_town/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/orange_town/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/orange_town/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/orange_town/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/orange_town/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/orange_town/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/orange_town/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/orange_town/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/orange_town/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/orange_town/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/orange_town/palettes/15.pal", ".gbapal"),
+};
+// ONE PIECE tileset OrangeTown END
+
+// ONE PIECE tileset MarOrange
+const u32 gTilesetTiles_MarOrange[] = INCGFX_U32("data/tilesets/secondary/mar_orange/tiles.png", ".4bpp.fastSmol", "-num_tiles 7 -Wnum_tiles");
+
+const u16 gTilesetPalettes_MarOrange[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/mar_orange/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_orange/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_orange/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_orange/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_orange/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_orange/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_orange/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_orange/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_orange/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_orange/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_orange/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_orange/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_orange/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_orange/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_orange/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_orange/palettes/15.pal", ".gbapal"),
+};
+// ONE PIECE tileset MarOrange END
+
 // ONE PIECE tileset ShellsRestaurante
 const u32 gTilesetTiles_ShellsRestaurante[] = INCGFX_U32("data/tilesets/secondary/shells_restaurante/tiles.png", ".4bpp.fastSmol", "-num_tiles 96 -Wnum_tiles");
 

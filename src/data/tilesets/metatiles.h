@@ -6,6 +6,18 @@ const u16 gMetatileAttributes_SecretBaseSecondary[] = INCBIN_U16("data/tilesets/
 
 #if !IS_FRLG
 
+// ONE PIECE tileset OrangeBar
+const u16 gMetatiles_OrangeBar[] = INCBIN_U16("data/tilesets/secondary/orange_bar/metatiles.bin");
+const u16 gMetatileAttributes_OrangeBar[] = INCBIN_U16("data/tilesets/secondary/orange_bar/metatile_attributes.bin");
+
+// ONE PIECE tileset OrangeTown
+const u16 gMetatiles_OrangeTown[] = INCBIN_U16("data/tilesets/secondary/orange_town/metatiles.bin");
+const u16 gMetatileAttributes_OrangeTown[] = INCBIN_U16("data/tilesets/secondary/orange_town/metatile_attributes.bin");
+
+// ONE PIECE tileset MarOrange
+const u16 gMetatiles_MarOrange[] = INCBIN_U16("data/tilesets/secondary/mar_orange/metatiles.bin");
+const u16 gMetatileAttributes_MarOrange[] = INCBIN_U16("data/tilesets/secondary/mar_orange/metatile_attributes.bin");
+
 // ONE PIECE tileset ShellsRestaurante
 const u16 gMetatiles_ShellsRestaurante[] = INCBIN_U16("data/tilesets/secondary/shells_restaurante/metatiles.bin");
 const u16 gMetatileAttributes_ShellsRestaurante[] = INCBIN_U16("data/tilesets/secondary/shells_restaurante/metatile_attributes.bin");

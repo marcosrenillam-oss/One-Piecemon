@@ -9444,6 +9444,39 @@
       "border_filepath": "data/layouts/ShellsTown_Restaurante/border.bin",
       "blockdata_filepath": "data/layouts/ShellsTown_Restaurante/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MAR_ORANGE",
+      "name": "MarOrange_Layout",
+      "width": 64,
+      "height": 36,
+      "primary_tileset": "gTileset_GeneralFoosha",
+      "secondary_tileset": "gTileset_MarOrange",
+      "border_filepath": "data/layouts/MarOrange/border.bin",
+      "blockdata_filepath": "data/layouts/MarOrange/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ORANGE_TOWN",
+      "name": "OrangeTown_Layout",
+      "width": 44,
+      "height": 44,
+      "primary_tileset": "gTileset_GeneralFoosha",
+      "secondary_tileset": "gTileset_OrangeTown",
+      "border_filepath": "data/layouts/OrangeTown/border.bin",
+      "blockdata_filepath": "data/layouts/OrangeTown/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ORANGE_TOWN_BAR",
+      "name": "OrangeTown_Bar_Layout",
+      "width": 15,
+      "height": 10,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_OrangeBar",
+      "border_filepath": "data/layouts/OrangeTown_Bar/border.bin",
+      "blockdata_filepath": "data/layouts/OrangeTown_Bar/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

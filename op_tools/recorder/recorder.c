@@ -8,6 +8,7 @@
 //   mash KEY TIMES    press KEY TIMES times (6 on / 10 off)
 //   shot NAME         save current frame as SHOT_DIR/NAME.ppm
 //   fast N            run N frames without recording (skip boring parts)
+//   peek ADDR N       print N bytes of memory at hex ADDR
 // KEY: A B SELECT START RIGHT LEFT UP DOWN R L (combine with '+', e.g. B+UP)
 #include <mgba/core/core.h>
 #include <mgba/core/blip_buf.h>
@@ -146,6 +147,12 @@ int main(int argc, char** argv) {
 			else fprintf(stderr, "loadstate %s failed\n", arg1);
 			if (f) fclose(f);
 			free(st);
+		}
+		else if (!strcmp(cmd, "peek")) {   /* peek DIRECCION N: N bytes de memoria (hex) */
+			uint32_t a = strtoul(arg1, NULL, 16);
+			fprintf(stderr, "peek %08x:", a);
+			for (int i = 0; i < (n > 0 ? n : 16); ++i) fprintf(stderr, " %02x", core->busRead8(core, a + i));
+			fprintf(stderr, "\n");
 		}
 		else fprintf(stderr, "unknown command %s\n", cmd);
 	}

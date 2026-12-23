@@ -396,5 +396,8 @@
 // Fase 2: 0 llegar a la isla | 1 escena de la isla | 2 rumbo a Shells | 3 llegada hecha, falta el patio
 // 4 falta el restaurante | 5 falta la base | 6 falta el despacho | 7 Morgan | 8 despedida | 9 fin
 #define VAR_OP_FASE2                   VAR_UNUSED_0x4083
+// Fase 3 (Orange Town): 0 aún no se ha cruzado al Mar de Orange | 1 rumbo a Orange Town
+// 2 llegada al pueblo vacío (la historia llegará con los personajes)
+#define VAR_OP_FASE3                   VAR_UNUSED_0x4091
 
 #endif // GUARD_CONSTANTS_VARS_H

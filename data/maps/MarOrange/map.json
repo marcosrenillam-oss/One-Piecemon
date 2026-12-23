@@ -1,0 +1,32 @@
+{
+  "id": "MAP_MAR_ORANGE",
+  "name": "MarOrange",
+  "layout": "LAYOUT_MAR_ORANGE",
+  "music": "MUS_SAILING",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_MAR_DEL_ESTE",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_OCEAN_ROUTE",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_MAR_ALVIDA",
+      "offset": 0,
+      "direction": "left"
+    },
+    {
+      "map": "MAP_ORANGE_TOWN",
+      "offset": 10,
+      "direction": "up"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": []
+}
