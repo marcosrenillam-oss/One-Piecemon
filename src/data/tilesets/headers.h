@@ -30,6 +30,30 @@ const struct Tileset *const gTilesetPointer_SecretBaseRedCave = &gTileset_Secret
 
 #if !IS_FRLG
 
+// ONE PIECE tileset IslaKonomi
+const struct Tileset gTileset_IslaKonomi =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_IslaKonomi,
+    .palettes = gTilesetPalettes_IslaKonomi,
+    .metatiles = gMetatiles_IslaKonomi,
+    .metatileAttributes = gMetatileAttributes_IslaKonomi,
+    .callback = NULL,
+};
+
+// ONE PIECE tileset MarArlong
+const struct Tileset gTileset_MarArlong =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MarArlong,
+    .palettes = gTilesetPalettes_MarArlong,
+    .metatiles = gMetatiles_MarArlong,
+    .metatileAttributes = gMetatileAttributes_MarArlong,
+    .callback = NULL,
+};
+
 // ONE PIECE tileset MarBaratie
 const struct Tileset gTileset_MarBaratie =
 {

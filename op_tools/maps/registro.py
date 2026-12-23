@@ -40,7 +40,7 @@ def registrar(MAPS, LAYOUTS, SECCIONES, encuentros=()):
             open(sc, "w").write("%s_MapScripts::\n\t.byte 0\n" % name)
     p = os.path.join(R, "data/maps/map_groups.json")
     g = json.load(open(p))
-    g[GROUP] = [n for n in g[GROUP] if n not in MAPS] + list(MAPS)
+    g[GROUP] = g[GROUP] + [n for n in MAPS if n not in g[GROUP]]   # sin mover los que ya están (partidas guardadas)
     guardar_json(p, g, True)
     p = os.path.join(R, "data/layouts/layouts.json")
     lj = json.load(open(p))

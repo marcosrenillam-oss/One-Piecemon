@@ -1686,6 +1686,22 @@
       "y": 13,
       "width": 1,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_COCOYASHI",
+      "name": "COCOYASHI",
+      "x": 12,
+      "y": 13,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_ARLONG_PARK",
+      "name": "ARLONG PARK",
+      "x": 13,
+      "y": 13,
+      "width": 1,
+      "height": 1
     }
   ]
 }

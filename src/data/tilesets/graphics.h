@@ -44,6 +44,54 @@ const u16 gTilesetPalettes_SecretBaseRedCave[][16] =
 
 #if !IS_FRLG
 
+// ONE PIECE tileset IslaKonomi
+const u32 gTilesetTiles_IslaKonomi[] = INCGFX_U32("data/tilesets/secondary/isla_konomi/tiles.png", ".4bpp.fastSmol", "-num_tiles 115 -Wnum_tiles");
+
+const u16 gTilesetPalettes_IslaKonomi[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/isla_konomi/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/isla_konomi/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/isla_konomi/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/isla_konomi/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/isla_konomi/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/isla_konomi/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/isla_konomi/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/isla_konomi/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/isla_konomi/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/isla_konomi/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/isla_konomi/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/isla_konomi/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/isla_konomi/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/isla_konomi/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/isla_konomi/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/isla_konomi/palettes/15.pal", ".gbapal"),
+};
+// ONE PIECE tileset IslaKonomi END
+
+// ONE PIECE tileset MarArlong
+const u32 gTilesetTiles_MarArlong[] = INCGFX_U32("data/tilesets/secondary/mar_arlong/tiles.png", ".4bpp.fastSmol", "-num_tiles 7 -Wnum_tiles");
+
+const u16 gTilesetPalettes_MarArlong[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/mar_arlong/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_arlong/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_arlong/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_arlong/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_arlong/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_arlong/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_arlong/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_arlong/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_arlong/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_arlong/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_arlong/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_arlong/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_arlong/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_arlong/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_arlong/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_arlong/palettes/15.pal", ".gbapal"),
+};
+// ONE PIECE tileset MarArlong END
+
 // ONE PIECE tileset MarBaratie
 const u32 gTilesetTiles_MarBaratie[] = INCGFX_U32("data/tilesets/secondary/mar_baratie/tiles.png", ".4bpp.fastSmol", "-num_tiles 229 -Wnum_tiles");
 

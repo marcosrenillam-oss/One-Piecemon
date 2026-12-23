@@ -9510,6 +9510,28 @@
       "border_filepath": "data/layouts/MarBaratie/border.bin",
       "blockdata_filepath": "data/layouts/MarBaratie/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MAR_ARLONG",
+      "name": "MarArlong_Layout",
+      "width": 64,
+      "height": 36,
+      "primary_tileset": "gTileset_GeneralFoosha",
+      "secondary_tileset": "gTileset_MarArlong",
+      "border_filepath": "data/layouts/MarArlong/border.bin",
+      "blockdata_filepath": "data/layouts/MarArlong/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ISLA_KONOMI",
+      "name": "IslaKonomi_Layout",
+      "width": 64,
+      "height": 56,
+      "primary_tileset": "gTileset_GeneralFoosha",
+      "secondary_tileset": "gTileset_IslaKonomi",
+      "border_filepath": "data/layouts/IslaKonomi/border.bin",
+      "blockdata_filepath": "data/layouts/IslaKonomi/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
