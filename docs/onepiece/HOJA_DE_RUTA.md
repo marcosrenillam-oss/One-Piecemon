@@ -407,7 +407,59 @@ East Blue hecho mapa a mapa, de momento sin personajes nuevos (llegarán con sus
 - Vídeo: `docs/onepiece/videos/fase4_syrup_mapas.mp4`.
 - Láminas: `docs/onepiece/sprites/fase4_mapas.png`, `fase4_juego.png`.
 
+## Fases 5, 6 y 7: Baratie, Arlong Park, Loguetown y la entrada a la Grand Line (mapas) ✅
+
+Todo el East Blue está hecho en mapas, de Foosha a la Red Line. Los personajes nuevos llegarán con sus láminas.
+
+**Fase 5: Baratie**
+- **Mar del Baratie** (64x40): al este del Mar de Syrup. En el centro está el restaurante flotante con forma de pez:
+  - cabeza y cola de pez, aletas, cubierta de madera y casco;
+  - el edificio del restaurante con el cartel BARATIE;
+  - una pasarela para atracar y una escotilla a la bodega.
+- El paso desde Syrup se abre al llegar a Villa Syrup (`VAR_OP_FASE5`).
+- Interiores: el **restaurante** (barra y cocina, sala de concursos de Calagua) y la **bodega** (bodega del S.S. Marea).
+
+**Fase 6: Isla Konomi y Arlong Park**
+- **Mar de Arlong**: con corrientes que llevan a la isla.
+- **Isla Konomi** (64x56), con **Villa Cocoyashi**:
+  - casas de GENZO, NAKO y NAMI, más otras casas;
+  - el **mandarinar de Bellmere** y su tumba mirando al mar;
+  - el muelle.
+- **Arlong Park**: murallas, banderas del sol de Arlong, palacio de tejados verdeazules y la piscina abierta al mar.
+- Interiores:
+  - casas de Cocoyashi;
+  - el salón de Arlong Park;
+  - el cuarto de los mapas de Nami.
+- El paso se abre al llegar al Baratie (`VAR_OP_FASE6`).
+
+**Fase 7: Loguetown y la Red Line**
+- **Mar de Loguetown**: el paso desde el Mar de Arlong se abre tras llegar a Konomi (`VAR_OP_FASE7`).
+- **Loguetown** (56x48), la ciudad del principio y del fin:
+  - la plaza empedrada con el **patíbulo de Gold Roger**;
+  - la **base de la Marina** con la gaviota;
+  - la **armería**, la tienda de **ropa** y la **taberna**;
+  - casas de ladrillo, el malecón y el muelle.
+- Interiores: Marina, armería, ropa, taberna y tres casas.
+- **Mar de la Red Line**: con tormenta.
+  - El faro de rayas que señala la entrada.
+  - El **juramento del barril**: Rey de los Piratas, mejor espadachín, All Blue, mapa del mundo y valiente guerrero del mar.
+  - La **RED LINE** de roca roja con el canal de la **REVERSE MOUNTAIN**: allí sale «FIN DEL EAST BLUE (continuará)».
+- Estados de `VAR_OP_FASE7`:
+  - 1: rumbo a Loguetown;
+  - 2: en Loguetown;
+  - 3: rumbo a la Grand Line;
+  - 4: barril;
+  - 5: fin visto.
+
+**Comunes**
+- Scripts: `op_tools/maps/build_*.py`, `arte_baratie.py`, `arte_konomi.py`, `arte_loguetown.py`, `fase5_maps.py`, `fase6_maps.py`, `fase7_maps.py`.
+- El registro ya no cambia el orden de los mapas del grupo, así que las partidas guardadas siguen valiendo.
+- Vídeo: `docs/onepiece/videos/fase5a7_east_blue.mp4`.
+- Láminas: `docs/onepiece/sprites/fase5a7_mapas.png`, `fase5a7_juego.png`.
+
 ## Fases siguientes (East Blue)
+
+Mapas de todo el East Blue: hechos. Falta poner en cada isla sus personajes e historia:
 
 3. Orange Town: Buggy, se une Nami
 4. Villa Syrup: Kuro, se une Usopp, se consigue el Going Merry

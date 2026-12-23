@@ -1702,6 +1702,22 @@
       "y": 13,
       "width": 1,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_LOGUETOWN",
+      "name": "LOGUETOWN",
+      "x": 15,
+      "y": 12,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_RED_LINE",
+      "name": "RED LINE",
+      "x": 17,
+      "y": 11,
+      "width": 1,
+      "height": 1
     }
   ]
 }

@@ -1,0 +1,603 @@
+{
+  "id": "MAP_LOGUETOWN",
+  "name": "Loguetown",
+  "layout": "LAYOUT_LOGUETOWN",
+  "music": "MUS_SLATEPORT",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_LOGUETOWN",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY_CLOUDS",
+  "map_type": "MAP_TYPE_CITY",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_MAR_LOGUETOWN",
+      "offset": -4,
+      "direction": "down"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 8,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_LOGUETOWN_MARINA",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 17,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_LOGUETOWN_ARMERIA",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 33,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_LOGUETOWN_ROPA",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 45,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_LOGUETOWN_BAR",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 49,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_LOGUETOWN_CASA1",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 5,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_LOGUETOWN_CASA2",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 5,
+      "y": 27,
+      "elevation": 0,
+      "dest_map": "MAP_LOGUETOWN_CASA3",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 2,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 3,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 13,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 14,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 15,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 16,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 17,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 18,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 19,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 20,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 21,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 22,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 23,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 24,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 25,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 26,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 27,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 28,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 29,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 30,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 31,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 32,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 33,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 34,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 35,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 36,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 37,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 38,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 39,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 40,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 41,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 42,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 43,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 44,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 45,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 46,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 47,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 48,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 49,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 50,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 51,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 52,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    },
+    {
+      "type": "trigger",
+      "x": 53,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "1",
+      "script": "Loguetown_EventScript_Llegada"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 28,
+      "y": 21,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Loguetown_EventScript_Patibulo"
+    },
+    {
+      "type": "sign",
+      "x": 30,
+      "y": 32,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Loguetown_EventScript_Cartel"
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 15,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Loguetown_EventScript_CasaCerrada"
+    },
+    {
+      "type": "sign",
+      "x": 43,
+      "y": 15,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Loguetown_EventScript_CasaCerrada"
+    },
+    {
+      "type": "sign",
+      "x": 49,
+      "y": 15,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Loguetown_EventScript_CasaCerrada"
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 27,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Loguetown_EventScript_CasaCerrada"
+    },
+    {
+      "type": "sign",
+      "x": 47,
+      "y": 27,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Loguetown_EventScript_CasaCerrada"
+    }
+  ]
+}

@@ -9532,6 +9532,39 @@
       "border_filepath": "data/layouts/IslaKonomi/border.bin",
       "blockdata_filepath": "data/layouts/IslaKonomi/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MAR_LOGUETOWN",
+      "name": "MarLoguetown_Layout",
+      "width": 64,
+      "height": 36,
+      "primary_tileset": "gTileset_GeneralFoosha",
+      "secondary_tileset": "gTileset_MarLoguetown",
+      "border_filepath": "data/layouts/MarLoguetown/border.bin",
+      "blockdata_filepath": "data/layouts/MarLoguetown/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_LOGUETOWN",
+      "name": "Loguetown_Layout",
+      "width": 56,
+      "height": 48,
+      "primary_tileset": "gTileset_GeneralFoosha",
+      "secondary_tileset": "gTileset_Loguetown",
+      "border_filepath": "data/layouts/Loguetown/border.bin",
+      "blockdata_filepath": "data/layouts/Loguetown/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MAR_GRAND_LINE",
+      "name": "MarGrandLine_Layout",
+      "width": 64,
+      "height": 40,
+      "primary_tileset": "gTileset_GeneralFoosha",
+      "secondary_tileset": "gTileset_MarGrandLine",
+      "border_filepath": "data/layouts/MarGrandLine/border.bin",
+      "blockdata_filepath": "data/layouts/MarGrandLine/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

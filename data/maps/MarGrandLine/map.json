@@ -1,0 +1,460 @@
+{
+  "id": "MAP_MAR_GRAND_LINE",
+  "name": "MarGrandLine",
+  "layout": "LAYOUT_MAR_GRAND_LINE",
+  "music": "MUS_ABNORMAL_WEATHER",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_RED_LINE",
+  "requires_flash": false,
+  "weather": "WEATHER_RAIN_THUNDERSTORM",
+  "map_type": "MAP_TYPE_OCEAN_ROUTE",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_MAR_LOGUETOWN",
+      "offset": 0,
+      "direction": "left"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 0,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 1,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 2,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 3,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 4,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 5,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 6,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 7,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 8,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 9,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 10,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 11,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 12,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 13,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 14,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 15,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 16,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 17,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 18,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 19,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 20,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 21,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 22,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 23,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 24,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 25,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 26,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 27,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 28,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 29,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 30,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 31,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 32,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 33,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 34,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 36,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 37,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 38,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 39,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "3",
+      "script": "MarGrandLine_EventScript_Barril"
+    },
+    {
+      "type": "trigger",
+      "x": 52,
+      "y": 18,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "4",
+      "script": "MarGrandLine_EventScript_Fin"
+    },
+    {
+      "type": "trigger",
+      "x": 52,
+      "y": 19,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "4",
+      "script": "MarGrandLine_EventScript_Fin"
+    },
+    {
+      "type": "trigger",
+      "x": 52,
+      "y": 20,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "4",
+      "script": "MarGrandLine_EventScript_Fin"
+    },
+    {
+      "type": "trigger",
+      "x": 52,
+      "y": 21,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "4",
+      "script": "MarGrandLine_EventScript_Fin"
+    },
+    {
+      "type": "trigger",
+      "x": 52,
+      "y": 18,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "5",
+      "script": "MarGrandLine_EventScript_FinOtra"
+    },
+    {
+      "type": "trigger",
+      "x": 52,
+      "y": 19,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "5",
+      "script": "MarGrandLine_EventScript_FinOtra"
+    },
+    {
+      "type": "trigger",
+      "x": 52,
+      "y": 20,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "5",
+      "script": "MarGrandLine_EventScript_FinOtra"
+    },
+    {
+      "type": "trigger",
+      "x": 52,
+      "y": 21,
+      "elevation": 0,
+      "var": "VAR_OP_FASE7",
+      "var_value": "5",
+      "script": "MarGrandLine_EventScript_FinOtra"
+    }
+  ],
+  "bg_events": []
+}

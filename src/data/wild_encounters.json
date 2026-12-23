@@ -36850,6 +36850,74 @@
               }
             ]
           }
+        },
+        {
+          "map": "MAP_MAR_LOGUETOWN",
+          "base_label": "gMarLoguetown",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 21,
+                "max_level": 23,
+                "species": "SPECIES_SPEAROW"
+              },
+              {
+                "min_level": 22,
+                "max_level": 23,
+                "species": "SPECIES_DROWZEE"
+              },
+              {
+                "min_level": 22,
+                "max_level": 24,
+                "species": "SPECIES_SPEAROW"
+              },
+              {
+                "min_level": 22,
+                "max_level": 24,
+                "species": "SPECIES_MACHOP"
+              },
+              {
+                "min_level": 23,
+                "max_level": 24,
+                "species": "SPECIES_DROWZEE"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MAR_GRAND_LINE",
+          "base_label": "gMarGrandLine",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 24,
+                "max_level": 26,
+                "species": "SPECIES_SPEAROW"
+              },
+              {
+                "min_level": 25,
+                "max_level": 26,
+                "species": "SPECIES_DROWZEE"
+              },
+              {
+                "min_level": 25,
+                "max_level": 27,
+                "species": "SPECIES_SPEAROW"
+              },
+              {
+                "min_level": 25,
+                "max_level": 27,
+                "species": "SPECIES_MACHOP"
+              },
+              {
+                "min_level": 26,
+                "max_level": 27,
+                "species": "SPECIES_DROWZEE"
+              }
+            ]
+          }
         }
       ]
     },
