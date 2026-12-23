@@ -1670,6 +1670,14 @@
       "y": 12,
       "width": 1,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_VILLA_SYRUP",
+      "name": "VILLA SYRUP",
+      "x": 8,
+      "y": 13,
+      "width": 1,
+      "height": 1
     }
   ]
 }

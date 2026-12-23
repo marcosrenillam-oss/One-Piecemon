@@ -399,5 +399,11 @@
 // Fase 3 (Orange Town): 0 aún no se ha cruzado al Mar de Orange | 1 rumbo a Orange Town
 // 2 llegada al pueblo vacío (la historia llegará con los personajes)
 #define VAR_OP_FASE3                   VAR_UNUSED_0x4091
+// Fases 4 a 7 (resto del East Blue; de momento solo mapas): 0 aún no se ha cruzado al mar de
+// la fase | 1 rumbo a la isla | 2 ya se ha llegado. Con la historia de cada isla habrá más estados.
+#define VAR_OP_FASE4                   VAR_UNUSED_0x409B
+#define VAR_OP_FASE5                   VAR_UNUSED_0x409D
+#define VAR_OP_FASE6                   VAR_UNUSED_0x40A1
+#define VAR_OP_FASE7                   VAR_UNUSED_0x40A8
 
 #endif // GUARD_CONSTANTS_VARS_H

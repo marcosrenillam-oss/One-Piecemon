@@ -44,6 +44,54 @@ const u16 gTilesetPalettes_SecretBaseRedCave[][16] =
 
 #if !IS_FRLG
 
+// ONE PIECE tileset MarSyrup
+const u32 gTilesetTiles_MarSyrup[] = INCGFX_U32("data/tilesets/secondary/mar_syrup/tiles.png", ".4bpp.fastSmol", "-num_tiles 7 -Wnum_tiles");
+
+const u16 gTilesetPalettes_MarSyrup[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/mar_syrup/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_syrup/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_syrup/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_syrup/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_syrup/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_syrup/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_syrup/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_syrup/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_syrup/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_syrup/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_syrup/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_syrup/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_syrup/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_syrup/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_syrup/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mar_syrup/palettes/15.pal", ".gbapal"),
+};
+// ONE PIECE tileset MarSyrup END
+
+// ONE PIECE tileset VillaSyrup
+const u32 gTilesetTiles_VillaSyrup[] = INCGFX_U32("data/tilesets/secondary/villa_syrup/tiles.png", ".4bpp.fastSmol", "-num_tiles 126 -Wnum_tiles");
+
+const u16 gTilesetPalettes_VillaSyrup[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/villa_syrup/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_syrup/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_syrup/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_syrup/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_syrup/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_syrup/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_syrup/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_syrup/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_syrup/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_syrup/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_syrup/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_syrup/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_syrup/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_syrup/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_syrup/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_syrup/palettes/15.pal", ".gbapal"),
+};
+// ONE PIECE tileset VillaSyrup END
+
 // ONE PIECE tileset OrangeBar
 const u32 gTilesetTiles_OrangeBar[] = INCGFX_U32("data/tilesets/secondary/orange_bar/tiles.png", ".4bpp.fastSmol", "-num_tiles 87 -Wnum_tiles");
 

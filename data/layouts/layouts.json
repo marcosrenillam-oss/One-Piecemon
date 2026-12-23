@@ -9477,6 +9477,28 @@
       "border_filepath": "data/layouts/OrangeTown_Bar/border.bin",
       "blockdata_filepath": "data/layouts/OrangeTown_Bar/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MAR_SYRUP",
+      "name": "MarSyrup_Layout",
+      "width": 64,
+      "height": 36,
+      "primary_tileset": "gTileset_GeneralFoosha",
+      "secondary_tileset": "gTileset_MarSyrup",
+      "border_filepath": "data/layouts/MarSyrup/border.bin",
+      "blockdata_filepath": "data/layouts/MarSyrup/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_VILLA_SYRUP",
+      "name": "VillaSyrup_Layout",
+      "width": 50,
+      "height": 46,
+      "primary_tileset": "gTileset_GeneralFoosha",
+      "secondary_tileset": "gTileset_VillaSyrup",
+      "border_filepath": "data/layouts/VillaSyrup/border.bin",
+      "blockdata_filepath": "data/layouts/VillaSyrup/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

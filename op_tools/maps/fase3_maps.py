@@ -23,7 +23,11 @@ OFFSET_ORANGE = 10      # Orange Town empieza en la columna 10 del Mar de Orange
 m = h("MAP_MAR_ORANGE", "MarOrange", "LAYOUT_MAR_ORANGE", "MUS_SAILING", "MAP_TYPE_OCEAN_ROUTE",
       "WEATHER_SUNNY", True, "MAPSEC_MAR_DEL_ESTE")
 m["connections"] = [{"map": "MAP_MAR_ALVIDA", "offset": 0, "direction": "left"},
-                    {"map": "MAP_ORANGE_TOWN", "offset": OFFSET_ORANGE, "direction": "up"}]
+                    {"map": "MAP_ORANGE_TOWN", "offset": OFFSET_ORANGE, "direction": "up"},
+                    {"map": "MAP_MAR_SYRUP", "offset": 0, "direction": "down"}]   # Fase 4
+# Fase 4: el paso al sur (fila 33). Hasta llegar a Orange Town la corriente devuelve la balsa.
+m["coord_events"] = [{"type": "trigger", "x": x, "y": 33, "elevation": 0, "var": "VAR_OP_FASE4", "var_value": "0",
+                      "script": "MarOrange_EventScript_PasoSyrup"} for x in range(64)]
 MAPS["MarOrange"] = m
 
 # ---------------- Orange Town ----------------

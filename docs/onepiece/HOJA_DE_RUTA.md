@@ -384,6 +384,29 @@ Richie, Cabaji, el alcalde Boodle, Chouchou, los piratas de Buggy y los objetos)
   [`videos/fase3_orange_mapas.mp4`](videos/fase3_orange_mapas.mp4).
 - Pendiente: personajes e historia de Orange Town en cuanto lleguen los dibujos.
 
+## Fase 4: Villa Syrup (mapas) ✅
+
+East Blue hecho mapa a mapa, de momento sin personajes nuevos (llegarán con sus láminas).
+
+- **Mar de Syrup** (64x36): al sur del Mar de Orange. Su corriente sur gira al oeste hacia la
+  playa de Villa Syrup; otra corriente al este llevará al mar del Baratie (Fase 5).
+  - El paso desde Orange solo se abre tras llegar a Orange Town (`VAR_OP_FASE4`); NAMI anuncia las Islas Gecko.
+- **Villa Syrup** (50x46), con piezas de Esmeralda:
+  - Arriba, la **mansión de KAYA** (edificio de Férrica sin el emblema de Devon) con verja de hierro y farolas.
+  - El pueblo con tejados rojos: casa de **USOPP** (cartel de tiza), restaurante **MESHI** y casas de vecinos.
+  - **La Cuesta**: el camino que baja entre dos acantilados con escaleras.
+  - Costa con playa y muelle.
+- Interiores: mansión (salón del club de fans de Portual), casa de Usopp, MESHI (club de fans de
+  Calagua) y tres casas.
+- Al pisar la playa: mensaje de llegada.
+- Encuentros del Mar de Syrup: los del Mar de Orange con +3 niveles.
+- Herramientas comunes nuevas:
+  - `op_tools/maps/base_mapa.py`: mapa por plano de letras.
+  - `op_tools/maps/base_mar.py`: mares con corrientes.
+  - `op_tools/maps/registro.py`: registro de mapas.
+- Vídeo: `docs/onepiece/videos/fase4_syrup_mapas.mp4`.
+- Láminas: `docs/onepiece/sprites/fase4_mapas.png`, `fase4_juego.png`.
+
 ## Fases siguientes (East Blue)
 
 3. Orange Town: Buggy, se une Nami

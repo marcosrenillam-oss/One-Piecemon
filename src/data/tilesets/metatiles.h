@@ -6,6 +6,14 @@ const u16 gMetatileAttributes_SecretBaseSecondary[] = INCBIN_U16("data/tilesets/
 
 #if !IS_FRLG
 
+// ONE PIECE tileset MarSyrup
+const u16 gMetatiles_MarSyrup[] = INCBIN_U16("data/tilesets/secondary/mar_syrup/metatiles.bin");
+const u16 gMetatileAttributes_MarSyrup[] = INCBIN_U16("data/tilesets/secondary/mar_syrup/metatile_attributes.bin");
+
+// ONE PIECE tileset VillaSyrup
+const u16 gMetatiles_VillaSyrup[] = INCBIN_U16("data/tilesets/secondary/villa_syrup/metatiles.bin");
+const u16 gMetatileAttributes_VillaSyrup[] = INCBIN_U16("data/tilesets/secondary/villa_syrup/metatile_attributes.bin");
+
 // ONE PIECE tileset OrangeBar
 const u16 gMetatiles_OrangeBar[] = INCBIN_U16("data/tilesets/secondary/orange_bar/metatiles.bin");
 const u16 gMetatileAttributes_OrangeBar[] = INCBIN_U16("data/tilesets/secondary/orange_bar/metatile_attributes.bin");
