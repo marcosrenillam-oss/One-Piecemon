@@ -27,6 +27,12 @@ MUNECO = {
     "alvida": "SPRITE_REPORTER", "koby": "SPRITE_WAITER", "heppoko": "SPRITE_BADMAN",
     "peppoko": "SPRITE_GANG", "poppoko": "SPRITE_WORKMAN", "pirata_a": "SPRITE_BOARDER",
     "pirata_b": "SPRITE_FIRE", "pirata_c": "SPRITE_CLOWN", "pirata_d": "SPRITE_MANIA",
+    "zoro": "SPRITE_GSLEADER16", "helmeppo": "SPRITE_GORGGEOUSM", "morgan": "SPRITE_SAKAKI",
+    "ripper": "SPRITE_POLICEMAN", "rokkaku": "SPRITE_CAPTAIN", "ukkari": "SPRITE_SUIT",
+    "soldado_a": "SPRITE_ROCKETM", "soldado_b": "SPRITE_WIFISM", "soldado_c": "SPRITE_SPORTSMAN",
+    "soldado_d": "SPRITE_CAMERAMAN", "rika": "SPRITE_GSGIRL3", "ririka": "SPRITE_WAITRESS",
+    "soro": "SPRITE_JUGGRER", "marinero": "SPRITE_BOZU", "carpintero": "SPRITE_FARMER",
+    "vendedora": "SPRITE_COWGIRL", "costurera": "SPRITE_ARTIST",
 }
 
 puertas = {i["clave"]: i["puertas"] for i in ISLAS}
@@ -72,7 +78,47 @@ MAPAS = {
         ],
         carteles=[],
         puertas=[],
-        viajes=[((3, 15), ["Tu balsa está amarrada abajo.", "¿Volver a Villa Foosha?"], "MAP_NEW_BARK", 32, 30, DIR_NORTE)],
+        viajes=[((3, 15), ["Tu balsa está amarrada abajo.", "¿Volver a Villa Foosha?"], "MAP_NEW_BARK", 32, 30, DIR_NORTE),
+                ((29, 17), ["Se ve un puerto hacia el este.", "¿Poner rumbo a Shells Town?"], "MAP_VIOLET", 32, 57,
+                 DIR_NORTE)],
+    ),
+    # Shells Town (ocupa el mapa de Ciudad Malva)
+    "shells": dict(
+        eventos="070_T22", guion="scr_seq_0857_T22", textos="msg_0556_T22", constantes="event_T22",
+        gente=[
+            ("morgan", 33, 14, ABAJO, QUIETO, ["Morgan: En este puerto mando yo.", "Baja la vista cuando me hables."]),
+            ("ripper", 28, 14, ABAJO, MIRA, ["Ripper: Prohibido correr", "por delante de la base."]),
+            ("rokkaku", 37, 14, ABAJO, MIRA, ["Rokkaku: Los informes, a su hora.", "Aquí no valen las excusas."]),
+            ("ukkari", 29, 18, DERECHA, MIRA, ["Ukkari: Uf, cuántas escaleras...", "Yo vigilo desde aquí abajo."]),
+            ("soldado_a", 30, 17, ABAJO, QUIETO, ["Alto ahí.", "La base no se puede visitar."]),
+            ("soldado_b", 34, 17, ABAJO, QUIETO, ["He comido antes de la guardia.", "Creo que demasiado."]),
+            ("soldado_c", 52, 19, DERECHA, MIRA, ["En ese patio se entrena", "de sol a sol."]),
+            ("zoro", 54, 11, ABAJO, QUIETO, ["Zoro: El que no entrena se oxida.", "Yo entreno hasta dormido. Casi."]),
+            ("helmeppo", 33, 27, ABAJO, MIRA, ["Helmeppo: Mi padre dirige la base.", "¿Es que no sabes quién soy?"]),
+            ("soro", 34, 28, IZQUIERDA, QUIETO, ["Soro: ¡Grrr...! ¡Guau!"]),
+            ("rika", 15, 31, ABAJO, MIRA, ["Rika: ¡Hola! ¿Vienes de muy lejos?", "Casi nunca llega gente nueva."]),
+            ("soldado_d", 28, 51, ARRIBA, MIRA, ["Vigilo el puerto por si asoma", "una bandera pirata."]),
+            ("marinero", 33, 54, IZQUIERDA, QUIETO, ["La marea sube deprisa.", "No dejes la balsa mal atada."]),
+            ("carpintero", 21, 50, ABAJO, MIRA, ["Con estas tablas arreglo el muelle.", "Otra vez."]),
+            ("vendedora", 9, 49, ABAJO, QUIETO, ["¡Naranjas, sal y cuerdas!", "¡Todo para zarpar!"]),
+            ("costurera", 45, 34, IZQUIERDA, MIRA, ["Coso velas para medio puerto.", "Los uniformes, ni tocarlos."]),
+        ],
+        carteles=[
+            (28, 23, ["SHELLS TOWN", "Puerto con base de la Marina."]),
+            (36, 20, ["BASE DE LA MARINA", "Solo personal autorizado."]),
+        ],
+        puertas=[((13, 29), "MAP_OLIVINE_CAFE", 0)],
+        viajes=[((32, 59), ["Tu balsa está amarrada aquí.", "¿Volver al barco de Alvida?"], "MAP_CHERRYGROVE", 28, 17,
+                 DIR_OESTE)],
+    ),
+    # la taberna de Ririka (sobre el café de Ciudad Olivo)
+    "taberna": dict(
+        eventos="217_T26R0701", guion="scr_seq_0919_T26R0701", textos="msg_0611_T26R0701", constantes="event_T26R0701",
+        gente=[
+            ("ririka", 9, 5, IZQUIERDA, QUIETO, ["Ririka: En mi taberna hay sopa", "caliente para quien tenga modales."]),
+        ],
+        carteles=[],
+        puertas=[((5, 10), "MAP_VIOLET", 0)],
     ),
     # interior del Partys Bar (de momento, sobre la sala de madera de Kurt)
     "bar": dict(
@@ -87,6 +133,24 @@ MAPAS = {
         puertas=[((4, 9), "MAP_NEW_BARK", 0)],
     ),
 }
+
+
+# las coordenadas de arriba son las del plano; el mapa lleva un borde alrededor
+DESFASE = {i["clave"]: i["desfase"] for i in ISLAS}
+DESFASE_DE_MAPA = {i["mapa_nombre"]: i["desfase"] for i in ISLAS}
+
+
+def desplazar():
+    for clave, m in MAPAS.items():
+        d = DESFASE.get(clave, 0)
+        m["gente"] = [(q, x + d, z + d, *r) for q, x, z, *r in m["gente"]]
+        m["carteles"] = [(x + d, z + d, t) for x, z, t in m["carteles"]]
+        m["puertas"] = [((x + d, z + d), h, a) for (x, z), h, a in m["puertas"]]
+        m["viajes"] = [((x + d, z + d), t, mapa, dx + DESFASE_DE_MAPA[mapa], dz + DESFASE_DE_MAPA[mapa], mira)
+                       for (x, z), t, mapa, dx, dz, mira in m.get("viajes", ())]
+
+
+desplazar()
 
 
 def paginas(lineas):
@@ -189,10 +253,13 @@ def main(destino):
         print("gente de %-8s %2d personas, %d carteles" % (clave, len(m["gente"]), len(m["carteles"])))
     nombre_de_mapa(destino, "New Bark Town", "Villa Foosha")
     nombre_de_mapa(destino, "Cherrygrove City", "Barco de Alvida")
+    nombre_de_mapa(destino, "Violet City", "Shells Town")
+    nombre_de_mapa(destino, "Olivine City", "Shells Town")
     si_no(destino)
     # sin guiones automáticos al entrar (eran los del juego original)
     for hdr, c in (("scr_seq_0615_T20_hdr", "event_T20"), ("scr_seq_0647_T23R0501_hdr", "event_T23R0501"),
-                   ("scr_seq_0623_T21_hdr", "event_T21")):
+                   ("scr_seq_0623_T21_hdr", "event_T21"), ("scr_seq_0630_T22_hdr", "event_T22"),
+                   ("scr_seq_0692_T26R0701_hdr", "event_T26R0701")):
         with open(os.path.join(destino, "files", "fielddata", "script", "scr_seq", hdr + ".s"), "w") as f:
             f.write('#include "constants/scrcmd.h"\n#include "fielddata/script/scr_seq/%s.h"\n'
                     '#include "constants/init_script_types.h"\n#include "macros/script.inc"\n\n'

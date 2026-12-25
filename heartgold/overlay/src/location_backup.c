@@ -10,8 +10,8 @@
 static const Location sLocation_PlayerRoom = {
     .mapId = MAP_NEW_BARK, // One-Piecemon: Villa Foosha
     .warpId = 0xFFFFFFFF,
-    .x = 23,
-    .y = 16,
+    .x = 55, // 23 en el plano, más las 32 del borde de mar y bosque
+    .y = 48,
     .direction = 0x00000000,
 };
 

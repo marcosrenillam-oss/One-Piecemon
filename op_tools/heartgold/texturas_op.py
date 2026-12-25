@@ -115,8 +115,170 @@ def bandera():
     return im
 
 
+def muro():
+    im, d = _lienzo(32, 32, (222, 222, 214))
+    for k, y in enumerate(range(0, 32, 8)):
+        d.line((0, y + 7, 31, y + 7), fill=(166, 168, 168))
+        d.line((0, y, 31, y), fill=(240, 240, 232))
+        for x in range(4 + 8 * (k % 2), 32, 16):
+            d.line((x, y, x, y + 6), fill=(172, 174, 174))
+    return im
+
+
+def ventanal():
+    im = muro()
+    d = ImageDraw.Draw(im)
+    d.rectangle((9, 7, 22, 25), fill=(96, 84, 72))
+    d.rectangle((11, 9, 20, 23), fill=(92, 140, 196))
+    d.line((11, 9, 20, 9), fill=(176, 214, 244))
+    d.line((15, 9, 15, 23), fill=(232, 232, 224), width=2)
+    d.line((11, 16, 20, 16), fill=(232, 232, 224))
+    d.rectangle((8, 26, 23, 27), fill=(250, 250, 244))
+    return im
+
+
+def tejado():
+    im, d = _lienzo(32, 32, (44, 88, 160))
+    for k, y in enumerate(range(0, 32, 8)):
+        d.line((0, y, 31, y), fill=(92, 144, 208))
+        d.line((0, y + 6, 31, y + 6), fill=(30, 58, 112))
+        d.line((0, y + 7, 31, y + 7), fill=(24, 44, 88))
+        for x in range(3 + 4 * (k % 2), 32, 8):
+            d.line((x, y + 1, x, y + 5), fill=(32, 66, 124))
+    return im
+
+
+def portal():
+    im = muro()
+    d = ImageDraw.Draw(im)
+    d.ellipse((3, 1, 28, 24), fill=(96, 84, 72))
+    d.rectangle((3, 12, 28, 31), fill=(96, 84, 72))
+    d.ellipse((5, 3, 26, 22), fill=(150, 98, 54))
+    d.rectangle((5, 12, 26, 31), fill=(150, 98, 54))
+    for x in (9, 13, 18, 22):
+        d.line((x, 6, x, 31), fill=(110, 70, 40))
+    d.line((15, 3, 15, 31), fill=(72, 46, 28), width=2)
+    for x in (12, 19):
+        d.rectangle((x, 19, x + 1, 21), fill=(240, 200, 80))
+    return im
+
+
+def _ancla(d, x, y, color):
+    """Ancla de 14x18 con la esquina en (x, y)."""
+    d.ellipse((x + 4, y, x + 9, y + 5), outline=color, width=2)
+    d.rectangle((x + 6, y + 5, x + 7, y + 17), fill=color)
+    d.rectangle((x + 3, y + 7, x + 10, y + 8), fill=color)
+    d.line((x, y + 11, x + 3, y + 16), fill=color, width=2)
+    d.line((x + 13, y + 11, x + 10, y + 16), fill=color, width=2)
+    d.line((x + 3, y + 16, x + 10, y + 16), fill=color, width=2)
+
+
+def escudo():
+    im, d = _lienzo(32, 32)
+    d.polygon([(3, 1), (28, 1), (28, 20), (16, 31), (15, 31), (3, 20)], fill=(232, 196, 90))
+    d.polygon([(5, 3), (26, 3), (26, 19), (16, 28), (15, 28), (5, 19)], fill=(244, 244, 236))
+    _ancla(d, 9, 6, (36, 66, 128))
+    return im
+
+
+def estandarte():
+    im, d = _lienzo(16, 32)
+    d.rectangle((0, 0, 15, 1), fill=(150, 100, 56))
+    d.polygon([(1, 2), (14, 2), (14, 30), (8, 25), (7, 25), (1, 30)], fill=(244, 244, 236))
+    d.line((1, 4, 14, 4), fill=(36, 66, 128))
+    _ancla(d, 1, 6, (36, 66, 128))
+    return im
+
+
+def farol():
+    im, d = _lienzo(16, 32)
+    d.rectangle((7, 9, 8, 31), fill=(62, 66, 78))
+    d.rectangle((4, 29, 11, 31), fill=(62, 66, 78))
+    d.rectangle((4, 1, 11, 9), fill=(252, 220, 120), outline=(62, 66, 78))
+    d.line((3, 1, 12, 1), fill=(62, 66, 78))
+    d.rectangle((6, 3, 9, 7), fill=(255, 246, 200))
+    return im
+
+
+def banco():
+    im, d = _lienzo(32, 16)
+    for y in (2, 7):
+        d.rectangle((1, y, 30, y + 3), fill=(176, 118, 62), outline=(96, 62, 34))
+    for x in (3, 27):
+        d.rectangle((x, 11, x + 2, 15), fill=(62, 66, 78))
+    return im
+
+
+def poste():
+    im, d = _lienzo(8, 16)
+    d.rectangle((1, 1, 6, 15), fill=(166, 114, 62), outline=(86, 54, 30))
+    d.ellipse((1, 0, 6, 4), fill=(212, 166, 100), outline=(86, 54, 30))
+    d.rectangle((1, 6, 6, 8), fill=(222, 206, 160))
+    return im
+
+
+def escalera():
+    im, d = _lienzo(32, 32, (196, 196, 188))
+    for y in range(0, 32, 8):
+        d.rectangle((0, y, 31, y + 2), fill=(232, 232, 224))
+        d.rectangle((0, y + 6, 31, y + 7), fill=(130, 132, 134))
+    return im
+
+
+def carpa():
+    im, d = _lienzo(32, 32, (240, 236, 224))
+    for x in range(0, 32, 8):
+        d.rectangle((x, 0, x + 3, 31), fill=(204, 56, 52))
+        d.line((x + 3, 0, x + 3, 31), fill=(150, 36, 40))
+        d.line((x + 7, 0, x + 7, 31), fill=(196, 190, 176))
+    return im
+
+
+def pico_carpa():
+    im, d = _lienzo(64, 32)
+    for k in range(8):
+        color = (204, 56, 52) if k % 2 == 0 else (240, 236, 224)
+        d.polygon([(32, 4), (k * 8, 31), (k * 8 + 7, 31)], fill=color)
+    d.line((32, 0, 32, 5), fill=(130, 90, 50))
+    d.polygon([(33, 0), (40, 2), (33, 4)], fill=(252, 200, 60))
+    return im
+
+
+def tienda():
+    im, d = _lienzo(32, 32)
+    d.polygon([(16, 2), (31, 30), (0, 30)], fill=(228, 212, 170))
+    d.polygon([(16, 2), (31, 30), (22, 30)], fill=(190, 170, 130))
+    d.polygon([(16, 9), (21, 30), (11, 30)], fill=(92, 70, 48))
+    d.line((16, 2, 0, 30), fill=(150, 128, 92))
+    d.line((16, 2, 31, 30), fill=(126, 104, 72))
+    d.line((16, 0, 16, 3), fill=(126, 84, 48))
+    return im
+
+
+def toldo():
+    im, d = _lienzo(32, 16, (240, 236, 224))
+    for x in range(0, 32, 8):
+        d.rectangle((x, 0, x + 3, 11), fill=(204, 56, 52))
+        d.ellipse((x, 9, x + 3, 15), fill=(204, 56, 52))
+        d.ellipse((x + 4, 9, x + 7, 15), fill=(240, 236, 224))
+    d.line((0, 0, 31, 0), fill=(126, 84, 48))
+    return im
+
+
+def balas():
+    im, d = _lienzo(16, 16)
+    for x, y in ((1, 9), (6, 9), (11, 9), (3, 5), (9, 5), (6, 1)):
+        d.ellipse((x, y, x + 4, y + 5), fill=(52, 56, 68), outline=(22, 24, 32))
+        d.point((x + 1, y + 2), fill=(150, 156, 170))
+    return im
+
+
 DIBUJOS = {"op_casco": casco, "op_vela": vela, "op_palo": palo, "op_caja": caja, "op_barril": barril,
-           "op_canon": canon, "op_reja": reja, "op_bandera": bandera}
+           "op_canon": canon, "op_reja": reja, "op_bandera": bandera,
+           "op_muro": muro, "op_ventanal": ventanal, "op_tejado": tejado, "op_portal": portal,
+           "op_escudo": escudo, "op_estandarte": estandarte, "op_farol": farol, "op_banco": banco,
+           "op_poste": poste, "op_escalera": escalera, "op_carpa": carpa, "op_pico": pico_carpa,
+           "op_tienda": tienda, "op_toldo": toldo, "op_balas": balas}
 
 
 def _bgr555(c):

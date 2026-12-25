@@ -150,7 +150,8 @@ def adornos(lz, lista, ox, oz):
 
     for a in lista:
         tipo, tex = a[0], a[1]
-        if not (ox <= a[2] < ox + 32 and oz <= a[-1 if tipo == "pared" else 3] < oz + 32 + 1):
+        za = a[6] if tipo in ("pared", "muro", "techo") else a[3]      # fila que decide el trozo
+        if not (ox <= a[2] < ox + 32 and oz < za <= oz + 32):
             continue
         if tipo == "mata":                       # (x, z, ancho, alto, caída, altura de la base)
             x, z, ancho, alto, caida, base, uv = a[2:]
@@ -171,6 +172,30 @@ def adornos(lz, lista, ox, oz):
             s0, s1 = 0, 16 * (xb - xa)
             lz.cara(tex, [((wa, y0, wz), (s0, 16)), ((wb, y0, wz), (s1, 16)), ((wb, y1, wz), (s1, 0)),
                           ((wa, y1, wz), (s0, 0))])
+        elif tipo == "muro":                     # (x0, x1, y abajo, y arriba, z, tapa): la textura se repite
+            xa, xb, y0, y1, z, tapa = a[2:]
+            wa, wz = mundo(xa, z)
+            wb = mundo(xb, z)[0]
+            s1, t1 = round(16 * (xb - xa)), y1 - y0
+            lz.cara(tex, [((wa, y0, wz), (0, t1)), ((wb, y0, wz), (s1, t1)), ((wb, y1, wz), (s1, 0)),
+                          ((wa, y1, wz), (0, 0))])
+            if tapa:
+                lz.cara("op_muro", [((wa, y1, wz - tapa), (0, 0)), ((wa, y1, wz), (0, tapa)),
+                                    ((wb, y1, wz), (s1, tapa)), ((wb, y1, wz - tapa), (s1, 0))])
+        elif tipo == "techo":                    # (x0, x1, y alero, y cumbrera, z alero, z cumbrera)
+            xa, xb, y0, y1, za, zb = a[2:]
+            wa, wza = mundo(xa, za)
+            wb = mundo(xb, za)[0]
+            wzb = mundo(xa, zb)[1]
+            s1, t1 = round(16 * (xb - xa)), round(16 * (za - zb))
+            lz.cara(tex, [((wa, y0, wza), (0, t1)), ((wb, y0, wza), (s1, t1)), ((wb, y1, wzb), (s1, 0)),
+                          ((wa, y1, wzb), (0, 0))])
+        elif tipo == "losa":                     # (x, z, ancho, fondo) sobre el suelo, sin estirar
+            x, z, an, fo = a[2:]
+            x0, z0 = mundo(x, z)
+            y = SUELO + 0.3
+            lz.cara(tex, [((x0, y, z0), (0, 0)), ((x0, y, z0 + 16 * fo), (0, 16 * fo)),
+                          ((x0 + 16 * an, y, z0 + 16 * fo), (16 * an, 16 * fo)), ((x0 + 16 * an, y, z0), (16 * an, 0))])
         elif tipo == "piso":                     # (x, z, ancho, fondo) sobre el suelo
             x, z, an, fo = a[2:]
             x0, z0 = mundo(x, z)
@@ -279,6 +304,7 @@ def usar_matriz(destino, mapa, matriz):
     i = s.index("[%s] = {" % mapa)
     j = s.index("}", i)
     bloque = re.sub(r"(\.matrixId = )NARC_map_matrix_\w+_bin", r"\1NARC_map_matrix_%s_bin" % matriz, s[i:j])
+    bloque = re.sub(r"(\.areaDataBank = )\d+", r"\g<1>2", bloque)          # el exterior con nuestras texturas
     open(ruta, "w").write(s[:i] + bloque + s[j:])
 
 

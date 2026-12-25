@@ -100,6 +100,21 @@ for _n, _x, _w in (("heppoko", (237, 286, 335), 46), ("peppoko", (397, 445, 493)
                    ("pirata_c", (1095, 1140, 1185), 46), ("pirata_d", (1272, 1320, 1368), 46)):
     DS[_n] = ("alvida_tripulacion", _x, (485, 570, 653, 405), (_w, 66))
 
+# Shells Town (mismo formato; la de Morgan está medida escalada a 1400 como las demás)
+DS["zoro"] = ("shells_zoro", (148, 280, 405), (468, 606, 745, 331), (105, 118))
+DS["helmeppo"] = ("shells_helmeppo", (173, 281, 394), (460, 592, 726, 325), (90, 112))
+DS["morgan"] = ("shells_morgan", (618, 839, 1045), (691, 976, 1247, 397), (188, 250))
+for _n, _x in (("ripper", (90, 148, 205)), ("rokkaku", (290, 348, 405)), ("ukkari", (487, 545, 603)),
+               ("soldado_a", (685, 740, 795)), ("soldado_b", (875, 930, 985)), ("soldado_c", (1065, 1120, 1175)),
+               ("soldado_d", (1255, 1310, 1365))):
+    DS[_n] = ("shells_marines", _x, (466, 539, 610, 391), (52, 68))
+for _n, _x in (("rika", (180, 231, 283)), ("ririka", (504, 557, 610))):
+    DS[_n] = ("shells_habitantes", _x, (237, 309, 382, 163), (48, 68))
+DS["soro"] = ("shells_habitantes", (864, 916, 969), (249, 322, 386, 165), (52, 68))
+for _n, _x in (("marinero", (148, 190, 232)), ("carpintero", (385, 429, 473)), ("vendedora", (627, 669, 712)),
+               ("costurera", (864, 906, 949))):
+    DS[_n] = ("shells_habitantes", _x, (672, 751, 834, 601), (46 if _n == "carpintero" else 43, 68))
+
 # a qué muñeco de HGSS sustituye cada uno (de momento, sobre gráficos que no usamos)
 SUSTITUYE = {"shanks": "npc/kurt.png", "makino": "npc/twin.png",
              "lucky": "npc/collector.png", "benn": "npc/pokefan_m.png",
@@ -110,11 +125,20 @@ SUSTITUYE = {"shanks": "npc/kurt.png", "makino": "npc/twin.png",
              "nino": "npc/school_kid.png", "nina": "npc/lass.png",
              "alvida": "npc/reporter.png", "koby": "npc/waiter.png", "heppoko": "npc/roughneck.png",
              "peppoko": "npc/biker.png", "poppoko": "npc/worker.png", "pirata_a": "npc/boarder.png",
-             "pirata_b": "npc/firebreather.png", "pirata_c": "npc/clown.png", "pirata_d": "npc/pokemaniac.png"}
+             "pirata_b": "npc/firebreather.png", "pirata_c": "npc/clown.png", "pirata_d": "npc/pokemaniac.png",
+             "zoro": "npc/blue.png", "helmeppo": "npc/rich_boy.png", "morgan": "npc/giovanni.png",
+             "ripper": "npc/policeman.png", "rokkaku": "npc/captain.png", "ukkari": "npc/suit.png",
+             "soldado_a": "npc/rocket_grunt_m.png", "soldado_b": "npc/wifi_plaza_attentant_m.png",
+             "soldado_c": "npc/jogger.png", "soldado_d": "npc/cameraman.png", "rika": "npc/school_kid_f.png",
+             "ririka": "npc/waitress.png", "soro": "npc/juggler.png", "marinero": "npc/sage.png",
+             "carpintero": "npc/rancher.png", "vendedora": "npc/cowgirl.png", "costurera": "npc/artist.png"}
 ALTO = {"luffy": 28, "shanks": 30, "benn": 30, "lucky": 28, "makino": 27, "alcalde": 26, "gyoru": 29,
         "chicken": 28, "minatomo": 29, "pescador": 28, "agricultor": 28, "comerciante": 27, "vecina": 27,
         "nino": 24, "nina": 24, "alvida": 30, "koby": 26, "heppoko": 28, "peppoko": 29, "poppoko": 29,
-        "pirata_a": 28, "pirata_b": 30, "pirata_c": 28, "pirata_d": 28}
+        "pirata_a": 28, "pirata_b": 30, "pirata_c": 28, "pirata_d": 28,
+        "zoro": 30, "helmeppo": 29, "morgan": 31, "ripper": 30, "rokkaku": 30, "ukkari": 31, "soldado_a": 28,
+        "soldado_b": 29, "soldado_c": 28, "soldado_d": 28, "rika": 24, "ririka": 28, "soro": 24,
+        "marinero": 28, "carpintero": 29, "vendedora": 27, "costurera": 27}
 
 
 def limpiar(img):
