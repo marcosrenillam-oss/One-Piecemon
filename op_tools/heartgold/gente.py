@@ -87,7 +87,6 @@ MAPAS = {
     "foosha": dict(
         eventos="057_T20", guion="scr_seq_0842_T20", textos="msg_0542_T20", constantes="event_T20",
         gente=[
-            ("alcalde", 41, 17, ABAJO, MIRA, ["Alcalde: Aquí se pesca, se siembra", "y se duerme la siesta. ¡En ese orden!"]),
             ("gyoru", 29, 25, ABAJO, MIRA, ["Gyoru: Hoy el mar está tranquilo.", "Buen día para echar las redes."]),
             ("chicken", 39, 24, ABAJO, QUIETO, ["Chicken: ¡Pescado fresco,", "recién sacado del agua!"]),
             ("minatomo", 46, 24, IZQUIERDA, QUIETO, ["Minatomo: Voy a arreglar el muelle.", "Mientras tanto, pisa con cuidado."]),
@@ -108,7 +107,8 @@ MAPAS = {
             (29, 8, ["VILLA FOOSHA", "Pueblo marinero del East Blue."]),
             (24, 15, ["PARTYS BAR", "Comida, bebida y buena compañía."]),
         ],
-        puertas=[(F["bar"], "MAP_AZALEA_KURT_HOUSE", 0)],
+        puertas=[(F["bar"], "MAP_AZALEA_KURT_HOUSE", 0),
+                 (F["alcalde"], "MAP_NEW_BARK_SOUTHWEST_HOUSE", 0)],
         viajes=[((32, 31), ["La balsa está lista.", "¿Quieres zarpar?"], "MAP_CHERRYGROVE", 6, 15, DIR_ESTE)],
     ),
     # cubierta del barco de Alvida (ocupa el mapa de Ciudad Cerezo)
@@ -476,6 +476,17 @@ MAPAS = {
         ],
         carteles=[],
         puertas=[((5, 10), "MAP_VIOLET", 0)],
+    ),
+    # la casa del alcalde, a la derecha de la plaza
+    "casa_alcalde": dict(
+        eventos="062_T20R0301", guion="scr_seq_0847_T20R0301", textos="msg_0547_T20R0301",
+        constantes="event_T20R0301",
+        gente=[
+            ("alcalde", 5, 5, ABAJO, MIRA, ["Alcalde: Aquí se pesca, se siembra", "y se duerme la siesta. ¡En ese orden!",
+                                           "Si piensas hacerte a la mar,", "al menos come algo antes."]),
+        ],
+        carteles=[],
+        puertas=[((4, 8), "MAP_NEW_BARK", 1)],
     ),
     # interior del Partys Bar (de momento, sobre la sala de madera de Kurt)
     "bar": dict(
