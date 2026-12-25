@@ -52,6 +52,12 @@ MUNECO = {
     "krieg": "SPRITE_TOWERBOSS", "zeff": "SPRITE_LEADER1", "gin": "SPRITE_LEADER8",
     "patty": "SPRITE_LEADER3", "pearl": "SPRITE_LEADER7", "cliente_a": "SPRITE_GSGENTLEMAN", "cliente_b": "SPRITE_LADY",
     "cliente_c": "SPRITE_GSMAN2", "cliente_d": "SPRITE_GORGGEOUSW",
+    "arlong": "SPRITE_MAN5", "hachi": "SPRITE_SKIERW", "kuroobi": "SPRITE_CYCLEM", "chew": "SPRITE_CYCLEW",
+    "momoo": "SPRITE_IDOL", "nami": "SPRITE_MAID", "nojiko": "SPRITE_ARTIST", "genzo": "SPRITE_SEVEN1",
+    "nako": "SPRITE_SEVEN2", "chabo": "SPRITE_SEVEN3", "aldeano_a": "SPRITE_SEVEN4", "aldeano_b": "SPRITE_SEVEN5",
+    "aldeana_a": "SPRITE_BRAINS2", "aldeana_b": "SPRITE_BRAINS4", "nezumi": "SPRITE_BRAINS1",
+    "pudding": "SPRITE_BRAINS3", "gyojin_a": "SPRITE_LEADER2", "gyojin_b": "SPRITE_LEADER5",
+    "gyojin_c": "SPRITE_LEADER6", "gyojin_d": "SPRITE_LEADER4", "gyojin_e": "SPRITE_THIEF",
 }
 
 puertas = {i["clave"]: i["puertas"] for i in ISLAS}
@@ -234,6 +240,8 @@ MAPAS = {
         ],
         puertas=[((32, 15), "MAP_CELADON_RESTAURANT", 0)],
         viajes=[((21, 29), ["Tu balsa está amarrada aquí.", "¿Volver a Villa Syrup?"], "MAP_ECRUTEAK", 48, 56,
+                 DIR_NORTE),
+                ((42, 29), ["Huele a naranjas desde el sur.", "¿Poner rumbo a Isla Conomi?"], "MAP_CIANWOOD", 73, 54,
                  DIR_NORTE)],
     ),
     # el comedor (sobre el restaurante de Ciudad Azulona)
@@ -249,6 +257,59 @@ MAPAS = {
         ],
         carteles=[],
         puertas=[((5, 11), "MAP_MAHOGANY", 0)],
+    ),
+    # la isla del naranjal (ocupa el mapa de Ciudad Orquídea)
+    "conomi": dict(
+        eventos="072_T24", guion="scr_seq_0875_T24", textos="msg_0572_T24", constantes="event_T24",
+        gente=[
+            ("genzo", 25, 28, IZQUIERDA, MIRA, ["Genzo: Aquí vigilo yo.", "No quiero líos en la aldea."]),
+            ("nako", 6, 28, DERECHA, MIRA, ["Nako: Si te duele algo, pasa.", "Si no, no me hagas perder tiempo."]),
+            ("chabo", 14, 35, ABAJO, MIRA, ["Chabo: Sé todos los atajos", "de la isla. ¡Todos!"]),
+            ("aldeano_a", 20, 40, IZQUIERDA, MIRA, ["El arroz no se planta solo.", "Ojalá lo hiciera."]),
+            ("aldeano_b", 36, 39, ABAJO, MIRA, ["El puente aguanta bien.", "Lo reforcé la semana pasada."]),
+            ("aldeana_a", 19, 28, ABAJO, MIRA, ["Las naranjas de esta isla", "son las más dulces del mar."]),
+            ("aldeana_b", 12, 35, DERECHA, MIRA, ["Desde la playa del oeste", "se ven los atardeceres."]),
+            ("nojiko", 38, 23, ABAJO, MIRA, ["Nojiko: Puedes mirar los naranjos,", "pero las naranjas se pagan."]),
+            ("hachi", 76, 36, ABAJO, MIRA, ["Hachi: ¿Has probado mis bolitas", "de pulpo? ¡No preguntes de qué son!"]),
+            ("gyojin_a", 79, 29, ABAJO, QUIETO, ["Alto. Esta es la fortaleza", "del canal. Pórtate bien."]),
+            ("gyojin_b", 84, 29, ABAJO, QUIETO, ["Sin invitación no se entra...", "Aunque hoy la puerta está abierta."]),
+            ("gyojin_c", 74, 18, DERECHA, MIRA, ["Me he inflado de tanto comer.", "No es por ningún peligro."]),
+            ("gyojin_d", 85, 18, IZQUIERDA, MIRA, ["El agua del estanque", "llega directa del mar."]),
+            ("gyojin_e", 70, 26, ARRIBA, MIRA, ["Saco punta a la nariz", "todas las mañanas."]),
+            ("momoo", 82, 23, IZQUIERDA, QUIETO, ["Momoo: ¡Muuu...!"]),
+            ("nezumi", 66, 45, ABAJO, MIRA, ["Nezumi: Aquí todo lleva sello.", "Hasta los saludos."]),
+            ("pudding", 86, 45, IZQUIERDA, MIRA, ["Pudding: La Marina llega", "cuando tiene que llegar."]),
+        ],
+        carteles=[
+            (30, 36, ["ALDEA COCOYASI", "Casas, huertas y naranjas."]),
+            (77, 36, ["FORTALEZA DEL CANAL", "Prohibido pescar en el estanque."]),
+            (43, 48, ["GOSA", "Aquí hubo un pueblo. Se reconstruye."]),
+        ],
+        puertas=[((29, 19), "MAP_CIANWOOD_CENTRAL_HOUSE", 0), ((80, 17), "MAP_ECRUTEAK_DANCE_THEATER", 0)],
+        viajes=[((73, 56), ["Tu balsa está amarrada aquí.", "¿Volver al Cucharón Dorado?"], "MAP_MAHOGANY", 42, 27,
+                 DIR_NORTE)],
+    ),
+    # la casa del naranjal
+    "casa_nami": dict(
+        eventos="221_T24R0701", guion="scr_seq_0883_T24R0701", textos="msg_0579_T24R0701",
+        constantes="event_T24R0701",
+        gente=[
+            ("nami", 3, 6, DERECHA, MIRA, ["Nami: Estoy dibujando un mapa.", "Ni se te ocurra mover la mesa."]),
+        ],
+        carteles=[],
+        puertas=[((4, 8), "MAP_CIANWOOD", 0)],
+    ),
+    # el salón de la fortaleza del canal (sobre el teatro de Ciudad Iris)
+    "salon": dict(
+        eventos="083_T27R0501", guion="scr_seq_0928_T27R0501", textos="msg_0618_T27R0501",
+        constantes="event_T27R0501",
+        gente=[
+            ("arlong", 7, 12, ABAJO, QUIETO, ["Arlong: Un humano en mi salón...", "Qué valor. O qué despiste."]),
+            ("kuroobi", 4, 13, DERECHA, MIRA, ["Kuroobi: El karate del mar", "no se aprende en un día."]),
+            ("chew", 11, 13, IZQUIERDA, MIRA, ["Chew: Tengo buena puntería.", "Incluso con agua."]),
+        ],
+        carteles=[],
+        puertas=[((7, 17), "MAP_CIANWOOD", 1)],
     ),
     # la taberna de Ririka (sobre el café de Ciudad Olivo)
     "taberna": dict(
@@ -397,6 +458,7 @@ def main(destino):
     nombre_de_mapa(destino, "Azalea Town", "Orange Town")
     nombre_de_mapa(destino, "Ecruteak City", "Villa Syrup")
     nombre_de_mapa(destino, "Mahogany Town", "Cucharón Dorado")
+    nombre_de_mapa(destino, "Cianwood City", "Isla Conomi")
     si_no(destino)
     # sin guiones automáticos al entrar (eran los del juego original)
     for hdr, c in (("scr_seq_0615_T20_hdr", "event_T20"), ("scr_seq_0647_T23R0501_hdr", "event_T23R0501"),
@@ -404,7 +466,8 @@ def main(destino):
                    ("scr_seq_0692_T26R0701_hdr", "event_T26R0701"), ("scr_seq_0639_T23_hdr", "event_T23"),
                    ("scr_seq_0635_T22R0301_hdr", "event_T22R0301"), ("scr_seq_0693_T27_hdr", "event_T27"),
                    ("scr_seq_0555_T06R0301_hdr", "event_T06R0301"), ("scr_seq_0703_T28_hdr", "event_T28"),
-                   ("scr_seq_0578_T07R0701_hdr", "event_T07R0701")):
+                   ("scr_seq_0578_T07R0701_hdr", "event_T07R0701"), ("scr_seq_0648_T24_hdr", "event_T24"),
+                   ("scr_seq_0656_T24R0701_hdr", "event_T24R0701"), ("scr_seq_0701_T27R0501_hdr", "event_T27R0501")):
         with open(os.path.join(destino, "files", "fielddata", "script", "scr_seq", hdr + ".s"), "w") as f:
             f.write('#include "constants/scrcmd.h"\n#include "fielddata/script/scr_seq/%s.h"\n'
                     '#include "constants/init_script_types.h"\n#include "macros/script.inc"\n\n'

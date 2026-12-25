@@ -345,13 +345,120 @@ def rotulo():
     return im
 
 
+def arrozal():
+    im, d = _lienzo(16, 16, (86, 156, 158))
+    d.rectangle((0, 0, 15, 1), fill=(150, 120, 70))
+    d.rectangle((0, 0, 1, 15), fill=(150, 120, 70))
+    for x in (4, 9, 13):
+        for y in (5, 10, 14):
+            d.line((x, y - 2, x, y), fill=(190, 224, 92))
+            d.point((x - 1, y - 2), fill=(120, 184, 60))
+            d.point((x + 1, y - 1), fill=(120, 184, 60))
+    return im
+
+
+def lapida():
+    im, d = _lienzo(16, 24)
+    d.rounded_rectangle((3, 2, 12, 20), 4, fill=(188, 190, 196), outline=(80, 82, 92))
+    d.line((7, 6, 7, 13), fill=(96, 98, 108))
+    d.line((5, 8, 9, 8), fill=(96, 98, 108))
+    d.rectangle((1, 19, 14, 22), fill=(142, 144, 152), outline=(80, 82, 92))
+    for x, c in ((2, (236, 120, 130)), (13, (248, 224, 96))):
+        d.point((x, 18), fill=c)
+        d.point((x, 17), fill=c)
+    return im
+
+
+def naranjo():
+    im, d = _lienzo(32, 32)
+    d.rectangle((14, 21, 17, 30), fill=(120, 80, 44), outline=(66, 44, 30))
+    d.ellipse((2, 2, 29, 25), fill=(52, 128, 60), outline=(28, 72, 40))
+    d.ellipse((6, 4, 22, 17), fill=(78, 160, 68))
+    d.ellipse((9, 6, 17, 12), fill=(122, 190, 78))
+    for x, y in ((7, 12), (14, 7), (21, 9), (11, 18), (19, 16), (24, 17), (15, 22)):
+        d.ellipse((x, y, x + 4, y + 4), fill=(244, 150, 40), outline=(160, 82, 24))
+        d.point((x + 1, y + 1), fill=(255, 214, 120))
+    return im
+
+
+def palmera():
+    im, d = _lienzo(32, 64)
+    for y in range(20, 62, 4):
+        x = 15 + (y - 20) // 16
+        d.rectangle((x - 2, y, x + 2, y + 3), fill=(168, 116, 66), outline=(96, 64, 36))
+    hojas = ((15, 16, 1, 24), (15, 16, 31, 25), (15, 16, 3, 7), (15, 16, 29, 7), (15, 16, 16, 2))
+    for x0, y0, x1, y1 in hojas:
+        mx, my = (x0 + x1) // 2, min(y0, y1) - 3
+        d.line((x0, y0, mx, my, x1, y1), fill=(34, 104, 52), width=6)
+        d.line((x0, y0, mx, my, x1, y1), fill=(84, 172, 66), width=3)
+    d.ellipse((12, 14, 17, 19), fill=(146, 100, 56), outline=(86, 56, 30))
+    d.ellipse((16, 15, 21, 20), fill=(146, 100, 56), outline=(86, 56, 30))
+    return im
+
+
+def sillar():
+    im, d = _lienzo(32, 16, (132, 160, 156))
+    for k, y in enumerate((0, 8)):
+        d.line((0, y, 31, y), fill=(176, 204, 196))
+        d.line((0, y + 7, 31, y + 7), fill=(82, 108, 110))
+        for x in ((0, 16) if k == 0 else (8, 24)):
+            d.line((x, y + 1, x, y + 6), fill=(82, 108, 110))
+    for x, y in ((5, 3), (22, 4), (13, 12), (28, 11)):
+        d.point((x, y), fill=(104, 132, 132))
+    return im
+
+
+def alero():
+    im, d = _lienzo(32, 32, (40, 112, 116))
+    for x in range(0, 32, 8):
+        d.line((x, 0, x, 31), fill=(22, 70, 78))
+        d.line((x + 3, 0, x + 3, 31), fill=(76, 160, 156))
+        d.line((x + 4, 0, x + 4, 31), fill=(60, 138, 138))
+    for y in range(6, 32, 8):
+        d.line((0, y, 31, y), fill=(28, 86, 92))
+    d.rectangle((0, 29, 31, 31), fill=(232, 190, 96))
+    return im
+
+
+def olas():
+    im, d = _lienzo(32, 24)
+    d.rectangle((2, 1, 29, 20), fill=(34, 96, 110), outline=(232, 190, 96))
+    for y in (6, 11, 16):
+        d.line((6, y, 10, y - 2, 15, y, 20, y - 2, 25, y), fill=(236, 244, 240), width=2)
+    return im
+
+
+def escombro():
+    im, d = _lienzo(32, 16)
+    for x, y, w, h, c in ((1, 9, 9, 6, (150, 142, 132)), (8, 6, 8, 9, (182, 172, 158)), (17, 10, 7, 5, (150, 142, 132)),
+                          (22, 8, 9, 7, (116, 108, 102))):
+        d.rectangle((x, y, x + w, y + h), fill=c, outline=(70, 62, 58))
+    d.line((3, 7, 20, 13), fill=(120, 80, 44), width=3)
+    d.line((14, 3, 27, 12), fill=(146, 100, 56), width=2)
+    return im
+
+
+def ruina():
+    im, d = _lienzo(32, 32, (214, 200, 176))
+    d.polygon([(0, 0), (6, 0), (9, 7), (14, 3), (18, 11), (23, 6), (27, 9), (31, 0), (31, 0)], fill=NADA)
+    for y in (13, 21, 28):
+        d.line((0, y, 31, y), fill=(160, 144, 122))
+    for x, y in ((7, 13), (22, 13), (14, 21), (27, 21), (4, 28), (19, 28)):
+        d.line((x, y, x, y + 6), fill=(160, 144, 122))
+    d.rectangle((12, 17, 19, 31), fill=(72, 56, 48), outline=(116, 80, 50))
+    d.line((3, 15, 8, 26), fill=(130, 114, 96))
+    return im
+
+
 DIBUJOS = {"op_casco": casco, "op_vela": vela, "op_palo": palo, "op_caja": caja, "op_barril": barril,
            "op_canon": canon, "op_reja": reja, "op_bandera": bandera,
            "op_muro": muro, "op_ventanal": ventanal, "op_tejado": tejado, "op_portal": portal,
            "op_escudo": escudo, "op_estandarte": estandarte, "op_farol": farol, "op_banco": banco,
            "op_poste": poste, "op_escalera": escalera, "op_carpa": carpa, "op_pico": pico_carpa,
            "op_tienda": tienda, "op_toldo": toldo, "op_balas": balas, "op_roca": roca,
-           "op_casco_azul": casco_azul, "op_madera": madera, "op_tejas": tejas, "op_mesa": mesa, "op_rotulo": rotulo}
+           "op_casco_azul": casco_azul, "op_madera": madera, "op_tejas": tejas, "op_mesa": mesa, "op_rotulo": rotulo,
+           "op_arrozal": arrozal, "op_lapida": lapida, "op_naranjo": naranjo, "op_palmera": palmera, "op_sillar": sillar,
+           "op_alero": alero, "op_olas": olas, "op_escombro": escombro, "op_ruina": ruina}
 
 
 def _bgr555(c):

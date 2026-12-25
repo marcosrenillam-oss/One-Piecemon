@@ -13,6 +13,8 @@ def guardar(origen, nombre):
             continue
         for x in cols:
             for y in filas:
+                if y is None:
+                    continue
                 c = (round((x - w / 2) * k), round((y - h / 2) * k), round((x + w / 2) * k), round((y + h / 2) * k))
                 out.paste(im.crop(c), c[:2])
     out.save(os.path.join(m.LAMINAS, nombre + '.webp'), lossless=True)

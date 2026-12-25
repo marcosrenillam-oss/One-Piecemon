@@ -277,6 +277,27 @@ DS["gin"] = ("baratie_gin", (531, 708, 890), (610, 790, 440, 265), (140, 160))
 DS["patty"] = ("baratie_patty", (248, 421, 589), (463, 841, 587, 713), (140, 114))
 DS["pearl"] = ("baratie_pearl", (910, 1103, 1295), (258, 323, 390, 194), (70, 57))
 
+# Isla Conomi (a 1400 de ancho)
+DS["arlong"] = ("conomi_arlong", (640, 815, 995), (291, 384, 480, 198), (120, 86))
+DS["hachi"] = ("conomi_hachi", (474, 557, 638), (524, 661, 801, 390), (80, 108))
+DS["kuroobi"] = ("conomi_kuroobi", (631, 795, 956), (452, 627, 802, 277), (150, 165))
+DS["chew"] = ("conomi_chew", (630, 803, 975), (443, 611, 783, 277), (160, 160))
+DS["momoo"] = ("conomi_momoo", (621, 725, 838), (225, 288, 352, 158), (96, 58))
+for _n, _x, _y in (("nako", (141, 210, 281), (335, 383, 432, 291)), ("chabo", (488, 557, 627), (335, 383, 432, 291)),
+                   ("aldeano_a", (141, 210, 280), (745, 800, 855, 692)), ("aldeano_b", (488, 557, 627), (745, 800, 855, 692)),
+                   ("aldeana_a", (838, 907, 976), (745, 800, 855, 692)), ("aldeana_b", (1187, 1256, 1325), (745, 800, 855, 692))):
+    DS[_n] = ("conomi_atlas", _x, _y, (40, 41))
+DS["genzo"] = ("conomi_genzo", (704, 802, 896), (382, 237, 312, 165), (70, 68))
+DS["nojiko"] = ("conomi_genzo", (704, 802, 896), (778, 628, 702, 556), (70, 68))
+DS["nami"] = ("conomi_nami", (146, 189, 235), (279, 326, 225, 169), (38, 52))
+for _n, _x, _y in (("gyojin_a", (309, 352, 394), (252, None, 202, 155)), ("gyojin_b", (788, 830, 868), (252, None, 202, 155)),
+                   ("gyojin_c", (1254, 1297, 1340), (252, None, 202, 155)), ("gyojin_d", (309, 352, 394), (625, None, 575, 528)),
+                   ("gyojin_e", (1254, 1297, 1340), (625, None, 575, 528))):
+    DS[_n] = ("conomi_gyojin", _x, _y, (38, 46))          # sin fila izquierda: es la derecha en espejo
+DS["nezumi"] = ("conomi_nezumi", (592, 667, 742), (252, 196, 142, 87), (46, 54))
+GIRADA.add("pudding")
+DS["pudding"] = ("conomi_pudding", (768, 535, 690, 610), (168, 232, 297), (60, 62))
+
 # a qué muñeco de HGSS sustituye cada uno (de momento, sobre gráficos que no usamos).
 # Los vecinos sin nombre no sustituyen a nadie: son personajes originales del juego (ver gente.MUNECO)
 SUSTITUYE = {"shanks": "npc/kurt.png", "makino": "npc/twin.png",
@@ -310,7 +331,14 @@ SUSTITUYE = {"shanks": "npc/kurt.png", "makino": "npc/twin.png",
              "marino_e": "npc/steven.png", "marino_f": "npc/whitney.png", "valeria": "npc/cynthia.png",
              "krieg": "npc/palmer.png",
              "zeff": "npc/roark.png", "gin": "npc/volkner.png", "patty": "npc/crasher_wake.png",
-             "pearl": "npc/byron.png"}
+             "pearl": "npc/byron.png",
+             "arlong": "npc/ace_trainer_snow_m.png", "hachi": "npc/skier_f.png", "kuroobi": "npc/cyclist_m.png",
+             "chew": "npc/cyclist_f.png", "momoo": "npc/idol.png", "nami": "npc/maid.png", "nojiko": "npc/artist.png",
+             "genzo": "npc/cheryl.png", "nako": "npc/riley.png", "chabo": "npc/marley.png", "aldeano_a": "npc/buck.png",
+             "aldeano_b": "npc/mira.png", "aldeana_a": "npc/argenta.png", "aldeana_b": "npc/dahlia.png",
+             "nezumi": "npc/thorton.png", "pudding": "npc/darach.png", "gyojin_a": "npc/gardenia.png",
+             "gyojin_b": "npc/fantina.png", "gyojin_c": "npc/candice.png", "gyojin_d": "npc/maylene.png",
+             "gyojin_e": "npc/burglar.png"}
 ALTO = {"luffy": 28, "shanks": 30, "benn": 30, "lucky": 28, "makino": 27, "alcalde": 26, "gyoru": 29,
         "chicken": 28, "minatomo": 29, "pescador": 28, "agricultor": 28, "comerciante": 27, "vecina": 27,
         "nino": 24, "nina": 24, "alvida": 30, "koby": 26, "heppoko": 28, "peppoko": 29, "poppoko": 29,
@@ -323,7 +351,10 @@ ALTO = {"luffy": 28, "shanks": 30, "benn": 30, "lucky": 28, "makino": 27, "alcal
         "malabarista": 28, "forzudo": 31, "vigia": 29, "artillero": 29,
         "usopp": 29, "klahadore": 30, "jango": 30, "sham": 28, "buchi": 31, "kaya": 28, "merry": 28,
         "carne": 30, "johnny": 29, "yosaku": 29, "sanji": 29, "mihawk": 31, "marino_a": 28, "marino_b": 30,
-        "marino_c": 30, "marino_d": 29, "marino_e": 28, "marino_f": 28, "valeria": 29, "krieg": 31, "zeff": 31, "gin": 29, "patty": 30, "pearl": 30}
+        "marino_c": 30, "marino_d": 29, "marino_e": 28, "marino_f": 28, "valeria": 29, "krieg": 31, "zeff": 31, "gin": 29, "patty": 30, "pearl": 30, "arlong": 31, "hachi": 31, "kuroobi": 31,
+        "chew": 30, "momoo": 21, "nami": 28, "nojiko": 28, "genzo": 30, "nako": 27, "chabo": 24, "aldeano_a": 28,
+        "aldeano_b": 29, "aldeana_a": 27, "aldeana_b": 27, "nezumi": 29, "pudding": 31, "gyojin_a": 30, "gyojin_b": 31,
+        "gyojin_c": 29, "gyojin_d": 29, "gyojin_e": 31}
 
 
 # los personajes de HGSS miden unos 25 px
@@ -344,7 +375,7 @@ def limpiar(img):
 
 
 SOMBRA_OSCURA = {"kaya", "merry"}
-TOLERANCIA = {"pirata_d": 22, "zeff": 15}       # pañuelo gris claro y gorro blanco sobre fondo crema
+TOLERANCIA = {"pirata_d": 22, "zeff": 15, "nako": 16, "nezumi": 16, "aldeana_b": 18, "pudding": 18}       # pañuelo gris claro y gorro blanco sobre fondo crema
 
 
 def npc_ds(nombre):
@@ -357,6 +388,8 @@ def npc_ds(nombre):
     else:
         tiras = [(d, [(x, y) for x in cols]) for d, y in zip(FILAS_DS, filas)]
     for d, casillas in tiras:
+        if casillas[0][1] is None:                  # se hace con la otra cara en espejo
+            continue
         f = []
         for x, y in casillas:
             caja = (round((x - w / 2) * k), round((y - h / 2) * k), round((x + w / 2) * k), round((y + h / 2) * k))
@@ -366,6 +399,8 @@ def npc_ds(nombre):
         if nombre in SOMBRA_OSCURA:                 # la lámina pinta una sombra azul bajo los pies
             f = [i.crop((0, 0, i.width, round(i.height * 0.93))) for i in f]
         out[d] = [f[1], f[0], f[2]]          # quieto, paso, paso
+    if "izquierda" not in out:
+        out["izquierda"] = [i.transpose(Image.FLIP_LEFT_RIGHT) for i in out["derecha"]]
     return out
 
 

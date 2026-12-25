@@ -609,6 +609,143 @@ def cucharon_dorado():
                 puertas=p.puertas, bloqueos=p.bloqueos, adornos=a, mar=mar, orilla=False)
 
 
+def isla_conomi():
+    """La isla del naranjal, según el plano: aldea al oeste, huerto de naranjos, lápida en lo
+    alto, arrozales, ruinas al sur, muelles al sureste y la fortaleza del canal (diseño propio)."""
+    p = Plano(3, 2, fondo="~")
+    a = []
+    mar = 4.0
+    for z0, z1, x0, x1 in ((2, 4, 34, 70), (4, 8, 28, 72), (8, 12, 20, 64), (10, 16, 8, 64), (16, 22, 4, 62),
+                           (22, 30, 2, 58), (30, 36, 4, 60), (36, 44, 8, 94), (44, 46, 14, 92),
+                           (46, 52, 24, 60), (52, 58, 26, 58), (58, 60, 32, 48), (10, 30, 66, 94)):
+        p.caja(x0, z0, x1, z1, ".")
+    for x, z in ((1, 40), (4, 48), (10, 52), (19, 56), (64, 56), (93, 4), (20, 3), (76, 4), (64, 24), (90, 60)):
+        p.poner(x, z, "R")
+    # playas
+    p.caja(3, 24, 7, 36, "a", solo=".")
+    p.caja(26, 56, 58, 58, "a", solo=".")
+    p.caja(14, 44, 24, 46, "a", solo=".")
+
+    # caminos: aldea, camino grande, subida a la lápida, bajada a las ruinas y muelles
+    for x0, z0, x1, z1 in ((6, 27, 28, 29), (6, 34, 28, 36), (26, 14, 28, 36), (27, 38, 84, 40), (26, 34, 28, 40),
+                           (44, 4, 46, 40), (40, 40, 42, 54), (72, 40, 75, 44), (29, 20, 30, 23), (29, 22, 45, 23),
+                           (34, 52, 52, 54)):
+        p.caja(x0, z0, x1, z1, ":", solo=".")
+    # el río y su puente
+    p.caja(31, 30, 34, 46, "~")
+    p.caja(31, 38, 34, 40, "=")
+    # terrazas de la colina de la lápida
+    for z, x0, x1, paso in ((9, 34, 64, 44), (14, 40, 60, 44)):
+        p.caja(x0, z, x1, z + 1, "M")
+        p.caja(paso, z, paso + 2, z + 1, ":")
+        a.append(("losa", "op_escalera", paso, z - 1, 2, 3))
+    a.append(("mata", "op_lapida", 50.5, 5.8, 20, 30, 8, 16.0, (0, 0, 16, 24)))
+    p.bloqueos.add((50, 5))
+    p.arbol(52, 3)
+    p.flores(47, 3, 57, 8, 0.6, 11)
+
+    # aldea
+    for x, k in ((9, 24), (16, 24), (22, 24), (9, 31), (16, 31), (22, 31)):
+        p.casa(CASA_PUERTO, x, k)
+    for x, z in ((12, 28), (19, 35), (24, 27)):
+        pieza(a, p, "op_barril", x, z, 16, 16)
+    # la casa del naranjal y su huerta
+    p.casa(CASA_PUERTO, 30, 18, "casa_nami")
+    p.caja(34, 17, 38, 21, "H")
+    for z in (12, 16, 20):
+        for x in range(9, 41, 4):
+            if all(p.g[z + j][x + i] == "." and (x + i, z + j) not in p.bloqueos for i in (0, 1) for j in (0, 1)):
+                a.append(("mata", "op_naranjo", x + 1.0, z + 1.8, 36, 36, 12, 16.0, (0, 0, 32, 32)))
+                p.bloqueos.update((x + i, z + j) for i in (0, 1) for j in (0, 1))
+    # arrozales
+    for x0, z0 in ((11, 36), (15, 36), (19, 36), (23, 36), (11, 41), (15, 41), (19, 41), (23, 41),
+                   (48, 41), (52, 41), (56, 41), (48, 31), (52, 31), (48, 34), (52, 34)):
+        alto = 2 if z0 in (31, 34, 36) else 3
+        a.append(("losa", "op_arrozal", x0, z0, 3, alto))
+        p.bloqueos.update((x0 + i, z0 + j) for i in range(3) for j in range(alto))
+
+    # la fortaleza del canal: recinto de sillares, estanque y torre de tres alturas
+    p.caja(68, 12, 92, 28, "#")
+    p.caja(72, 20, 79, 25, "~")
+    p.caja(82, 20, 88, 25, "~")
+    p.caja(80, 28, 84, 37, "#")
+    for x0, x1, z in ((67, 80, 28.0), (84, 93, 28.0), (68, 74, 12.0), (86, 92, 12.0)):
+        a.append(("muro", "op_sillar", x0, x1, 16, 46, z, 7))
+    p.bloqueos.update((x, 27) for x in list(range(67, 80)) + list(range(84, 93)))
+    for x in (67, 92):
+        for z in range(12, 27):
+            a.append(("cubo", "op_sillar", x, z, 26))
+            p.bloqueos.add((x, z))
+    for x in (79, 84):
+        a.append(("cubo", "op_sillar", x, 27, 46))
+    for x in (70.5, 76.5, 87.5):
+        a.append(("mata", "op_olas", x, 28.1, 32, 24, 4, 20.0, (0, 0, 32, 24)))
+    for x in range(74, 86):
+        for z in range(12, 17):
+            p.bloqueos.add((x, z))
+    a.append(("muro", "op_ventanal", 74, 79, 16, 64, 17.0, 0))
+    a.append(("muro", "op_sillar", 79, 81, 16, 64, 17.0, 0))
+    a.append(("muro", "op_ventanal", 81, 86, 16, 64, 17.0, 0))
+    a.append(("muro", "op_portal", 79, 81, 16, 46, 17.1, 0))
+    a.append(("techo", "op_alero", 73.0, 87.0, 60, 84, 17.4, 12.0))
+    a.append(("muro", "op_ventanal", 76, 84, 84, 112, 15.0, 0))
+    a.append(("techo", "op_alero", 74.5, 85.5, 108, 132, 15.5, 11.0))
+    a.append(("muro", "op_sillar", 78, 82, 132, 152, 13.5, 0))
+    a.append(("techo", "op_alero", 76.5, 83.5, 148, 172, 14.0, 10.5))
+    a.append(("mata", "op_olas", 80.0, 13.8, 32, 24, 4, 170.0, (0, 0, 32, 24)))
+    for x, z in ((69, 14), (69, 24), (90, 14), (90, 24), (71, 18), (89, 18)):
+        a.append(("mata", "op_palmera", x + 0.5, z + 0.8, 34, 66, 18, 16.0, (0, 0, 32, 64)))
+        p.bloqueos.add((x, z))
+    for x, z in ((73, 27), (88, 26)):
+        pieza(a, p, "op_barril", x, z - 1, 16, 16)
+
+    # las ruinas del pueblo del sur
+    for x0, x1, z, alto in ((30, 35, 49, 40), (46, 50, 49, 30), (53, 57, 51, 44), (29, 33, 55, 28),
+                            (44, 49, 56, 38), (51, 55, 56, 26)):
+        a.append(("muro", "op_ruina", x0, x1, 16, 16 + alto, float(z), 0))
+        p.bloqueos.update((x, z - 1) for x in range(x0, x1))
+    for x, z in ((36, 49), (34, 55), (50, 50), (50, 55), (38, 52), (55, 53), (45, 50)):
+        a.append(("mata", "op_escombro", x + 0.5, z + 0.8, 30, 16, 6, 16.0, (0, 0, 32, 16)))
+        p.bloqueos.add((x, z))
+
+    # muelles
+    p.caja(66, 44, 90, 46, "=")
+    p.caja(72, 44, 75, 56, "=")
+    p.caja(80, 44, 83, 56, "=")
+    p.casa(CASA_PUERTO, 66, 40)
+    for x, z, alto in ((69, 44, 14), (70, 44, 10), (77, 44, 12), (86, 44, 14), (87, 44, 10)):
+        a.append(("cubo", "op_caja", x, z, alto))
+        p.bloqueos.add((x, z))
+    p.objeto(BARCA, 77, 52, huella=())
+    p.caja(1, 36, 8, 38, "=")
+
+    for x, z in ((6, 22), (13, 21), (25, 22), (5, 33), (19, 22), (58, 20), (60, 27), (57, 33), (10, 44), (20, 45),
+                 (28, 53), (57, 54), (38, 57), (90, 40), (62, 36), (86, 36), (31, 6), (66, 3)):
+        if p.g[z][x] in ".a" and (x, z) not in p.bloqueos:
+            a.append(("mata", "op_palmera", x + 0.5, z + 0.8, 34, 66, 18, 16.0, (0, 0, 32, 64)))
+            p.bloqueos.add((x, z))
+    for x0, z0, x1, z1 in ((34, 2, 44, 8), (56, 2, 68, 8), (22, 8, 34, 10), (48, 16, 62, 30), (48, 10, 62, 13),
+                           (34, 24, 43, 36), (10, 10, 24, 11), (86, 30, 94, 30), (58, 30, 62, 36)):
+        p.bosque(x0, z0, x1, z1)
+    p.objeto(CARTEL, 30, 36)
+    p.objeto(CARTEL, 77, 36)
+    p.objeto(CARTEL, 43, 48)
+    p.flores(4, 8, 62, 56, 0.04, 13)
+    for k, (x, z) in list(p.puertas.items()):
+        p.poner(x, z + 1, ":")
+    casa = p.puertas["casa_nami"]
+    for x, z in list(p.puertas.values()):
+        if (x, z) != casa:
+            p.bloqueos.add((x, z))
+    fuerte = (80, 17)
+    p.bloqueos.discard(fuerte)
+    p.puertas = {"casa_nami": casa, "fortaleza": fuerte}
+    acantilados(p, a, mar)
+    return dict(nombre="Isla Conomi", clave="conomi", mapa=75, mapa_nombre="MAP_CIANWOOD", matriz="map_matrix_0038",
+                ancho=3, alto=2, rejilla=p.rejilla(), edificios=p.edificios, puertas=p.puertas,
+                bloqueos=p.bloqueos, adornos=a, mar=mar, orilla=False)
+
+
 def enmarcar(isla):
     """Rodea el mapa con un trozo más por cada lado (bosque en tierra, mar en el agua) para que
     la cámara nunca enseñe el vacío. Todo lo que hay en el mapa se desplaza 32 casillas."""
@@ -646,4 +783,5 @@ def enmarcar(isla):
     return isla
 
 
-ISLAS = [enmarcar(i) for i in (villa_foosha(), barco_alvida(), shells_town(), orange_town(), villa_syrup(), cucharon_dorado())]
+ISLAS = [enmarcar(i) for i in (villa_foosha(), barco_alvida(), shells_town(), orange_town(), villa_syrup(), cucharon_dorado(),
+                              isla_conomi())]
