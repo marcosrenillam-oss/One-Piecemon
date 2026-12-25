@@ -35,21 +35,6 @@ def guardar16(idx, paleta, ruta):
     im.save(ruta, bits=4)
 
 
-def hoja_hgss(por_dir, alto, correr=True):
-    """por_dir: {'arriba'|'abajo'|'izquierda'|'derecha': [quieto, paso1, paso2]} (RGBA sin escalar)
-    -> (índices, paleta). Protagonista: 32 fotogramas (andar y correr); NPC: 16 (andar)."""
-    ref = por_dir["abajo"][0]
-    esc = alto / ref.height
-    cuadros = []
-    for d in ("arriba", "abajo", "izquierda", "derecha"):
-        q, p1, p2 = [L.colocar(L.escalar(f, esc), 32, 32, abajo=PIES) for f in por_dir[d]]
-        cuadros += [q, p1, q, p2]
-    if correr:
-        cuadros = cuadros + cuadros                  # correr = andar
-    pal = L.paleta_comun(cuadros)
-    return np.vstack([L.indexar(c, pal) for c in cuadros]).astype(np.uint8), pal
-
-
 def _sin_halo(img):
     """Antes de reducir: quita la sombra pintada bajo los pies y el cerco claro del fondo."""
     a = np.array(img).astype(int)
@@ -163,11 +148,56 @@ def hoja_nativa(por_dir, alto):
     return np.vstack(cuadros), pal
 
 
-def luffy_base():
-    lam = Image.open(os.path.join(REF, "luffy_mapa_4_formas.webp")).convert("RGB")
-    filas = LM.filas_forma(lam, 110, 442, LM.FILAS4, 3)
-    abajo, arriba, derecha, izquierda = filas
-    return {"abajo": abajo, "arriba": arriba, "derecha": derecha, "izquierda": izquierda}
+# las cinco formas de Luffy andando: (png del protagonista o de uno de repuesto, alto del cuerpo base)
+# Cada forma usa el hueco de un muñeco de jugador que este juego no saca nunca (ver protagonista.py).
+FORMAS_MAPA = {"base": "player_m.png", "g2": "player_f.png", "g3": "player_m_rocket.png",
+               "g4": "player_f_rocket.png", "g5": "pl_player_f.png"}
+
+
+def luffy_forma(forma):
+    """Las 4 direcciones x [quieto, paso, paso] de una forma, tal como están en la lámina, y la
+    altura de Luffy base de frente en esa misma lámina (para que todas salgan a la misma escala)."""
+    lam_n, x0, x1, n, (q, p1, p2) = LM.FORMAS[forma]
+    lam = Image.open(os.path.join(REF, lam_n + ".webp")).convert("RGB")
+    cuatro = lam_n.endswith("4_formas")
+    filas = LM.filas_forma(lam, x0, x1, LM.FILAS4 if cuatro else LM.FILAS5, n)
+    abajo, arriba, derecha, izquierda = [[f[q], f[p1], f[p2]] for f in filas]
+    bx0, bx1 = (110, 442) if cuatro else LM.BASE5
+    base = LM.filas_forma(lam, bx0, bx1, (LM.FILAS4 if cuatro else LM.FILAS5)[:1], 3 if cuatro else 4)[0][0]
+    return {"abajo": abajo, "arriba": arriba, "derecha": derecha, "izquierda": izquierda}, base.height
+
+
+def hoja_luffy(forma, alto):
+    """32 fotogramas de 32x32 (andar y correr) con los píxeles de la lámina: se reduce eligiendo
+    color por casilla, sin mezclar, y se centra el cuerpo (no el vapor) para que no baile."""
+    figs, ref = luffy_forma(forma)
+    todas = [f for v in figs.values() for f in v]
+    pal = L.paleta_croma(todas, 15)
+    lum = np.array(pal).astype(float).mean(axis=1)
+    oscuros = lum < 70
+    esc = alto / ref
+    cuadros = []
+    for d in ("arriba", "abajo", "izquierda", "derecha"):
+        tres = []
+        for f in figs[d]:
+            idx = _reducir(L.indexar(f, pal), esc, oscuros, 15)
+            if d != "arriba":
+                for ox, oy in _ojos(f):
+                    x, y = int(ox * esc), int(oy * esc)
+                    for yy in (y, y + 1):
+                        if 0 < yy < idx.shape[0] - 1 and 0 < x < idx.shape[1] - 1 and idx[yy, x]:
+                            idx[yy, x] = 1 + int(lum.argmin())
+            hh, ww = idx.shape
+            cx = int(round(np.nonzero(idx)[1].mean() + 0.5))
+            lienzo = np.zeros((32, 32), np.uint8)
+            x0, y0 = 16 - cx, 32 - PIES - hh
+            sx, sy = max(0, -x0), max(0, -y0)
+            trozo = idx[sy:, sx:sx + 32 - max(0, x0)]
+            lienzo[max(0, y0):max(0, y0) + trozo.shape[0], max(0, x0):max(0, x0) + trozo.shape[1]] = trozo
+            tres.append(lienzo)
+        q, p1, p2 = tres
+        cuadros += [q, p1, q, p2]
+    return np.vstack(cuadros + cuadros), pal
 
 
 # NPC de las láminas: (lámina, fila y0-y1, x de cada dirección, nº de pasos dibujados,
@@ -462,12 +492,58 @@ def npc(nombre):
     return out
 
 
+# especie de cada forma de Luffy -> muñeco que lleva el jugador
+ESPECIE_A_MUNECO = {"BULBASAUR": "SPRITE_HERO", "IVYSAUR": "SPRITE_HEROINE", "VENUSAUR": "SPRITE_RHERO",
+                    "CHARMANDER": "SPRITE_RHEROINE", "CHARMELEON": "SPRITE_PL_GIRL01C"}
+
+
+def muneco_segun_la_forma(destino):
+    """El muñeco del mapa cambia con la forma que tenga Luffy en la banda."""
+    ruta = os.path.join(destino, "src", "player_avatar.c")
+    with open(ruta) as f:
+        c = f.read()
+    firma = "u32 PlayerAvatar_GetSpriteByStateAndGender(s32 state, u32 gender) {\n    if (gender == PLAYER_GENDER_MALE) {\n"
+    assert c.count(firma) == 1
+    funcion = ("static u32 OnePiece_MunecoDeLuffy(void) {\n"
+               "    Party *party = SaveArray_Party_Get(SaveData_Get());\n"
+               "    int i, n = Party_GetCount(party);\n"
+               "    for (i = 0; i < n; i++) {\n"
+               "        switch (GetMonData(Party_GetMonByIndex(party, i), MON_DATA_SPECIES, NULL)) {\n"
+               + "".join("        case SPECIES_%s:\n            return %s;\n" % p for p in ESPECIE_A_MUNECO.items())
+               + "        }\n    }\n    return SPRITE_HERO;\n}\n\n")
+    c = c.replace(firma, funcion + firma +
+                  "        // One-Piecemon: en barca y bici aparte, el jugador es Luffy en su forma actual\n"
+                  "        if (state != PLAYER_STATE_CYCLING && state != PLAYER_STATE_SURFING) {\n"
+                  "            return OnePiece_MunecoDeLuffy();\n        }\n")
+    c = c.replace('#include "overlay_00_thumb.h"\n', '#include "constants/species.h"\n#include "overlay_00_thumb.h"\n'
+                  '#include "party.h"\n#include "pokemon.h"\n#include "save.h"\n')
+    with open(ruta, "w") as f:
+        f.write(c)
+    # al volver de un combate el mapa reutiliza el muñeco: se le pone el de ahora antes de dibujarlo
+    ruta = os.path.join(destino, "src", "field", "fieldmap.c")
+    with open(ruta) as f:
+        c = f.read()
+    antes = "    ov01_022057DC(fieldSystem->mapObjectManager);\n"
+    assert c.count(antes) == 1
+    c = c.replace(antes, "    MapObject_SetSpriteID(PlayerAvatar_GetMapObject(fieldSystem->playerAvatar),\n"
+                         "        PlayerAvatar_GetSpriteByStateAndGender(PlayerAvatar_GetState(fieldSystem->playerAvatar),\n"
+                         "            PlayerAvatar_GetGender(fieldSystem->playerAvatar)));\n" + antes)
+    with open(ruta, "w") as f:
+        f.write(c)
+    print("player_avatar.c: el muñeco cambia con la forma de Luffy")
+
+
 def main(destino):
     carpeta = os.path.join(destino, "files", "fielddata", "field_sprites", "player")
     os.makedirs(carpeta, exist_ok=True)
-    idx, pal = hoja_hgss(luffy_base(), ALTO["luffy"])
-    guardar16(idx, pal, os.path.join(carpeta, "player_m.png"))
-    print("player_m.png (Luffy)")
+    for forma, archivo in FORMAS_MAPA.items():
+        idx, pal = hoja_luffy(forma, ALTO["luffy"])
+        guardar16(idx, pal, os.path.join(carpeta, archivo))
+        print("%s (Luffy %s)" % (archivo, forma))
+    # al guardar la partida sale un muñeco aparte: que sea Luffy también
+    idx, pal = hoja_luffy("base", ALTO["luffy"])
+    guardar16(idx[4 * 32:6 * 32], pal, os.path.join(carpeta, "player_m_save.png"))
+    muneco_segun_la_forma(destino)
     base = os.path.join(destino, "files", "fielddata", "field_sprites")
     for nombre, archivo in SUSTITUYE.items():
         os.makedirs(os.path.dirname(os.path.join(base, archivo)), exist_ok=True)

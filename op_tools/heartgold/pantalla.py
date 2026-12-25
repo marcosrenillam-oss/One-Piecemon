@@ -320,8 +320,8 @@ ETIQUETAS = {
         18: "No se ha podido guardar.", 21: ["Guardando muchos datos...\n", "No apagues la consola."],
         81: "¿Guardamos la partida?", 82: ["Ya hay una partida guardada.\n", "¿Escribimos encima?"],
     },
-    "0442": {0: "CONTINUAR", 1: "PARTIDA NUEVA", 13: "PIRATA", 14: "TIEMPO", 16: "INSIGNIAS"},
-    "0423": {5: "PIRATA:", 6: "INSIGNIAS:", 8: "TIEMPO:"},
+    "0442": {0: "CONTINUAR", 1: "PARTIDA NUEVA", 13: "PIRATA", 14: "TIEMPO", 16: "BANDERAS"},
+    "0423": {5: "PIRATA:", 6: "BANDERAS:", 8: "TIEMPO:"},
     "0013": {130: "SÍ"},
     "0045": dict(enumerate([
         "OPCIONES", "TEXTO", "ANIMACIONES", "ESTILO", "SONIDO", "BOTONES", "MARCO",
