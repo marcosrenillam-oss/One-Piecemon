@@ -77,6 +77,9 @@ puertas = {i["clave"]: i["puertas"] for i in ISLAS}
 # en coordenadas del dibujo original, como el resto de MAPAS: desplazar() les suma el margen después
 _MARGEN = next(i["desfase"] for i in ISLAS if i["clave"] == "foosha")
 F = {n: (x - _MARGEN, z - _MARGEN) for n, (x, z) in puertas["foosha"].items()}
+# para la cinemática de viaje (viaje.py): el número de cada isla
+ORDEN = [i["clave"] for i in ISLAS]
+ORDEN_DE_MAPA = {i["mapa_nombre"]: n for n, i in enumerate(ISLAS)}
 DIR_NORTE, DIR_SUR, DIR_OESTE, DIR_ESTE = "DIR_NORTH", "DIR_SOUTH", "DIR_WEST", "DIR_EAST"
 
 MAPAS = {
@@ -587,9 +590,9 @@ def escribir(destino, clave, m):
         nombre = nuevo()
         fuente.append("%s:\n\tPlaySE SEQ_SE_DP_SELECT\n\tLockAll\n\tNPCMsg %s\n\tYesNo VAR_SPECIAL_RESULT\n"
                       "\tCompare VAR_SPECIAL_RESULT, 1\n\tGoToIfEq %s_no\n\tCloseMsg\n"
-                      "\tFadeScreen 6, 1, 0, RGB_BLACK\n\tWaitFade\n\tWarp %s, 0, %d, %d, %s\n"
+                      "\tFadeScreen 6, 1, 0, RGB_BLACK\n\tWaitFade\n\tOpViaje %d, %d\n\tRestoreOverworld\n\tWarp %s, 0, %d, %d, %s\n"
                       "\tFadeScreen 6, 1, 1, RGB_BLACK\n\tWaitFade\n\tReleaseAll\n\tEnd\n\n"
-                      "%s_no:\n\tCloseMsg\n\tReleaseAll\n\tEnd\n" % (nombre, mensaje(pregunta), nombre, mapa, dx, dz, mira, nombre))
+                      "%s_no:\n\tCloseMsg\n\tReleaseAll\n\tEnd\n" % (nombre, mensaje(pregunta), nombre, ORDEN.index(clave), ORDEN_DE_MAPA[mapa], mapa, dx, dz, mira, nombre))
         fondos.append({"scriptId": "_EV_scr_seq_%s_%03d + 1" % (ident, n), "type": 0, "x": x, "z": z, "y": 0, "dir": 4})
 
     total = len(nombres)
