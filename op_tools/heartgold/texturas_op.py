@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""Texturas propias de One-Piecemon para los mapas 3D (dibujadas aquí, píxel a píxel).
+
+Se añaden al juego de texturas del exterior (files/a/0/4/4, el 2) en formato de 16 colores.
+Los materiales se copian de uno del juego del que solo cambian el tamaño y la repetición.
+"""
+import random
+import struct
+
+from PIL import Image, ImageDraw
+
+import nsbmd
+
+NADA = (255, 0, 255)
+
+
+def _lienzo(w, h, fondo=NADA):
+    im = Image.new("RGB", (w, h), fondo)
+    return im, ImageDraw.Draw(im)
+
+
+def casco():
+    im, d = _lienzo(32, 16, (112, 44, 36))
+    d.rectangle((0, 0, 31, 2), fill=(222, 196, 140))
+    d.line((0, 3, 31, 3), fill=(72, 28, 26))
+    for y in (7, 11):
+        d.line((0, y, 31, y), fill=(84, 32, 28))
+        d.line((0, y + 1, 31, y + 1), fill=(140, 60, 46))
+    for x, y in ((5, 5), (21, 5), (13, 9), (29, 9), (9, 13), (25, 13)):
+        d.point((x, y), fill=(60, 24, 22))
+    d.rectangle((0, 14, 31, 15), fill=(66, 44, 34))
+    return im
+
+
+def vela():
+    im, d = _lienzo(32, 32)
+    d.polygon([(2, 3), (29, 3), (31, 24), (27, 29), (16, 27), (5, 29), (0, 24)], fill=(240, 232, 208))
+    d.polygon([(2, 3), (8, 3), (7, 28), (5, 29), (0, 24)], fill=(214, 204, 178))
+    d.polygon([(26, 3), (29, 3), (31, 24), (27, 29), (24, 28)], fill=(206, 196, 170))
+    for x in (12, 20):
+        d.line((x, 4, x - 1, 27), fill=(222, 212, 188))
+    d.rectangle((0, 1, 31, 3), fill=(150, 100, 56))
+    d.line((0, 1, 31, 1), fill=(190, 136, 80))
+    d.line((5, 29, 16, 27), fill=(170, 156, 130))
+    d.line((16, 27, 27, 29), fill=(170, 156, 130))
+    return im
+
+
+def palo():
+    im, d = _lienzo(8, 64, (150, 98, 54))
+    d.line((0, 0, 0, 63), fill=(80, 50, 30))
+    d.line((7, 0, 7, 63), fill=(80, 50, 30))
+    d.line((2, 0, 2, 63), fill=(196, 142, 86))
+    d.line((5, 0, 5, 63), fill=(118, 76, 42))
+    for y in (10, 34, 56):
+        d.rectangle((0, y, 7, y + 2), fill=(96, 96, 108))
+        d.line((0, y, 7, y), fill=(150, 150, 162))
+    return im
+
+
+def caja():
+    im, d = _lienzo(16, 16, (172, 122, 66))
+    d.rectangle((0, 0, 15, 15), outline=(92, 62, 34))
+    d.rectangle((2, 2, 13, 13), outline=(120, 82, 44))
+    d.line((3, 3, 12, 12), fill=(212, 164, 96), width=2)
+    d.line((1, 1, 14, 1), fill=(212, 164, 96))
+    for p in ((2, 2), (13, 2), (2, 13), (13, 13)):
+        d.point(p, fill=(70, 70, 80))
+    return im
+
+
+def barril():
+    im, d = _lienzo(16, 16)
+    d.rounded_rectangle((2, 0, 13, 15), radius=3, fill=(164, 108, 58), outline=(78, 48, 28))
+    d.line((5, 2, 5, 13), fill=(204, 148, 88))
+    d.line((10, 2, 10, 13), fill=(124, 80, 44))
+    for y in (3, 11):
+        d.rectangle((2, y, 13, y + 1), fill=(92, 92, 104))
+        d.line((4, y, 9, y), fill=(150, 150, 162))
+    return im
+
+
+def canon():
+    im, d = _lienzo(16, 16)
+    d.rectangle((3, 9, 12, 13), fill=(140, 92, 50), outline=(74, 46, 26))
+    d.ellipse((2, 12, 6, 15), fill=(60, 42, 30))
+    d.ellipse((9, 12, 13, 15), fill=(60, 42, 30))
+    d.rounded_rectangle((4, 1, 11, 11), radius=3, fill=(62, 66, 78), outline=(24, 26, 34))
+    d.ellipse((5, 1, 10, 4), fill=(20, 20, 26))
+    d.line((6, 5, 6, 9), fill=(120, 126, 142))
+    return im
+
+
+def reja():
+    im, d = _lienzo(32, 32, (44, 30, 22))
+    for k in range(3, 32, 6):
+        d.rectangle((k, 0, k + 1, 31), fill=(150, 102, 58))
+        d.rectangle((0, k, 31, k + 1), fill=(176, 124, 72))
+    d.rectangle((0, 0, 31, 31), outline=(120, 82, 46), width=3)
+    d.rectangle((0, 0, 31, 31), outline=(82, 54, 32))
+    return im
+
+
+def bandera():
+    im, d = _lienzo(32, 32)
+    d.polygon([(0, 4), (10, 2), (20, 6), (31, 3), (29, 22), (19, 25), (9, 21), (0, 23)], fill=(30, 30, 38))
+    d.line((4, 7, 27, 21), fill=(232, 232, 224), width=2)      # huesos en aspa
+    d.line((4, 21, 27, 7), fill=(232, 232, 224), width=2)
+    d.ellipse((10, 6, 21, 17), fill=(240, 240, 232))
+    d.rectangle((13, 15, 18, 19), fill=(240, 240, 232))
+    d.rectangle((12, 10, 14, 13), fill=(30, 30, 38))
+    d.rectangle((17, 10, 19, 13), fill=(30, 30, 38))
+    d.point((15, 15), fill=(30, 30, 38))
+    d.point((16, 15), fill=(30, 30, 38))
+    return im
+
+
+DIBUJOS = {"op_casco": casco, "op_vela": vela, "op_palo": palo, "op_caja": caja, "op_barril": barril,
+           "op_canon": canon, "op_reja": reja, "op_bandera": bandera}
+
+
+def _bgr555(c):
+    return (c[0] >> 3) | ((c[1] >> 3) << 5) | ((c[2] >> 3) << 10)
+
+
+def textura(im):
+    """(parámetro, extra, datos), (bandera, paleta) en formato de 16 colores."""
+    w, h = im.size
+    pix = [im.getpixel((x, y)) for y in range(h) for x in range(w)]
+    transp = NADA in pix
+    cols = ([NADA] if transp else []) + sorted(set(pix) - {NADA})
+    assert len(cols) <= 16, "demasiados colores: %d" % len(cols)
+    idx = [cols.index(p) for p in pix]
+    datos = bytes(idx[i] | (idx[i + 1] << 4) for i in range(0, len(idx), 2))
+    tam = lambda v: v.bit_length() - 4                              # 8 -> 0, 16 -> 1, 32 -> 2, 64 -> 3
+    param = (tam(w) << 20) | (tam(h) << 23) | (3 << 26) | ((1 << 29) if transp else 0)
+    extra = 0x80008000 | w | (h << 11)
+    pal = b"".join(struct.pack("<H", _bgr555(c)) for c in cols)
+    pal += b"\0" * (32 - len(pal))
+    return (param, extra, datos), (0, pal)
+
+
+def anadir(destino_btx):
+    """Añade nuestras texturas a un BTX0 del juego y devuelve el nuevo."""
+    tex, plt = nsbmd.texturas(destino_btx, nsbmd.u32(destino_btx, 16))
+    for nombre, dibujo in DIBUJOS.items():
+        tex[nombre], plt[nombre + "_pl"] = textura(dibujo())
+    return nsbmd.btx_escribir(tex, plt)
+
+
+def materiales(modelo_mat):
+    """Materiales para las texturas propias, a partir de uno del juego."""
+    out = {}
+    for nombre, dibujo in DIBUJOS.items():
+        w, h = dibujo().size
+        bloque = bytearray(modelo_mat["bloque"])
+        param = struct.unpack_from("<I", bloque, 20)[0] | (3 << 16)      # se repite en los dos sentidos
+        struct.pack_into("<I", bloque, 20, param)
+        struct.pack_into("<HH", bloque, 32, w, h)
+        struct.pack_into("<ii", bloque, 36, 4096, 4096)
+        out[nombre] = dict(mat="m_" + nombre, tex=nombre, plt=nombre + "_pl", bloque=bytes(bloque))
+    return out

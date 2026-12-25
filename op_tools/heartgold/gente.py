@@ -24,10 +24,14 @@ MUNECO = {
     "chicken": "SPRITE_GSWOMAN1", "minatomo": "SPRITE_GSFIGHTER", "pescador": "SPRITE_GSMAN3",
     "agricultor": "SPRITE_GSMAN2", "comerciante": "SPRITE_GSWOMAN2", "vecina": "SPRITE_GSOLDWOMAN1",
     "nino": "SPRITE_GSBOY1", "nina": "SPRITE_GSGIRL1",
+    "alvida": "SPRITE_REPORTER", "koby": "SPRITE_WAITER", "heppoko": "SPRITE_BADMAN",
+    "peppoko": "SPRITE_GANG", "poppoko": "SPRITE_WORKMAN", "pirata_a": "SPRITE_BOARDER",
+    "pirata_b": "SPRITE_FIRE", "pirata_c": "SPRITE_CLOWN", "pirata_d": "SPRITE_MANIA",
 }
 
 puertas = {i["clave"]: i["puertas"] for i in ISLAS}
 F = puertas["foosha"]
+DIR_NORTE, DIR_SUR, DIR_OESTE, DIR_ESTE = "DIR_NORTH", "DIR_SOUTH", "DIR_WEST", "DIR_EAST"
 
 MAPAS = {
     # exterior de Villa Foosha (ocupa el mapa de Pueblo Primavera)
@@ -50,6 +54,25 @@ MAPAS = {
             (24, 15, ["PARTYS BAR", "Comida, bebida y buena compañía."]),
         ],
         puertas=[(F["bar"], "MAP_AZALEA_KURT_HOUSE", 0)],
+        viajes=[((32, 31), ["La balsa está lista.", "¿Quieres zarpar?"], "MAP_CHERRYGROVE", 6, 15, DIR_ESTE)],
+    ),
+    # cubierta del barco de Alvida (ocupa el mapa de Ciudad Cerezo)
+    "alvida": dict(
+        eventos="064_T21", guion="scr_seq_0850_T21", textos="msg_0550_T21", constantes="event_T21",
+        gente=[
+            ("alvida", 21, 16, IZQUIERDA, QUIETO, ["Alvida: ¿Quién te ha dado permiso", "para subir a mi barco?"]),
+            ("koby", 9, 13, ABAJO, QUIETO, ["Koby: ¡Ah! Me has asustado...", "Yo solo friego la cubierta."]),
+            ("heppoko", 18, 17, IZQUIERDA, MIRA, ["Heppoko: La capitana no está de humor.", "Yo en tu lugar no haría ruido."]),
+            ("peppoko", 16, 13, ABAJO, MIRA, ["Peppoko: Desde la proa lo veo todo.", "Incluso a los polizones."]),
+            ("poppoko", 11, 18, DERECHA, MIRA, ["Poppoko: ¿Traes algo de comer?", "Llevo una hora sin picar nada."]),
+            ("pirata_a", 9, 17, ARRIBA, MIRA, ["Estoy contando los barriles.", "Siempre me falta uno."]),
+            ("pirata_b", 23, 18, IZQUIERDA, MIRA, ["Estos cañones pesan una barbaridad."]),
+            ("pirata_c", 7, 16, DERECHA, MIRA, ["¿Te juegas unas monedas a las cartas?"]),
+            ("pirata_d", 20, 13, ABAJO, MIRA, ["El viento está cambiando.", "Se acerca marejada."]),
+        ],
+        carteles=[],
+        puertas=[],
+        viajes=[((3, 15), ["Tu balsa está amarrada abajo.", "¿Volver a Villa Foosha?"], "MAP_NEW_BARK", 32, 30, DIR_NORTE)],
     ),
     # interior del Partys Bar (de momento, sobre la sala de madera de Kurt)
     "bar": dict(
@@ -100,7 +123,18 @@ def escribir(destino, clave, m):
         defs.append("#define obj_%s_%s %d" % (ident, quien, k))
     for x, z, lineas in m["carteles"]:
         n = guion(lineas, False)
-        fondos.append({"scriptId": "_EV_scr_seq_%s_%03d + 1" % (ident, n), "type": 0, "x": x, "z": z, "y": 0, "dir": 0})
+        fondos.append({"scriptId": "_EV_scr_seq_%s_%03d + 1" % (ident, n), "type": 0, "x": x, "z": z, "y": 0, "dir": 4})
+
+    for (x, z), pregunta, mapa, dx, dz, mira in m.get("viajes", ()):
+        n = len(mensajes)
+        mensajes.append({"id": "%s_%05d" % (t, n), "en_US": paginas(pregunta)})
+        nombre = "scr_seq_%s_%03d" % (ident, n)
+        fuente.append("%s:\n\tPlaySE SEQ_SE_DP_SELECT\n\tLockAll\n\tNPCMsg %s_%05d\n\tYesNo VAR_SPECIAL_RESULT\n"
+                      "\tCompare VAR_SPECIAL_RESULT, 1\n\tGoToIfEq %s_no\n\tCloseMsg\n"
+                      "\tFadeScreen 6, 1, 0, RGB_BLACK\n\tWaitFade\n\tWarp %s, 0, %d, %d, %s\n"
+                      "\tFadeScreen 6, 1, 1, RGB_BLACK\n\tWaitFade\n\tReleaseAll\n\tEnd\n\n"
+                      "%s_no:\n\tCloseMsg\n\tReleaseAll\n\tEnd\n" % (nombre, t, n, nombre, mapa, dx, dz, mira, nombre))
+        fondos.append({"scriptId": "_EV_scr_seq_%s_%03d + 1" % (ident, n), "type": 0, "x": x, "z": z, "y": 0, "dir": 4})
 
     total = len(mensajes)
     nombres = ["scr_seq_%s_%03d" % (ident, n) for n in range(total)]
@@ -128,6 +162,18 @@ def escribir(destino, clave, m):
         json.dump(eventos, f, indent=1)
 
 
+def si_no(destino):
+    """El «sí / no» de las preguntas, en español."""
+    p = os.path.join(destino, "files", "msgdata", "msg", "msg_0191.json")
+    with open(p) as f:
+        d = json.load(f)
+    for m in d["messages"]:
+        if m["id"] in ("msg_0191_00042", "msg_0191_00043"):
+            m["en_US"] = "SÍ" if m["id"].endswith("42") else "NO"
+    with open(p, "w") as f:
+        json.dump(d, f, ensure_ascii=False, indent=2)
+
+
 def nombre_de_mapa(destino, viejo, nuevo):
     d = os.path.join(destino, "files", "msgdata", "msg")
     for f in os.listdir(d):
@@ -142,8 +188,11 @@ def main(destino):
         escribir(destino, clave, m)
         print("gente de %-8s %2d personas, %d carteles" % (clave, len(m["gente"]), len(m["carteles"])))
     nombre_de_mapa(destino, "New Bark Town", "Villa Foosha")
+    nombre_de_mapa(destino, "Cherrygrove City", "Barco de Alvida")
+    si_no(destino)
     # sin guiones automáticos al entrar (eran los del juego original)
-    for hdr, c in (("scr_seq_0615_T20_hdr", "event_T20"), ("scr_seq_0647_T23R0501_hdr", "event_T23R0501")):
+    for hdr, c in (("scr_seq_0615_T20_hdr", "event_T20"), ("scr_seq_0647_T23R0501_hdr", "event_T23R0501"),
+                   ("scr_seq_0623_T21_hdr", "event_T21")):
         with open(os.path.join(destino, "files", "fielddata", "script", "scr_seq", hdr + ".s"), "w") as f:
             f.write('#include "constants/scrcmd.h"\n#include "fielddata/script/scr_seq/%s.h"\n'
                     '#include "constants/init_script_types.h"\n#include "macros/script.inc"\n\n'

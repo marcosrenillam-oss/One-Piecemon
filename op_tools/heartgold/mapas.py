@@ -14,6 +14,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import nsbmd
+import texturas_op
 from islas import ISLAS
 
 LAND_ORIGINALES = 676        # miembros del NARC de mapas del juego sin tocar
@@ -137,11 +138,48 @@ TERRENO = {
     "M": ("cliffkn", True),       # montaña
     "h": ("grass01gs", False),    # hierba alta
     "H": ("grass02", True),       # huerto
+    "d": ("bridge_c", False),     # cubierta de barco
 }
 TAM = {"grass02": 16, "flower01": 16, "flower02": 16, "egrass": 16}
 
 
-def geometria(rejilla):
+def adornos(lz, lista, ox, oz):
+    """Piezas sueltas de un mapa en casillas del mapa entero; (ox, oz) = origen del trozo."""
+    def mundo(x, z):
+        return -256 + 16 * (x - ox), -256 + 16 * (z - oz)
+
+    for a in lista:
+        tipo, tex = a[0], a[1]
+        if not (ox <= a[2] < ox + 32 and oz <= a[-1 if tipo == "pared" else 3] < oz + 32 + 1):
+            continue
+        if tipo == "mata":                       # (x, z, ancho, alto, caída, altura de la base)
+            x, z, ancho, alto, caida, base, uv = a[2:]
+            cx, cz = mundo(x, z)
+            lz.mata(tex, cx, cz, ancho, alto, caida, base=base, uv=uv)
+        elif tipo == "cubo":                     # (x, z, alto): tapa y cara sur de una casilla
+            x, z, alto = a[2:]
+            x0, z0 = mundo(x, z)
+            y = SUELO + alto
+            lz.cara(tex, [((x0 + 1, y, z0 + 2), (0, 0)), ((x0 + 1, y, z0 + 15), (0, 16)),
+                          ((x0 + 15, y, z0 + 15), (16, 16)), ((x0 + 15, y, z0 + 2), (16, 0))])
+            lz.cara(tex, [((x0 + 1, SUELO, z0 + 15), (0, 16)), ((x0 + 15, SUELO, z0 + 15), (16, 16)),
+                          ((x0 + 15, y, z0 + 15), (16, 0)), ((x0 + 1, y, z0 + 15), (0, 0))])
+        elif tipo == "pared":                    # (x0, x1, y abajo, y arriba, z): cara que mira al sur
+            xa, xb, y0, y1, z = a[2:]
+            wa, wz = mundo(xa, z)
+            wb = mundo(xb, z)[0]
+            s0, s1 = 0, 16 * (xb - xa)
+            lz.cara(tex, [((wa, y0, wz), (s0, 16)), ((wb, y0, wz), (s1, 16)), ((wb, y1, wz), (s1, 0)),
+                          ((wa, y1, wz), (s0, 0))])
+        elif tipo == "piso":                     # (x, z, ancho, fondo) sobre el suelo
+            x, z, an, fo = a[2:]
+            x0, z0 = mundo(x, z)
+            y = SUELO + 0.4
+            lz.cara(tex, [((x0, y, z0), (0, 0)), ((x0, y, z0 + 16 * fo), (0, 32)),
+                          ((x0 + 16 * an, y, z0 + 16 * fo), (32, 32)), ((x0 + 16 * an, y, z0), (32, 0))])
+
+
+def geometria(rejilla, mar=MAR, orilla=True, extras=(), origen=(0, 0)):
     """rejilla: 32 cadenas de 32 letras -> (Lienzo, permisos)"""
     lz = Lienzo()
     permisos = [0] * 1024
@@ -150,14 +188,14 @@ def geometria(rejilla):
             tex, bloq = TERRENO[c]
             cx, cz = -256 + 16 * tx + 8, -256 + 16 * ty + 8
             if c == "~" or c == "R":
-                lz.suelo(tex, tx, ty, y=MAR)
-                if ty and rejilla[ty - 1][tx] not in "~R=":     # orilla: baja hasta el agua con espuma
+                lz.suelo(tex, tx, ty, y=mar)
+                if orilla and ty and rejilla[ty - 1][tx] not in "~R=":     # orilla: baja hasta el agua con espuma
                     x0, z0 = -256 + 16 * tx, -256 + 16 * ty
                     s0 = (16 * tx) % 32
-                    lz.cara("swave_p", [((x0, SUELO, z0), (s0, 0)), ((x0, MAR, z0 + 6), (s0, 16)),
-                                        ((x0 + 16, MAR, z0 + 6), (s0 + 16, 16)), ((x0 + 16, SUELO, z0), (s0 + 16, 0))])
+                    lz.cara("swave_p", [((x0, SUELO, z0), (s0, 0)), ((x0, mar, z0 + 6), (s0, 16)),
+                                        ((x0 + 16, mar, z0 + 6), (s0 + 16, 16)), ((x0 + 16, SUELO, z0), (s0 + 16, 0))])
             elif c == "=":
-                lz.suelo("sea_un", tx, ty, y=MAR)
+                lz.suelo("sea_un", tx, ty, y=mar)
                 lz.suelo(tex, tx, ty)
             elif c == "M":
                 lz.suelo("cliffkn", tx, ty, y=34.0)
@@ -192,6 +230,7 @@ def geometria(rejilla):
             if c == "T":
                 lz.mata("tree01gs", -256 + 16 * tx + 16, -256 + 16 * ty + 28, 64, 50, abs(ARBOL_Z) * 0.8,
                         uv=(0, 0, 64, 64))
+    adornos(lz, extras, *origen)
     return lz, permisos
 
 
@@ -250,6 +289,12 @@ def construir(destino):
     usadas = {"grass01gs", "grass02", "road01", "roadkk_01", "beach01", "bridge_c", "sea_un", "flower01",
               "flower02", "tree01gs", "fence_b", "sea_rock", "swave_p", "rock01", "cliffkn", "wall01_g", "egrass", "egrass_u"}
     mats, (info, nodos) = materiales(lands, usadas)
+    mats.update(texturas_op.materiales(mats["fence_b"]))
+    ruta_tex = os.path.join(destino, "files", "a", "0", "4", "4")
+    paquetes, fnt_tex = nsbmd.narc_leer(open(ruta_tex, "rb").read())
+    paquetes[2] = texturas_op.anadir(paquetes[2])
+    with open(ruta_tex, "wb") as f:
+        f.write(nsbmd.narc_escribir(paquetes, fnt_tex))
 
     anadir_edificios(destino, 0, sorted({e[0] for isla in ISLAS for e in isla["edificios"]}))
 
@@ -265,7 +310,8 @@ def construir(destino):
         for cy in range(alto):
             for cx in range(ancho):
                 trozo = [f[32 * cx:32 * cx + 32] for f in rejilla[32 * cy:32 * cy + 32]]
-                lz, permisos = geometria(trozo)
+                lz, permisos = geometria(trozo, mar=isla.get("mar", MAR), orilla=isla.get("orilla", True),
+                                         extras=isla.get("adornos", ()), origen=(32 * cx, 32 * cy))
                 for bx, bz in isla.get("bloqueos", ()):
                     if 32 * cx <= bx < 32 * cx + 32 and 32 * cy <= bz < 32 * cy + 32:
                         permisos[32 * (bz - 32 * cy) + bx - 32 * cx] = 0x8000

@@ -157,4 +157,48 @@ def villa_foosha():
                 bloqueos=p.bloqueos)
 
 
-ISLAS = [villa_foosha()]
+def barco_alvida():
+    """La cubierta del barco de la capitana Alvida, según el plano: proa redonda a la
+    izquierda, dos palos con velas, escotilla, cañones, cajas y la cabina a popa."""
+    p = Plano(1, 1, fondo="~")
+    filas = {11: (8, 27), 12: (6, 28), 13: (5, 29), 14: (4, 29), 15: (4, 29), 16: (4, 29), 17: (4, 29),
+             18: (5, 29), 19: (6, 28), 20: (8, 27)}
+    for z, (x0, x1) in filas.items():
+        p.caja(x0, z, x1, z + 1, "d")
+    a = []
+    mar = 4.0
+    # casco (cara sur) y barandillas
+    for x in range(4, 29):
+        fondo = max(z for z, (x0, x1) in filas.items() if x0 <= x < x1) + 1
+        techo = min(z for z, (x0, x1) in filas.items() if x0 <= x < x1)
+        a.append(("pared", "op_casco", x, x + 1, mar, 16.0, fondo))
+        a.append(("mata", "fence_b", x + 0.5, techo + 0.1, 16, 12, 6, 16.0, (8, 4, 24, 16)))
+        a.append(("mata", "fence_b", x + 0.5, fondo - 0.05, 16, 8, 3, 16.0, (8, 4, 24, 12)))
+    # cabina de popa
+    p.edificios.append((CASA_TEJA_ROJA, 26.0, 14.5))
+    p.puertas = {}
+    for x in range(23, 29):
+        for z in range(12, 16):
+            p.bloqueos.add((x, z))
+    # dos palos con sus velas; la bandera en el de popa
+    for x in (11, 19):
+        p.bloqueos.add((x, 15))
+        a.append(("mata", "op_palo", x + 0.5, 15.8, 8, 96, 36, 16.0, (0, 0, 8, 64)))
+        a.append(("mata", "op_vela", x + 0.5, 15.9, 44, 26, 10, 66.0, (0, 0, 32, 32)))     # altas: no tapan
+    a.append(("mata", "op_bandera", 20.3, 14.2, 24, 18, 6, 96.0, (0, 0, 32, 32)))
+    a.append(("piso", "op_reja", 14, 15, 3, 2))
+    for x, z, alto in ((6, 13, 14), (7, 13, 10), (14, 19, 12), (21, 12, 14), (22, 12, 10), (24, 18, 12)):
+        a.append(("cubo", "op_caja", x, z, alto))
+        p.bloqueos.add((x, z))
+    for x, z in ((5, 17), (13, 12), (16, 19), (22, 19), (5, 18)):
+        a.append(("mata", "op_barril", x + 0.5, z + 0.8, 14, 16, 8, 16.0, (0, 0, 16, 16)))
+        p.bloqueos.add((x, z))
+    for x, z in ((13, 11), (15, 11), (17, 11), (10, 20), (13, 20), (19, 20)):
+        a.append(("mata", "op_canon", x + 0.5, z + 0.7, 16, 14, 8, 16.0, (0, 0, 16, 16)))
+        p.bloqueos.add((x, z))
+    return dict(nombre="Barco de Alvida", clave="alvida", mapa=67, mapa_nombre="MAP_CHERRYGROVE",
+                matriz="map_matrix_0011", ancho=1, alto=1, rejilla=p.rejilla(), edificios=p.edificios,
+                puertas=p.puertas, bloqueos=p.bloqueos, adornos=a, mar=mar, orilla=False)
+
+
+ISLAS = [villa_foosha(), barco_alvida()]

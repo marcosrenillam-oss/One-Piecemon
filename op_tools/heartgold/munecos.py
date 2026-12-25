@@ -91,7 +91,14 @@ DS = {
     "vecina": ("foosha_aldeanos", (287, 350, 417), (546, 604, 662, 721), (50, 52)),
     "nino": ("foosha_aldeanos", (753, 818, 883), (546, 604, 662, 721), (50, 52)),
     "nina": ("foosha_aldeanos", (1218, 1283, 1348), (546, 604, 662, 721), (50, 52)),
+    "alvida": ("alvida_capitana", (222, 368, 510), (516, 662, 810, 368), (130, 136)),
+    "koby": ("alvida_koby", (825, 1049, 1279), (271, 368, 471, 175), (108, 92)),
 }
+# la tripulación de la lámina de Alvida: tres columnas por persona
+for _n, _x, _w in (("heppoko", (237, 286, 335), 46), ("peppoko", (397, 445, 493), 46), ("poppoko", (563, 618, 674), 54),
+                   ("pirata_a", (737, 785, 833), 46), ("pirata_b", (912, 962, 1012), 48),
+                   ("pirata_c", (1095, 1140, 1185), 46), ("pirata_d", (1272, 1320, 1368), 46)):
+    DS[_n] = ("alvida_tripulacion", _x, (485, 570, 653, 405), (_w, 66))
 
 # a qué muñeco de HGSS sustituye cada uno (de momento, sobre gráficos que no usamos)
 SUSTITUYE = {"shanks": "npc/kurt.png", "makino": "npc/twin.png",
@@ -100,10 +107,14 @@ SUSTITUYE = {"shanks": "npc/kurt.png", "makino": "npc/twin.png",
              "chicken": "npc/pokemon_breeder_f.png", "minatomo": "npc/black_belt.png",
              "pescador": "npc/ace_trainer_m.png", "agricultor": "npc/guitarist.png",
              "comerciante": "npc/beauty.png", "vecina": "npc/expert_f.png",
-             "nino": "npc/school_kid.png", "nina": "npc/lass.png"}
+             "nino": "npc/school_kid.png", "nina": "npc/lass.png",
+             "alvida": "npc/reporter.png", "koby": "npc/waiter.png", "heppoko": "npc/roughneck.png",
+             "peppoko": "npc/biker.png", "poppoko": "npc/worker.png", "pirata_a": "npc/boarder.png",
+             "pirata_b": "npc/firebreather.png", "pirata_c": "npc/clown.png", "pirata_d": "npc/pokemaniac.png"}
 ALTO = {"luffy": 28, "shanks": 30, "benn": 30, "lucky": 28, "makino": 27, "alcalde": 26, "gyoru": 29,
         "chicken": 28, "minatomo": 29, "pescador": 28, "agricultor": 28, "comerciante": 27, "vecina": 27,
-        "nino": 24, "nina": 24}
+        "nino": 24, "nina": 24, "alvida": 30, "koby": 26, "heppoko": 28, "peppoko": 29, "poppoko": 29,
+        "pirata_a": 28, "pirata_b": 30, "pirata_c": 28, "pirata_d": 28}
 
 
 def limpiar(img):
@@ -119,6 +130,9 @@ def limpiar(img):
     return img.crop(img.getbbox())
 
 
+TOLERANCIA = {"pirata_d": 22}       # pañuelo gris claro sobre fondo crema
+
+
 def npc_ds(nombre):
     lam_n, cols, filas, (w, h) = DS[nombre]
     lam = Image.open(os.path.join(LAMINAS, lam_n + ".webp")).convert("RGB")
@@ -128,7 +142,9 @@ def npc_ds(nombre):
         f = []
         for x in cols:
             caja = (round((x - w / 2) * k), round((y - h / 2) * k), round((x + w / 2) * k), round((y + h / 2) * k))
-            f.append(limpiar(L.recortar(lam, caja, None, tolerancia=30, desde_borde=True, huecos=False)))
+            f.append(limpiar(L.recortar(lam, caja, None, tolerancia=TOLERANCIA.get(nombre, 30), desde_borde=True, huecos=False)))
+        area = [int((np.array(i)[..., 3] > 0).sum()) for i in f]
+        f = [f[1] if a < 0.8 * area[1] else i for i, a in zip(f, area)]     # casilla mal separada del fondo
         out[d] = [f[1], f[0], f[2]]          # quieto, paso, paso
     return out
 
