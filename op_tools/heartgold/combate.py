@@ -26,6 +26,7 @@ import combate_sprites as CS
 import efectos
 import tecnicas as T
 import fieras
+import pulsera
 import textos_combate
 
 NOMBRES_TIPO = ["NORMAL", "FIGHTING", "FLYING", "POISON", "GROUND", "ROCK", "BUG", "GHOST", "STEEL", "MYSTERY",
@@ -69,14 +70,14 @@ LUFFY = [(1 if n == 0 else 5 * n, t) for n, t in enumerate(
 # especie: hueco -> dict. stats = (PS, ATQ, DEF, VEL, AT.ESP, DEF.ESP)
 ESPECIES = {
     "BULBASAUR": dict(nombre="LUFFY", sprite=("luffy", "base"), alto=66, stats=(60, 80, 50, 75, 40, 45),
-                      tipos=(LUCHA, LUCHA), aprende=LUFFY, evo=(45, "IVYSAUR"), exp=100, icono="luffy"),
-    "IVYSAUR": dict(nombre="LUFFY G2", sprite=("luffy", "g2"), alto=66, stats=(70, 105, 60, 115, 50, 60),
-                    tipos=(LUCHA, LUCHA), aprende=LUFFY, evo=(65, "VENUSAUR"), exp=140, icono="luffy_g2"),
-    "VENUSAUR": dict(nombre="LUFFY G3", sprite=("luffy", "g3"), alto=74, stats=(85, 130, 80, 80, 55, 70),
-                     tipos=(LUCHA, LUCHA), aprende=LUFFY, evo=(75, "CHARMANDER"), exp=180, icono="luffy_g3"),
-    "CHARMANDER": dict(nombre="LUFFY G4", sprite=("luffy", "g4"), alto=74, stats=(95, 140, 110, 105, 60, 80),
-                       tipos=(LUCHA, LUCHA), aprende=LUFFY, evo=(85, "CHARMELEON"), exp=210, icono="luffy_g4"),
-    "CHARMELEON": dict(nombre="LUFFY G5", sprite=("luffy", "g5"), alto=74, stats=(110, 150, 110, 130, 90, 100),
+                      tipos=(LUCHA, LUCHA), aprende=LUFFY, evo=(20, "IVYSAUR"), exp=100, icono="luffy"),
+    "IVYSAUR": dict(nombre="LUFFY G2", sprite=("luffy", "g2"), alto=66, stats=(65, 95, 60, 100, 50, 60),
+                    tipos=(LUCHA, LUCHA), aprende=LUFFY, evo=(35, "VENUSAUR"), exp=140, icono="luffy_g2"),
+    "VENUSAUR": dict(nombre="LUFFY G3", sprite=("luffy", "g3"), alto=74, stats=(75, 110, 75, 80, 55, 70),
+                     tipos=(LUCHA, LUCHA), aprende=LUFFY, evo=(50, "CHARMANDER"), exp=180, icono="luffy_g3"),
+    "CHARMANDER": dict(nombre="LUFFY G4", sprite=("luffy", "g4"), alto=74, stats=(85, 120, 95, 100, 60, 80),
+                       tipos=(LUCHA, LUCHA), aprende=LUFFY, evo=(65, "CHARMELEON"), exp=210, icono="luffy_g4"),
+    "CHARMELEON": dict(nombre="LUFFY G5", sprite=("luffy", "g5"), alto=74, stats=(95, 130, 100, 115, 90, 90),
                        tipos=(LUCHA, LUCHA), aprende=LUFFY, evo=None, exp=240, icono="luffy_g5"),
 }
 
@@ -219,7 +220,7 @@ ESPECIES_JEFE = ("SQUIRTLE", "WARTORTLE", "BLASTOISE", "CATERPIE", "METAPOD", "B
                  "TENTACRUEL", "GEODUDE", "GRAVELER", "GOLEM", "PONYTA", "RAPIDASH")
 for _hueco in ESPECIES_JEFE:
     ESPECIES[_hueco]["stats"] = tuple(min(255, x * 6 // 5) for x in ESPECIES[_hueco]["stats"])
-
+pulsera.especies(ESPECIES)     # los estados de la PULSERA
 ESPECIES.update(fieras.especies())
 
 
@@ -804,6 +805,7 @@ def construir(phg):
     nombres_largos(phg)
     fieras.instalar(phg)
     textos_combate.traducir(phg)
+    pulsera.instalar(phg)
     print("combate: %d personajes, %d técnicas" % (len(ESPECIES), len(TECNICAS)))
 
 

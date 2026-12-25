@@ -148,8 +148,9 @@ Pendiente: una pantalla propia para las transformaciones (Gears) cuando lleguen.
 
 - Luffy en el mapa con sus 5 formas (base, Gear 2, 3, 4 y 5): la forma que se ve es la más alta del equipo.
 - La balsa para navegar desde el principio; navegando solo se ve el barco.
-- Las Gears son **evoluciones permanentes**, como Charmander → Charmeleon → Charizard: Nv. 45
-  Gear Second, 65 Gear Third, 75 Gear Fourth y 85 Gear Fifth (los niveles de la lámina del mapa).
+- Las Gears son **evoluciones permanentes**, como Charmander → Charmeleon → Charizard: Nv. 20
+  Gear Second, 35 Gear Third, 50 Gear Fourth y 65 Gear Fifth (repartidos para que se vean todas
+  dentro del tope actual, 80; se pueden subir cuando haya más islas).
   La pantalla de evolución dice "se está transformando" y "ha alcanzado una nueva forma".
 - 21 técnicas, una cada 5 niveles del 1 al 100: Pistol, Gatling, Bazooka, Whip, Cannon, Stamp,
   Hammer, Rocket, Bell, Jet Pistol, Jet Gatling, Jet Bazooka, Jet Cannon, Gigant Pistol,

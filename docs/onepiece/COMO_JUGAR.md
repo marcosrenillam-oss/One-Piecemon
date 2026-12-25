@@ -67,8 +67,20 @@ pasar del nivel máximo de la isla (lo avisan el cartel del puerto y la llegada 
 - Los tripulantes que no pelean reciben la mitad de la experiencia.
 - Tras cada bandera hay un recuerdo en sepia: se pasa con A o B.
 - A partir de la novena bandera, la ficha del capitán añade una segunda fila.
-- Luffy cambia de forma en el nivel 45 (y después en el 65, 75 y 85, a los que todavía no se
-  llega). Su muñeco del mapa cambia con él.
+- Luffy cambia de forma en los niveles 20, 35, 50 y 65, así que las cinco se ven con lo que hay
+  hecho (el tope actual es 80). Su muñeco del mapa cambia con él.
+
+## La PULSERA (estados en combate)
+
+Los personajes que no evolucionan pero tienen otro estado pueden activarlo en mitad del combate.
+
+- La da Crocus, el farero de los Cabos Gemelos (la entrada a la Grand Line). Si ya habías pasado,
+  vuelve a hablar con él.
+- En el menú de LUCHAR pulsa **SELECT** (el botón VOLVER dirá «¡PULSERA LISTA!») y elige el ataque.
+- Antes de atacar cambia de dibujo y gana fuerza (+30 % de ataque, +20 % del resto) hasta que salga
+  del combate. Solo un personaje por combate.
+- Estados: Zoro → ASURA, Sanji → DIABLE JAMBE, Chopper → HEAVY POINT, Usopp → SOGEKING,
+  Nami → CLIMA-TACT.
 
 ## Little Garden
 

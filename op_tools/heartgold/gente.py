@@ -14,6 +14,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import banderas
 import munecos
+import pulsera
 from islas import ISLAS, MUNDOS
 
 ARRIBA, ABAJO, IZQUIERDA, DERECHA = 0, 1, 2, 3
@@ -514,6 +515,11 @@ MAPAS = {
             (32, 22, ["¡BUOOOOOOOH!", "La ballena sacude el mar entero."]),
         ],
         puertas=[((12, 28), "MAP_BLACKTHORN_WEST_HOUSE", 0)],
+        # el farero entrega la PULSERA de los estados (pulsera.py)
+        regala={"crocus": (pulsera.OBJETO,
+                           ["Crocus: Vas a entrar en la Grand Line.", "Toma, te va a hacer falta."],
+                           ["En LUCHAR, pulsa SELECT: quien tenga", "otro estado lo usa antes de atacar.",
+                            "Zoro, Sanji, Usopp y Nami lo tienen.", "Solo uno por combate. ¡Suerte!"])},
     ),
     "casa_crocus": dict(
         eventos="260_T30R0201", guion="scr_seq_0946_T30R0201", textos="msg_0633_T30R0201",
@@ -1324,6 +1330,21 @@ def escribir(destino, clave, m):
             + "\n%s_nadie:\n" % nombre + di % mensaje(lineas) + fin)
         return len(nombres) - 1
 
+    def regalo(lineas, objeto, antes, despues):
+        """La primera vez entrega un objeto; después dice lo de siempre."""
+        nombre = nuevo()
+        di = "\tNPCMsg %s\n\tWaitButton\n\tCloseMsg\n"
+        fin = "\tReleaseAll\n\tEnd\n"
+        fuente.append(
+            "%s:\n\tPlaySE SEQ_SE_DP_SELECT\n\tLockAll\n\tFacePlayer\n\tHasItem %s, 1, VAR_SPECIAL_RESULT\n"
+            "\tCompare VAR_SPECIAL_RESULT, 1\n\tGoToIfEq %s_ya\n" % (nombre, objeto, nombre)
+            + di % mensaje(antes)
+            + "\tGiveItem %s, 1, VAR_SPECIAL_RESULT\n\tPlayFanfare SEQ_ME_ITEM\n" % objeto
+            + "\tNPCMsg %s\n\tWaitFanfare\n\tWaitButton\n\tCloseMsg\n" % mensaje(["¡Recibes la PULSERA!"])
+            + di % mensaje(despues) + fin
+            + "\n%s_ya:\n" % nombre + di % mensaje(lineas) + fin)
+        return len(nombres) - 1
+
     def premio(jefe):
         """La bandera pirata del jefe: la medalla, con su fanfarria y su aviso."""
         if jefe not in NUMERO_DE_JEFE:
@@ -1394,6 +1415,7 @@ def escribir(destino, clave, m):
             duelo = (duelo[0], banderas.TOPES[NUMERO_DE_JEFE[quien]]) + tuple(duelo[2:])
         huye = quien if quien in m.get("huyen", ()) else None      # sale del mapa al perder
         n = (combate(*duelo, une=UNE.get(quien), jefe=quien, fase=m.get("fases", {}).get(quien), huye=huye) if duelo
+             else regalo(lineas, *m["regala"][quien]) if quien in m.get("regala", ())
              else relevo(lineas) if quien == m.get("relevo") else guion(lineas, True, quien in m.get("cura", ())))
         objetos.append({"id": "obj_%s_%s" % (ident, quien), "spriteId": MUNECO[quien], "movement": mov, "type": 0,
                         "eventFlag": duelo[2] if huye else se_van.get(quien, "FLAG_NOTHING"), "scriptId": "_EV_scr_seq_%s_%03d + 1" % (ident, n),

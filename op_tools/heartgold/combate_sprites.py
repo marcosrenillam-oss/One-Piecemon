@@ -36,8 +36,7 @@ def _lamina_luffy():
 # (op_tools/sprites/referencias/combate_<clave>.webp): clave -> (caja del frente, caja de la espalda)
 HOJAS = {"buggy": ((8, 8, 174, 192), (182, 8, 347, 192)), "kuro": ((8, 8, 144, 260), (152, 8, 284, 260)),
          "arlong": ((8, 8, 238, 235), (246, 8, 441, 235)), "smoker": ((8, 8, 200, 155), (208, 8, 400, 156)),
-         "usopp": ((22, 8, 163, 185), (171, 8, 319, 185)), "krieg": ((8, 8, 120, 111), (128, 8, 242, 115)),
-         "sanji": ((8, 8, 72, 65), (80, 8, 144, 80))}
+         "usopp": ((22, 8, 163, 185), (171, 8, 319, 185)), "krieg": ((8, 8, 120, 111), (128, 8, 242, 115))}
 
 
 # Grand Line: varios personajes por lámina: clave -> (lámina, caja del frente, caja de la espalda)
@@ -90,7 +89,7 @@ VARIOS.update({
     "soldado_dr": (_DR + "fauna", (45, 562, 134, 662), (137, 562, 230, 662)),
 })
 # papel encerrado que no es clavado al color de fuera (puntos de la lámina)
-SEMILLAS = {}
+SEMILLAS = {"chopper_heavy": ((1475, 652), (1390, 654), (1387, 879))}     # papel entre brazo y cuerpo
 TOLERANCIA = {"dorry": 9, "brogy": 9}          # hojas de espada y hacha casi del color del papel
 CLAROS = ("lapahn", "walkie", "cabra")          # blancos: no hay sombra que buscar bajo los pies
 HUECO_DR = {"wapol": 3, "lapahn": 3}             # contornos con roturas más grandes
@@ -234,6 +233,16 @@ def _sin_matas(img, clave):
 
 
 # Monte Colubo: primer fotograma de cada fila de su lámina (heartgold/laminas/colubo_combate.webp)
+# los estados de la PULSERA: clave -> (lámina, caja del frente, caja de la espalda)
+_LAM = os.path.join(AQUI, "..", "..", "heartgold", "laminas", "")
+VARIOS.update({
+    "sanji": (_LAM + "sj_combate", (215, 140, 272, 212), (215, 220, 272, 292)),
+    "sanji_diable": (_LAM + "sj_combate", (400, 140, 455, 212), (400, 220, 455, 292)),
+    "sogeking": (_LAM + "us_combate", (118, 316, 278, 526), (278, 318, 412, 528)),
+    "nami_clima": (_LAM + "nm_combate", (491, 125, 660, 263), (660, 128, 815, 263)),
+    "chopper_heavy": (_LAM + "chopper_formas", (1350, 540, 1505, 718), (1350, 762, 1505, 944)),
+})
+
 COLUBO = {"garp": ((105, 311, 199, 397), (105, 401, 199, 489)), "dadan": ((616, 311, 710, 397), (616, 401, 710, 489)),
           "ace": ((1126, 311, 1219, 397), (1126, 401, 1219, 489)), "sabo": ((105, 737, 199, 831), (105, 836, 199, 925))}
 
