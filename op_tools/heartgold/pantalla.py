@@ -587,6 +587,282 @@ def menu_de_partida(phg):
         f.write(s)
 
 
+def icono_banda(phg):
+    """El botón BANDA del menú lleva una Poké Ball (a/0/1/4, dibujo 21): en su lugar, una calavera
+    con dos huesos cruzados, con los mismos colores del botón (8 contorno, 15 blanco)."""
+    ruta = os.path.join(phg, "files", "a", "0", "1", "4")
+    narc, fnt = nsbmd.narc_leer(open(ruta, "rb").read())
+    narc = list(narc)
+    cg = abre(narc[21])
+    a = np.zeros((32, 32), np.uint8)
+    for t in range(16):
+        d = cg[48 + 32 * t:80 + 32 * t]
+        a[8 * (t // 4):8 * (t // 4) + 8, 8 * (t % 4):8 * (t % 4) + 8] = \
+            np.array([v for b in d for v in (b & 15, b >> 4)], np.uint8).reshape(8, 8)
+    # fuera la bola: debajo vuelve el fondo del botón (claro, raya y oscuro)
+    for y in range(2, 25):
+        a[y, 10:32] = 15 if y < 13 else 3 if y < 15 else 4
+    blanco = Image.new("1", (32, 32), 0)
+    d = ImageDraw.Draw(blanco)
+    for x0, y0, x1, y1 in ((13, 15, 28, 21), (28, 15, 13, 21)):          # los huesos
+        d.line((x0, y0, x1, y1), fill=1, width=2)
+        for x, y in ((x0, y0), (x1, y1)):
+            d.rectangle((x - 1, y - 1, x + 1, y + 1), fill=1)
+    hueso = np.array(blanco)
+    craneo = Image.new("1", (32, 32), 0)
+    d = ImageDraw.Draw(craneo)
+    d.ellipse((15, 4, 26, 15), fill=1)
+    d.rectangle((17, 13, 24, 18), fill=1)
+    craneo = np.array(craneo)
+    for figura in (hueso, craneo):
+        borde = np.zeros_like(figura)
+        for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            borde |= np.roll(figura, (dy, dx), (0, 1))
+        a[borde & ~figura] = 8
+        a[figura] = 15
+    for x, y in ((17, 9), (22, 9)):                                      # cuencas, nariz y dientes
+        a[y:y + 3, x:x + 3] = 8
+    a[13, 20:22] = 8
+    a[16:19, 19] = a[16:19, 22] = 8
+    cg = bytearray(cg)
+    for t in range(16):
+        f = a[8 * (t // 4):8 * (t // 4) + 8, 8 * (t % 4):8 * (t % 4) + 8].reshape(64)
+        cg[48 + 32 * t:80 + 32 * t] = bytes(int(f[k]) | int(f[k + 1]) << 4 for k in range(0, 64, 2))
+    narc[21] = lz10(bytes(cg))
+    open(ruta, "wb").write(nsbmd.narc_escribir(narc, fnt))
+
+
+def _timon(lado, cx, cy, radio, giro=0.0):
+    """Máscara de un timón de ocho radios (el mismo emblema del resto de menús)."""
+    y, x = np.mgrid[0:lado, 0:lado] + 0.5
+    r = np.hypot(x - cx, y - cy)
+    paso = math.pi / 4
+    fuera = np.abs((np.arctan2(y - cy, x - cx) - giro + paso / 2) % paso - paso / 2)
+    lejos = r * np.sin(fuera)                                 # distancia al radio más próximo
+    aro = (r >= radio * 0.55) & (r <= radio * 0.77)
+    buje = r <= radio * 0.24
+    radios = (r <= radio) & (lejos <= max(radio * 0.07, 0.9))
+    return aro | buje | radios
+
+
+def _borde(m):
+    b = np.zeros_like(m)
+    for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        b |= np.roll(m, (dy, dx), (0, 1))
+    return b & ~m
+
+
+def _pixeles(datos):
+    return np.array([v for b in datos for v in (b & 15, b >> 4)], np.uint8).reshape(8, 8)
+
+
+def _casilla(t):
+    f = t.reshape(64)
+    return bytes(int(f[k]) | int(f[k + 1]) << 4 for k in range(0, 64, 2))
+
+
+def emblemas_de_banda(phg):
+    """La pantalla de la banda lleva Poké Balls: la marca de agua del fondo de arriba (dibujo 12,
+    mapa 14) y la bola de cada puesto (dibujo 2, dos posturas). En su lugar, el timón."""
+    ruta = lambda n, e: os.path.join(phg, "files", "graphic", "plist_gra", "plist_gra_%08d.%s" % (n, e))
+    lee = lambda n, e: open(ruta(n, e), "rb").read()
+
+    cg, sc = bytearray(lee(12, "NCGR")), bytearray(lee(14, "NSCR"))
+    mapa = list(struct.unpack_from("<1024H", sc, 36))
+    a = np.zeros((256, 256), np.uint8)
+    for i, e in enumerate(mapa):
+        assert e >> 12 == 0
+        t = _pixeles(cg[48 + 32 * (e & 0x3FF):80 + 32 * (e & 0x3FF)])
+        t = t[::-1 if e & 0x800 else 1, ::-1 if e & 0x400 else 1]
+        a[8 * (i // 32):8 * (i // 32) + 8, 8 * (i % 32):8 * (i % 32) + 8] = t
+    bola = a[64:192, 128:240]                                  # el rincón de la Poké Ball
+    bola[bola == 12] = 14
+    liso = a[64:192, 16:240] == 14
+    a[64:192, 16:240][_timon(256, 182, 152, 56)[64:192, 16:240] & liso] = 12
+    vistos, nuevas = {}, []
+    for i in range(1024):
+        t = a[8 * (i // 32):8 * (i // 32) + 8, 8 * (i % 32):8 * (i % 32) + 8]
+        if t.tobytes() not in vistos:
+            for h in (0, 1):
+                for v in (0, 1):
+                    vistos.setdefault(t[::-1 if v else 1, ::-1 if h else 1].tobytes(),
+                                      len(nuevas) | h << 10 | v << 11)
+            nuevas.append(t.copy())
+        mapa[i] = vistos[t.tobytes()]
+    assert len(nuevas) <= (len(cg) - 48) // 32, len(nuevas)
+    # la primera casilla de este dibujo es la que usa el mapa arriba a la izquierda: se respeta
+    for n, t in enumerate(nuevas):
+        cg[48 + 32 * n:80 + 32 * n] = _casilla(t)
+    struct.pack_into("<1024H", sc, 36, *mapa)
+    open(ruta(12, "NCGR"), "wb").write(bytes(cg))
+    open(ruta(14, "NSCR"), "wb").write(bytes(sc))
+
+    cg = bytearray(lee(2, "NCGR"))
+    for postura, (relleno, contorno, giro) in enumerate(((13, 1, 0.0), (14, 10, math.pi / 8))):
+        m = _timon(32, 16, 16, 12, giro)
+        p = np.zeros((32, 32), np.uint8)
+        p[_borde(m)] = contorno
+        p[m] = relleno
+        for t in range(16):
+            o = 48 + 32 * (16 * postura + t)
+            cg[o:o + 32] = _casilla(p[8 * (t // 4):8 * (t // 4) + 8, 8 * (t % 4):8 * (t % 4) + 8])
+    open(ruta(2, "NCGR"), "wb").write(bytes(cg))
+
+
+def _lamina(datos, ancho):
+    """Las casillas de un dibujo (4 bpp) puestas en filas de 'ancho', como imagen de índices."""
+    n = (len(datos) - 48) // 32
+    a = np.zeros((8 * (n // ancho), 8 * ancho), np.uint8)
+    for t in range(n):
+        a[8 * (t // ancho):8 * (t // ancho) + 8, 8 * (t % ancho):8 * (t % ancho) + 8] = \
+            _pixeles(datos[48 + 32 * t:80 + 32 * t])
+    return a
+
+
+def _guarda_lamina(datos, a, ancho):
+    for t in range((len(datos) - 48) // 32):
+        datos[48 + 32 * t:80 + 32 * t] = _casilla(a[8 * (t // ancho):8 * (t // ancho) + 8,
+                                                  8 * (t % ancho):8 * (t % ancho) + 8])
+
+
+def _boton_redondo(a, x, y, cy, radio):
+    """Un botón redondo de 40x40 con una Poké Ball dentro: se borra con el fondo de cada fila y
+    se pone el timón con la misma tinta."""
+    celda = a[y:y + 40, x:x + 40]
+    yy, xx = np.mgrid[0:40, 0:40] + 0.5
+    dentro = np.hypot(xx - 20, yy - cy) <= radio
+    fondo = np.repeat(celda[:, 7:8], 40, axis=1)
+    bola = celda[dentro & (celda != fondo)]
+    assert bola.size, (x, y)
+    tinta = np.bincount(bola).argmax()
+    celda[dentro] = fondo[dentro]
+    celda[_timon(40, 20, cy, radio - 1)] = tinta
+
+
+def _bolas_junto_al_nombre(narc, primero, cuantas):
+    """Los iconos de bola de 16x16 (contorno 1, blanco 2 en sus paletas) pasan a ser una chapa
+    blanca con el timón."""
+    y, x = np.mgrid[0:16, 0:16] + 0.5
+    disco = np.hypot(x - 8, y - 8) <= 7.3
+    bola = np.zeros((16, 16), np.uint8)
+    bola[_borde(disco)] = 1
+    bola[disco] = 2
+    bola[2:14, 2:14][_trazo(DIBUJO_TIMON) & disco[2:14, 2:14]] = 1
+    for i in range(primero, primero + cuantas):
+        cg = bytearray(narc[i])
+        assert len(cg) == 48 + 4 * 32, (i, len(cg))
+        _guarda_lamina(cg, bola, 2)
+        narc[i] = bytes(cg)
+
+
+DIBUJO_TIMON = [".....##.....", ".#...##...#.", "..########..", "..##.##.##..", "..#.####.#..", "############",
+                "############", "..#.####.#..", "..##.##.##..", "..########..", ".#...##...#.", ".....##....."]
+TIMON_CHICO = ["....##....", ".#.####.#.", "..#.##.#..", ".#..##..#.", "##########",
+               "##########", ".#..##..#.", "..#.##.#..", ".#.####.#.", "....##...."]
+
+
+def _trazo(dibujo):
+    return np.array([[c == "#" for c in f] for f in dibujo])
+
+
+def emblemas_de_ficha(phg):
+    """La ficha de cada tripulante (a/1/6/2): la bola junto al nombre (miembros 25 a 48) y la
+    pestaña del centro (dibujo 1), que era media Poké Ball. El otro juego de iconos (a/0/3/9, el de
+    los botones redondos) lleva los mismos cambios."""
+    ruta = os.path.join(phg, "files", "a", "1", "6", "2")
+    narc, fnt = nsbmd.narc_leer(open(ruta, "rb").read())
+    narc = list(narc)
+    _bolas_junto_al_nombre(narc, 25, 24)
+    cg = bytearray(narc[1])
+    a = _lamina(cg, 32)
+    for x, fondo in ((177, 172), (225, 220)):                  # pestaña elegida y sin elegir
+        hueco = a[64:76, x:x + 14]
+        hueco[:] = a[64:76, fondo:fondo + 1]
+        hueco[:, 1:13][_trazo(DIBUJO_TIMON)] = 5
+    _guarda_lamina(cg, a, 32)
+    narc[1] = bytes(cg)
+    open(ruta, "wb").write(nsbmd.narc_escribir(narc, fnt))
+
+    ruta = os.path.join(phg, "files", "a", "0", "3", "9")
+    narc, fnt = nsbmd.narc_leer(open(ruta, "rb").read())
+    narc = list(narc)
+    _bolas_junto_al_nombre(narc, 21, 16)
+    cg = bytearray(narc[2])
+    a = _lamina(cg, 30)
+    for x in (120, 160, 200):
+        _boton_redondo(a, x, 48, 22.5, 12.5)
+    _guarda_lamina(cg, a, 30)
+    narc[2] = bytes(cg)
+    open(ruta, "wb").write(nsbmd.narc_escribir(narc, fnt))
+
+
+def emblemas_de_mochila(phg):
+    """El bolsillo de las bolas: su botón redondo (dibujo 14) y su icono pequeño (dibujo 16)."""
+    ruta = lambda n: os.path.join(phg, "files", "graphic", "bag", "bag_graphics", "bag_graphics_%05d.NCGR" % n)
+    cg = bytearray(open(ruta(14), "rb").read())
+    a = _lamina(cg, 30)
+    for x in (0, 40, 80):
+        _boton_redondo(a, x, 48, 22.0, 11.0)
+    _guarda_lamina(cg, a, 30)
+    open(ruta(14), "wb").write(bytes(cg))
+
+    cg = bytearray(open(ruta(16), "rb").read())
+    a = _lamina(cg, 32)
+    dibujo = _trazo(TIMON_CHICO)
+    for x, tinta in ((64, 3), (80, 5)):
+        icono = a[0:10, x:x + 10]
+        icono[:] = 1
+        icono[dibujo] = tinta
+    _guarda_lamina(cg, a, 32)
+    open(ruta(16), "wb").write(bytes(cg))
+
+    cg = bytearray(open(ruta(51), "rb").read())                # las pestañas de arriba
+    m = np.zeros((16, 16), bool)
+    m[2:14, 2:14] = _trazo(DIBUJO_TIMON)
+    p = np.zeros((16, 16), np.uint8)
+    p[_borde(m)] = 0xB
+    p[m] = 0xC
+    for n in range(4):
+        o = 48 + 32 * (24 + n)                                 # la del bolsillo de las bolas
+        cg[o:o + 32] = _casilla(p[8 * (n // 2):8 * (n // 2) + 8, 8 * (n % 2):8 * (n % 2) + 8])
+    open(ruta(51), "wb").write(bytes(cg))
+
+
+def combate_sin_bolas(phg):
+    """En el combate nadie sale de una Poké Ball: los dibujos de la bola lanzada (a/0/0/8, los de
+    1712 bytes entre el 247 y el 339) quedan transparentes, y las bolitas que cuentan la banda en la
+    pantalla de abajo (miembro 208) son chapas con el timón."""
+    ruta = os.path.join(phg, "files", "a", "0", "0", "8")
+    narc, fnt = nsbmd.narc_leer(open(ruta, "rb").read())
+    narc = list(narc)
+    quitadas = 0
+    for i in range(247, 340):
+        if narc[i][:1] != b"\x10":
+            continue
+        d = abre(narc[i])
+        if d[:4] == b"RGCN" and len(d) == 1712:
+            narc[i] = lz10(d[:48] + bytes(len(d) - 48))
+            quitadas += 1
+    assert quitadas >= 24, quitadas
+
+    cg = bytearray(abre(narc[208]))
+    y, x = np.mgrid[0:32, 0:32] + 0.5
+    disco = np.hypot(x - 16, y - 16) <= 7.6
+    rueda = np.zeros((32, 32), bool)
+    rueda[10:22, 10:22] = _trazo(DIBUJO_TIMON)
+    # postura: (contorno, fondo de la chapa, timón); la 0 es el hueco vacío y se queda como está
+    for n, (contorno, fondo, tinta) in enumerate(((4, 6, 3), (4, 0xB, 0xA), (9, 2, 1)), 1):
+        a = np.zeros((32, 32), np.uint8)
+        a[_borde(disco)] = contorno
+        a[disco] = fondo
+        a[rueda & disco] = tinta
+        for t in range(16):
+            o = 48 + 32 * (16 * n + t)
+            cg[o:o + 32] = _casilla(a[8 * (t // 4):8 * (t // 4) + 8, 8 * (t % 4):8 * (t % 4) + 8])
+    narc[208] = lz10(bytes(cg))
+    open(ruta, "wb").write(nsbmd.narc_escribir(narc, fnt))
+
+
 def construir(phg):
     n = poner(phg, "files/a/0/1/4", 7, 8, 9, campo())
     timon_de_combate(phg)
@@ -598,6 +874,11 @@ def construir(phg):
     tipos(phg)
     resumen.construir(phg)
     menu_de_partida(phg)
+    icono_banda(phg)
+    emblemas_de_banda(phg)
+    emblemas_de_ficha(phg)
+    emblemas_de_mochila(phg)
+    combate_sin_bolas(phg)
     print("pantalla de abajo: timón en el mapa (%d casillas) y en el combate" % n)
 
 
