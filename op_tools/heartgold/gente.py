@@ -74,7 +74,9 @@ MUNECO = {
 }
 
 puertas = {i["clave"]: i["puertas"] for i in ISLAS}
-F = puertas["foosha"]
+# en coordenadas del dibujo original, como el resto de MAPAS: desplazar() les suma el margen después
+_MARGEN = next(i["desfase"] for i in ISLAS if i["clave"] == "foosha")
+F = {n: (x - _MARGEN, z - _MARGEN) for n, (x, z) in puertas["foosha"].items()}
 DIR_NORTE, DIR_SUR, DIR_OESTE, DIR_ESTE = "DIR_NORTH", "DIR_SOUTH", "DIR_WEST", "DIR_EAST"
 
 MAPAS = {
@@ -503,6 +505,9 @@ def desplazar():
 
 
 desplazar()
+for _i in ISLAS:
+    for _casilla, _mapa, _a in MAPAS.get(_i["clave"], {}).get("puertas", ()):
+        assert _casilla in _i["puertas"].values(), "la puerta a %s cae fuera: %s" % (_mapa, _casilla)
 
 
 def paginas(lineas):
