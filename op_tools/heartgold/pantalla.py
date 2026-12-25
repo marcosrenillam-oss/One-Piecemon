@@ -4,16 +4,18 @@ cubierta de tablas. Se ejecuta sobre la carpeta de pokeheartgold:
 
     python3 pantalla.py CARPETA            (o  python3 pantalla.py CARPETA vista.png)
 """
+import json
 import math
 import os
 import struct
 import sys
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
+import ficha
 import nsbmd
 
 ANCHO, ALTO = 256, 192
@@ -293,9 +295,221 @@ def poner(phg, ruta_narc, paleta, dibujo, pantalla, imagen):
     return len(lista)
 
 
+# etiquetas cortas de los menús que más se ven: banco de textos -> {línea: texto}
+ETIQUETAS = {
+    "0183": {15: "Elige un tripulante.", 17: "FICHA"},
+    "0300": {
+        0: "ACEPTAR", 1: "VOLVER", 29: "Elige un tripulante.", 30: "Elige un tripulante.\r", 31: "¿A qué puesto?",
+        32: "¿A quién se lo das?", 33: "¿Con quién lo usas?", 34: "¿Quién la aprende?", 37: "¿Con quién lo usas?",
+        70: "PP recuperados.\r", 84: "La mochila está llena.\r", 101: "Aquí no puedes usarlo.\r",
+        102: "No serviría de nada.\r", 127: "No quedan fuerzas...\r", 128: "CAMBIAR", 129: "FICHA", 130: "OBJETO",
+        131: "CARTA", 132: "LEER", 133: "QUITAR", 134: "GUARDAR", 135: "SALIR", 143: "DAR", 144: "QUITAR",
+        158: "¡PUEDE!", 159: "NO PUEDE", 160: "APRENDIDA", 161: "¡PUEDE!", 162: "NO PUEDE", 163: "¡PUEDE!",
+        164: "NO PUEDE", 169: "PV MÁX", 170: "ATAQUE", 171: "DEFENSA", 172: "AT. ESP", 173: "DEF. ESP",
+        174: "VELOC.", 186: "ACEPTAR",
+        38: ["¿Qué hacemos con\n", "{STRVAR_1 1, 0, 0}?"], 39: ["¿Qué hacemos con\n", "el objeto?"],
+        40: ["¿Qué hacemos con\n", "la carta?"],
+    },
+    "0443": {6: "precisión", 7: "evasión"},
+    "0040": {
+        13: "¿Guardamos la partida? {YESNO 0}",
+        14: ["Ya hay una partida guardada.\n", "¿Escribimos encima? {YESNO 0}"],
+        15: ["Guardando...\n", "No apagues la consola."], 16: "{STRVAR_1 3, 0, 0} ha guardado la partida.",
+        18: "No se ha podido guardar.", 21: ["Guardando muchos datos...\n", "No apagues la consola."],
+        81: "¿Guardamos la partida?", 82: ["Ya hay una partida guardada.\n", "¿Escribimos encima?"],
+    },
+    "0442": {0: "CONTINUAR", 1: "PARTIDA NUEVA", 13: "PIRATA", 14: "TIEMPO", 16: "INSIGNIAS"},
+    "0423": {5: "PIRATA:", 6: "INSIGNIAS:", 8: "TIEMPO:"},
+    "0013": {130: "SÍ"},
+    "0045": dict(enumerate([
+        "OPCIONES", "TEXTO", "ANIMACIONES", "ESTILO", "SONIDO", "BOTONES", "MARCO",
+        "{ALN_CENTER}ACEPTAR", "{ALN_CENTER}SALIR", "LENTO", "MEDIO", "VIVO", "SÍ", "NO",
+        "CAMBIO", "FIJO", "ESTÉREO", "MONO", "NORMAL", "L=A"]
+        + ["TIPO %d" % n for n in range(1, 21)] + ["MARCO TIPO %d" % n for n in range(1, 21)])),
+    "0010": {
+        0: "USAR", 1: "TIRAR", 2: "ATAJO", 3: "DAR", 5: "ACEPTAR", 6: "BAJAR", 8: "VOLVER", 16: "MIRAR",
+        18: "QUITAR", 43: "Has elegido: {STRVAR_1 8, 0, 0}.", 46: "Mueve: {STRVAR_1 8, 0, 0}.",
+        47: "Eso no se puede llevar encima.", 75: "MOVER", 80: "Dinero", 86: "VENDER", 89: "PP",
+        90: "POTENCIA", 91: "PRECISIÓN", 92: "CLASE", 101: "TIPO", 106: "Ahora no puedes usar eso.",
+        119: "¡Ahora no puedes hacer eso!", 128: "PARAR",
+    },
+    "0727": {
+        0: "N.º", 1: "NOMBRE", 2: "DINERO", 3: "REGISTRO", 4: "PUNTOS", 5: "TIEMPO", 6: "ZARPASTE",
+        7: "GRAN GESTA", 8: "ENLACES", 9: "DUELOS", 10: "TRUEQUES", 14: "Volver",
+        15: "Toca la ficha y gírala.", 16: "Firmar", 17: "¿Firmas tu ficha?",
+        18: ["Se borrará la firma actual.\n", "¿Seguro?"],
+    },
+}
+
+
+def etiquetas(phg):
+    for numero, cambios in ETIQUETAS.items():
+        ruta = os.path.join(phg, "files", "msgdata", "msg", "msg_%s.json" % numero)
+        with open(ruta, encoding="utf-8") as f:
+            d = json.load(f)
+        for i, texto in cambios.items():
+            assert "en_US" in d["messages"][i], (numero, i)
+            d["messages"][i]["en_US"] = texto
+        with open(ruta, "w", encoding="utf-8") as f:
+            json.dump(d, f, ensure_ascii=False, indent=2)
+
+
+def guardar_sin_pose(phg):
+    """Al guardar, el guion común cambia al protagonista por la pose del juego original: fuera."""
+    ruta = os.path.join(phg, "files", "fielddata", "script", "scr_seq", "scr_seq_0003.s")
+    with open(ruta, encoding="utf-8") as f:
+        t = f.read()
+    for orden in ("\tPlayerMovementSavingSet\n", "\tPlayerMovementSavingClear\n"):
+        assert t.count(orden) == 1, orden
+        t = t.replace(orden, "")
+    with open(ruta, "w", encoding="utf-8") as f:
+        f.write(t)
+    # y el guardado desde el menú, que lo pide desde su propia pantalla
+    ruta = os.path.join(phg, "src", "touch_save_app.c")
+    with open(ruta, encoding="utf-8") as f:
+        t = f.read()
+    for viejo, nuevo in (("data->savingMovementTask = Field_PlayerMovementSavingSet(data->fieldSystem);",
+                          "data->savingMovementTask = 0;"),
+                         ("    Field_PlayerMovementSavingClear(data->savingMovementTask);\n\n", "")):
+        assert t.count(viejo) == 1, viejo
+        t = t.replace(viejo, nuevo)
+    with open(ruta, "w", encoding="utf-8") as f:
+        f.write(t)
+
+
+def boton_si(phg):
+    """El botón de la pantalla táctil que dice «YES» es un dibujo: se rotula «SÍ» con el mismo
+    trazo (relleno blanco de un píxel y contorno oscuro) sobre su mismo fondo."""
+    ruta = os.path.join(phg, "files", "system", "touch_subwindow.narc")
+    with open(ruta, "rb") as f:
+        miembros, fnt = nsbmd.narc_leer(f.read())
+    miembros = list(miembros)
+    cg = abre(miembros[1])
+    datos = cg.find(b"RAHC") + 0x20
+    ese = [".XXXX", "X....", "X....", "X....", ".XXX.", "....X", "....X", "....X", "XXXX."]
+    letra = {(11 + x, 4 + y) for y, fila in enumerate(ese) for x, c in enumerate(fila) if c == "X"}
+    letra |= {(19, y) for y in range(6, 13)} | {(20, 4), (21, 3)}         # la Í y su tilde
+    borde = {(x + i, y + j) for x, y in letra for i in (-1, 0, 1) for j in (-1, 0, 1)} - letra
+
+    def pixel(tiles, x, y):
+        t = tiles[y // 8] + x // 8
+        return datos + t * 32 + (y % 8) * 4 + (x % 8) // 2, 4 * (x % 2)
+
+    for tiles in ((37, 52), (41, 56)):                                   # suelto y pulsado
+        for y in range(16):
+            i, d = pixel(tiles, 0, y)
+            fondo = cg[i] >> d & 15
+            for x in range(32):
+                color = 2 if (x, y) in letra else 14 if (x, y) in borde else fondo
+                i, d = pixel(tiles, x, y)
+                cg[i] = cg[i] & ~(15 << d) | color << d
+    miembros[1] = lz10(bytes(cg))
+    with open(ruta, "wb") as f:
+        f.write(nsbmd.narc_escribir(miembros, fnt))
+
+
+def _cofre():
+    """Cofre pirata abierto (dibujo propio, 96x72): madera, herrajes y monedas."""
+    im = Image.new("P", (96, 72), 0)
+    d = ImageDraw.Draw(im)
+    # 1 contorno, 2 madera oscura, 3 madera, 4 madera clara, 5 hierro, 6 hierro claro,
+    # 7 oro oscuro, 8 oro, 9 brillo, 10 interior, 11 sombra
+    d.ellipse((8, 62, 87, 71), fill=11)
+    d.rounded_rectangle((14, 2, 81, 30), 12, fill=3, outline=1)          # tapa abierta, vista por dentro
+    d.rounded_rectangle((19, 7, 76, 30), 8, fill=10, outline=2)
+    d.rectangle((13, 28, 82, 36), fill=10, outline=1)                     # boca del cofre
+    for x, y in ((20, 26), (31, 22), (43, 25), (55, 21), (66, 25), (25, 30), (37, 28), (49, 30),
+                 (61, 29), (72, 29), (43, 18), (54, 29)):                 # el montón de monedas
+        d.ellipse((x - 6, y - 3, x + 6, y + 5), fill=8, outline=7)
+        d.point((x - 2, y - 1), fill=9)
+        d.point((x - 1, y - 1), fill=9)
+    d.rectangle((10, 34, 85, 66), fill=3, outline=1)                      # caja
+    d.rectangle((11, 35, 84, 38), fill=4)
+    for y in (46, 56):
+        d.line((11, y, 84, y), fill=2)
+    d.rectangle((11, 63, 84, 65), fill=2)
+    for x in (10, 75):                                                    # cantoneras
+        d.rectangle((x, 34, x + 10, 66), fill=5, outline=1)
+        d.line((x + 2, 36, x + 2, 64), fill=6)
+        for y in (38, 50, 62):
+            d.point((x + 6, y), fill=9)
+    d.rectangle((40, 36, 55, 52), fill=8, outline=1)                      # cerradura
+    d.ellipse((45, 40, 50, 45), fill=1)
+    d.rectangle((46, 44, 49, 48), fill=1)
+    d.line((42, 38, 53, 38), fill=9)
+    return im
+
+
+COFRE_PALETA = [(0, 0, 0), (40, 24, 16), (104, 56, 24), (152, 88, 40), (192, 128, 64), (80, 88, 104),
+                (152, 168, 184), (184, 120, 8), (240, 192, 40), (255, 248, 176), (72, 36, 24), (64, 112, 200)]
+
+
+def mochila(phg):
+    """La mochila abre con un cofre pirata arriba, en vez del muñeco del protagonista original."""
+    ruta = os.path.join(phg, "src", "application", "bag", "bag_app_main.c")
+    with open(ruta, encoding="utf-8") as f:
+        t = f.read()
+    orden = "    GF3dRender_DrawModel(&threeDimModelData->renderObj, &appData->threeDimState.translation, &rotation, &scale);\n"
+    assert t.count(orden) == 1
+    with open(ruta, "w", encoding="utf-8") as f:
+        f.write(t.replace(orden, "    (void)threeDimModelData;\n    (void)rotation;\n    (void)scale;\n"))
+
+    carpeta = os.path.join(phg, "files", "graphic", "bag", "bag_graphics", "bag_graphics_%05d.%s")
+
+    def lee(n, ext):
+        with open(carpeta % (n, ext), "rb") as f:
+            return bytearray(f.read())
+
+    def guarda(n, ext, datos):
+        with open(carpeta % (n, ext), "wb") as f:
+            f.write(datos)
+
+    pal = lee(8, "NCLR")
+    p = pal.find(b"TTLP") + 0x18 + 3 * 16 * 2                             # la fila 3, que nadie usa
+    for i, (r, g, b) in enumerate(COFRE_PALETA):
+        struct.pack_into("<H", pal, p + 2 * i, r >> 3 | (g >> 3) << 5 | (b >> 3) << 10)
+    guarda(8, "NCLR", pal)
+
+    cg = lee(7, "NCGR")
+    cofre = _cofre()
+    # el cofre va en la capa de delante (la del cuadro de texto), que arriba es transparente
+    nuevas, numero = [], {}
+    primera = (len(cg) - cg.find(b"RAHC") - 0x20) // 32
+    capas = {n: lee(n, "NSCR") for n in (54, 9)}                          # mochila normal y de máquinas
+    for ty in range(9):
+        for tx in range(12):
+            trozo = cofre.crop((tx * 8, ty * 8, tx * 8 + 8, ty * 8 + 8))
+            if not trozo.getbbox():
+                continue
+            px = list(trozo.getdata())
+            tile = bytes(px[i] | px[i + 1] << 4 for i in range(0, 64, 2))
+            if tile not in numero:
+                numero[tile] = primera + len(nuevas)
+                nuevas.append(tile)
+            sitio = (5 + ty) * 32 + 10 + tx                               # centrado en el cielo de arriba
+            for capa in capas.values():
+                struct.pack_into("<H", capa, capa.find(b"NRCS") + 0x14 + 2 * sitio, numero[tile] | 3 << 12)
+    total = primera + len(nuevas)
+    o = cg.find(b"RAHC")
+    cg[o + 0x20 + primera * 32:] = b"".join(nuevas)
+    struct.pack_into("<I", cg, o + 4, 0x20 + total * 32)
+    struct.pack_into("<I", cg, o + 0x18, total * 32)
+    if struct.unpack_from("<h", cg, o + 8)[0] != -1:
+        struct.pack_into("<HH", cg, o + 8, (total + 31) // 32, 32)
+    struct.pack_into("<I", cg, 8, len(cg))
+    guarda(7, "NCGR", cg)
+    for n, capa in capas.items():
+        guarda(n, "NSCR", capa)
+
+
 def construir(phg):
     n = poner(phg, "files/a/0/1/4", 7, 8, 9, campo())
     timon_de_combate(phg)
+    etiquetas(phg)
+    guardar_sin_pose(phg)
+    boton_si(phg)
+    mochila(phg)
+    ficha.construir(phg)
     print("pantalla de abajo: timón en el mapa (%d casillas) y en el combate" % n)
 
 

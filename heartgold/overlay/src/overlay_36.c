@@ -3,6 +3,7 @@
 #include "global.h"
 
 #include "constants/easy_chat.h"
+#include "constants/flags.h"
 #include "constants/items.h"
 #include "constants/mail.h"
 #include "constants/maps.h"
@@ -147,6 +148,12 @@ BOOL ov36_App_InitGameState_AfterOakSpeech_AppExec(OverlayManager *man, int *sta
     // One-Piecemon: se empieza con Luffy en la tripulación (hueco de especie 1)
     GiveMon(HEAPID_OV36, saveData, SPECIES_BULBASAUR, 8, 0, 0, ITEM_NONE, MAP_NEW_BARK, 24);
     sub_0201838C(Save_PlayerData_GetIGTAddr(saveData));
+    // el menú (tripulación, mochila, ficha, guardar y opciones) queda abierto desde el principio: el
+    // juego original lo va soltando en escenas que aquí no existen
+    SetScriptFlag(Save_VarsFlags_Get(saveData), FLAG_GOT_STARTER);
+    for (int i = 0; i < 4; i++) {
+        SetScriptFlag(Save_VarsFlags_Get(saveData), FLAG_GOT_BAG + i);
+    }
 
     return TRUE;
 }
