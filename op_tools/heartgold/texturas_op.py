@@ -937,7 +937,7 @@ def pino():
     return im
 
 
-def arbol_seco():
+def arbol_seco(nieve=True):
     im, d = _lienzo(32, 64)
     c, o = (112, 82, 68), (72, 50, 44)
     d.polygon([(13, 63), (15, 20), (18, 20), (20, 63)], fill=c, outline=o)
@@ -945,9 +945,15 @@ def arbol_seco():
                            (28, 15, 30, 6), (10, 8, 4, 6), (18, 44, 28, 34)):
         d.line((x0, y0, x1, y1), fill=o, width=3)
         d.line((x0, y0, x1, y1), fill=c)
-        d.line((x1 - 1, y1 - 1, x1 + 1, y1 - 1), fill=(236, 244, 252))
-    d.ellipse((8, 58, 25, 63), fill=(236, 244, 252))
+        if nieve:
+            d.line((x1 - 1, y1 - 1, x1 + 1, y1 - 1), fill=(236, 244, 252))
+    if nieve:
+        d.ellipse((8, 58, 25, 63), fill=(236, 244, 252))
     return im
+
+
+def arbol_del_desierto():
+    return arbol_seco(nieve=False)
 
 
 def _choza(techo, sombra):
@@ -1376,7 +1382,7 @@ def matojo():
 
 
 DIBUJOS = {"op_nieve": nieve, "op_nievep": nieve_pisada, "op_hielo": hielo, "op_pnieve": pared_nieve,
-           "op_pino": pino, "op_aseco": arbol_seco, "op_chozam": _choza((150, 96, 70), (116, 70, 54)),
+           "op_pino": pino, "op_aseco": arbol_seco, "op_adesierto": arbol_del_desierto, "op_chozam": _choza((150, 96, 70), (116, 70, 54)),
            "op_chozav": _choza((74, 138, 96), (52, 104, 74)), "op_chozaa": _choza((74, 116, 188), (52, 86, 150)),
            "op_cuernos": cuernos_grandes, "op_cabana": cabana_nevada, "op_cruz": cruz_roja,
            "op_copo": estandarte_copo, "op_hielofall": cascada_helada, "op_tempano": tempano,

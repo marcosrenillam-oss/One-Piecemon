@@ -436,7 +436,7 @@ ZONAS = {
                          "VIRIDIAN_TRAINER_HOUSE_1F", "SAFFRON_FIGHTING_DOJO", "CERULEAN_EAST_HOUSE"]),
     "desierto": (desierto, 11, ["CERULEAN"]),
     "casino": (casino, 12, ["CELADON_GAME_CORNER"]),
-    "palacio": (palacio, 13, ["POKEMON_LEAGUE_HALL_OF_FAME"]),
+    "palacio": (palacio, 13, ["BATTLE_FRONTIER_BATTLE_CASTLE"]),
     "puerto": (puerto, 4, ["GOLDENROD"]),
     "cactus": (cactus_peak, 10, ["PALLET"]),
     "selva": (selva_volcanes, 9, ["VIRIDIAN"]),
@@ -523,8 +523,15 @@ def instalar(phg):
         c = f.read()
     a = "    if (MetatileBehavior_IsTallGrass(behavior) || MetatileBehavior_IsVeryTallGrass(behavior)) {\n"
     assert c.count(a) == 1
+    c = c.replace(a, "    if (battleBg == BATTLE_BG_SNOW) {\n        return TERRAIN_SNOW;\n    }\n" + a)
+    # el casino y el palacio pintan en los huecos de dos salas del Alto Mando, cuyo suelo propio
+    # deja el combate sin arrancar fuera de ellas: se pelea sobre suelo de interior
+    for sala in ("WILL", "KOGA"):
+        viejo = "[BATTLE_BG_%s] = TERRAIN_%s," % (sala, sala)
+        assert viejo in c
+        c = c.replace(viejo, "[BATTLE_BG_%s] = TERRAIN_BUILDING," % sala)
     with open(ruta, "w") as f:
-        f.write(c.replace(a, "    if (battleBg == BATTLE_BG_SNOW) {\n        return TERRAIN_SNOW;\n    }\n" + a))
+        f.write(c)
     print("fondos de combate: %d zonas" % len(ZONAS))
 
 

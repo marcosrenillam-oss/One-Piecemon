@@ -113,6 +113,8 @@ MUNECO = {
 # Alabasta: muñecos nuevos (munecos.NUEVOS) y, para quien ya tenía el suyo, el mismo de siempre
 MUNECO.update({n: "SPRITE_OP_" + n.upper() for n in munecos.NUEVOS})
 MUNECO.update({"soldado_al2": "SPRITE_OP_SOLDADO_AL", "mercader_al2": "SPRITE_OP_MERCADER_AL", "bailarina_al2": "SPRITE_OP_BAILARINA_AL"})
+MUNECO.update({"soldado_al3": "SPRITE_OP_SOLDADO_AL", "mercader_al3": "SPRITE_OP_MERCADER_AL",
+               "bailarina_al3": "SPRITE_OP_BAILARINA_AL", "rebelde2": "SPRITE_OP_REBELDE"})
 MUNECO.update({"robin_al": MUNECO["robin"], "igaram_al": MUNECO["igaram"], "karoo_al": MUNECO["karoo"],
                "smoker_al": MUNECO["smoker"], "tashigi_al": MUNECO["tashigi"], "mr3_al": MUNECO["mr3"],
                "goldenweek_al": MUNECO["goldenweek"]})
@@ -664,23 +666,21 @@ MAPAS = {
             ("mercader_al", 51, 74, DERECHA, MIRA, ["Mercader: Agua, telas, perfumes...", "Todo menos un camello de repuesto."]),
             ("bailarina_al", 58, 71, ABAJO, MIRA, ["Bailarina: En la taberna hay un", "forastero con sombrero naranja."]),
             ("soldado_al", 56, 64, DERECHA, MIRA, ["Soldado: El rey está en Alubarna,", "al nordeste, pasado el río."]),
-            ("pastor_al", 47, 72, ABAJO, MIRA, ["Pastor: Al oeste del río hay ruinas,", "y más allá, un café muy raro."]),
+            ("mercader_al3", 47, 72, ABAJO, MIRA, ["Pastor: Al oeste del río hay ruinas,", "y más allá, un café muy raro."]),
             # el desierto
             ("camello", 48, 58, ABAJO, QUIETO, ["(Un camello te mira con sus", "larguísimas pestañas.)"]),
-            ("guarda_al", 60, 42, ABAJO, MIRA, ["Guarda: Esto fue Erumalu. Antes", "llovía; mira cómo está ahora."]),
+            ("soldado_al3", 60, 42, ABAJO, MIRA, ["Guarda: Esto fue Erumalu. Antes", "llovía; mira cómo está ahora."]),
             ("sandora", 36, 66, ABAJO, QUIETO, ["(La arena se mueve.)"]),
             ("warusagi", 60, 52, ABAJO, QUIETO, ["(Un warusagi extiende las alas.)"]),
             ("pato", 42, 46, ABAJO, QUIETO, ["(Un pato enorme te cierra el paso.)"]),
             ("dugong", 80, 72, DERECHA, QUIETO, ["(Un dugong te saluda al estilo", "de las artes marciales.)"]),
-            ("bananawani", 10, 57, ABAJO, QUIETO, ["(Un cocodrilo con plátanos", "abre la boca.)"]),
             # Katorea
             ("koza", 106, 68, ABAJO, QUIETO, ["Koza: Este fuerte es rebelde."]),
             ("rebelde", 101, 70, ABAJO, QUIETO, ["Rebelde: ¿Quién va?"]),
-            ("rebelde_f", 111, 70, ABAJO, MIRA, ["Exploradora: Sin lluvia no hay", "cosecha. Por eso estamos aquí."]),
-            ("vecina", 95, 69, ABAJO, MIRA, ["En Katorea todavía tenemos agua.", "Cuidamos las acequias como oro."]),
+            ("rebelde2", 111, 70, ABAJO, MIRA, ["Exploradora: Sin lluvia no hay", "cosecha. Por eso estamos aquí."]),
+            ("bailarina_al3", 95, 69, ABAJO, MIRA, ["En Katorea todavía tenemos agua.", "Cuidamos las acequias como oro."]),
             # Yuba y Rainbase
             ("toto", 14, 24, ABAJO, MIRA, ["Toto: Sigo cavando. El agua está", "ahí abajo, lo noto en los huesos."]),
-            ("terracotta", 20, 14, ABAJO, MIRA, ["Terracotta: La arena se traga Yuba.", "Aun así, aquí nos quedamos."]),
             ("soldado_al2", 26, 53, IZQUIERDA, MIRA, ["Soldado: En el casino de la", "pirámide manda un tal Crocodile."]),
             ("mercader_al2", 10, 65, ABAJO, MIRA, ["Mercader: En Rainbase se juega", "hasta la última moneda."]),
             # Alubarna
@@ -729,11 +729,6 @@ MAPAS = {
                   ["(Se inclina: quiere ser tu alumno.)"],
                   ["(Practica su victoria.)"],
                   ["(Hace flexiones.)"]),
-                  "bananawani": ("HAUNTER", 66, "FLAG_UNK_530",
-                  ["(Un cocodrilo con plátanos sale del", "canal. ¡Tiene hambre!)"],
-                  ["(Vuelve al agua refunfuñando.)"],
-                  ["(Se relame.)"],
-                  ["(Toma el sol.)"]),
                   "koza": ("SEEL", 66, "FLAG_UNK_531",
                   ["Koza: Si venís de parte del rey,", "demostrad que no mentís."],
                   ["Koza: Peleáis de frente. Os creo.", "Detendré a mis hombres."],
@@ -779,7 +774,7 @@ MAPAS = {
         puertas=[(A["taberna"], "MAP_SAFFRON_FIGHTING_DOJO", 0),
                  (A["cafe"], "MAP_CERULEAN_EAST_HOUSE", 0),
                  (A["casino"], "MAP_CELADON_GAME_CORNER", 0),
-                 (A["palacio"], "MAP_POKEMON_LEAGUE_HALL_OF_FAME", 0)],
+                 (A["palacio"], "MAP_BATTLE_FRONTIER_BATTLE_CASTLE", 0)],
     ),
     "taberna_al": dict(                                 # sala de madera (era un dojo)
         eventos="355_T11R0101", guion="scr_seq_0832_T11R0101", textos="msg_0533_T11R0101",
@@ -820,27 +815,35 @@ MAPAS = {
         gente=[
             ("crocodile", 7, 5, ABAJO, QUIETO, ["Crocodile: ..."]),
             ("robin_al", 9, 5, ABAJO, QUIETO, ["Miss All Sunday: El jefe te espera.", "Yo solo miro."]),
-            ("mr3_al", 2, 9, DERECHA, MIRA, ["Mr. 3: ¿Otra vez tú? Yo aquí solo", "sirvo las bebidas..."]),
-            ("goldenweek_al", 3, 9, ABAJO, MIRA, ["(Goldenweek pinta las fichas", "de colores.)"]),
+            ("mr3_al", 3, 9, DERECHA, MIRA, ["Mr. 3: ¿Otra vez tú? Yo aquí solo", "sirvo las bebidas..."]),
+            ("goldenweek_al", 4, 9, ABAJO, MIRA, ["(Goldenweek pinta las fichas", "de colores.)"]),
+            ("bananawani", 11, 4, ABAJO, QUIETO, ["(Un cocodrilo con plátanos", "abre la boca.)"]),
         ],
         fases={"crocodile": [("MACHOKE", ["Crocodile: Mi cuerpo es arena.", "¡No puedes tocarme!"])]},
-        combates={"crocodile": ("MACHOP", 70, "FLAG_UNK_53A",
+        combates={"bananawani": ("HAUNTER", 66, "FLAG_UNK_530",
+                  ["(Un cocodrilo con plátanos sale del", "canal. ¡Tiene hambre!)"],
+                  ["(Vuelve al agua refunfuñando.)"],
+                  ["(Se relame.)"],
+                  ["(Toma el sol.)"]),
+                  "crocodile": ("MACHOP", 70, "FLAG_UNK_53A",
                   ["Crocodile: ¿Un crío quiere salvar", "un reino? La arena te tragará."],
                   ["Crocodile: ¿Vencido... por un", "simple novato?"],
                   ["Crocodile: Vuelve al desierto."],
                   ["(Crocodile ya no está.)"])},
+        huyen=("crocodile",),
         carteles=[],
         puertas=[((7, 12), "MAP_CERULEAN", 2)],
     ),
-    "palacio_al": dict(                                 # el salón real (era el Salón de la Fama)
-        eventos="277_T10R0701", guion="scr_seq_0825_T10R0701", textos="msg_0528_T10R0701",
-        constantes="event_T10R0701",
+    "palacio_al": dict(                                 # el salón real (era el vestíbulo del castillo)
+        eventos="248_D32R0501", guion="scr_seq_0086_D32R0501", textos="msg_0109_D32R0501",
+        constantes="event_D32R0501",
         gente=[
-            ("cobra", 6, 6, ABAJO, QUIETO, ["Cobra: Un rey sin pueblo no es", "nada. Gracias por venir."]),
-            ("vivi_princesa", 5, 7, ABAJO, MIRA, ["Vivi: Padre, ellos son mis", "amigos. Confía en ellos."]),
-            ("igaram_al", 8, 7, ABAJO, MIRA, ["Igaram: ¡Ma, ma, maaa! La princesa", "ha vuelto a casa."]),
-            ("pell", 4, 12, DERECHA, QUIETO, ["Pell: ¿Quieres probar mis alas?"]),
-            ("chaka", 8, 12, IZQUIERDA, QUIETO, ["Chaka: ¿Un combate de guardia?"]),
+            ("cobra", 5, 10, DERECHA, QUIETO, ["Cobra: Un rey sin pueblo no es", "nada. Gracias por venir."]),
+            ("vivi_princesa", 5, 9, DERECHA, MIRA, ["Vivi: Padre, ellos son mis", "amigos. Confía en ellos."]),
+            ("igaram_al", 8, 11, ARRIBA, MIRA, ["Igaram: ¡Ma, ma, maaa! La princesa", "ha vuelto a casa."]),
+            ("pell", 12, 8, ABAJO, QUIETO, ["Pell: ¿Quieres probar mis alas?"]),
+            ("chaka", 12, 11, ARRIBA, QUIETO, ["Chaka: ¿Un combate de guardia?"]),
+            ("terracotta", 10, 8, ABAJO, MIRA, ["Terracotta: ¡A la mesa todos!", "Con hambre no se salva un reino."]),
         ],
         fases={"pell": [("SLOWBRO", ["Pell: Ahora, con mis alas."])], "chaka": [("MAGNETON", ["Chaka: ¡Forma de chacal!"])]},
         combates={"pell": ("SLOWPOKE", 67, "FLAG_UNK_414",
@@ -854,7 +857,7 @@ MAPAS = {
                   ["Chaka: Más entrenamiento."],
                   ["Chaka: A tus órdenes."])},
         carteles=[],
-        puertas=[((6, 22), "MAP_CERULEAN", 3)],
+        puertas=[((21, 9), "MAP_CERULEAN", 3), ((21, 8), "MAP_CERULEAN", 3), ((21, 10), "MAP_CERULEAN", 3)],
     ),
     "drum": dict(
         eventos="048_T03", guion="scr_seq_0750_T03", textos="msg_0460_T03", constantes="event_T03",
@@ -1370,6 +1373,8 @@ def escribir(destino, clave, m):
         return len(nombres) - 1
 
     presentes = [g[0] for g in m["gente"]]
+    # el juego carga a la vez todos los muñecos distintos del mapa: con 32 se cuelga, con 28 va bien
+    assert len({MUNECO[q] for q in presentes}) <= 28, (clave, "demasiados muñecos distintos")
     se_van = {nuevo_: m_["combates"][jefe][2] for m_ in MAPAS.values() for jefe, (nuevo_, *_r) in UNE.items()
               if jefe in m_.get("combates", {})}
 
@@ -1549,7 +1554,7 @@ def main(destino):
     nombre_de_mapa(destino, "Pewter City", "Isla de Drum")
     nombre_de_mapa(destino, "Cerulean City", "Alabasta")
     for mapa in ("MAP_SAFFRON_FIGHTING_DOJO", "MAP_CERULEAN_EAST_HOUSE", "MAP_CELADON_GAME_CORNER",
-                 "MAP_POKEMON_LEAGUE_HALL_OF_FAME"):
+                 "MAP_BATTLE_FRONTIER_BATTLE_CASTLE"):
         cambiar_zona(destino, mapa, "MAPSEC_CERULEAN_CITY")
     nombre_de_mapa(destino, "Lake of Rage", "Monte Remolino")
     nombre_de_mapa(destino, "Blackthorn City", "Cabo del Farero")
@@ -1574,7 +1579,7 @@ def main(destino):
                    ("scr_seq_0530_T03R0601_hdr", "event_T03R0601"), ("scr_seq_0531_T04_hdr", "event_T04"),
                    ("scr_seq_0605_T11R0101_hdr", "event_T11R0101"), ("scr_seq_0537_T04R0201_hdr", "event_T04R0201"),
                    ("scr_seq_0579_T07SP0101_hdr", "event_T07SP0101"),
-                   ("scr_seq_0598_T10R0701_hdr", "event_T10R0701")):
+                   ("scr_seq_0347_D32R0501_hdr", "event_D32R0501")):
         with open(os.path.join(destino, "files", "fielddata", "script", "scr_seq", hdr + ".s"), "w") as f:
             f.write('#include "constants/scrcmd.h"\n#include "fielddata/script/scr_seq/%s.h"\n'
                     '#include "constants/init_script_types.h"\n#include "macros/script.inc"\n\n'

@@ -1609,7 +1609,7 @@ def alabasta():
                  (48, 42), (74, 38), (62, 38)):
         cosa("op_columna", x, z, 16, 28 + 4 * r.randrange(2), (0, 0, 16, 32))
     for x, z in ((48, 56), (66, 38), (78, 46), (46, 38)):
-        cosa("op_aseco", x, z, 32, 48, (0, 0, 32, 64), caida=12)
+        cosa("op_adesierto", x, z, 32, 48, (0, 0, 32, 64), caida=12)
     for x, z in ((74, 55), (50, 44), (52, 38)):
         cosa("op_ruina", x, z, 32, 24, (0, 0, 32, 32), ((-1, 0), (0, 0), (1, 0)))
     p.objeto(CARTEL, 61, 56)
@@ -1653,7 +1653,7 @@ def alabasta():
     for x0, z0, x1, z1 in ((8, 22, 14, 23), (8, 27, 14, 28), (8, 23, 9, 27)):
         p.caja(x0, z0, x1, z1, "X")                  # el borde de la zanja
     for x, z in ((6, 12), (30, 20), (14, 12)):
-        cosa("op_aseco", x, z, 32, 48, (0, 0, 32, 64), caida=12)
+        cosa("op_adesierto", x, z, 32, 48, (0, 0, 32, 64), caida=12)
     for x, z in ((11, 25), (28, 29), (25, 32)):
         cosa("op_hueso", x, z, 32, 16, (0, 0, 64, 32))
     p.objeto(CARTEL, 20, 28)
