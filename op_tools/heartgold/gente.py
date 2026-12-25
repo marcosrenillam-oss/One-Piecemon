@@ -622,6 +622,7 @@ def escribir(destino, clave, m):
         fin = "\tReleaseAll\n\tEnd\n"
         fuente.append(
             "%s:\n\tPlaySE SEQ_SE_DP_SELECT\n\tLockAll\n\tFacePlayer\n\tGoToIfSet %s, %s_vencido\n" % (nombre, bandera, nombre)
+            + ("\tPlayBGM SEQ_GS_EYE_ROCKET\n" if jefe in NUMERO_DE_JEFE else "")       # el tema de la amenaza
             + di % mensaje(antes)
             + "\tSetFlag FLAG_ENGAGING_STATIC_POKEMON\n\tWildBattle SPECIES_%s, %d, 0\n"
               "\tClearFlag FLAG_ENGAGING_STATIC_POKEMON\n" % (especie, nivel)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Música propia de One-Piecemon: quince piezas compuestas aquí, tocadas con los instrumentos que
+"""Música propia de One-Piecemon: una pieza para cada momento, compuestas aquí y tocadas con los instrumentos que
 ya trae el juego. Se escriben como secuencias SSEQ dentro de gs_sound_data.sdat y cada una ocupa el
 número de secuencia de una canción del juego, así que suena sola en su mapa o en su combate.
 
@@ -13,6 +13,8 @@ import os
 import re
 import struct
 import sys
+
+import combate
 
 TICKS = 24          # una corchea
 
@@ -176,8 +178,8 @@ def bateria(patron, compases, por_compas, swing=False):
 
 # ---------------------------------------------------------------- las canciones
 def cancion(bpm, por_compas, acordes, mel, instrumentos, estilo, linea, golpes, seq, volumen=100,
-            swing=False, ligado=0.92, doblar=None):
-    return dict(bpm=bpm, por=por_compas, acordes=acordes.split(), melodia=[c.strip() for c in mel.split("|")],
+            swing=False, ligado=0.92, doblar=None, bucle=True):
+    return dict(bucle=bucle, bpm=bpm, por=por_compas, acordes=acordes.split(), melodia=[c.strip() for c in mel.split("|")],
                 ins=instrumentos, estilo=estilo, bajo=linea, golpes=golpes, seq=seq, volumen=volumen,
                 swing=swing, ligado=ligado, doblar=doblar)
 
@@ -305,6 +307,71 @@ CANCIONES = {
         "A5:2 C6:2 E6:3 D6:1 | C6:2 A5:2 F5:2 A5:2 | B5:1 C6:1 D6:2 B5:2 G5:2 | C6:4 r:4",
         (TROMPETA, CUERDAS, TUBA), "contratiempo", "pasos",
         {"bombo": "X...X...", "caja": "..x...xx", "charles": "x.x.x.x."}, ["WIN1"], doblar=FLAUTA),
+    # ------------------------------------------------------------ jefes y sus premios
+    "amenaza": cancion(
+        100, 8, "Em Em C B Em Em Bb B",
+        "E4:2 r:1 G4:1 E4:2 A#4:2 | B4:4 r:2 B3:1 D4:1 | C5:2 r:1 E5:1 C5:2 G4:2 | F#4:4 D#5:4 |"
+        "E5:2 r:1 G5:1 E5:2 A#5:2 | B5:4 r:4 | Bb4:2 D5:2 F5:2 Bb5:2 | B5:2 F#5:2 D#5:4",
+        (OBOE, PIZZ, BAJO), "contratiempo", "acecho",
+        {"aro": "....x...", "charles": "x.x.x.x."}, ["EYE_ROCKET"]),
+    "jefe": cancion(
+        168, 8, "Am Am F G Am Am F E Dm Dm Am Am Bb Bb E E",
+        "A4:1 A4:1 C5:1 A4:1 E5:2 D5:1 C5:1 | B4:2 C5:1 B4:1 A4:4 | F5:1 F5:1 A5:1 F5:1 C6:2 A5:2 |"
+        "B5:2 G5:1 D5:1 G5:4 | A5:2 E5:1 C5:1 A5:2 B5:1 C6:1 | B5:1 A5:1 G#5:1 A5:1 E5:4 |"
+        "F5:2 G5:1 A5:1 C6:2 A5:2 | G#5:3 B5:1 E6:4 | D5:1 F5:1 A5:1 D6:1 C6:2 A5:2 | F5:2 E5:1 F5:1 D5:4 |"
+        "E5:1 A5:1 C6:1 E6:1 D6:2 C6:2 | B5:2 A5:1 B5:1 A5:4 | D6:2 Bb5:2 F5:2 Bb5:2 |"
+        "D6:1 C6:1 Bb5:1 A5:1 Bb5:4 | B5:2 G#5:2 E5:2 G#5:2 | B5:1 C6:1 B5:1 G#5:1 E5:4",
+        (METALES, CUERDAS, BAJO), "ataques", "corcheas",
+        {"bombo": "X.xXX.x.", "caja": "..X...Xx", "charles": "xxxxxxxx"}, ["VS_GYMREADER"], volumen=110,
+        doblar=TROMPETA),
+    "final": cancion(
+        150, 8, "Dm Dm Bb A Dm Dm Gm A F C Gm Dm Bb C A A",
+        "D5:3 A4:1 D5:2 F5:2 | E5:1 F5:1 E5:1 D5:1 A4:4 | Bb4:3 D5:1 F5:2 Bb5:2 | A5:4 C#5:2 E5:2 |"
+        "D5:1 D5:1 F5:1 D5:1 A5:2 G5:1 F5:1 | E5:2 F5:2 D5:4 | G5:2 Bb5:2 D6:2 Bb5:2 | C#6:3 B5:1 A5:4 |"
+        "C6:4 A5:2 F5:2 | G5:4 E5:2 C5:2 | Bb5:2 A5:1 G5:1 D5:2 G5:2 | F5:2 E5:1 D5:1 A5:4 |"
+        "F5:2 F5:1 F5:1 Bb5:2 D6:2 | E5:2 E5:1 E5:1 G5:2 C6:2 | C#6:2 A5:2 E5:2 A5:2 | C#6:1 D6:1 E6:2 C#6:4",
+        (METALES, CUERDAS, TUBA), "ataques", "corcheas",
+        {"bombo": "X..XX..X", "caja": "..X...X.", "charles": "x.x.x.xx"}, ["VS_CHAMP"], volumen=115,
+        doblar=TROMPETA),
+    "victoria_jefe": cancion(
+        132, 8, "C F C G Am F G C",
+        "C5:1 E5:1 G5:1 C6:3 G5:2 | A5:3 C6:1 F6:4 | E6:2 C6:2 G5:2 C6:2 | D6:6 r:2 |"
+        "C6:2 E6:2 A5:3 C6:1 | F6:2 E6:1 D6:1 C6:2 A5:2 | B5:2 D6:2 G6:2 F6:2 | E6:4 C6:2 r:2",
+        (TROMPETA, CUERDAS, TUBA), "ataques", "pasos",
+        {"bombo": "X...X...", "caja": "x.xxx.xx"}, ["WIN3"], doblar=METALES),
+    # ------------------------------------------------------------ fanfarrias (suenan una vez)
+    "bandera": cancion(
+        132, 8, "C F,G C",
+        "G4:1 C5:1 E5:1 G5:2 E5:1 G5:2 | A5:2 A5:1 A5:1 B5:2 D6:2 | C6:6 r:2",
+        (TROMPETA, METALES, TUBA), "ataques", "pasos",
+        {"bombo": "X...X...", "caja": "x.x.xxxx"}, ["ME_BADGE"], volumen=110, doblar=None, bucle=False),
+    "nakama": cancion(
+        150, 8, "F Bb,C F",
+        "C5:1 F5:1 A5:1 C6:2 A5:1 F5:2 | D6:2 Bb5:2 E6:2 G5:2 | F6:6 r:2",
+        (ACORDEON, GUITARRA, TUBA), "contratiempo", "pasos",
+        {"pandereta": "x.x.x.xx"}, ["ME_POKEGET"], bucle=False),
+    "nivel": cancion(
+        150, 8, "C", "G5:1 C6:1 E6:1 G6:3 r:2",
+        (CAMPANA, PIZZ, BAJO), "colchon", "largo", {}, ["ME_LVUP"], bucle=False),
+    # ------------------------------------------------------------ cambiar de forma y recordar
+    "forma": cancion(
+        120, 8, "Am F G Am Am F G E",
+        "A4:1 C5:1 E5:1 A5:1 C5:1 E5:1 A5:1 C6:1 | F4:1 A4:1 C5:1 F5:1 A4:1 C5:1 F5:1 A5:1 |"
+        "G4:1 B4:1 D5:1 G5:1 B4:1 D5:1 G5:1 B5:1 | A4:1 C5:1 E5:1 A5:1 C6:2 E6:2 |"
+        "A5:1 C6:1 E6:1 C6:1 A5:1 C6:1 E6:1 A6:1 | F5:1 A5:1 C6:1 A5:1 F5:1 A5:1 C6:1 F6:1 |"
+        "G5:1 B5:1 D6:1 B5:1 G5:1 B5:1 D6:1 G6:1 | G#5:2 B5:2 E6:4",
+        (MARIMBA, CUERDAS, BAJO), "colchon", "corcheas",
+        {"bombo": "X...X...", "charles": "..x...x."}, ["SHINKA"]),
+    "forma_nueva": cancion(
+        132, 8, "C F,G C",
+        "E5:1 G5:1 C6:2 B5:1 C6:1 E6:2 | F6:2 D6:2 G6:2 B5:2 | C6:6 r:2",
+        (METALES, CUERDAS, TUBA), "ataques", "pasos",
+        {"bombo": "X...X...", "caja": "..x...xx"}, ["ME_SHINKAOME"], bucle=False),
+    "recuerdo": cancion(
+        72, 6, "F C Dm Bb F C Bb F",
+        "C6:4 A5:2 | G5:4 E5:2 | F5:2 A5:2 D6:2 | D6:4 Bb5:2 | A5:2 C6:2 F6:2 | E6:4 C6:2 | D6:2 Bb5:2 G5:2 |"
+        "F5:6",
+        (CAMPANA, CUERDAS, BAJO_PUA), "colchon", "vals", {}, ["E_MINAKI"], ligado=0.98),
 }
 
 
@@ -357,12 +424,12 @@ def sseq(c):
     inicios, pos = [], cabecera
     for cab, cuerpo in cuerpos:
         inicios.append(pos)
-        pos += len(cab) + len(cuerpo) + 4
+        pos += len(cab) + len(cuerpo) + (4 if c["bucle"] else 1)
     datos = bytearray([0xFE]) + struct.pack("<H", (1 << n) - 1)
     for i in range(1, n):
         datos += bytes([0x93, i]) + inicios[i].to_bytes(3, "little")
     for i, (cab, cuerpo) in enumerate(cuerpos):
-        datos += cab + cuerpo + b"\x94" + (inicios[i] + len(cab)).to_bytes(3, "little")
+        datos += cab + cuerpo + (b"\x94" + (inicios[i] + len(cab)).to_bytes(3, "little") if c["bucle"] else b"\xff")
     datos += b"\x00" * (-len(datos) % 4)
     bloque = struct.pack("<4sII", b"DATA", 12 + len(datos), 0x1C) + datos
     return struct.pack("<4sHHIHH", b"SSEQ", 0xFEFF, 0x0100, 16 + len(bloque), 16, 1) + bytes(bloque)
@@ -420,9 +487,50 @@ def _ruta_sdat(phg):
 
 
 def numeros(phg):
-    """Nombre corto de cada canción del juego -> su número de secuencia."""
+    """Nombre corto de cada canción del juego -> su número de secuencia. Las fanfarrias, con ME_ delante."""
     with open(os.path.join(phg, "include", "constants", "sndseq.h")) as f:
-        return {k: int(v) for k, v in re.findall(r"#define SEQ_GS_(\w+)\s+(\d+)\b", f.read())}
+        h = f.read()
+    n = {k: int(v) for k, v in re.findall(r"#define SEQ_GS_(\w+)\s+(\d+)\b", h)}
+    n.update({"ME_" + k: int(v) for k, v in re.findall(r"#define SEQ_ME_(\w+)\s+(\d+)\b", h)})
+    return n
+
+
+FINALES = 6             # desde este jefe (Arlong y Smoker) suena el tema de los combates finales
+
+
+def musica_de_jefe(phg):
+    """Los jefes pelean con su propio tema y, al caer, suena su propia victoria."""
+    casos = "".join("    case SPECIES_%s:\n        return SEQ_GS_%s;\n" % (h, "VS_CHAMP" if k >= FINALES else "VS_GYMREADER")
+                    for k, h in enumerate(combate.ESPECIES_JEFE))
+    ruta = os.path.join(phg, "src", "encounter.c")
+    with open(ruta) as f:
+        c = f.read()
+    llamada = "BattleSetup_GetWildBattleMusic(setup)"
+    assert llamada in c
+    c = c.replace(llamada, "OnePiece_MusicaDelRival(setup, %s)" % llamada)
+    i = c.index("typedef struct") if "typedef struct" in c else c.index("static ")
+    c = (c[:i] + "static s32 OnePiece_MusicaDelRival(BattleSetup *setup, s32 musica) {\n"
+         "    switch (GetMonData(Party_GetMonByIndex(setup->party[BATTLER_ENEMY], 0), MON_DATA_SPECIES, NULL)) {\n"
+         + casos + "    default:\n        return musica;\n    }\n}\n\n" + c[i:])
+    for cabecera in ("constants/species.h", "constants/sndseq.h", "constants/battle.h", "pokemon.h", "party.h"):
+        if '#include "%s"' % cabecera not in c:
+            c = '#include "%s"\n' % cabecera + c
+    with open(ruta, "w") as f:
+        f.write(c)
+
+    ruta = os.path.join(phg, "src", "battle", "battle_command.c")
+    with open(ruta) as f:
+        c = f.read()
+    viejo = """            PlayBGM(SEQ_GS_WIN2);
+            data->ctx->unk_3144 = TRUE;"""
+    assert c.count(viejo) == 1
+    c = c.replace(viejo, "            switch (data->ctx->battleMons[BATTLER_ENEMY].species) {\n"
+                  + "".join("            case SPECIES_%s:\n" % h for h in combate.ESPECIES_JEFE)
+                  + "                PlayBGM(SEQ_GS_WIN3);\n                break;\n"
+                    "            default:\n                PlayBGM(SEQ_GS_WIN2);\n                break;\n"
+                    "            }\n            data->ctx->unk_3144 = TRUE;")
+    with open(ruta, "w") as f:
+        f.write(c)
 
 
 # los interiores que son tabernas suenan a taberna; el restaurante, a la cocina del Cucharón
@@ -466,6 +574,7 @@ def instalar(phg):
             s.d[r + 6] = c["volumen"]
         s.ficheros.append(datos)
     s.guardar(_ruta_sdat(phg))
+    musica_de_jefe(phg)
 
     ruta = os.path.join(phg, "src", "data", "map_headers.h")
     with open(ruta) as f:
