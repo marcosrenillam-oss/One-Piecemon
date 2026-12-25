@@ -14,6 +14,10 @@ import sys
 import numpy as np
 from PIL import Image
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "sprites"))
+from recorte import doble
+
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.normpath(os.path.join(AQUI, "..", ".."))
 DEST = os.path.join(RAIZ, "heartgold", "efectos")
@@ -370,24 +374,6 @@ def medida(ims):
     if max(w, h) <= 36:
         return 32, 32
     return 64, 64
-
-
-def doble(im):
-    """Agranda al doble como se hace con el pixel art (Scale2x): las diagonales no salen en escalera."""
-    a = np.asarray(im)
-    v = a.astype(np.uint32)
-    v = v[..., 0] | v[..., 1] << 8 | v[..., 2] << 16 | (v[..., 3] >= 128).astype(np.uint32) << 24
-    v[v < 1 << 24] = 0
-    p = np.pad(v, 1)
-    B, D, E, F, H = p[:-2, 1:-1], p[1:-1, :-2], v, p[1:-1, 2:], p[2:, 1:-1]
-    con = (B != H) & (D != F)
-    out = np.zeros((v.shape[0] * 2, v.shape[1] * 2), np.uint32)
-    out[0::2, 0::2] = np.where(con & (D == B), D, E)
-    out[0::2, 1::2] = np.where(con & (B == F), F, E)
-    out[1::2, 0::2] = np.where(con & (D == H), D, E)
-    out[1::2, 1::2] = np.where(con & (H == F), F, E)
-    rgba = np.stack([out & 255, out >> 8 & 255, out >> 16 & 255, (out >> 24) * 255], axis=2).astype(np.uint8)
-    return Image.fromarray(rgba, "RGBA")
 
 
 def encajar(ims):

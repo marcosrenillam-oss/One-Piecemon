@@ -16,6 +16,7 @@ import retoque_combate as R
 import tripulacion_combate as TC
 import luffy_combate_usuario as LU
 import fieras
+import recorte
 
 TRANSP = (115, 197, 164)
 LADO = 80
@@ -47,23 +48,23 @@ VARIOS = {
     "valentine": ("wp_02", (902, 622, 1018, 878), (1042, 622, 1158, 878)),
     "robin": ("wp_03", (40, 728, 165, 1020), (200, 728, 338, 1020)),
     "mr9": ("wp_04", (236, 748, 346, 946), (346, 748, 446, 946)),
-    "russell": ("wp_05", (18, 663, 138, 808), (140, 663, 262, 808)),
-    "mira": ("wp_05", (276, 663, 398, 808), (400, 663, 522, 808)),
-    "kato": ("wp_05", (530, 663, 652, 808), (654, 663, 774, 808)),
-    "vela": ("wp_05", (784, 663, 906, 808), (908, 663, 1024, 808)),
-    "mr13": ("wp_05", (1038, 663, 1158, 808), (1160, 663, 1274, 808)),
-    "friday": ("wp_05", (1286, 663, 1410, 808), (1412, 663, 1526, 808)),
+    "russell": ("wp_05", (18, 663, 138, 786), (140, 663, 262, 786)),
+    "mira": ("wp_05", (276, 663, 398, 786), (400, 663, 522, 786)),
+    "kato": ("wp_05", (530, 663, 652, 786), (654, 663, 774, 786)),
+    "vela": ("wp_05", (784, 663, 906, 786), (908, 663, 1024, 786)),
+    "mr13": ("wp_05", (1038, 663, 1158, 786), (1160, 663, 1274, 786)),
+    "friday": ("wp_05", (1286, 663, 1410, 786), (1412, 663, 1526, 786)),
 }
 
 
 # Little Garden: las láminas están en heartgold/laminas (las mismas de los muñecos del mapa)
 _LG = os.path.join(AQUI, "..", "..", "heartgold", "laminas", "lg_")
 VARIOS.update({
-    "dorry": (_LG + "gigantes", (55, 770, 340, 962), (405, 775, 700, 962)),
-    "brogy": (_LG + "gigantes", (812, 772, 1122, 964), (1178, 775, 1426, 964)),
+    "dorry": (_LG + "gigantes", (55, 781, 340, 962), (405, 781, 700, 962)),
+    "brogy": (_LG + "gigantes", (812, 781, 1122, 964), (1178, 781, 1426, 964)),
     "mr3": (_LG + "agentes", (1025, 150, 1272, 350), (1285, 188, 1478, 350)),
     "goldenweek": (_LG + "agentes", (1022, 394, 1242, 570), (1282, 394, 1464, 570)),
-    "mr3cera": (_LG + "agentes", (1022, 592, 1252, 848), (1282, 592, 1478, 848)),
+    "mr3cera": (_LG + "agentes", (1022, 592, 1252, 836), (1282, 592, 1478, 836)),
 })
 FAUNA = {"trex": (94, 245), "tricera": (251, 404), "sauro": (411, 562), "ptero": (573, 679), "smilodon": (712, 846),
          "pez": (853, 1004)}
@@ -88,6 +89,9 @@ VARIOS.update({
     "cabra": (_DR + "fauna", (1345, 562, 1422, 662), (1423, 562, 1508, 662)),
     "soldado_dr": (_DR + "fauna", (45, 562, 134, 662), (137, 562, 230, 662)),
 })
+# papel encerrado que no es clavado al color de fuera (puntos de la lámina)
+SEMILLAS = {}
+TOLERANCIA = {"dorry": 9, "brogy": 9}          # hojas de espada y hacha casi del color del papel
 CLAROS = ("lapahn", "walkie", "cabra")          # blancos: no hay sombra que buscar bajo los pies
 HUECO_DR = {"wapol": 3, "lapahn": 3}             # contornos con roturas más grandes
 PIES_DR = ("dalton", "chess", "kuromarimo", "chessmarimo")
@@ -98,17 +102,17 @@ _AL = os.path.join(AQUI, "..", "..", "heartgold", "laminas", "al_")
 VARIOS.update({
     "crocodile": (_AL + "crocodile", (1092, 205, 1262, 462), (1296, 205, 1474, 462)),
     "crocodile_arena": (_AL + "crocodile", (1090, 610, 1272, 862), (1288, 610, 1476, 862)),
-    "mr1": (_AL + "agentes", (1182, 159, 1296, 278), (1328, 159, 1446, 278)),
-    "mr1_acero": (_AL + "agentes", (1160, 344, 1304, 466), (1316, 344, 1464, 466)),
-    "doublefinger": (_AL + "agentes", (1180, 631, 1290, 742), (1344, 631, 1444, 742)),
-    "puas": (_AL + "agentes", (1172, 838, 1302, 972), (1326, 838, 1456, 972)),
+    "mr1": (_AL + "agentes", (1182, 159, 1296, 278), (1360, 157, 1480, 280)),
+    "mr1_acero": (_AL + "agentes", (1160, 344, 1304, 466), (1290, 346, 1470, 470)),
+    "doublefinger": (_AL + "agentes", (1196, 628, 1312, 757), (1366, 628, 1476, 757)),
+    "puas": (_AL + "agentes", (1172, 838, 1302, 972), (1332, 828, 1484, 970)),
     "bonclay": (_AL + "bonclay", (905, 132, 1140, 396), (1232, 132, 1494, 396)),
     "bon_nami": (_AL + "bonclay", (916, 748, 1122, 985), (1248, 748, 1432, 985)),
-    "mr4": (_AL + "mr4", (918, 101, 1082, 292), (1158, 101, 1342, 292)),
+    "mr4": (_AL + "mr4", (920, 100, 1116, 298), (1160, 100, 1352, 298)),
     "merry": (_AL + "mr4", (606, 394, 744, 518), (608, 552, 744, 652)),
     "merry_topo": (_AL + "mr4", (1374, 394, 1512, 518), (1374, 552, 1512, 648)),
     "lassoo": (_AL + "mr4", (648, 756, 806, 852), (660, 874, 794, 974)),
-    "lassoo_arma": (_AL + "mr4", (1162, 754, 1324, 846), (1174, 866, 1304, 966)),
+    "lassoo_arma": (_AL + "mr4", (1145, 756, 1312, 850), (1174, 866, 1304, 966)),
     "pell": (_AL + "guardianes", (18, 772, 106, 946), (116, 772, 202, 946)),
     "pell_alado": (_AL + "guardianes", (226, 772, 350, 946), (354, 772, 468, 946)),
     "chaka": (_AL + "guardianes", (796, 764, 884, 950), (896, 764, 990, 950)),
@@ -271,6 +275,9 @@ def _limpia(img, sombra=True, crema_fuera=True):
 
 def _encaja(pieza, ancho, alto, abajo):
     esc = min(ancho / pieza.size[0], alto / pieza.size[1])
+    if esc > 1.05:
+        pieza = recorte.agrandar(pieza)
+        esc /= 2
     return L.colocar(L.escalar(pieza, esc), LADO, LADO, abajo=abajo)
 
 
@@ -285,44 +292,63 @@ def _suelto(carpeta, cara):
     return Image.fromarray(a[ys.min():ys.max() + 1, xs.min():xs.max() + 1], "RGBA")
 
 
+def _corta(ruta, caja, clave, **kw):
+    lamina = Image.open(ruta).convert("RGB")
+    return recorte.cortar(lamina, caja, SEMILLAS.get(clave, ()), sombra=clave not in FAUNA,
+                          tolerancia=TOLERANCIA.get(clave, 17), **kw)
+
+
 def _piezas(clave, forma):
     if clave == "luffy":
         A = _lamina_luffy()
         fcaja, suelo, ecaja = LU.FORMAS[forma]
         return LU.corta(A, fcaja, suelo), LU.corta(A, ecaja), {}
     if clave in COLUBO:
-        lam = Image.open(os.path.join(AQUI, "..", "..", "heartgold", "laminas", "colubo_combate.webp")).convert("RGB")
-        fr, es = (_limpia(L.recortar(lam, c, None, tolerancia=24, desde_borde=True, huecos=False)) for c in COLUBO[clave])
+        ruta = os.path.join(AQUI, "..", "..", "heartgold", "laminas", "colubo_combate.webp")
+        fr, es = (_corta(ruta, c, clave) for c in COLUBO[clave])
         return fr, es, {}
     if clave in HOJAS:
-        fr, es = (_limpia(TC.cortar("combate_" + clave, c, filas_sombra=45)) for c in HOJAS[clave])
+        fr, es = (_corta(os.path.join(TC.REF, "combate_" + clave + ".webp"), c, clave) for c in HOJAS[clave])
         return fr, es, {}
     if clave in VARIOS:
-        clara = clave in FAUNA or clave == "mr3cera" or clave in CLAROS            # no hay sombra que buscar
         if VARIOS[clave][0].startswith((_DR, _AL)):            # pieles blancas: manda el contorno
             lam = Image.open(VARIOS[clave][0] + ".webp").convert("RGB")
-            piezas = [_por_contorno(lam, c, HUECO_DR.get(clave, 1), clave in PIES_DR + PIES_AL)
-                      for c in VARIOS[clave][1:]]
+            cajas = [c if clave == "warusagi" else recorte.ajusta_caja(lam, c) for c in VARIOS[clave][1:]]
+            piezas = [_por_contorno(lam, c, HUECO_DR.get(clave, 1), clave in PIES_DR + PIES_AL) for c in cajas]
             if VARIOS[clave][0].startswith(_AL):    # se quita antes de recortar al contenido
                 margen = 18 if clave == "karoo" else 10       # el papel de Karoo es más oscuro y manchado
                 desde = 0.76 if clave in BLANCOS_AL else 0  # en los de blanco, solo entre las piernas
-                piezas = [_sin_papel(im, lam, c, margen, desde) for im, c in zip(piezas, VARIOS[clave][1:])]
+                piezas = [_sin_papel(im, lam, c, margen, desde) for im, c in zip(piezas, cajas)]
                 if clave == "warusagi":                     # las alas del otro dibujo asoman en el borde
                     piezas = [_la_mayor(im) for im in piezas]
             fr, es = (_limpia(im, sombra=False, crema_fuera=False) for im in piezas)
             if clave == "wapol":
                 es = _rellena_arriba(es)
             return fr, es, {}
-        fr, es = (_limpia(TC.cortar(VARIOS[clave][0], c, filas_sombra=1 if clara else 45), sombra=not clara)
-                  for c in VARIOS[clave][1:])
+        v = VARIOS[clave][0]
+        ruta = v + ".webp" if os.path.isabs(v) or os.sep in v else os.path.join(TC.REF, v + ".webp")
+        cajas = VARIOS[clave][1:]
+        if VARIOS[clave][0].startswith(_LG) and clave not in FAUNA:
+            nuevas = [recorte.ajusta_caja(Image.open(ruta).convert("RGB"), c) for c in cajas]
+            if clave in ("dorry", "brogy"):             # encima tienen la barra del rótulo
+                nuevas = [(n[0], c[1], n[2], n[3]) for c, n in zip(cajas, nuevas)]
+            cajas = nuevas
+        fr, es = (_corta(ruta, c, clave) for c in cajas)
         if clave in FAUNA:
             fr, es = _sin_matas(fr, clave), _sin_matas(es, clave)
         return fr, es, {}
-    fr, es = TC.DIBUJO[clave]
-    a, b = fr(forma), es(forma)
-    if clave in ("zoro", "nami"):
-        a, b = _sin_sombra(a), _sin_sombra(b)
-    return a, b, TC.PERSONAJES[clave]["formas"][forma]
+    cfg = TC.PERSONAJES[clave]["formas"][forma]
+    if clave in ("lucky", "benn"):
+        (nf, cf), (ne, ce) = ((TC.LUCKY_FRENTE, TC.LUCKY_ESPALDA) if clave == "lucky" else
+                              (TC.BENN_FRENTE, TC.BENN_ESPALDA))
+    else:
+        (nf, cf), (ne, ce) = cfg["frente"], cfg["espalda"]
+    morado = cfg.get("quitar_morado", False)
+    a = _corta(os.path.join(TC.REF, nf + ".webp"), cf, clave, quitar_morado=morado)
+    b = _corta(os.path.join(TC.REF, ne + ".webp"), ce, clave, quitar_morado=morado)
+    if TC.PERSONAJES[clave].get("espejo_frente"):
+        a = a.transpose(Image.FLIP_LEFT_RIGHT)
+    return a, b, cfg
 
 
 def dibujar(clave, forma="base", alto=72):
