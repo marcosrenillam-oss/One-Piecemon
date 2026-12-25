@@ -517,7 +517,7 @@ def escribir(destino, clave, m):
               "\tClearFlag FLAG_ENGAGING_STATIC_POKEMON\n" % (especie, nivel)
             + "\tCheckBattleWon VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, 0\n\tGoToIfEq %s_pierde\n" % nombre
             + "\tGetStaticEncounterOutcome VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, 5\n\tGoToIfEq %s_fin\n" % nombre
-            + "\tSetFlag %s\n" % bandera + di % mensaje(gana)
+            + "\tSetFlag %s\n\tHealParty\n" % bandera + di % mensaje(gana)
             + "%s_fin:\n" % nombre + fin
             + "\n%s_pierde:\n\tHealParty\n" % nombre + di % mensaje(pierde) + fin
             + "\n%s_vencido:\n" % nombre + di % mensaje(vencido or gana) + fin)

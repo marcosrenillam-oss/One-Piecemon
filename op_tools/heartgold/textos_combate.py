@@ -30,6 +30,9 @@ COMBATE = {
     27: "No afecta a\n{1.0}...",
     28: "No afecta a\n{1.0}...",
     29: "No afecta a\n{1.0}...",
+    34: "¡Con las prisas, {3.0}\npierde {54.1} berries!\r",
+    36: "¡{3.0} no tiene a\nnadie en pie!\r",
+    37: "¡{3.0} cae derrotado!\r",
     30: "¡{1.0} ha caído!",
     31: "¡{1.0} ha caído!",
     42: "¡No se puede huir!",
@@ -139,7 +142,14 @@ def _cambia(phg, fichero, cambios):
     json.dump(d, open(p, "w"), ensure_ascii=False, indent=2)
 
 
+# botones de la pantalla de abajo en el mapa
+MENU = {0: "DIARIO", 1: "BANDA", 2: "MOCHILA", 4: "GUARDAR", 5: "OPCIONES", 6: "SALIR", 8: "RETIRAR",
+        12: "MENÚ", 14: "BRÚJULA", 17: "HABLAR", 18: "MIRAR", 19: "VALE", 21: "SALIR", 22: "PESCAR",
+        23: "SIGUE", 24: "ATRÁS", 25: "VALE", 26: "SALIR", 29: "SALIR", 34: "CHARLA"}
+
+
 def traducir(phg):
+    _cambia(phg, "msg_0196", MENU)
     _cambia(phg, "msg_0197", COMBATE)
     _cambia(phg, "msg_0443", NIVEL)
     # «X usa Tal»: tres mensajes por técnica (propio, salvaje y rival)

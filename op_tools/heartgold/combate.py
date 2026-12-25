@@ -85,7 +85,7 @@ ESPECIES = {
                       evo=None, exp=240, icono="alvida"),
     "BLASTOISE": dict(nombre="MORGAN", sprite=("morgan", "base"), alto=76, stats=(80, 75, 80, 40, 35, 60),
                       tipos=(ACERO, NORMAL), aprende=[(1, "tajo"), (1, "guardia"), (1, "hachazo"), (9, "fuerte")],
-                      evo=None, exp=260, icono="morgan"),
+                      evo=None, exp=255, icono="morgan"),
 }
 
 
@@ -141,6 +141,7 @@ def especies(phg, numeros, movs):
         d["hp"], d["atk"], d["def"], d["speed"], d["spatk"], d["spdef"] = esp["stats"]
         tipos = {0: "TYPE_NORMAL", 1: "TYPE_FIGHTING", 8: "TYPE_STEEL"}
         d["types"] = [tipos[t] for t in esp["tipos"]]
+        assert esp["exp"] <= 255, (hueco, "la experiencia que da cabe en un byte")
         d["expYield"] = esp["exp"]
         d["abilities"] = ["ABILITY_KEEN_EYE", "ABILITY_NONE"]
         d["genderRatio"] = 0
@@ -235,6 +236,32 @@ def sin_entrenador(phg):
     open(ruta, "wb").write(nsbmd.narc_escribir(narc, fnt))
 
 
+def sin_acompanante(phg):
+    """En HeartGold el primero del equipo te sigue por el mapa; aquí el primero es el propio
+    protagonista, así que nadie va detrás."""
+    ruta = os.path.join(phg, "src", "follow_mon.c")
+    s = open(ruta).read()
+    for firma in ("BOOL FollowMon_IsActive(FieldSystem *fieldSystem) {\n",
+                  "BOOL FollowMon_GetPermissionBySpeciesAndMap(int species, u32 mapNo) {\n    BOOL ret;\n"):
+        assert s.count(firma) == 1, firma
+        s = s.replace(firma, firma + "    return FALSE; // One-Piecemon: sin acompañante\n")
+    open(ruta, "w").write(s)
+
+
+def perder_contra_jefes(phg):
+    """Perder contra un jefe vuelve al guion (curados) en vez de mandar al centro Pokémon, que
+    aquí no existe."""
+    p = os.path.join(phg, "src", "encounter.c")
+    s = open(p).read()
+    a = "if (encounter->setup->battleType & BATTLE_TYPE_CAN_LOSE) {"
+    if a in s:
+        assert s.count(a) == 1
+        s = s.replace(a, "if ((encounter->setup->battleType & BATTLE_TYPE_CAN_LOSE) // One-Piecemon\n"
+                         "                || Save_VarsFlags_CheckFlagInArray(Save_VarsFlags_Get(fieldSystem->saveData), FLAG_ENGAGING_STATIC_POKEMON)) {")
+        s = s.replace('#include "constants/game_stats.h"\n', '#include "constants/flags.h"\n#include "constants/game_stats.h"\n')
+        open(p, "w").write(s)
+
+
 def construir(phg):
     numeros = _constantes(phg, "species.h", "SPECIES_")
     movs = _constantes(phg, "moves.h", "MOVE_")
@@ -243,6 +270,8 @@ def construir(phg):
     sprites(phg, numeros)
     iconos(phg, numeros)
     sin_entrenador(phg)
+    sin_acompanante(phg)
+    perder_contra_jefes(phg)
     textos_combate.traducir(phg)
     print("combate: %d personajes, %d técnicas" % (len(ESPECIES), len(TECNICAS)))
 
