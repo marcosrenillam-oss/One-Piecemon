@@ -16,11 +16,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import nsbmd
 import fieras
 import texturas_op
-from islas import ISLAS, MUNDO_ALTO, MUNDO_ANCHO
+from islas import ISLAS, MUNDOS, EDIFICIOS_DE_AREA, TEXTURAS_DE_AREA
 
 TOPE_DE_TEXTURAS = 66000       # con más, se pisan otros gráficos (se ven rayas)
 LAND_ORIGINALES = 676        # miembros del NARC de mapas del juego sin tocar
-MATRIZ_DEL_MUNDO = "map_matrix_0010"   # una sola matriz: todas las islas y el mar entre ellas
 ARBOL_Z = -40.8
 SUELO = 16.0
 MAR = 12.0
@@ -301,19 +300,20 @@ def geometria(rejilla, mar=MAR, orilla=True, extras=(), origen=(0, 0), debajo=No
     return lz, permisos
 
 
-def anadir_edificios(destino, juego, modelos):
-    """El exterior solo carga los modelos de su lista (files/a/0/4/3): añade los que faltan."""
+def anadir_edificios(destino, juego, modelos, solo=False):
+    """El exterior solo carga los modelos de su lista (files/a/0/4/3): añade los que faltan (con
+    'solo', la lista queda únicamente con los nuestros)."""
     ruta = os.path.join(destino, "files", "a", "0", "4", "3")
     listas, fnt = nsbmd.narc_leer(open(ruta, "rb").read())
     d = listas[juego]
-    ids = list(struct.unpack_from("<%dH" % struct.unpack_from("<H", d, 0)[0], d, 2))
+    ids = [] if solo else list(struct.unpack_from("<%dH" % struct.unpack_from("<H", d, 0)[0], d, 2))
     ids += [m for m in modelos if m not in ids]
     listas[juego] = struct.pack("<%dH" % (len(ids) + 1), len(ids), *ids)
     with open(ruta, "wb") as f:
         f.write(nsbmd.narc_escribir(listas, fnt))
 
 
-def texturas_de_edificios(destino, juego):
+def texturas_de_edificios(destino, juego, solo=False):
     """Los edificios del exterior toman sus texturas de un paquete común (files/a/0/7/0), no del
     modelo: junta en él las de todos los modelos de la lista."""
     base = os.path.join(destino, "files", "a", "0")
@@ -324,6 +324,8 @@ def texturas_de_edificios(destino, juego):
     ruta = os.path.join(base, "7", "0")
     paquetes, fnt = nsbmd.narc_leer(open(ruta, "rb").read())
     tex, plt = nsbmd.texturas(paquetes[juego], nsbmd.u32(paquetes[juego], 16))
+    if solo:
+        tex, plt = {}, {}
     for m in ids:
         x = modelos[m]
         if nsbmd.u16(x, 14) < 2:
@@ -339,61 +341,46 @@ def texturas_de_edificios(destino, juego):
     print("texturas de edificios: %d (%d bytes)" % (len(tex), len(paquetes[juego])))
 
 
-def aligerar_texturas(ruta, trozos):
-    """La memoria de texturas de la DS es poca: del juego del exterior se quedan solo las texturas
-    y paletas que nombran nuestros trozos de mapa (ningún otro mapa usa ya ese juego)."""
+def aligerar_texturas(ruta, trozos, juego, todas):
+    """La memoria de texturas de la DS es poca: el juego de texturas de cada mundo se queda solo
+    con las texturas y paletas que nombran sus trozos de mapa (ningún otro mapa lo usa ya). Salen
+    del paquete completo 'todas' (las del exterior de Johto más las nuestras)."""
     paquetes, fnt = nsbmd.narc_leer(open(ruta, "rb").read())
-    tex, plt = nsbmd.texturas(paquetes[2], nsbmd.u32(paquetes[2], 16))
+    tex, plt = nsbmd.texturas(todas, nsbmd.u32(todas, 16))
     todo = b"".join(trozos)
     usada = lambda n: n.encode() + b"\0" * (16 - len(n)) in todo
     tex = {n: v for n, v in tex.items() if usada(n)}
     plt = {n: v for n, v in plt.items() if usada(n)}
     bytes_tex = sum(len(v[2]) for v in tex.values())
     assert bytes_tex <= TOPE_DE_TEXTURAS, "no caben las texturas: %d bytes" % bytes_tex
-    paquetes[2] = nsbmd.btx_escribir(tex, plt)
+    paquetes[juego] = nsbmd.btx_escribir(tex, plt)
     with open(ruta, "wb") as f:
         f.write(nsbmd.narc_escribir(paquetes, fnt))
-    print("texturas del exterior: %d (%d bytes)" % (len(tex), bytes_tex))
+    print("texturas del exterior %d: %d (%d bytes)" % (juego, len(tex), bytes_tex))
 
 
-def usar_matriz(destino, mapa, matriz):
+def usar_matriz(destino, mapa, matriz, area):
     """Apunta la cabecera del mapa a nuestra matriz (src/data/map_headers.h)."""
     ruta = os.path.join(destino, "src", "data", "map_headers.h")
     s = open(ruta).read()
     i = s.index("[%s] = {" % mapa)
     j = s.index("}", i)
     bloque = re.sub(r"(\.matrixId = )NARC_map_matrix_\w+_bin", r"\1NARC_map_matrix_%s_bin" % matriz, s[i:j])
-    bloque = re.sub(r"(\.areaDataBank = )\d+", r"\g<1>2", bloque)          # el exterior con nuestras texturas
+    bloque = re.sub(r"(\.areaDataBank = )\d+", r"\g<1>%d" % area, bloque)   # exterior con nuestras texturas
     open(ruta, "w").write(s[:i] + bloque + s[j:])
 
 
-def construir(destino):
-    ruta = os.path.join(destino, "files", "a", "0", "6", "5")
-    lands, fnt = nsbmd.narc_leer(open(ruta, "rb").read())
-    lands = lands[:LAND_ORIGINALES]
-    usadas = {"grass01gs", "grass02", "road01", "roadkk_01", "beach01", "bridge_c", "sea_un", "flower01",
-              "flower02", "tree01gs", "fence_b", "sea_rock", "swave_p", "rock01", "cliffkn", "wall01_g", "egrass", "egrass_u"}
-    mats, (info, nodos) = materiales(lands, usadas)
-    mats.update(texturas_op.materiales(mats["fence_b"]))
-    ruta_tex = os.path.join(destino, "files", "a", "0", "4", "4")
-    paquetes, fnt_tex = nsbmd.narc_leer(open(ruta_tex, "rb").read())
-    paquetes[2] = texturas_op.anadir(paquetes[2])
-    with open(ruta_tex, "wb") as f:
-        f.write(nsbmd.narc_escribir(paquetes, fnt_tex))
-
-    anadir_edificios(destino, 0, sorted({e[0] for isla in ISLAS for e in isla["edificios"]}))
-
-    texturas_de_edificios(destino, 0)
-    for isla in ISLAS:
-        usar_matriz(destino, isla["mapa_nombre"], MATRIZ_DEL_MUNDO)
+def construir_mundo(destino, mundo, lands, mats, info, nodos, ruta_tex, todas):
+    ancho_m, alto_m = mundo["ancho"], mundo["alto"]
+    primer_land = len(lands)
 
     def cerrar_borde(permisos, x, y):
         """Cierra las casillas del trozo (x, y) del mundo que quedan junto al borde."""
         for tz in range(32):
             for tx in range(32):
                 gx, gz = 32 * x + tx, 32 * y + tz
-                if (min(gx, gz) < ORILLA_DEL_MUNDO or gx >= 32 * MUNDO_ANCHO - ORILLA_DEL_MUNDO
-                        or gz >= 32 * MUNDO_ALTO - ORILLA_DEL_MUNDO):
+                if (min(gx, gz) < ORILLA_DEL_MUNDO or gx >= 32 * ancho_m - ORILLA_DEL_MUNDO
+                        or gz >= 32 * alto_m - ORILLA_DEL_MUNDO):
                     permisos[32 * tz + tx] = 0x8000
 
     def trozo_de_tierra(nombre, lz, permisos, edif):
@@ -410,7 +397,7 @@ def construir(destino):
         return len(lands) - 1
 
     celdas = {}                                    # (x, y) del mundo -> trozo
-    for isla in ISLAS:
+    for isla in mundo["islas"]:
         ancho, alto = isla["ancho"], isla["alto"]          # en trozos de 32x32
         rejilla = fieras.sembrar(isla["clave"], isla["rejilla"])
         assert len(rejilla) == 32 * alto and all(len(f) == 32 * ancho for f in rejilla), isla["nombre"]
@@ -440,9 +427,9 @@ def construir(destino):
     # lo que queda es mar abierto; cada columna pertenece a la isla que tiene encima o debajo
     mares = {}
     cabeceras, indices = [], []
-    for y in range(MUNDO_ALTO):
-        for x in range(MUNDO_ANCHO):
-            duena = next((i for i in ISLAS if x < i["cx"] + i["ancho"]), ISLAS[-1])
+    for y in range(alto_m):
+        for x in range(ancho_m):
+            duena = next((i for i in mundo["islas"] if x < i["cx"] + i["ancho"]), mundo["islas"][-1])
             cabeceras.append(duena["mapa"])
             if (x, y) not in celdas:
                 lz, permisos = geometria(["~" * 32] * 32)
@@ -453,16 +440,41 @@ def construir(destino):
                 celdas[x, y] = mares[clave]
             indices.append(celdas[x, y])
 
-    aligerar_texturas(ruta_tex, lands[LAND_ORIGINALES:])
+    aligerar_texturas(ruta_tex, lands[primer_land:], TEXTURAS_DE_AREA[mundo["area"]], todas)
 
     nombre = b"op_mundo"
-    matriz = struct.pack("<5B", MUNDO_ANCHO, MUNDO_ALTO, 1, 0, len(nombre)) + nombre
+    matriz = struct.pack("<5B", ancho_m, alto_m, 1, 0, len(nombre)) + nombre
     matriz += struct.pack("<%dH" % len(cabeceras), *cabeceras)
     matriz += struct.pack("<%dH" % len(indices), *indices)
     with open(os.path.join(destino, "files", "fielddata", "mapmatrix", "map_matrix",
-                           MATRIZ_DEL_MUNDO + ".bin"), "wb") as f:
+                           mundo["matriz"] + ".bin"), "wb") as f:
         f.write(matriz)
 
+
+def construir(destino):
+    ruta = os.path.join(destino, "files", "a", "0", "6", "5")
+    lands, fnt = nsbmd.narc_leer(open(ruta, "rb").read())
+    lands = lands[:LAND_ORIGINALES]
+    usadas = {"grass01gs", "grass02", "road01", "roadkk_01", "beach01", "bridge_c", "sea_un", "flower01",
+              "flower02", "tree01gs", "fence_b", "sea_rock", "swave_p", "rock01", "cliffkn", "wall01_g", "egrass", "egrass_u"}
+    mats, (info, nodos) = materiales(lands, usadas)
+    mats.update(texturas_op.materiales(mats["fence_b"]))
+    ruta_tex = os.path.join(destino, "files", "a", "0", "4", "4")
+    paquetes, fnt_tex = nsbmd.narc_leer(open(ruta_tex, "rb").read())
+    paquetes[2] = texturas_op.anadir(paquetes[2])
+    with open(ruta_tex, "wb") as f:
+        f.write(nsbmd.narc_escribir(paquetes, fnt_tex))
+
+    with open(ruta_tex, "rb") as f:
+        todas = nsbmd.narc_leer(f.read())[0][2]
+    for mundo in MUNDOS:
+        juego = EDIFICIOS_DE_AREA[mundo["area"]]
+        solo = mundo["area"] != 2
+        anadir_edificios(destino, juego, sorted({e[0] for isla in mundo["islas"] for e in isla["edificios"]}), solo)
+        texturas_de_edificios(destino, juego, solo)
+        for isla in mundo["islas"]:
+            usar_matriz(destino, isla["mapa_nombre"], mundo["matriz"], mundo["area"])
+        construir_mundo(destino, mundo, lands, mats, info, nodos, ruta_tex, todas)
     # la partida nueva empieza en la misma casilla de Villa Foosha, ya dentro del mundo
     ruta_inicio = os.path.join(destino, "src", "location_backup.c")
     foosha = ISLAS[0]

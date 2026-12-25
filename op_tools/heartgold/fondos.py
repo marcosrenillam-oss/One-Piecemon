@@ -282,6 +282,23 @@ def puerto(d):
     suelo_losas(d, 68, (184, 180, 184), (130, 126, 136), (204, 200, 204))
 
 
+def cactus_peak(d):
+    """Whiskey Peak de día: los montes con forma de cactus y la plaza empedrada."""
+    cielo(d, 62)
+    for x, ancho, alto in ((34, 30, 46), (112, 22, 34), (206, 34, 52)):
+        verde, sombra = (72, 140, 92), (48, 104, 72)
+        d.rounded_rectangle((x - ancho // 2, 66 - alto, x + ancho // 2, 80), ancho // 2, fill=verde, outline=sombra)
+        for lado, y in ((-1, 66 - alto // 2), (1, 66 - alto * 2 // 3)):
+            bx = x + lado * (ancho // 2 + 7)
+            d.rectangle((min(x, bx), y, max(x, bx), y + 7), fill=verde)
+            d.rounded_rectangle((bx - 5, y - 16, bx + 5, y + 7), 5, fill=verde, outline=sombra)
+        d.line((x, 66 - alto + 8, x, 62), fill=sombra)
+    degradado(d, 58, 70, (196, 150, 104), (176, 128, 84), 4)
+    for x, al in ((66, 18), (140, 22), (168, 16), (244, 20)):
+        casa(d, x - 16, 70, 30, al, (232, 208, 168), (176, 84, 56), (132, 60, 44))
+    suelo_losas(d, 70, (196, 170, 132), (140, 112, 84), (216, 196, 160))
+
+
 # zona -> (pintor, fondo del juego que ocupa, mapas que lo usan)
 ZONAS = {
     "prado": (prado, 0, ["NEW_BARK"]),
@@ -290,8 +307,11 @@ ZONAS = {
     "plaza": (plaza, 7, ["AZALEA"]),
     "jardin": (jardin, 3, ["ECRUTEAK"]),
     "muelle": (muelle, 1, ["MAHOGANY", "CIANWOOD"]),
-    "salon": (salon, 8, ["ECRUTEAK_DANCE_THEATER"]),
+    "salon": (salon, 8, ["ECRUTEAK_DANCE_THEATER", "PALLET_TOWN_REDS_HOUSE_1F", "PALLET_TOWN_BLUES_HOUSE_1F",
+                         "PALLET_TOWN_REDS_HOUSE_2F", "PALLET_TOWN_BLUES_HOUSE_2F", "VIRIDIAN_NORTHEAST_HOUSE",
+                         "VIRIDIAN_TRAINER_HOUSE_1F"]),
     "puerto": (puerto, 4, ["GOLDENROD"]),
+    "cactus": (cactus_peak, 5, ["PALLET"]),
 }
 HORAS = [(1.0, 1.0, 1.0), (1.0, 0.84, 0.72), (0.55, 0.62, 0.86)]     # día, tarde, noche
 

@@ -239,14 +239,190 @@ SANJI = _nueva([
     ("Menú All Blue", "fuego", F, 150, 100, 5, {"flinch": 30}, "Su combinación final.", "final"),
 ])
 
+# ---------------- Grand Line: Whiskey Peak (nombres de las láminas) ----------------
+def _corta(lista):
+    """Repertorio abreviado (secundarios y fauna): pocas técnicas, en los primeros niveles."""
+    niveles = (1, 1, 10, 20, 30, 40)
+    assert len(lista) <= len(niveles), len(lista)
+    return [(n,) + t for n, t in zip(niveles, lista)]
+
+
+def _t(nombre, tipo, clase, pot, extra, desc, prec=None, pp=None, anim=None):
+    """Una técnica con la precisión, los PP y la animación de siempre según su fuerza."""
+    if clase == E:
+        prec, pp = 0 if prec is None else prec, pp or 20
+        anim = anim or ("rival" if "baja" in extra else "yo")
+    else:
+        prec = prec or (100 if pot < 90 else 90 if pot < 120 else 85)
+        pp = pp or (35 if pot <= 40 else 25 if pot <= 60 else 20 if pot <= 80 else 15 if pot <= 100 else 5)
+        anim = anim or ("corte" if tipo == "acero" else "golpe" if clase == F else "lanza")
+    assert len(nombre) <= 16, nombre
+    return (nombre, tipo, clase, pot, prec, pp, extra, desc, anim)
+
+
+DEF, DEF2, ATQ, ATQ2, VEL, EVA = ({"sube": "defensa"}, {"sube": "defensa2"}, {"sube": "ataque"},
+                                  {"sube": "ataque2"}, {"sube": "velocidad"}, {"sube": "evasion"})
+MENOS_PUNTERIA, MENOS_VEL, MENOS_ATQ = {"baja": "punteria"}, {"baja": "velocidad"}, {"baja": "ataque"}
+
+IGARAM = _nueva([
+    _t("Nota de apertura", "normal", S, 40, {}, "Un toque de su saxofón."),
+    _t("Sonido punzante", "normal", S, 50, {"flinch": 20}, "Una nota muy aguda."),
+    _t("Ráfaga de jazz", "normal", S, 25, {"multi": 1}, "Notas que golpean varias veces."),
+    _t("Crescendo", "normal", E, 0, ATQ, "La música sube: más Ataque."),
+    _t("Disparo oculto", "acero", F, 55, {"prio": 1}, "Saca un arma de los rizos."),
+    _t("Látigo de rizo", "normal", F, 60, {"flinch": 20}, "Azota con un rizo."),
+    _t("Cortina sonora", "normal", E, 0, MENOS_PUNTERIA, "Ruido que baja la puntería."),
+    _t("Orden de escolta", "normal", E, 0, DEF, "Se cubre como un escolta."),
+    _t("Saxo resonante", "normal", S, 75, {}, "Una nota larga y potente."),
+    _t("Finta de alcalde", "normal", E, 0, EVA, "Un amago muy elegante."),
+    _t("Arsenal capilar", "acero", F, 30, {"multi": 1}, "Dispara desde el pelo."),
+    _t("Armonía grupal", "normal", E, 0, DEF, "Una melodía que protege."),
+    _t("Paso protector", "normal", E, 0, {"proteger": 1}, "Se interpone y para el golpe."),
+    _t("Tiro de escolta", "acero", F, 80, {"crit": 1}, "Un disparo muy preciso."),
+    _t("Acorde confuso", "haki", S, 75, {"flinch": 20}, "Un acorde que aturde."),
+    _t("Marcha del Peak", "normal", E, 0, ATQ2, "La marcha del pueblo anima."),
+    _t("Tiro en cascada", "acero", F, 35, {"multi": 1}, "Disparos uno tras otro."),
+    _t("Muralla escolta", "normal", E, 0, DEF2, "Sube mucho la Defensa."),
+    _t("Solo de saxofón", "normal", S, 100, {}, "Un solo arrollador."),
+    _t("Plan del alcalde", "normal", E, 0, VEL, "Un plan que da ventaja."),
+    _t("Final de gala", "normal", S, 130, {"flinch": 20}, "El gran final del concierto."),
+])
+
+MISSMONDAY = _nueva([
+    _t("Puño Recto", "lucha", F, 40, {}, "Un puñetazo directo."),
+    _t("Golpe de Codo", "lucha", F, 50, {}, "Golpea con el codo."),
+    _t("Ascendente", "lucha", F, 55, {"crit": 1}, "Un golpe de abajo arriba."),
+    _t("Embiste hombro", "normal", F, 60, {}, "Carga con el hombro."),
+    _t("Doble Puñetazo", "lucha", F, 35, {"doble": 1}, "Dos puñetazos seguidos."),
+    _t("Llave de Brazo", "lucha", F, 65, {"flinch": 20}, "Retuerce el brazo rival."),
+    _t("Golpe al Suelo", "tierra", F, 65, {}, "El suelo tiembla."),
+    _t("Sujeción fuerte", "normal", E, 0, MENOS_VEL, "Sujeta y frena al rival."),
+    _t("Torbellino puños", "lucha", F, 25, {"multi": 1}, "Puños que giran."),
+    _t("Agarre Poderoso", "lucha", F, 70, {"defmenos": 30}, "Agarra y no suelta."),
+    _t("Golpe de Costado", "lucha", F, 75, {}, "Un golpe lateral."),
+    _t("Lanz. de fuerza", "normal", F, 80, {}, "Lanza al rival por los aires."),
+    _t("Puño Martillo", "lucha", F, 85, {}, "Cae como un martillo."),
+    _t("Aplastamiento", "normal", F, 85, {"flinch": 20}, "Se le echa encima."),
+    _t("Presión corpórea", "normal", F, 90, {}, "Aplasta con todo el cuerpo."),
+    _t("Golpe en Cadena", "lucha", F, 30, {"multi": 1}, "Golpes encadenados."),
+    _t("Sujeta y golpea", "lucha", F, 95, {}, "Primero agarra, luego pega."),
+    _t("Presa de fuerza", "normal", E, 0, DEF2, "Tensa todos los músculos."),
+    _t("Barrida Potente", "lucha", F, 100, {}, "Barre las piernas."),
+    _t("Gran impacto", "lucha", F, 110, {}, "Un golpe que estalla."),
+    _t("Puño Colosal", "lucha", F, 130, {}, "Su puñetazo más grande."),
+])
+
+MR5 = _nueva([
+    _t("Tiro explosivo", "fuego", S, 40, {}, "Dispara algo que explota."),
+    _t("Bomba contacto", "fuego", F, 50, {}, "Explota al tocar."),
+    _t("Detonación", "fuego", F, 60, {"quemar": 10}, "Todo su cuerpo estalla."),
+    _t("Estallido lineal", "fuego", S, 55, {"prio": 1}, "Estallidos en línea recta."),
+    _t("Aliento bomba", "fuego", S, 60, {"quemar": 10}, "Su aliento explota."),
+    _t("Nube explosiva", "fuego", S, 65, {}, "Una nube que revienta."),
+    _t("Puño bomba", "fuego", F, 70, {"quemar": 10}, "Un puñetazo con pólvora."),
+    _t("Lluvia de bombas", "fuego", S, 25, {"multi": 1}, "Caen bombas sin parar."),
+    _t("Mina explosiva", "fuego", F, 70, {}, "Una mina bajo los pies."),
+    _t("Onda expansiva", "normal", S, 75, {}, "La onda del estallido."),
+    _t("Multiexplosión", "fuego", S, 30, {"multi": 1}, "Varias explosiones."),
+    _t("Pólvora residual", "normal", E, 0, MENOS_PUNTERIA, "Humo que ciega."),
+    _t("Golpe explosivo", "fuego", F, 85, {"quemar": 10}, "Golpea y revienta."),
+    _t("Campo minado", "fuego", S, 80, {}, "Siembra el suelo de minas."),
+    _t("Balas explosivas", "fuego", S, 85, {"crit": 1}, "Disparos que estallan."),
+    _t("Estallido cadena", "fuego", S, 90, {}, "Una explosión llama a otra."),
+    _t("Granada", "fuego", S, 95, {}, "Lanza una granada."),
+    _t("Barrera de humo", "normal", E, 0, EVA, "Se esconde en el humo."),
+    _t("Bomba remota", "fuego", S, 100, {}, "La hace estallar a distancia."),
+    _t("Llueven granadas", "fuego", S, 110, {}, "Granadas por todas partes."),
+    _t("Gran explosión", "fuego", S, 140, {"quemar": 10}, "Lo vuela todo por los aires.", prec=85, pp=5),
+])
+
+VALENTINE = _nueva([
+    _t("Sombrillazo", "normal", F, 40, {}, "Pega con la sombrilla."),
+    _t("Levitación", "cielo", E, 0, EVA, "Se hace ligera y flota."),
+    _t("Peso Pluma", "normal", E, 0, VEL, "Pesa casi nada: más rápida."),
+    _t("Barrido Aéreo", "cielo", F, 55, {}, "Un sombrillazo en el aire."),
+    _t("Más peso", "normal", E, 0, ATQ, "Pesa más: pega más."),
+    _t("Caída Controlada", "cielo", F, 60, {}, "Cae sobre el rival."),
+    _t("Sombrilla giro", "normal", F, 25, {"multi": 1}, "La sombrilla da vueltas."),
+    _t("Peso Moderado", "normal", E, 0, DEF, "Se planta con firmeza."),
+    _t("Impulso abajo", "cielo", F, 70, {}, "Se deja caer con fuerza."),
+    _t("Paso ingrávido", "cielo", F, 60, {"prio": 1}, "Un paso que nadie ve."),
+    _t("Guardia de Masa", "normal", E, 0, DEF2, "Densa como el plomo."),
+    _t("Vuelo sombrilla", "cielo", F, 75, {}, "Vuela y se lanza."),
+    _t("Golpe de Masa", "tierra", F, 80, {}, "Todo su peso en un golpe."),
+    _t("Peso Cero", "normal", E, 0, EVA, "No pesa: difícil darle."),
+    _t("Martillo de Peso", "tierra", F, 90, {"flinch": 20}, "Cae como un yunque."),
+    _t("Espiral ligera", "cielo", S, 85, {}, "Un remolino de viento."),
+    _t("Compresión", "tierra", F, 95, {}, "Aplasta contra el suelo."),
+    _t("Rebote Ligero", "normal", F, 85, {"prio": 1}, "Rebota y vuelve a pegar."),
+    _t("Gran torbellino", "cielo", S, 100, {}, "La sombrilla hace un ciclón."),
+    _t("Presión Masiva", "tierra", F, 110, {}, "Una presión enorme."),
+    _t("Máximo peso", "tierra", F, 140, {}, "Diez mil kilos de golpe.", prec=85, pp=5),
+])
+
+ROBIN = _nueva([
+    _t("Brote de Mano", "normal", F, 40, {}, "Brota una mano y golpea."),
+    _t("Palma de Empuje", "lucha", F, 50, {}, "Una palma que empuja."),
+    _t("Agarre Floral", "planta", F, 55, {}, "Manos que sujetan."),
+    _t("Barrido de Manos", "lucha", F, 55, {"prio": 1}, "Varias manos barren."),
+    _t("Toma de Brazos", "lucha", F, 65, {}, "Atrapa con sus brazos."),
+    _t("Muro de Manos", "normal", E, 0, DEF, "Un muro de manos."),
+    _t("Multisujeción", "normal", E, 0, MENOS_VEL, "Sujeta por todas partes."),
+    _t("Remolino manos", "lucha", F, 25, {"multi": 1}, "Manos que giran."),
+    _t("Flor de Manos", "planta", S, 70, {}, "Una flor de manos estalla."),
+    _t("Red de Brazos", "normal", E, 0, MENOS_PUNTERIA, "Una red que estorba."),
+    _t("Cien manos", "lucha", F, 80, {}, "Cien manos a la vez."),
+    _t("Pétalos", "planta", S, 75, {"flinch": 20}, "Un estallido de pétalos."),
+    _t("Llave de Brazos", "lucha", F, 85, {"flinch": 20}, "Una llave que inmoviliza."),
+    _t("Pilar de Manos", "lucha", F, 90, {}, "Una columna de manos."),
+    _t("Agarre Gigante", "lucha", F, 95, {}, "Una mano gigantesca."),
+    _t("Círculo de Manos", "normal", E, 0, MENOS_ATQ, "Rodea y quita Ataque."),
+    _t("Prisión Floral", "planta", S, 90, {}, "Encierra al rival."),
+    _t("Muro de pétalos", "normal", E, 0, DEF2, "Pétalos que protegen."),
+    _t("Manos dispersas", "lucha", F, 100, {}, "Manos por todo el campo."),
+    _t("Sujeción Total", "lucha", F, 110, {}, "No deja ni un hueco."),
+    _t("Florecimiento", "lucha", F, 130, {}, "Su flor de manos mayor."),
+])
+
+# cazarrecompensas, Unluckies y Mr. 9: las acciones compartidas de su lámina y algo propio
+_ATAQUE = _t("Ataque", "normal", F, 50, {}, "Un golpe sencillo.")
+_TAJO = _t("Tajo", "acero", F, 65, {}, "Un corte de cerca.", anim="corte")
+_DISPARO = _t("Disparo", "acero", S, 65, {}, "Un tiro a distancia.", anim="lanza")
+_PASO = _t("Paso Rápido", "normal", E, 0, VEL, "Se coloca muy deprisa.")
+_TRAMPA = _t("Trampa", "normal", E, 0, MENOS_VEL, "Una trampa que frena.")
+_OCULTARSE = _t("Ocultarse", "normal", E, 0, EVA, "Cuesta más acertarle.")
+
+RUSSELL = _corta([_ATAQUE, _PASO, _TAJO, _t("Doble tajo", "acero", F, 40, {"doble": 1}, "Con las dos espadas."),
+                  _OCULTARSE, _t("Tajo cruzado", "acero", F, 85, {"crit": 1}, "Dos cortes en cruz.")])
+MIRA = _corta([_ATAQUE, _PASO, _t("Patada", "lucha", F, 50, {}, "Una patada suelta."),
+               _t("Doble Puñetazo", "lucha", F, 35, {"doble": 1}, "Dos puñetazos seguidos."),
+               _t("Barrida Potente", "lucha", F, 100, {}, "Barre las piernas.")])
+KATO = _corta([_ATAQUE, _DISPARO, _TRAMPA, _t("Tiro doble", "acero", F, 40, {"doble": 1}, "Dos disparos."),
+               _OCULTARSE, _t("Tiro certero", "acero", S, 90, {"crit": 1}, "Apunta y no falla.")])
+VELA = _corta([_PASO, _TAJO, _OCULTARSE, _TRAMPA, _t("Puñalada", "sombra", F, 80, {"crit": 1}, "Ataca sin avisar.")])
+MR13 = _corta([_ATAQUE, _TRAMPA, _t("Lanzar bomba", "fuego", S, 70, {}, "Una bomba pequeña.", anim="EGG_BOMB"),
+               _OCULTARSE])
+FRIDAY = _corta([_ATAQUE, _t("Picotazo", "cielo", F, 60, {}, "Un picotazo seco.", anim="PECK"), _PASO,
+                 _t("Vuelo rasante", "cielo", F, 80, {"prio": 1}, "Pasa rozando.", anim="AERIAL_ACE")])
+MR9 = _corta([_ATAQUE, _t("Batazo", "acero", F, 60, {}, "Golpea con el bate.", anim="BONE_CLUB"),
+              _t("Acrobacia", "normal", E, 0, EVA, "Voltereta real."),
+              _t("Doble batazo", "acero", F, 40, {"doble": 1}, "Dos bates a la vez."),
+              _t("Gran batazo", "acero", F, 90, {}, "Un batazo real.", anim="BONE_CLUB")])
+
+
 PERSONAJES = {
+    "igaram": IGARAM, "missmonday": MISSMONDAY, "mr5": MR5, "valentine": VALENTINE, "robin": ROBIN,
+    "russell": RUSSELL, "mira": MIRA, "kato": KATO, "vela": VELA, "mr13": MR13, "friday": FRIDAY, "mr9": MR9,
     "buggy": BUGGY, "kuro": KURO, "krieg": KRIEG, "arlong": ARLONG, "smoker": SMOKER,
     "nami": NAMI, "usopp": USOPP, "sanji": SANJI,
     "zoro": _de_esmeralda(F2.ZORO, 1), "morgan": _de_esmeralda(F2.MORGAN, 1), "alvida": _de_esmeralda(F2.ALVIDA, 1),
     "higuma": _de_esmeralda(TT.HIGUMA, 2),
 }
+# los secundarios de la Grand Line llevan el repertorio abreviado (_corta)
+CORTAS = ("russell", "mira", "kato", "vela", "mr13", "friday", "mr9")
 for _quien, _lista in PERSONAJES.items():
-    assert len(_lista) == 21 and [t[0] for t in _lista] == NIVELES, _quien
+    _n = [t[0] for t in _lista]
+    assert _n == sorted(_n) if _quien in CORTAS else _n == NIVELES, _quien
     for _t in _lista:
         assert len(_t[1]) <= 16, (_quien, _t[1])
 

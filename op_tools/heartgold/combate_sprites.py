@@ -5,7 +5,7 @@ usuario con los mismos recortes que ya se afinaron para Esmeralda, pero a más r
 dibujar(clave) -> (frente, espalda, paleta) como RGBA de 80x80 y 15 colores.
 guardar(dir_phg, numero, clave) escribe los PNG de files/poketool/pokegra/pokegra/NNNN.
 """
-import os, sys
+import os, shutil, sys
 import numpy as np
 from PIL import Image
 
@@ -37,6 +37,23 @@ HOJAS = {"buggy": ((8, 8, 174, 192), (182, 8, 347, 192)), "kuro": ((8, 8, 144, 2
          "arlong": ((8, 8, 238, 235), (246, 8, 441, 235)), "smoker": ((8, 8, 200, 155), (208, 8, 400, 156)),
          "usopp": ((22, 8, 163, 185), (171, 8, 319, 185)), "krieg": ((8, 8, 120, 111), (128, 8, 242, 115)),
          "sanji": ((8, 8, 72, 65), (80, 8, 144, 80))}
+
+
+# Grand Line: varios personajes por lámina: clave -> (lámina, caja del frente, caja de la espalda)
+VARIOS = {
+    "igaram": ("wp_01", (1262, 165, 1380, 310), (1386, 165, 1506, 310)),
+    "missmonday": ("wp_01", (1262, 606, 1380, 768), (1386, 606, 1506, 768)),
+    "mr5": ("wp_02", (912, 188, 1022, 428), (1046, 188, 1156, 428)),
+    "valentine": ("wp_02", (902, 622, 1018, 878), (1042, 622, 1158, 878)),
+    "robin": ("wp_03", (40, 728, 165, 1020), (200, 728, 338, 1020)),
+    "mr9": ("wp_04", (236, 748, 346, 946), (346, 748, 446, 946)),
+    "russell": ("wp_05", (18, 663, 138, 808), (140, 663, 262, 808)),
+    "mira": ("wp_05", (276, 663, 398, 808), (400, 663, 522, 808)),
+    "kato": ("wp_05", (530, 663, 652, 808), (654, 663, 774, 808)),
+    "vela": ("wp_05", (784, 663, 906, 808), (908, 663, 1024, 808)),
+    "mr13": ("wp_05", (1038, 663, 1158, 808), (1160, 663, 1274, 808)),
+    "friday": ("wp_05", (1286, 663, 1410, 808), (1412, 663, 1526, 808)),
+}
 
 
 # Monte Colubo: primer fotograma de cada fila de su lámina (heartgold/laminas/colubo_combate.webp)
@@ -105,6 +122,9 @@ def _piezas(clave, forma):
     if clave in HOJAS:
         fr, es = (_limpia(TC.cortar("combate_" + clave, c, filas_sombra=45)) for c in HOJAS[clave])
         return fr, es, {}
+    if clave in VARIOS:
+        fr, es = (_limpia(TC.cortar(VARIOS[clave][0], c, filas_sombra=45)) for c in VARIOS[clave][1:])
+        return fr, es, {}
     fr, es = TC.DIBUJO[clave]
     a, b = fr(forma), es(forma)
     if clave in ("zoro", "nami"):
@@ -142,9 +162,14 @@ def guardar(phg, numero, clave, forma="base", alto=72):
                          L.indexar(L.colocar(img.crop(img.getbbox()), LADO, LADO, abajo=max(0, suelo - 1),
                                              dx=img.getbbox()[0] + (img.getbbox()[2] - img.getbbox()[0]) // 2 - LADO // 2),
                                    pal)])
-        for sexo in ("male", "female"):
-            ruta = os.path.join(carpeta, sexo, nombre + ".png")
-            if os.path.exists(ruta) and os.path.getsize(ruta):
+        # hay especies del juego de un solo sexo, con la otra carpeta vacía: aquí se llenan las dos,
+        # que el personaje puede ser de cualquiera
+        rutas = [os.path.join(carpeta, sexo, nombre + ".png") for sexo in ("male", "female")]
+        llena = next((r for r in rutas if os.path.exists(r) and os.path.getsize(r)), None)
+        for ruta in rutas:
+            if llena:
+                if ruta != llena and os.path.exists(llena + ".key"):
+                    shutil.copyfile(llena + ".key", ruta + ".key")
                 # el juego espera 4 bits y 16 colores; con 8 bits el sprite sale deshecho
                 im = Image.fromarray(np.ascontiguousarray(dos), "P")
                 im.putpalette([v for col in [TRANSP] + list(pal) for v in col])

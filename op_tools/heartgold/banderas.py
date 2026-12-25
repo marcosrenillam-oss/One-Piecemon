@@ -10,12 +10,13 @@ from PIL import Image
 
 # en el orden de las medallas (= orden de los jefes)
 # nivel máximo de la tripulación según las banderas ganadas (de 0 a 8): un par de niveles por encima
-# del jefe que toca; con las ocho, 45, que es cuando Luffy puede llegar a Gear 2
-TOPES = [9, 13, 18, 22, 26, 30, 34, 37, 45]
+# del jefe que toca; con las ocho del East Blue, 45, que es cuando Luffy puede llegar a Gear 2.
+# De la novena en adelante, las de la Grand Line (medallas 9 a 12 del juego)
+TOPES = [9, 13, 18, 22, 26, 30, 34, 37, 45, 52, 60, 70, 80]
 
 # en el orden de las medallas (= orden de los jefes)
 NOMBRES = ["la Montaña", "la Maza de Hierro", "el Hacha", "la Función", "la Noche", "la Armadura",
-           "el Canal", "el Humo"]
+           "el Canal", "el Humo", "la Pólvora", "la Cera", "el Invierno", "la Arena"]
 
 #          transparente   borde          negro         blanco           hueso           rojo
 PALETA = [(0, 0, 0), (32, 24, 24), (56, 56, 72), (248, 248, 248), (200, 200, 208), (216, 56, 48),
@@ -64,7 +65,7 @@ def _pinta(a, dibujo, x, y, color):
 
 def pano(k):
     """La tela (24x19) de la bandera k, sin ondear."""
-    fondo = [MADERA, ROSA, AZUL, ROJO, NEGRO, VERDE, MAR, GRIS][k]
+    fondo = [MADERA, ROSA, AZUL, ROJO, NEGRO, VERDE, MAR, GRIS, GRANATE, MORADO, PLATA, ORO][k]
     a = np.full((19, 24), fondo, np.uint8)
     if k == 0:                                               # montañas al pie
         for x in range(24):
@@ -87,6 +88,26 @@ def pano(k):
         y, x = np.mgrid[0:19, 0:24]
         for cx, cy, r in ((4, 15, 4), (10, 17, 3), (19, 15, 4), (21, 4, 3)):
             a[(x - cx) ** 2 + (y - cy) ** 2 <= r * r] = PLATA
+    if k == 8:                                               # estallidos
+        y, x = np.mgrid[0:19, 0:24]
+        for cx, cy in ((3, 4), (20, 5), (19, 16), (3, 15)):
+            a[(np.abs(x - cx) + np.abs(y - cy) <= 3) | ((x == cx) & (np.abs(y - cy) <= 4))] = ORO
+            a[np.abs(x - cx) + np.abs(y - cy) <= 1] = BLANCO
+    if k == 9:                                               # velas
+        for x in (2, 20):
+            a[8:17, x:x + 3] = HUESO
+            a[5:8, x + 1] = ORO
+            a[16:19, x - 1:x + 4] = PLATA
+    if k == 10:                                              # nieve
+        for x, y in ((2, 2), (6, 14), (19, 3), (21, 13), (12, 0), (3, 9), (17, 17), (22, 8)):
+            a[y, x] = BLANCO
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                if 0 <= x + dx < 24 and 0 <= y + dy < 19:
+                    a[y + dy, x + dx] = AZUL
+    if k == 11:                                              # dunas
+        for x in range(24):
+            alto = 4 + int(round(2 * math.sin(x * math.pi / 8)))
+            a[19 - alto:, x] = MADERA
     if k == 2:
         _pinta(a, HACHAS, 4, 6, PLATA)
     else:
@@ -137,17 +158,19 @@ def _teselas(a):
 
 def poner(m, datos):
     o = datos(46, b"RAHC", 0x20)
-    for k in range(8):
+    for k in range(len(NOMBRES)):          # las 8 de Johto y las 4 primeras de Kanto del juego
         d = b"".join(_teselas(cuadro(k, f)) for f in range(12))
         m[46][o + 6144 * k:o + 6144 * (k + 1)] = d
     o = datos(30, b"TTLP", 0x18)
     for i, c in enumerate(PALETA):
-        struct.pack_into("<H", m[30], o + 2 * i, c[0] >> 3 | (c[1] >> 3) << 5 | (c[2] >> 3) << 10)
+        color = c[0] >> 3 | (c[1] >> 3) << 5 | (c[2] >> 3) << 10
+        for fila in (0, 1):               # la paleta 0 es la de Johto; la 1, la de la segunda fila
+            struct.pack_into("<H", m[30], o + 32 * fila + 2 * i, color)
 
 
 def vista(ruta):
     pal = np.array([(160, 200, 200)] + PALETA[1:], np.uint8)
-    hoja = np.concatenate([np.concatenate([pal[cuadro(k, f)] for f in (0, 3, 6, 9)], 1) for k in range(8)], 0)
+    hoja = np.concatenate([np.concatenate([pal[cuadro(k, f)] for f in (0, 3, 6, 9)], 1) for k in range(len(NOMBRES))], 0)
     Image.fromarray(hoja).resize((hoja.shape[1] * 5, hoja.shape[0] * 5), Image.NEAREST).save(ruta)
 
 

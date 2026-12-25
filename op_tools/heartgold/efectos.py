@@ -17,6 +17,11 @@ ESMERALDA = os.path.join(RAIZ, "graphics", "battle_anims", "sprites", "onepiece"
 
 # el movimiento de cada una de las 21 técnicas, en el orden de la lámina (letras de anim_op.c)
 PATRONES = {
+    "igaram": "oooupgosodpusposuoouF",
+    "missmonday": "ggtemgcdrgtacetmguekG",
+    "mr5": "pkkpnngockknglpkavklF",
+    "valentine": "tuutuczhceszcuczrzrcF",
+    "robin": "ggttgsdrkdgkgcGdrslgF",
     "luffy": "bMBebbecheGBcGGMzGrzF",
     "buggy": "tugppsrvgawmrvuaxallF",
     "usopp": "panappcaapGcppkkmGauF",

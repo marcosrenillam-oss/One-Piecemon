@@ -47,7 +47,61 @@ TABLAS = {
     "higuma": ("01-Villa-Foosha/04-Personajes-y-combate-DS/Higuma-y-bandidos-combate.png", 394, 488,
                [529, 553, 575, 597, 620, 642, 664, 686, 708, 731, 753, 775, 797, 820, 842, 864, 887, 909, 931,
                 954, 976, 1002], False),
+    # ---- Grand Line: la casilla trae tres fotogramas (a veces con flechitas entre ellos) ----
+    "igaram": ("11-Whiskey-Peak/Combate/01-Igaram.png", 318, 481,
+               [527, 579, 624, 668, 713, 756, 801, 845, 890, 934, 977, 1019, 1061, 1105, 1147, 1189, 1232, 1274,
+                1317, 1361, 1405, 1460], True),
+    "missmonday": ("11-Whiskey-Peak/Combate/02-Miss-Monday.png", 378, 582,
+                   [376, 431, 485, 539, 592, 645, 698, 751, 802, 853, 903, 953, 1003, 1052, 1100, 1147, 1193,
+                    1242, 1292, 1343, 1398, 1456], True),
+    "mr5": ("11-Whiskey-Peak/Combate/03-Mr5.png", 546, 683,
+            [106, 176, 241, 306, 371, 436, 501, 565, 629, 694, 757, 823, 886, 950, 1011, 1070, 1127, 1185,
+             1242, 1308, 1371, 1437], True),
+    "valentine": ("11-Whiskey-Peak/Combate/04-Miss-Valentine.png", 337, 503,
+                  [366, 416, 471, 525, 580, 633, 685, 736, 787, 838, 889, 940, 991, 1039, 1086, 1135, 1182,
+                   1231, 1279, 1328, 1380, 1437], True),
+    "robin": ("11-Whiskey-Peak/Combate/05-Nico-Robin.png", 636, 774,
+              [133, 203, 268, 334, 399, 465, 529, 590, 651, 711, 767, 826, 881, 935, 990, 1049, 1105, 1158,
+               1213, 1271, 1331, 1402], True),
 }
+
+
+def sin_flechas(rgb, m):
+    """Borra las flechitas ▶ aunque queden pegadas a un fotograma: manchas sueltas, pequeñas,
+    oscuras y macizas."""
+    m = m.copy()
+    visto = np.zeros(m.shape, bool)
+    for y0, x0 in zip(*np.nonzero(m)):
+        if visto[y0, x0]:
+            continue
+        pila, trozo = [(y0, x0)], []
+        visto[y0, x0] = True
+        while pila:
+            y, x = pila.pop()
+            trozo.append((y, x))
+            for yy in (y - 1, y, y + 1):
+                for xx in (x - 1, x, x + 1):
+                    if 0 <= yy < m.shape[0] and 0 <= xx < m.shape[1] and m[yy, xx] and not visto[yy, xx]:
+                        visto[yy, xx] = True
+                        pila.append((yy, xx))
+        ys, xs = np.array(trozo).T
+        ancho, alto = xs.max() - xs.min() + 1, ys.max() - ys.min() + 1
+        if 5 <= ancho <= 14 and 7 <= alto <= 18 and len(trozo) > 0.4 * ancho * alto and \
+                (rgb[ys, xs].max(axis=1) < 170).mean() > 0.45:
+            m[ys, xs] = False
+    return m
+
+
+def es_flecha(t):
+    """Lo que no es del efecto: las flechitas ▶ entre fotogramas (pequeñas y oscuras) y las
+    rayas verticales de la tabla."""
+    a = np.asarray(t)
+    op = a[..., 3] > 0
+    if t.width <= 4:
+        return True
+    return t.width <= 14 and t.height <= 18 and (a[op][:, :3].max(axis=1) < 170).mean() > 0.4
+
+
 # la de Luffy: centro de cada fila y los tres fotogramas (entre ellos van flechas que no son del efecto)
 LUFFY_Y = [141, 164, 187, 207, 228, 254, 279, 303, 327, 352, 376, 400, 425, 447, 470, 492, 515, 539, 563, 588, 614]
 LUFFY_X = [(793, 843), (857, 901), (915, 958)]
@@ -207,7 +261,8 @@ def de_la_lamina(carpeta, quien):
                 if im is not None:
                     ims.append(im)
         else:
-            rgb, m = casilla(A, (x0, lineas[n] + 3, x1, lineas[n + 1] - 2))
+            margen = 5 if animado else 3
+            rgb, m = casilla(A, (x0, lineas[n] + margen, x1, lineas[n + 1] - margen + 1))
             if quien == "sanji":
                 m = solo_efecto_de_sanji(rgb, m)
             if quien == "sanji":                # las tres estelas grandes, de izquierda a derecha
@@ -216,7 +271,9 @@ def de_la_lamina(carpeta, quien):
                 todos = trozos(rgb, m, 6)
                 ims = [todos[i] for i, area in grandes if area > 45] or [todos[grandes[0][0]]]
             elif animado:
-                ims = trozos(rgb, m)[:4]
+                if quien != "mr5":                      # las bombas de Mr. 5 son oscuras: se quedan
+                    m = sin_flechas(rgb, m)
+                ims = [t for t in trozos(rgb, m) if not es_flecha(t)][:3]
             else:
                 im = recortar(rgb, m)
                 ims = [im] if im is not None else []
@@ -244,7 +301,12 @@ def main():
     carpeta = sys.argv[1]
     os.makedirs(DEST, exist_ok=True)
     indice, todas = {}, []
-    for quien in list(TABLAS) + list(YA_SACADOS):
+    quienes = list(TABLAS) + list(YA_SACADOS)
+    if "--solo" in sys.argv:            # solo personajes nuevos: los demás se quedan como están
+        quienes = sys.argv[sys.argv.index("--solo") + 1].split(",")
+        with open(os.path.join(DEST, "indice.json")) as f:
+            indice = json.load(f)
+    for quien in quienes:
         efectos = de_esmeralda(YA_SACADOS[quien]) if quien in YA_SACADOS else de_la_lamina(carpeta, quien)
         for n, (im, (w, h, f)) in enumerate(efectos):
             nombre = "%s_%02d" % (quien, n + 1)

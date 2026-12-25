@@ -8,7 +8,9 @@ RAMPAS = {
     "black_belt": dict(pelo="5a636b,737b7b,313142", ropa="c6c6c6,efefef,efefff", piel="ffd6bd,de9c73"),
     "blue": dict(pelo="e7a539,ad6b00,6b2908", ropa="4a4a4a,313131"),
     "boarder": dict(gorro="efefff,d6cee7", cinta="218c4a,5abd84,314a21", ropa="efb54a,c67308"),
-    "brock": dict(pelo="8c7339,5a4a21,393118,b59452", ropa="ce6300,e79429"),
+    "brock": dict(pelo="8c7339,5a4a21,393118,b59452", ropa="ce6300,e79429", piel="ffd6bd,de9c73"),
+    "parasol_lady": dict(sombrilla="ef84a5,a55a7b", pelo="7b734a,4a4239", ropa="523139,ad9484"),
+    "rancher": dict(sombrero="b57b52,735242,423129", camisa="527bce,4a528c", panuelo="c64a42", pelo="debd4a,947b52"),
     "bruno": dict(pelo="737384,4a4a63", ropa="d6d6d6,adadad,4a4a4a", piel="efbd9c,ffd6bd,ce9473"),
     "bug_catcher": dict(sombrero="dea57b,ffce9c,b58c7b<18", cinta="7ba55a,5a7b5a", piel="ce7339",
                         pelo="735a52,524242", camisa="a5adb5,dedee7", pantalon="296b73,424a52"),
@@ -222,6 +224,44 @@ def cruz_espalda(c="#d83038"):
 def emblema_espalda(c="#2850a0"):
     """La gaviota de la Marina, en pequeño."""
     return [("u", x, 5, c, "o") for x in (13, 14, 17, 18)] + [("u", x, 6, c, "o") for x in (15, 16)]
+
+
+def rizos(c="#f0c838", claro="#f8e890", borde="#8c6820"):
+    """La peluca de tirabuzones: tres rulos a cada lado de la cara."""
+    bola = [".bb.", "bacb", "bccb", ".bb."]
+    col = {"b": borde, "a": claro, "c": c}
+    out = []
+    for dirs, x0s in (("d", (7, 21)), ("u", (7, 21)), ("l", (18,))):
+        for x0 in x0s:
+            for alto in (-6, -2, 2):
+                out += [(dirs, x0 + i, alto + j, col[ch], "o")
+                        for j, f in enumerate(bola) for i, ch in enumerate(f) if ch != "."]
+    return out
+
+
+def camiseta(c="#f0e0b8", s="#c8b080"):
+    """Camiseta de tirantes sobre un torso descubierto."""
+    out = [(d, x, y, c if x < 17 else s, "o") for d in "du" for x in range(13, 19) for y in (4, 5, 6)]
+    out += [(d, x, 3, c, "o") for d in "du" for x in (13, 18)]
+    out += [("l", x, y, c, "o") for x in (13, 14, 15, 16) for y in (4, 5, 6)]
+    return out
+
+
+def cuello_piel(c="#f8f0e0", s="#c8b8a8"):
+    """Cuello de piel de un abrigo."""
+    out = [(d, x, 3, c if x % 2 else s, "o") for d in "du" for x in range(11, 21)]
+    out += [("l", x, 3, c if x % 2 else s, "o") for x in range(12, 19)]
+    return out
+
+
+def pendientes(c="#f8d030"):
+    return [("d", 9, 2, c, "o"), ("d", 22, 2, c, "o"), ("l", 17, 2, c, "o")]
+
+
+def mechon(c="#283060"):
+    """El flequillo que tapa un ojo."""
+    out = [("d", x, y, c, "o") for x in (11, 12, 13, 14) for y in (-2, -1, 0)]
+    return out + [("d", 12, 1, c, "o"), ("d", 13, 1, c, "o"), ("l", 11, -1, c, "o"), ("l", 11, 0, c, "o")]
 
 
 PIEL_AZUL = "#90a8d8"
@@ -459,7 +499,7 @@ RECETAS = {
     # ---- Cabos Gemelos ----
     "crocus": R("kurt", "youngster", pc={"pelo": "#f0f0f0"}, pb={"camisa": "#f0c830", "pantalon": "#383848"},
                 senas=gafas() + bigote("#f0f0f0") + barba_corta("#f0f0f0")),
-    "mr9": R("volkner", "lance", pc={"pelo": "#f0c830"}, pb={"capa": "#387838", "pelo": "#387838"}, senas=corona()),
+    "mr9": R("volkner", "lance", pc={"pelo": "#c86820"}, pb={"capa": "#287040", "pelo": "#287040"}, senas=corona()),
     "vivi": R("beauty", "lady", pc={"pelo": "#68b8e8"}, pb={"blanco": BLANCO, "adorno": "#385888"}, cae=["pelo"]),
 }
 
@@ -489,6 +529,35 @@ def _luffy(piel="#e8a878", camisa="#d83030", pantalon="#3868b8", pelo="#282430",
 
 
 # las cinco formas, como en sus láminas: (receta, efectos)
+RECETAS.update({
+    # ---- Whiskey Peak ----
+    "igaram": R("professor_oak", "lance", pc={"pelo": "#f0c838"}, pb={"capa": "#781c30", "pelo": "#e8e8f0"},
+                senas=rizos() + bigote("#302018"), cae=["pelo"]),
+    "missmonday": R("brock", "youngster", pc={"pelo": "#f070a0", "piel": "#b87848"},
+                    pb={"camisa": "#f0e0b8", "pantalon": "#b89060", "piel": "#b87848"}, senas=pendientes()),
+    "mr5": R("frontier_single_attendant", "captain", pc={"gorro": "#282028", "pelo": "#302830", "piel": "#8c5838"},
+             pb={"abrigo": "#782838", "traje": "#383040", "oro": "#c8a040"}, senas=gafas_sol()),
+    "valentine": R("parasol_lady", pc={"sombrilla": "#f8d030", "pelo": "#f0d868", "ropa": "#f8f0a0"},
+                   pb={"sombrilla": "#f8d030", "pelo": "#f0d868", "ropa": "#f8f0a0"}),
+    "robin": R("cowgirl", "lance", pc={"sombrero": "#f0f0f8", "pelo": "#201c30"},
+               pb={"capa": "#583088", "pelo": "#38305c"}, cae=["pelo"]),
+    "russell": R("koga", "lance", pc={"pelo": "#4c2c6c"}, pb={"capa": "#382458", "pelo": "#58407c"},
+                 senas=cuello_piel() + espadas()),
+    "mira": R("mary", "youngster", pc={"pelo": "#e85878", "ropa": "#f0a0b0"},
+              pb={"camisa": "#304060", "pantalon": "#e8dcc0"}, senas=pendientes()),
+    "kato": R("rancher", "rancher", pc={"sombrero": "#704828", "pelo": "#c89048", "panuelo": "#b06838", "camisa": "#885838"},
+              pb={"sombrero": "#704828", "camisa": "#885838", "panuelo": "#b06838"}, senas=barba_corta()),
+    "vela": R("beauty", "captain", pc={"pelo": "#283068"}, pb={"abrigo": "#283458", "traje": "#202838"},
+              senas=cuello_piel() + mechon(), cae=["pelo"]),
+    "tabernero_w": R("fisherman", "waiter", pc={"gorra": "#c87838"}, pb={"chaleco": "#8c5030", "camisa": "#f0e0c0"},
+                     senas=bigote()),
+    "vecina_w": R("cowgirl", "cashier_f", pc={"sombrero": "#c8a060", "pelo": "#5c3828"},
+                  pb={"ropa": "#c85040", "falda": "#e8d8b0"}),
+    "vecino_w": R("rancher", pc={"sombrero": "#a87848", "camisa": "#589048", "panuelo": "#d8c048", "pelo": "#503828"},
+                  pb={"sombrero": "#a87848", "camisa": "#589048", "panuelo": "#d8c048", "pelo": "#503828"}),
+    "nina_w": R("dp_twin", pc={"pelo": "#704028", "ropa": "#68a8d8"}, pb={"pelo": "#704028", "ropa": "#68a8d8"}),
+})
+
 LUFFY = {
     "base": (_luffy(), {}),
     "g2": (_luffy(piel="#f08878"), dict(vapor=("#ffd8e0", "#e87890"))),

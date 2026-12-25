@@ -252,6 +252,15 @@ CANCIONES = {
         "r:2 C5:2 E5:2 G5:2",
         (CLARINETE, PIANO, BAJO_PUA), "comping", "caminando",
         {"charles": "x.xxx.xx", "aro": "..x...x."}, ["T_CHOUJI"], swing=True),
+    # Whiskey Peak: un baile de pueblo del oeste, alegre por fuera y con trampa en los bemoles
+    "whiskey": cancion(
+        116, 8, "Dm Dm Gm A7 Dm Bb A7 Dm F C Bb F Gm Dm A7 Dm",
+        "D5:1 r:1 F5:1 A5:1 D6:2 A5:2 | F5:1 E5:1 D5:2 A4:2 D5:2 | G5:1 r:1 Bb5:1 D6:1 C6:2 Bb5:2 | A5:3 G5:1 E5:2 C#5:2 |"
+        "D5:1 r:1 F5:1 A5:1 D6:3 E6:1 | F6:2 D6:2 Bb5:2 F5:2 | E5:1 G5:1 A5:2 C#6:2 E6:2 | D6:4 r:2 A4:2 |"
+        "C5:2 F5:1 A5:1 C6:2 A5:2 | G5:2 E5:1 C5:1 G5:4 | F5:1 G5:1 Bb5:2 D6:2 Bb5:2 | A5:3 F5:1 C5:4 |"
+        "Bb5:2 A5:1 G5:1 D5:2 G5:2 | F5:2 D5:2 A5:2 F5:2 | E5:1 F5:1 G5:1 E5:1 C#5:2 A4:2 | D5:4 r:4",
+        (CLARINETE, GUITARRA, BAJO_PUA), "contratiempo", "pasos",
+        {"bombo": "X...x...", "aro": "..x...x.", "pandereta": "x.x.x.xx"}, ["T_MASARA"], swing=True),
     "conomi": cancion(
         108, 8, "A D E A A F#m D E D E C#m F#m Bm E A E",
         "C#5:1 E5:1 A5:2 r:1 E5:1 C#5:2 | D5:1 F#5:1 A5:2 r:1 F#5:1 D5:2 | E5:1 G#5:1 B5:2 r:1 G#5:1 E5:2 |"
@@ -495,7 +504,7 @@ def numeros(phg):
     return n
 
 
-FINALES = 6             # desde este jefe (Arlong y Smoker) suena el tema de los combates finales
+FINALES = 6             # desde este jefe (Arlong, Smoker y los de la Grand Line) suena el tema final
 
 
 def musica_de_jefe(phg):
@@ -535,7 +544,9 @@ def musica_de_jefe(phg):
 
 # los interiores que son tabernas suenan a taberna; el restaurante, a la cocina del Cucharón
 INTERIORES = {"AZALEA_KURT_HOUSE": "SEQ_GS_C_TAMAMUSHI", "OLIVINE_CAFE": "SEQ_GS_C_TAMAMUSHI",
-              "VIOLET_POKEMON_SCHOOL": "SEQ_GS_C_TAMAMUSHI", "CELADON_RESTAURANT": "SEQ_GS_T_CHOUJI"}
+              "VIOLET_POKEMON_SCHOOL": "SEQ_GS_C_TAMAMUSHI", "CELADON_RESTAURANT": "SEQ_GS_T_CHOUJI",
+              # Whiskey Peak
+              "PALLET": "SEQ_GS_T_MASARA", "PALLET_TOWN_REDS_HOUSE_1F": "SEQ_GS_C_TAMAMUSHI"}
 
 
 def _muda():

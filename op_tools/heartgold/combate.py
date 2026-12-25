@@ -112,8 +112,26 @@ ESPECIES.update({
 })
 
 
-# los ocho jefes que dan bandera pelean con un 20 % más en todo: así el tope de nivel cuenta
-ESPECIES_JEFE = ("SQUIRTLE", "WARTORTLE", "BLASTOISE", "CATERPIE", "METAPOD", "BUTTERFREE", "WEEDLE", "KAKUNA")
+# ---- Grand Line: Whiskey Peak ----
+ESPECIES.update({
+    "NIDORAN_F": _jefe("IGARAM", "igaram", 76, (110, 80, 90, 55, 95, 85), (NORMAL, NORMAL), 220),
+    "NIDORINA": _jefe("MS. MONDAY", "missmonday", 76, (115, 105, 80, 55, 40, 70), (LUCHA, LUCHA), 220),
+    "NIDOQUEEN": _jefe("MR. 5", "mr5", 76, (95, 90, 80, 70, 85, 70), (10, 10), 255),
+    "NIDORAN_M": _jefe("VALENTINE", "valentine", 70, (85, 90, 75, 100, 80, 70), (NORMAL, 2), 230),
+    "NIDORINO": _jefe("ROBIN", "robin", 76, (100, 105, 85, 90, 105, 90), (LUCHA, 12), 255),
+    "NIDOKING": _jefe("MR. 9", "mr9", 70, (80, 85, 65, 80, 50, 60), (ACERO, NORMAL), 170),
+    "CLEFAIRY": _jefe("RUSSELL", "russell", 72, (75, 90, 65, 70, 40, 55), (ACERO, ACERO), 160),
+    "CLEFABLE": _jefe("MIRA", "mira", 70, (75, 90, 60, 80, 40, 55), (LUCHA, LUCHA), 160),
+    "VULPIX": _jefe("KATO", "kato", 72, (70, 65, 55, 75, 90, 55), (ACERO, NORMAL), 160),
+    "NINETALES": _jefe("VELA", "vela", 72, (65, 80, 55, 95, 60, 65), (SINIESTRO, NORMAL), 160),
+    "JIGGLYPUFF": _jefe("MR. 13", "mr13", 62, (70, 70, 60, 70, 65, 60), (NORMAL, NORMAL), 140),
+    "WIGGLYTUFF": _jefe("MS. FRIDAY", "friday", 70, (70, 75, 55, 90, 45, 55), (2, SINIESTRO), 140),
+})
+
+
+# los jefes que dan bandera pelean con un 20 % más en todo: así el tope de nivel cuenta
+ESPECIES_JEFE = ("SQUIRTLE", "WARTORTLE", "BLASTOISE", "CATERPIE", "METAPOD", "BUTTERFREE", "WEEDLE", "KAKUNA",
+                 "NIDOQUEEN")
 for _hueco in ESPECIES_JEFE:
     ESPECIES[_hueco]["stats"] = tuple(min(255, x * 6 // 5) for x in ESPECIES[_hueco]["stats"])
 
@@ -137,7 +155,7 @@ A_DISTANCIA = {
     "cielo": ["GUST", "AIR_SLASH", "TWISTER", "AEROBLAST"], "acero": ["RAZOR_WIND", "AIR_CUTTER", "AIR_SLASH"],
     "haki": ["PSYBEAM", "AURA_SPHERE", "DARK_PULSE"], "sombra": ["SHADOW_BALL", "DARK_PULSE"],
     "normal": ["SWIFT", "HYPER_BEAM", "EGG_BOMB"], "lucha": ["AURA_SPHERE", "FOCUS_BLAST"],
-    "tierra": ["ROCK_SLIDE", "ROCK_BLAST"],
+    "tierra": ["ROCK_SLIDE", "ROCK_BLAST"], "planta": ["RAZOR_LEAF", "MAGICAL_LEAF", "PETAL_DANCE"],
 }
 BAJA = {("accuracy", 1): "SAND_ATTACK", ("accuracy", 2): "SMOKE_SCREEN", ("attack", 1): "GROWL",
         ("attack", 2): "CHARM", ("speed", 1): "SCARY_FACE", ("speed", 2): "SCARY_FACE"}
@@ -196,7 +214,66 @@ def _huecos(phg, ids):
                 usados |= set(re.findall(r"\bMOVE_([A-Z0-9_]+)\b", open(f, errors="ignore").read()))
     propios = {t[0] for t in TECNICAS.values()}
     ocupados = {ids[n] for n in usados | propios if n in ids}
-    return [n for n, i in sorted(ids.items(), key=lambda x: x[1]) if i not in ocupados and 0 < i <= 467]
+    # del 468 al 500 están las animaciones especiales del juego; a partir del 501, huecos añadidos
+    return [n for n, i in sorted(ids.items(), key=lambda x: x[1])
+            if i not in ocupados and (0 < i <= 467 or i >= PRIMER_NUEVO)]
+
+
+PRIMER_NUEVO = 501
+
+
+def _tecnicas_sin_hueco():
+    """Cuántos huecos de movimiento piden las listas de técnicas de todos los personajes."""
+    llaves = set()
+    for esp in ESPECIES.values():
+        if "quien" in esp:
+            quien = esp["quien"]
+            for fila in T.PERSONAJES[quien]:
+                nombre = fila[1]
+                llaves.add((quien, nombre) if quien in efectos.PATRONES else nombre)
+    return len(llaves)
+
+
+def ampliar_movimientos(phg, ids, cuantos):
+    """El juego trae 467 movimientos: con tanta gente no caben, así que se añaden huecos nuevos
+    (del 501 en adelante) a la tabla, los nombres, los guiones de combate y las animaciones."""
+    ultimo = PRIMER_NUEVO + cuantos - 1
+    for i in range(468, ultimo + 1):
+        ids["OP_%04d" % i] = i
+    ruta = os.path.join(phg, "include", "constants", "moves.h")
+    c = open(ruta).read()
+    viejo = "#define NUM_MOVES MOVE_SHADOW_FORCE"
+    assert c.count(viejo) == 1
+    c = c.replace(viejo, "".join("#define MOVE_OP_%04d %d\n" % (i, i) for i in range(468, ultimo + 1))
+                  + "#define NUM_MOVES %d" % ultimo)
+    open(ruta, "w").write(c)
+
+    ruta, tabla, fnt = _narc(phg, "files/poketool/waza/waza_tbl.narc")
+    tabla += [tabla[0]] * (ultimo + 1 - len(tabla))
+    open(ruta, "wb").write(nsbmd.narc_escribir(tabla, fnt))
+    ruta, anims, fnt = _narc(phg, "files/a/0/1/0")
+    anims += [anims[0]] * (ultimo + 1 - len(anims))
+    open(ruta, "wb").write(nsbmd.narc_escribir(anims, fnt))
+
+    carpeta = os.path.join(phg, "files", "battledata", "script", "move_script")
+    vacio = open(glob.glob(os.path.join(carpeta, "move_script_0000_*.s"))[0]).read()
+    nuevos = ["move_script_%04d_Op.s" % i for i in range(468, ultimo + 1)]
+    for f in nuevos:
+        open(os.path.join(carpeta, f), "w").write(vacio)
+    ruta = os.path.join(carpeta, "meson.build")
+    c = open(ruta).read()
+    i = c.index("move_seq_asm = files(")
+    j = c.index("\n)", i)
+    cuerpo = c[:j].rstrip().rstrip(",")
+    open(ruta, "w").write(cuerpo + ",\n" + ",\n".join("    '%s'" % f for f in nuevos) + c[j:])
+
+    for numero, por_mov in (("0749", 1), ("0750", 1), ("0751", 1), ("0003_EVERYWHERE", 3)):
+        ruta = os.path.join(phg, "files", "msgdata", "msg", "msg_%s.json" % numero)
+        d = json.load(open(ruta))
+        base = d["messages"][0]["id"].rsplit("_", 1)[0]
+        for k in range(len(d["messages"]), (ultimo + 1) * por_mov):
+            d["messages"].append({"id": "%s_%05d" % (base, k), "en_US": "-"})
+        json.dump(d, open(ruta, "w"), ensure_ascii=False, indent=2)
 
 
 def repartir(phg, ids):
@@ -317,7 +394,11 @@ def movimientos(phg, ids):
     _textos(phg, "0749", desc)
 
 
-MUJERES = ("nami", "alvida")
+# el juego no admite nombres de más de 10 letras: se ven símbolos sueltos
+assert not [e["nombre"] for e in ESPECIES.values() if len(e["nombre"]) > 10], \
+    [e["nombre"] for e in ESPECIES.values() if len(e["nombre"]) > 10]
+
+MUJERES = ("nami", "alvida", "missmonday", "valentine", "robin", "mira", "vela", "friday")
 
 
 def especies(phg, numeros, movs):
@@ -414,8 +495,7 @@ def sprites(phg, numeros):
             a = np.array(Image.open(os.path.join(carpeta, cara + ".png")))[:, :CS.LADO]
             hueco_abajo[cara] = CS.LADO - 1 - int(np.nonzero((a != 0).any(1))[0].max())
         for k, cara in enumerate(("back", "back", "front", "front")):
-            if alturas[4 * n + k]:
-                alturas[4 * n + k] = bytes([hueco_abajo[cara]])
+            alturas[4 * n + k] = bytes([hueco_abajo[cara]])      # también el sexo que la especie no tenía
     open(ruta, "wb").write(nsbmd.narc_escribir(alturas, fnt))
 
 
@@ -494,13 +574,14 @@ def topes_y_reparto(phg):
            "                    break;\n"
            "                }\n"
            "                u32 maximo = GetMonExpBySpeciesAndLevel(GetMonData(mon, MON_DATA_SPECIES, NULL),\n"
-           "                    sTopes[banderas > 8 ? 8 : banderas]);\n"
+           "                    sTopes[banderas > %d ? %d : banderas]);\n"
            "                if (newExp + totalExp > maximo) {\n"
            "                    totalExp = maximo > newExp ? maximo - newExp : 0;\n"
            "                }\n"
            "            }\n"
            "            newExp += totalExp;\n" % (", ".join(map(str, banderas.TOPES)),
-           "".join("                case SPECIES_%s:\n" % h for h in ESPECIES_JEFE)))
+           "".join("                case SPECIES_%s:\n" % h for h in ESPECIES_JEFE),
+           len(banderas.TOPES) - 1, len(banderas.TOPES) - 1))
     if '#include "constants/species.h"' not in c:
         cambia('#include "constants/sndseq.h"\n', '#include "constants/sndseq.h"\n#include "constants/species.h"\n')
     for cabecera in ("player_data.h", "pokemon.h"):
@@ -541,6 +622,9 @@ def perder_contra_jefes(phg):
 def construir(phg):
     numeros = _constantes(phg, "species.h", "SPECIES_")
     movs = _constantes(phg, "moves.h", "MOVE_")
+    faltan = _tecnicas_sin_hueco() - len(_huecos(phg, movs))
+    if faltan > 0:
+        ampliar_movimientos(phg, movs, faltan + 8)
     movimientos(phg, movs)
     especies(phg, numeros, movs)
     sprites(phg, numeros)

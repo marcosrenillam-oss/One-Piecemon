@@ -186,7 +186,7 @@ def despedida(d):
     d.polygon((222, 104, 190, 120, 222, 138), fill=(244, 238, 224), outline=(150, 140, 120))
 
 
-# ---------------------------------------------------------------- los ocho recuerdos
+# ---------------------------------------------------------------- un recuerdo por bandera
 LUFFY, MAKINO = "player/player_m.png", "npc/twin.png"
 # decorado, [(muñeco, x, pies, aumento, fotograma)], título, [página, página]
 # fotogramas: 4 de frente, 8 mirando a la izquierda, 12 a la derecha
@@ -224,6 +224,11 @@ RECUERDOS = [
         ["Al dejar Foosha miré atrás", "una sola vez: el molino,", "la taberna, el muelle..."],
         ["Dije que volvería con una", "historia que contar.", "", "Ya tengo ocho banderas.",
          "Y esto acaba de empezar."]]),
+    # ---- Grand Line
+    (cocina, [(LUFFY, 108, 180, 2, 4)], "La mesa larga", [
+        ["En Foosha, los días de fiesta,", "juntaban todas las mesas", "en una sola, larguísima."],
+        ["Yo me metía por debajo y salía", "donde estuviera la carne.", "", "Algún día tendré una mesa así",
+         "en mi propio barco."]]),
 ]
 
 
@@ -462,9 +467,9 @@ def instalar(phg):
 
 if __name__ == "__main__":
     if sys.argv[1] == "vista":
-        hoja = Image.new("RGB", (4 * 258, 4 * 2 * 194), "black")
+        hoja = Image.new("RGB", (4 * 258, ((len(RECUERDOS) + 3) // 4) * 3 * 194), "black")
         for k in range(len(RECUERDOS)):
-            x, y = (k % 4) * 258, (k // 4) * 4 * 194
+            x, y = (k % 4) * 258, (k // 4) * 3 * 194
             for j, im in enumerate((estampa(sys.argv[2], k), pagina(k, 0), pagina(k, 1))):
                 hoja.paste(im.convert("RGB"), (x, y + j * 194))
         hoja.save(sys.argv[3])

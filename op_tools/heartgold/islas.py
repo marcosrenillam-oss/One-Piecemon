@@ -1050,6 +1050,124 @@ def monte_colubo():
     return p
 
 
+def whiskey_peak():
+    """El pueblo de la bienvenida, según su lámina: montañas con forma de cactus, el cementerio
+    arriba a la izquierda, el almacén y el mirador a la derecha, la plaza con su gran taberna, el
+    canal con sus puentes y tres muelles."""
+    p = Plano(3, 2, fondo="~")
+    a = []
+    p.caja(4, 6, 92, 50, ".")
+    # el monte del fondo y sus picos
+    p.caja(4, 0, 92, 7, "M")
+    for x, z, lado in ((12, 5.5, 88), (24, 4.0, 72), (37, 5.0, 96), (56, 5.0, 96), (68, 4.0, 72), (78, 5.5, 88)):
+        a.append(("mata", "op_picocactus", x + 0.5, z, lado, lado, 18, 30.0, (0, 0, 64, 64)))
+    # plaza y calles empedradas
+    p.caja(14, 27, 60, 46, "#")
+    p.caja(6, 22, 60, 27, "#")
+    p.caja(6, 46, 90, 50, "#")
+    p.caja(72, 30, 88, 46, "#")
+    # el canal: cae del monte, baja en diagonal y sale al mar
+    p.caja(45, 0, 49, 18, "~")
+    for k in range(0, 14):
+        p.caja(45 + k * 2 if k < 11 else 66, 18 + k, 49 + k * 2 if k < 11 else 70, 20 + k, "~")
+    p.caja(66, 30, 70, 50, "~")
+    a.append(("muro", "op_cascada", 45, 49, 16, 40, 7.02, 0))
+    for x0, x1, z in ((44, 50, 14), (65, 71, 36), (65, 71, 44)):          # puentes
+        p.caja(x0, z, x1, z + 2, "=")
+    # cementerio: verja, lápidas y la capilla
+    for x in range(8, 29):
+        if not 17 <= x < 20:
+            a.append(("mata", "op_verja", x + 0.5, 20.9, 16, 16, 3, 16.0, (0, 0, 16, 16)))
+            p.bloqueos.add((x, 20))
+        a.append(("mata", "op_verja", x + 0.5, 8.6, 16, 16, 3, 16.0, (0, 0, 16, 16)))
+        p.bloqueos.add((x, 8))
+    for z in range(9, 20):
+        for x in (8, 28):
+            a.append(("mata", "op_verja", x + 0.5, z + 0.9, 16, 16, 3, 16.0, (0, 0, 16, 16)))
+            p.bloqueos.add((x, z))
+    p.caja(17, 14, 20, 22, ":")
+    for x in (11, 14, 22, 25):
+        for z in (13, 16, 18):
+            pieza(a, p, "op_lapida", x, z, 16, 16, 5)
+    p.bloqueos.update((x, z) for x in range(14, 23) for z in range(9, 13))
+    a.append(("muro", "op_muro", 15, 22, 16, 52, 13.0, 0))
+    a.append(("muro", "op_portal", 17.5, 19.5, 16, 40, 13.1, 0))
+    a.append(("techo", "op_tejas", 14.5, 22.5, 50, 74, 13.3, 10.0))
+    a.append(("mata", "op_picocactus", 18.5, 10.2, 16, 16, 2, 74.0, (24, 0, 40, 16)))
+    # almacén de los cazadores, con su grúa y sus cajas
+    p.bloqueos.update((x, z) for x in range(54, 68) for z in range(9, 13))
+    p.caja(52, 13, 78, 17, "#")
+    a.append(("muro", "op_madera", 55, 67, 16, 52, 13.0, 0))
+    a.append(("muro", "op_portal", 59, 63, 16, 44, 13.1, 0))
+    a.append(("techo", "op_tejas", 54.5, 67.5, 50, 78, 13.3, 9.0))
+    a.append(("mata", "op_grua", 72.0, 12.5, 32, 64, 10, 16.0, (0, 0, 32, 64)))
+    p.bloqueos.update(((71, 12), (72, 12)))
+    for x, z in ((53, 12), (68, 13), (69, 13), (68, 14), (75, 12), (76, 12), (76, 13)):
+        pieza(a, p, "op_caja", x, z, 16, 16)
+    for x, z in ((51, 13), (70, 12)):
+        pieza(a, p, "op_barril", x, z, 16, 16)
+    # el camino del acantilado hasta el mirador
+    p.caja(82, 7, 85, 30, ":")
+    p.caja(82, 7, 90, 10, ":")
+    for z in range(10, 27, 1):
+        for x in (81, 85):
+            p.poner(x, z, "v")
+    a.append(("muro", "op_madera", 85, 91, 16, 24, 9.0, 0))
+    p.bloqueos.update((x, 8) for x in range(85, 91))
+    # casas del pueblo
+    p.caja(33, 16, 42, 22, "B")
+    p.edificios.append((CASONA, 37.5, 20.5))
+    p.puertas["taberna_wp"] = (36, 21)
+    for x in (33.4, 41.6):
+        a.append(("mata", "op_toldo", x, 22.2, 48, 16, 6, 36.0, (0, 0, 48, 16)))
+    for modelo, x, k, nombre in ((CASA_PUERTO, 10, 24, "oficina"), (CASA_TEJA_ROJA, 23, 24, "posada"),
+                                 (CASA_TEJA_ROSA, 56, 24, "casa_wp"), (CASA_PUERTO, 10, 34, "sotano"),
+                                 (CASA_TEJA_ROJA, 10, 43, None), (CASA_AZUL, 56, 36, None),
+                                 (CASA_TEJA_ROSA, 56, 44, None), (CASA_TEJA_ROJA, 76, 26, None),
+                                 (CASA_PUERTO, 85, 34, None), (CASA_TEJA_ROJA, 76, 42, None),
+                                 (CASA_AZUL, 86, 44, None)):
+        p.casa(modelo, x, k, nombre)
+    p.puertas["almacen"] = (60, 12)
+    # la plaza: el árbol en su jardinera, cactus, bancos y farolas
+    p.caja(34, 33, 40, 38, "f")
+    p.bloqueos.update((x, z) for x in range(34, 40) for z in range(33, 38))
+    p.arbol(36, 34)
+    for x, z in ((34, 33), (39, 33), (34, 37), (39, 37), (22, 31), (22, 41), (50, 31), (50, 41)):
+        a.append(("mata", "op_cactus", x + 0.5, z + 0.9, 20, 22, 6, 16.0, (0, 0, 32, 32)))
+        p.bloqueos.add((x, z))
+    for x, z in ((26, 31), (44, 31), (26, 40), (44, 40), (31, 43), (41, 43)):
+        pieza(a, p, "op_banco", x, z, 32, 16, 6, ocupa=((0, 0), (1, 0)))
+    for x, z in ((20, 28), (29, 28), (45, 28), (54, 28), (18, 45), (55, 45), (33, 30), (41, 30)):
+        pieza(a, p, "op_farol", x, z, 16, 32, 10)
+    # el malecón de piedra, la escalera y los muelles
+    for x0, x1 in ((8, 24), (28, 44), (50, 66), (70, 92)):
+        a.append(("pared", "op_sillar", x0, x1, 8.0, 16.0, 50.0))
+    for x0, x1, z1 in ((24, 28, 61), (44, 50, 62), (60, 64, 61)):
+        p.caja(x0, 50, x1, z1, "=")
+    for x, z in ((12, 48), (13, 48), (20, 48), (33, 48), (34, 48), (55, 48), (78, 48), (79, 48)):
+        pieza(a, p, "op_caja" if x % 2 else "op_barril", x, z, 16, 16)
+    # cactus sueltos por las laderas y rocas en la orilla
+    for x, z in ((5, 10), (6, 18), (31, 9), (41, 11), (51, 8), (79, 15), (88, 14), (90, 22), (5, 28), (5, 40),
+                 (90, 30), (90, 40), (30, 12), (52, 20)):
+        a.append(("mata", "op_cactus", x + 0.5, z + 0.9, 24, 30, 8, 16.0, (0, 0, 32, 32)))
+        p.bloqueos.add((x, z))
+    for x, z in ((2, 12), (1, 30), (3, 47), (5, 54), (14, 57), (36, 56), (55, 58), (74, 55), (86, 53), (93, 41),
+                 (94, 20), (92, 58)):
+        p.poner(x, z, "R")
+    p.objeto(BARCO_VELA, 80, 57, huella=())
+    p.objeto(CARTEL, 42, 47)
+    p.objeto(CARTEL, 16, 22)
+    p.flores(5, 9, 91, 27, 0.05, 23)
+    abren = ("taberna_wp", "posada", "oficina", "casa_wp", "sotano", "almacen")
+    puertas = {n: p.puertas[n] for n in abren}
+    for x, z in puertas.values():
+        p.poner(x, z + 1, ":" if p.g[z + 1][x] == "." else p.g[z + 1][x])
+    p.puertas = puertas
+    return dict(nombre="Whiskey Peak", clave="whiskey", mapa=49, mapa_nombre="MAP_PALLET",
+                matriz=None, ancho=3, alto=2, rejilla=p.rejilla(), edificios=p.edificios, puertas=p.puertas,
+                bloqueos=p.bloqueos, adornos=a)
+
+
 COSTA = 8          # casillas de bosque alrededor de cada isla antes de que empiece el mar
 
 
@@ -1108,12 +1226,24 @@ def enmarcar(isla):
     return isla
 
 
-ISLAS = [enmarcar(i) for i in (villa_foosha(), barco_alvida(), shells_town(), orange_town(), villa_syrup(), cucharon_dorado(),
-                              isla_conomi(), isla_loguetown(), reverse_mountain(), cabos_gemelos())]
+EAST_BLUE = [enmarcar(i) for i in (villa_foosha(), barco_alvida(), shells_town(), orange_town(), villa_syrup(),
+                                   cucharon_dorado(), isla_conomi(), isla_loguetown(), reverse_mountain(),
+                                   cabos_gemelos())]
+# la Grand Line: cada isla es un mundo aparte (su mar, sus texturas y sus edificios propios) y se
+# pasa de una a otra navegando hasta el borde. (matriz que ocupa, juego de área del exterior, isla)
+# El juego de área 3 usa los edificios 2 y las texturas 3; el 4, los 3 y 4; el 5, los 4 y 5; el 8, los 7 y 8
+GRAND_LINE = [("map_matrix_0047_D27R0101", 3, enmarcar(whiskey_peak()))]
+EDIFICIOS_DE_AREA = {2: 0, 3: 2, 4: 3, 5: 4, 8: 7}
+TEXTURAS_DE_AREA = {2: 2, 3: 3, 4: 4, 5: 5, 8: 8}
+# por dónde se cruza de un mundo al siguiente, en casillas del plano de cada isla (todo agua):
+# "llegada", donde aparece el barco que viene de la isla anterior (por el oeste);
+# "salida", donde aparece el que vuelve desde la isla siguiente (por el este)
+EAST_BLUE[-1]["salida"] = (90, 44)          # Cabos Gemelos
+GRAND_LINE[0][2]["llegada"] = (-6, 56)      # Whiskey Peak
 
 
 def _mundo(islas):
-    """Todas las islas comparten un único mar: una al lado de otra, en el orden de la historia, con
+    """Las islas de un mundo comparten un mar: una al lado de otra, en el orden de la historia, con
     un trozo de mar abierto alrededor. "desfase" pasa a dar coordenadas de ese mundo."""
     alto = max(i["alto"] for i in islas)
     cx = 1
@@ -1125,4 +1255,15 @@ def _mundo(islas):
     return cx + 1, alto + 2
 
 
-MUNDO_ANCHO, MUNDO_ALTO = _mundo(ISLAS)
+def _mundos():
+    mundos = [dict(matriz="map_matrix_0010", area=2, islas=EAST_BLUE)]
+    mundos += [dict(matriz=m, area=a, islas=[isla]) for m, a, isla in GRAND_LINE]
+    for k, m in enumerate(mundos):
+        m["ancho"], m["alto"] = _mundo(m["islas"])
+        for i in m["islas"]:
+            i["mundo"] = k
+    return mundos
+
+
+MUNDOS = _mundos()
+ISLAS = [i for m in MUNDOS for i in m["islas"]]             # en el orden de la historia

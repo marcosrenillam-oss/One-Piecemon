@@ -30,12 +30,13 @@ ROTULO = {
     "foosha": "Rumbo a Villa Foosha", "alvida": "Rumbo al barco de Alvida", "shells": "Rumbo a Shells Town",
     "orange": "Rumbo a Orange Town", "syrup": "Rumbo a Villa Syrup", "cucharon": "Rumbo al Cucharón Dorado",
     "conomi": "Rumbo a la isla Conomi", "loguetown": "Rumbo a Loguetown", "reverse": "Rumbo al Monte Remolino",
-    "cabos": "Rumbo al Cabo del Farero",
+    "cabos": "Rumbo al Cabo del Farero", "whiskey": "Rumbo a Whiskey Peak",
 }
 # sitio que ocupa cada isla en la carta
 CARTA = {
     "foosha": (34, 160), "alvida": (70, 138), "shells": (64, 100), "orange": (108, 84), "syrup": (92, 50),
     "cucharon": (140, 62), "conomi": (146, 118), "loguetown": (190, 138), "reverse": (214, 98), "cabos": (206, 52),
+    "whiskey": (236, 78),
 }
 
 
@@ -229,6 +230,19 @@ def isla(clave):
     im = Image.new("RGBA", (512, 256))
     globals()["isla_" + clave](ImageDraw.Draw(im), 400)
     return im
+
+
+def isla_whiskey(d, c):
+    _playa(d, c, 92, (214, 178, 122), (150, 112, 76))
+    for x, ancho, alto in ((c - 46, 26, 62), (c + 6, 34, 80), (c + 52, 24, 54)):
+        verde, sombra = (72, 140, 92), (44, 96, 68)
+        d.rounded_rectangle((x - ancho // 2, 108 - alto, x + ancho // 2, 112), ancho // 2, fill=verde, outline=sombra)
+        for lado, y in ((-1, 108 - alto // 2), (1, 108 - alto * 2 // 3)):
+            bx = x + lado * (ancho // 2 + 7)
+            d.rectangle((min(x, bx), y, max(x, bx), y + 7), fill=verde)
+            d.rounded_rectangle((bx - 5, y - 16, bx + 5, y + 7), 5, fill=verde, outline=sombra)
+    for x in (c - 62, c - 30, c - 2, c + 30, c + 60):
+        fondos.casa(d, x - 8, 122, 16, 11, (232, 208, 168), (176, 84, 56), (132, 60, 44))
 
 
 # ---------------------------------------------------------------- abajo

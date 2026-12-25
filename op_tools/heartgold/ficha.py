@@ -183,8 +183,23 @@ def construir(phg):
     fondo_sin_bolas(m, datos)
     emblema_timon(m, datos)
     banderas.poner(m, datos)
+    dos_filas(phg)
     with open(ruta, "wb") as f:
         f.write(nsbmd.narc_escribir([bytes(x) for x in m], fnt))
+
+
+def dos_filas(phg):
+    """La ficha solo dibuja la segunda fila de medallas con una marca que aquí no se usa: que salga
+    en cuanto se gane la novena bandera (las de la Grand Line)."""
+    ruta = os.path.join(phg, "asm", "overlay_trainer_card_main.s")
+    with open(ruta) as f:
+        c = f.read()
+    viejo = "\tadd r0, #0x33\n\tldrb r0, [r0]\n\tcmp r0, #0\n"
+    assert c.count(viejo) == 1
+    # args+6: un bit por medalla; del 8 en adelante son las de la segunda fila
+    c = c.replace(viejo, "\tldrh r0, [r0, #6]\n\tlsr r0, r0, #8\n\tcmp r0, #0\n")
+    with open(ruta, "w") as f:
+        f.write(c)
 
 
 def insignias(m, datos):

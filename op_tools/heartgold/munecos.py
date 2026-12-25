@@ -435,6 +435,24 @@ SUSTITUYE.update({"garp": "npc/archer.png", "dadan": "npc/ariana.png", "ace": "n
 SUSTITUYE.update({"crocus": "npc/dp_hiker.png", "mr9": "npc/dp_fisherman.png", "vivi": "npc/dp_picnicker.png"})
 ALTO.update({"crocus": 30, "mr9": 31, "vivi": 29})
 
+# Whiskey Peak: los tres animales, desde sus láminas (a 1400 de ancho)
+def _wp(v):
+    return tuple(round(n * 1400 / 1536) for n in v)
+
+
+DS["karoo"] = ("whiskey_vivi_karoo", _wp((1340, 1412, 1488)), _wp((759, 818, 877, 942)), _wp((62, 52)))
+DS["mr13"] = ("whiskey_cazadores", _wp((1074, 1137, 1200)), _wp((515, 558, 600, 470)), _wp((52, 40)))
+DS["friday"] = ("whiskey_cazadores", _wp((1324, 1387, 1449)), _wp((515, 558, 600, 470)), _wp((56, 40)))
+SUSTITUYE.update({"igaram": "npc/magnus.png", "missmonday": "npc/ace_trainer_snow_f.png", "mr5": "npc/proton.png",
+                  "valentine": "npc/caitlin.png", "robin": "npc/daisy.png", "russell": "npc/petrel.png",
+                  "mira": "npc/dp_pokemon_breeder_f.png", "kato": "npc/primo.png", "vela": "npc/medium.png",
+                  "tabernero_w": "npc/sage.png", "vecina_w": "npc/mary.png", "vecino_w": "npc/scientist_m.png",
+                  "nina_w": "npc/ninja_boy.png", "karoo": "npc/swimmer_f.png", "mr13": "npc/swimmer_m.png",
+                  "friday": "npc/youngster.png"})
+ALTO.update({"igaram": 31, "missmonday": 31, "mr5": 31, "valentine": 29, "robin": 31, "russell": 31, "mira": 28,
+             "kato": 30, "vela": 29, "tabernero_w": 29, "vecina_w": 28, "vecino_w": 29, "nina_w": 24, "karoo": 26,
+             "mr13": 22, "friday": 27})
+
 # los personajes de HGSS miden unos 25 px
 ALTO = {n: (v if n == "luffy" else max(21, round(v * 0.9))) for n, v in ALTO.items()}
 

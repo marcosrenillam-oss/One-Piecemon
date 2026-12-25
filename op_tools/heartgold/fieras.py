@@ -27,6 +27,8 @@ ZONAS = {
     "syrup": ("T27", 18, ("EKANS", "FEAROW", "ARBOK"), [(80, 74, 87, 78), (75, 42, 82, 46), (87, 42, 94, 46)]),
     "conomi": ("T24", 28, ("FEAROW", "RATICATE", "EKANS"), [(78, 76, 85, 80), (59, 81, 66, 85), (107, 72, 114, 76)]),
     "loguetown": ("R30", 32, ("RATTATA", "RATICATE", "FEAROW"), [(33, 78, 40, 82), (120, 78, 127, 82)]),
+    # Grand Line: en Whiskey Peak rondan los cazarrecompensas sin nombre
+    "whiskey": ("T01", 36, ("SPEAROW", "EKANS", "FEAROW"), [(64, 42, 72, 46), (105, 50, 111, 55), (36, 61, 40, 65)]),
 }
 # los dos pueblos cuyo mapa original no tenía encuentros usan el banco de una ruta que aquí no existe
 BANCOS_PRESTADOS = {"AZALEA": "R29", "GOLDENROD": "R30"}

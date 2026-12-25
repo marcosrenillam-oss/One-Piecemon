@@ -1,4 +1,4 @@
-# Cómo jugar One-Piecemon (versión HeartGold, East Blue)
+# Cómo jugar One-Piecemon (versión HeartGold: East Blue y Grand Line hasta Whiskey Peak)
 
 El juego se reparte como **parche**: un archivo que solo contiene los cambios. La ROM no
 se publica nunca.
@@ -8,7 +8,7 @@ se publica nunca.
 - Tu propia copia de **Pokémon HeartGold en inglés (EE. UU.)**, volcada de tu cartucho.
   Huella SHA-1: `4fcded0e2713dc03929845de631d0932ea2b5a37`. Con otra versión (la española,
   la europea o una ya modificada) el parche no se aplica.
-- El archivo `one-piecemon-eastblue.xdelta`.
+- El archivo `one-piecemon.xdelta`.
 
 ## Aplicar el parche
 
@@ -18,7 +18,7 @@ original, el archivo `.xdelta` y se pulsa el botón de aplicar.
 Por línea de órdenes:
 
 ```bash
-xdelta3 -d -s HeartGold.nds one-piecemon-eastblue.xdelta one-piecemon.nds
+xdelta3 -d -s HeartGold.nds one-piecemon.xdelta one-piecemon.nds
 ```
 
 ## Al jugar
@@ -32,6 +32,8 @@ xdelta3 -d -s HeartGold.nds one-piecemon-eastblue.xdelta one-piecemon.nds
 - Tras ganar la bandera de Villa Syrup, tu barco pasa a ser el Going Merry.
 - Para salir del East Blue, navega hacia el norte hasta el Monte Remolino y déjate llevar por
   la corriente: llegas al Cabo del Farero.
+- En el Cabo del Farero empieza la Grand Line: navega hacia el este hasta que el juego
+  pregunte «¿Poner rumbo a Whiskey Peak?». Para volver, navega hacia el oeste.
 - A los jefes se les desafía hablando con ellos.
 
 ## Jefes, banderas y niveles
@@ -50,9 +52,11 @@ pasar del nivel máximo de la isla (lo avisan el cartel del puerto y la llegada 
 | El Cucharón Dorado | Don Krieg, 30 | 30 | 34 |
 | Isla Conomi | Arlong, 34 | 34 | 37 |
 | Loguetown | Smoker, 37 | 37 | 45 |
+| Whiskey Peak | Mr. 5, 45 | 45 | 52 |
 
 - Un jefe vencido deja que su experiencia llegue hasta el nivel siguiente.
 - Los tripulantes que no pelean reciben la mitad de la experiencia.
 - Tras cada bandera hay un recuerdo en sepia: se pasa con A o B.
-- Luffy cambia de forma en el nivel 45 (y después en el 65, 75 y 85, a los que en East Blue
-  todavía no se llega). Su muñeco del mapa cambia con él.
+- A partir de la novena bandera, la ficha del capitán añade una segunda fila.
+- Luffy cambia de forma en el nivel 45 (y después en el 65, 75 y 85, a los que todavía no se
+  llega). Su muñeco del mapa cambia con él.

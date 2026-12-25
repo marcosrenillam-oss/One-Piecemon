@@ -575,6 +575,84 @@ def _cuarto_laboon(i, j):
     return lambda: laboon().crop((64 * i, 64 * j, 64 * i + 64, 64 * j + 64))
 
 
+# ---------------- Grand Line: Whiskey Peak ----------------
+def pico_cactus():
+    """Una montaña con forma de cactus, con su cruz en lo alto."""
+    im, d = _lienzo(64, 64)
+    borde, verde, claro, oscuro = (36, 78, 44), (76, 150, 72), (122, 192, 98), (52, 114, 58)
+    for caja, r in (((20, 14, 43, 66), 11), ((6, 28, 17, 48), 5), ((12, 40, 24, 49), 4),
+                    ((47, 22, 58, 42), 5), ((40, 34, 52, 43), 4)):
+        d.rounded_rectangle(caja, radius=r, fill=verde, outline=borde)
+    d.rectangle((13, 41, 22, 47), fill=verde)
+    d.rectangle((41, 35, 50, 41), fill=verde)
+    for x, y0, y1 in ((25, 20, 63), (38, 18, 63), (9, 32, 45), (50, 26, 39)):
+        d.line((x, y0, x, y1), fill=oscuro)
+        d.line((x - 2, y0 + 2, x - 2, y1), fill=claro)
+    d.line((31, 17, 31, 63), fill=claro, width=2)
+    r = random.Random(3)
+    for _ in range(40):
+        x, y = r.randrange(22, 42), r.randrange(18, 62)
+        d.point((x, y), fill=(214, 232, 164))
+    d.rectangle((30, 1, 33, 15), fill=(170, 150, 122), outline=(92, 76, 60))
+    d.rectangle((25, 4, 38, 7), fill=(170, 150, 122), outline=(92, 76, 60))
+    d.rectangle((31, 5, 32, 6), fill=(170, 150, 122))
+    return im
+
+
+def cactus():
+    im, d = _lienzo(32, 32)
+    borde, verde, claro = (36, 78, 44), (76, 150, 72), (128, 196, 100)
+    d.rounded_rectangle((12, 4, 20, 31), radius=4, fill=verde, outline=borde)
+    d.rounded_rectangle((3, 10, 9, 21), radius=3, fill=verde, outline=borde)
+    d.rectangle((6, 17, 13, 21), fill=verde, outline=borde)
+    d.rounded_rectangle((23, 7, 29, 18), radius=3, fill=verde, outline=borde)
+    d.rectangle((19, 14, 26, 18), fill=verde, outline=borde)
+    for x, y0, y1 in ((14, 7, 29), (5, 12, 18), (25, 9, 15)):
+        d.line((x, y0, x, y1), fill=claro)
+    d.ellipse((14, 1, 18, 5), fill=(236, 120, 150), outline=(150, 60, 92))
+    return im
+
+
+def cascada():
+    im, d = _lienzo(32, 32, (80, 150, 224))
+    r = random.Random(9)
+    for x in range(1, 32, 3):
+        y = r.randrange(8)
+        while y < 32:
+            largo = r.randrange(5, 11)
+            d.line((x, y, x, min(31, y + largo)), fill=(198, 230, 255) if x % 2 else (132, 190, 244), width=1)
+            y += largo + r.randrange(3, 7)
+    d.rectangle((0, 0, 31, 1), fill=(232, 248, 255))
+    for x in range(0, 32, 5):
+        d.ellipse((x - 2, 27, x + 4, 33), fill=(232, 248, 255))
+    return im
+
+
+def grua():
+    im, d = _lienzo(32, 64)
+    madera, clara, borde = (150, 100, 56), (192, 140, 84), (82, 52, 30)
+    d.rectangle((4, 6, 9, 63), fill=madera, outline=borde)
+    d.line((6, 8, 6, 62), fill=clara)
+    d.rectangle((4, 4, 30, 9), fill=madera, outline=borde)
+    d.line((6, 6, 28, 6), fill=clara)
+    d.line((9, 24, 22, 9), fill=borde, width=3)
+    d.line((27, 9, 27, 34), fill=(96, 96, 108))
+    d.rectangle((20, 34, 31, 46), fill=(172, 122, 66), outline=(92, 62, 34))
+    d.line((21, 35, 30, 45), fill=(212, 164, 96))
+    return im
+
+
+def verja():
+    """La verja de hierro del cementerio (transparente entre los barrotes)."""
+    im, d = _lienzo(16, 16)
+    for x in (2, 7, 12):
+        d.line((x, 2, x, 15), fill=(52, 54, 66), width=2)
+        d.point((x, 1), fill=(150, 154, 170))
+    d.rectangle((0, 5, 15, 6), fill=(72, 76, 90))
+    d.rectangle((0, 13, 15, 14), fill=(72, 76, 90))
+    return im
+
+
 DIBUJOS = {"op_casco": casco, "op_vela": vela, "op_palo": palo, "op_caja": caja, "op_barril": barril,
            "op_canon": canon, "op_reja": reja, "op_bandera": bandera,
            "op_muro": muro, "op_ventanal": ventanal, "op_tejado": tejado, "op_portal": portal,
@@ -588,7 +666,9 @@ DIBUJOS = {"op_casco": casco, "op_vela": vela, "op_palo": palo, "op_caja": caja,
            "op_rocaroja": rocaroja, "op_paredroja": paredroja, "op_cueva": cueva, "op_torbellino": torbellino,
            "op_corriente": corriente,
            "op_ballena00": _cuarto_laboon(0, 0), "op_ballena10": _cuarto_laboon(1, 0),
-           "op_ballena01": _cuarto_laboon(0, 1), "op_ballena11": _cuarto_laboon(1, 1)}
+           "op_ballena01": _cuarto_laboon(0, 1), "op_ballena11": _cuarto_laboon(1, 1),
+           "op_picocactus": pico_cactus, "op_cactus": cactus, "op_cascada": cascada, "op_grua": grua,
+           "op_verja": verja}
 
 
 # las piezas del barco de Alvida, recortadas de la lámina por barco_recortar.py ("a_" + nombre)
