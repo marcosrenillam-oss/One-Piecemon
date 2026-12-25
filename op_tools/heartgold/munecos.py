@@ -50,6 +50,119 @@ def hoja_hgss(por_dir, alto, correr=True):
     return np.vstack([L.indexar(c, pal) for c in cuadros]).astype(np.uint8), pal
 
 
+def _sin_halo(img):
+    """Antes de reducir: quita la sombra pintada bajo los pies y el cerco claro del fondo."""
+    a = np.array(img).astype(int)
+    rgb, m = a[..., :3], a[..., 3] > 0
+    lum = rgb.mean(axis=2)
+    sat = rgb.max(axis=2) - rgb.min(axis=2)
+    h = a.shape[0]
+    sombra = m & (sat < 40) & (lum > 95) & (lum < 225)
+    sombra[: int(h * 0.90)] = False
+    m &= ~sombra
+    claro = (lum > 190) & (sat < 75)
+    for _ in range(max(2, h // 40)):              # el fondo crema que quedó pegado al borde
+        fuera = ~m
+        vecino = np.zeros_like(m)
+        vecino[1:] |= fuera[:-1]; vecino[:-1] |= fuera[1:]
+        vecino[:, 1:] |= fuera[:, :-1]; vecino[:, :-1] |= fuera[:, 1:]
+        vecino[0] = vecino[-1] = vecino[:, 0] = vecino[:, -1] = True
+        m &= ~(vecino & claro)
+    a[..., 3] = m * 255
+    out = Image.fromarray(a.astype(np.uint8), "RGBA")
+    return out.crop(out.getbbox())
+
+
+def _reducir(idx, esc, oscuros, n):
+    """Reduce una imagen indexada eligiendo en cada casilla el color que más hay (sin mezclar
+    colores, así no salen bordes borrosos); la línea oscura tiene preferencia."""
+    h, w = idx.shape
+    nw, nh = max(1, round(w * esc)), max(1, round(h * esc))
+    xs, ys = np.linspace(0, w, nw + 1), np.linspace(0, h, nh + 1)
+    out = np.zeros((nh, nw), np.uint8)
+    for j in range(nh):
+        for i in range(nw):
+            b = idx[int(ys[j]):max(int(ys[j]) + 1, int(round(ys[j + 1]))),
+                    int(xs[i]):max(int(xs[i]) + 1, int(round(xs[i + 1])))]
+            c = np.bincount(b.ravel(), minlength=n + 1)
+            dentro = c[1:].sum()
+            if dentro * 2 < b.size:
+                continue
+            linea = c[1:] * oscuros
+            out[j, i] = 1 + int(linea.argmax() if linea.sum() >= 0.30 * dentro else c[1:].argmax())
+    return out
+
+
+def _ojos(img):
+    """Sitio de los ojos del dibujo: manchas oscuras pequeñas rodeadas de piel. Al reducir se
+    perderían, así que se vuelven a marcar en su sitio."""
+    a = np.array(img).astype(int)
+    rgb, m = a[..., :3], a[..., 3] > 0
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    piel = m & (r > 180) & (g > 120) & (b > 80) & (r > g + 15) & (g > b + 5)
+    oscuro = m & (rgb.mean(axis=2) < 95)
+    etiq, _ = L._componentes(oscuro)
+    total = max(1, int(m.sum()))
+    out = []
+    for i in range(1, int(etiq.max()) + 1):
+        ys, xs = np.nonzero(etiq == i)
+        if not (0.0008 * total <= len(ys) <= 0.02 * total) or ys.mean() > 0.66 * a.shape[0]:
+            continue
+        hh, ww = ys.max() - ys.min() + 1, xs.max() - xs.min() + 1
+        if ww > 2.2 * hh or hh > 0.16 * a.shape[0]:        # cejas, bocas y arrugas no
+            continue
+        y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+        k = max(2, ww // 2)
+        anillo = np.zeros(m.shape, bool)
+        anillo[max(0, y0 - k):y1 + k, max(0, x0 - k):x1 + k] = True
+        anillo[y0:y1, x0:x1] = False
+        if piel[anillo].mean() > 0.38:
+            out.append((float(xs.mean()), float(ys.mean())))
+    return out
+
+
+def hoja_nativa(por_dir, alto):
+    """Muñeco con el acabado de los de HGSS a partir de la lámina: 15 colores planos, sin halo,
+    contorno oscuro y la misma talla que los personajes del juego."""
+    figs = {d: [_sin_halo(f) for f in v] for d, v in por_dir.items()}
+    todas = [f for v in figs.values() for f in v]
+    pal = L.paleta_croma(todas, 15)
+    cols = np.array(pal).astype(float)
+    lum = cols.mean(axis=1)
+    oscuros = lum < 70
+    # para el contorno: cada color claro tiene su versión oscura dentro de la paleta
+    sombra = [1 + int(((cols - c * 0.42) ** 2).sum(axis=1).argmin()) for c in cols]
+    esc = alto / figs["abajo"][0].height
+    cuadros = []
+    for d in ("arriba", "abajo", "izquierda", "derecha"):
+        tres = []
+        for f in figs[d]:
+            idx = _reducir(L.indexar(f, pal), esc, oscuros, 15)
+            if d != "arriba":
+                tinta = 1 + int(lum.argmin())
+                for ox, oy in _ojos(f):
+                    x, y = int(ox * esc), int(oy * esc)
+                    for yy in (y, y + 1):
+                        if 0 < yy < idx.shape[0] - 1 and 0 < x < idx.shape[1] - 1 and idx[yy, x]:
+                            idx[yy, x] = tinta
+            m = idx > 0
+            fuera = np.pad(~m, 1, constant_values=True)
+            borde = m & (fuera[:-2, 1:-1] | fuera[2:, 1:-1] | fuera[1:-1, :-2] | fuera[1:-1, 2:])
+            for y, x in zip(*np.nonzero(borde)):
+                if lum[idx[y, x] - 1] > 95:
+                    idx[y, x] = sombra[idx[y, x] - 1]
+            lienzo = np.zeros((32, 32), np.uint8)
+            hh, ww = idx.shape
+            y0, x0 = 32 - PIES - hh, (32 - ww) // 2
+            sy, sx = max(0, -y0), max(0, -x0)
+            trozo = idx[sy:, sx:sx + 32]
+            lienzo[max(0, y0):max(0, y0) + trozo.shape[0], max(0, x0):max(0, x0) + trozo.shape[1]] = trozo
+            tres.append(lienzo)
+        q, p1, p2 = tres
+        cuadros += [q, p1, q, p2]
+    return np.vstack(cuadros), pal
+
+
 def luffy_base():
     lam = Image.open(os.path.join(REF, "luffy_mapa_4_formas.webp")).convert("RGB")
     filas = LM.filas_forma(lam, 110, 442, LM.FILAS4, 3)
@@ -115,14 +228,44 @@ for _n, _x in (("marinero", (148, 190, 232)), ("carpintero", (385, 429, 473)), (
                ("costurera", (864, 906, 949))):
     DS[_n] = ("shells_habitantes", _x, (672, 751, 834, 601), (46 if _n == "carpintero" else 43, 68))
 
-# a qué muñeco de HGSS sustituye cada uno (de momento, sobre gráficos que no usamos)
+# Orange Town (coordenadas sobre cada lámina escalada a 1400 de ancho)
+DS["buggy"] = ("orange_buggy", (138, 235, 332), (619, 734, 850, 510), (90, 106))
+DS["cabaji"] = ("orange_cabaji", (473, 575, 685), (443, 612, 782, 299), (96, 150))
+DS["mohji"] = ("orange_mohji", (407, 497, 590), (460, 626, 792, 295), (84, 140))
+DS["boodle"] = ("orange_boodle", (218, 327, 440), (538, 682, 826, 397), (108, 128))
+DS["chouchou"] = ("orange_chouchou", (617, 813, 1007), (343, 463, 580, 232), (130, 106))
+# habitantes (la lámina mide 1246: sus medidas pasadas a 1400)
+_h = 1400 / 1246
+for _n, _x, _y in (("poro", (117, 191, 264), 0), ("hocker", (427, 501, 575), 0), ("pescador_o", (737, 811, 885), 0),
+                   ("comerciante_o", (1048, 1122, 1195), 0), ("vendedora_o", (117, 191, 264), 1),
+                   ("vecina_o", (427, 501, 575), 1), ("nino_o", (737, 811, 885), 1), ("nina_o", (1048, 1122, 1195), 1)):
+    _filas = (432, 509, 586, 355) if _y == 0 else (992, 1069, 1147, 913)
+    DS[_n] = ("orange_habitantes", tuple(round(x * _h) for x in _x), tuple(round(y * _h) for y in _filas),
+              (round(66 * _h), round(72 * _h)))
+# la tripulación del circo
+for _n, _x, _y in (("malabarista", (286, 340, 394), 0), ("forzudo", (968, 1022, 1076), 0),
+                   ("vigia", (286, 340, 394), 1), ("artillero", (968, 1022, 1076), 1)):
+    _filas = (279, 335, 392, 222) if _y == 0 else (641, 702, 762, 579)
+    DS[_n] = ("orange_circo", _x, _filas, (52, 56))
+
+# Villa Syrup (coordenadas sobre cada lámina a 1400 de ancho; los vecinos sin nombre son del juego)
+DS["usopp"] = ("syrup_usopp", (145, 240, 340), (540, 660, 772, 440), (80, 92))
+DS["klahadore"] = ("syrup_kuro", (140, 240, 338), (560, 665, 772, 460), (78, 92))
+DS["jango"] = ("syrup_jango", (805, 945, 1085), (385, 510, 630, 260), (130, 118))
+DS["sham"] = ("syrup_sham", (572, 770, 978), (455, 628, 793, 292), (150, 150))
+DS["buchi"] = ("syrup_buchi", (399, 500, 600), (370, 482, 595, 262), (88, 100))
+DS["kaya"] = ("syrup_kaya", (180, 290, 398), (408, 490, 570, 325), (80, 78))
+DS["merry"] = ("syrup_kaya", (1101, 1212, 1322), (408, 490, 570, 325), (80, 76))
+
+# a qué muñeco de HGSS sustituye cada uno (de momento, sobre gráficos que no usamos).
+# Los vecinos sin nombre no sustituyen a nadie: son personajes originales del juego (ver gente.MUNECO)
 SUSTITUYE = {"shanks": "npc/kurt.png", "makino": "npc/twin.png",
              "lucky": "npc/collector.png", "benn": "npc/pokefan_m.png",
              "alcalde": "npc/expert_m.png", "gyoru": "npc/pokemon_breeder_m.png",
              "chicken": "npc/pokemon_breeder_f.png", "minatomo": "npc/black_belt.png",
-             "pescador": "npc/ace_trainer_m.png", "agricultor": "npc/guitarist.png",
-             "comerciante": "npc/beauty.png", "vecina": "npc/expert_f.png",
-             "nino": "npc/school_kid.png", "nina": "npc/lass.png",
+             
+             
+             
              "alvida": "npc/reporter.png", "koby": "npc/waiter.png", "heppoko": "npc/roughneck.png",
              "peppoko": "npc/biker.png", "poppoko": "npc/worker.png", "pirata_a": "npc/boarder.png",
              "pirata_b": "npc/firebreather.png", "pirata_c": "npc/clown.png", "pirata_d": "npc/pokemaniac.png",
@@ -130,15 +273,28 @@ SUSTITUYE = {"shanks": "npc/kurt.png", "makino": "npc/twin.png",
              "ripper": "npc/policeman.png", "rokkaku": "npc/captain.png", "ukkari": "npc/suit.png",
              "soldado_a": "npc/rocket_grunt_m.png", "soldado_b": "npc/wifi_plaza_attentant_m.png",
              "soldado_c": "npc/jogger.png", "soldado_d": "npc/cameraman.png", "rika": "npc/school_kid_f.png",
-             "ririka": "npc/waitress.png", "soro": "npc/juggler.png", "marinero": "npc/sage.png",
-             "carpintero": "npc/rancher.png", "vendedora": "npc/cowgirl.png", "costurera": "npc/artist.png"}
+             "ririka": "npc/waitress.png", "soro": "npc/juggler.png", 
+             
+             "buggy": "npc/lance.png", "cabaji": "npc/falkner.png", "mohji": "npc/bruno.png",
+             "boodle": "npc/pryce.png", "chouchou": "npc/bugsy.png", "poro": "npc/elder.png",
+             "hocker": "npc/ruin_maniac.png", 
+             
+             "malabarista": "npc/will.png", "forzudo": "npc/koga.png",
+             "vigia": "npc/morty.png", "artillero": "npc/gym_guide.png"}
 ALTO = {"luffy": 28, "shanks": 30, "benn": 30, "lucky": 28, "makino": 27, "alcalde": 26, "gyoru": 29,
         "chicken": 28, "minatomo": 29, "pescador": 28, "agricultor": 28, "comerciante": 27, "vecina": 27,
         "nino": 24, "nina": 24, "alvida": 30, "koby": 26, "heppoko": 28, "peppoko": 29, "poppoko": 29,
         "pirata_a": 28, "pirata_b": 30, "pirata_c": 28, "pirata_d": 28,
         "zoro": 30, "helmeppo": 29, "morgan": 31, "ripper": 30, "rokkaku": 30, "ukkari": 31, "soldado_a": 28,
         "soldado_b": 29, "soldado_c": 28, "soldado_d": 28, "rika": 24, "ririka": 28, "soro": 24,
-        "marinero": 28, "carpintero": 29, "vendedora": 27, "costurera": 27}
+        "marinero": 28, "carpintero": 29, "vendedora": 27, "costurera": 27,
+        "buggy": 31, "cabaji": 30, "mohji": 30, "boodle": 27, "chouchou": 22, "poro": 26, "hocker": 27,
+        "pescador_o": 28, "comerciante_o": 28, "vendedora_o": 27, "vecina_o": 27, "nino_o": 24, "nina_o": 24,
+        "malabarista": 28, "forzudo": 31, "vigia": 29, "artillero": 29}
+
+
+# los personajes de HGSS miden unos 25 px
+ALTO = {n: (v if n == "luffy" else max(21, round(v * 0.9))) for n, v in ALTO.items()}
 
 
 def limpiar(img):
@@ -194,7 +350,7 @@ def main(destino):
     for nombre, archivo in SUSTITUYE.items():
         os.makedirs(os.path.dirname(os.path.join(base, archivo)), exist_ok=True)
         figuras = npc_ds(nombre) if nombre in DS else npc(nombre)
-        idx, pal = hoja_hgss(figuras, ALTO[nombre], correr=False)
+        idx, pal = hoja_nativa(figuras, ALTO[nombre])
         guardar16(idx, pal, os.path.join(base, archivo))
         print(archivo, "(%s)" % nombre)
 

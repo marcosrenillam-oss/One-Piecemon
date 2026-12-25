@@ -18,11 +18,12 @@ ARRIBA, ABAJO, IZQUIERDA, DERECHA = 0, 1, 2, 3
 QUIETO, MIRA = 0, 2
 
 # nombre -> muñeco del juego que ocupa (ver munecos.SUSTITUYE)
+# los vecinos sin nombre usan personajes originales de HeartGold; el resto, tus láminas
 MUNECO = {
     "shanks": "SPRITE_GANTETSU", "makino": "SPRITE_GSBABYGIRL1", "lucky": "SPRITE_GSBIGMAN",
     "benn": "SPRITE_GSMIDDLEMAN1", "alcalde": "SPRITE_GSOLDMAN1", "gyoru": "SPRITE_GSMAN1",
-    "chicken": "SPRITE_GSWOMAN1", "minatomo": "SPRITE_GSFIGHTER", "pescador": "SPRITE_GSMAN3",
-    "agricultor": "SPRITE_GSMAN2", "comerciante": "SPRITE_GSWOMAN2", "vecina": "SPRITE_GSOLDWOMAN1",
+    "chicken": "SPRITE_GSWOMAN1", "minatomo": "SPRITE_GSFIGHTER", "pescador": "SPRITE_FISHING",
+    "agricultor": "SPRITE_FARMER", "comerciante": "SPRITE_GSGENTLEMAN", "vecina": "SPRITE_GSOLDWOMAN1",
     "nino": "SPRITE_GSBOY1", "nina": "SPRITE_GSGIRL1",
     "alvida": "SPRITE_REPORTER", "koby": "SPRITE_WAITER", "heppoko": "SPRITE_BADMAN",
     "peppoko": "SPRITE_GANG", "poppoko": "SPRITE_WORKMAN", "pirata_a": "SPRITE_BOARDER",
@@ -31,8 +32,14 @@ MUNECO = {
     "ripper": "SPRITE_POLICEMAN", "rokkaku": "SPRITE_CAPTAIN", "ukkari": "SPRITE_SUIT",
     "soldado_a": "SPRITE_ROCKETM", "soldado_b": "SPRITE_WIFISM", "soldado_c": "SPRITE_SPORTSMAN",
     "soldado_d": "SPRITE_CAMERAMAN", "rika": "SPRITE_GSGIRL3", "ririka": "SPRITE_WAITRESS",
-    "soro": "SPRITE_JUGGRER", "marinero": "SPRITE_BOZU", "carpintero": "SPRITE_FARMER",
-    "vendedora": "SPRITE_COWGIRL", "costurera": "SPRITE_ARTIST",
+    "soro": "SPRITE_JUGGRER", "marinero": "SPRITE_SEAMAN", "carpintero": "SPRITE_MOUNT",
+    "vendedora": "SPRITE_GSWOMAN2", "costurera": "SPRITE_GSWOMAN3",
+    "buggy": "SPRITE_WATARU", "cabaji": "SPRITE_GSLEADER1", "mohji": "SPRITE_GSBIGFOUR3",
+    "boodle": "SPRITE_GSLEADER7", "chouchou": "SPRITE_GSLEADER2", "poro": "SPRITE_CHOUROU",
+    "hocker": "SPRITE_EXPLORE", "pescador_o": "SPRITE_SEAMAN", "comerciante_o": "SPRITE_GSMAN3",
+    "vendedora_o": "SPRITE_COWGIRL", "vecina_o": "SPRITE_GSMAMA", "nino_o": "SPRITE_GSBOY3",
+    "nina_o": "SPRITE_GSGIRL2", "malabarista": "SPRITE_GSBIGFOUR1", "forzudo": "SPRITE_GSBIGFOUR2",
+    "vigia": "SPRITE_GSLEADER4", "artillero": "SPRITE_SUNGLASSES",
 }
 
 puertas = {i["clave"]: i["puertas"] for i in ISLAS}
@@ -109,7 +116,45 @@ MAPAS = {
         ],
         puertas=[((13, 29), "MAP_OLIVINE_CAFE", 0)],
         viajes=[((32, 59), ["Tu balsa está amarrada aquí.", "¿Volver al barco de Alvida?"], "MAP_CHERRYGROVE", 28, 17,
-                 DIR_OESTE)],
+                 DIR_OESTE),
+                ((17, 56), ["Al este se ven tejados naranjas.", "¿Poner rumbo a Orange Town?"], "MAP_AZALEA", 32, 57,
+                 DIR_NORTE)],
+    ),
+    # Orange Town (ocupa el mapa de Pueblo Azalea)
+    "orange": dict(
+        eventos="071_T23", guion="scr_seq_0866_T23", textos="msg_0564_T23", constantes="event_T23",
+        gente=[
+            ("boodle", 14, 17, ABAJO, MIRA, ["Boodle: Este pueblo lo levantamos", "piedra a piedra. Cuídalo."]),
+            ("chouchou", 17, 39, DERECHA, QUIETO, ["Chouchou: ¡Guau! ¡Guau, guau!"]),
+            ("hocker", 11, 41, ABAJO, MIRA, ["Hocker: Tengo el mejor pienso", "de toda la isla."]),
+            ("pescador_o", 33, 53, IZQUIERDA, QUIETO, ["Hoy han picado tres sardinas.", "Y una bota."]),
+            ("comerciante_o", 50, 36, ABAJO, MIRA, ["Barato, barato.", "Bueno, casi siempre."]),
+            ("vendedora_o", 55, 36, ABAJO, QUIETO, ["¡Fruta fresca!", "Las naranjas son de aquí mismo."]),
+            ("vecina_o", 26, 33, DERECHA, MIRA, ["Con tanto circo en la plaza", "ya no se puede ni tender."]),
+            ("nino_o", 23, 37, DERECHA, MIRA, ["De mayor quiero un barco.", "Uno grande, con dos palos."]),
+            ("nina_o", 39, 34, IZQUIERDA, MIRA, ["Desde el muelle cuento las velas.", "Hoy van cinco."]),
+            ("buggy", 41, 24, ABAJO, QUIETO, ["Buggy: ¿Y tú qué miras?", "¡Aquí el espectáculo se paga!"]),
+            ("cabaji", 45, 25, ABAJO, MIRA, ["Cabaji: El equilibrio lo es todo.", "También con la espada."]),
+            ("mohji", 37, 25, DERECHA, MIRA, ["Mohji: Las fieras me obedecen.", "Casi siempre."]),
+            ("malabarista", 39, 19, ABAJO, MIRA, ["Con tres bolas es fácil.", "Con siete, ya se verá."]),
+            ("forzudo", 47, 24, IZQUIERDA, QUIETO, ["Levanto un cañón con un brazo.", "Con los dos, dos cañones."]),
+            ("vigia", 36, 22, DERECHA, MIRA, ["Con este catalejo se ve todo.", "Menos lo que tengo detrás."]),
+            ("artillero", 42, 20, IZQUIERDA, QUIETO, ["El cañón está cargado.", "Mejor no estornudes."]),
+        ],
+        carteles=[
+            (28, 25, ["ORANGE TOWN", "Puerto mercante del East Blue."]),
+        ],
+        puertas=[((16, 25), "MAP_VIOLET_POKEMON_SCHOOL", 0)],
+        viajes=[((32, 58), ["Tu balsa está amarrada aquí.", "¿Volver a Shells Town?"], "MAP_VIOLET", 17, 55, DIR_NORTE)],
+    ),
+    # la librería de Poro (sobre la escuela de Ciudad Malva)
+    "libreria": dict(
+        eventos="154_T22R0301", guion="scr_seq_0862_T22R0301", textos="msg_0560_T22R0301", constantes="event_T22R0301",
+        gente=[
+            ("poro", 4, 4, ABAJO, MIRA, ["Poro: Bienvenido a mi librería.", "Lee, pero no dobles las páginas."]),
+        ],
+        carteles=[],
+        puertas=[((6, 11), "MAP_AZALEA", 0)],
     ),
     # la taberna de Ririka (sobre el café de Ciudad Olivo)
     "taberna": dict(
@@ -255,11 +300,13 @@ def main(destino):
     nombre_de_mapa(destino, "Cherrygrove City", "Barco de Alvida")
     nombre_de_mapa(destino, "Violet City", "Shells Town")
     nombre_de_mapa(destino, "Olivine City", "Shells Town")
+    nombre_de_mapa(destino, "Azalea Town", "Orange Town")
     si_no(destino)
     # sin guiones automáticos al entrar (eran los del juego original)
     for hdr, c in (("scr_seq_0615_T20_hdr", "event_T20"), ("scr_seq_0647_T23R0501_hdr", "event_T23R0501"),
                    ("scr_seq_0623_T21_hdr", "event_T21"), ("scr_seq_0630_T22_hdr", "event_T22"),
-                   ("scr_seq_0692_T26R0701_hdr", "event_T26R0701")):
+                   ("scr_seq_0692_T26R0701_hdr", "event_T26R0701"), ("scr_seq_0639_T23_hdr", "event_T23"),
+                   ("scr_seq_0635_T22R0301_hdr", "event_T22R0301")):
         with open(os.path.join(destino, "files", "fielddata", "script", "scr_seq", hdr + ".s"), "w") as f:
             f.write('#include "constants/scrcmd.h"\n#include "fielddata/script/scr_seq/%s.h"\n'
                     '#include "constants/init_script_types.h"\n#include "macros/script.inc"\n\n'

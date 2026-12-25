@@ -273,12 +273,26 @@ def balas():
     return im
 
 
+def roca():
+    im, d = _lienzo(32, 32, (168, 116, 74))
+    r = random.Random(11)
+    for x in range(0, 32, 6):
+        d.line((x, 0, x + r.choice((-1, 0, 1)), 31), fill=(112, 74, 48))
+        d.line((x + 1, 0, x + 1 + r.choice((-1, 0, 1)), 31), fill=(204, 154, 104))
+    for _ in range(18):
+        x, y = r.randrange(32), r.randrange(32)
+        d.line((x, y, x + r.randrange(2, 5), y), fill=(96, 62, 42))
+    d.rectangle((0, 0, 31, 1), fill=(120, 184, 96))
+    d.line((0, 2, 31, 2), fill=(86, 134, 70))
+    return im
+
+
 DIBUJOS = {"op_casco": casco, "op_vela": vela, "op_palo": palo, "op_caja": caja, "op_barril": barril,
            "op_canon": canon, "op_reja": reja, "op_bandera": bandera,
            "op_muro": muro, "op_ventanal": ventanal, "op_tejado": tejado, "op_portal": portal,
            "op_escudo": escudo, "op_estandarte": estandarte, "op_farol": farol, "op_banco": banco,
            "op_poste": poste, "op_escalera": escalera, "op_carpa": carpa, "op_pico": pico_carpa,
-           "op_tienda": tienda, "op_toldo": toldo, "op_balas": balas}
+           "op_tienda": tienda, "op_toldo": toldo, "op_balas": balas, "op_roca": roca}
 
 
 def _bgr555(c):
