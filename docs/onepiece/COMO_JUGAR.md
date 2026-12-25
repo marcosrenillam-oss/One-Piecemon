@@ -1,4 +1,4 @@
-# Cómo jugar One-Piecemon (versión HeartGold: East Blue y Grand Line hasta la Isla de Drum)
+# Cómo jugar One-Piecemon (versión HeartGold: East Blue y Grand Line hasta Alabasta)
 
 El juego se reparte como **parche**: un archivo que solo contiene los cambios. La ROM no
 se publica nunca.
@@ -38,6 +38,8 @@ xdelta3 -d -s HeartGold.nds one-piecemon.xdelta one-piecemon.nds
   Garden. Se desembarca en la cala del sur.
 - Desde Little Garden, con la bandera de Mr. 3, navega hacia el este para ir a la Isla de
   Drum. Se desembarca en el muelle del sur.
+- Desde la Isla de Drum, con la bandera de Wapol, navega hacia el este para ir a Alabasta. Se
+  desembarca en el puerto de Nanohana, al sur.
 - A los jefes se les desafía hablando con ellos.
 
 ## Jefes, banderas y niveles
@@ -59,6 +61,7 @@ pasar del nivel máximo de la isla (lo avisan el cartel del puerto y la llegada 
 | Whiskey Peak | Mr. 5, 45 | 45 | 52 |
 | Little Garden | Mr. 3, 52 (dos fases) | 52 | 60 |
 | Isla de Drum | Wapol, 60 (tres formas) | 60 | 70 |
+| Alabasta | Crocodile, 70 (dos fases) | 70 | 80 |
 
 - Un jefe vencido deja que su experiencia llegue hasta el nivel siguiente.
 - Los tripulantes que no pelean reciben la mitad de la experiencia.
@@ -86,3 +89,18 @@ pasar del nivel máximo de la isla (lo avisan el cartel del puerto y la llegada 
 - Subiendo al castillo esperan Chess y Kuromarimo, que acaban fusionándose.
 - El jefe es Wapol, en lo alto. Pelea en tres formas seguidas. Al vencerlo, **Chopper se une
   a la banda** en el nivel 58.
+
+## Alabasta
+
+- El recorrido va de abajo arriba: Nanohana (el puerto), el desierto, las ruinas de Erumalu,
+  el puente sobre el río Sandora y Alubarna, la capital, con el palacio.
+- Junto al puerto está Vivi, que cura a la banda.
+- Se entra en la taberna de Nanohana (Ace), en el café del desierto (Bon Clay), en el casino
+  Rain Dinners y en el salón del trono.
+- Smoker, Ace, Bon Clay, los agentes de Baroque Works, Pell, Chaka y la fauna del desierto se
+  ven en el mapa: háblales para combatir. En las manchas de matojos secos hay además combates
+  al azar.
+- El jefe es Crocodile, en el casino. Pelea en dos fases. Al vencerlo, **Robin se une a la
+  banda**.
+- La banda lleva como máximo seis: si ya van seis, el nuevo espera en el barco. En el puerto,
+  Usopp hace los relevos: se elige quién se queda a bordo (el capitán no puede).
