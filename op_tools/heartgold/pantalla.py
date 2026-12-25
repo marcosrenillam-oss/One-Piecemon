@@ -16,6 +16,7 @@ from PIL import Image, ImageDraw
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 import ficha
+import resumen
 import nsbmd
 
 ANCHO, ALTO = 256, 192
@@ -502,6 +503,70 @@ def mochila(phg):
         guarda(n, "NSCR", capa)
 
 
+# etiquetas de tipo de las técnicas (files/a/0/0/8): miembro -> texto; los mismos nombres de la
+# versión anterior (ESPADA = acero, MAR = agua, HAKI = psíquico, SOMBRA = siniestro...)
+TIPOS = {234: "NORMAL", 225: "LUCHA", 227: "CIELO", 235: "VENENO", 229: "TIERRA", 237: "ROCA", 231: "BICHO",
+         228: "ALMA", 238: "ESPADA", 236: "???", 226: "FUEGO", 241: "MAR", 233: "PLANTA", 222: "RAYO", 223: "HAKI",
+         230: "HIELO", 221: "DRAGON", 224: "SOMBRA", 240: "GENIAL", 219: "BELLO", 220: "MONO", 232: "LISTO",
+         239: "DURO"}
+LETRAS_TIPO = {
+    "A": ".##. #..# #..# #### #..# #..# #..#", "B": "###. #..# #..# ###. #..# #..# ###.",
+    "C": ".##. #..# #... #... #... #..# .##.", "D": "###. #..# #..# #..# #..# #..# ###.",
+    "E": "#### #... #... ###. #... #... ####", "F": "#### #... #... ###. #... #... #...",
+    "G": ".##. #..# #... #.## #..# #..# .##.", "H": "#..# #..# #..# #### #..# #..# #..#",
+    "I": "### .#. .#. .#. .#. .#. ###", "K": "#..# #..# #.#. ##.. #.#. #..# #..#",
+    "L": "#... #... #... #... #... #... ####", "M": "#..# #### #..# #..# #..# #..# #..#",
+    "N": "#..# ##.# ##.# #.## #.## #..# #..#", "O": ".##. #..# #..# #..# #..# #..# .##.",
+    "P": "###. #..# #..# ###. #... #... #...", "R": "###. #..# #..# ###. #..# #..# #..#",
+    "S": ".##. #..# #... .##. ...# #..# .##.", "T": "### .#. .#. .#. .#. .#. .#.",
+    "U": "#..# #..# #..# #..# #..# #..# .##.", "Y": "#.# #.# #.# .#. .#. .#. .#.",
+    "V": "#..# #..# #..# #..# #..# .##. .##.", "?": "##. ..# ..# .#. .#. ... .#.",
+}
+
+
+def tipos(phg):
+    """Borra el nombre en inglés de cada etiqueta de tipo (tinta 15, sombra 14) y escribe el nuestro."""
+    ruta = os.path.join(phg, "files", "a", "0", "0", "8")
+    with open(ruta, "rb") as f:
+        miembros, fnt = nsbmd.narc_leer(f.read())
+    miembros = list(miembros)
+    for n, texto in TIPOS.items():
+        d = abre(bytes(miembros[n]))
+        ini = d.index(b"RAHC") + 32
+        assert len(d) - ini >= 256, n
+        px = [[0] * 32 for _ in range(16)]                 # 8 teselas de 4 bits, en cuatro columnas
+        for t in range(8):
+            for y in range(8):
+                for x in range(8):
+                    v = d[ini + t * 32 + y * 4 + x // 2]
+                    px[t // 4 * 8 + y][t % 4 * 8 + x] = v >> 4 if x & 1 else v & 15
+        fondo = px[3][0]
+        for y in range(1, 15):
+            for x in range(32):
+                if px[y][x] in (14, 15):
+                    px[y][x] = fondo
+        letras = [LETRAS_TIPO[c].split() for c in texto]
+        x = (32 - sum(len(l[0]) + 1 for l in letras) + 1) // 2
+        puntos = set()
+        for l in letras:
+            puntos |= {(x + i, 4 + j) for j, fila in enumerate(l) for i, c in enumerate(fila) if c == "#"}
+            x += len(l[0]) + 1
+        for i, j in puntos:
+            for a, b in ((i + 1, j), (i, j + 1), (i + 1, j + 1)):
+                if (a, b) not in puntos and a < 32:
+                    px[b][a] = 14
+        for i, j in puntos:
+            px[j][i] = 15
+        for t in range(8):
+            for y in range(8):
+                for x in range(0, 8, 2):
+                    fila, col = px[t // 4 * 8 + y], t % 4 * 8 + x
+                    d[ini + t * 32 + y * 4 + x // 2] = fila[col] | fila[col + 1] << 4
+        miembros[n] = lz10(bytes(d)) if miembros[n][0] == 0x10 else bytes(d)
+    with open(ruta, "wb") as f:
+        f.write(nsbmd.narc_escribir(miembros, fnt))
+
+
 def construir(phg):
     n = poner(phg, "files/a/0/1/4", 7, 8, 9, campo())
     timon_de_combate(phg)
@@ -510,6 +575,8 @@ def construir(phg):
     boton_si(phg)
     mochila(phg)
     ficha.construir(phg)
+    tipos(phg)
+    resumen.construir(phg)
     print("pantalla de abajo: timón en el mapa (%d casillas) y en el combate" % n)
 
 
