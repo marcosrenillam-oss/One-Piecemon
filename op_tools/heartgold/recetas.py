@@ -566,3 +566,52 @@ LUFFY = {
     "g5": (_luffy(camisa="#e8e4f8", pantalon="#b8b0e0", pelo="#f8f8ff", luz="#c8c8e8", salvaje=True),
            dict(vapor=("#f8f0ff", "#b090e0"), mas_vapor=True)),
 }
+
+# ---- Isla de Drum: la gente, con la ropa de abrigo de sus láminas ----
+def gorro_piel(c="#f4f4fc", sombra="#b0b8d0", borde="#484858", alto=2):
+    """Gorro de pelo blanco."""
+    return gorro_alto(c, sombra, borde, alto)
+
+
+def afro(c="#262228", luz="#484050"):
+    out = []
+    for dirs in "du":
+        for x in range(8, 24):
+            for y in range(-5, 1):
+                if (x in (8, 23) and y in (-5, 0)) or (x in (9, 22) and y == -5):
+                    continue
+                out.append((dirs, x, y, luz if (x + y) % 5 == 0 else c, "o"))
+    out += [("l", x, y, luz if (x + y) % 5 == 0 else c, "o") for x in range(9, 23) for y in range(-5, 0)]
+    return out
+
+
+RECETAS.update({
+    "kureha": R("beauty", "lady", pc={"pelo": "#e8d888"}, pb={"blanco": "#8868a8", "adorno": "#503878"},
+                senas=gafas_sol("#305078", "#90c0e8"), cae=["pelo"]),
+    "hiriluk": R("kurt", "gentleman", pc={"pelo": "#e8e8f0"}, pb={"traje": "#303058"},
+                 senas=gorro_alto("#282850", "#181830", "#101018", 5) + barba_corta("#d8d8e8")),
+    "maria": R("maid", "lady", pc={"pelo": "#885030", "cofia": "#a86840"},
+               pb={"blanco": "#c85868", "adorno": "#f0e8e0"}),
+    "isshi": R("professor_oak", pc={"pelo": "#303038", "ropa": "#e0e4f0"}, pb={"ropa": "#e0e4f0"},
+               senas=gafas() + gorro_piel()),
+    "dalton": R("black_belt", "captain", pc={"pelo": "#285838"},
+                pb={"abrigo": "#2c5838", "traje": "#303858", "oro": "#905830"}, senas=cuernos("#f0e8d0", "#a89878")),
+    "wapol": R("roughneck", "bruno", pc={"ropa": "#903858", "piel": "#c8c0cc"}, pb={"ropa": "#903858"},
+               senas=gorro_piel() + corona() + bigote("#402858")),
+    "chess": R("clown", "captain", pc={"gorro": "#e8e8f0", "ropa": "#383068", "rojo": "#383068"},
+               pb={"abrigo": "#383068", "traje": "#e8e8f0", "oro": "#e8e8f0"}),
+    "kuromarimo": R("brock", "expert_m", pc={"pelo": "#262228"}, pb={"ropa": "#687048", "barba": "#e8dcc0"},
+                    senas=afro()),
+    "soldado_dr": R("policeman", pc={"uniforme": "#2868c0"}, pb={"uniforme": "#2868c0"}, senas=gorro_piel()),
+    "aldeano_dr": R("fisherman", "dp_collector", pc={"gorra": "#486898", "pelo": "#503828"},
+                    pb={"ropa": "#486898"}, senas=barba_corta()),
+    "aldeano_dr2": R("jogger", "youngster", pc={"gorro": "#f0e8d8", "cinta": "#a85040", "visera": "#f0e8d8"},
+                     pb={"camisa": "#805838", "pantalon": "#484048"}),
+    "aldeana_dr": R("maid", pc={"pelo": "#704830", "cofia": "#f0f0f8", "ropa": "#9878b8"},
+                    pb={"cofia": "#f0f0f8", "ropa": "#9878b8"}),
+    "aldeana_dr2": R("cashier_f", pc={"pelo": "#784828", "ropa": "#388058", "falda": "#e8e0d0"},
+                     pb={"ropa": "#388058", "falda": "#e8e0d0"}, senas=cuello_piel()),
+    "nino_dr": R("dp_youngster", pc={"gorra": "#5890d0", "ropa": "#6888b8"}, pb={"gorra": "#5890d0", "ropa": "#6888b8"}),
+    "nina_dr": R("dp_twin", pc={"pelo": "#885030", "ropa": "#e88098", "lazo": "#f8f8ff"},
+                 pb={"pelo": "#885030", "ropa": "#e88098", "lazo": "#f8f8ff"}),
+})

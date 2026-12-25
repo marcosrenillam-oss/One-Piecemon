@@ -329,6 +329,35 @@ def selva_volcanes(d):
             d.line((x, 111, x + dx // 2, 111 + dy, x + dx, 111 + dy + 8), fill=(104, 180, 80), width=1)
 
 
+def nevada(d):
+    """Isla de Drum: montañas como tambores bajo la nieve, pinos y el suelo blanco."""
+    degradado(d, 0, 66, (120, 148, 196), (206, 220, 242), 8)
+    for x, ancho, alto in ((40, 24, 52), (196, 30, 58), (128, 40, 34)):
+        d.rounded_rectangle((x - ancho, 66 - alto, x + ancho, 80), 14, fill=(150, 164, 200), outline=(104, 118, 160))
+        d.rectangle((x - ancho + 6, 66 - alto + 10, x - ancho + 14, 70), fill=(128, 142, 182))
+        d.chord((x - ancho, 66 - alto - 8, x + ancho, 66 - alto + 18), 180, 360, fill=(246, 250, 255))
+        for dx in range(-ancho + 2, ancho - 6, 12):
+            d.ellipse((x + dx, 66 - alto + 1, x + dx + 11, 66 - alto + 9), fill=(246, 250, 255))
+    r = random.Random(17)
+    for x in range(-4, AN + 8, 17):
+        base = 74 + r.randrange(-3, 5)
+        alto = 20 + r.randrange(0, 10)
+        for k in range(3):
+            y = base - k * alto // 4
+            w = 10 - 2 * k
+            d.polygon([(x - w, y), (x, y - alto // 2), (x + w, y)], fill=(52, 100, 100), outline=(32, 66, 76))
+            d.polygon([(x - w // 2, y - alto // 4), (x, y - alto // 2), (x + w // 2, y - alto // 4)],
+                      fill=(236, 244, 252))
+    degradado(d, 74, AL, (208, 220, 240), (244, 248, 255), 6)
+    for _ in range(260):
+        x, y = r.randrange(AN), r.randrange(80, AL)
+        d.line((x, y, x + 2 + (y - 74) // 30, y), fill=(188, 204, 232))
+    for _ in range(90):                                    # la nieve que cae
+        x, y = r.randrange(AN), r.randrange(0, 78)
+        d.point((x, y), fill=(255, 255, 255))
+        d.point((x + 1, y), fill=(232, 240, 252))
+
+
 # zona -> (pintor, fondo del juego que ocupa, mapas que lo usan)
 ZONAS = {
     "prado": (prado, 0, ["NEW_BARK"]),
@@ -341,8 +370,9 @@ ZONAS = {
                          "PALLET_TOWN_REDS_HOUSE_2F", "PALLET_TOWN_BLUES_HOUSE_2F", "VIRIDIAN_NORTHEAST_HOUSE",
                          "VIRIDIAN_TRAINER_HOUSE_1F"]),
     "puerto": (puerto, 4, ["GOLDENROD"]),
-    "cactus": (cactus_peak, 5, ["PALLET"]),
+    "cactus": (cactus_peak, 10, ["PALLET"]),
     "selva": (selva_volcanes, 9, ["VIRIDIAN"]),
+    "nevada": (nevada, 5, ["PEWTER", "SS_AQUA_1F_SOUTHEAST_ROOMS", "PEWTER_NORTHEAST_HOUSE", "PEWTER_SOUTHWEST_HOUSE"]),
 }
 HORAS = [(1.0, 1.0, 1.0), (1.0, 0.84, 0.72), (0.55, 0.62, 0.86)]     # día, tarde, noche
 
@@ -420,6 +450,13 @@ def instalar(phg):
             c = c[:j] + ".battleBg = " + nombres[hueco] + c[k:]
     with open(ruta, "w") as f:
         f.write(c)
+    ruta = os.path.join(phg, "src", "battle", "battle_setup.c")     # en la nieve, hasta las matas son nieve
+    with open(ruta) as f:
+        c = f.read()
+    a = "    if (MetatileBehavior_IsTallGrass(behavior) || MetatileBehavior_IsVeryTallGrass(behavior)) {\n"
+    assert c.count(a) == 1
+    with open(ruta, "w") as f:
+        f.write(c.replace(a, "    if (battleBg == BATTLE_BG_SNOW) {\n        return TERRAIN_SNOW;\n    }\n" + a))
     print("fondos de combate: %d zonas" % len(ZONAS))
 
 

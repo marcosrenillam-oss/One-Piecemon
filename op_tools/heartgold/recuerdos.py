@@ -198,6 +198,26 @@ def vela(d):
     d.ellipse((128, 104, 132, 110), fill=(255, 244, 190))
 
 
+def huellas(d):
+    """Una ladera nevada de noche, con pinos y un rastro de huellas."""
+    d.rectangle((0, 0, 255, 100), fill=(70, 84, 120))
+    d.ellipse((188, 14, 214, 40), fill=(238, 240, 250))
+    d.polygon((0, 100, 70, 46, 150, 100), fill=(150, 164, 200))
+    d.polygon((90, 100, 176, 30, 255, 100), fill=(126, 140, 180))
+    d.rectangle((0, 96, 255, 191), fill=(226, 234, 248))
+    for x, y in ((18, 108), (44, 98), (226, 112), (248, 96)):
+        for k in range(3):
+            w = 20 - 5 * k
+            d.polygon((x - w, y - 16 * k, x, y - 16 * k - 30, x + w, y - 16 * k), fill=(56, 92, 100))
+    for i in range(9):
+        x, y = 30 + i * 17, 176 - i * 3 + (i % 2) * 8
+        d.ellipse((x, y, x + 8, y + 4), fill=(164, 178, 212))
+    r = random.Random(31)
+    for _ in range(150):
+        x, y = r.randrange(256), r.randrange(192)
+        d.rectangle((x, y, x + 1, y + 1), fill=(252, 254, 255))
+
+
 # ---------------------------------------------------------------- un recuerdo por bandera
 LUFFY, MAKINO = "player/player_m.png", "npc/twin.png"
 # decorado, [(muñeco, x, pies, aumento, fotograma)], título, [página, página]
@@ -246,6 +266,10 @@ RECUERDOS = [
          "", "Luffy: ¿Cabe un barco?"],
         ["Makino: Cabe lo que quieras,", "pero sopla sin escupir.", "", "Luffy: Entonces, un barco",
          "lleno de gente y de carne."]]),
+    (huellas, [("npc/camper.png", 150, 172, 3, 4)], "Catorce caídas", [
+        ["Chopper: La primera vez que", "anduve a dos patas me caí", "catorce veces en la nieve."],
+        ["Chopper: A la quince llegué", "hasta el pino.", "", "No había nadie mirando...",
+         "Ahora sí. ¡Y no miréis tanto!"]]),
 ]
 
 

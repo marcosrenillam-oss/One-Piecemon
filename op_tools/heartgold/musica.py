@@ -270,6 +270,12 @@ CANCIONES = {
         "F5:2 A5:1 F5:1 C5:2 A4:2 | G5:2 B5:1 G5:1 D5:2 B4:2 | C5:1 D5:1 E5:1 G5:1 A5:4 | G#5:2 E5:2 B4:4",
         (MARIMBA, CUERDAS, BAJO_PUA), "contratiempo", "acecho",
         {"bombo": "X..xX..x", "aro": "..x...x.", "pandereta": "x.xxx.xx"}, ["D_KOUEN"], ligado=0.85),
+    # Isla de Drum: nieve que cae despacio, campanillas y una flauta que se toma su tiempo
+    "nieve": cancion(
+        88, 6, "Am F C G Am Dm E Am F G Em Am Dm G C E",
+        "E5:4 A5:2 | C6:4 A5:2 | G5:4 E5:2 | D5:6 | E5:2 A5:2 C6:2 | F6:4 D6:2 | B5:2 G#5:2 E5:2 | A5:6 |"
+        "A5:4 C6:2 | B5:4 D6:2 | G5:2 B5:2 E6:2 | C6:4 A5:2 | F5:2 A5:2 D6:2 | B5:4 G5:2 | E6:4 C6:2 | B5:6",
+        (FLAUTA, CAMPANA, BAJO_PUA), "colchon", "vals", {"charles": "..x.x."}, ["C_NIBI"], ligado=0.97),
     "conomi": cancion(
         108, 8, "A D E A A F#m D E D E C#m F#m Bm E A E",
         "C#5:1 E5:1 A5:2 r:1 E5:1 C#5:2 | D5:1 F#5:1 A5:2 r:1 F#5:1 D5:2 | E5:1 G#5:1 B5:2 r:1 G#5:1 E5:2 |"
@@ -557,7 +563,10 @@ INTERIORES = {"AZALEA_KURT_HOUSE": "SEQ_GS_C_TAMAMUSHI", "OLIVINE_CAFE": "SEQ_GS
               # Whiskey Peak
               "PALLET": "SEQ_GS_T_MASARA", "PALLET_TOWN_REDS_HOUSE_1F": "SEQ_GS_C_TAMAMUSHI",
               # Little Garden
-              "VIRIDIAN": "SEQ_GS_D_KOUEN"}
+              "VIRIDIAN": "SEQ_GS_D_KOUEN",
+              # Isla de Drum: la aldea, la clínica y las dos casas suenan a nieve
+              "PEWTER": "SEQ_GS_C_NIBI", "SS_AQUA_1F_SOUTHEAST_ROOMS": "SEQ_GS_C_NIBI",
+              "PEWTER_NORTHEAST_HOUSE": "SEQ_GS_C_NIBI", "PEWTER_SOUTHWEST_HOUSE": "SEQ_GS_C_NIBI"}
 
 
 def _muda():

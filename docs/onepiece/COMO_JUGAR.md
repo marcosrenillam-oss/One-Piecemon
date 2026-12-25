@@ -1,4 +1,4 @@
-# Cómo jugar One-Piecemon (versión HeartGold: East Blue y Grand Line hasta Little Garden)
+# Cómo jugar One-Piecemon (versión HeartGold: East Blue y Grand Line hasta la Isla de Drum)
 
 El juego se reparte como **parche**: un archivo que solo contiene los cambios. La ROM no
 se publica nunca.
@@ -36,6 +36,8 @@ xdelta3 -d -s HeartGold.nds one-piecemon.xdelta one-piecemon.nds
   pregunte «¿Poner rumbo a Whiskey Peak?». Para volver, navega hacia el oeste.
 - Desde Whiskey Peak, con la bandera de Mr. 5, navega otra vez hacia el este para ir a Little
   Garden. Se desembarca en la cala del sur.
+- Desde Little Garden, con la bandera de Mr. 3, navega hacia el este para ir a la Isla de
+  Drum. Se desembarca en el muelle del sur.
 - A los jefes se les desafía hablando con ellos.
 
 ## Jefes, banderas y niveles
@@ -56,6 +58,7 @@ pasar del nivel máximo de la isla (lo avisan el cartel del puerto y la llegada 
 | Loguetown | Smoker, 37 | 37 | 45 |
 | Whiskey Peak | Mr. 5, 45 | 45 | 52 |
 | Little Garden | Mr. 3, 52 (dos fases) | 52 | 60 |
+| Isla de Drum | Wapol, 60 (tres formas) | 60 | 70 |
 
 - Un jefe vencido deja que su experiencia llegue hasta el nivel siguiente.
 - Los tripulantes que no pelean reciben la mitad de la experiencia.
@@ -72,3 +75,14 @@ pasar del nivel máximo de la isla (lo avisan el cartel del puerto y la llegada 
   hierba alta hay además combates al azar.
 - El jefe es Mr. 3, junto al pedestal de cera. Al vencerlo se pone una armadura de cera y
   hay que ganarle otra vez.
+
+## Isla de Drum
+
+- Junto al muelle está Vivi, que cura a la banda. En el castillo, la Doctora Kureha también.
+- Las aldeas son Bighorn (al oeste) y Cocoa Weed (al este del río helado). Se entra en la casa
+  de Dalton, en la cabaña de Hiriluk y en la clínica del castillo.
+- Dalton, los lapahn, el oso y el resto de animales y guardias se ven en el mapa: háblales
+  para combatir. En la hierba nevada hay además combates al azar.
+- Subiendo al castillo esperan Chess y Kuromarimo, que acaban fusionándose.
+- El jefe es Wapol, en lo alto. Pelea en tres formas seguidas. Al vencerlo, **Chopper se une
+  a la banda** en el nivel 58.

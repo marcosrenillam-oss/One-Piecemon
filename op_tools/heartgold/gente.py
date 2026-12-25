@@ -22,6 +22,7 @@ QUIETO, MIRA = 0, 2
 UNE = {
     "morgan": ("zoro", "BEEDRILL", 16, "Zoro"), "klahadore": ("usopp", "PIDGEOTTO", 24, "Usopp"),
     "krieg": ("sanji", "PIDGEOT", 28, "Sanji"), "arlong": ("nami", "PIDGEY", 32, "Nami"),
+    "wapol": ("chopper", "MEOWTH", 58, "Chopper"),
 }
 
 # Los jefes que hacen de «líderes de gimnasio», en orden: (jefe, isla, nombre, tope de nivel en
@@ -30,7 +31,7 @@ UNE = {
 JEFES = [("higuma", "foosha", "Higuma"), ("alvida", "alvida", "Alvida"), ("morgan", "shells", "Morgan"),
          ("buggy", "orange", "Buggy"), ("klahadore", "syrup", "Kuro"), ("krieg", "cucharon", "Don Krieg"),
          ("arlong", "conomi", "Arlong"), ("smoker", "loguetown", "Smoker"),
-         ("mr5", "whiskey", "Mr. 5"), ("mr3", "little", "Mr. 3")]
+         ("mr5", "whiskey", "Mr. 5"), ("mr3", "little", "Mr. 3"), ("wapol", "drum", "Wapol")]
 NUMERO_DE_JEFE = {j: k for k, (j, _, _) in enumerate(JEFES)}
 JEFE_DE_ISLA = {isla: k for k, (_, isla, _) in enumerate(JEFES)}
 
@@ -98,6 +99,14 @@ MUNECO = {
     "sauro": "SPRITE_FOLLOWER_MON_STATIC_ZAPDOS", "pez": "SPRITE_FOLLOWER_MON_STATIC_MOLTRES",
     "ptero": "SPRITE_FOLLOWER_MON_STATIC_LATIAS", "smilodon": "SPRITE_FOLLOWER_MON_STATIC_LATIOS",
     "mr5_lg": "SPRITE_RKANBUM3", "valentine_lg": "SPRITE_PRINCESS", "vivi_lg": "SPRITE_PICNICGIRL",
+    # Isla de Drum
+    "chopper": "SPRITE_CAMPBOY_2", "lapahn": "SPRITE_PIKACHU", "bear": "SPRITE_RED", "walkie": "SPRITE_REDMAMA",
+    "reno": "SPRITE_ROCKETW", "cabra": "SPRITE_SEAMAN_2", "kureha": "SPRITE_PCWOMAN1", "hiriluk": "SPRITE_DELIVERY2",
+    "maria": "SPRITE_PCWOMAN2", "isshi": "SPRITE_ITAKO_", "dalton": "SPRITE_FISHING_2",
+    "wapol": "SPRITE_MIDDLEWOMAN1_2", "chess": "SPRITE_MYSTERY_2", "kuromarimo": "SPRITE_DELIVERY",
+    "soldado_dr": "SPRITE_BFSW2", "soldado_dr2": "SPRITE_BFSW2", "aldeano_dr": "SPRITE_BFSW1",
+    "aldeano_dr2": "SPRITE_GSDSBOY", "aldeana_dr": "SPRITE_AMBRELLA", "aldeana_dr2": "SPRITE_PICNICGIRL_2",
+    "nino_dr": "SPRITE_SHOPM1_2", "nina_dr": "SPRITE_GSWOMAN6", "vivi_dr": "SPRITE_PICNICGIRL",
 }
 
 puertas = {i["clave"]: i["puertas"] for i in ISLAS}
@@ -113,6 +122,7 @@ def puertas_del_plano(clave):
 
 
 W = puertas_del_plano("whiskey")
+D = puertas_del_plano("drum")
 # para la cinemática de viaje (viaje.py): el número de cada isla
 ORDEN = [i["clave"] for i in ISLAS]
 ORDEN_DE_MAPA = {i["mapa_nombre"]: n for n, i in enumerate(ISLAS)}
@@ -626,6 +636,123 @@ MAPAS = {
         puertas=[],
     ),
     # ---------------- Grand Line: Whiskey Peak (ocupa Pueblo Paleta y casas de Kanto) ----------------
+    # ---------------- Isla de Drum (ocupa Ciudad Plateada) ----------------
+    "drum": dict(
+        eventos="048_T03", guion="scr_seq_0750_T03", textos="msg_0460_T03", constantes="event_T03",
+        gente=[
+            ("vivi_dr", 50, 78, ABAJO, MIRA, ["Vivi: ¡Qué frío! Nami arde de", "fiebre... Por ahora, descansad."]),
+            ("dalton", 25, 54, ABAJO, QUIETO, ["Dalton: En Bighorn no queremos", "piratas. Demuéstrame quién eres."]),
+            ("wapol", 48, 13, ABAJO, QUIETO, ["Wapol: ¡El castillo es mío!"]),
+            ("chess", 41, 17, DERECHA, QUIETO, ["Chess: Alto ahí."]),
+            ("kuromarimo", 55, 17, IZQUIERDA, QUIETO, ["Kuromarimo: Alto ahí."]),
+            ("chopper", 52, 11, ABAJO, QUIETO, ["Chopper: ¡N-no te acerques!", "(Se esconde detrás de sí mismo.)"]),
+            ("soldado_dr", 45, 43, DERECHA, QUIETO, ["Soldado: ¡Por orden del rey!"]),
+            ("soldado_dr2", 55, 30, IZQUIERDA, QUIETO, ["Soldado: ¡Nadie sube al castillo!"]),
+            ("lapahn", 39, 35, ABAJO, QUIETO, ["(Un lapahn enorme te mira.)"]),
+            ("bear", 42, 60, DERECHA, QUIETO, ["(Un oso con gorro te saluda.)"]),
+            ("walkie", 72, 64, ABAJO, QUIETO, ["(Un walkie blanco bosteza.)"]),
+            ("reno", 20, 70, IZQUIERDA, QUIETO, ["(Un reno escarba en la nieve.)"]),
+            ("cabra", 15, 57, DERECHA, MIRA, ["(Una cabra mastica tu manga.)", "¡Beee!"]),
+            ("aldeano_dr", 29, 56, ABAJO, MIRA, ["Aldeano: Los cuernos de la casa", "grande dan nombre a Bighorn."]),
+            ("aldeana_dr", 17, 56, ABAJO, MIRA, ["Aldeana: El rey se llevó a todos", "los médicos. Solo queda la Doctora."]),
+            ("aldeano_dr2", 74, 57, ABAJO, MIRA, ["Aldeano: En Cocoa Weed el río se", "hiela entero. Cruza por el puente."]),
+            ("aldeana_dr2", 80, 57, ABAJO, MIRA, ["Aldeana: Cuidado en las matas.", "Los lapahn cazan en manada."]),
+            ("nino_dr", 75, 74, ABAJO, MIRA, ["Niño: ¡Vi un reno andando a dos", "patas! ¡Palabra!"]),
+            ("nina_dr", 70, 74, ABAJO, MIRA, ["Niña: La Doctora vive arriba, en el", "castillo. Y cobra muy caro."]),
+            ("maria", 66, 56, ABAJO, MIRA, ["Maria: Bienvenido. Aquí la sopa", "se sirve ardiendo."]),
+        ],
+        cura=("vivi_dr",),
+        huyen=("wapol",),
+        fases={"chess": [("ARCANINE", ["Chess: ¡Kuromarimo, ahora!", "Los dos: ¡CHESSMARIMO!"])],
+               "wapol": [("PSYDUCK", ["Wapol: ¡Me lo como todo!", "¡WAPOL HOUSE!"]),
+                         ("GOLDUCK", ["Wapol: ¡Todavía no has visto nada!", "¡Mi cuerpo entero es un arma!"])]},
+        combates={"wapol": ("PERSIAN", 60, "FLAG_UNK_51F",
+                            ["Wapol: ¿Médicos? ¿Piratas?", "¡Os voy a comer a todos!"],
+                            ["Wapol: ¡Mi castillo! ¡Mi coronaaa!", "(Sale volando por encima del muro.)"],
+                            ["Wapol: ¡Ñam! Estaba riquísimo."],
+                            ["(Wapol ya no está.)"]),
+                  "chess": ("PRIMEAPE", 56, "FLAG_UNK_520",
+                            ["Chess: Alto ahí. Mis flechas no", "fallan ni con ventisca."],
+                            ["Chess: Nos habéis deshecho..."],
+                            ["Chess: Blanco perfecto."],
+                            ["Chess: Mi arco se ha congelado..."]),
+                  "kuromarimo": ("GROWLITHE", 56, "FLAG_UNK_521",
+                                 ["Kuromarimo: ¡Guantes calentitos y", "puños más calentitos todavía!"],
+                                 ["Kuromarimo: ¡Chess, plan B!"],
+                                 ["Kuromarimo: ¡Toma abrigo!"],
+                                 ["Kuromarimo: Déjame peinarme."]),
+                  "dalton": ("MANKEY", 57, "FLAG_UNK_522",
+                             ["Dalton: En Bighorn no queremos", "piratas. Demuéstrame quién eres."],
+                             ["Dalton: Peleas con honor. La aldea", "es tuya. Sube al castillo."],
+                             ["Dalton: Vuelve a tu barco."],
+                             ["Dalton: El camino sube por el", "centro de la isla. Abrígate."]),
+                  "soldado_dr": ("ALAKAZAM", 54, "FLAG_UNK_523",
+                                 ["Soldado: ¡Por orden del rey,", "no pasa nadie sin permiso!"],
+                                 ["Soldado: ¡Retirada!"], ["Soldado: Circulando."],
+                                 ["Soldado: No he visto nada."]),
+                  "soldado_dr2": ("ALAKAZAM", 55, "FLAG_UNK_524",
+                                  ["Soldado: ¡Nadie sube al castillo!"],
+                                  ["Soldado: Sube, sube..."], ["Soldado: ¡Abajo otra vez!"],
+                                  ["Soldado: Qué frío hace aquí."]),
+                  "lapahn": ("POLIWAG", 55, "FLAG_UNK_525",
+                             ["(Un lapahn enorme te mira.)", "¡Levanta las zarpas!"],
+                             ["(El lapahn resopla y se va a su", "madriguera.)"],
+                             ["(Te entierra en la nieve.)"],
+                             ["(Se hace el dormido.)"]),
+                  "bear": ("POLIWHIRL", 56, "FLAG_UNK_526",
+                           ["(Un oso con gorro te saluda.", "Si no respondes, se ofende...)"],
+                           ["(El oso se inclina y sigue su", "camino.)"],
+                           ["(El oso se marcha, muy digno.)"],
+                           ["(El oso levanta el gorro.)"]),
+                  "walkie": ("POLIWRATH", 55, "FLAG_UNK_527",
+                             ["(Un walkie blanco abre una boca", "en la que cabe un barril.)"],
+                             ["(Se tumba sobre el hielo.)"],
+                             ["(Te estornuda encima.)"],
+                             ["(Ronca bajito.)"]),
+                  "reno": ("ABRA", 53, "FLAG_UNK_528",
+                           ["(Un reno baja la cornamenta.)"],
+                           ["(El reno se calma y te olisquea.)"],
+                           ["(Te aparta de un topetazo.)"],
+                           ["(Escarba buscando hierba.)"]),
+                  "cabra": ("KADABRA", 52, "FLAG_UNK_529",
+                            ["(Una cabra mastica tu manga.)", "¡Beee!"],
+                            ["(Suelta la manga, ofendida.)"],
+                            ["(Se come el botón.) ¡Beee!"],
+                            ["¡Beee!"])},
+        carteles=[
+            (43, 79, ["ISLA DE DRUM", "Abrigaos antes de seguir."]),
+            (48, 46, ["SUBIDA AL CASTILLO", "Cuidado con las avalanchas."]),
+        ],
+        puertas=[(D["dalton"], "MAP_PEWTER_NORTHEAST_HOUSE", 0),
+                 (D["hiriluk"], "MAP_PEWTER_SOUTHWEST_HOUSE", 0),
+                 (D["clinica"], "MAP_SS_AQUA_1F_SOUTHEAST_ROOMS", 0)],
+    ),
+    "casa_dalton": dict(
+        eventos="425_T03R0201", guion="scr_seq_0756_T03R0201", textos="msg_0465_T03R0201",
+        constantes="event_T03R0201",
+        gente=[("aldeana_dr", 4, 5, ABAJO, MIRA, ["Siéntate junto a la estufa.", "Dalton siempre deja sopa hecha."])],
+        carteles=[],
+        puertas=[((4, 8), "MAP_PEWTER", 0)],
+    ),
+    "cabana_hiriluk": dict(
+        eventos="430_T03R0601", guion="scr_seq_0757_T03R0601", textos="msg_0466_T03R0601",
+        constantes="event_T03R0601",
+        gente=[("hiriluk", 8, 5, ABAJO, MIRA, ["Hiriluk: ¡Ja! Mi medicina cura el", "frío, la pena y los juanetes.",
+                                               "Bueno... todavía la estoy probando."])],
+        carteles=[],
+        puertas=[((4, 8), "MAP_PEWTER", 1)],
+    ),
+    "clinica_drum": dict(                               # una sala con camas (era un camarote)
+        eventos="280_P01R0303", guion="scr_seq_0158_P01R0303", textos="msg_0261_P01R0303",
+        constantes="event_P01R0303",
+        gente=[
+            ("kureha", 9, 7, ABAJO, QUIETO, ["Kureha: ¿Fiebre? ¡Juventud es lo", "que os falta! ...Ya está curado."]),
+            ("isshi", 5, 8, DERECHA, MIRA, ["Médico: Los veinte volvimos al", "hospital. Nada de reverencias."]),
+        ],
+        cura=("kureha",),
+        carteles=[],
+        puertas=[((9, 2), "MAP_PEWTER", 2)],
+    ),
     "whiskey": dict(
         eventos="046_T01", guion="scr_seq_0735_T01", textos="msg_0446_T01", constantes="event_T01",
         gente=[
@@ -862,7 +989,7 @@ def paso_por_mar(clave, fuente, nombres, nuevo, mensaje, ident):
                       "\tWait 20, VAR_SPECIAL_RESULT // que el barco ya esté puesto al abrir la imagen\n"
                       "\tFadeScreen 6, 1, 1, RGB_BLACK\n\tWaitFade\n"
                       % (mensaje(["El mar sigue abierto." if este else "Las aguas de atrás.",
-                                  "¿Poner rumbo a %s?" % otra["nombre"]]), nombre, n_isla, j,
+                                  "¿Poner rumbo a %s?" % (("la " if otra["nombre"].startswith("Isla") else "") + otra["nombre"])]), nombre, n_isla, j,
                          otra["mapa_nombre"], x, z, mira))
         if este:
             fuente.append("\tCompare %s, %d\n\tGoToIfGe %s_fin\n\tSetVar %s, %d\n\tNPCMsg %s\n\tWaitButton\n\tCloseMsg\n"
@@ -978,7 +1105,8 @@ def escribir(destino, clave, m):
                 + "\tCheckBattleWon VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, 0\n\tGoToIfEq %s_pierde\n" % nombre
                 + "\tGetStaticEncounterOutcome VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, 5\n\tGoToIfEq %s_fin\n" % nombre)
 
-    def combate(especie, nivel, bandera, antes, gana, pierde, vencido=None, une=None, jefe=None, fase=None):
+    def combate(especie, nivel, bandera, antes, gana, pierde, vencido=None, une=None, jefe=None, fase=None,
+                huye=None):
         """Hablar con un jefe abre el combate; al vencerlo ya solo tiene una frase."""
         nombre = nuevo()
         di = "\tNPCMsg %s\n\tWaitButton\n\tCloseMsg\n"
@@ -991,8 +1119,9 @@ def escribir(destino, clave, m):
               "\tClearFlag FLAG_ENGAGING_STATIC_POKEMON\n" % (especie, nivel)
             + "\tCheckBattleWon VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, 0\n\tGoToIfEq %s_pierde\n" % nombre
             + "\tGetStaticEncounterOutcome VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, 5\n\tGoToIfEq %s_fin\n" % nombre
-            + (segunda(nombre, nivel, *fase) if fase else "")
+            + "".join(segunda(nombre, nivel, *f) for f in ([fase] if isinstance(fase, tuple) else fase or []))
             + "\tSetFlag %s\n\tHealParty\n" % bandera + di % mensaje(gana) + premio(jefe)
+            + ("\tHidePerson obj_%s_%s\n" % (ident, huye) if huye else "")
             + (se_une(*une) if une else "")
             + recuerdo(jefe)
             + "%s_fin:\n" % nombre + fin
@@ -1014,10 +1143,11 @@ def escribir(destino, clave, m):
         duelo = m.get("combates", {}).get(quien)
         if duelo and quien in NUMERO_DE_JEFE:          # cada jefe, al nivel tope de su isla
             duelo = (duelo[0], banderas.TOPES[NUMERO_DE_JEFE[quien]]) + tuple(duelo[2:])
-        n = (combate(*duelo, une=UNE.get(quien), jefe=quien, fase=m.get("fases", {}).get(quien)) if duelo
+        huye = quien if quien in m.get("huyen", ()) else None      # sale del mapa al perder
+        n = (combate(*duelo, une=UNE.get(quien), jefe=quien, fase=m.get("fases", {}).get(quien), huye=huye) if duelo
              else guion(lineas, True, quien in m.get("cura", ())))
         objetos.append({"id": "obj_%s_%s" % (ident, quien), "spriteId": MUNECO[quien], "movement": mov, "type": 0,
-                        "eventFlag": se_van.get(quien, "FLAG_NOTHING"), "scriptId": "_EV_scr_seq_%s_%03d + 1" % (ident, n),
+                        "eventFlag": duelo[2] if huye else se_van.get(quien, "FLAG_NOTHING"), "scriptId": "_EV_scr_seq_%s_%03d + 1" % (ident, n),
                         "facingDirection": mira, "param0": 0, "param1": 0, "param2": 0,
                         "xRange": 0, "yRange": 0, "x": x, "z": z, "y": 0})
         defs.append("#define obj_%s_%s %d" % (ident, quien, k))
@@ -1122,6 +1252,9 @@ VESTIDOS = {
     "MAP_PALLET_TOWN_REDS_HOUSE_2F": ("MAP_VERMILION_POKEMON_FAN_CLUB", PROPIOS),
     "MAP_PALLET_TOWN_BLUES_HOUSE_2F": ("MAP_NEW_BARK_SOUTHWEST_HOUSE", PROPIOS),
     "MAP_VIRIDIAN": ("MAP_NEW_BARK", PROPIOS + ("areaDataBank", "matrixId")),     # Little Garden
+    "MAP_PEWTER": ("MAP_NEW_BARK", PROPIOS + ("areaDataBank", "matrixId")),       # Isla de Drum
+    "MAP_SS_AQUA_1F_SOUTHEAST_ROOMS": ("MAP_PEWTER_NORTHEAST_HOUSE",             # la clínica de Drum
+                                       tuple(c for c in PROPIOS if c != "mapsec") + ("areaDataBank", "matrixId")),
     "MAP_VIRIDIAN_NORTHEAST_HOUSE": ("MAP_ECRUTEAK_DANCE_THEATER", PROPIOS),
     "MAP_VIRIDIAN_TRAINER_HOUSE_1F": ("MAP_GOLDENROD_NAME_RATER_HOUSE", PROPIOS),
 }
@@ -1144,7 +1277,7 @@ def vestir_mapas(destino):
     for mapa, (molde, propios) in VESTIDOS.items():
         nuevo, viejo = campos(molde), campos(mapa)
         nuevo.update({k: viejo[k] for k in propios if k in viejo})
-        if mapa not in ("MAP_PALLET", "MAP_VIRIDIAN"):
+        if mapa not in ("MAP_PALLET", "MAP_VIRIDIAN", "MAP_PEWTER") and "mapsec" in propios:
             nuevo["mapsec"] = "MAPSEC_PALLET_TOWN"
         i, j = bloque(mapa)
         s = s[:i] + "".join("\n        .%s = %s," % kv for kv in nuevo.items()) + "\n    " + s[j:]
@@ -1168,6 +1301,7 @@ def main(destino):
     vestir_mapas(destino)
     nombre_de_mapa(destino, "Pallet Town", "Whiskey Peak")
     nombre_de_mapa(destino, "Viridian City", "Little Garden")
+    nombre_de_mapa(destino, "Pewter City", "Isla de Drum")
     nombre_de_mapa(destino, "Lake of Rage", "Monte Remolino")
     nombre_de_mapa(destino, "Blackthorn City", "Cabo del Farero")
     si_no(destino)
@@ -1186,7 +1320,9 @@ def main(destino):
                    ("scr_seq_0511_T01R0201_hdr", "event_T01R0201"), ("scr_seq_0510_T01R0102_hdr", "event_T01R0102"),
                    ("scr_seq_0512_T01R0202_hdr", "event_T01R0202"), ("scr_seq_0519_T02R0201_hdr", "event_T02R0201"),
                    ("scr_seq_0520_T02R0301_hdr", "event_T02R0301"),
-                   ("scr_seq_0514_T02_hdr", "event_T02")):
+                   ("scr_seq_0514_T02_hdr", "event_T02"), ("scr_seq_0523_T03_hdr", "event_T03"),
+                   ("scr_seq_0408_P01R0303_hdr", "event_P01R0303"), ("scr_seq_0529_T03R0201_hdr", "event_T03R0201"),
+                   ("scr_seq_0530_T03R0601_hdr", "event_T03R0601")):
         with open(os.path.join(destino, "files", "fielddata", "script", "scr_seq", hdr + ".s"), "w") as f:
             f.write('#include "constants/scrcmd.h"\n#include "fielddata/script/scr_seq/%s.h"\n'
                     '#include "constants/init_script_types.h"\n#include "macros/script.inc"\n\n'

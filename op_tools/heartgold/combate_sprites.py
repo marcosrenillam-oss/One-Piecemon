@@ -70,6 +70,80 @@ FAUNA = {"trex": (94, 245), "tricera": (251, 404), "sauro": (411, 562), "ptero":
 VARIOS.update({n: (_LG + "fauna", (1025, y0, 1268, y1), (1270, y0, 1506, y1)) for n, (y0, y1) in FAUNA.items()})
 
 
+# Isla de Drum: recortes de sus láminas de personaje (heartgold/laminas/dr_*.webp)
+_DR = os.path.join(AQUI, "..", "..", "heartgold", "laminas", "dr_")
+VARIOS.update({
+    "chopper": (_DR + "chopper", (318, 564, 470, 724), (318, 775, 470, 940)),
+    "wapol": (_DR + "wapol", (30, 383, 196, 532), (208, 383, 370, 532)),
+    "wapol_casa": (_DR + "wapol", (776, 362, 942, 534), (956, 362, 1112, 534)),
+    "wapol_arma": (_DR + "wapol", (1148, 352, 1332, 535), (1338, 352, 1518, 535)),
+    "dalton": (_DR + "dalton", (1188, 108, 1334, 328), (1376, 108, 1516, 328)),
+    "chess": (_DR + "chess", (20, 163, 166, 472), (192, 176, 345, 472)),
+    "kuromarimo": (_DR + "chess", (490, 205, 682, 468), (678, 205, 842, 468)),
+    "chessmarimo": (_DR + "chess", (975, 148, 1182, 468), (1200, 156, 1380, 468)),
+    "lapahn": (_DR + "fauna", (476, 552, 576, 662), (577, 552, 670, 662)),
+    "bear": (_DR + "fauna", (694, 552, 790, 664), (791, 552, 888, 664)),
+    "walkie": (_DR + "fauna", (906, 555, 1008, 662), (1009, 555, 1108, 662)),
+    "reno": (_DR + "fauna", (1128, 555, 1219, 664), (1219, 555, 1308, 664)),
+    "cabra": (_DR + "fauna", (1345, 562, 1422, 662), (1423, 562, 1508, 662)),
+    "soldado_dr": (_DR + "fauna", (45, 562, 134, 662), (137, 562, 230, 662)),
+})
+CLAROS = ("lapahn", "walkie", "cabra")          # blancos: no hay sombra que buscar bajo los pies
+HUECO_DR = {"wapol": 3, "lapahn": 3}             # contornos con roturas más grandes
+PIES_DR = ("dalton", "chess", "kuromarimo", "chessmarimo")
+
+
+def _crece(m):
+    n = m.copy()
+    n[1:] |= m[:-1]
+    n[:-1] |= m[1:]
+    n[:, 1:] |= n[:, :-1].copy()
+    n[:, :-1] |= n[:, 1:].copy()
+    return n
+
+
+def _por_contorno(lamina, caja, hueco=1, pies=False):
+    """Recorte para las láminas de la nieve: el papel llega hasta el contorno oscuro y lo de dentro,
+    aunque sea tan claro como el papel (pieles blancas), es del personaje. hueco = cuántos píxeles
+    se engorda el contorno para tapar sus roturas. pies: fuera también el papel y la sombra gris
+    que quedan entre las piernas."""
+    A = np.array(lamina.crop(caja)).astype(int)
+    mx, mn = A.max(axis=2), A.min(axis=2)
+    claro = (mn > 175) & (mx - mn < 45)
+    muro = ~claro
+    for _ in range(hueco):
+        muro = _crece(muro)
+    etq, _ = L._componentes(~muro)
+    borde = set(np.concatenate([etq[0], etq[-1], etq[:, 0], etq[:, -1]])) - {0}
+    fuera = np.isin(etq, list(borde))
+    for _ in range(hueco + 1):
+        fuera = _crece(fuera) & claro
+    if pies:
+        alto = A.shape[0]
+        bajo = np.zeros(claro.shape, bool)
+        bajo[int(alto * 0.84):] = True
+        gris = (mn > 95) & (mx - mn < 34)
+        etq, tam = L._componentes(claro | gris)
+        for i in range(1, len(tam)):
+            ys = np.nonzero(etq == i)[0]
+            if ys.max() > alto * 0.9 and ys.min() > alto * 0.7:
+                fuera |= etq == i
+        fuera |= gris & bajo
+    a = np.dstack([A, np.where(fuera, 0, 255)]).astype(np.uint8)
+    return Image.fromarray(a, "RGBA")
+
+
+def _rellena_arriba(img, parte=0.45):
+    """La capucha blanca de Wapol de espaldas casi no tiene contorno: se rellena de lado a lado."""
+    a = np.array(img).copy()
+    filas = np.nonzero(a[..., 3].any(axis=1))[0]
+    for y in range(filas[0], filas[0] + int((filas[-1] - filas[0]) * parte)):
+        xs = np.nonzero(a[y, :, 3])[0]
+        if len(xs):
+            a[y, xs.min():xs.max() + 1, 3] = 255
+    return Image.fromarray(a, "RGBA")
+
+
 def _sin_matas(img, clave):
     """Quita la hierba (o la sombra azul del que vuela) que la lámina pinta bajo la fauna."""
     a = np.array(img).copy()
@@ -108,14 +182,14 @@ def _sin_sombra(img, recorta=True):
     return Image.fromarray(a, "RGBA")
 
 
-def _limpia(img, sombra=True):
+def _limpia(img, sombra=True, crema_fuera=True):
     """Quita lo que se cuela de la lámina: el crema encerrado (entre las piernas), la sombra
     de los pies y los trozos sueltos pequeños. sombra=False para los que son grises o blancos,
     que si no se quedan sin pies."""
     a = np.array(img).copy()
     r, g, b = (a[..., i].astype(int) for i in range(3))
     crema = (r >= 232) & (g >= 226) & (b >= 195) & (r - b >= 5) & (a[..., 3] > 0)
-    etq, tam = L._componentes(crema)
+    etq, tam = L._componentes(crema if crema_fuera else crema & False)
     for i in range(1, len(tam)):
         if tam[i] >= 40:
             a[etq == i, 3] = 0
@@ -158,7 +232,14 @@ def _piezas(clave, forma):
         fr, es = (_limpia(TC.cortar("combate_" + clave, c, filas_sombra=45)) for c in HOJAS[clave])
         return fr, es, {}
     if clave in VARIOS:
-        clara = clave in FAUNA or clave == "mr3cera"            # piel gris o cera: no hay sombra que buscar
+        clara = clave in FAUNA or clave == "mr3cera" or clave in CLAROS            # no hay sombra que buscar
+        if VARIOS[clave][0].startswith(_DR):            # pieles blancas: manda el contorno
+            lam = Image.open(VARIOS[clave][0] + ".webp").convert("RGB")
+            fr, es = (_limpia(_por_contorno(lam, c, HUECO_DR.get(clave, 1), clave in PIES_DR), sombra=False,
+                              crema_fuera=False) for c in VARIOS[clave][1:])
+            if clave == "wapol":
+                es = _rellena_arriba(es)
+            return fr, es, {}
         fr, es = (_limpia(TC.cortar(VARIOS[clave][0], c, filas_sombra=1 if clara else 45), sombra=not clara)
                   for c in VARIOS[clave][1:])
         if clave in FAUNA:

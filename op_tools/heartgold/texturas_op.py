@@ -876,7 +876,214 @@ def helecho():
     return im
 
 
-DIBUJOS = {"op_casco": casco, "op_vela": vela, "op_palo": palo, "op_caja": caja, "op_barril": barril,
+# ---- Isla de Drum ----
+def _motas(im, d, colores, n, semilla, w=32, h=32):
+    r = random.Random(semilla)
+    for color in colores:
+        for _ in range(n):
+            x, y = r.randrange(w), r.randrange(h)
+            d.point((x, y), fill=color)
+            d.point(((x + 1) % w, y), fill=color)
+
+
+def nieve():
+    im, d = _lienzo(32, 32, (232, 240, 250))
+    _motas(im, d, ((214, 226, 244), (248, 250, 255)), 18, 3)
+    _motas(im, d, ((196, 212, 238),), 5, 4)
+    return im
+
+
+def nieve_pisada():
+    im, d = _lienzo(32, 32, (200, 210, 228))
+    _motas(im, d, ((182, 194, 216), (214, 224, 240)), 24, 5)
+    for x, y in ((5, 6), (13, 11), (22, 20), (28, 27), (9, 24)):      # huellas
+        d.rectangle((x, y, x + 2, y + 1), fill=(168, 180, 204))
+    return im
+
+
+def hielo():
+    im, d = _lienzo(32, 32, (164, 208, 236))
+    _motas(im, d, ((182, 222, 244),), 16, 7)
+    for tramo in ((2, 4, 12, 10, 15, 18), (20, 2, 18, 12, 28, 17), (8, 22, 16, 28, 24, 26)):
+        d.line(tramo, fill=(212, 238, 252))
+        d.line(tuple(v + 1 for v in tramo), fill=(132, 178, 214))
+    return im
+
+
+def pared_nieve():
+    im, d = _lienzo(32, 32, (124, 138, 172))
+    for x, w in ((1, 5), (9, 4), (17, 6), (26, 4)):
+        d.polygon([(x, 6), (x + w, 6), (x + w - 1, 31), (x + 1, 31)], fill=(146, 162, 196))
+        d.line((x + w, 6, x + w - 1, 31), fill=(94, 106, 140))
+    for y in (15, 24):
+        d.line((0, y, 31, y + 1), fill=(104, 116, 150))
+    d.rectangle((0, 0, 31, 4), fill=(236, 244, 252))            # el manto de nieve de arriba
+    for x in range(0, 32, 8):
+        d.polygon([(x, 5), (x + 7, 5), (x + 3, 9)], fill=(236, 244, 252))
+        d.line((x + 1, 6, x + 3, 9), fill=(200, 214, 240))
+    return im
+
+
+def pino():
+    im, d = _lienzo(32, 64)
+    d.rectangle((13, 54, 18, 63), fill=(104, 70, 52))
+    d.rectangle((13, 54, 14, 63), fill=(74, 48, 38))
+    for k, (y0, y1, ancho) in enumerate(((34, 57, 15), (22, 44, 13), (11, 31, 10), (1, 18, 7))):
+        d.polygon([(16, y0), (16 - ancho, y1), (16 + ancho, y1)], fill=(38, 96, 88), outline=(20, 52, 58))
+        d.polygon([(16, y0), (16 - ancho + 4, y1 - 8), (15, y1 - 5), (16 + ancho - 4, y1 - 9)], fill=(236, 244, 252))
+        d.line((16 - ancho + 4, y1 - 8, 15, y1 - 5), fill=(186, 204, 232))
+        for x in range(16 - ancho + 2, 16 + ancho - 1, 6):
+            d.line((x, y1 - 1, x + 2, y1 - 1), fill=(236, 244, 252))
+    return im
+
+
+def arbol_seco():
+    im, d = _lienzo(32, 64)
+    c, o = (112, 82, 68), (72, 50, 44)
+    d.polygon([(13, 63), (15, 20), (18, 20), (20, 63)], fill=c, outline=o)
+    for x0, y0, x1, y1 in ((15, 36, 3, 22), (18, 30, 29, 14), (16, 22, 9, 4), (17, 20, 22, 2), (4, 23, 2, 14),
+                           (28, 15, 30, 6), (10, 8, 4, 6), (18, 44, 28, 34)):
+        d.line((x0, y0, x1, y1), fill=o, width=3)
+        d.line((x0, y0, x1, y1), fill=c)
+        d.line((x1 - 1, y1 - 1, x1 + 1, y1 - 1), fill=(236, 244, 252))
+    d.ellipse((8, 58, 25, 63), fill=(236, 244, 252))
+    return im
+
+
+def _choza(techo, sombra):
+    """Casa redonda de piedra con cúpula nevada."""
+    def dibuja():
+        im, d = _lienzo(64, 64)
+        d.rectangle((6, 30, 57, 61), fill=(176, 168, 164), outline=(70, 62, 66))
+        for k, y in enumerate(range(36, 62, 8)):
+            d.line((7, y, 56, y), fill=(132, 124, 126))
+            for x in range(10 + 6 * (k % 2), 56, 12):
+                d.line((x, y - 5, x, y - 1), fill=(132, 124, 126))
+        d.rectangle((48, 31, 56, 60), fill=(150, 142, 142))
+        d.pieslice((2, 4, 61, 62), 180, 360, fill=techo, outline=(50, 40, 56))
+        d.arc((12, 12, 51, 56), 190, 350, fill=sombra, width=2)
+        d.pieslice((12, 3, 51, 36), 180, 360, fill=(240, 246, 255))
+        for x in (12, 20, 30, 40):
+            d.ellipse((x, 16, x + 11, 23), fill=(240, 246, 255))
+        for x in range(4, 58, 9):
+            d.ellipse((x, 30, x + 8, 36), fill=(240, 246, 255))
+        d.rectangle((26, 42, 38, 61), fill=(120, 80, 52), outline=(70, 46, 34))
+        d.pieslice((26, 36, 38, 48), 180, 360, fill=(120, 80, 52), outline=(70, 46, 34))
+        d.point((35, 52), fill=(244, 204, 90))
+        for x in (11, 44):
+            d.rectangle((x, 43, x + 9, 51), fill=(250, 210, 110), outline=(70, 46, 34))
+            d.line((x + 4, 43, x + 4, 51), fill=(70, 46, 34))
+        d.ellipse((0, 58, 14, 66), fill=(232, 240, 250))
+        d.ellipse((50, 58, 64, 66), fill=(232, 240, 250))
+        return im
+    return dibuja
+
+
+def cuernos_grandes():
+    im, d = _lienzo(64, 32)
+    c, o, s = (232, 220, 190), (92, 70, 54), (186, 168, 134)
+    for s_, x in ((1, 26), (-1, 38)):
+        pts = [(x, 28), (x - s_ * 10, 26), (x - s_ * 19, 18), (x - s_ * 24, 2), (x - s_ * 17, 13),
+               (x - s_ * 8, 19), (x, 20)]
+        d.polygon(pts, fill=c, outline=o)
+        d.line((x - s_ * 2, 26, x - s_ * 11, 24, x - s_ * 19, 16), fill=s, width=2)
+    d.rectangle((25, 20, 39, 31), fill=(120, 80, 52), outline=o)
+    return im
+
+
+def cabana_nevada():
+    im, d = _lienzo(64, 64)
+    d.rectangle((8, 32, 55, 61), fill=(150, 100, 64), outline=(64, 40, 30))
+    for y in (39, 46, 53):
+        d.line((9, y, 54, y), fill=(108, 70, 48))
+    d.polygon([(2, 34), (32, 8), (61, 34)], fill=(122, 66, 58), outline=(60, 30, 30))
+    d.polygon([(32, 6), (8, 27), (14, 29), (32, 15), (50, 29), (56, 27)], fill=(240, 246, 255))
+    d.rectangle((44, 8, 51, 22), fill=(130, 126, 134), outline=(60, 56, 66))
+    d.ellipse((43, 5, 53, 11), fill=(240, 246, 255))
+    d.rectangle((27, 43, 38, 61), fill=(92, 60, 40), outline=(48, 30, 22))
+    d.point((35, 53), fill=(244, 204, 90))
+    for x in (13, 43):
+        d.rectangle((x, 42, x + 8, 50), fill=(250, 214, 120), outline=(64, 40, 30))
+        d.line((x + 4, 42, x + 4, 50), fill=(64, 40, 30))
+    d.ellipse((2, 56, 18, 66), fill=(232, 240, 250))
+    d.ellipse((46, 56, 62, 66), fill=(232, 240, 250))
+    return im
+
+
+def cruz_roja():
+    im, d = _lienzo(16, 16)
+    d.ellipse((0, 0, 15, 15), fill=(244, 246, 250), outline=(70, 76, 96))
+    d.rectangle((6, 3, 9, 12), fill=(212, 56, 64))
+    d.rectangle((3, 6, 12, 9), fill=(212, 56, 64))
+    return im
+
+
+def estandarte_copo():
+    im, d = _lienzo(16, 32)
+    d.rectangle((1, 0, 14, 1), fill=(196, 152, 76))
+    d.polygon([(2, 2), (13, 2), (13, 30), (8, 24), (7, 24), (2, 30)], fill=(52, 90, 168), outline=(26, 44, 92))
+    for x0, y0, x1, y1 in ((8, 6, 8, 18), (3, 12, 13, 12), (4, 8, 12, 16), (12, 8, 4, 16)):
+        d.line((x0, y0, x1, y1), fill=(232, 242, 255))
+    return im
+
+
+def cascada_helada():
+    im, d = _lienzo(32, 64, (176, 216, 240))
+    for x, w, c in ((1, 4, (212, 238, 252)), (8, 3, (140, 188, 224)), (13, 5, (230, 246, 255)),
+                    (21, 4, (140, 188, 224)), (26, 4, (212, 238, 252))):
+        d.rectangle((x, 0, x + w, 63), fill=c)
+        for y in range(50, 63, 4):
+            d.polygon([(x, y), (x + w, y), (x + w // 2, y + 9)], fill=c)
+    d.rectangle((0, 0, 31, 3), fill=(244, 250, 255))
+    for x in range(0, 32, 6):
+        d.polygon([(x, 3), (x + 5, 3), (x + 2, 9)], fill=(244, 250, 255))
+    return im
+
+
+def tempano():
+    im, d = _lienzo(32, 32)
+    d.polygon([(5, 8), (19, 3), (29, 11), (27, 23), (14, 29), (3, 20)], fill=(232, 244, 254), outline=(132, 180, 220))
+    d.polygon([(9, 11), (19, 7), (24, 13), (13, 17)], fill=(250, 253, 255))
+    d.line((3, 20, 14, 29, 27, 23), fill=(96, 148, 196), width=2)
+    return im
+
+
+def roca_nevada():
+    im, d = _lienzo(32, 32)
+    d.polygon([(2, 29), (5, 14), (13, 6), (23, 8), (30, 21), (28, 29)], fill=(132, 140, 164), outline=(66, 72, 98))
+    d.polygon([(5, 14), (13, 6), (23, 8), (26, 15), (19, 13), (15, 18), (10, 14)], fill=(238, 245, 253))
+    d.line((15, 19, 17, 29), fill=(94, 102, 130))
+    return im
+
+
+def mata_nevada():
+    im, d = _lienzo(16, 16)
+    for x0, y0, x1 in ((0, 4, 3), (4, 1, 8), (9, 3, 11), (12, 2, 15), (2, 8, 4), (11, 9, 13)):
+        d.line((x1, 15, x0, y0), fill=(72, 130, 112))
+        d.line((x1 + 1, 15, x0 + 1, y0), fill=(126, 184, 160))
+        d.point((x0, y0), fill=(240, 248, 255))
+    d.rectangle((0, 13, 15, 15), fill=(232, 240, 250))
+    return im
+
+
+def teleferico():
+    im, d = _lienzo(32, 32)
+    d.line((0, 4, 31, 0), fill=(60, 60, 70))
+    d.line((15, 2, 15, 9), fill=(60, 60, 70), width=2)
+    d.rounded_rectangle((5, 9, 26, 29), 4, fill=(196, 72, 60), outline=(88, 30, 34))
+    d.rectangle((8, 13, 14, 20), fill=(186, 222, 244), outline=(88, 30, 34))
+    d.rectangle((17, 13, 23, 20), fill=(186, 222, 244), outline=(88, 30, 34))
+    d.rectangle((4, 8, 27, 10), fill=(240, 246, 255))
+    return im
+
+
+DIBUJOS = {"op_nieve": nieve, "op_nievep": nieve_pisada, "op_hielo": hielo, "op_pnieve": pared_nieve,
+           "op_pino": pino, "op_aseco": arbol_seco, "op_chozam": _choza((150, 96, 70), (116, 70, 54)),
+           "op_chozav": _choza((74, 138, 96), (52, 104, 74)), "op_chozaa": _choza((74, 116, 188), (52, 86, 150)),
+           "op_cuernos": cuernos_grandes, "op_cabana": cabana_nevada, "op_cruz": cruz_roja,
+           "op_copo": estandarte_copo, "op_hielofall": cascada_helada, "op_tempano": tempano,
+           "op_rnieve": roca_nevada, "op_mnieve": mata_nevada, "op_cable": teleferico,
+           "op_casco": casco, "op_vela": vela, "op_palo": palo, "op_caja": caja, "op_barril": barril,
            "op_canon": canon, "op_reja": reja, "op_bandera": bandera,
            "op_muro": muro, "op_ventanal": ventanal, "op_tejado": tejado, "op_portal": portal,
            "op_escudo": escudo, "op_estandarte": estandarte, "op_farol": farol, "op_banco": banco,

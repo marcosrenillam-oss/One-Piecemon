@@ -242,7 +242,7 @@ SANJI = _nueva([
 # ---------------- Grand Line: Whiskey Peak (nombres de las láminas) ----------------
 def _corta(lista):
     """Repertorio abreviado (secundarios y fauna): pocas técnicas, en los primeros niveles."""
-    niveles = (1, 1, 10, 20, 30, 40)
+    niveles = (1, 1, 10, 20, 30, 40, 50)
     assert len(lista) <= len(niveles), len(lista)
     return [(n,) + t for n, t in zip(niveles, lista)]
 
@@ -527,7 +527,135 @@ PEZ = _corta([_t("Devorar terreno", "mar", F, 85, {}, "Se lo traga todo.", anim=
               _t("Vórtice insular", "mar", S, 80, {"precmenos": 30}, "Un remolino enorme.", anim="WHIRLPOOL"),
               _t("Ola cataclísmica", "mar", S, 95, {}, "Una ola descomunal.", anim="SURF")])
 
+# ---- Isla de Drum ----
+CURA = {"curar": 1}
+CHOPPER = _nueva([
+    _t("Cura Menor", "normal", E, 0, CURA, "Un vendaje rápido: recupera salud."),
+    _t("Diagnosis", "normal", E, 0, {"baja": "defensa"}, "Encuentra el punto débil."),
+    _t("Scope", "normal", E, 0, {"punteria": 1}, "El siguiente golpe no falla."),
+    _t("Puño Heavy", "lucha", F, 60, {}, "Puñetazo en forma pesada."),
+    _t("Guardia Peluda", "normal", E, 0, DEF, "El pelaje frena los golpes."),
+    _t("Cornada", "normal", F, 65, {"flinch": 20}, "Embiste con los cuernos."),
+    _t("Salto de Reno", "cielo", F, 70, {"flinch": 10}, "Salta y cae encima."),
+    _t("Puñetazo Arm", "lucha", F, 75, {"crit": 1}, "Brazo enorme, golpe seco."),
+    _t("Cura", "normal", E, 0, CURA, "Trata las heridas."),
+    _t("Anti-veneno", "normal", E, 0, {"purificar": 1}, "Limpia el veneno."),
+    _t("Cura Total", "normal", E, 0, CURA, "Su mejor botiquín."),
+    _t("Diagnosis Total", "normal", E, 0, {"baja": "defensa2"}, "No se le escapa nada."),
+    _t("Scope Avanzado", "normal", E, 0, ATQ2, "Apunta donde más duele."),
+    _t("Heavy Smash", "lucha", F, 100, {"defmenos": 30}, "Un mazazo demoledor."),
+    _t("Muro de Guardia", "normal", E, 0, DEF2, "Sube mucho la Defensa."),
+    _t("Cornada Veloz", "normal", F, 75, {"prio": 1}, "Cornea antes que nadie."),
+    _t("Súper Salto", "cielo", F, 95, {}, "Cae desde muy alto."),
+    _t("Combo Arm", "lucha", F, 35, {"multi": 1}, "Puñetazos en cadena."),
+    _t("Gran Cura", "normal", E, 0, CURA, "Cura a fondo."),
+    _t("Recuperación", "normal", E, 0, CURA, "Como nuevo."),
+    _t("Kokutei Roseo", "lucha", F, 130, {"flinch": 20}, "Pezuñas que florecen.", prec=90, pp=5),
+])
+
+WAPOL = _nueva([
+    _t("Mordisco Real", "normal", F, 45, {}, "Una dentellada de hierro."),
+    _t("Tragar Objeto", "normal", E, 0, CURA, "Se lo come y recupera."),
+    _t("Slim Up", "normal", E, 0, VEL, "Adelgaza y se mueve más."),
+    _t("Baku Baku", "normal", F, 60, {"drenar": 1}, "Muerde y se alimenta."),
+    _t("Boca Cañón", "fuego", S, 60, {}, "Dispara por la boca."),
+    _t("Escudo Chatarra", "acero", E, 0, DEF, "Piezas tragadas de coraza."),
+    _t("Cañón de Lengua", "normal", F, 65, {}, "Lanza su lengua larga."),
+    _t("Fusión Simple", "acero", E, 0, ATQ, "Une objetos a su cuerpo."),
+    _t("Human Weapon", "acero", E, 0, ATQ2, "Su cuerpo se vuelve arma."),
+    _t("Disparo Múltiple", "acero", S, 30, {"multi": 1}, "Proyectiles por doquier."),
+    _t("Brazos Martillo", "lucha", F, 80, {"flinch": 20}, "Dos mazas de metal."),
+    _t("Torso Blindado", "acero", E, 0, DEF2, "Metal sobre el pecho."),
+    _t("Lanza Escombros", "tierra", S, 85, {}, "Escupe cascotes."),
+    _t("Fusión Avanzada", "acero", E, 0, ATQ, "Un cuerpo más bruto."),
+    _t("Wapol House", "normal", E, 0, CURA, "Se vuelve casa y descansa."),
+    _t("Cañón de la Casa", "fuego", S, 100, {}, "Un cañonazo de gran calibre."),
+    _t("Casa Blindada", "acero", E, 0, {"proteger": 1}, "Para el golpe entero."),
+    _t("Expulsión", "normal", S, 100, {}, "Suelta todo lo tragado."),
+    _t("Reorganización", "normal", E, 0, CURA, "Recoloca sus piezas."),
+    _t("Baku Baku Máxima", "normal", F, 110, {}, "Devora cuanto hay."),
+    _t("Fusión Absoluta", "acero", F, 140, {}, "Todo a la vez.", prec=85, pp=5),
+])
+
+DALTON = _nueva([
+    _t("Corte Básico", "acero", F, 40, {}, "Un corte con su espada."),
+    _t("Golpe Fuerte", "lucha", F, 50, {}, "Un golpe de cerca."),
+    _t("Guardia Firme", "normal", E, 0, DEF, "Planta los pies."),
+    _t("Carga Impetuosa", "normal", F, 60, {"flinch": 10}, "Se lanza de frente."),
+    _t("Envite Cuernos", "normal", F, 65, {"flinch": 20}, "Empuja con los cuernos."),
+    _t("Tajo Amplio", "acero", F, 65, {}, "Un arco de acero."),
+    _t("Piel Dura", "normal", E, 0, DEF, "Curte el cuerpo."),
+    _t("Fuerza Bruta", "lucha", E, 0, ATQ, "Más fuerza en cada golpe."),
+    _t("Pisotón", "tierra", F, 75, {"flinch": 20}, "El suelo tiembla."),
+    _t("Carga Salvaje", "normal", F, 80, {}, "Carga de bisonte."),
+    _t("Muro de Defensa", "normal", E, 0, DEF2, "Una defensa de roca."),
+    _t("Corte Ascendente", "acero", F, 80, {"crit": 1}, "De abajo arriba."),
+    _t("Cuerno Giratorio", "normal", F, 80, {}, "Gira y cornea."),
+    _t("Arremetida", "normal", F, 85, {}, "Una embestida larga."),
+    _t("Vigor Bisonte", "normal", E, 0, CURA, "Recupera las fuerzas."),
+    _t("Forma Híbrida", "normal", E, 0, ATQ2, "Medio hombre, medio bisonte."),
+    _t("Forma de Bisonte", "normal", E, 0, DEF2, "Un bisonte entero."),
+    _t("Embate Colosal", "normal", F, 100, {}, "Arrolla lo que pille."),
+    _t("Voluntad Hierro", "normal", E, 0, DEF, "No hay quien lo mueva."),
+    _t("Tajo del Capitán", "acero", F, 120, {"crit": 1}, "Todo su deber en un tajo."),
+    _t("Gran Cornada", "normal", F, 135, {"flinch": 20}, "Los grandes cuernos.", prec=90, pp=5),
+])
+
+# los tres de Wapol: siete técnicas cada uno, las de su lámina
+CHESS = _corta([
+    _t("Disparo Preciso", "acero", S, 50, {}, "Una flecha certera."),
+    _t("Lluvia Flechas", "acero", S, 25, {"multi": 1}, "Flechas desde arriba."),
+    _t("Flecha de Cuerda", "normal", S, 40, {"paralizar": 30}, "Puede atarlo."),
+    _t("Flecha Explosiva", "fuego", S, 75, {"quemar": 30}, "Estalla al clavarse."),
+    _t("Flecha de Viento", "cielo", S, 70, {}, "Empuja con su estela."),
+    _t("Ojo de Águila", "normal", E, 0, {"punteria": 1}, "No fallará la siguiente."),
+    _t("Tiro de Ráfaga", "acero", S, 35, {"multi": 1}, "Tres flechas seguidas."),
+])
+
+KUROMARIMO = _corta([
+    _t("Puño Directo", "lucha", F, 55, {}, "Un guantazo firme."),
+    _t("Gancho Rastrero", "lucha", F, 60, {"flinch": 20}, "Barre por abajo."),
+    _t("Remolino de Pelo", "normal", S, 70, {}, "Su pelo hace torbellino."),
+    _t("Guantes Presión", "lucha", F, 80, {}, "Un golpe que revienta."),
+    _t("Enredo Capilar", "normal", E, 0, MENOS_VEL, "Se enreda en el pelo."),
+    _t("Ráfaga de Puños", "lucha", F, 30, {"multi": 1}, "Golpes muy rápidos."),
+    _t("Furor Abordaje", "normal", E, 0, ATQ2, "Se enciende y se anima."),
+])
+
+CHESSMARIMO = _corta([
+    _t("Flecha de Puño", "lucha", F, 70, {}, "Flecha empujada a golpes."),
+    _t("Gancho Tensión", "normal", F, 70, {"flinch": 20}, "Tira de él y golpea."),
+    _t("Tormenta Mixta", "normal", S, 35, {"multi": 1}, "Flechas y puños."),
+    _t("Tiro y Embestida", "acero", F, 85, {"defmenos": 30}, "Avanza disparando."),
+    _t("Lazo y Puño", "lucha", F, 75, {"paralizar": 30}, "Lo ata y le pega."),
+    _t("Doble Cadencia", "lucha", F, 45, {"doble": 1}, "Disparo y golpe."),
+    _t("Sinergia Final", "normal", S, 120, {}, "Arco y puños a una.", prec=85, pp=5),
+])
+
+# la fauna y la guardia de la isla: tres ataques cada una
+LAPAHN = _corta([_t("Zarpazo", "normal", F, 70, {}, "Garras de conejo gigante.", anim="SLASH"),
+                 _t("Brinco Embestida", "normal", F, 75, {"flinch": 20}, "Salta sobre la presa.", anim="TAKE_DOWN"),
+                 _t("Pelaje Helado", "hielo", E, 0, DEF, "La nieve lo protege.", anim="HARDEN")])
+BEAR = _corta([_t("Zarpazo Brutal", "normal", F, 80, {"crit": 1}, "Un manotazo de oso.", anim="SLASH"),
+               _t("Empujón", "normal", F, 60, {"flinch": 20}, "Lo aparta de un golpe.", anim="POUND"),
+               _t("Rugido Gélido", "hielo", E, 0, MENOS_ATQ, "Hiela la sangre.", anim="GROWL")])
+WALKIE = _corta([_t("Mordisco", "normal", F, 65, {}, "Abre una boca enorme.", anim="BITE"),
+                 _t("Embestida Veloz", "normal", F, 55, {"prio": 1}, "Corre sobre la nieve.", anim="QUICK_ATTACK"),
+                 _t("Aullido Helado", "hielo", E, 0, MENOS_ATQ, "Encoge el ánimo.", anim="ROAR")])
+RENO = _corta([_t("Cornada de Reno", "normal", F, 70, {}, "Carga con la cuerna.", anim="HORN_ATTACK"),
+               _t("Carga en Nieve", "hielo", F, 60, {"flinch": 20}, "Levanta la nieve.", anim="TAKE_DOWN"),
+               _t("Pateo Nevado", "normal", F, 40, {"doble": 1}, "Dos coces.", anim="DOUBLE_KICK")])
+CABRA = _corta([_t("Cabezazo", "normal", F, 60, {"flinch": 20}, "Testarazo de cabra.", anim="HEADBUTT"),
+                _t("Coz de Piedra", "tierra", S, 55, {}, "Lanza una piedra.", anim="ROCK_THROW"),
+                _t("Sacudida Nieve", "hielo", E, 0, MENOS_PUNTERIA, "Le llena los ojos.", anim="MIST")])
+SOLDADO = _corta([_t("Estocada", "acero", F, 60, {}, "Pincha con la lanza.", anim="HORN_ATTACK"),
+                  _t("Bola de Nieve", "hielo", S, 50, {}, "Una bola bien apretada.", anim="ICY_WIND"),
+                  _t("Formación", "normal", E, 0, DEF, "Cierra filas.", anim="HARDEN")])
+
 PERSONAJES = {
+    "chopper": CHOPPER, "wapol": WAPOL, "dalton": DALTON, "chess": CHESS, "kuromarimo": KUROMARIMO,
+    "chessmarimo": CHESSMARIMO, "lapahn": LAPAHN, "bear": BEAR, "walkie": WALKIE, "reno": RENO, "cabra": CABRA,
+    "soldado_dr": SOLDADO,
     "dorry": DORRY, "brogy": BROGY, "mr3": MR3, "goldenweek": GOLDENWEEK, "trex": TREX, "tricera": TRICERA,
     "sauro": SAURO, "ptero": PTERO, "smilodon": SMILODON, "pez": PEZ,
     "igaram": IGARAM, "missmonday": MISSMONDAY, "mr5": MR5, "valentine": VALENTINE, "robin": ROBIN,
@@ -538,7 +666,8 @@ PERSONAJES = {
     "higuma": _de_esmeralda(TT.HIGUMA, 2),
 }
 # los secundarios de la Grand Line llevan el repertorio abreviado (_corta)
-CORTAS = ("russell", "mira", "kato", "vela", "mr13", "friday", "mr9", "trex", "tricera", "sauro", "ptero", "smilodon", "pez")
+CORTAS = ("russell", "mira", "kato", "vela", "mr13", "friday", "mr9", "trex", "tricera", "sauro", "ptero", "smilodon", "pez",
+          "chess", "kuromarimo", "chessmarimo", "lapahn", "bear", "walkie", "reno", "cabra", "soldado_dr")
 for _quien, _lista in PERSONAJES.items():
     _n = [t[0] for t in _lista]
     assert _n == sorted(_n) if _quien in CORTAS else _n == NIVELES, _quien

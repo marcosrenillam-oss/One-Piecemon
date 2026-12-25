@@ -140,11 +140,36 @@ ESPECIES.update({
 })
 
 
+# ---- Isla de Drum ----
+ESPECIES.update({
+    "MEOWTH": _jefe("CHOPPER", "chopper", 58, (80, 90, 80, 85, 70, 85), (NORMAL, NORMAL), 130),
+    "PERSIAN": _jefe("WAPOL", "wapol", 74, (110, 100, 110, 45, 80, 80), (NORMAL, ACERO), 255),
+    "PSYDUCK": _jefe("WAPOL CASA", "wapol", 78, (125, 90, 125, 35, 95, 90), (ACERO, ACERO), 255),
+    "GOLDUCK": _jefe("WAPOL ARMA", "wapol", 78, (115, 115, 100, 55, 90, 80), (ACERO, NORMAL), 255),
+    "MANKEY": _jefe("DALTON", "dalton", 78, (110, 110, 95, 70, 55, 80), (NORMAL, ACERO), 255),
+    "PRIMEAPE": _jefe("CHESS", "chess", 78, (85, 80, 70, 90, 100, 70), (ACERO, NORMAL), 220),
+    "GROWLITHE": _jefe("KUROMARIMO", "kuromarimo", 74, (95, 105, 85, 70, 50, 70), (LUCHA, LUCHA), 220),
+    "ARCANINE": _jefe("CHESSMARI.", "chessmarimo", 78, (100, 110, 85, 80, 95, 80), (LUCHA, ACERO), 230),
+    "POLIWAG": _jefe("LAPAHN", "lapahn", 74, (90, 95, 70, 85, 30, 60), (NORMAL, NORMAL), 190),
+    "POLIWHIRL": _jefe("OSO MONTÉS", "bear", 76, (110, 100, 80, 50, 40, 70), (NORMAL, LUCHA), 200),
+    "POLIWRATH": _jefe("WALKIE", "walkie", 68, (120, 85, 85, 70, 40, 80), (NORMAL, NORMAL), 200),
+    "ABRA": _jefe("RENO", "reno", 68, (80, 80, 65, 85, 40, 60), (NORMAL, NORMAL), 170),
+    "KADABRA": _jefe("CABRA", "cabra", 60, (70, 65, 60, 70, 40, 60), (NORMAL, NORMAL), 140),
+    "ALAKAZAM": _jefe("SOLDADO", "soldado_dr", 66, (75, 75, 70, 60, 50, 55), (ACERO, NORMAL), 150),
+})
+# según las láminas, lo último que aprenden antes de su nivel es todo apoyo: se unen (o pelean) con ataques
+ESPECIES["MEOWTH"]["llega"] = (58, ["Salto de Reno", "Puñetazo Arm", "Puño Heavy"])
+ESPECIES["VILEPLUME"]["llega"] = (48, ["Colors Trap", "Color Ira"])
+# Wapol es una sola persona con tres formas: mismas técnicas, tres dibujos
+ESPECIES["PSYDUCK"]["sprite"] = ("wapol_casa", "base")
+ESPECIES["GOLDUCK"]["sprite"] = ("wapol_arma", "base")
+
+
 # los jefes que dan bandera pelean con un 20 % más en todo: así el tope de nivel cuenta
 ESPECIES["GLOOM"]["sprite"] = ("mr3cera", "base")      # la armadura: mismas técnicas, otro dibujo
 
 ESPECIES_JEFE = ("SQUIRTLE", "WARTORTLE", "BLASTOISE", "CATERPIE", "METAPOD", "BUTTERFREE", "WEEDLE", "KAKUNA",
-                 "NIDOQUEEN", "ODDISH", "GLOOM")
+                 "NIDOQUEEN", "ODDISH", "GLOOM", "PERSIAN", "PSYDUCK", "GOLDUCK")
 for _hueco in ESPECIES_JEFE:
     ESPECIES[_hueco]["stats"] = tuple(min(255, x * 6 // 5) for x in ESPECIES[_hueco]["stats"])
 
@@ -171,8 +196,10 @@ A_DISTANCIA = {
     "tierra": ["ROCK_SLIDE", "ROCK_BLAST"], "planta": ["RAZOR_LEAF", "MAGICAL_LEAF", "PETAL_DANCE"],
 }
 BAJA = {("accuracy", 1): "SAND_ATTACK", ("accuracy", 2): "SMOKE_SCREEN", ("attack", 1): "GROWL",
-        ("attack", 2): "CHARM", ("speed", 1): "SCARY_FACE", ("speed", 2): "SCARY_FACE"}
-EN_CASTELLANO = {"punteria": "accuracy", "ataque": "attack", "velocidad": "speed"}
+        ("attack", 2): "CHARM", ("speed", 1): "SCARY_FACE", ("speed", 2): "SCARY_FACE",
+        ("defense", 1): "TAIL_WHIP", ("defense", 2): "SCREECH"}
+EN_CASTELLANO = {"punteria": "accuracy", "ataque": "attack", "velocidad": "speed", "defensa": "defense",
+                 "defensa2": "defense"}
 SUBE = {"evasion": "DOUBLE_TEAM", "defensa": "HARDEN", "defensa2": "IRON_DEFENSE", "ataque": "MEDITATE",
         "ataque2": "SWORDS_DANCE", "velocidad": "AGILITY", "especial": "NASTY_PLOT"}
 
@@ -188,6 +215,8 @@ def _efecto(clase, precision, extra):
             return "HYPNOSIS", None
         if "curar" in extra:
             return "RECOVER", None
+        if "purificar" in extra:
+            return "REFRESH", None
         if "lluvia" in extra:
             return "RAIN_DANCE", None
         if "sol" in extra:
@@ -209,16 +238,16 @@ def _efecto(clase, precision, extra):
             return "AGILITY", None
         v = extra["baja"]
         if isinstance(v, str):
-            return BAJA[(EN_CASTELLANO[v], 1)], None
+            return BAJA[(EN_CASTELLANO[v], 2 if v.endswith("2") else 1)], None
         (est, n), = v.items()
         return BAJA[(est, n)], None
     for clave, mov in (("prio", "QUICK_ATTACK"), ("multi", "COMET_PUNCH"), ("doble", "DOUBLE_KICK"),
-                       ("flinch", "HEADBUTT"), ("quemar", "EMBER"), ("congelar", "POWDER_SNOW"),
+                       ("flinch", "HEADBUTT"), ("drenar", "ABSORB"), ("quemar", "EMBER"), ("congelar", "POWDER_SNOW"),
                        ("paralizar", "THUNDER_SHOCK"), ("veneno", "SLUDGE"), ("precmenos", "MUD_SLAP"),
                        ("defmenos", "CRUNCH"), ("confunde", "CONFUSION"), ("crit", "KARATE_CHOP")):
         if clave in extra:
             v = extra[clave]
-            return mov, v if clave not in ("prio", "multi", "doble", "crit") else None
+            return mov, v if clave not in ("prio", "multi", "doble", "crit", "drenar") else None
     return ("SWIFT" if not precision else "POUND"), None
 
 
@@ -295,6 +324,15 @@ def ampliar_movimientos(phg, ids, cuantos):
         json.dump(d, open(ruta, "w"), ensure_ascii=False, indent=2)
 
 
+def _al_llegar(aprende, nivel, nombres):
+    """Con qué ataques aparece: el juego da las cuatro últimas aprendidas hasta su nivel, así que
+    esas se repiten justo ahí. Para que la lista siga cabiendo se quitan las primeras, que a quien
+    llega ya tan alto no le sirven."""
+    clave = {TECNICAS[c][1]: c for _, c in aprende}
+    k = sum(1 for n, _ in aprende if n <= nivel)
+    return aprende[len(nombres):k] + [(nivel, clave[x]) for x in nombres] + aprende[k:]
+
+
 def repartir(phg, ids):
     """Da a cada técnica un hueco y apunta en cada especie lo que aprende. Los personajes con
     lámina de efectos tienen huecos propios (su animación es la suya aunque otro llame igual a la
@@ -334,6 +372,8 @@ def repartir(phg, ids):
                     dibujos[hueco] = (quien, n + 1)
                 nuevas[hueco] = (TIPO[tipo], clase, pot, prec, pp, efecto, prob, look, nombre, desc)
             aprende.append((nivel, clave))
+        if "llega" in esp:
+            aprende = _al_llegar(aprende, *esp["llega"])
         esp["aprende"] = aprende
     return nuevas, dibujos
 

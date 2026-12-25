@@ -31,12 +31,13 @@ ROTULO = {
     "orange": "Rumbo a Orange Town", "syrup": "Rumbo a Villa Syrup", "cucharon": "Rumbo al Cucharón Dorado",
     "conomi": "Rumbo a la isla Conomi", "loguetown": "Rumbo a Loguetown", "reverse": "Rumbo al Monte Remolino",
     "cabos": "Rumbo al Cabo del Farero", "whiskey": "Rumbo a Whiskey Peak", "little": "Rumbo a Little Garden",
+    "drum": "Rumbo a la Isla de Drum",
 }
 # sitio que ocupa cada isla en la carta
 CARTA = {
     "foosha": (34, 160), "alvida": (70, 138), "shells": (64, 100), "orange": (108, 84), "syrup": (92, 50),
     "cucharon": (140, 62), "conomi": (146, 118), "loguetown": (190, 138), "reverse": (214, 98), "cabos": (206, 52),
-    "whiskey": (236, 78), "little": (234, 122),
+    "whiskey": (236, 78), "little": (234, 122), "drum": (204, 154),
 }
 
 
@@ -258,6 +259,22 @@ def isla_whiskey(d, c):
             d.rounded_rectangle((bx - 5, y - 16, bx + 5, y + 7), 5, fill=verde, outline=sombra)
     for x in (c - 62, c - 30, c - 2, c + 30, c + 60):
         fondos.casa(d, x - 8, 122, 16, 11, (232, 208, 168), (176, 84, 56), (132, 60, 44))
+
+
+def isla_drum(d, c):
+    _playa(d, c, 96, (240, 246, 255), (184, 198, 228))
+    for x, ancho, alto in ((c - 48, 20, 56), (c + 4, 30, 84), (c + 52, 18, 48)):     # las montañas tambor
+        d.rounded_rectangle((x - ancho, 108 - alto, x + ancho, 112), 12, fill=(144, 160, 198), outline=(96, 110, 156))
+        d.rectangle((x - ancho + 5, 108 - alto + 12, x - ancho + 11, 108), fill=(122, 136, 178))
+        d.chord((x - ancho, 108 - alto - 8, x + ancho, 108 - alto + 16), 180, 360, fill=(248, 251, 255))
+    d.rectangle((c - 8, 14, c + 16, 26), fill=(232, 236, 244), outline=(110, 118, 146))   # el castillo arriba
+    for x in (c - 10, c + 12):
+        d.rectangle((x, 8, x + 7, 26), fill=(232, 236, 244), outline=(110, 118, 146))
+        d.polygon((x - 1, 8, x + 3, 0, x + 8, 8), fill=(66, 100, 170))
+    for x in range(c - 80, c + 86, 16):                                          # pinos nevados
+        y = 112 + (x // 16) % 2 * 4
+        d.polygon((x - 7, y, x, y - 18, x + 7, y), fill=(44, 92, 92))
+        d.polygon((x - 3, y - 10, x, y - 18, x + 3, y - 10), fill=(244, 250, 255))
 
 
 # ---------------------------------------------------------------- abajo

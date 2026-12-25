@@ -579,6 +579,22 @@ REDIRIGIR = {"SPRITE_FOLLOWER_MON_STATIC_ARTICUNO": "LUGIA", "SPRITE_FOLLOWER_MO
 SUSTITUYE.update({"mr3": "npc/elevator_guy.png", "goldenweek": "npc/kimono_girl.png"})
 ALTO.update({"mr3": 28, "goldenweek": 23})
 
+# ---- Isla de Drum ----
+DS["chopper"] = ("dr_chopper", _wp((110, 186, 264)), _wp((678, 793, 913, 567)), _wp((74, 92)))
+for _n, _x in (("lapahn", (542, 595, 645)), ("bear", (759, 810, 862)), ("walkie", (974, 1027, 1081)),
+               ("reno", (1191, 1242, 1292)), ("cabra", (1405, 1455, 1502))):
+    DS[_n] = ("dr_fauna", _wp(_x), _wp((801, 868, 936, 734)), _wp((50, 64)))
+SUSTITUYE.update({"chopper": "npc/camper.png", "lapahn": "npc/pikachu_npc.png", "bear": "npc/red.png",
+                  "walkie": "npc/reds_mom.png", "reno": "npc/rocket_grunt_f.png", "cabra": "npc/sailor.png",
+                  "kureha": "npc/nurse_joy.png", "hiriluk": "npc/delivery_guy.png", "maria": "npc/teala.png",
+                  "isshi": "npc/medium2.png", "dalton": "npc/fisherman.png", "wapol": "npc/pokefan_f.png",
+                  "chess": "npc/psychic.png", "kuromarimo": "npc/mystery_gift_deliveryman.png",
+                  "soldado_dr": "npc/frontier_booth_attendant.png",
+                  "aldeano_dr": "npc/frontier_multi_attendant.png", "aldeano_dr2": "npc/kid_with_nds.png",
+                  "aldeana_dr": "npc/parasol_lady.png", "aldeana_dr2": "npc/picnicker.png",
+                  "nino_dr": "npc/cashier_m.png", "nina_dr": "npc/radio_tower_attendant.png"})
+ALTO.update({"chopper": 23, "lapahn": 30, "bear": 30, "walkie": 27, "reno": 28, "cabra": 24})
+
 
 def grandes(destino):
     base = os.path.join(destino, "files", "fielddata", "field_sprites", "follower_pokemon")

@@ -1342,6 +1342,145 @@ def little_garden():
                 bloqueos=p.bloqueos, adornos=a)
 
 
+def isla_drum():
+    """La isla de invierno, según su mapa: el muelle del sur entre témpanos, las tres aldeas de casas
+    redondas (Bighorn al oeste, Cocoa Weed al este y Gyasta al sureste), la cabaña del médico con su
+    árbol pelado, el río helado con sus puentes y la subida entre paredes de nieve hasta el castillo."""
+    p = Plano(3, 3, fondo="~")
+    a = []
+    r = random.Random(21)
+
+    def mata(tex, x, z, ancho, alto, caida=8, base=16.0, uv=None):
+        a.append(("mata", tex, x, z, ancho, alto, caida, base, uv or (0, 0, ancho, alto)))
+
+    def camino(*puntos):
+        for (x0, z0), (x1, z1) in zip(puntos, puntos[1:]):
+            p.caja(min(x0, x1), min(z0, z1), max(x0, x1) + 3, max(z0, z1) + 3, "p")
+
+    def choza(tex, x, z):
+        """Casa redonda con la puerta en la casilla (x, z - 1)."""
+        mata(tex, x + 0.5, z + 0.1, 64, 64, 20)
+        p.bloqueos.update((x + dx, z - dz) for dx in (-1, 0, 1) for dz in (1, 2))
+
+    for z0, x0, x1, z1 in ((2, 22, 74, 6), (6, 12, 86, 16), (16, 6, 90, 44), (44, 3, 93, 70), (70, 6, 90, 78),
+                           (78, 16, 80, 82)):
+        p.caja(x0, z0, x1, z1, "n")
+
+    # las montañas: la del castillo en el centro y los picos de los lados
+    p.caja(28, 2, 68, 46, "W")
+    p.caja(32, 2, 64, 40, "w")
+    for x0, z0, x1, z1 in ((8, 16, 18, 28), (78, 20, 88, 34), (13, 34, 21, 40), (73, 8, 82, 16)):
+        p.caja(x0, z0 + 1, x1, z1 - 1, "w")
+        p.caja(x0 + 1, z0, x1 - 1, z1, "w")
+
+    # el patio del castillo, la subida en zigzag y los caminos de las aldeas
+    p.caja(37, 9, 60, 25, "#")
+    camino((45, 44), (45, 40), (36, 40), (36, 33), (55, 33), (55, 27), (47, 27), (47, 23))
+    camino((45, 80), (45, 43))
+    camino((45, 54), (17, 54))
+    camino((45, 54), (78, 54))
+    camino((45, 72), (76, 72))
+    camino((45, 68), (14, 68), (14, 70))
+
+    # las paredes que quedarían delante del jugador se rebajan para no taparlo
+    antes = [fila[:] for fila in p.g]
+    for z in range(p.h):
+        for x in range(p.w):
+            if antes[z][x] in "Ww":
+                for d, letra in ((1, "u"), (2, "u"), (3, "W"), (4, "W")):
+                    if z - d >= 0 and antes[z - d][x] in "p#":
+                        p.g[z][x] = letra if letra == "u" or antes[z][x] == "w" else antes[z][x]
+                        break
+
+    # el río helado, con sus dos puentes de piedra, y la laguna junto a Cocoa Weed
+    p.caja(61, 46, 65, 78, "I")
+    for z in (54, 72):
+        p.caja(61, z, 65, z + 3, "#")
+        for x in range(61, 65):
+            mata("op_sillar", x + 0.5, z - 0.05, 16, 10, 3, 16.0, (0, 0, 16, 16))
+    mata("op_hielofall", 63.0, 46.2, 56, 80, 8, 16.0, (0, 0, 32, 64))
+    p.caja(68, 62, 76, 67, "i")
+
+    # el muelle del sur y los témpanos
+    p.caja(44, 80, 50, 91, "=")
+    for x, z in ((34, 88), (38, 93), (56, 89), (62, 85), (28, 86), (8, 84), (86, 84), (70, 92), (20, 91),
+                 (2, 40), (93, 30), (4, 8)):
+        a.append(("losa", "op_tempano", x, z, 2, 2, 13.5))
+
+    # ---- el castillo: la fachada, las dos torres, los tejados y los estandartes del copo
+    p.bloqueos.update((x, z) for x in range(37, 60) for z in range(4, 9))
+    a.append(("muro", "op_muro", 41, 56, 16, 72, 9.0, 0))
+    for x0 in (42, 52):
+        a.append(("muro", "op_ventanal", x0, x0 + 3, 24, 56, 9.05, 0))
+    a.append(("muro", "op_portal", 47, 50, 16, 48, 9.1, 0))
+    for x0 in (37, 56):
+        a.append(("muro", "op_muro", x0, x0 + 4, 16, 104, 9.2, 0))
+        a.append(("muro", "op_ventanal", x0 + 1, x0 + 3, 40, 72, 9.25, 0))
+        a.append(("techo", "op_tejado", x0, x0 + 4, 104, 136, 9.3, 6.0))
+    a.append(("techo", "op_tejado", 41, 56, 72, 96, 9.15, 5.0))
+    for x in (45.5, 51.5):
+        mata("op_copo", x, 9.4, 16, 32, 2, 36.0, (0, 0, 16, 32))
+    for x0 in (45, 50):                                       # los pilares de la entrada del patio
+        a.append(("muro", "op_muro", x0, x0 + 2, 16, 44, 24.0, 0))
+        mata("op_copo", x0 + 1.0, 24.1, 16, 32, 2, 16.0, (0, 0, 16, 32))
+        p.bloqueos.update(((x0, 23), (x0 + 1, 23)))
+
+    # ---- Bighorn (oeste): los grandes cuernos sobre la casa principal y el puesto de la Cruz
+    for x, z in ((11, 52), (31, 52), (11, 64), (31, 64), (22, 64)):
+        choza("op_chozam", x, z)
+    choza("op_chozam", 22, 52)                                # la casa de Dalton
+    mata("op_cuernos", 22.5, 50.4, 64, 32, 6, 62.0, (0, 0, 64, 32))
+    mata("op_cruz", 11.5, 51.6, 16, 16, 2, 58.0, (0, 0, 16, 16))
+    for x in list(range(6, 16)) + list(range(19, 28)):        # la valla de piedra, con su entrada
+        if x not in (13, 14):
+            mata("op_sillar", x + 0.5, 46.0, 16, 12, 3, 16.0, (0, 0, 16, 16))
+            p.bloqueos.add((x, 45))
+    # ---- Cocoa Weed (este), de tejados verdes
+    for x, z in ((70, 52), (78, 51), (86, 54), (72, 61), (83, 62)):
+        choza("op_chozav", x, z)
+    # ---- Gyasta (sureste), de tejados azules
+    for x, z in ((68, 70), (78, 69), (86, 72), (70, 78), (82, 78)):
+        choza("op_chozaa", x, z)
+    # ---- la cabaña del médico y su árbol
+    mata("op_cabana", 14.5, 66.1, 64, 64, 20)
+    p.bloqueos.update((x, z) for x in (13, 14, 15) for z in (64, 65))
+    mata("op_aseco", 9.0, 68.0, 32, 64, 14)
+    p.bloqueos.add((8, 67))
+    # el teleférico, colgado sobre las paredes del este
+    for x, z, h in ((70.0, 30.0, 70.0), (82.0, 40.0, 56.0)):
+        mata("op_cable", x, z, 32, 32, 4, h, (0, 0, 32, 32))
+
+    # el pinar y las rocas: todo lo que no es camino, aldea ni claro
+    claros = ((8, 46, 34, 66), (66, 45, 90, 80), (8, 60, 22, 72), (36, 76, 56, 82), (30, 56, 42, 70),
+              (64, 42, 74, 50), (8, 42, 20, 50))
+    ocupado = set(p.bloqueos)
+    for z in range(4, 82, 2):
+        for x in range(4 + (z // 2) % 2, 92, 2):
+            if any(x0 <= x < x1 and z0 <= z < z1 for x0, z0, x1, z1 in claros):
+                continue
+            vecinas = [(x + i, z + j) for i in (-2, -1, 0, 1, 2) for j in (-2, -1, 0, 1)]
+            if any(0 <= i < p.w and 0 <= j < p.h and p.g[j][i] in "p#=" for i, j in vecinas):
+                continue
+            if p.g[z][x] != "n" or (x, z) in ocupado or p.g[z][x + 1] != "n":
+                continue
+            if r.random() < 0.55:
+                mata("op_pino", x + 1.0, z + 0.9, 32, 64, 18, 16.0, (0, 0, 32, 64))
+                p.bloqueos.update(((x, z), (x + 1, z)))
+    for x, z in ((40, 46), (53, 46), (30, 50), (57, 66), (38, 60), (53, 62), (27, 73), (58, 80), (40, 75),
+                 (88, 42), (6, 56), (89, 66), (56, 44), (33, 44)):
+        if p.g[z][x] == "n" and (x, z) not in p.bloqueos:
+            mata("op_rnieve", x + 0.5, z + 0.9, 32, 32, 10, 16.0, (0, 0, 32, 32))
+            p.bloqueos.add((x, z))
+    for x, z in ((2, 30), (1, 62), (12, 88), (94, 50), (92, 80), (76, 88)):
+        p.poner(x, z, "R")
+    p.objeto(CARTEL, 43, 79)
+    p.objeto(CARTEL, 48, 46)
+    p.puertas = {"dalton": (22, 51), "hiriluk": (14, 65), "clinica": (48, 8)}
+    return dict(nombre="Isla de Drum", clave="drum", mapa=51, mapa_nombre="MAP_PEWTER",
+                matriz=None, ancho=3, alto=3, rejilla=p.rejilla(), edificios=p.edificios, puertas=p.puertas,
+                bloqueos=p.bloqueos, adornos=a)
+
+
 COSTA = 8          # casillas de bosque alrededor de cada isla antes de que empiece el mar
 
 
@@ -1407,7 +1546,8 @@ EAST_BLUE = [enmarcar(i) for i in (villa_foosha(), barco_alvida(), shells_town()
 # pasa de una a otra navegando hasta el borde. (matriz que ocupa, juego de área del exterior, isla)
 # El juego de área 3 usa los edificios 2 y las texturas 3; el 4, los 3 y 4; el 5, los 4 y 5; el 8, los 7 y 8
 GRAND_LINE = [("map_matrix_0047_D27R0101", 3, enmarcar(whiskey_peak())),
-              ("map_matrix_0002_D01R0101", 4, enmarcar(little_garden()))]
+              ("map_matrix_0002_D01R0101", 4, enmarcar(little_garden())),
+              ("map_matrix_0003_D02R0101", 5, enmarcar(isla_drum()))]
 EDIFICIOS_DE_AREA = {2: 0, 3: 2, 4: 3, 5: 4, 8: 7}
 TEXTURAS_DE_AREA = {2: 2, 3: 3, 4: 4, 5: 5, 8: 8}
 # por dónde se cruza de un mundo al siguiente, en casillas del plano de cada isla (todo agua):
@@ -1417,6 +1557,8 @@ EAST_BLUE[-1]["salida"] = (90, 44)          # Cabos Gemelos
 GRAND_LINE[0][2]["llegada"] = (-6, 56)      # Whiskey Peak
 GRAND_LINE[0][2]["salida"] = (101, 56)
 GRAND_LINE[1][2]["llegada"] = (52, 92)      # Little Garden: en la cala
+GRAND_LINE[1][2]["salida"] = (60, 92)
+GRAND_LINE[2][2]["llegada"] = (53, 92)      # Isla de Drum: junto al muelle
 
 
 def _mundo(islas):

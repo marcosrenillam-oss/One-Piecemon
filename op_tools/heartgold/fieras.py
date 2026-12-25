@@ -29,10 +29,12 @@ ZONAS = {
     "loguetown": ("R30", 32, ("RATTATA", "RATICATE", "FEAROW"), [(33, 78, 40, 82), (120, 78, 127, 82)]),
     # Grand Line: en Whiskey Peak rondan los cazarrecompensas sin nombre
     "little": ("R31", 44, ("PARAS", "VENOMOTH", "DIGLETT"), [(65, 88, 69, 93), (86, 63, 92, 67), (76, 41, 81, 45)]),
+    "drum": ("R32", 54, ("POLIWAG", "ABRA", "POLIWHIRL"),
+             [(49, 90, 54, 94), (83, 107, 88, 111), (97, 89, 102, 93), (83, 89, 88, 93)]),   # la nieve alta
     "whiskey": ("T01", 36, ("SPEAROW", "EKANS", "FEAROW"), [(64, 42, 72, 46), (105, 50, 111, 55), (36, 61, 40, 65)]),
 }
 # los dos pueblos cuyo mapa original no tenía encuentros usan el banco de una ruta que aquí no existe
-BANCOS_PRESTADOS = {"AZALEA": "R29", "GOLDENROD": "R30", "VIRIDIAN": "R31"}
+BANCOS_PRESTADOS = {"AZALEA": "R29", "GOLDENROD": "R30", "VIRIDIAN": "R31", "PEWTER": "R32"}
 FRECUENCIA = 20
 
 
@@ -49,8 +51,8 @@ def sembrar(clave, rejilla):
     for x0, z0, x1, z1 in ZONAS.get(clave, (None, 0, (), []))[3]:
         for z in range(z0, z1):
             for x in range(x0, x1):
-                assert filas[z][x] in ".,fF", (clave, x, z, filas[z][x])
-                filas[z][x] = "h"
+                assert filas[z][x] in ".,fFn", (clave, x, z, filas[z][x])
+                filas[z][x] = "z" if filas[z][x] == "n" else "h"
     return ["".join(f) for f in filas]
 
 

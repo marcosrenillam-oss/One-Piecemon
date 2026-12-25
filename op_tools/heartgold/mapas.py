@@ -145,6 +145,14 @@ TERRENO = {
     "o": ("op_rocaroja", False),  # saliente de roca roja por el que se camina
     "Q": ("op_rocaroja", True),   # acantilado rojo
     "q": ("op_rocaroja", True),   # acantilado rojo, segundo escalón
+    "n": ("op_nieve", False),     # nieve
+    "p": ("op_nievep", False),    # senda pisada en la nieve
+    "i": ("op_hielo", False),     # hielo que se pisa
+    "I": ("op_hielo", True),      # río helado: hay que ir por el puente
+    "z": ("op_nieve", False),     # matas nevadas: salen enemigos
+    "u": ("op_nieve", True),      # repecho nevado
+    "W": ("op_nieve", True),      # acantilado nevado
+    "w": ("op_nieve", True),      # acantilado nevado, segundo escalón
 }
 AGUA = 0x0015                  # TILE_BEHAVIOR_WATER_SEA, sin bloquear: solo entra la balsa
 ORILLA_DEL_MUNDO = 12          # casillas cerradas en el borde del mundo, para no ver el vacío
@@ -221,7 +229,42 @@ def adornos(lz, lista, ox, oz):
                           ((x0 + 16 * an, y, z0 + 16 * fo), (32, 32)), ((x0 + 16 * an, y, z0), (32, 0))])
 
 
-ALTO_ROCA = {"Q": 40.0, "q": 66.0}
+ALTO_ROCA = {"Q": 40.0, "q": 66.0, "u": 28.0, "W": 44.0, "w": 66.0}
+# letra de acantilado -> (textura de arriba, textura de la pared)
+ROCAS = {"Q": ("op_rocaroja", "op_paredroja"), "q": ("op_rocaroja", "op_paredroja"),
+         "u": ("op_nieve", "op_pnieve"), "W": ("op_nieve", "op_pnieve"), "w": ("op_nieve", "op_pnieve")}
+
+
+def _costados(lz, rejilla, mar):
+    """Las paredes de los lados de un acantilado (la cámara las ve de refilón): sin ellas queda una raja
+    negra. Se juntan las casillas seguidas de una misma columna en una sola cara."""
+    def alto(tx, ty):
+        c = rejilla[ty][tx]
+        return ALTO_ROCA.get(c, mar if c in "~R=" else SUELO)
+
+    for tx in range(32):
+        for lado in (-1, 1):
+            if not 0 <= tx + lado < 32:
+                continue
+            ty = 0
+            while ty < 32:
+                c = rejilla[ty][tx]
+                y, base = ALTO_ROCA.get(c), alto(tx + lado, ty)
+                if y is None or base >= y:
+                    ty += 1
+                    continue
+                fin = ty + 1
+                while (fin < 32 and fin - ty < 8 and ALTO_ROCA.get(rejilla[fin][tx]) == y
+                       and alto(tx + lado, fin) == base):
+                    fin += 1
+                x = -256 + 16 * tx + (16 if lado > 0 else 0)
+                z0, z1 = -256 + 16 * ty, -256 + 16 * fin
+                if lado > 0:                                    # el orden da la cara hacia fuera
+                    z0, z1 = z1, z0
+                largo, h = abs(z1 - z0), y - base
+                lz.cara(ROCAS[c][1], [((x, base, z0), (0, h)), ((x, base, z1), (largo, h)),
+                                      ((x, y, z1), (largo, 0)), ((x, y, z0), (0, 0))])
+                ty = fin
 
 
 def geometria(rejilla, mar=MAR, orilla=True, extras=(), origen=(0, 0), debajo=None):
@@ -234,7 +277,7 @@ def geometria(rejilla, mar=MAR, orilla=True, extras=(), origen=(0, 0), debajo=No
             cx, cz = -256 + 16 * tx + 8, -256 + 16 * ty + 8
             if c == "~" or c == "R":
                 lz.suelo(tex, tx, ty, y=mar)
-                if orilla and ty and rejilla[ty - 1][tx] not in "~R=oQq":     # orilla: baja hasta el agua con espuma
+                if orilla and ty and rejilla[ty - 1][tx] not in "~R=oQquWw":     # orilla: baja hasta el agua con espuma
                     x0, z0 = -256 + 16 * tx, -256 + 16 * ty
                     s0 = (16 * tx) % 32
                     lz.cara("swave_p", [((x0, SUELO, z0), (s0, 0)), ((x0, mar, z0 + 6), (s0, 16)),
@@ -242,15 +285,16 @@ def geometria(rejilla, mar=MAR, orilla=True, extras=(), origen=(0, 0), debajo=No
             elif c == "=":
                 lz.suelo("sea_un", tx, ty, y=mar)
                 lz.suelo(tex, tx, ty)
-            elif c in "Qq":
+            elif c in ROCAS:
                 y = ALTO_ROCA[c]
-                lz.suelo("op_rocaroja", tx, ty, y=y)
+                cima, pared = ROCAS[c]
+                lz.suelo(cima, tx, ty, y=y)
                 sur = rejilla[ty + 1][tx] if ty + 1 < 32 else (debajo[tx] if debajo else c)
                 base = ALTO_ROCA.get(sur, mar if sur in "~R=" else SUELO)
                 if base < y:                                   # pared hasta lo que haya delante
                     z, x0 = -256 + 16 * (ty + 1), -256 + 16 * tx
                     s0, alto = (16 * tx) % 32, y - base
-                    lz.cara("op_paredroja", [((x0, base, z), (s0, alto)), ((x0 + 16, base, z), (s0 + 16, alto)),
+                    lz.cara(pared, [((x0, base, z), (s0, alto)), ((x0 + 16, base, z), (s0 + 16, alto)),
                                              ((x0 + 16, y, z), (s0 + 16, 0)), ((x0, y, z), (s0, 0))])
             elif c == "o":
                 lz.suelo(tex, tx, ty)
@@ -275,6 +319,8 @@ def geometria(rejilla, mar=MAR, orilla=True, extras=(), origen=(0, 0), debajo=No
                 lz.suelo("flower02", tx, ty, y=17.0, tam=16)
             elif c == "h":
                 lz.mata("egrass", cx, cz + 4, 16, 14, 8)
+            elif c == "z":
+                lz.mata("op_mnieve", cx, cz + 4, 16, 14, 8)
             elif c == "v":
                 lz.mata("fence_b", cx, cz + 6, 16, 16, 11, uv=(8, 0, 24, 16))
             elif c == "R":
@@ -285,10 +331,11 @@ def geometria(rejilla, mar=MAR, orilla=True, extras=(), origen=(0, 0), debajo=No
                 lz.mata("egrass_u", cx, cz + 5, 16, 12, 6)
             if bloq:
                 permisos[32 * ty + tx] = 0x8000
-            elif c == "h":
+            elif c in "hz":
                 permisos[32 * ty + tx] = 0x0002                 # hierba alta: salen enemigos salvajes
             elif c == "~":
                 permisos[32 * ty + tx] = AGUA
+    _costados(lz, rejilla, mar)
     lz.fundir()                 # el suelo va antes que los árboles en la lista de dibujo
     # árboles, de atrás hacia delante
     for ty, fila in enumerate(rejilla):

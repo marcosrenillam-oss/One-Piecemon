@@ -76,7 +76,27 @@ TABLAS = {
     "goldenweek": ("12-Little-Garden/Combate/05-Miss-Goldenweek.png", 325, 503,
                    [328, 372, 414, 455, 495, 537, 579, 621, 662, 702, 742, 782, 823, 862, 902, 943, 984, 1025,
                     1063, 1114, 1171, 1252], True),
+    # ---- Isla de Drum: los tres fotogramas en columnas fijas (ver COLUMNAS) ----
+    "chopper": ("13-Isla-de-Drum/Combate/07-chopper-combate.png", None, None,
+                [325, 366, 406, 447, 487, 528, 568, 608, 648, 687, 723, 761, 798, 837, 874, 912, 950, 987, 1024, 1062,
+                 1104, 1165], True),
+    "wapol": ("13-Isla-de-Drum/Combate/09-wapol-combate.png", None, None,
+              [362, 412, 462, 511, 562, 608, 655, 701, 749, 798, 846, 892, 940, 986, 1035, 1087, 1135, 1185, 1239,
+               1297, 1363, 1463], True),
+    "dalton": ("13-Isla-de-Drum/Combate/11-dalton-combate.png", None, None,
+               [510, 552, 597, 642, 685, 730, 773, 817, 859, 901, 943, 987, 1030, 1072, 1116, 1158, 1204, 1250, 1297,
+                1343, 1394, 1457], True),
 }
+# fotogramas en columnas fijas (dibujos hechos de varios trozos: flechas, lazos...)
+COLUMNAS = {
+    "chopper": ((546, 592), (592, 638), (638, 694)), "wapol": ((236, 300), (300, 366), (366, 440)),
+    "dalton": ((266, 322), (322, 378), (378, 443)), "chess": ((90, 140), (140, 188), (188, 247)),
+    "kuromarimo": ((600, 648), (648, 697), (697, 754)), "chessmarimo": ((1110, 1158), (1158, 1204), (1204, 1262)),
+}
+# las tres tablas de la lámina 13: siete técnicas, con los fotogramas debajo del nombre
+_BANDAS = [(392, 440), (478, 528), (566, 616), (654, 704), (741, 791), (826, 874), (914, 972)]
+for _q in ("chess", "kuromarimo", "chessmarimo"):
+    TABLAS[_q] = ("13-Isla-de-Drum/Combate/13-chess-kuromarimo-combate.png", None, None, _BANDAS, True)
 
 
 def sobre_marino(rgb):
@@ -196,6 +216,29 @@ def solo_efecto_de_sanji(rgb, m):
     return m & (azul | fuego | morado | corazon)
 
 
+def sin_hilos(m):
+    """Fuera las rayitas verticales sueltas (restos del borde de la tabla)."""
+    m = m.copy()
+    visto = np.zeros(m.shape, bool)
+    for y0, x0 in zip(*np.nonzero(m)):
+        if visto[y0, x0]:
+            continue
+        pila, trozo = [(y0, x0)], []
+        visto[y0, x0] = True
+        while pila:
+            y, x = pila.pop()
+            trozo.append((y, x))
+            for yy in (y - 1, y, y + 1):
+                for xx in (x - 1, x, x + 1):
+                    if 0 <= yy < m.shape[0] and 0 <= xx < m.shape[1] and m[yy, xx] and not visto[yy, xx]:
+                        visto[yy, xx] = True
+                        pila.append((yy, xx))
+        ys, xs = np.array(trozo).T
+        if xs.max() - xs.min() < 3 and ys.max() - ys.min() > 5:
+            m[ys, xs] = False
+    return m
+
+
 def recortar(rgb, m):
     ys, xs = np.nonzero(m)
     if len(ys) == 0:
@@ -278,8 +321,18 @@ def de_la_lamina(carpeta, quien):
     lamina, x0, x1, lineas, animado = TABLAS[quien]
     A = np.asarray(Image.open(os.path.join(carpeta, lamina)).convert("RGB"))
     out = []
-    for n in range(21):
-        if quien == "luffy":
+    bandas = lineas if lineas and isinstance(lineas[0], tuple) else None
+    for n in range(len(bandas) if bandas else 21):
+        if quien in COLUMNAS:
+            y0, y1 = bandas[n] if bandas else (lineas[n] + 4, lineas[n + 1] - 3)
+            ims = []
+            for a, b in COLUMNAS[quien]:
+                rgb, m = casilla(A, (a, y0, b, y1))
+                m = sin_hilos(m)
+                im = recortar(rgb, m)
+                if im is not None and m.sum() > 6:
+                    ims.append(im)
+        elif quien == "luffy":
             ims = []
             for a, b in LUFFY_X:
                 rgb, m = casilla(A, (a, LUFFY_Y[n] - 10, b, LUFFY_Y[n] + 10))
