@@ -107,19 +107,24 @@ COMBATE = {
     1181: "{ALN_CENTER}¡Olvidar una técnica!",
     1182: "{ALN_CENTER}¡Conservar las de antes!",
     1183: "¿Qué técnica quieres\nolvidar?" + SN,
+    1184: "Bueno, entonces...\r",
     1185: "¿Dejar de aprender\nesta técnica nueva?" + SN,
     1186: "{ALN_CENTER}¡Renunciar a {6.0}!",
     1187: "{ALN_CENTER}¡No renunciar a {6.0}!",
+    1188: "{1.0} no ha aprendido\n{6.1}.\r",
     1189: PUF,
     1190: "{1.0} ha olvidado\n{6.1}.\r",
     1191: "Y...\r",
     1192: "¡{1.0} aprende\n{6.1}!" + FIN,
+    1193: "{1.0} quiere aprender\n{6.1}.\r",
     1194: "Pero {1.0} ya sabe\ncuatro técnicas.\r",
+    1195: "¿Olvidar una técnica? " + SN,
     1196: "¿Qué técnica quieres olvidar?\r",
     1197: "¿Dejar de aprender\n{6.0}? " + SN,
     1198: "{1.0} no ha aprendido\n{6.1}.\r",
     1199: PUF,
     1200: "{1.0} ha olvidado\n{6.1}.\r",
+    1201: "Y...\r",
     1202: "¡{1.0} aprende\n{6.1}!" + FIN,
     1203: "¡Sube {13.1}\nde {1.0}!",
     1212: "{1.0} ya no está\nconfuso.",
@@ -128,6 +133,14 @@ COMBATE = {
     1225: "{1.0}, ¡vuelve!",
     1246: "¡{1.0} te planta cara!",
 }
+
+# msg_0300: aprender una técnica desde la pantalla de la banda
+APRENDER = {53: "{1.0} quiere aprender\n{6.1}.\rPero {1.0} ya sabe\ncuatro técnicas.\r¿Olvidamos una para\naprender {6.1}?",
+            56: "¿Dejar de enseñar\n{6.1}?", 59: "{1.0} no ha aprendido\n{6.1}.\r",
+            60: "¿Qué técnica\nhay que olvidar?\r",
+            61: PUF + "{1.0} ha olvidado\n{6.1}.\rY...\r",
+            62: "¡{1.0} aprende\n{6.1}!{WAIT 4}{WAIT 2}\r"}
+
 
 # msg_0443: cuadro de subida de nivel
 NIVEL = {1: "Ataque", 2: "Defensa", 3: "Velocidad", 4: "At. Esp.", 5: "Def. Esp.", 8: "PS máx."}
@@ -165,6 +178,7 @@ def traducir(phg):
     _cambia(phg, "msg_0006", BANDA)
     _cambia(phg, "msg_0197", COMBATE)
     _cambia(phg, "msg_0443", NIVEL)
+    _cambia(phg, "msg_0300", APRENDER)
     # «X usa Tal»: tres mensajes por técnica (propio, salvaje y rival)
     nombres = json.load(open(os.path.join(phg, "files", "msgdata", "msg", "msg_0750.json")))["messages"]
     usa = {}

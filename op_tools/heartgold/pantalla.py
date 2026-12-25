@@ -863,6 +863,58 @@ def combate_sin_bolas(phg):
     open(ruta, "wb").write(nsbmd.narc_escribir(narc, fnt))
 
 
+def timon_de_evolucion(phg):
+    """Mientras un tripulante cambia de forma, la pantalla de abajo (a/2/3/7: dibujo 16, mapa 17)
+    enseñaba una Poké Ball grande: en su lugar, el timón, con su mismo gris."""
+    ruta = os.path.join(phg, "files", "a", "2", "3", "7")
+    narc, fnt = nsbmd.narc_leer(open(ruta, "rb").read())
+    narc = list(narc)
+    comprimido = [narc[i][:1] == b"\x10" for i in (16, 17)]
+    cg = bytearray(abre(narc[16]) if comprimido[0] else narc[16])
+    sc = bytearray(abre(narc[17]) if comprimido[1] else narc[17])
+    mapa = list(struct.unpack_from("<1024H", sc, 36))
+    a = np.zeros((256, 256), np.uint8)
+    for i, e in enumerate(mapa):
+        t = _pixeles(cg[48 + 32 * (e & 0x3FF):80 + 32 * (e & 0x3FF)])
+        t = t[::-1 if e & 0x800 else 1, ::-1 if e & 0x400 else 1]
+        a[8 * (i // 32):8 * (i // 32) + 8, 8 * (i % 32):8 * (i % 32) + 8] = t
+
+    y, x = np.mgrid[0:256, 0:256] + 0.5
+    r = np.hypot(x - 128, y - 96)
+    ang = np.arctan2(y - 96, x - 128)
+    paso = math.pi / 4
+    lado = r * np.sin(np.abs((ang + paso / 2) % paso - paso / 2))
+    grueso = np.where(r < 45, 4.0, np.where(r < 54, 6.0, 6.0 - (r - 54) * 0.9))
+    rueda = ((r >= 31) & (r <= 43)) | (r <= 13) | ((r < 31) & (lado <= 4.5)) | ((r > 43) & (r <= 60) & (lado <= grueso))
+    bola = r <= 64
+    a[bola] = 0xB
+    a[rueda] = 9
+
+    celdas = [i for i in range(1024) if bola[8 * (i // 32):8 * (i // 32) + 8, 8 * (i % 32):8 * (i % 32) + 8].any()]
+    ocupadas = {mapa[i] & 0x3FF for i in range(1024) if i not in set(celdas)}
+    libres = [n for n in range((len(cg) - 48) // 32) if n not in ocupadas]
+    vistos = {}
+    for n in ocupadas:                                        # las que ya hay sirven también aquí
+        t = _pixeles(cg[48 + 32 * n:80 + 32 * n])
+        for h in (0, 1):
+            for v in (0, 1):
+                vistos.setdefault(t[::-1 if v else 1, ::-1 if h else 1].tobytes(), n | h << 10 | v << 11)
+    for i in celdas:
+        t = a[8 * (i // 32):8 * (i // 32) + 8, 8 * (i % 32):8 * (i % 32) + 8]
+        if t.tobytes() not in vistos:
+            assert libres, "no quedan casillas para el timón de la evolución"
+            n = libres.pop(0)
+            cg[48 + 32 * n:80 + 32 * n] = _casilla(t)
+            for h in (0, 1):
+                for v in (0, 1):
+                    vistos.setdefault(t[::-1 if v else 1, ::-1 if h else 1].tobytes(), n | h << 10 | v << 11)
+        mapa[i] = vistos[t.tobytes()] | (mapa[i] & 0xF000)
+    struct.pack_into("<1024H", sc, 36, *mapa)
+    narc[16] = lz10(bytes(cg)) if comprimido[0] else bytes(cg)
+    narc[17] = lz10(bytes(sc)) if comprimido[1] else bytes(sc)
+    open(ruta, "wb").write(nsbmd.narc_escribir(narc, fnt))
+
+
 def construir(phg):
     n = poner(phg, "files/a/0/1/4", 7, 8, 9, campo())
     timon_de_combate(phg)
@@ -879,6 +931,7 @@ def construir(phg):
     emblemas_de_ficha(phg)
     emblemas_de_mochila(phg)
     combate_sin_bolas(phg)
+    timon_de_evolucion(phg)
     print("pantalla de abajo: timón en el mapa (%d casillas) y en el combate" % n)
 
 
