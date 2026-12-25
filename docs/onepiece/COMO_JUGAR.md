@@ -28,3 +28,26 @@ xdelta3 -d -s HeartGold.nds one-piecemon-eastblue.xdelta one-piecemon.nds
   Menu++) no está probado.
 - Se viaja con la balsa amarrada en cada puerto.
 - A los jefes se les desafía hablando con ellos.
+
+## Jefes, banderas y niveles
+
+Cada jefe entrega una **bandera pirata**, que hace de medalla: sin ella la balsa no zarpa
+hacia la isla siguiente. Las banderas se ven en la ficha del capitán. La banda no puede
+pasar del nivel máximo de la isla (lo avisan el cartel del puerto y la llegada en balsa):
+
+| Isla | Jefe (y su nivel) | Nivel máximo | Al ganar su bandera |
+|---|---|---|---|
+| Villa Foosha | Higuma, 9 | 9 | 13 |
+| Barco de Alvida | Alvida, 13 | 13 | 18 |
+| Shells Town | Morgan, 18 | 18 | 22 |
+| Orange Town | Buggy, 22 | 22 | 26 |
+| Villa Syrup | Kuro, 26 | 26 | 30 |
+| El Cucharón Dorado | Don Krieg, 30 | 30 | 34 |
+| Isla Conomi | Arlong, 34 | 34 | 37 |
+| Loguetown | Smoker, 37 | 37 | 45 |
+
+- Un jefe vencido deja que su experiencia llegue hasta el nivel siguiente.
+- Los tripulantes que no pelean reciben la mitad de la experiencia.
+- Tras cada bandera hay un recuerdo en sepia: se pasa con A o B.
+- Luffy cambia de forma en el nivel 45 (y después en el 65, 75 y 85, a los que en East Blue
+  todavía no se llega). Su muñeco del mapa cambia con él.
