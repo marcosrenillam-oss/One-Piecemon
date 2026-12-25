@@ -63,7 +63,28 @@ TABLAS = {
     "robin": ("11-Whiskey-Peak/Combate/05-Nico-Robin.png", 636, 774,
               [133, 203, 268, 334, 399, 465, 529, 590, 651, 711, 767, 826, 881, 935, 990, 1049, 1105, 1158,
                1213, 1271, 1331, 1402], True),
+    # ---- Little Garden ----
+    "dorry": ("12-Little-Garden/Combate/01-Dorry.png", 523, 715,
+              [147, 203, 263, 322, 382, 441, 501, 562, 622, 681, 737, 793, 851, 909, 964, 1020, 1076, 1133,
+               1190, 1248, 1311, 1388], True),
+    "brogy": ("12-Little-Garden/Combate/02-Brogy.png", 379, 678,
+              [282, 324, 366, 410, 458, 504, 548, 593, 634, 676, 717, 762, 804, 844, 884, 924, 960, 1001, 1042,
+               1088, 1138, 1203], True),
+    "mr3": ("12-Little-Garden/Combate/03-Mr3.png", 331, 594,
+            [398, 435, 470, 505, 540, 574, 606, 640, 670, 700, 732, 764, 796, 827, 858, 890, 922, 956, 988,
+             1022, 1054, 1102], True),
+    "goldenweek": ("12-Little-Garden/Combate/05-Miss-Goldenweek.png", 325, 503,
+                   [328, 372, 414, 455, 495, 537, 579, 621, 662, 702, 742, 782, 823, 862, 902, 943, 984, 1025,
+                    1063, 1114, 1171, 1252], True),
 }
+
+
+def sobre_marino(rgb):
+    """En la lámina de Dorry los efectos van sobre casillas azul marino: se queda lo claro."""
+    a = rgb.astype(int)
+    m = (a[..., 0] + a[..., 1] + a[..., 2] > 270) | (a[..., 2] > 170)
+    m[:, :2] = m[:, -2:] = False
+    return sin_rayas(m)
 
 
 def sin_flechas(rgb, m):
@@ -90,6 +111,11 @@ def sin_flechas(rgb, m):
                 (rgb[ys, xs].max(axis=1) < 170).mean() > 0.45:
             m[ys, xs] = False
     return m
+
+
+def flecha_negra(t):
+    a = np.asarray(t)
+    return (a[a[..., 3] > 0][:, :3].max(axis=1) < 120).mean() > 0.3
 
 
 def es_flecha(t):
@@ -265,6 +291,8 @@ def de_la_lamina(carpeta, quien):
             rgb, m = casilla(A, (x0, lineas[n] + margen, x1, lineas[n + 1] - margen + 1))
             if quien == "sanji":
                 m = solo_efecto_de_sanji(rgb, m)
+            if quien == "dorry":
+                m = sobre_marino(rgb)
             if quien == "sanji":                # las tres estelas grandes, de izquierda a derecha
                 partes = [(i, np.asarray(t)[..., 3].astype(bool).sum()) for i, t in enumerate(trozos(rgb, m, 6))]
                 grandes = sorted(sorted(partes, key=lambda x: -x[1])[:3])
@@ -273,7 +301,12 @@ def de_la_lamina(carpeta, quien):
             elif animado:
                 if quien != "mr5":                      # las bombas de Mr. 5 son oscuras: se quedan
                     m = sin_flechas(rgb, m)
-                ims = [t for t in trozos(rgb, m) if not es_flecha(t)][:3]
+                if quien == "dorry":                # sobre marino no hay flechas que quitar
+                    m = sobre_marino(rgb)
+                ims = [t for t in trozos(rgb, m, 6 if quien == "goldenweek" else 3) if not es_flecha(t)]
+                if quien == "brogy":                # sus flechas son más grandes
+                    ims = [t for t in ims if not (t.width <= 15 and t.height <= 21 and flecha_negra(t))]
+                ims = ims[:3]
             else:
                 im = recortar(rgb, m)
                 ims = [im] if im is not None else []

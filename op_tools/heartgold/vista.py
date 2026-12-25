@@ -13,7 +13,7 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import nsbmd
-from islas import ISLAS
+from islas import ISLAS, MUNDOS, TEXTURAS_DE_AREA, EDIFICIOS_DE_AREA
 
 PAR = {0x10: 1, 0x20: 1, 0x21: 1, 0x22: 1, 0x23: 2, 0x24: 1, 0x25: 1, 0x26: 1, 0x27: 1, 0x28: 1,
        0x40: 1, 0x41: 0, 0x14: 1, 0: 0, 0x11: 0, 0x12: 1, 0x13: 1, 0x1b: 3}
@@ -181,12 +181,16 @@ def vista(destino, clave, salida):
     base = os.path.join(destino, "files", "a", "0")
     lee = lambda *p: nsbmd.narc_leer(open(os.path.join(base, *p), "rb").read())[0]
     lands, mapas_tex, modelos, paquetes = lee("6", "5"), lee("4", "4"), lee("4", "0"), lee("7", "0")
-    suelo_tex = nsbmd.texturas(mapas_tex[2], u32(mapas_tex[2], 16))
-    casas_tex = nsbmd.texturas(paquetes[0], u32(paquetes[0], 16))
     isla = next(i for i in ISLAS if i["clave"] == clave)
-    m = open(os.path.join(destino, "files", "fielddata", "mapmatrix", "map_matrix", isla["matriz"] + ".bin"), "rb").read()
+    mundo = MUNDOS[isla["mundo"]]
+    tex = TEXTURAS_DE_AREA[mundo["area"]]
+    casas = EDIFICIOS_DE_AREA[mundo["area"]]
+    suelo_tex = nsbmd.texturas(mapas_tex[tex], u32(mapas_tex[tex], 16))
+    casas_tex = nsbmd.texturas(paquetes[casas], u32(paquetes[casas], 16))
+    m = open(os.path.join(destino, "files", "fielddata", "mapmatrix", "map_matrix", mundo["matriz"] + ".bin"), "rb").read()
     w, h = isla["ancho"], isla["alto"]
-    indices = struct.unpack_from("<%dH" % (w * h), m, len(m) - 2 * w * h)
+    todos = struct.unpack_from("<%dH" % (mundo["ancho"] * mundo["alto"]), m, len(m) - 2 * mundo["ancho"] * mundo["alto"])
+    indices = [todos[(isla["cz"] + y) * mundo["ancho"] + isla["cx"] + x] for y in range(h) for x in range(w)]
     cache, tris = {}, []
 
     def anade(caras, fuente, dx, dy, dz):

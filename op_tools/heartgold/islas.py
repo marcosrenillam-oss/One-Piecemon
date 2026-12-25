@@ -1168,6 +1168,180 @@ def whiskey_peak():
                 bloqueos=p.bloqueos, adornos=a)
 
 
+def little_garden():
+    """La isla prehistórica, según su mapa: la cala del sur, el río que sube hasta el lago del cráter,
+    los dos volcanes, los claros de Dorry y de Brogy, el campamento de cera de Mr. 3, los dos fósiles
+    gigantes y las ruinas del noreste."""
+    p = Plano(3, 3, fondo="~")
+    a = []
+    r = random.Random(12)
+
+    def mata(tex, x, z, ancho, alto, caida=8, base=16.0, uv=None):
+        a.append(("mata", tex, x, z, ancho, alto, caida, base, uv or (0, 0, ancho, alto)))
+
+    def claro(x0, z0, x1, z1, c=":"):
+        """Un claro de esquinas redondeadas."""
+        p.caja(x0 + 2, z0, x1 - 2, z1, c)
+        p.caja(x0, z0 + 2, x1, z1 - 2, c)
+        p.caja(x0 + 1, z0 + 1, x1 - 1, z1 - 1, c)
+
+    def camino(*puntos):
+        for (x0, z0), (x1, z1) in zip(puntos, puntos[1:]):
+            p.caja(min(x0, x1), min(z0, z1), max(x0, x1) + 2, max(z0, z1) + 2, ":")
+
+    # la isla, de costa irregular
+    for z0, x0, x1, z1 in ((2, 14, 82, 6), (6, 8, 90, 14), (14, 5, 93, 30), (30, 3, 94, 52), (52, 5, 92, 72),
+                           (72, 9, 88, 80), (80, 14, 34, 84), (80, 62, 82, 84)):
+        p.caja(x0, z0, x1, z1, ".")
+    # la montaña de los dos volcanes
+    p.caja(30, 0, 66, 9, "M")
+    mata("op_volcan", 39.0, 10.4, 176, 144, 34, 30.0, (0, 0, 64, 64))
+    mata("op_volcan", 56.0, 11.6, 144, 120, 30, 30.0, (0, 0, 64, 64))
+
+    # los claros y los caminos entre ellos
+    claro(36, 14, 46, 25)                         # el claro del duelo, al pie de los volcanes
+    claro(9, 33, 34, 52)                          # Dorry
+    claro(62, 33, 88, 52)                         # Brogy
+    claro(8, 59, 30, 76)                          # el campamento de cera
+    claro(8, 13, 32, 22)                          # fósil norte
+    claro(60, 62, 87, 77)                         # fósil sur
+    claro(74, 6, 90, 15)                          # las ruinas
+    camino((43, 80), (38, 80), (38, 70), (43, 70))            # de la cala al puente de abajo
+    camino((43, 70), (53, 70), (53, 74), (62, 74))            # al fósil sur
+    camino((38, 70), (38, 66), (28, 66))                      # al campamento de cera
+    camino((38, 66), (38, 46), (32, 46))                      # al claro de Dorry
+    camino((38, 46), (55, 46), (55, 42), (64, 42))            # puente del medio y claro de Brogy
+    camino((38, 46), (38, 28), (41, 28), (41, 23))            # al claro del duelo
+    camino((38, 28), (24, 28), (24, 21))                      # al fósil norte
+    camino((41, 28), (74, 28), (74, 22), (78, 22), (78, 14))  # puente de arriba y las ruinas
+    camino((20, 46), (20, 60))
+    camino((76, 50), (76, 64))
+
+    # el río: baja del lago en zigzag hasta la cala, con tres puentes de tablas
+    claro(52, 14, 72, 27, "~")                    # el lago del cráter
+    p.caja(48, 24, 54, 28, "~")
+    for z0, z1, x in ((26, 38, 46), (38, 44, 45), (44, 56, 46), (56, 62, 48), (62, 68, 46), (68, 80, 44)):
+        p.caja(x, z0, x + 4, z1, "~")
+    for z in (28, 46, 70):
+        x0 = next(x for x in range(36, 60) if p.g[z][x] == "~" or p.g[z][x] == ":" and p.g[z + 2][x] == "~" and x > 42)
+        x1 = x0
+        while p.g[z][x1] in "~:" and x1 < x0 + 8 and (p.g[z + 2][x1] == "~" or p.g[z - 1][x1] == "~"):
+            x1 += 1
+        p.caja(x0, z, x1, z + 2, "=")
+    mata("op_cascada", 54.0, 14.6, 32, 40, 4, 16.0, (0, 0, 32, 32))
+
+    # la cala de llegada: arena, el muelle y el agua
+    for z0, x0, x1, z1 in ((76, 33, 60, 79), (79, 34, 61, 85)):
+        p.caja(x0, z0, x1, z1, "a")
+    p.caja(36, 84, 60, 96, "~")
+    p.caja(34, 87, 62, 96, "~")
+    p.caja(44, 80, 46, 90, "=")
+    camino((43, 80), (43, 71))
+
+    # ---- campamento de Dorry: el cráneo con cuernos, su carpa, la hoguera y la empalizada azul
+    mata("op_craneo", 18.0, 36.6, 128, 112, 30, 16.0, (0, 0, 64, 64))
+    p.bloqueos.update((x, z) for x in range(15, 21) for z in range(34, 37))
+    mata("op_tienda", 28.5, 37.4, 56, 46, 14, 16.0, (0, 0, 32, 32))
+    p.bloqueos.update((x, z) for x in (27, 28, 29) for z in (36, 37))
+    mata("op_estaz", 31.0, 37.6, 24, 48, 10, 16.0, (0, 0, 16, 32))
+    p.bloqueos.add((30, 37))
+    mata("op_hoguera", 16.0, 44.0, 28, 26, 6, 16.0, (0, 0, 32, 32))
+    p.bloqueos.update(((15, 43), (16, 43)))
+    for x, z in ((13, 43), (18, 43), (15, 45), (13, 41)):
+        pieza(a, p, "op_tocon", x, z, 14, 14, 3)
+    # ---- campamento de Brogy: las costillas en arco, el fémur, su carpa y el estandarte rojo
+    for k, x in enumerate((66.5, 70.0, 80.0, 83.5)):
+        alto = 96 if k in (1, 2) else 80
+        mata("op_costilla" if x < 75 else "op_costillb", x, 36.8, 44, alto, 22, 16.0, (0, 0, 32, 64))
+        p.bloqueos.add((int(x), 36))
+    mata("op_hueso", 68.0, 39.2, 80, 40, 14, 16.0, (0, 0, 64, 32))
+    p.bloqueos.update((x, 38) for x in range(66, 70))
+    mata("op_tienda", 78.5, 38.4, 56, 46, 14, 16.0, (0, 0, 32, 32))
+    p.bloqueos.update((x, z) for x in (77, 78, 79) for z in (37, 38))
+    mata("op_estro", 82.0, 38.6, 24, 48, 10, 16.0, (0, 0, 16, 32))
+    p.bloqueos.add((81, 38))
+    mata("op_hoguera", 72.0, 46.0, 28, 26, 6, 16.0, (0, 0, 32, 32))
+    p.bloqueos.update(((71, 45), (72, 45)))
+    for x, z in ((69, 45), (74, 45), (71, 47), (69, 43)):
+        pieza(a, p, "op_tocon", x, z, 14, 14, 3)
+    for x0, x1 in ((10, 33), (63, 87)):                       # las empalizadas, abiertas al sur
+        medio = 19 if x0 == 10 else 75
+        for x in range(x0, x1):
+            if not medio - 2 <= x < medio + 4:
+                mata("op_estacas", x + 0.5, 50.9, 16, 24, 6)
+                p.bloqueos.add((x, 50))
+        for z in range(36, 50):
+            for x in (x0, x1 - 1):
+                if z not in (45, 46, 47) or x not in (32, 63):
+                    mata("op_estacas", x + 0.5, z + 0.9, 16, 24, 6)
+                    p.bloqueos.add((x, z))
+    # ---- el campamento de cera de Mr. 3
+    for x, z, t in ((13.0, 62.4, 80), (17.5, 61.2, 96), (26.0, 63.0, 64)):
+        mata("op_cera", x, z, t, t, 20, 16.0, (0, 0, 32, 32))
+        p.bloqueos.update((int(x) + dx, int(z) - 1) for dx in (-1, 0))
+    for x, z in ((13.0, 68.0), (25.0, 70.0)):
+        mata("op_lila", x, z, 96, 48, 16, 16.0, (0, 0, 64, 32))
+        p.bloqueos.update((int(x) + dx, int(z) - dz) for dx in (-2, -1, 0, 1) for dz in (1, 2))
+    for x, z in ((21, 72), (10, 72), (28, 66)):
+        pieza(a, p, "op_cera", x, z, 32, 32, 8)
+    for x in range(8, 30):
+        if not 18 <= x < 23:
+            mata("op_estacas", x + 0.5, 75.9, 16, 24, 6)
+            p.bloqueos.add((x, 75))
+    # ---- el claro del duelo: el pedestal de cera
+    mata("op_pedestal", 41.0, 19.6, 80, 40, 14, 16.0, (0, 0, 64, 32))
+    p.bloqueos.update((x, z) for x in (39, 40, 41, 42) for z in (18, 19))
+    # ---- los fósiles gigantes
+    mata("op_fosiln", 16.0, 16.8, 192, 96, 28, 16.0, (0, 0, 64, 32))
+    p.bloqueos.update((x, z) for x in range(10, 22) for z in (15, 16))
+    mata("op_fosils", 70.0, 68.0, 192, 96, 28, 16.0, (0, 0, 64, 32))
+    p.bloqueos.update((x, z) for x in range(64, 76) for z in (66, 67))
+    # ---- las ruinas del noreste
+    mata("op_arco", 82.0, 8.4, 96, 96, 20, 16.0, (0, 0, 64, 64))
+    p.bloqueos.update(((79, 7), (80, 7), (83, 7), (84, 7)))
+    for x, z in ((75, 9), (76, 12), (87, 9), (88, 12), (86, 7)):
+        mata("op_arco", x + 1.0, z + 0.8, 40, 40, 8, 16.0, (0, 0, 64, 64))
+        p.bloqueos.update(((x, z), (x + 1, z)))
+
+    # la selva: palmeras y helechos sueltos, rocas y árboles en todo lo demás
+    for x, z in ((34, 20), (33, 33), (58, 36), (60, 56), (33, 56), (34, 74), (57, 80), (36, 78), (62, 80),
+                 (31, 64), (56, 66), (90, 40), (6, 40), (88, 56), (7, 56), (34, 10), (71, 30), (12, 26),
+                 (57, 50), (86, 26)):
+        if p.g[z][x] == "." and (x, z) not in p.bloqueos:
+            mata("op_palmera", x + 0.5, z + 0.8, 36, 72, 20, 16.0, (0, 0, 32, 64))
+            p.bloqueos.add((x, z))
+    for _ in range(90):
+        x, z = r.randrange(4, 92), r.randrange(6, 80)
+        if p.g[z][x] == "." and (x, z) not in p.bloqueos and p.g[z][x + 1] == ".":
+            mata("op_helecho", x + 0.5, z + 0.8, 26, 20, 7, 16.0, (0, 0, 32, 24))
+    for x, z in ((33, 24), (50, 12), (73, 28), (58, 30), (35, 52), (64, 56), (52, 62), (10, 24), (90, 20), (4, 30),
+                 (92, 66), (31, 82), (64, 82)):
+        if p.g[z][x] == ".":
+            p.poner(x, z, "r")
+    for x, z in ((2, 20), (1, 44), (3, 66), (12, 88), (26, 89), (68, 90), (84, 87), (94, 62), (94, 30), (92, 8),
+                 (6, 4), (30, 92), (66, 93)):
+        p.poner(x, z, "R")
+    libres = set(p.bloqueos)
+    libres |= {(x, z) for x in range(30, 66) for z in range(9, 15)}      # al pie de los volcanes, sin árboles
+    libres |= {(x, z) for x0, z0, x1, z1 in ((33, 56, 38, 62), (54, 30, 60, 36)) for x in range(x0, x1) for z in range(z0, z1)}
+    antes = [fila[:] for fila in p.g]
+    for x, z in libres:
+        if 0 <= x < p.w and 0 <= z < p.h and p.g[z][x] == ".":
+            p.g[z][x] = "r"
+    p.bosque(3, 2, 93, 84)
+    for x, z in libres:
+        if antes[z][x] == ".":
+            p.g[z][x] = "."
+    for x, z in ((18, 41), (74, 41), (33, 12), (27, 20), (81, 72), (64, 71), (82, 12), (58, 26)):
+        p.bloqueos.update(((x - 1, z), (x + 1, z)))          # los muñecos grandes abultan
+    p.objeto(CARTEL, 41, 79)
+    p.objeto(CARTEL, 40, 68)
+    p.flores(8, 8, 90, 80, 0.04, 31)
+    return dict(nombre="Little Garden", clave="little", mapa=50, mapa_nombre="MAP_VIRIDIAN",
+                matriz=None, ancho=3, alto=3, rejilla=p.rejilla(), edificios=p.edificios, puertas={},
+                bloqueos=p.bloqueos, adornos=a)
+
+
 COSTA = 8          # casillas de bosque alrededor de cada isla antes de que empiece el mar
 
 
@@ -1232,7 +1406,8 @@ EAST_BLUE = [enmarcar(i) for i in (villa_foosha(), barco_alvida(), shells_town()
 # la Grand Line: cada isla es un mundo aparte (su mar, sus texturas y sus edificios propios) y se
 # pasa de una a otra navegando hasta el borde. (matriz que ocupa, juego de área del exterior, isla)
 # El juego de área 3 usa los edificios 2 y las texturas 3; el 4, los 3 y 4; el 5, los 4 y 5; el 8, los 7 y 8
-GRAND_LINE = [("map_matrix_0047_D27R0101", 3, enmarcar(whiskey_peak()))]
+GRAND_LINE = [("map_matrix_0047_D27R0101", 3, enmarcar(whiskey_peak())),
+              ("map_matrix_0002_D01R0101", 4, enmarcar(little_garden()))]
 EDIFICIOS_DE_AREA = {2: 0, 3: 2, 4: 3, 5: 4, 8: 7}
 TEXTURAS_DE_AREA = {2: 2, 3: 3, 4: 4, 5: 5, 8: 8}
 # por dónde se cruza de un mundo al siguiente, en casillas del plano de cada isla (todo agua):
@@ -1240,6 +1415,8 @@ TEXTURAS_DE_AREA = {2: 2, 3: 3, 4: 4, 5: 5, 8: 8}
 # "salida", donde aparece el que vuelve desde la isla siguiente (por el este)
 EAST_BLUE[-1]["salida"] = (90, 44)          # Cabos Gemelos
 GRAND_LINE[0][2]["llegada"] = (-6, 56)      # Whiskey Peak
+GRAND_LINE[0][2]["salida"] = (101, 56)
+GRAND_LINE[1][2]["llegada"] = (52, 92)      # Little Garden: en la cala
 
 
 def _mundo(islas):

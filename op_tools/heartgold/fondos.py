@@ -299,6 +299,36 @@ def cactus_peak(d):
     suelo_losas(d, 70, (196, 170, 132), (140, 112, 84), (216, 196, 160))
 
 
+def selva_volcanes(d):
+    """Little Garden: los dos volcanes humeando, la selva cerrada y la tierra del claro."""
+    cielo(d, 58)
+    for x, ancho, alto in ((58, 58, 46), (190, 46, 38)):
+        d.polygon([(x - ancho, 66), (x - 9, 66 - alto), (x + 9, 66 - alto), (x + ancho, 66)],
+                  fill=(150, 112, 96), outline=(100, 72, 66))
+        d.polygon([(x - ancho * 2 // 3, 66), (x - 4, 66 - alto + 2), (x + 2, 66)], fill=(172, 134, 112))
+        d.polygon([(x - 9, 66 - alto), (x - 4, 66 - alto + 9), (x, 66 - alto + 3), (x + 5, 66 - alto + 12),
+                   (x + 9, 66 - alto)], fill=(232, 112, 56))
+        for k, (dx, dy, r) in enumerate(((0, -8, 6), (7, -15, 8), (18, -19, 7))):
+            gris = 168 + 20 * k
+            d.ellipse((x + dx - r, 66 - alto + dy - r, x + dx + r, 66 - alto + dy + r), fill=(gris, gris, gris + 8))
+    r = random.Random(12)
+    for y, c, sombra, radio in ((60, (86, 152, 96), (68, 128, 84), 9), (68, (56, 128, 72), (40, 100, 60), 12)):
+        for x in range(-6, AN + 12, radio + 3):
+            yy = y + r.randrange(-4, 5)
+            d.ellipse((x - radio, yy - radio, x + radio, yy + radio), fill=c, outline=sombra)
+            d.ellipse((x - radio + 3, yy - radio + 2, x + 2, yy - 2), fill=tuple(min(255, v + 22) for v in c))
+        d.rectangle((0, y + 4, AN, y + 10), fill=c)
+    degradado(d, 76, AL, (148, 116, 72), (188, 154, 100), 6)
+    for _ in range(420):
+        x, y = r.randrange(AN), r.randrange(80, AL)
+        d.line((x, y, x + 1 + (y - 76) // 40, y), fill=(128, 98, 62) if r.random() < 0.6 else (208, 178, 124))
+    matas(d, 77, 84, 90, (112, 184, 88), (52, 120, 64), 3)
+    for x in (8, 238):                                    # helechos en las orillas
+        for dx, dy in ((-22, -6), (-14, -20), (0, -26), (14, -20), (22, -6)):
+            d.line((x, 112, x + dx // 2, 112 + dy, x + dx, 112 + dy + 8), fill=(48, 120, 60), width=3)
+            d.line((x, 111, x + dx // 2, 111 + dy, x + dx, 111 + dy + 8), fill=(104, 180, 80), width=1)
+
+
 # zona -> (pintor, fondo del juego que ocupa, mapas que lo usan)
 ZONAS = {
     "prado": (prado, 0, ["NEW_BARK"]),
@@ -312,6 +342,7 @@ ZONAS = {
                          "VIRIDIAN_TRAINER_HOUSE_1F"]),
     "puerto": (puerto, 4, ["GOLDENROD"]),
     "cactus": (cactus_peak, 5, ["PALLET"]),
+    "selva": (selva_volcanes, 9, ["VIRIDIAN"]),
 }
 HORAS = [(1.0, 1.0, 1.0), (1.0, 0.84, 0.72), (0.55, 0.62, 0.86)]     # día, tarde, noche
 
@@ -402,7 +433,7 @@ def _fondos_del_juego(phg):
 
 if __name__ == "__main__":
     if sys.argv[1] == "vista":
-        hoja = Image.new("RGB", (AN * 4 + 6, AL * 2 + 2), "black")
+        hoja = Image.new("RGB", (AN * 4 + 6, AL * 3 + 4), "black")
         for k, zona in enumerate(ZONAS):
             idx, pal = _indices(pinta(zona))
             hoja.paste(Image.fromarray(pal[idx - 1]), ((k % 4) * (AN + 2), (k // 4) * (AL + 2)))

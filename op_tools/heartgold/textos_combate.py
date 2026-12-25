@@ -142,6 +142,86 @@ APRENDER = {53: "{1.0} quiere aprender\n{6.1}.\rPero {1.0} ya sabe\ncuatro técn
             62: "¡{1.0} aprende\n{6.1}!{WAIT 4}{WAIT 2}\r"}
 
 
+# estados, clima y demás avisos. Aquí solo va el mensaje propio: las versiones que hablan del
+# rival (las que siguen en el fichero) las rellena _del_rival() con el mismo texto.
+COMBATE.update({
+    24: "¡{1.0} esquiva\nel ataque!",
+    47: "¡{1.0}\nse ha dormido!",
+    57: "¡{1.0} ya está\ndormido!",
+    63: "¡{1.0} se ha\nenvenenado!",
+    73: "¡El veneno daña\na {1.0}!",
+    76: "{1.0} ya estaba\nenvenenado.",
+    79: "¡{1.0} está muy\nenvenenado!",
+    82: "¡{1.0} pierde\nenergía!",
+    85: "¡{1.0} se ha\nquemado!",
+    95: "¡La quemadura daña\na {1.0}!",
+    98: "{1.0} ya tiene\nuna quemadura.",
+    101: "¡{1.0} se ha\ncongelado!",
+    111: "¡{1.0} sigue\ncongelado!",
+    114: "¡{1.0} se ha\ndescongelado!",
+    120: "¡{1.0} está paralizado!\nQuizá no pueda moverse.",
+    130: "¡{1.0} está paralizado!\n¡No puede moverse!",
+    133: "¡{1.0} ya está\nparalizado!",
+    136: "¡{1.0} ya no está\nparalizado!",
+    162: "¡{1.0} se ha\nenamorado!",
+    184: "¡{1.0} recupera\nfuerzas!",
+    200: "¡{1.0} está\nprotegido!",
+    203: "¡Tu banda ya no\nestá protegida!",
+    208: "¡{1.0} ha dormido\ny se ha repuesto!",
+    223: "¡{1.0} sube\npor los aires!",
+    273: "¡La niebla protege\na {1.0}!",
+    279: "¡{1.0} también se\nhace daño!",
+    282: "¡{1.0} se\nprotege!",
+    293: "¡{1.0} esquiva\nel ataque!",
+    296: "¡Las semillas quitan\nfuerzas a {1.0}!",
+    299: "{1.0} está\nprofundamente dormido.",
+    302: "¡{1.0} se ha\ndespertado!",
+    308: "¡{1.0} arma un\nalboroto!",
+    338: "¡{1.0} está confuso\nde puro cansancio!",
+    351: "¡{1.0} ya tiene\nun doble!",
+    439: "¡A {1.0} le quedan\n{50.1} turnos!",
+    469: "¡{1.0} huye del\ncombate!",
+    487: "¡{1.0} acumula\nenergía!",
+    500: "¡{1.0} cae en la\nprovocación!",
+    791: "¡{3.0} ha huido!",
+    792: "¡{3.0} y\n{3.1} han huido!",
+    795: "¡Pero no ha pasado nada!",
+    796: "¡Pero ha fallado!",
+    799: "¡Se ha puesto a llover!",
+    801: "Sigue lloviendo.",
+    803: "Ha dejado de llover.",
+    807: "¡El sol pega fuerte!",
+    808: "Hace un sol de justicia.",
+    809: "El sol se ha calmado.",
+    825: "¡{1.0} está dormido\ny no hace caso!",
+    828: "¡{1.0} está\ndistraído!",
+    832: "¡{1.0} está\ndistraído!",
+    872: "Está lloviendo.",
+    60: "¡{1.0} no se ve\nafectado!",
+    187: "{1.0} tiene la\nsalud al máximo.",
+    768: "¡{1.0} ya no puede\nsubir más!",
+})
+
+
+def _del_rival(phg):
+    """Casi cada aviso viene por parejas o tríos: el propio, «The wild...» y «The foe's...»."""
+    with open(os.path.join(phg, "files", "msgdata", "msg", "msg_0197.json")) as f:
+        originales = json.load(f)["messages"]
+
+    def ingles(i):
+        x = originales[i].get("en_US", "") if i < len(originales) else ""
+        return "".join(x) if isinstance(x, list) else x
+
+    todos = dict(COMBATE)
+    for i, texto in COMBATE.items():
+        if ingles(i).startswith(("The wild", "The foe")):
+            continue
+        for j, prefijo in ((i + 1, "The wild"), (i + 2, "The foe")):
+            if ingles(j).startswith(prefijo) and j not in todos:
+                todos[j] = texto
+    return todos
+
+
 # msg_0443: cuadro de subida de nivel
 NIVEL = {1: "Ataque", 2: "Defensa", 3: "Velocidad", 4: "At. Esp.", 5: "Def. Esp.", 8: "PS máx."}
 
@@ -176,7 +256,7 @@ BANDA = {6: "Elige a un compañero.", 7: "¿Con quién usarlo?", 15: "SACAR", 18
 def traducir(phg):
     _cambia(phg, "msg_0196", MENU)
     _cambia(phg, "msg_0006", BANDA)
-    _cambia(phg, "msg_0197", COMBATE)
+    _cambia(phg, "msg_0197", _del_rival(phg))
     _cambia(phg, "msg_0443", NIVEL)
     _cambia(phg, "msg_0300", APRENDER)
     # «X usa Tal»: tres mensajes por técnica (propio, salvaje y rival)

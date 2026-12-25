@@ -186,6 +186,18 @@ def despedida(d):
     d.polygon((222, 104, 190, 120, 222, 138), fill=(244, 238, 224), outline=(150, 140, 120))
 
 
+def vela(d):
+    cuarto(d)
+    d.rectangle((96, 140, 164, 150), fill=(150, 108, 70), outline=(84, 56, 36))      # la mesita del pastel
+    d.rectangle((108, 150, 114, 180), fill=(150, 108, 70), outline=(84, 56, 36))
+    d.rectangle((146, 150, 152, 180), fill=(150, 108, 70), outline=(84, 56, 36))
+    d.rectangle((110, 126, 150, 140), fill=(236, 214, 180), outline=(120, 84, 56))  # el pastel
+    d.line((110, 131, 150, 131), fill=(170, 80, 70), width=3)
+    d.rectangle((127, 112, 133, 126), fill=(248, 244, 236), outline=(150, 140, 120))
+    d.ellipse((125, 100, 135, 113), fill=(252, 196, 80), outline=(200, 110, 40))
+    d.ellipse((128, 104, 132, 110), fill=(255, 244, 190))
+
+
 # ---------------------------------------------------------------- un recuerdo por bandera
 LUFFY, MAKINO = "player/player_m.png", "npc/twin.png"
 # decorado, [(muñeco, x, pies, aumento, fotograma)], título, [página, página]
@@ -229,6 +241,11 @@ RECUERDOS = [
         ["En Foosha, los días de fiesta,", "juntaban todas las mesas", "en una sola, larguísima."],
         ["Yo me metía por debajo y salía", "donde estuviera la carne.", "", "Algún día tendré una mesa así",
          "en mi propio barco."]]),
+    (vela, [(LUFFY, 76, 182, 2, 12), (MAKINO, 196, 182, 3, 8)], "Una sola vela", [
+        ["Makino: Solo me queda una vela.", "Vas a tener que pedir", "un deseo muy bien pensado.",
+         "", "Luffy: ¿Cabe un barco?"],
+        ["Makino: Cabe lo que quieras,", "pero sopla sin escupir.", "", "Luffy: Entonces, un barco",
+         "lleno de gente y de carne."]]),
 ]
 
 

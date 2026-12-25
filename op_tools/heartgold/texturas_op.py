@@ -653,6 +653,229 @@ def verja():
     return im
 
 
+# ---- Little Garden ----
+HUESO, H_LUZ, H_SOMBRA, H_BORDE = (228, 216, 184), (248, 242, 220), (190, 174, 140), (104, 90, 70)
+
+
+def volcan():
+    """Un volcán con su boca de lava y la columna de humo."""
+    im, d = _lienzo(64, 64)
+    d.polygon([(0, 63), (22, 24), (26, 22), (38, 22), (42, 24), (63, 63)], fill=(112, 78, 62), outline=(58, 40, 34))
+    d.polygon([(32, 23), (42, 25), (62, 63), (40, 63)], fill=(84, 58, 50))
+    d.line((24, 28, 8, 58), fill=(146, 104, 80), width=2)
+    d.ellipse((24, 20, 40, 26), fill=(240, 128, 40), outline=(140, 52, 24))
+    for puntos in (((29, 24), (27, 33), (22, 40), (21, 50)), ((35, 24), (37, 31), (35, 38), (41, 46))):
+        d.line(puntos, fill=(240, 128, 40), width=3)
+        d.line(puntos, fill=(252, 216, 84), width=1)
+    for x, y, r in ((31, 16, 6), (37, 10, 7), (31, 5, 5), (43, 5, 5)):
+        d.ellipse((x - r, y - r, x + r, y + r), fill=(206, 202, 208), outline=(142, 138, 150))
+    for x, y, r in ((30, 14, 3), (36, 8, 3)):
+        d.ellipse((x - r, y - r, x + r, y + r), fill=(236, 234, 238))
+    d.line((0, 63, 63, 63), fill=NADA)       # que no asome por arriba al repetirse
+    return im
+
+
+def craneo():
+    """El cráneo gigante con cuernos que guarda el campamento de Dorry: la boca es una cueva."""
+    im, d = _lienzo(64, 64)
+    for s in (1, -1):
+        x = lambda v: v if s == 1 else 63 - v
+        d.polygon([(x(17), 18), (x(6), 14), (x(1), 3), (x(9), 8), (x(19), 8)], fill=HUESO, outline=H_BORDE)
+        d.line((x(7), 8, x(13), 16), fill=(150, 106, 62), width=3)
+    d.ellipse((12, 6, 51, 46), fill=HUESO, outline=H_BORDE)
+    d.rectangle((17, 36, 46, 63), fill=HUESO, outline=H_BORDE)
+    d.arc((15, 9, 42, 36), 180, 280, fill=H_LUZ, width=3)
+    for x in (18, 35):
+        d.ellipse((x, 22, x + 10, 33), fill=(56, 42, 38), outline=H_BORDE)
+    d.polygon([(32, 33), (28, 40), (36, 40)], fill=(56, 42, 38))
+    d.rounded_rectangle((22, 45, 41, 70), 8, fill=(46, 34, 32), outline=H_BORDE)
+    for x in range(23, 41, 4):
+        d.polygon([(x, 46), (x + 3, 46), (x + 1, 50)], fill=H_LUZ)
+    for x, y in ((15, 40), (46, 34), (40, 10), (20, 12), (49, 56)):
+        d.ellipse((x - 3, y - 2, x + 3, y + 3), fill=(92, 148, 66))
+    d.line((0, 63, 63, 63), fill=NADA)
+    return im
+
+
+def _calavera_de_perfil(d, x, y, cuernos):
+    d.ellipse((x, y, x + 20, y + 16), fill=HUESO, outline=H_BORDE)
+    d.polygon([(x + 2, y + 6), (x - 12, y + 12), (x - 11, y + 18), (x + 8, y + 17)], fill=HUESO, outline=H_BORDE)
+    d.ellipse((x + 6, y + 4, x + 11, y + 9), fill=(56, 42, 38))
+    for k in range(-9, 8, 4):
+        d.polygon([(x + k, y + 16), (x + k + 3, y + 16), (x + k + 1, y + 20)], fill=H_LUZ, outline=H_BORDE)
+    if cuernos:
+        d.polygon([(x + 12, y + 2), (x + 2, y - 10), (x + 17, y)], fill=H_LUZ, outline=H_BORDE)
+        d.polygon([(x + 17, y + 3), (x + 12, y - 8), (x + 20, y + 6)], fill=H_SOMBRA, outline=H_BORDE)
+        d.pieslice((x + 10, y - 8, x + 28, y + 14), 250, 30, fill=H_SOMBRA, outline=H_BORDE)
+
+
+def _esqueleto(cuernos):
+    """Un esqueleto de dinosaurio tumbado, de perfil: cráneo, espinazo y costillas."""
+    im, d = _lienzo(64, 32)
+    d.line((24, 14, 36, 9, 52, 14, 62, 24), fill=H_BORDE, width=4)
+    d.line((24, 14, 36, 9, 52, 14, 62, 24), fill=HUESO, width=2)
+    for k, x in enumerate(range(28, 54, 5)):
+        alto = 27 - abs(k - 2) * 2
+        d.arc((x - 5, 9, x + 4, alto + 4), 300, 90, fill=H_BORDE, width=3)
+        d.arc((x - 5, 9, x + 3, alto + 3), 300, 90, fill=HUESO, width=1)
+    for x in (34, 50):
+        d.line((x, 14, x - 3, 30), fill=H_BORDE, width=4)
+        d.line((x, 14, x - 3, 30), fill=HUESO, width=2)
+    _calavera_de_perfil(d, 14, 8 if cuernos else 6, cuernos)
+    return im
+
+
+def fosil_norte():
+    return _esqueleto(True)
+
+
+def fosil_sur():
+    return _esqueleto(False)
+
+
+def costilla():
+    """Un colmillo (o costilla) enorme clavado en el suelo, curvado."""
+    im, d = _lienzo(32, 64)
+    d.arc((8, 4, 56, 118), 180, 272, fill=H_BORDE, width=9)
+    d.arc((9, 5, 55, 117), 181, 270, fill=HUESO, width=7)
+    d.arc((10, 6, 54, 116), 185, 250, fill=H_LUZ, width=2)
+    d.ellipse((2, 56, 18, 63), fill=(112, 104, 100), outline=(66, 60, 60))
+    for x, y in ((12, 40), (18, 22)):
+        d.ellipse((x - 2, y - 2, x + 3, y + 3), fill=(92, 148, 66))
+    return im
+
+
+def costilla_b():
+    return costilla().transpose(Image.FLIP_LEFT_RIGHT)
+
+
+def hueso():
+    """El fémur gigante apoyado en las rocas."""
+    im, d = _lienzo(64, 32)
+    d.line((10, 24, 54, 8), fill=H_BORDE, width=11)
+    for x, y in ((8, 21), (12, 27), (52, 5), (57, 11)):
+        d.ellipse((x - 6, y - 5, x + 6, y + 5), fill=HUESO, outline=H_BORDE)
+    d.line((10, 24, 54, 8), fill=HUESO, width=8)
+    d.line((14, 20, 48, 8), fill=H_LUZ, width=2)
+    return im
+
+
+def cera():
+    """Columnas de cera con sus goterones y su mecha."""
+    im, d = _lienzo(32, 32)
+    for x0, x1, y0 in ((2, 11, 11), (12, 23, 3), (24, 30, 16)):
+        d.rounded_rectangle((x0, y0, x1, 31), 3, fill=(236, 232, 244), outline=(128, 120, 154))
+        d.line((x0 + 2, y0 + 3, x0 + 2, 29), fill=(255, 255, 255))
+        d.line((x1 - 2, y0 + 3, x1 - 2, 29), fill=(196, 190, 214))
+        for k, gx in enumerate(range(x0 + 2, x1 - 1, 3)):
+            d.line((gx, y0, gx, y0 + 4 + (k % 2) * 4), fill=(255, 255, 255), width=2)
+        m = (x0 + x1) // 2
+        d.line((m, y0 - 1, m, y0), fill=(70, 54, 48))
+        d.polygon([(m - 1, y0 - 2), (m, y0 - 6), (m + 2, y0 - 3)], fill=(252, 176, 52))
+    return im
+
+
+def pedestal():
+    """El pedestal redondo de cera del claro del duelo."""
+    im, d = _lienzo(64, 32)
+    for x0, y0, x1, y1, c in ((2, 20, 61, 31, (150, 146, 156)), (8, 14, 55, 24, (174, 170, 180))):
+        d.rounded_rectangle((x0, y0, x1, y1), 4, fill=c, outline=(84, 80, 96))
+    d.rounded_rectangle((16, 4, 47, 18), 5, fill=(236, 232, 244), outline=(128, 120, 154))
+    d.ellipse((16, 1, 47, 9), fill=(255, 255, 255), outline=(128, 120, 154))
+    d.ellipse((24, 3, 39, 7), fill=(196, 190, 214))
+    for k, x in enumerate(range(19, 46, 5)):
+        d.line((x, 8, x, 12 + (k % 2) * 4), fill=(255, 255, 255), width=2)
+    return im
+
+
+def tienda_lila():
+    """La carpa lila del campamento de cera."""
+    im, d = _lienzo(64, 32)
+    d.polygon([(32, 1), (62, 14), (56, 31), (8, 31), (2, 14)], fill=(168, 130, 200), outline=(84, 56, 112))
+    for k in range(0, 56, 14):
+        d.polygon([(32, 1), (6 + k, 14), (13 + k, 14)], fill=(236, 228, 244))
+    for k in range(2, 60, 8):
+        d.polygon([(k, 13), (k + 7, 13), (k + 3, 18)], fill=(236, 228, 244), outline=(84, 56, 112))
+    d.polygon([(32, 14), (23, 31), (41, 31)], fill=(70, 48, 96))
+    return im
+
+
+def empalizada():
+    im, d = _lienzo(16, 24)
+    for x in (1, 9):
+        d.polygon([(x, 23), (x, 6), (x + 3, 1), (x + 6, 6), (x + 6, 23)], fill=(150, 102, 60), outline=(82, 52, 32))
+        d.line((x + 2, 7, x + 2, 22), fill=(190, 140, 88))
+    d.rectangle((0, 12, 15, 14), fill=(112, 76, 46))
+    return im
+
+
+def tocon():
+    im, d = _lienzo(16, 16)
+    d.rectangle((3, 6, 12, 14), fill=(134, 92, 54), outline=(76, 50, 30))
+    d.ellipse((3, 2, 12, 9), fill=(212, 170, 112), outline=(76, 50, 30))
+    d.ellipse((6, 4, 9, 7), outline=(150, 106, 62))
+    return im
+
+
+def hoguera():
+    im, d = _lienzo(32, 32)
+    for x, y in ((4, 23), (9, 27), (16, 28), (23, 27), (27, 23)):
+        d.ellipse((x - 4, y - 3, x + 3, y + 3), fill=(150, 146, 150), outline=(76, 72, 82))
+    d.line((8, 27, 23, 19), fill=(96, 62, 36), width=4)
+    d.line((8, 19, 23, 27), fill=(120, 80, 44), width=4)
+    d.polygon([(10, 23), (9, 14), (13, 17), (16, 4), (20, 14), (23, 11), (22, 23)], fill=(240, 112, 36),
+              outline=(150, 48, 20))
+    d.polygon([(13, 22), (13, 17), (16, 12), (19, 18), (19, 22)], fill=(252, 208, 68))
+    return im
+
+
+def arco():
+    """El arco de piedra cubierto de musgo de las ruinas."""
+    im, d = _lienzo(64, 64)
+    piedra, luz, borde = (148, 148, 158), (184, 186, 196), (72, 72, 86)
+    for x0 in (6, 44):
+        for y in range(20, 60, 10):
+            d.rectangle((x0, y, x0 + 13, y + 9), fill=piedra, outline=borde)
+            d.line((x0 + 2, y + 2, x0 + 11, y + 2), fill=luz)
+        d.rectangle((x0 - 2, 58, x0 + 15, 63), fill=piedra, outline=borde)
+    d.pieslice((2, 2, 61, 48), 180, 360, fill=piedra, outline=borde)
+    d.pieslice((18, 14, 45, 42), 180, 360, fill=NADA, outline=borde)
+    d.rectangle((19, 28, 44, 33), fill=NADA)
+    for a in (210, 240, 300, 330):
+        import math
+        c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
+        d.line((32 + 14 * c, 28 + 14 * s, 32 + 29 * c, 25 + 23 * s), fill=borde)
+    for x, y in ((12, 22), (26, 5), (33, 4), (50, 20), (8, 44), (54, 38), (46, 10)):
+        d.ellipse((x - 4, y - 2, x + 4, y + 3), fill=(92, 148, 66))
+        d.point((x - 1, y - 1), fill=(150, 196, 96))
+    return im
+
+
+def estandarte_azul():
+    im, d = _lienzo(16, 32)
+    d.line((8, 0, 8, 31), fill=(112, 76, 46), width=2)
+    d.rectangle((2, 3, 14, 21), fill=(48, 92, 168), outline=(24, 44, 92))
+    d.line((3, 14, 6, 8, 8, 13, 11, 8, 13, 14), fill=(236, 240, 248), width=2)
+    return im
+
+
+def estandarte_rojo():
+    im, d = _lienzo(16, 32)
+    d.line((8, 0, 8, 31), fill=(112, 76, 46), width=2)
+    d.rectangle((2, 3, 14, 21), fill=(176, 56, 52), outline=(96, 28, 30))
+    d.line((3, 14, 6, 8, 8, 13, 11, 8, 13, 14), fill=(244, 228, 200), width=2)
+    return im
+
+
+def helecho():
+    im, d = _lienzo(32, 24)
+    for x1, y1 in ((2, 12), (7, 4), (16, 1), (25, 4), (30, 12), (4, 20), (28, 20)):
+        mx, my = (16 + x1) // 2, min(23, y1) - 3
+        d.line((16, 23, mx, my, x1, y1), fill=(30, 100, 52), width=5)
+        d.line((16, 23, mx, my, x1, y1), fill=(96, 178, 72), width=2)
+    return im
+
+
 DIBUJOS = {"op_casco": casco, "op_vela": vela, "op_palo": palo, "op_caja": caja, "op_barril": barril,
            "op_canon": canon, "op_reja": reja, "op_bandera": bandera,
            "op_muro": muro, "op_ventanal": ventanal, "op_tejado": tejado, "op_portal": portal,
@@ -668,7 +891,11 @@ DIBUJOS = {"op_casco": casco, "op_vela": vela, "op_palo": palo, "op_caja": caja,
            "op_ballena00": _cuarto_laboon(0, 0), "op_ballena10": _cuarto_laboon(1, 0),
            "op_ballena01": _cuarto_laboon(0, 1), "op_ballena11": _cuarto_laboon(1, 1),
            "op_picocactus": pico_cactus, "op_cactus": cactus, "op_cascada": cascada, "op_grua": grua,
-           "op_verja": verja}
+           "op_verja": verja,
+           "op_volcan": volcan, "op_craneo": craneo, "op_fosiln": fosil_norte, "op_fosils": fosil_sur,
+           "op_costilla": costilla, "op_costillb": costilla_b, "op_hueso": hueso, "op_cera": cera, "op_pedestal": pedestal,
+           "op_lila": tienda_lila, "op_estacas": empalizada, "op_tocon": tocon, "op_hoguera": hoguera,
+           "op_arco": arco, "op_estaz": estandarte_azul, "op_estro": estandarte_rojo, "op_helecho": helecho}
 
 
 # las piezas del barco de Alvida, recortadas de la lámina por barco_recortar.py ("a_" + nombre)

@@ -124,14 +124,27 @@ ESPECIES.update({
     "CLEFABLE": _jefe("MIRA", "mira", 70, (75, 90, 60, 80, 40, 55), (LUCHA, LUCHA), 160),
     "VULPIX": _jefe("KATO", "kato", 72, (70, 65, 55, 75, 90, 55), (ACERO, NORMAL), 160),
     "NINETALES": _jefe("VELA", "vela", 72, (65, 80, 55, 95, 60, 65), (SINIESTRO, NORMAL), 160),
+    "ZUBAT": _jefe("DORRY", "dorry", 78, (130, 110, 100, 45, 60, 80), (ACERO, LUCHA), 255),
+    "GOLBAT": _jefe("BROGY", "brogy", 78, (135, 112, 100, 40, 55, 80), (ACERO, NORMAL), 255),
+    "ODDISH": _jefe("MR. 3", "mr3", 76, (85, 70, 90, 75, 90, 75), (NORMAL, NORMAL), 255),
+    "GLOOM": _jefe("MR.3 CERA", "mr3", 76, (90, 95, 120, 45, 80, 85), (ACERO, ACERO), 255),
+    "VILEPLUME": _jefe("GOLDENWEEK", "goldenweek", 68, (80, 40, 70, 80, 85, 90), (PSIQUICO, PSIQUICO), 200),
+    "PARAS": _jefe("T. REX", "trex", 78, (100, 105, 70, 70, 40, 65), (SINIESTRO, NORMAL), 200),
+    "PARASECT": _jefe("TRICERA", "tricera", 72, (110, 90, 105, 40, 35, 75), (4, NORMAL), 200),
+    "VENONAT": _jefe("SAURÓPODO", "sauro", 80, (130, 80, 80, 30, 40, 80), (NORMAL, NORMAL), 200),
+    "VENOMOTH": _jefe("PTERÁNODON", "ptero", 66, (70, 75, 55, 100, 70, 60), (2, NORMAL), 180),
+    "DIGLETT": _jefe("SMILODON", "smilodon", 70, (80, 100, 60, 95, 35, 55), (SINIESTRO, NORMAL), 190),
+    "DUGTRIO": _jefe("PEZ COLOSO", "pez", 80, (140, 100, 85, 40, 90, 75), (AGUA, AGUA), 230),
     "JIGGLYPUFF": _jefe("MR. 13", "mr13", 62, (70, 70, 60, 70, 65, 60), (NORMAL, NORMAL), 140),
     "WIGGLYTUFF": _jefe("MS. FRIDAY", "friday", 70, (70, 75, 55, 90, 45, 55), (2, SINIESTRO), 140),
 })
 
 
 # los jefes que dan bandera pelean con un 20 % más en todo: así el tope de nivel cuenta
+ESPECIES["GLOOM"]["sprite"] = ("mr3cera", "base")      # la armadura: mismas técnicas, otro dibujo
+
 ESPECIES_JEFE = ("SQUIRTLE", "WARTORTLE", "BLASTOISE", "CATERPIE", "METAPOD", "BUTTERFREE", "WEEDLE", "KAKUNA",
-                 "NIDOQUEEN")
+                 "NIDOQUEEN", "ODDISH", "GLOOM")
 for _hueco in ESPECIES_JEFE:
     ESPECIES[_hueco]["stats"] = tuple(min(255, x * 6 // 5) for x in ESPECIES[_hueco]["stats"])
 
@@ -169,6 +182,12 @@ def _efecto(clase, precision, extra):
     if clase == "ESTADO":
         if "proteger" in extra:
             return "PROTECT", None
+        if "confundir" in extra:
+            return "CONFUSE_RAY", None
+        if "dormir" in extra:
+            return "HYPNOSIS", None
+        if "curar" in extra:
+            return "RECOVER", None
         if "lluvia" in extra:
             return "RAIN_DANCE", None
         if "sol" in extra:
@@ -196,7 +215,7 @@ def _efecto(clase, precision, extra):
     for clave, mov in (("prio", "QUICK_ATTACK"), ("multi", "COMET_PUNCH"), ("doble", "DOUBLE_KICK"),
                        ("flinch", "HEADBUTT"), ("quemar", "EMBER"), ("congelar", "POWDER_SNOW"),
                        ("paralizar", "THUNDER_SHOCK"), ("veneno", "SLUDGE"), ("precmenos", "MUD_SLAP"),
-                       ("defmenos", "CRUNCH"), ("crit", "KARATE_CHOP")):
+                       ("defmenos", "CRUNCH"), ("confunde", "CONFUSION"), ("crit", "KARATE_CHOP")):
         if clave in extra:
             v = extra[clave]
             return mov, v if clave not in ("prio", "multi", "doble", "crit") else None
@@ -398,7 +417,7 @@ def movimientos(phg, ids):
 assert not [e["nombre"] for e in ESPECIES.values() if len(e["nombre"]) > 10], \
     [e["nombre"] for e in ESPECIES.values() if len(e["nombre"]) > 10]
 
-MUJERES = ("nami", "alvida", "missmonday", "valentine", "robin", "mira", "vela", "friday")
+MUJERES = ("nami", "alvida", "missmonday", "valentine", "robin", "mira", "vela", "friday", "goldenweek")
 
 
 # El juego guarda cada técnica aprendida en 16 bits (9 para el número: como mucho 511) y aquí

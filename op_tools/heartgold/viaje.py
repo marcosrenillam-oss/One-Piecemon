@@ -30,13 +30,13 @@ ROTULO = {
     "foosha": "Rumbo a Villa Foosha", "alvida": "Rumbo al barco de Alvida", "shells": "Rumbo a Shells Town",
     "orange": "Rumbo a Orange Town", "syrup": "Rumbo a Villa Syrup", "cucharon": "Rumbo al Cucharón Dorado",
     "conomi": "Rumbo a la isla Conomi", "loguetown": "Rumbo a Loguetown", "reverse": "Rumbo al Monte Remolino",
-    "cabos": "Rumbo al Cabo del Farero", "whiskey": "Rumbo a Whiskey Peak",
+    "cabos": "Rumbo al Cabo del Farero", "whiskey": "Rumbo a Whiskey Peak", "little": "Rumbo a Little Garden",
 }
 # sitio que ocupa cada isla en la carta
 CARTA = {
     "foosha": (34, 160), "alvida": (70, 138), "shells": (64, 100), "orange": (108, 84), "syrup": (92, 50),
     "cucharon": (140, 62), "conomi": (146, 118), "loguetown": (190, 138), "reverse": (214, 98), "cabos": (206, 52),
-    "whiskey": (236, 78),
+    "whiskey": (236, 78), "little": (234, 122),
 }
 
 
@@ -230,6 +230,21 @@ def isla(clave):
     im = Image.new("RGBA", (512, 256))
     globals()["isla_" + clave](ImageDraw.Draw(im), 400)
     return im
+
+
+def isla_little(d, c):
+    _playa(d, c, 96)
+    for x, alto in ((c - 26, 74), (c + 30, 60)):                        # los dos volcanes, humeando
+        cima = 104 - alto
+        d.polygon((x - 44, 108, x - 9, cima, x + 9, cima, x + 44, 108), fill=(116, 82, 64), outline=(64, 44, 36))
+        d.polygon((x - 9, cima, x + 9, cima, x + 2, cima + 30, x - 3, cima + 18), fill=(240, 128, 40))
+        for dx, dy, r in ((0, -10, 8), (8, -20, 10), (2, -30, 7)):
+            d.ellipse((x + dx - r, cima + dy - r, x + dx + r, cima + dy + r), fill=(214, 212, 218), outline=(150, 146, 158))
+    for x in range(c - 86, c + 92, 14):
+        _arbol(d, x, 116 + (x // 14) % 2 * 4)
+    d.line((c - 62, 92, c - 54, 66), fill=(104, 160, 80), width=5)       # un cuello largo entre la selva
+    d.ellipse((c - 58, 60, c - 44, 70), fill=(104, 160, 80))
+    d.point((c - 49, 63), fill=(32, 40, 32))
 
 
 def isla_whiskey(d, c):

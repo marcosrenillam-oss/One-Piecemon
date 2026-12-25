@@ -56,6 +56,39 @@ VARIOS = {
 }
 
 
+# Little Garden: las láminas están en heartgold/laminas (las mismas de los muñecos del mapa)
+_LG = os.path.join(AQUI, "..", "..", "heartgold", "laminas", "lg_")
+VARIOS.update({
+    "dorry": (_LG + "gigantes", (55, 770, 340, 962), (405, 775, 700, 962)),
+    "brogy": (_LG + "gigantes", (812, 772, 1122, 964), (1178, 775, 1426, 964)),
+    "mr3": (_LG + "agentes", (1025, 150, 1272, 350), (1285, 188, 1478, 350)),
+    "goldenweek": (_LG + "agentes", (1022, 394, 1242, 570), (1282, 394, 1464, 570)),
+    "mr3cera": (_LG + "agentes", (1022, 592, 1252, 848), (1282, 592, 1478, 848)),
+})
+FAUNA = {"trex": (94, 245), "tricera": (251, 404), "sauro": (411, 562), "ptero": (573, 679), "smilodon": (712, 846),
+         "pez": (853, 1004)}
+VARIOS.update({n: (_LG + "fauna", (1025, y0, 1268, y1), (1270, y0, 1506, y1)) for n, (y0, y1) in FAUNA.items()})
+
+
+def _sin_matas(img, clave):
+    """Quita la hierba (o la sombra azul del que vuela) que la lámina pinta bajo la fauna."""
+    a = np.array(img).copy()
+    r, g, b = (a[..., i].astype(int) for i in range(3))
+    if clave == "ptero":
+        fuera = (b > r + 25) & (a[..., 3] > 0)
+    else:
+        fuera = (g > r + 12) & (g > b + 8) & (a[..., 3] > 0)
+    fuera[: int(a.shape[0] * 0.72)] = False
+    if clave != "pez":
+        a[fuera, 3] = 0
+        etq, tam = L._componentes(a[..., 3] > 0)                # las briznas que quedan sueltas
+        for i in range(1, len(tam)):
+            if tam[i] < 0.04 * max(tam):
+                a[etq == i, 3] = 0
+    ys, xs = np.nonzero(a[..., 3])
+    return Image.fromarray(a[ys.min():ys.max() + 1, xs.min():xs.max() + 1], "RGBA")
+
+
 # Monte Colubo: primer fotograma de cada fila de su lámina (heartgold/laminas/colubo_combate.webp)
 COLUBO = {"garp": ((105, 311, 199, 397), (105, 401, 199, 489)), "dadan": ((616, 311, 710, 397), (616, 401, 710, 489)),
           "ace": ((1126, 311, 1219, 397), (1126, 401, 1219, 489)), "sabo": ((105, 737, 199, 831), (105, 836, 199, 925))}
@@ -75,9 +108,10 @@ def _sin_sombra(img, recorta=True):
     return Image.fromarray(a, "RGBA")
 
 
-def _limpia(img):
+def _limpia(img, sombra=True):
     """Quita lo que se cuela de la lámina: el crema encerrado (entre las piernas), la sombra
-    de los pies y los trozos sueltos pequeños."""
+    de los pies y los trozos sueltos pequeños. sombra=False para los que son grises o blancos,
+    que si no se quedan sin pies."""
     a = np.array(img).copy()
     r, g, b = (a[..., i].astype(int) for i in range(3))
     crema = (r >= 232) & (g >= 226) & (b >= 195) & (r - b >= 5) & (a[..., 3] > 0)
@@ -85,7 +119,8 @@ def _limpia(img):
     for i in range(1, len(tam)):
         if tam[i] >= 40:
             a[etq == i, 3] = 0
-    a = np.array(_sin_sombra(Image.fromarray(a, "RGBA"), recorta=False))
+    if sombra:
+        a = np.array(_sin_sombra(Image.fromarray(a, "RGBA"), recorta=False))
     etq, tam = L._componentes(a[..., 3] > 0)
     for i in range(1, len(tam)):
         if tam[i] < 0.03 * max(tam):
@@ -123,7 +158,11 @@ def _piezas(clave, forma):
         fr, es = (_limpia(TC.cortar("combate_" + clave, c, filas_sombra=45)) for c in HOJAS[clave])
         return fr, es, {}
     if clave in VARIOS:
-        fr, es = (_limpia(TC.cortar(VARIOS[clave][0], c, filas_sombra=45)) for c in VARIOS[clave][1:])
+        clara = clave in FAUNA or clave == "mr3cera"            # piel gris o cera: no hay sombra que buscar
+        fr, es = (_limpia(TC.cortar(VARIOS[clave][0], c, filas_sombra=1 if clara else 45), sombra=not clara)
+                  for c in VARIOS[clave][1:])
+        if clave in FAUNA:
+            fr, es = _sin_matas(fr, clave), _sin_matas(es, clave)
         return fr, es, {}
     fr, es = TC.DIBUJO[clave]
     a, b = fr(forma), es(forma)

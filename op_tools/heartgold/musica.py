@@ -261,6 +261,15 @@ CANCIONES = {
         "Bb5:2 A5:1 G5:1 D5:2 G5:2 | F5:2 D5:2 A5:2 F5:2 | E5:1 F5:1 G5:1 E5:1 C#5:2 A4:2 | D5:4 r:4",
         (CLARINETE, GUITARRA, BAJO_PUA), "contratiempo", "pasos",
         {"bombo": "X...x...", "aro": "..x...x.", "pandereta": "x.x.x.xx"}, ["T_MASARA"], swing=True),
+    # Little Garden: selva de otra era, tambores y una marimba que anda con cuidado
+    "selva": cancion(
+        104, 8, "Am Am G G Am Am F E C C G Am F G Am E",
+        "A4:2 E5:1 D5:1 C5:2 A4:2 | C5:1 D5:1 E5:4 r:2 | G4:2 D5:1 C5:1 B4:2 G4:2 | B4:1 C5:1 D5:4 r:2 |"
+        "A4:2 E5:1 G5:1 A5:2 E5:2 | G5:1 E5:1 D5:2 C5:2 E5:2 | F5:3 E5:1 C5:2 A4:2 | E5:4 G#4:2 B4:2 |"
+        "E5:2 G5:2 C6:3 G5:1 | E5:1 G5:1 E5:1 D5:1 C5:4 | D5:2 G5:2 B5:3 G5:1 | A5:4 E5:4 |"
+        "F5:2 A5:1 F5:1 C5:2 A4:2 | G5:2 B5:1 G5:1 D5:2 B4:2 | C5:1 D5:1 E5:1 G5:1 A5:4 | G#5:2 E5:2 B4:4",
+        (MARIMBA, CUERDAS, BAJO_PUA), "contratiempo", "acecho",
+        {"bombo": "X..xX..x", "aro": "..x...x.", "pandereta": "x.xxx.xx"}, ["D_KOUEN"], ligado=0.85),
     "conomi": cancion(
         108, 8, "A D E A A F#m D E D E C#m F#m Bm E A E",
         "C#5:1 E5:1 A5:2 r:1 E5:1 C#5:2 | D5:1 F#5:1 A5:2 r:1 F#5:1 D5:2 | E5:1 G#5:1 B5:2 r:1 G#5:1 E5:2 |"
@@ -546,7 +555,9 @@ def musica_de_jefe(phg):
 INTERIORES = {"AZALEA_KURT_HOUSE": "SEQ_GS_C_TAMAMUSHI", "OLIVINE_CAFE": "SEQ_GS_C_TAMAMUSHI",
               "VIOLET_POKEMON_SCHOOL": "SEQ_GS_C_TAMAMUSHI", "CELADON_RESTAURANT": "SEQ_GS_T_CHOUJI",
               # Whiskey Peak
-              "PALLET": "SEQ_GS_T_MASARA", "PALLET_TOWN_REDS_HOUSE_1F": "SEQ_GS_C_TAMAMUSHI"}
+              "PALLET": "SEQ_GS_T_MASARA", "PALLET_TOWN_REDS_HOUSE_1F": "SEQ_GS_C_TAMAMUSHI",
+              # Little Garden
+              "VIRIDIAN": "SEQ_GS_D_KOUEN"}
 
 
 def _muda():

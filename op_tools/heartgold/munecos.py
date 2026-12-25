@@ -107,7 +107,7 @@ def _ojos(img):
     return out
 
 
-def hoja_nativa(por_dir, alto):
+def hoja_nativa(por_dir, alto, lado=32, pies=PIES):
     """Muñeco con el acabado de los de HGSS a partir de la lámina: 15 colores planos, sin halo,
     contorno oscuro y la misma talla que los personajes del juego."""
     figs = {d: [_sin_halo(f) for f in v] for d, v in por_dir.items()}
@@ -119,6 +119,8 @@ def hoja_nativa(por_dir, alto):
     # para el contorno: cada color claro tiene su versión oscura dentro de la paleta
     sombra = [1 + int(((cols - c * 0.42) ** 2).sum(axis=1).argmin()) for c in cols]
     esc = alto / figs["abajo"][0].height
+    if lado != 32:                          # los grandes: que quepan también de lado
+        esc = min(esc, (lado - 2) / max(f.width for v in figs.values() for f in v), (lado - 4) / max(f.height for v in figs.values() for f in v))
     cuadros = []
     for d in ("arriba", "abajo", "izquierda", "derecha"):
         tres = []
@@ -137,15 +139,15 @@ def hoja_nativa(por_dir, alto):
             for y, x in zip(*np.nonzero(borde)):
                 if lum[idx[y, x] - 1] > 95:
                     idx[y, x] = sombra[idx[y, x] - 1]
-            lienzo = np.zeros((32, 32), np.uint8)
+            lienzo = np.zeros((lado, lado), np.uint8)
             hh, ww = idx.shape
-            y0, x0 = 32 - PIES - hh, (32 - ww) // 2
+            y0, x0 = lado - pies - hh, (lado - ww) // 2
             sy, sx = max(0, -y0), max(0, -x0)
-            trozo = idx[sy:, sx:sx + 32]
+            trozo = idx[sy:, sx:sx + lado]
             lienzo[max(0, y0):max(0, y0) + trozo.shape[0], max(0, x0):max(0, x0) + trozo.shape[1]] = trozo
             tres.append(lienzo)
         q, p1, p2 = tres
-        cuadros += [q, p1, q, p2]
+        cuadros += [q, p1, q, p2] if lado == 32 else [q, p1]
     return np.vstack(cuadros), pal
 
 
@@ -552,7 +554,52 @@ def muneco_segun_la_forma(destino):
     print("player_avatar.c: el muñeco cambia con la forma de Luffy")
 
 
+# ---- Little Garden: los gigantes y los dinosaurios usan los muñecos grandes (64x64) del juego ----
+def _lg(v):
+    return tuple(round(n * 1400 / 1536) for n in v)
+
+
+DS["dorry"] = ("lg_gigantes", _lg((520, 611, 701)), _lg((519, 607, 693, 431)), _lg((86, 82)))
+DS["brogy"] = ("lg_gigantes", _lg((1293, 1385, 1476)), _lg((519, 607, 693, 431)), _lg((86, 82)))
+for _n, _y, _h in (("trex", (116, 189, 226, 153), 36), ("tricera", (273, 345, 382, 309), 36), ("sauro", (430, 505, 540, 468), 38),
+                   ("ptero", (590, 652, 684, 620), 30), ("smilodon", (727, 797, 830, 762), 34), ("pez", (873, 947, 983, 910), 36)):
+    DS[_n] = ("lg_fauna", _lg((718, 828, 940)), _lg(_y), _lg((100, _h)))
+DS["mr3"] = ("lg_agentes", _lg((408, 487, 566)), _lg((318, 408, 494, 228)), _lg((72, 80)))
+DS["goldenweek"] = ("lg_agentes", _lg((652, 737, 822)), _lg((322, 411, 497, 236)), _lg((76, 74)))
+
+# muñeco grande: nombre -> (carpeta de follower_pokemon que se sobrescribe, alto en píxeles)
+GRANDES = {"dorry": ("groudon", 54), "brogy": ("kyogre", 52), "trex": ("rayquaza", 46), "tricera": ("lugia", 40),
+           "sauro": ("ho_oh", 56), "pez": ("dialga", 44), "ptero": ("palkia", 34), "smilodon": ("regigigas", 34)}
+# los que no traen un muñeco estático de su tamaño toman el de un legendario que aquí no sale
+REDIRIGIR = {"SPRITE_FOLLOWER_MON_STATIC_ARTICUNO": "LUGIA", "SPRITE_FOLLOWER_MON_STATIC_ZAPDOS": "HO_OH",
+             "SPRITE_FOLLOWER_MON_STATIC_MOLTRES": "DIALGA", "SPRITE_FOLLOWER_MON_STATIC_LATIAS": "PALKIA",
+             "SPRITE_FOLLOWER_MON_STATIC_LATIOS": "REGIGIGAS"}
+
+
+SUSTITUYE.update({"mr3": "npc/elevator_guy.png", "goldenweek": "npc/kimono_girl.png"})
+ALTO.update({"mr3": 28, "goldenweek": 23})
+
+
+def grandes(destino):
+    base = os.path.join(destino, "files", "fielddata", "field_sprites", "follower_pokemon")
+    for nombre, (mon, alto) in GRANDES.items():
+        idx, pal = hoja_nativa(npc_ds(nombre), alto, lado=64, pies=3)
+        for archivo in (mon + ".png", mon + "_shiny.png"):
+            guardar16(idx, pal, os.path.join(base, mon, archivo))
+        print("muñeco grande %s (%s)" % (nombre, mon))
+    ruta = os.path.join(destino, "asm", "overlay_01_sprite_data.s")
+    lineas = open(ruta).read().split("\n")
+    modelo = next(l for l in lineas if l.startswith("\t.short SPRITE_FOLLOWER_MON_KYOGRE,"))
+    for i, l in enumerate(lineas):
+        for sprite, mon in REDIRIGIR.items():
+            if l.startswith("\t.short %s," % sprite):
+                lineas[i] = modelo.replace("SPRITE_FOLLOWER_MON_KYOGRE", sprite).replace("MMODEL_FOLLOWER_MON_KYOGRE",
+                                                                                         "MMODEL_FOLLOWER_MON_" + mon)
+    open(ruta, "w").write("\n".join(lineas))
+
+
 def main(destino):
+    grandes(destino)
     carpeta = os.path.join(destino, "files", "fielddata", "field_sprites", "player")
     os.makedirs(carpeta, exist_ok=True)
     for forma, archivo in FORMAS_MAPA.items():

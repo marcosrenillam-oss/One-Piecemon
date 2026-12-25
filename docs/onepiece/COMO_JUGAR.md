@@ -1,4 +1,4 @@
-# Cómo jugar One-Piecemon (versión HeartGold: East Blue y Grand Line hasta Whiskey Peak)
+# Cómo jugar One-Piecemon (versión HeartGold: East Blue y Grand Line hasta Little Garden)
 
 El juego se reparte como **parche**: un archivo que solo contiene los cambios. La ROM no
 se publica nunca.
@@ -34,6 +34,8 @@ xdelta3 -d -s HeartGold.nds one-piecemon.xdelta one-piecemon.nds
   la corriente: llegas al Cabo del Farero.
 - En el Cabo del Farero empieza la Grand Line: navega hacia el este hasta que el juego
   pregunte «¿Poner rumbo a Whiskey Peak?». Para volver, navega hacia el oeste.
+- Desde Whiskey Peak, con la bandera de Mr. 5, navega otra vez hacia el este para ir a Little
+  Garden. Se desembarca en la cala del sur.
 - A los jefes se les desafía hablando con ellos.
 
 ## Jefes, banderas y niveles
@@ -53,6 +55,7 @@ pasar del nivel máximo de la isla (lo avisan el cartel del puerto y la llegada 
 | Isla Conomi | Arlong, 34 | 34 | 37 |
 | Loguetown | Smoker, 37 | 37 | 45 |
 | Whiskey Peak | Mr. 5, 45 | 45 | 52 |
+| Little Garden | Mr. 3, 52 (dos fases) | 52 | 60 |
 
 - Un jefe vencido deja que su experiencia llegue hasta el nivel siguiente.
 - Los tripulantes que no pelean reciben la mitad de la experiencia.
@@ -60,3 +63,12 @@ pasar del nivel máximo de la isla (lo avisan el cartel del puerto y la llegada 
 - A partir de la novena bandera, la ficha del capitán añade una segunda fila.
 - Luffy cambia de forma en el nivel 45 (y después en el 65, 75 y 85, a los que todavía no se
   llega). Su muñeco del mapa cambia con él.
+
+## Little Garden
+
+- Dorry y Brogy, los dos gigantes, acampan a los lados de la isla: se les puede retar, igual
+  que a Miss Goldenweek, Mr. 5 y Miss Valentine. No son obligatorios.
+- Los dinosaurios y demás fauna grande se ven en el mapa: háblales para combatir. En la
+  hierba alta hay además combates al azar.
+- El jefe es Mr. 3, junto al pedestal de cera. Al vencerlo se pone una armadura de cera y
+  hay que ganarle otra vez.

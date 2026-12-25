@@ -30,7 +30,7 @@ UNE = {
 JEFES = [("higuma", "foosha", "Higuma"), ("alvida", "alvida", "Alvida"), ("morgan", "shells", "Morgan"),
          ("buggy", "orange", "Buggy"), ("klahadore", "syrup", "Kuro"), ("krieg", "cucharon", "Don Krieg"),
          ("arlong", "conomi", "Arlong"), ("smoker", "loguetown", "Smoker"),
-         ("mr5", "whiskey", "Mr. 5")]
+         ("mr5", "whiskey", "Mr. 5"), ("mr3", "little", "Mr. 3")]
 NUMERO_DE_JEFE = {j: k for k, (j, _, _) in enumerate(JEFES)}
 JEFE_DE_ISLA = {isla: k for k, (_, isla, _) in enumerate(JEFES)}
 
@@ -91,6 +91,13 @@ MUNECO = {
     "tabernero_w": "SPRITE_BOZU", "vecina_w": "SPRITE_KURUMI", "vecino_w": "SPRITE_GSASSISTANTM",
     "nina_w": "SPRITE_GSBABYBOY1", "karoo": "SPRITE_GSSWIMMERW", "mr13": "SPRITE_GSSWIMMERM",
     "friday": "SPRITE_GSBOY2",
+    # Little Garden: los gigantes y la fauna usan los muñecos grandes (munecos.GRANDES)
+    "mr3": "SPRITE_COUNTERM", "goldenweek": "SPRITE_DANCER",
+    "dorry": "SPRITE_FOLLOWER_MON_STATIC_GROUDON", "brogy": "SPRITE_FOLLOWER_MON_STATIC_KYOGRE",
+    "trex": "SPRITE_FOLLOWER_MON_STATIC_RAYQUAZA", "tricera": "SPRITE_FOLLOWER_MON_STATIC_ARTICUNO",
+    "sauro": "SPRITE_FOLLOWER_MON_STATIC_ZAPDOS", "pez": "SPRITE_FOLLOWER_MON_STATIC_MOLTRES",
+    "ptero": "SPRITE_FOLLOWER_MON_STATIC_LATIAS", "smilodon": "SPRITE_FOLLOWER_MON_STATIC_LATIOS",
+    "mr5_lg": "SPRITE_RKANBUM3", "valentine_lg": "SPRITE_PRINCESS", "vivi_lg": "SPRITE_PICNICGIRL",
 }
 
 puertas = {i["clave"]: i["puertas"] for i in ISLAS}
@@ -537,6 +544,87 @@ MAPAS = {
         carteles=[],
         puertas=[((4, 9), "MAP_NEW_BARK", 0)],
     ),
+    # ---------------- Little Garden (ocupa Ciudad Verde) ----------------
+    "little": dict(
+        eventos="047_T02", guion="scr_seq_0741_T02", textos="msg_0452_T02", constantes="event_T02",
+        gente=[
+            ("vivi_lg", 40, 77, ABAJO, MIRA, ["Vivi: Aquí el tiempo se detuvo hace", "miles de años. Descansa un poco."]),
+            ("mr3", 41, 21, ABAJO, QUIETO, ["Mr. 3: ¡Mi cera lo cubre todo!", "Serás mi próxima obra maestra."]),
+            ("mr5_lg", 37, 23, DERECHA, QUIETO, ["Mr. 5: Otra vez tú."]),
+            ("valentine_lg", 45, 23, IZQUIERDA, QUIETO, ["Miss Valentine: ¡Kyahaha!"]),
+            ("goldenweek", 20, 66, ABAJO, QUIETO, ["Miss Goldenweek: ..."]),
+            ("dorry", 18, 41, ABAJO, QUIETO, ["Dorry: ¡Gegyagyagya!"]),
+            ("brogy", 74, 41, ABAJO, QUIETO, ["Brogy: ¡Gabababa!"]),
+            ("sauro", 33, 12, DERECHA, QUIETO, ["(El saurópodo mastica una palmera", "entera. Te ignora con elegancia.)"]),
+            ("tricera", 27, 20, IZQUIERDA, QUIETO, ["(El triceratops baja los cuernos.)"]),
+            ("trex", 81, 72, IZQUIERDA, QUIETO, ["¡¡GROAAAR!!"]),
+            ("smilodon", 64, 71, DERECHA, QUIETO, ["(Un felino enorme gruñe.)"]),
+            ("ptero", 82, 12, ABAJO, QUIETO, ["(Un pterosaurio grazna.)"]),
+            ("pez", 58, 26, ABAJO, QUIETO, ["(Algo enorme se mueve en el lago.)"]),
+        ],
+        cura=("vivi_lg",),
+        fases={"mr3": ("GLOOM", ["Mr. 3: ¡Mi obra no ha terminado!", "¡Armadura de cera, a mí!"])},
+        combates={"mr3": ("ODDISH", 52, "FLAG_UNK_413",
+                          ["Mr. 3: ¡Mi cera lo cubre todo!", "Serás mi próxima obra maestra."],
+                          ["Mr. 3: ¡Se derrite! ¡Se derrite", "todo mi arte!"],
+                          ["Mr. 3: Quieto... así, perfecto.", "Una estatua preciosa."],
+                          ["Mr. 3: No vuelvas a hablarme", "de calor."]),
+                  "dorry": ("ZUBAT", 51, "FLAG_UNK_415",
+                            ["Dorry: ¡Gegyagyagya! ¡Un enanito!", "¿Retas a un guerrero de Elbaf?"],
+                            ["Dorry: ¡Buen golpe, pequeño!", "Tienes corazón de gigante."],
+                            ["Dorry: ¡Gegyagyagya!", "Come, crece y vuelve."],
+                            ["Dorry: La carne ya está en", "el fuego. ¡Siéntate!"]),
+                  "brogy": ("GOLBAT", 51, "FLAG_UNK_416",
+                            ["Brogy: ¡Gabababa! ¡Visita!", "Mi hacha se estaba aburriendo."],
+                            ["Brogy: ¡Gabababa! ¡Qué pelea!", "Brindaré por tu bandera."],
+                            ["Brogy: Buen intento,", "hormiguita."],
+                            ["Brogy: Mañana le gano a Dorry.", "Seguro. ¡Gabababa!"]),
+                  "goldenweek": ("VILEPLUME", 48, "FLAG_UNK_417",
+                                 ["Miss Goldenweek: ...", "¿Te pinto? Elige un color."],
+                                 ["Miss Goldenweek: Se me corrió la", "pintura. Me voy a tomar el té."],
+                                 ["Miss Goldenweek: Qué bonito color", "el de la derrota."],
+                                 ["Miss Goldenweek: Chsss.", "Es la hora del té."]),
+                  "mr5_lg": ("NIDOQUEEN", 49, "FLAG_UNK_418",
+                             ["Mr. 5: Otra vez tú. Hoy no", "traigo la pólvora mojada."],
+                             ["Mr. 5: ¡Ni con pólvora seca!"],
+                             ["Mr. 5: Cuenta saldada."],
+                             ["Mr. 5: Me quedo a la sombra."]),
+                  "valentine_lg": ("NIDORAN_M", 48, "FLAG_UNK_419",
+                                   ["Miss Valentine: ¡Kyahaha! Hoy peso", "más ligero... y más fuerte."],
+                                   ["Miss Valentine: ¡Mi sombrilla,", "otra vez!"],
+                                   ["Miss Valentine: Peso mío,", "dolor tuyo."],
+                                   ["Miss Valentine: Ni me mires."]),
+                  "tricera": ("PARASECT", 49, "FLAG_UNK_41A",
+                              ["(El triceratops baja los cuernos.)", "¡No le gusta que lo miren!"],
+                              ["(Resopla, se da media vuelta", "y se pone a pastar.)"],
+                              ["(Te aparta de un cabezazo.)"],
+                              ["(Pasta tan tranquilo.)"]),
+                  "trex": ("PARAS", 51, "FLAG_UNK_41B",
+                           ["(El tiranosaurio olfatea tu", "comida.) ¡¡GROAAAR!!"],
+                           ["(El tiranosaurio se retira con", "la cola entre las patas.)"],
+                           ["(Te lanza un bufido y se va.)"],
+                           ["(Ronca como un volcán.)"]),
+                  "smilodon": ("DIGLETT", 48, "FLAG_UNK_41C",
+                               ["(Un felino de colmillos largos", "te enseña los dientes.)"],
+                               ["(Se lame una pata y hace como", "que aquí no ha pasado nada.)"],
+                               ["(Te gruñe y vuelve a su sitio.)"],
+                               ["(Ronronea como un trueno.)"]),
+                  "ptero": ("VENOMOTH", 48, "FLAG_UNK_41D",
+                            ["(Un pterosaurio grazna desde", "las ruinas. ¡Se lanza en picado!)"],
+                            ["(Sale volando hacia los", "volcanes.)"],
+                            ["(Vuelve a su percha, muy ufano.)"],
+                            ["(Planea en círculos.)"]),
+                  "pez": ("DUGTRIO", 52, "FLAG_UNK_41E",
+                          ["(Algo enorme se mueve en el lago.)", "¡Un pez capaz de tragarse islas!"],
+                          ["(El pez se hunde en el lago", "con un eructo tremendo.)"],
+                          ["(La ola te devuelve a la orilla.)"],
+                          ["(Solo quedan burbujas.)"])},
+        carteles=[
+            (41, 79, ["LITTLE GARDEN", "La isla donde nada ha cambiado."]),
+            (40, 68, ["¡Cuidado! Fauna grande.", "MUY grande."]),
+        ],
+        puertas=[],
+    ),
     # ---------------- Grand Line: Whiskey Peak (ocupa Pueblo Paleta y casas de Kanto) ----------------
     "whiskey": dict(
         eventos="046_T01", guion="scr_seq_0735_T01", textos="msg_0446_T01", constantes="event_T01",
@@ -882,7 +970,15 @@ def escribir(destino, clave, m):
         return ("\tFadeScreen 6, 1, 0, RGB_WHITE\n\tWaitFade\n\tOpRecuerdo %d\n\tRestoreOverworld\n"
                 "\tResetBGM\n\tFadeScreen 6, 1, 1, RGB_WHITE\n\tWaitFade\n" % NUMERO_DE_JEFE[jefe])
 
-    def combate(especie, nivel, bandera, antes, gana, pierde, vencido=None, une=None, jefe=None):
+    def segunda(nombre, nivel, especie, lineas):
+        """El jefe que se guarda una segunda forma: tras ganarle, otro combate (con la banda curada)."""
+        return ("\tNPCMsg %s\n\tWaitButton\n\tCloseMsg\n\tHealParty\n" % mensaje(lineas)
+                + "\tSetFlag FLAG_ENGAGING_STATIC_POKEMON\n\tWildBattle SPECIES_%s, %d, 0\n"
+                  "\tClearFlag FLAG_ENGAGING_STATIC_POKEMON\n" % (especie, nivel - 3)    # llega ya cansado
+                + "\tCheckBattleWon VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, 0\n\tGoToIfEq %s_pierde\n" % nombre
+                + "\tGetStaticEncounterOutcome VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, 5\n\tGoToIfEq %s_fin\n" % nombre)
+
+    def combate(especie, nivel, bandera, antes, gana, pierde, vencido=None, une=None, jefe=None, fase=None):
         """Hablar con un jefe abre el combate; al vencerlo ya solo tiene una frase."""
         nombre = nuevo()
         di = "\tNPCMsg %s\n\tWaitButton\n\tCloseMsg\n"
@@ -895,6 +991,7 @@ def escribir(destino, clave, m):
               "\tClearFlag FLAG_ENGAGING_STATIC_POKEMON\n" % (especie, nivel)
             + "\tCheckBattleWon VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, 0\n\tGoToIfEq %s_pierde\n" % nombre
             + "\tGetStaticEncounterOutcome VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, 5\n\tGoToIfEq %s_fin\n" % nombre
+            + (segunda(nombre, nivel, *fase) if fase else "")
             + "\tSetFlag %s\n\tHealParty\n" % bandera + di % mensaje(gana) + premio(jefe)
             + (se_une(*une) if une else "")
             + recuerdo(jefe)
@@ -917,7 +1014,8 @@ def escribir(destino, clave, m):
         duelo = m.get("combates", {}).get(quien)
         if duelo and quien in NUMERO_DE_JEFE:          # cada jefe, al nivel tope de su isla
             duelo = (duelo[0], banderas.TOPES[NUMERO_DE_JEFE[quien]]) + tuple(duelo[2:])
-        n = combate(*duelo, une=UNE.get(quien), jefe=quien) if duelo else guion(lineas, True, quien in m.get("cura", ()))
+        n = (combate(*duelo, une=UNE.get(quien), jefe=quien, fase=m.get("fases", {}).get(quien)) if duelo
+             else guion(lineas, True, quien in m.get("cura", ())))
         objetos.append({"id": "obj_%s_%s" % (ident, quien), "spriteId": MUNECO[quien], "movement": mov, "type": 0,
                         "eventFlag": se_van.get(quien, "FLAG_NOTHING"), "scriptId": "_EV_scr_seq_%s_%03d + 1" % (ident, n),
                         "facingDirection": mira, "param0": 0, "param1": 0, "param2": 0,
@@ -1023,6 +1121,7 @@ VESTIDOS = {
     "MAP_PALLET_TOWN_BLUES_HOUSE_1F": ("MAP_BLACKTHORN_WEST_HOUSE", PROPIOS),
     "MAP_PALLET_TOWN_REDS_HOUSE_2F": ("MAP_VERMILION_POKEMON_FAN_CLUB", PROPIOS),
     "MAP_PALLET_TOWN_BLUES_HOUSE_2F": ("MAP_NEW_BARK_SOUTHWEST_HOUSE", PROPIOS),
+    "MAP_VIRIDIAN": ("MAP_NEW_BARK", PROPIOS + ("areaDataBank", "matrixId")),     # Little Garden
     "MAP_VIRIDIAN_NORTHEAST_HOUSE": ("MAP_ECRUTEAK_DANCE_THEATER", PROPIOS),
     "MAP_VIRIDIAN_TRAINER_HOUSE_1F": ("MAP_GOLDENROD_NAME_RATER_HOUSE", PROPIOS),
 }
@@ -1045,7 +1144,7 @@ def vestir_mapas(destino):
     for mapa, (molde, propios) in VESTIDOS.items():
         nuevo, viejo = campos(molde), campos(mapa)
         nuevo.update({k: viejo[k] for k in propios if k in viejo})
-        if mapa != "MAP_PALLET":
+        if mapa not in ("MAP_PALLET", "MAP_VIRIDIAN"):
             nuevo["mapsec"] = "MAPSEC_PALLET_TOWN"
         i, j = bloque(mapa)
         s = s[:i] + "".join("\n        .%s = %s," % kv for kv in nuevo.items()) + "\n    " + s[j:]
@@ -1068,6 +1167,7 @@ def main(destino):
     cambiar_zona(destino, "MAP_OLIVINE", "MAPSEC_LAKE_OF_RAGE")
     vestir_mapas(destino)
     nombre_de_mapa(destino, "Pallet Town", "Whiskey Peak")
+    nombre_de_mapa(destino, "Viridian City", "Little Garden")
     nombre_de_mapa(destino, "Lake of Rage", "Monte Remolino")
     nombre_de_mapa(destino, "Blackthorn City", "Cabo del Farero")
     si_no(destino)
@@ -1085,7 +1185,8 @@ def main(destino):
                    ("scr_seq_0508_T01_hdr", "event_T01"), ("scr_seq_0509_T01R0101_hdr", "event_T01R0101"),
                    ("scr_seq_0511_T01R0201_hdr", "event_T01R0201"), ("scr_seq_0510_T01R0102_hdr", "event_T01R0102"),
                    ("scr_seq_0512_T01R0202_hdr", "event_T01R0202"), ("scr_seq_0519_T02R0201_hdr", "event_T02R0201"),
-                   ("scr_seq_0520_T02R0301_hdr", "event_T02R0301")):
+                   ("scr_seq_0520_T02R0301_hdr", "event_T02R0301"),
+                   ("scr_seq_0514_T02_hdr", "event_T02")):
         with open(os.path.join(destino, "files", "fielddata", "script", "scr_seq", hdr + ".s"), "w") as f:
             f.write('#include "constants/scrcmd.h"\n#include "fielddata/script/scr_seq/%s.h"\n'
                     '#include "constants/init_script_types.h"\n#include "macros/script.inc"\n\n'

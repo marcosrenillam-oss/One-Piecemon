@@ -410,7 +410,126 @@ MR9 = _corta([_ATAQUE, _t("Batazo", "acero", F, 60, {}, "Golpea con el bate.", a
               _t("Gran batazo", "acero", F, 90, {}, "Un batazo real.", anim="BONE_CLUB")])
 
 
+# ---- Little Garden
+DORRY = _nueva([
+    _t("Tajo Gigante", "acero", F, 40, {}, "Un tajo con su espadón."),
+    _t("Golpe de Escudo", "normal", F, 50, {"flinch": 20}, "Golpea con el escudo."),
+    _t("Embiste Gigante", "normal", F, 60, {}, "Carga con todo su cuerpo."),
+    _t("Tajo Ascendente", "acero", F, 60, {"crit": 1}, "Corta de abajo arriba."),
+    _t("Presión Gigante", "haki", S, 60, {"flinch": 20}, "Su sola presencia pesa."),
+    _t("Barrido Amplio", "acero", F, 70, {}, "Barre todo el frente."),
+    _t("Bloqueo Sólido", "normal", E, 0, DEF, "Se cubre con el escudo."),
+    _t("Contra Pesado", "lucha", F, 75, {}, "Aguanta y devuelve."),
+    _t("Tajo Descendente", "acero", F, 80, {}, "Deja caer el espadón."),
+    _t("Defensa Firme", "normal", E, 0, DEF2, "Nada lo mueve."),
+    _t("Mazo Gigante", "tierra", F, 85, {}, "Golpea como un mazo."),
+    _t("Lanzar Escudo", "acero", S, 80, {"crit": 1}, "Lanza el escudo girando."),
+    _t("Tajo Doble", "acero", F, 45, {"doble": 1}, "Dos tajos seguidos."),
+    _t("Rompe Guardia", "acero", F, 80, {"defmenos": 40}, "Quiebra la defensa."),
+    _t("Pisotón Gigante", "tierra", F, 90, {"flinch": 20}, "La isla entera tiembla."),
+    _t("Ímpetu Gigante", "normal", E, 0, ATQ2, "Se enciende la sangre."),
+    _t("Choque Titanes", "lucha", F, 100, {}, "Un choque de gigantes."),
+    _t("Muro de Escudo", "normal", E, 0, {"proteger": 1}, "Para el golpe entero."),
+    _t("Derribo Gigante", "lucha", F, 110, {}, "Lo derriba de un golpe."),
+    _t("Corte Colosal", "acero", F, 120, {"crit": 1}, "Parte el aire en dos."),
+    _t("Hakoku", "haki", S, 140, {}, "El tajo de Elbaf.", prec=85, pp=5),
+])
+
+BROGY = _nueva([
+    _t("Tajo Gigante", "acero", F, 40, {}, "Un tajo con su hacha."),
+    _t("Golpe Colosal", "normal", F, 55, {}, "Un golpe de arriba abajo."),
+    _t("Barrido Gigante", "acero", F, 55, {"flinch": 10}, "Barre con el hacha."),
+    _t("Empujón Titánico", "normal", F, 60, {"flinch": 20}, "Empuja y descoloca."),
+    _t("Defensa Gigante", "normal", E, 0, DEF, "Se cubre con el escudo."),
+    _t("Contraataque", "lucha", F, 70, {}, "Aguanta y devuelve."),
+    _t("Rompescudos", "acero", F, 70, {"defmenos": 40}, "Quiebra la defensa."),
+    _t("Pisotón Gigante", "tierra", F, 75, {"flinch": 20}, "El suelo se sacude."),
+    _t("Lanzar Rocas", "tierra", S, 80, {}, "Arranca y tira rocas."),
+    _t("Embate Gigante", "normal", F, 80, {}, "Avanza arrollando."),
+    _t("Muro de Elbaf", "normal", E, 0, DEF2, "La guardia de su tierra."),
+    _t("Tajo Terrestre", "tierra", F, 90, {}, "Raja el suelo en línea."),
+    _t("Ola de Choque", "haki", S, 85, {}, "Una onda que arrasa."),
+    _t("Guardia Firme", "normal", E, 0, {"proteger": 1}, "Para el golpe entero."),
+    _t("Tajo Devastador", "acero", F, 100, {"crit": 1}, "Un hachazo terrible."),
+    _t("Impacto Gigante", "lucha", F, 95, {"flinch": 20}, "Hacha y escudo a la vez."),
+    _t("Grito de Guerra", "normal", E, 0, ATQ2, "Un rugido que anima."),
+    _t("Lluvia de Golpes", "acero", F, 35, {"multi": 1}, "Tajos sin descanso."),
+    _t("Tormenta Gigante", "cielo", S, 110, {}, "Gira y arrasa la zona."),
+    _t("Embate de Elbaf", "lucha", F, 120, {}, "Todo su peso en un golpe."),
+    _t("Hakoku", "haki", S, 140, {}, "El tajo de Elbaf.", prec=85, pp=5),
+])
+
+MR3 = _nueva([
+    _t("Disparo de Cera", "normal", S, 40, {}, "Dispara cera dura."),
+    _t("Cera Extendida", "normal", S, 45, {"precmenos": 20}, "Se le pega encima."),
+    _t("Muro de Cera", "normal", E, 0, DEF, "Levanta un muro de cera."),
+    _t("Llave de Cera", "acero", F, 55, {}, "Golpea con una gran llave."),
+    _t("Armadura de Cera", "normal", E, 0, DEF2, "Se cubre de cera dura."),
+    _t("Trampa de Cera", "normal", E, 0, MENOS_VEL, "Cera pegajosa: más lento."),
+    _t("Estatua de Cera", "normal", S, 65, {"flinch": 20}, "Lo deja hecho estatua."),
+    _t("Filos de Cera", "acero", S, 25, {"multi": 1}, "Cuchillas una tras otra."),
+    _t("Lanza de Cera", "acero", F, 80, {"crit": 1}, "Una lanza durísima."),
+    _t("Jaula de Cera", "normal", E, 0, MENOS_PUNTERIA, "Lo encierra entre barrotes."),
+    _t("Plataforma Cera", "normal", E, 0, EVA, "Se sube y cuesta darle."),
+    _t("Agujas de Cera", "acero", S, 75, {}, "Agujas por todo el frente."),
+    _t("Escudo de Cera", "normal", E, 0, DEF, "Un escudo que aguanta."),
+    _t("Red de Cera", "normal", S, 70, {"paralizar": 30}, "Una red que atrapa."),
+    _t("Pilar de Cera", "normal", S, 85, {"flinch": 20}, "Brota bajo sus pies."),
+    _t("Barrera de Cera", "normal", E, 0, {"proteger": 1}, "Para el golpe entero."),
+    _t("Oleada de Cera", "mar", S, 95, {}, "Una ola de cera líquida."),
+    _t("Prisión de Cera", "normal", S, 90, {"precmenos": 40}, "Encierra al rival."),
+    _t("Muchas Estatuas", "normal", S, 35, {"multi": 1}, "Estatuas que atacan."),
+    _t("Cera Gigante", "normal", F, 120, {}, "Un puño de cera enorme."),
+    _t("Gran Candelabro", "fuego", S, 130, {"quemar": 30}, "Fuego y cera caliente.", prec=85, pp=5),
+])
+
+GOLDENWEEK = _nueva([
+    _t("Colors Trap", "normal", S, 40, {}, "Una mancha de pintura."),
+    _t("Color Alegría", "normal", E, 0, ATQ, "Amarillo: más Ataque."),
+    _t("Color Tristeza", "normal", E, 0, MENOS_ATQ, "Azul: baja el Ataque."),
+    _t("Color Calma", "normal", E, 0, DEF, "Serena y protege."),
+    _t("Color Ira", "haki", S, 60, {"defmenos": 40}, "Rojo: se enfurece."),
+    _t("Color Confusión", "haki", E, 0, {"confundir": 1}, "Morado: no sabe qué hace."),
+    _t("Color Sueño", "haki", E, 0, {"dormir": 1}, "Lo deja dormido.", prec=60, pp=10),
+    _t("Color Pesadez", "normal", E, 0, MENOS_VEL, "Pintura espesa: más lento."),
+    _t("Color Brío", "normal", E, 0, VEL, "Más Velocidad."),
+    _t("Color Protección", "normal", E, 0, DEF2, "Sube mucho la Defensa."),
+    _t("Color Distraer", "normal", E, 0, MENOS_PUNTERIA, "Baja su puntería."),
+    _t("Color Aturdir", "normal", S, 70, {"flinch": 30}, "Un pegote que aturde."),
+    _t("Color Afinidad", "normal", E, 0, {"curar": 1}, "Recupera salud."),
+    _t("Color Desánimo", "haki", S, 75, {"defmenos": 30}, "Baja la moral."),
+    _t("Color Ilusión", "normal", E, 0, EVA, "Figuras que engañan."),
+    _t("Paleta Emociones", "normal", S, 80, {"confunde": 20}, "Manchas de todo ánimo."),
+    _t("Inspiración", "normal", E, 0, ATQ2, "Le llega la inspiración."),
+    _t("Color Melancolía", "haki", S, 90, {"precmenos": 30}, "Todo se vuelve gris."),
+    _t("Galería Colores", "normal", S, 95, {"confunde": 20}, "Un campo de pintura."),
+    _t("Trampa Colores", "haki", S, 110, {"confunde": 30}, "Atrapa en un arco iris."),
+    _t("Mundo de Colores", "haki", S, 130, {"confunde": 40}, "Todo estalla en color.", prec=85, pp=5),
+])
+
+# la fauna: tres ataques cada una, los de su lámina
+TREX = _corta([_t("Mordisco brutal", "normal", F, 75, {}, "Una dentellada enorme.", anim="CRUNCH"),
+               _t("Zarpazo feroz", "normal", F, 70, {"crit": 1}, "Sus garras desgarran.", anim="SLASH"),
+               _t("Rugido terrible", "normal", E, 0, MENOS_ATQ, "Encoge el ánimo.", anim="ROAR")])
+TRICERA = _corta([_t("Embiste cornudo", "normal", F, 75, {}, "Carga con los cuernos.", anim="HORN_ATTACK"),
+                  _t("Golpe de cuernos", "normal", F, 65, {"flinch": 30}, "Cabecea con fuerza.", anim="HEADBUTT"),
+                  _t("Muro de placa", "normal", E, 0, DEF2, "Se cubre con su gola.")])
+SAURO = _corta([_t("Pisotón sísmico", "tierra", F, 80, {}, "El suelo retumba.", anim="EARTHQUAKE"),
+                _t("Coletazo masivo", "normal", F, 75, {}, "Barre con la cola.", anim="SLAM"),
+                _t("Comilona", "normal", E, 0, {"curar": 1}, "Come y recupera salud.")])
+PTERO = _corta([_t("Picado veloz", "cielo", F, 60, {"prio": 1}, "Cae desde el cielo.", anim="AERIAL_ACE"),
+                _t("Ráfaga de alas", "cielo", S, 65, {}, "Levanta un vendaval.", anim="GUST"),
+                _t("Planeo evasivo", "normal", E, 0, EVA, "Cuesta más acertarle.")])
+SMILODON = _corta([_t("Dentellada sable", "normal", F, 80, {"crit": 1}, "Clava los colmillos.", anim="CRUNCH"),
+                   _t("Garra desgarro", "normal", F, 70, {"defmenos": 30}, "Rasga la defensa.", anim="SLASH"),
+                   _t("Salto depredador", "normal", F, 60, {"prio": 1}, "Salta sin avisar.", anim="PURSUIT")])
+PEZ = _corta([_t("Devorar terreno", "mar", F, 85, {}, "Se lo traga todo.", anim="BITE"),
+              _t("Vórtice insular", "mar", S, 80, {"precmenos": 30}, "Un remolino enorme.", anim="WHIRLPOOL"),
+              _t("Ola cataclísmica", "mar", S, 95, {}, "Una ola descomunal.", anim="SURF")])
+
 PERSONAJES = {
+    "dorry": DORRY, "brogy": BROGY, "mr3": MR3, "goldenweek": GOLDENWEEK, "trex": TREX, "tricera": TRICERA,
+    "sauro": SAURO, "ptero": PTERO, "smilodon": SMILODON, "pez": PEZ,
     "igaram": IGARAM, "missmonday": MISSMONDAY, "mr5": MR5, "valentine": VALENTINE, "robin": ROBIN,
     "russell": RUSSELL, "mira": MIRA, "kato": KATO, "vela": VELA, "mr13": MR13, "friday": FRIDAY, "mr9": MR9,
     "buggy": BUGGY, "kuro": KURO, "krieg": KRIEG, "arlong": ARLONG, "smoker": SMOKER,
@@ -419,7 +538,7 @@ PERSONAJES = {
     "higuma": _de_esmeralda(TT.HIGUMA, 2),
 }
 # los secundarios de la Grand Line llevan el repertorio abreviado (_corta)
-CORTAS = ("russell", "mira", "kato", "vela", "mr13", "friday", "mr9")
+CORTAS = ("russell", "mira", "kato", "vela", "mr13", "friday", "mr9", "trex", "tricera", "sauro", "ptero", "smilodon", "pez")
 for _quien, _lista in PERSONAJES.items():
     _n = [t[0] for t in _lista]
     assert _n == sorted(_n) if _quien in CORTAS else _n == NIVELES, _quien
