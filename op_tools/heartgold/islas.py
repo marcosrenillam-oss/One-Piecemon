@@ -450,7 +450,7 @@ def orange_town():
 TIENDA = 118
 
 
-def acantilados(p, a, mar, alto_de="#:.,fFhHvrTtB"):
+def acantilados(p, a, mar, alto_de="#:.,fFhHvrTtBa"):
     """Pone la cara de roca bajo cada borde de tierra que da al agua por el sur."""
     for z in range(p.h - 1):
         x = 0
@@ -477,8 +477,12 @@ def villa_syrup():
                            (50, 52, 14, 62), (50, 52, 72, 84)):
         p.caja(x0, z0, x1, z1, ".")
     # playas y caminos
+    p.caja(32, 6, 46, 20, ".")
     p.caja(28, 2, 50, 8, "a")
     p.caja(36, 6, 42, 20, ":")
+    for z in range(9, 18):                              # las empalizadas del paso del norte
+        p.poner(35, z, "v")
+        p.poner(42, z, "v")
     p.caja(28, 18, 49, 22, ":")
     p.caja(37, 20, 40, 52, ":")
     p.caja(26, 52, 52, 58, "a")
@@ -543,10 +547,66 @@ def villa_syrup():
     p.flores(4, 8, 90, 50, 0.05, 9)
     for x, z in p.puertas.values():
         p.bloqueos.add((x, z))
+    mansion = (63, 23)                  # la puerta de la mansión se abre
+    p.bloqueos.discard(mansion)
+    p.puertas = {"mansion": mansion}
     acantilados(p, a, mar)
     return dict(nombre="Villa Syrup", clave="syrup", mapa=78, mapa_nombre="MAP_ECRUTEAK", matriz="map_matrix_0033",
-                ancho=3, alto=2, rejilla=p.rejilla(), edificios=p.edificios, puertas={},
+                ancho=3, alto=2, rejilla=p.rejilla(), edificios=p.edificios, puertas=p.puertas,
                 bloqueos=p.bloqueos, adornos=a, mar=mar, orilla=False)
+
+
+def cucharon_dorado():
+    """El restaurante flotante: diseño propio. Una gabarra de casco azul con el comedor de
+    madera y teja naranja en el centro, mesas en cubierta y dos pantalanes al sur."""
+    p = Plano(2, 1, fondo="~")
+    filas = {z: (12, 52) for z in range(7, 23)}
+    filas.update({7: (16, 48), 8: (14, 50), 21: (14, 50), 22: (16, 48)})
+    for z, (x0, x1) in filas.items():
+        p.caja(x0, z, x1, z + 1, "d")
+    p.caja(19, 23, 23, 29, "=")
+    p.caja(41, 23, 45, 29, "=")
+    a = []
+    mar = 4.0
+    for x in range(12, 52):                                   # casco y barandillas
+        sur = max(z for z, (x0, x1) in filas.items() if x0 <= x < x1) + 1
+        norte = min(z for z, (x0, x1) in filas.items() if x0 <= x < x1)
+        a.append(("pared", "op_casco_azul", x, x + 1, mar, 16.0, float(sur)))
+        a.append(("mata", "fence_b", x + 0.5, norte + 0.1, 16, 12, 6, 16.0, (8, 4, 24, 16)))
+        if not (19 <= x < 23 or 41 <= x < 45):
+            a.append(("mata", "fence_b", x + 0.5, sur - 0.05, 16, 8, 3, 16.0, (8, 4, 24, 12)))
+    # el comedor: dos alas y el cuerpo central, más alto
+    for x in range(23, 41):
+        for z in range(9, 15):
+            p.bloqueos.add((x, z))
+    a.append(("muro", "op_madera", 23, 28, 16, 56, 15.0, 0))
+    a.append(("muro", "op_madera", 36, 41, 16, 56, 15.0, 0))
+    a.append(("muro", "op_madera", 28, 36, 16, 72, 15.1, 0))
+    a.append(("muro", "op_portal", 31, 33, 16, 46, 15.2, 0))
+    a.append(("techo", "op_tejas", 22.5, 28.0, 56, 80, 15.4, 10.0))
+    a.append(("techo", "op_tejas", 36.0, 41.5, 56, 80, 15.4, 10.0))
+    a.append(("techo", "op_tejas", 27.5, 36.5, 72, 104, 15.5, 10.0))
+    a.append(("mata", "op_toldo", 32.0, 15.9, 40, 12, 8, 40.0, (0, 0, 32, 16)))
+    a.append(("mata", "op_rotulo", 32.0, 15.95, 56, 20, 6, 54.0, (0, 0, 64, 24)))
+    for x in (29, 34):
+        a.append(("mata", "op_farol", x + 0.5, 15.7, 10, 30, 8, 16.0, (0, 0, 16, 32)))
+    # mesas de la terraza
+    for x, z in ((15, 11), (18, 14), (15, 18), (20, 19), (26, 19), (37, 19), (43, 19), (48, 18), (45, 14), (48, 11)):
+        pieza(a, p, "op_mesa", x, z, 30, 22, ocupa=((0, 0), (-1, 0), (1, 0)))
+    for x, z in ((13, 9), (13, 20), (50, 20), (50, 9), (22, 9), (41, 9)):
+        pieza(a, p, "op_barril", x, z, 14, 16)
+    for x, z in ((14, 8), (49, 8), (42, 9)):
+        pieza(a, p, "op_caja", x, z, 14, 14)
+    # dos mástiles con gallardetes
+    for x in (17, 46):
+        p.bloqueos.add((x, 9))
+        a.append(("mata", "op_palo", x + 0.5, 9.8, 8, 88, 34, 16.0, (0, 0, 8, 64)))
+        a.append(("mata", "op_vela", x + 0.5, 9.9, 26, 18, 8, 72.0, (0, 0, 32, 32)))
+    p.puertas = {"comedor": (32, 15)}
+    p.bloqueos.discard((32, 15))
+    return dict(nombre="El Cucharón Dorado", clave="cucharon", mapa=87, mapa_nombre="MAP_MAHOGANY",
+                matriz="map_matrix_0036", ancho=2, alto=1, rejilla=p.rejilla(), edificios=p.edificios,
+                puertas=p.puertas, bloqueos=p.bloqueos, adornos=a, mar=mar, orilla=False)
 
 
 def enmarcar(isla):
@@ -586,4 +646,4 @@ def enmarcar(isla):
     return isla
 
 
-ISLAS = [enmarcar(i) for i in (villa_foosha(), barco_alvida(), shells_town(), orange_town())]
+ISLAS = [enmarcar(i) for i in (villa_foosha(), barco_alvida(), shells_town(), orange_town(), villa_syrup())]

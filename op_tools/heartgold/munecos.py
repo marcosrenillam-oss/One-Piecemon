@@ -280,7 +280,10 @@ SUSTITUYE = {"shanks": "npc/kurt.png", "makino": "npc/twin.png",
              "hocker": "npc/ruin_maniac.png", 
              
              "malabarista": "npc/will.png", "forzudo": "npc/koga.png",
-             "vigia": "npc/morty.png", "artillero": "npc/gym_guide.png"}
+             "vigia": "npc/morty.png", "artillero": "npc/gym_guide.png",
+             "usopp": "npc/jasmine.png", "klahadore": "npc/claire.png", "jango": "npc/karen.png",
+             "sham": "npc/janine.png", "buchi": "npc/brock.png", "kaya": "npc/erika.png",
+             "merry": "npc/professor_oak.png"}
 ALTO = {"luffy": 28, "shanks": 30, "benn": 30, "lucky": 28, "makino": 27, "alcalde": 26, "gyoru": 29,
         "chicken": 28, "minatomo": 29, "pescador": 28, "agricultor": 28, "comerciante": 27, "vecina": 27,
         "nino": 24, "nina": 24, "alvida": 30, "koby": 26, "heppoko": 28, "peppoko": 29, "poppoko": 29,
@@ -290,7 +293,8 @@ ALTO = {"luffy": 28, "shanks": 30, "benn": 30, "lucky": 28, "makino": 27, "alcal
         "marinero": 28, "carpintero": 29, "vendedora": 27, "costurera": 27,
         "buggy": 31, "cabaji": 30, "mohji": 30, "boodle": 27, "chouchou": 22, "poro": 26, "hocker": 27,
         "pescador_o": 28, "comerciante_o": 28, "vendedora_o": 27, "vecina_o": 27, "nino_o": 24, "nina_o": 24,
-        "malabarista": 28, "forzudo": 31, "vigia": 29, "artillero": 29}
+        "malabarista": 28, "forzudo": 31, "vigia": 29, "artillero": 29,
+        "usopp": 29, "klahadore": 30, "jango": 30, "sham": 28, "buchi": 31, "kaya": 28, "merry": 28}
 
 
 # los personajes de HGSS miden unos 25 px
@@ -310,6 +314,7 @@ def limpiar(img):
     return img.crop(img.getbbox())
 
 
+SOMBRA_OSCURA = {"kaya", "merry"}
 TOLERANCIA = {"pirata_d": 22}       # pañuelo gris claro sobre fondo crema
 
 
@@ -325,6 +330,8 @@ def npc_ds(nombre):
             f.append(limpiar(L.recortar(lam, caja, None, tolerancia=TOLERANCIA.get(nombre, 30), desde_borde=True, huecos=False)))
         area = [int((np.array(i)[..., 3] > 0).sum()) for i in f]
         f = [f[1] if a < 0.8 * area[1] else i for i, a in zip(f, area)]     # casilla mal separada del fondo
+        if nombre in SOMBRA_OSCURA:                 # la lámina pinta una sombra azul bajo los pies
+            f = [i.crop((0, 0, i.width, round(i.height * 0.93))) for i in f]
         out[d] = [f[1], f[0], f[2]]          # quieto, paso, paso
     return out
 

@@ -287,12 +287,71 @@ def roca():
     return im
 
 
+def casco_azul():
+    im, d = _lienzo(32, 16, (38, 62, 104))
+    d.rectangle((0, 0, 31, 2), fill=(232, 190, 96))
+    d.line((0, 3, 31, 3), fill=(22, 36, 66))
+    for y in (7, 11):
+        d.line((0, y, 31, y), fill=(28, 46, 80))
+        d.line((0, y + 1, 31, y + 1), fill=(62, 92, 140))
+    for x in (7, 23):
+        d.ellipse((x - 3, 5, x + 3, 11), fill=(232, 190, 96))
+        d.ellipse((x - 2, 6, x + 2, 10), fill=(150, 204, 236))
+    d.rectangle((0, 14, 31, 15), fill=(66, 44, 34))
+    return im
+
+
+def madera():
+    im, d = _lienzo(32, 32, (176, 112, 66))
+    for x in range(0, 32, 8):
+        d.line((x, 0, x, 31), fill=(116, 70, 42))
+        d.line((x + 1, 0, x + 1, 31), fill=(206, 144, 90))
+    d.rectangle((0, 0, 31, 2), fill=(236, 214, 168))
+    d.line((0, 3, 31, 3), fill=(104, 62, 38))
+    d.rectangle((11, 9, 20, 22), fill=(236, 214, 168))
+    d.rectangle((13, 11, 18, 20), fill=(250, 208, 110))
+    d.line((15, 11, 15, 20), fill=(150, 100, 56))
+    return im
+
+
+def tejas():
+    im, d = _lienzo(32, 32, (206, 102, 40))
+    for k, y in enumerate(range(0, 32, 8)):
+        d.line((0, y, 31, y), fill=(244, 152, 72))
+        d.line((0, y + 7, 31, y + 7), fill=(122, 54, 26))
+        for x in range(2 + 4 * (k % 2), 32, 8):
+            d.arc((x, y, x + 7, y + 7), 0, 180, fill=(154, 70, 30))
+    return im
+
+
+def mesa():
+    im, d = _lienzo(32, 24)
+    for x in (1, 24):                                      # dos sillas
+        d.rectangle((x, 4, x + 6, 16), fill=(136, 84, 48), outline=(64, 38, 24))
+        d.rectangle((x + 1, 17, x + 2, 22), fill=(64, 38, 24))
+        d.rectangle((x + 4, 17, x + 5, 22), fill=(64, 38, 24))
+    d.rectangle((14, 14, 17, 22), fill=(92, 58, 36))
+    d.ellipse((7, 7, 24, 17), fill=(244, 244, 236), outline=(96, 96, 104))
+    d.ellipse((13, 9, 18, 12), fill=(222, 96, 60), outline=(96, 40, 30))
+    return im
+
+
+def rotulo():
+    im, d = _lienzo(64, 24)
+    d.rounded_rectangle((0, 2, 63, 21), 6, fill=(38, 62, 104), outline=(232, 190, 96), width=2)
+    d.ellipse((12, 6, 27, 17), fill=(240, 196, 84), outline=(120, 80, 30))       # un cucharón
+    d.line((25, 10, 52, 7), fill=(240, 196, 84), width=4)
+    d.ellipse((15, 8, 23, 13), fill=(176, 120, 40))
+    return im
+
+
 DIBUJOS = {"op_casco": casco, "op_vela": vela, "op_palo": palo, "op_caja": caja, "op_barril": barril,
            "op_canon": canon, "op_reja": reja, "op_bandera": bandera,
            "op_muro": muro, "op_ventanal": ventanal, "op_tejado": tejado, "op_portal": portal,
            "op_escudo": escudo, "op_estandarte": estandarte, "op_farol": farol, "op_banco": banco,
            "op_poste": poste, "op_escalera": escalera, "op_carpa": carpa, "op_pico": pico_carpa,
-           "op_tienda": tienda, "op_toldo": toldo, "op_balas": balas, "op_roca": roca}
+           "op_tienda": tienda, "op_toldo": toldo, "op_balas": balas, "op_roca": roca,
+           "op_casco_azul": casco_azul, "op_madera": madera, "op_tejas": tejas, "op_mesa": mesa, "op_rotulo": rotulo}
 
 
 def _bgr555(c):

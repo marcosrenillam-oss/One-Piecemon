@@ -40,6 +40,11 @@ MUNECO = {
     "vendedora_o": "SPRITE_COWGIRL", "vecina_o": "SPRITE_GSMAMA", "nino_o": "SPRITE_GSBOY3",
     "nina_o": "SPRITE_GSGIRL2", "malabarista": "SPRITE_GSBIGFOUR1", "forzudo": "SPRITE_GSBIGFOUR2",
     "vigia": "SPRITE_GSLEADER4", "artillero": "SPRITE_SUNGLASSES",
+    "usopp": "SPRITE_GSLEADER6", "klahadore": "SPRITE_GSLEADER8", "jango": "SPRITE_GSBIGFOUR4",
+    "sham": "SPRITE_GSLEADER13", "buchi": "SPRITE_GSLEADER14", "kaya": "SPRITE_GSLEADER12",
+    "merry": "SPRITE_OOKIDO", "mornin": "SPRITE_GSOLDMAN1", "granjero": "SPRITE_FARMER",
+    "obrero": "SPRITE_MOUNT", "tendera": "SPRITE_GSWOMAN2", "senora": "SPRITE_GSOLDWOMAN1",
+    "chaval": "SPRITE_GSBOY3", "chavala": "SPRITE_GSGIRL1",
 }
 
 puertas = {i["clave"]: i["puertas"] for i in ISLAS}
@@ -145,7 +150,9 @@ MAPAS = {
             (28, 25, ["ORANGE TOWN", "Puerto mercante del East Blue."]),
         ],
         puertas=[((16, 25), "MAP_VIOLET_POKEMON_SCHOOL", 0)],
-        viajes=[((32, 58), ["Tu balsa está amarrada aquí.", "¿Volver a Shells Town?"], "MAP_VIOLET", 17, 55, DIR_NORTE)],
+        viajes=[((32, 58), ["Tu balsa está amarrada aquí.", "¿Volver a Shells Town?"], "MAP_VIOLET", 17, 55, DIR_NORTE),
+                ((47, 55), ["El viento sopla hacia el sur.", "¿Poner rumbo a Villa Syrup?"], "MAP_ECRUTEAK", 39, 54,
+                 DIR_NORTE)],
     ),
     # la librería de Poro (sobre la escuela de Ciudad Malva)
     "libreria": dict(
@@ -155,6 +162,42 @@ MAPAS = {
         ],
         carteles=[],
         puertas=[((6, 11), "MAP_AZALEA", 0)],
+    ),
+    # Villa Syrup (ocupa el mapa de Ciudad Iris)
+    "syrup": dict(
+        eventos="075_T27", guion="scr_seq_0920_T27", textos="msg_0612_T27", constantes="event_T27",
+        gente=[
+            ("mornin", 44, 30, ABAJO, MIRA, ["Mornin: Bienvenido a Villa Syrup.", "Aquí casi nunca pasa nada."]),
+            ("usopp", 16, 30, DERECHA, MIRA, ["Usopp: ¡Alto ahí, forastero!", "Antes de pasar, oye mis hazañas."]),
+            ("klahadore", 63, 27, ABAJO, QUIETO, ["Klahadore: Esta casa no admite", "visitas sin cita."]),
+            ("granjero", 23, 44, IZQUIERDA, MIRA, ["Las coles de este año son enormes.", "Mira qué hojas."]),
+            ("obrero", 30, 39, ABAJO, MIRA, ["Un tejado, una valla, una barca...", "Yo lo arreglo todo."]),
+            ("tendera", 37, 39, ABAJO, QUIETO, ["Cuerda, velas, galletas de barco.", "De todo para navegar."]),
+            ("senora", 48, 30, ABAJO, MIRA, ["Desde la cuesta se ve la mansión.", "Qué rosales tienen."]),
+            ("chaval", 24, 39, DERECHA, MIRA, ["Juego a piratas.", "Hoy me toca ser el capitán."]),
+            ("chavala", 45, 46, IZQUIERDA, MIRA, ["He visto un gato con pañuelo", "en el bosque. ¡De verdad!"]),
+            ("jango", 39, 5, ABAJO, MIRA, ["Jango: Mira bien el aro...", "¿Nada? Otro día será."]),
+            ("sham", 85, 30, IZQUIERDA, MIRA, ["Sham: Por aquí no hay nada que ver.", "Miau."]),
+            ("buchi", 81, 16, ABAJO, QUIETO, ["Buchi: Estoy de guardia.", "O echando la siesta."]),
+        ],
+        carteles=[
+            (35, 49, ["VILLA SYRUP", "Una aldea tranquila junto al mar."]),
+            (60, 35, ["Mansión de la familia de Kaya."]),
+        ],
+        puertas=[((63, 23), "MAP_VERMILION_POKEMON_FAN_CLUB", 0)],
+        viajes=[((39, 58), ["Tu balsa está en la playa.", "¿Volver a Orange Town?"], "MAP_AZALEA", 47, 53,
+                 DIR_NORTE)],
+    ),
+    # el salón de la mansión (sobre el Club de Fans de Ciudad Carmín)
+    "mansion": dict(
+        eventos="319_T06R0301", guion="scr_seq_0782_T06R0301", textos="msg_0488_T06R0301",
+        constantes="event_T06R0301",
+        gente=[
+            ("kaya", 5, 5, ABAJO, MIRA, ["Kaya: Desde la ventana se ve", "todo el puerto. Me gusta mirarlo."]),
+            ("merry", 9, 10, IZQUIERDA, MIRA, ["Merry: La señorita necesita calma.", "Habla bajito, por favor."]),
+        ],
+        carteles=[],
+        puertas=[((7, 12), "MAP_ECRUTEAK", 0)],
     ),
     # la taberna de Ririka (sobre el café de Ciudad Olivo)
     "taberna": dict(
@@ -301,12 +344,14 @@ def main(destino):
     nombre_de_mapa(destino, "Violet City", "Shells Town")
     nombre_de_mapa(destino, "Olivine City", "Shells Town")
     nombre_de_mapa(destino, "Azalea Town", "Orange Town")
+    nombre_de_mapa(destino, "Ecruteak City", "Villa Syrup")
     si_no(destino)
     # sin guiones automáticos al entrar (eran los del juego original)
     for hdr, c in (("scr_seq_0615_T20_hdr", "event_T20"), ("scr_seq_0647_T23R0501_hdr", "event_T23R0501"),
                    ("scr_seq_0623_T21_hdr", "event_T21"), ("scr_seq_0630_T22_hdr", "event_T22"),
                    ("scr_seq_0692_T26R0701_hdr", "event_T26R0701"), ("scr_seq_0639_T23_hdr", "event_T23"),
-                   ("scr_seq_0635_T22R0301_hdr", "event_T22R0301")):
+                   ("scr_seq_0635_T22R0301_hdr", "event_T22R0301"), ("scr_seq_0693_T27_hdr", "event_T27"),
+                   ("scr_seq_0555_T06R0301_hdr", "event_T06R0301")):
         with open(os.path.join(destino, "files", "fielddata", "script", "scr_seq", hdr + ".s"), "w") as f:
             f.write('#include "constants/scrcmd.h"\n#include "fielddata/script/scr_seq/%s.h"\n'
                     '#include "constants/init_script_types.h"\n#include "macros/script.inc"\n\n'
