@@ -23,6 +23,12 @@ def direccion_de(nef, simbolo="sFieldSysPtr"):
     raise ValueError(simbolo)
 
 
+def origen(clave):
+    """Casilla del mundo donde empieza el plano de una isla."""
+    isla = next(i for i in ISLAS if i["clave"] == clave)
+    return 32 * isla["cx"], 32 * isla["cz"]
+
+
 def cerradas(clave):
     """Casillas por las que no se puede pasar en el exterior de una isla."""
     isla = next(i for i in ISLAS if i["clave"] == clave)
@@ -32,7 +38,8 @@ def cerradas(clave):
         for cx in range(isla["ancho"]):
             _, permisos = geometria([f[32 * cx:32 * cx + 32] for f in rejilla[32 * cy:32 * cy + 32]])
             out |= {(32 * cx + i % 32, 32 * cy + i // 32) for i, p in enumerate(permisos) if p}
-    out |= {(x, z) for _, x, z, *_ in MAPAS[clave]["gente"]}
+    ox, oz = origen(clave)                                    # la gente va en coordenadas del mundo
+    out |= {(x - ox, z - oz) for _, x, z, *_ in MAPAS[clave]["gente"]}
     out |= set(isla["puertas"].values())      # solo se pisan si son el destino
     return out, 32 * isla["ancho"], 32 * isla["alto"]
 
@@ -69,10 +76,16 @@ class Guia:
         return m.read_long(loc + 8), m.read_long(loc + 12)
 
     def ir(self, clave, x, z, espera=8):
-        """Camina hasta (x, z) en tramos rectos."""
+        """Camina hasta (x, z) del plano de la isla en tramos rectos."""
         pared, w, h = cerradas(clave)
+        ox, oz = origen(clave)
+
+        def local():
+            gx, gz = self.posicion()
+            return gx - ox, gz - oz
+
         for _ in range(4):
-            aqui = self.posicion()
+            aqui = local()
             if aqui == (x, z):
                 return
             tramos = []
@@ -84,4 +97,4 @@ class Guia:
             for d, n in tramos:
                 self.e.mantiene(d, 16 * n)
                 self.e.espera(espera)
-        assert self.posicion() == (x, z), "me he quedado en %s yendo a %s" % (self.posicion(), (x, z))
+        assert local() == (x, z), "me he quedado en %s yendo a %s" % (local(), (x, z))

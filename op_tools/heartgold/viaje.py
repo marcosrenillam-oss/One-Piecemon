@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cinemática de viaje entre islas: la balsa navega, la isla de destino se acerca y, abajo, una
+"""Cinemática de viaje entre islas: el barco navega, la isla de destino se acerca y, abajo, una
 carta náutica marca la ruta. Se salta con A o B.
 
 Aquí se dibujan las capas, se guardan al final de files/a/0/0/7 y se añade al juego la pantalla que
@@ -70,8 +70,9 @@ def olas():
 
 
 def barco():
-    """Dos fotogramas de la balsa de perfil, uno al lado del otro."""
-    hoja = _sin_fondo(Image.open(os.path.join(RAIZ, "graphics", "field_effects", "pics", "onepiece", "balsa.png")))
+    """Dos fotogramas del Going Merry de perfil, uno al lado del otro (al Monte Remolino ya se llega
+    con él)."""
+    hoja = _sin_fondo(Image.open(os.path.join(RAIZ, "graphics", "field_effects", "pics", "onepiece", "merry.png")))
     im = Image.new("RGBA", (512, 256))
     for k, f in enumerate((9, 11)):
         cuadro = hoja.crop((0, f * 64, 64, f * 64 + 64))

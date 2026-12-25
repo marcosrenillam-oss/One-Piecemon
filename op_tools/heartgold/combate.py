@@ -23,6 +23,7 @@ sys.path.insert(0, AQUI)
 import banderas
 import nsbmd
 import combate_sprites as CS
+import efectos
 import tecnicas as T
 import fieras
 import textos_combate
@@ -194,13 +195,17 @@ def _huecos(phg, ids):
             if os.path.basename(f) not in ignora:
                 usados |= set(re.findall(r"\bMOVE_([A-Z0-9_]+)\b", open(f, errors="ignore").read()))
     propios = {t[0] for t in TECNICAS.values()}
-    return [n for n, i in sorted(ids.items(), key=lambda x: x[1]) if n not in usados | propios and 0 < i <= 467]
+    ocupados = {ids[n] for n in usados | propios if n in ids}
+    return [n for n, i in sorted(ids.items(), key=lambda x: x[1]) if i not in ocupados and 0 < i <= 467]
 
 
 def repartir(phg, ids):
-    """Da a cada nombre de técnica un hueco y apunta en cada especie lo que aprende. Devuelve
+    """Da a cada técnica un hueco y apunta en cada especie lo que aprende. Los personajes con
+    lámina de efectos tienen huecos propios (su animación es la suya aunque otro llame igual a la
+    técnica); los demás comparten por nombre. Devuelve
     {hueco: (tipo, clase, potencia, precisión, pp, movimiento del efecto, probabilidad,
-    movimiento de la animación, nombre, descripción)}."""
+    movimiento de la animación, nombre, descripción)} y {hueco: (personaje, número)}."""
+    dibujos = {}
     libres = _huecos(phg, ids)
     por_nombre = {nombre: clave for clave, (_, nombre, *_r) in TECNICAS.items()}
     nuevas = {}
@@ -208,12 +213,17 @@ def repartir(phg, ids):
         if "quien" not in esp:
             continue
         turno, aprende = {}, []
-        for nivel, nombre, tipo, clase, pot, prec, pp, extra, desc, anim in T.PERSONAJES[esp["quien"]]:
-            clave = por_nombre.get(nombre)
+        quien = esp["quien"]
+        propio = quien in efectos.PATRONES
+        for n, (nivel, nombre, tipo, clase, pot, prec, pp, extra, desc, anim) in enumerate(T.PERSONAJES[quien]):
+            llave = (quien, nombre) if propio else nombre
+            clave = por_nombre.get(llave)
+            if clave is None and not propio:            # las que los demás cogen de Buggy
+                clave = por_nombre.get(("buggy", nombre))
             if clave is None:
                 assert libres, "no quedan huecos de movimiento"
                 hueco = libres.pop(0)
-                clave = por_nombre[nombre] = "t_" + hueco
+                clave = por_nombre[llave] = "t_" + hueco
                 efecto, prob = _efecto(clase, prec, extra)
                 if anim.isupper():
                     look = anim
@@ -224,15 +234,19 @@ def repartir(phg, ids):
                     look = lista[turno.get(anim, 0) % len(lista)]
                     turno[anim] = turno.get(anim, 0) + 1
                 TECNICAS[clave] = (hueco, nombre)
+                if propio:
+                    dibujos[hueco] = (quien, n + 1)
                 nuevas[hueco] = (TIPO[tipo], clase, pot, prec, pp, efecto, prob, look, nombre, desc)
             aprende.append((nivel, clave))
         esp["aprende"] = aprende
-    return nuevas
+    return nuevas, dibujos
 
 
 def _constantes(phg, fichero, prefijo):
     s = open(os.path.join(phg, "include", "constants", fichero)).read()
-    return {m[1]: int(m[2]) for m in re.finditer(r"#define %s(\w+)\s+(\d+)" % prefijo, s)}
+    # MOVE_ATTRIBUTE_* son campos de la tabla de movimientos, no movimientos: repiten números
+    return {m[1]: int(m[2]) for m in re.finditer(r"#define %s(\w+)\s+(\d+)" % prefijo, s)
+            if not m[1].startswith("ATTRIBUTE_")}
 
 
 def _narc(phg, ruta):
@@ -254,7 +268,7 @@ def movimientos(phg, ids):
     original = list(tabla)
     nombres, mayus, desc = {}, {}, {}
     propias = [t for t in TECNICAS.values()]
-    nuevas = repartir(phg, ids)
+    nuevas, dibujos = repartir(phg, ids)
     ruta_a, anims, fnt_a = _narc(phg, "files/a/0/1/0")        # la animación de cada movimiento
     looks = list(anims)
     carpeta = os.path.join(phg, "files", "battledata", "script", "move_script")
@@ -278,6 +292,10 @@ def movimientos(phg, ids):
         lineas = textwrap.wrap(texto, 19)
         assert len(lineas) <= 5, (nombre, lineas)
         desc[m] = [linea + "\n" for linea in lineas]
+    for n, (_, clave) in enumerate(LUFFY):
+        dibujos[TECNICAS[clave][0]] = ("luffy", n + 1)
+    hechas = efectos.instalar(phg, anims, {ids[h]: d for h, d in dibujos.items()})
+    print("animaciones propias: %d técnicas" % hechas)
     open(ruta_a, "wb").write(nsbmd.narc_escribir(anims, fnt_a))
     for donante, nombre, tipo, potencia, precision, pp, extra, texto in propias:
         m = ids[donante]

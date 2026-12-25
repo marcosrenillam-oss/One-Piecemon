@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+"""Saca de la lámina del barco de Alvida las piezas con las que se monta en 3D (una sola vez).
+
+Cada pieza se perfila con su silueta (sin suelo ni mar), se reduce al tamaño de píxel del juego
+con 15 colores y línea limpia, y se guarda como textura en heartgold/barco/.
+
+    python3 barco_recortar.py CARPETA_DE_LAS_LAMINAS [--hoja salida.png]
+"""
+import os
+import sys
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+import munecos
+import desde_lamina as L
+
+RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+DESTINO = os.path.join(RAIZ, "heartgold", "barco")
+NADA = (255, 0, 255)
+
+
+def caja(x0, y0, x1, y1):
+    return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+
+
+def ovalo(x0, y0, x1, y1, n=24):
+    cx, cy, rx, ry = (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2
+    return [(cx + rx * np.cos(t), cy + ry * np.sin(t)) for t in np.linspace(0, 2 * np.pi, n, endpoint=False)]
+
+
+def barril(x0, y0, x1, y1):
+    alto = (x1 - x0) * 0.45
+    return [ovalo(x0, y0, x1, y0 + alto), caja(x0 + 1, y0 + alto / 2, x1 - 1, y1 - alto / 2),
+            ovalo(x0, y1 - alto, x1, y1)]
+
+
+# nombre: (siluetas, escala (píxeles de lámina por píxel de juego), tamaño de la textura, ajuste)
+# "abajo": la pieza apoya en la fila de abajo de la textura; "llena": ocupa la textura entera
+PIEZAS = {
+    "palo1": ([caja(556, 22, 590, 62), caja(543, 63, 610, 134), caja(553, 40, 590, 478),
+               [(461, 84), (672, 172), (668, 190), (458, 102)],
+               [(470, 100), (556, 128), (590, 142), (662, 176), (648, 192), (646, 240), (656, 264), (600, 240),
+                (545, 228), (500, 204), (464, 165), (458, 130)],
+               [(452, 182), (668, 278), (662, 294), (448, 198)],
+               [(454, 200), (540, 232), (600, 260), (660, 290), (643, 330), (645, 365), (658, 376), (610, 352),
+                (562, 345), (500, 326), (455, 304), (436, 270), (440, 225)],
+               [(538, 135), (558, 138), (518, 505), (462, 505)], caja(451, 497, 524, 540)],
+              4.3, (64, 128), "abajo"),
+    "palo2": ([caja(1106, 8, 1137, 62), caja(1090, 74, 1156, 140), caja(1103, 40, 1137, 478),
+               [(1130, 24), (1170, 8), (1205, 18), (1250, 12), (1242, 40), (1248, 82), (1210, 70), (1170, 84),
+                (1130, 80)],
+               [(1012, 92), (1238, 186), (1233, 205), (1008, 108)],
+               [(1014, 108), (1095, 134), (1150, 164), (1226, 200), (1216, 236), (1224, 278), (1170, 262),
+                (1100, 240), (1045, 210), (1012, 182), (1008, 145)],
+               [(988, 180), (1238, 286), (1232, 302), (984, 196)],
+               [(985, 198), (1080, 234), (1150, 262), (1220, 296), (1204, 346), (1226, 398), (1180, 388),
+                (1142, 362), (1105, 342), (1060, 346), (1005, 322), (978, 284), (974, 244)],
+               [(1092, 140), (1112, 142), (1072, 505), (1012, 505)], caja(999, 497, 1071, 540)],
+              4.3, (64, 128), "abajo"),
+    "camarote": ([[(1437, 188), (1478, 165), (1500, 134), (1520, 114), (1545, 111), (1596, 111), (1626, 122),
+                   (1652, 150), (1698, 190), (1699, 264), (1660, 250), (1640, 236), (1608, 204), (1575, 197),
+                   (1545, 198), (1520, 214), (1496, 250), (1480, 262), (1437, 264)],
+                  [(1478, 250), (1500, 214), (1545, 196), (1600, 198), (1645, 245), (1645, 262), (1478, 262)],
+                  caja(1446, 250, 1692, 321), caja(1415, 238, 1448, 286)],
+                 3.3, (128, 64), "abajo"),
+    "castillo": ([[(1416, 352), (1426, 340), (1442, 372), (1500, 383), (1570, 386), (1632, 376), (1640, 390),
+                   (1640, 521), (1430, 521), (1430, 440), (1416, 420)]], 3.3, (128, 64), "abajo"),
+    "escalera": ([[(1416, 522), (1440, 522), (1470, 530), (1478, 545), (1455, 600), (1450, 692), (1362, 692),
+                   (1360, 640), (1378, 620)]], 4.0, (32, 64), "abajo"),
+    "cajas": ([caja(582, 557, 633, 622), caja(634, 592, 686, 620), *barril(637, 535, 682, 590),
+               *barril(687, 546, 730, 603)], 4.0, (64, 32), "abajo"),
+    "cajas2": ([caja(395, 572, 466, 626), caja(464, 576, 512, 640)], 4.0, (32, 32), "abajo"),
+    "apilada": ([caja(1317, 613, 1364, 681)], 4.0, (16, 32), "abajo"),
+    "barriles": ([*barril(958, 364, 996, 416), *barril(987, 346, 1029, 404)], 4.0, (32, 32), "abajo"),
+    "barril": (barril(281, 282, 324, 336), 3.6, (16, 16), "abajo"),
+    "cabrestante": ([*barril(300, 427, 343, 480), ovalo(286, 503, 338, 545)], 4.0, (32, 32), "abajo"),
+    "bote": ([ovalo(960, 537, 1127, 620), caja(945, 533, 966, 606), caja(968, 605, 984, 641), caja(1076, 605, 1093, 641),
+              [(1035, 575), (1108, 536), (1119, 547), (1045, 590)]], 3.6, (64, 32), "abajo"),
+    "canon": ([caja(596, 690, 632, 716), ovalo(597, 735, 631, 756), caja(600, 705, 628, 746),
+               caja(588, 708, 601, 745), caja(627, 708, 640, 745)], 3.8, (16, 32), "abajo"),
+    "bauprés": ([[(12, 336), (30, 330), (205, 420), (196, 440), (18, 357)],
+                 [(42, 376), (75, 392), (112, 436), (108, 476), (62, 438), (44, 402)],
+                 [(182, 392), (216, 420), (214, 452), (190, 450)]], 3.6, (64, 64), "abajo"),
+    "poste": ([caja(555, 648, 577, 700)], 3.6, (8, 16), "abajo"),
+    "baranda": ([caja(576, 658, 662, 672), caja(582, 668, 596, 697), caja(612, 668, 626, 697), caja(642, 668, 656, 697),
+                 caja(576, 690, 662, 700)], (86 / 16.0, 3.6), (16, 16), "abajo"),
+    "escotilla": ([caja(781, 414, 894, 508)], (113 / 32.0, 94 / 32.0), (32, 32), "llena"),
+    "rejilla": ([caja(383, 368, 445, 416)], (62 / 16.0, 48 / 16.0), (16, 16), "llena"),
+    "bodega": ([caja(1240, 489, 1330, 578)], (90 / 16.0, 89 / 16.0), (16, 16), "llena"),
+    "pie_palo": ([caja(527, 426, 624, 513)], (97 / 32.0, 87 / 32.0), (32, 32), "llena"),
+    "tablas": ([caja(742, 515, 870, 643)], 4.0, (32, 32), "llena"),
+    "casco": ([caja(808, 702, 906, 800)], (98 / 32.0, 98 / 32.0), (32, 32), "llena"),
+    "borda": ([caja(793, 258, 881, 322)], (88 / 32.0, 4.0), (32, 16), "llena"),
+}
+
+
+def pieza(lamina, siluetas, escala, tam, ajuste):
+    ex, ey = escala if isinstance(escala, tuple) else (escala, escala)
+    mascara = Image.new("L", lamina.size, 0)
+    d = ImageDraw.Draw(mascara)
+    for s in siluetas:
+        d.polygon([(float(x), float(y)) for x, y in s], fill=255)
+    bb = mascara.getbbox()
+    rgb, m = lamina.crop(bb), np.array(mascara.crop(bb)) > 0
+    q = rgb.quantize(15, method=Image.MEDIANCUT, dither=Image.NONE)
+    pal = np.array(q.getpalette()[:45], np.uint8).reshape(-1, 3)
+    idx = np.where(m, np.array(q) + 1, 0).astype(np.uint8)
+    nw, nh = max(1, round(idx.shape[1] / ex)), max(1, round(idx.shape[0] / ey))
+    if ajuste == "llena":
+        nw, nh = tam
+    # primero se iguala la proporción (los dos ejes pueden reducirse distinto) y luego se reduce
+    idx = np.array(Image.fromarray(idx).resize((nw * 4, nh * 4), Image.NEAREST))
+    mini = munecos._reducir(idx, 0.25, pal.mean(axis=1) < 62, len(pal))
+    w, h = tam
+    assert mini.shape[0] <= h and mini.shape[1] <= w, ("no cabe", mini.shape, tam)
+    out = np.zeros((h, w, 3), np.uint8)
+    out[:] = NADA
+    ox, oy = (w - mini.shape[1]) // 2, h - mini.shape[0]
+    for y, x in zip(*np.nonzero(mini)):
+        out[oy + y, ox + x] = pal[mini[y, x] - 1]
+    return Image.fromarray(out)
+
+
+def merry(laminas):
+    """El Going Merry en sus cuatro direcciones (3 fotogramas cada una), en una tira de 12 cuadros
+    de 64x64 igual que la de la balsa: abajo, arriba, izquierda y derecha."""
+    lam = Image.open(os.path.join(laminas, "05-Villa-Syrup", "03-Personajes-combate-y-recursos-GBA",
+                                  "Going Merry y Bezan Black- cuatro direcciones.png")).convert("RGB")
+    cuadros = []
+    for y0, y1 in ((218, 410), (420, 606), (616, 804), (814, 988)):
+        for x0, x1 in ((172, 355), (367, 553), (563, 744)):
+            cuadros.append(np.array(L.recortar(lam, (x0, y0, x1, y1), [(254, 250, 235)], tolerancia=26,
+                                               desde_borde=True, huecos=False)))
+    esc = max(max(c.shape[1] / 62.0, c.shape[0] / 58.0) for c in cuadros)
+    junto = np.concatenate([c[c[..., 3] > 0][:, :3] for c in cuadros])
+    azul = (junto[:, 2].astype(int) > junto[:, 0].astype(int) + 70)          # las salpicaduras
+    rojo = (junto[:, 0].astype(int) > junto[:, 1].astype(int) + 90)          # la cinta del sombrero
+    pal = Image.fromarray(junto[~azul & ~rojo][None, :, :]).quantize(13, method=Image.MEDIANCUT, dither=Image.NONE)
+    colores = np.array(pal.getpalette()[:39], np.uint8).reshape(-1, 3)
+    colores = np.vstack([colores] + [np.median(junto[m], axis=0).astype(np.uint8) for m in (azul, rojo)])
+    pal = Image.new("P", (1, 1))
+    pal.putpalette([int(v) for c in colores for v in c])
+    tira = np.zeros((64 * 12, 64), np.uint8)
+    for n, c in enumerate(cuadros):
+        q = np.array(Image.fromarray(c[..., :3]).quantize(palette=pal, dither=Image.NONE))
+        idx = np.where(c[..., 3] > 0, q + 1, 0).astype(np.uint8)
+        mini = munecos._reducir(idx, 1.0 / esc, colores.mean(axis=1) < 62, len(colores))
+        h, w = mini.shape
+        tira[64 * n + 58 - h:64 * n + 58, (64 - w) // 2:(64 - w) // 2 + w] = mini
+    im = Image.fromarray(tira, "P")
+    im.putpalette([255, 0, 255] + [int(v) for c in colores for v in c])
+    im.save(os.path.join(RAIZ, "graphics", "field_effects", "pics", "onepiece", "merry.png"))
+
+
+def main():
+    lamina = Image.open(os.path.join(sys.argv[1], "02-Alvida", "01-Mapas-DS", "Barco-de-Alvida.png")).convert("RGB")
+    os.makedirs(DESTINO, exist_ok=True)
+    hechas = {}
+    for nombre, datos in PIEZAS.items():
+        hechas[nombre] = pieza(lamina, *datos)
+        hechas[nombre].save(os.path.join(DESTINO, nombre.replace("é", "e") + ".png"), optimize=True)
+    merry(sys.argv[1])
+    print("barco: %d piezas y el Going Merry" % len(hechas))
+    if "--hoja" in sys.argv:
+        hoja = Image.new("RGB", (6 * 130, 4 * 130), (40, 100, 160))
+        for k, im in enumerate(hechas.values()):
+            a = np.array(im.convert("RGBA"))
+            a[(a[..., 0] == 255) & (a[..., 1] == 0) & (a[..., 2] == 255), 3] = 0
+            t = Image.fromarray(a)
+            hoja.paste(t, ((k % 6) * 130 + 1, (k // 6) * 130 + 1), t)
+        hoja.resize((hoja.width * 2, hoja.height * 2), Image.NEAREST).save(sys.argv[sys.argv.index("--hoja") + 1])
+
+
+if __name__ == "__main__":
+    main()

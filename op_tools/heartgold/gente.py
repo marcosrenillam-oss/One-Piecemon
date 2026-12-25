@@ -13,7 +13,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import banderas
-from islas import ISLAS
+from islas import ISLAS, MUNDO_ALTO
 
 ARRIBA, ABAJO, IZQUIERDA, DERECHA = 0, 1, 2, 3
 QUIETO, MIRA = 0, 2
@@ -87,7 +87,8 @@ MUNECO = {
 
 puertas = {i["clave"]: i["puertas"] for i in ISLAS}
 # en coordenadas del dibujo original, como el resto de MAPAS: desplazar() les suma el margen después
-_MX, _MZ = next((i["desfase"], i["desfase_z"]) for i in ISLAS if i["clave"] == "foosha")
+# de coordenadas del mundo a las del plano de Foosha (sus puertas ya vienen con el marco de mar)
+_MX, _MZ = next((i["desfase"] - 32 * i["cx"], i["desfase_z"] - 32 * i["cz"]) for i in ISLAS if i["clave"] == "foosha")
 F = {n: (x - _MX, z - _MZ) for n, (x, z) in puertas["foosha"].items()}
 # para la cinemática de viaje (viaje.py): el número de cada isla
 ORDEN = [i["clave"] for i in ISLAS]
@@ -149,20 +150,19 @@ MAPAS = {
         puertas=[(F["bar"], "MAP_AZALEA_KURT_HOUSE", 0),
                  (F["alcalde"], "MAP_NEW_BARK_SOUTHWEST_HOUSE", 0),
                  (F["dadan"], "MAP_NEW_BARK_RIVAL_HOUSE_1F", 0)],
-        viajes=[((32, 31), ["La balsa está lista.", "¿Quieres zarpar?"], "MAP_CHERRYGROVE", 6, 15, DIR_ESTE)],
     ),
     # cubierta del barco de Alvida (ocupa el mapa de Ciudad Cerezo)
     "alvida": dict(
         eventos="064_T21", guion="scr_seq_0850_T21", textos="msg_0550_T21", constantes="event_T21",
         gente=[
             ("alvida", 21, 16, IZQUIERDA, QUIETO, ["Alvida: ¿Quién te ha dado permiso", "para subir a mi barco?"]),
-            ("koby", 9, 13, ABAJO, QUIETO, ["Koby: ¡Ah! Me has asustado...", "Yo solo friego la cubierta."]),
-            ("heppoko", 18, 17, IZQUIERDA, MIRA, ["Heppoko: La capitana no está de humor.", "Yo en tu lugar no haría ruido."]),
+            ("koby", 9, 14, ABAJO, QUIETO, ["Koby: ¡Ah! Me has asustado...", "Yo solo friego la cubierta."]),
+            ("heppoko", 15, 16, IZQUIERDA, MIRA, ["Heppoko: La capitana no está de humor.", "Yo en tu lugar no haría ruido."]),
             ("peppoko", 16, 13, ABAJO, MIRA, ["Peppoko: Desde la proa lo veo todo.", "Incluso a los polizones."]),
-            ("poppoko", 11, 18, DERECHA, MIRA, ["Poppoko: ¿Traes algo de comer?", "Llevo una hora sin picar nada."]),
-            ("pirata_a", 9, 17, ARRIBA, MIRA, ["Estoy contando los barriles.", "Siempre me falta uno."]),
-            ("pirata_b", 23, 18, IZQUIERDA, MIRA, ["Estos cañones pesan una barbaridad."]),
-            ("pirata_c", 7, 16, DERECHA, MIRA, ["¿Te juegas unas monedas a las cartas?"]),
+            ("poppoko", 10, 16, DERECHA, MIRA, ["Poppoko: ¿Traes algo de comer?", "Llevo una hora sin picar nada."]),
+            ("pirata_a", 8, 15, ARRIBA, MIRA, ["Estoy contando los barriles.", "Siempre me falta uno."]),
+            ("pirata_b", 21, 17, IZQUIERDA, MIRA, ["Estos cañones pesan una barbaridad."]),
+            ("pirata_c", 7, 14, DERECHA, MIRA, ["¿Te juegas unas monedas a las cartas?"]),
             ("pirata_d", 20, 13, ABAJO, MIRA, ["El viento está cambiando.", "Se acerca marejada."]),
         ],
         carteles=[],
@@ -172,9 +172,6 @@ MAPAS = {
                              ["Alvida: ¡Imposible...!", "Coge tu balsa y desaparece."],
                              ["Alvida: Y ahora, a fregar."],
                              ["Alvida: No quiero verte la cara."])},
-        viajes=[((3, 15), ["Tu balsa está amarrada abajo.", "¿Volver a Villa Foosha?"], "MAP_NEW_BARK", 32, 30, DIR_NORTE),
-                ((29, 17), ["Se ve un puerto hacia el este.", "¿Poner rumbo a Shells Town?"], "MAP_VIOLET", 32, 57,
-                 DIR_NORTE)],
     ),
     # Shells Town (ocupa el mapa de Ciudad Malva)
     "shells": dict(
@@ -207,10 +204,6 @@ MAPAS = {
             (36, 20, ["BASE DE LA MARINA", "Solo personal autorizado."]),
         ],
         puertas=[((13, 29), "MAP_OLIVINE_CAFE", 0)],
-        viajes=[((32, 59), ["Tu balsa está amarrada aquí.", "¿Volver al barco de Alvida?"], "MAP_CHERRYGROVE", 28, 17,
-                 DIR_OESTE),
-                ((17, 56), ["Al este se ven tejados naranjas.", "¿Poner rumbo a Orange Town?"], "MAP_AZALEA", 32, 57,
-                 DIR_NORTE)],
     ),
     # Orange Town (ocupa el mapa de Pueblo Azalea)
     "orange": dict(
@@ -242,9 +235,6 @@ MAPAS = {
             (28, 25, ["ORANGE TOWN", "Puerto mercante del East Blue."]),
         ],
         puertas=[((16, 25), "MAP_VIOLET_POKEMON_SCHOOL", 0)],
-        viajes=[((32, 58), ["Tu balsa está amarrada aquí.", "¿Volver a Shells Town?"], "MAP_VIOLET", 17, 55, DIR_NORTE),
-                ((47, 55), ["El viento sopla hacia el sur.", "¿Poner rumbo a Villa Syrup?"], "MAP_ECRUTEAK", 39, 54,
-                 DIR_NORTE)],
     ),
     # la librería de Poro (sobre la escuela de Ciudad Malva)
     "libreria": dict(
@@ -282,10 +272,6 @@ MAPAS = {
             (60, 35, ["Mansión de la familia de Kaya."]),
         ],
         puertas=[((63, 23), "MAP_VERMILION_POKEMON_FAN_CLUB", 0)],
-        viajes=[((39, 58), ["Tu balsa está en la playa.", "¿Volver a Orange Town?"], "MAP_AZALEA", 47, 53,
-                 DIR_NORTE),
-                ((48, 58), ["Huele a comida desde alta mar.", "¿Ir al Cucharón Dorado?"], "MAP_MAHOGANY", 21, 27,
-                 DIR_NORTE)],
     ),
     # el salón de la mansión (sobre el Club de Fans de Ciudad Carmín)
     "mansion": dict(
@@ -328,10 +314,6 @@ MAPAS = {
             (27, 17, ["EL CUCHARÓN DORADO", "Cocina flotante. No damos fiado."]),
         ],
         puertas=[((32, 15), "MAP_CELADON_RESTAURANT", 0)],
-        viajes=[((21, 29), ["Tu balsa está amarrada aquí.", "¿Volver a Villa Syrup?"], "MAP_ECRUTEAK", 48, 56,
-                 DIR_NORTE),
-                ((42, 29), ["Huele a naranjas desde el sur.", "¿Poner rumbo a Isla Conomi?"], "MAP_CIANWOOD", 73, 54,
-                 DIR_NORTE)],
     ),
     # el comedor (sobre el restaurante de Ciudad Azulona)
     "comedor": dict(
@@ -375,10 +357,6 @@ MAPAS = {
             (43, 48, ["GOSA", "Aquí hubo un pueblo. Se reconstruye."]),
         ],
         puertas=[((29, 19), "MAP_CIANWOOD_CENTRAL_HOUSE", 0), ((80, 17), "MAP_ECRUTEAK_DANCE_THEATER", 0)],
-        viajes=[((73, 56), ["Tu balsa está amarrada aquí.", "¿Volver al Cucharón Dorado?"], "MAP_MAHOGANY", 42, 27,
-                 DIR_NORTE),
-                ((81, 56), ["El viento huele a puerto grande.", "¿Poner rumbo a Loguetown?"], "MAP_GOLDENROD", 48, 59,
-                 DIR_NORTE)],
     ),
     # la casa del naranjal
     "casa_nami": dict(
@@ -436,10 +414,6 @@ MAPAS = {
         ],
         puertas=[((15, 20), "MAP_GOLDENROD_NAME_RATER_HOUSE", 0), ((65, 20), "MAP_GOLDENROD_NORTHEAST_HOUSE", 0),
                  ((81, 20), "MAP_GOLDENROD_BILLS_HOUSE", 0)],
-        viajes=[((47, 62), ["Tu balsa está amarrada aquí.", "¿Volver a Isla Conomi?"], "MAP_CIANWOOD", 81, 54,
-                 DIR_NORTE),
-                ((65, 60), ["Más allá se alza una montaña oscura.", "¿Poner rumbo al Monte Remolino?"], "MAP_OLIVINE",
-                 23, 59, DIR_NORTE)],
     ),
     "armeria": dict(
         eventos="199_T25R0901", guion="scr_seq_0898_T25R0901", textos="msg_0591_T25R0901",
@@ -480,10 +454,8 @@ MAPAS = {
         gente=[],
         carteles=[(24, 54, ["MONTE REMOLINO", "Aquí las corrientes van cuesta arriba."])],
         puertas=[],
-        viajes=[((29, 31), ["La corriente ruge bajo tus pies.", "¿Coger la balsa y dejarte llevar?"],
-                 "MAP_BLACKTHORN", 21, 31, DIR_OESTE),
-                ((23, 61), ["Tu balsa está amarrada aquí.", "¿Volver a Loguetown?"], "MAP_GOLDENROD", 65, 58,
-                 DIR_NORTE)],
+        viajes=[((29, 31), ["La corriente ruge bajo tus pies.", "¿Subir al barco y dejarte llevar?"],
+                 "MAP_BLACKTHORN", 21, 31, DIR_OESTE)],
     ),
     # los dos cabos de la entrada a la Grand Line (ocupa el mapa de Ciudad Endrino)
     "cabos": dict(
@@ -498,8 +470,6 @@ MAPAS = {
             (32, 22, ["¡BUOOOOOOOH!", "La ballena sacude el mar entero."]),
         ],
         puertas=[((12, 28), "MAP_BLACKTHORN_WEST_HOUSE", 0)],
-        viajes=[((24, 31), ["Tu balsa está amarrada aquí.", "¿Volver al Monte Remolino?"], "MAP_OLIVINE", 27, 31,
-                 DIR_NORTE)],
     ),
     "casa_crocus": dict(
         eventos="260_T30R0201", guion="scr_seq_0946_T30R0201", textos="msg_0633_T30R0201",
@@ -571,7 +541,8 @@ def desplazar():
 
 desplazar()
 for _i in ISLAS:
-    for _casilla, _mapa, _a in MAPAS.get(_i["clave"], {}).get("puertas", ()):
+    for (_x, _z), _mapa, _a in MAPAS.get(_i["clave"], {}).get("puertas", ()):
+        _casilla = (_x - 32 * _i["cx"], _z - 32 * _i["cz"])
         assert _casilla in _i["puertas"].values(), "la puerta a %s cae fuera: %s" % (_mapa, _casilla)
 
 
@@ -584,6 +555,69 @@ def paginas(lineas):
         ultimo = i == len(lineas) - 1
         out.append(linea + ("" if ultimo else ("\n" if i % 2 == 0 else "\r")))
     return out
+
+
+# variable libre de la partida: hasta qué isla se ha navegado (para avisar una sola vez)
+VAR_RUTA = "VAR_UNK_4031"
+
+
+def paso_por_mar(clave, fuente, nombres, nuevo, mensaje, ident):
+    """La frontera de mar con la isla siguiente: una raya que no deja pasar sin la bandera del jefe
+    (y, la primera vez que se cruza, dice el nivel máximo de la banda al otro lado)."""
+    if clave not in ORDEN:                     # los interiores no tienen mar
+        return []
+    n_isla = ORDEN.index(clave)
+    k = JEFE_DE_ISLA.get(clave)
+    corriente = clave == "reverse"             # de aquí solo se sale subiendo por la montaña
+    if n_isla + 1 == len(ORDEN) or (k is None and not corriente):
+        return []
+    n = len(nombres)
+    nombre = nuevo()
+    fuente.append("%s:\n\tLockAll\n" % nombre)
+    if corriente:
+        aviso = ["El mar acaba contra la montaña.", "Hay que subir por la corriente."]
+        # solo corta el paso a quien va hacia el este: desde el cabo se puede volver
+        fuente.append("\tGetPlayerFacing VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, DIR_EAST\n"
+                      "\tGoToIfEq %s_atras\n\tReleaseAll\n\tEnd\n\n" % nombre)
+    else:
+        destino_ = ORDEN[n_isla + 1]
+        tope = banderas.TOPES[JEFE_DE_ISLA.get(destino_, 8 if destino_ in ("reverse", "cabos") else 1)]
+        aviso = ["La corriente te empuja hacia atrás.", "Te falta la bandera de %s." % JEFES[k][2]]
+        fuente.append("\tCheckBadge %d, VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, 0\n\tGoToIfEq %s_atras\n"
+                      "\tCompare %s, %d\n\tGoToIfGe %s_fin\n\tSetVar %s, %d\n\tNPCMsg %s\n\tWaitButton\n\tCloseMsg\n"
+                      % (k, nombre, VAR_RUTA, n_isla + 1, nombre, VAR_RUTA, n_isla + 1,
+                         mensaje(["Entras en aguas nuevas.", "Nivel máximo de la banda: %d." % tope])))
+        fuente.append("%s_fin:\n\tReleaseAll\n\tEnd\n\n" % nombre)
+    fuente.append("%s_atras:\n\tNPCMsg %s\n\tWaitButton\n\tCloseMsg\n\tApplyMovement obj_player, %s_mov\n"
+                  "\tWaitMovement\n\tReleaseAll\n\tEnd\n\n\t.balign 4, 0\n%s_mov:\n\tWalkNormalWest 1\n\tEndMovement\n"
+                  % (nombre, mensaje(aviso), nombre, nombre))
+    isla = ISLAS[n_isla]
+    return [{"scriptId": "_EV_scr_seq_%s_%03d + 1" % (ident, n), "x": 32 * (isla["cx"] + isla["ancho"]) - 1,
+             "z": 0, "w": 1, "h": 32 * MUNDO_ALTO, "y": 0, "val": 0, "var": "VAR_TEMP_x4000"}]
+
+
+def corriente_en_barco(viaje, fuente, nombres, nuevo, mensaje, ident):
+    """Navegando hacia el remolino, la corriente se lleva el barco sola. Al llegar al cabo se queda
+    en el agua, delante del muelle."""
+    _, _, mapa, dx, dz, mira = viaje
+    n = len(nombres)
+    nombre = nuevo()
+    fuente.append("%s:\n\tLockAll\n\tGetPlayerFacing VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, DIR_NORTH\n"
+                  "\tGoToIfNe %s_fuera\n\tNPCMsg %s\n\tYesNo VAR_SPECIAL_RESULT\n"
+                  "\tCompare VAR_SPECIAL_RESULT, 1\n\tGoToIfEq %s_no\n\tCloseMsg\n"
+                  "\tFadeScreen 6, 1, 0, RGB_BLACK\n\tWaitFade\n\tOpViaje %d, %d\n\tRestoreOverworld\n"
+                  "\tWarp %s, 0, %d, %d, %s\n"
+                  "\tSetAvatarBits 4 // PLAYER_TRANSITION_SURFING: se llega montado en el barco\n\tUpdateAvatarState\n"
+                  "\tFadeScreen 6, 1, 1, RGB_BLACK\n\tWaitFade\n\tReleaseAll\n\tEnd\n\n"
+                  % (nombre, nombre, mensaje(["La corriente ruge bajo el casco.", "¿Dejarte llevar por ella?"]),
+                     nombre, ORDEN.index("reverse"), ORDEN_DE_MAPA[mapa], mapa, dx, dz + 3, mira))
+    fuente.append("%s_no:\n\tCloseMsg\n\tApplyMovement obj_player, %s_mov\n\tWaitMovement\n"
+                  "%s_fuera:\n\tReleaseAll\n\tEnd\n\n\t.balign 4, 0\n%s_mov:\n\tWalkNormalSouth 1\n\tEndMovement\n"
+                  % (nombre, nombre, nombre, nombre))
+    isla = ISLAS[ORDEN.index("reverse")]
+    # una raya de agua a la altura del remolino (casillas del plano 24-40, fila 27)
+    return [{"scriptId": "_EV_scr_seq_%s_%03d + 1" % (ident, n), "x": 24 + 32 * isla["cx"] + 32,
+             "z": 27 + 32 * isla["cz"] + 32, "w": 17, "h": 1, "y": 0, "val": 0, "var": "VAR_TEMP_x4000"}]
 
 
 def escribir(destino, clave, m):
@@ -693,6 +727,10 @@ def escribir(destino, clave, m):
                           % (nombre, mensaje(["Todavía no puedes zarpar.", "Te falta la bandera de %s." % JEFES[k][2]])))
         fondos.append({"scriptId": "_EV_scr_seq_%s_%03d + 1" % (ident, n), "type": 0, "x": x, "z": z, "y": 0, "dir": 4})
 
+    coords = paso_por_mar(clave, fuente, nombres, nuevo, mensaje, ident)
+    if clave == "reverse":
+        coords += corriente_en_barco(m["viajes"][0], fuente, nombres, nuevo, mensaje, ident)
+
     total = len(nombres)
     with open(os.path.join(base, "script", "scr_seq", g + ".s"), "w") as f:
         f.write('#include "constants/scrcmd.h"\n#include "fielddata/script/scr_seq/%s.h"\n'
@@ -713,7 +751,7 @@ def escribir(destino, clave, m):
 
     eventos = {"header": "fielddata/script/scr_seq/%s.h" % c, "bgs": fondos, "objects": objetos,
                "warps": [{"x": x, "z": z, "header": h, "anchor": a, "y": 0} for (x, z), h, a in m["puertas"]],
-               "coords": []}
+               "coords": coords}
     with open(os.path.join(base, "eventdata", "zone_event", m["eventos"] + ".json"), "w") as f:
         json.dump(eventos, f, indent=1)
 

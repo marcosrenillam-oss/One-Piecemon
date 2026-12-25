@@ -1,0 +1,268 @@
+#!/usr/bin/env python3
+"""Saca de las láminas del usuario el efecto de cada técnica (columna «VFX» de la tabla de
+movimientos) y lo deja como sprite de combate en heartgold/efectos/<personaje>_NN.png: los
+fotogramas uno debajo de otro, fondo transparente y 15 colores.
+
+    python3 efectos_recortar.py CARPETA_DE_LAS_LAMINAS [--hoja salida.png]
+
+CARPETA_DE_LAS_LAMINAS es la de los zip del usuario ya descomprimidos. Los de Zoro, Nami,
+Alvida y Morgan ya estaban sacados para Esmeralda (graphics/battle_anims/sprites/onepiece)."""
+import json
+import os
+import sys
+
+import numpy as np
+from PIL import Image
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+RAIZ = os.path.normpath(os.path.join(AQUI, "..", ".."))
+DEST = os.path.join(RAIZ, "heartgold", "efectos")
+ESMERALDA = os.path.join(RAIZ, "graphics", "battle_anims", "sprites", "onepiece")
+
+C = "03-Personajes-combate-y-recursos-GBA/"
+# personaje: (lámina, x0, x1, las 22 líneas de la tabla, ¿la casilla son fotogramas?)
+TABLAS = {
+    "luffy": ("01-Villa-Foosha/04-Personajes-y-combate-DS/Luffy-combate.png", 793, 958, None, True),
+    "buggy": ("04-Orange-Town/" + C + "Buggy- combate y recursos en pixel art.png", 592, 702,
+              [414, 443, 471, 495, 523, 549, 574, 602, 628, 653, 677, 702, 727, 752, 777, 802, 827, 853, 878,
+               906, 934, 1003], False),
+    "usopp": ("05-Villa-Syrup/" + C + "Usopp- combate y recursos en pixel art.png", 825, 1005,
+              [123, 152, 183, 213, 242, 271, 300, 333, 362, 393, 425, 457, 487, 514, 541, 570, 598, 625, 653,
+               685, 716, 756], False),
+    "kuro": ("05-Villa-Syrup/" + C + "Kuro- combate y recursos pixel art.png", 1124, 1254,
+             [121, 164, 204, 245, 284, 321, 356, 394, 434, 473, 511, 550, 585, 621, 659, 696, 734, 771, 812,
+              859, 913, 968], False),
+    "krieg": ("06-Baratie/" + C + "Hoja de movimientos de Don Krieg.png", 464, 645,
+              [93, 138, 180, 221, 261, 303, 345, 384, 424, 468, 509, 549, 589, 631, 671, 710, 748, 789, 829,
+               869, 918, 980], False),
+    "sanji": ("06-Baratie/" + C + "Compendio pixelado de combate de Sanji.png", 1003, 1270,
+              [113, 148, 183, 218, 253, 287, 321, 354, 388, 424, 458, 494, 527, 561, 594, 629, 670, 709, 748,
+               790, 831, 896], False),
+    "arlong": ("07-Isla-Conomi/" + C + "Arlong en pixel art- sprites y movimientos.png", 1374, 1522,
+               [63, 91, 118, 145, 171, 198, 224, 250, 277, 305, 331, 357, 384, 410, 436, 462, 488, 514, 540,
+                569, 597, 636], False),
+    "smoker": ("08-Loguetown/" + C + "Hoja de sprites RPG de Smoker.png", 962, 1124,
+               [58, 92, 120, 152, 184, 216, 248, 280, 312, 343, 374, 406, 437, 468, 500, 531, 561, 590, 621,
+                651, 683, 722], False),
+    "higuma": ("01-Villa-Foosha/04-Personajes-y-combate-DS/Higuma-y-bandidos-combate.png", 394, 488,
+               [529, 553, 575, 597, 620, 642, 664, 686, 708, 731, 753, 775, 797, 820, 842, 864, 887, 909, 931,
+                954, 976, 1002], False),
+}
+# la de Luffy: centro de cada fila y los tres fotogramas (entre ellos van flechas que no son del efecto)
+LUFFY_Y = [141, 164, 187, 207, 228, 254, 279, 303, 327, 352, 376, 400, 425, 447, 470, 492, 515, 539, 563, 588, 614]
+LUFFY_X = [(793, 843), (857, 901), (915, 958)]
+# nuestras claves de la tripulación de Esmeralda
+YA_SACADOS = {"zoro": "zo", "nami": "na", "alvida": "av", "morgan": "mg"}
+
+
+def quitar_fondo(rgb):
+    """Máscara de lo que no es papel: se inunda desde los bordes por los colores del fondo."""
+    a = rgb.astype(int)
+    h, w, _ = a.shape
+    claros = a.reshape(-1, 3)
+    claros = claros[claros.sum(axis=1) > 690]           # el papel es lo que más hay de claro
+    papel = np.median(claros, axis=0) if len(claros) else np.array([250, 246, 232])
+    parecido = np.abs(a - papel).max(axis=2) <= 15
+    fondo = np.zeros((h, w), bool)
+    orla = np.ones((h, w), bool)
+    orla[4:-4, 3:-3] = False
+    pila = [(int(y), int(x)) for y, x in zip(*np.nonzero(orla & parecido))]
+    for y, x in pila:
+        fondo[y, x] = True
+    while pila:
+        y, x = pila.pop()
+        for yy, xx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+            if 0 <= yy < h and 0 <= xx < w and not fondo[yy, xx] and parecido[yy, xx]:
+                fondo[yy, xx] = True
+                pila.append((yy, xx))
+    return sin_rayas(~fondo)
+
+
+def sin_rayas(m):
+    """Quita las rayas de la tabla que hayan entrado en la casilla: finas y de lado a lado."""
+    m = m.copy()
+    h, w = m.shape
+    for y in list(range(min(4, h))) + list(range(max(0, h - 4), h)):
+        if m[y].mean() > 0.55:
+            m[y] = False
+    for x in range(w):
+        if m[:, x].mean() > 0.85 and all(m[:, v].mean() < 0.3 for v in (x - 3, x + 3) if 0 <= v < w):
+            m[:, x] = False
+    for x in range(w):                  # restos sueltos de raya pegados al borde
+        if h > 8 and not m[3, x]:
+            m[:3, x] = False
+        if h > 8 and not m[h - 4, x]:
+            m[h - 3:, x] = False
+    return m
+
+
+def solo_efecto_de_sanji(rgb, m):
+    """En su tabla el efecto va pegado al muñeco: se quedan solo los colores de las estelas
+    (azul claro, fuego naranja-rojo y llama morada), no el traje, la piel ni el pelo."""
+    hsv = np.asarray(Image.fromarray(rgb).convert("HSV")).astype(int)
+    h, s, v = hsv[..., 0] * 360 // 255, hsv[..., 1], hsv[..., 2]
+    azul = (h >= 185) & (h <= 232) & (v > 170) & (s > 40)
+    fuego = ((h <= 33) | (h >= 340)) & (s > 190) & (v > 190)
+    morado = (h >= 255) & (h <= 335) & (s > 110) & (v > 140)
+    cerca = fuego.copy()                    # el corazón amarillo de las llamas, sin llegar al pelo
+    for _ in range(3):
+        c = cerca.copy()
+        c[1:] |= cerca[:-1]
+        c[:-1] |= cerca[1:]
+        c[:, 1:] |= cerca[:, :-1]
+        c[:, :-1] |= cerca[:, 1:]
+        cerca = c
+    corazon = cerca & (h >= 30) & (h <= 58) & (s > 90) & (v > 200)
+    return m & (azul | fuego | morado | corazon)
+
+
+def recortar(rgb, m):
+    ys, xs = np.nonzero(m)
+    if len(ys) == 0:
+        return None
+    y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+    out = np.zeros((y1 - y0, x1 - x0, 4), np.uint8)
+    out[..., :3] = rgb[y0:y1, x0:x1]
+    out[..., 3] = m[y0:y1, x0:x1] * 255
+    return Image.fromarray(out, "RGBA")
+
+
+def trozos(rgb, m, hueco=3):
+    """Separa los dibujos de una casilla por las columnas vacías."""
+    lleno = m.any(axis=0)
+    cortes, ini, vacias = [], None, 0
+    for x, ok in enumerate(lleno):
+        if ok:
+            if ini is None:
+                ini = x
+            fin, vacias = x, 0
+        elif ini is not None:
+            vacias += 1
+            if vacias >= hueco:
+                cortes.append((ini, fin + 1))
+                ini = None
+    if ini is not None:
+        cortes.append((ini, fin + 1))
+    cortes = [(a, b) for a, b in cortes if m[:, a:b].sum() > 20]
+    return [recortar(rgb[:, a:b], m[:, a:b]) for a, b in cortes]
+
+
+def medida(ims):
+    w = max(i.width for i in ims)
+    h = max(i.height for i in ims)
+    if w >= 1.55 * h:
+        return (32, 16) if w <= 36 and h <= 18 else (64, 32)
+    if max(w, h) <= 36:
+        return 32, 32
+    return 64, 64
+
+
+def encajar(ims):
+    """Todos los fotogramas a la misma escala, centrados en una casilla de sprite y con 15 colores."""
+    W, H = medida(ims)
+    escala = min(1.0, W / max(i.width for i in ims), H / max(i.height for i in ims))
+    lienzo = Image.new("RGBA", (W, H * len(ims)), (0, 0, 0, 0))
+    for k, im in enumerate(ims):
+        if escala < 1:
+            a = np.asarray(im).astype(float)
+            a[..., :3] *= a[..., 3:] / 255
+            a = np.asarray(Image.fromarray(a.astype(np.uint8), "RGBA").resize(
+                (max(1, round(im.width * escala)), max(1, round(im.height * escala))), Image.BOX)).astype(float)
+            alfa = a[..., 3]
+            a[..., :3] *= np.where(alfa > 0, 255 / np.maximum(alfa, 1), 0)[..., None]
+            a[..., 3] = (alfa >= 110) * 255
+            im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
+        lienzo.paste(im, ((W - im.width) // 2, k * H + (H - im.height) // 2))
+    return quince(lienzo), (W, H, len(ims))
+
+
+def quince(im):
+    a = np.asarray(im).copy()
+    op = a[..., 3] >= 128
+    if op.any():
+        pix = Image.fromarray(a[op][None, :, :3], "RGB")
+        q = pix.quantize(15, method=Image.MEDIANCUT, dither=Image.NONE)
+        a[op, :3] = np.asarray(q.convert("RGB"))[0]
+    a[~op] = 0
+    a[op, 3] = 255
+    return Image.fromarray(a, "RGBA")
+
+
+def casilla(A, caja):
+    x0, y0, x1, y1 = caja
+    rgb = A[y0:y1, x0:x1]
+    return rgb, quitar_fondo(rgb)
+
+
+def de_la_lamina(carpeta, quien):
+    lamina, x0, x1, lineas, animado = TABLAS[quien]
+    A = np.asarray(Image.open(os.path.join(carpeta, lamina)).convert("RGB"))
+    out = []
+    for n in range(21):
+        if quien == "luffy":
+            ims = []
+            for a, b in LUFFY_X:
+                rgb, m = casilla(A, (a, LUFFY_Y[n] - 10, b, LUFFY_Y[n] + 10))
+                im = recortar(rgb, m)
+                if im is not None:
+                    ims.append(im)
+        else:
+            rgb, m = casilla(A, (x0, lineas[n] + 3, x1, lineas[n + 1] - 2))
+            if quien == "sanji":
+                m = solo_efecto_de_sanji(rgb, m)
+            if quien == "sanji":                # las tres estelas grandes, de izquierda a derecha
+                partes = [(i, np.asarray(t)[..., 3].astype(bool).sum()) for i, t in enumerate(trozos(rgb, m, 6))]
+                grandes = sorted(sorted(partes, key=lambda x: -x[1])[:3])
+                todos = trozos(rgb, m, 6)
+                ims = [todos[i] for i, area in grandes if area > 45] or [todos[grandes[0][0]]]
+            elif animado:
+                ims = trozos(rgb, m)[:4]
+            else:
+                im = recortar(rgb, m)
+                ims = [im] if im is not None else []
+        assert ims, (quien, n + 1)
+        out.append(encajar(ims))
+    return out
+
+
+def de_esmeralda(pref):
+    out = []
+    for n in range(21):
+        im = Image.open(os.path.join(ESMERALDA, "%s_%02d.png" % (pref, n + 1)))
+        a = np.asarray(im.convert("RGB")).copy()
+        indices = np.asarray(im) if im.mode == "P" else None
+        fondo = indices == 0 if indices is not None else (a == a[0, 0]).all(axis=2)
+        rgba = np.zeros(a.shape[:2] + (4,), np.uint8)
+        rgba[..., :3], rgba[..., 3] = a, (~fondo) * 255
+        rgba[fondo] = 0
+        im = Image.fromarray(rgba, "RGBA")
+        out.append((im, (im.width, im.height, 1)))
+    return out
+
+
+def main():
+    carpeta = sys.argv[1]
+    os.makedirs(DEST, exist_ok=True)
+    indice, todas = {}, []
+    for quien in list(TABLAS) + list(YA_SACADOS):
+        efectos = de_esmeralda(YA_SACADOS[quien]) if quien in YA_SACADOS else de_la_lamina(carpeta, quien)
+        for n, (im, (w, h, f)) in enumerate(efectos):
+            nombre = "%s_%02d" % (quien, n + 1)
+            im.save(os.path.join(DEST, nombre + ".png"))
+            indice[nombre] = [w, h, f]
+        todas.append((quien, efectos))
+    with open(os.path.join(DEST, "indice.json"), "w") as f:
+        json.dump(indice, f, indent=1, sort_keys=True)
+    if "--hoja" in sys.argv:
+        hoja = Image.new("RGB", (21 * 68, len(todas) * 68 * 2), (96, 150, 110))
+        for j, (quien, efectos) in enumerate(todas):
+            for n, (im, (w, h, f)) in enumerate(efectos):
+                hoja.paste(im.crop((0, 0, w, h)), (n * 68, j * 136), im.crop((0, 0, w, h)))
+                ult = im.crop((0, (f - 1) * h, w, f * h))
+                hoja.paste(ult, (n * 68, j * 136 + 68), ult)
+        hoja.save(sys.argv[sys.argv.index("--hoja") + 1])
+    print("%d efectos de %d personajes" % (len(indice), len(todas)))
+
+
+if __name__ == "__main__":
+    main()

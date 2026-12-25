@@ -5,6 +5,8 @@ Se levantan siguiendo las láminas del usuario y solo con piezas del propio Hear
 """
 import random
 
+MAR_DEL_MUNDO = 12.0                 # altura del mar (la misma que mapas.MAR)
+
 # modelos de casa del juego con la misma planta (5x4 casillas) y su puerta aparte
 CASA_TEJA_ROJA, CASA_TEJA_ROSA, CASA_AZUL, CASA_VERDE = 41, 37, 22, 279
 PUERTA = 25
@@ -157,45 +159,74 @@ def villa_foosha():
                 bloqueos=p.bloqueos)
 
 
+# cubierta del barco de Alvida por filas: fila -> (primera columna, columna de después). Proa
+# redonda a la izquierda y, a popa, el castillo que sube hacia el norte, como en la lámina
+CUBIERTA_DE_ALVIDA = {9: (23, 28), 10: (22, 29), 11: (7, 29), 12: (5, 30), 13: (4, 30), 14: (4, 30),
+                      15: (4, 30), 16: (5, 30), 17: (6, 30), 18: (8, 29)}
+PASARELA_DE_ALVIDA = (15, 17)          # columnas por las que se sube y se baja de la balsa
+
+
 def barco_alvida():
-    """La cubierta del barco de la capitana Alvida, según el plano: proa redonda a la
-    izquierda, dos palos con velas, escotilla, cañones, cajas y la cabina a popa."""
+    """El barco de la capitana Alvida, con las piezas de la lámina del usuario (ver
+    barco_recortar.py): bauprés, dos palos con sus velas y la bandera, cañones, cajas, barriles,
+    el bote, las rejillas y el castillo de popa con el camarote de tejado rojo."""
     p = Plano(1, 1, fondo="~")
-    filas = {11: (8, 27), 12: (6, 28), 13: (5, 29), 14: (4, 29), 15: (4, 29), 16: (4, 29), 17: (4, 29),
-             18: (5, 29), 19: (6, 28), 20: (8, 27)}
-    for z, (x0, x1) in filas.items():
-        p.caja(x0, z, x1, z + 1, "d")
+    cubierta = {(x, z) for z, (x0, x1) in CUBIERTA_DE_ALVIDA.items() for x in range(x0, x1)}
+    for x, z in cubierta:
+        p.poner(x, z, "D")
+    for x in range(*PASARELA_DE_ALVIDA):
+        p.poner(x, 19, "=")
     a = []
-    mar = 4.0
-    # casco (cara sur) y barandillas
-    for x in range(4, 29):
-        fondo = max(z for z, (x0, x1) in filas.items() if x0 <= x < x1) + 1
-        techo = min(z for z, (x0, x1) in filas.items() if x0 <= x < x1)
-        a.append(("pared", "op_casco", x, x + 1, mar, 16.0, fondo))
-        a.append(("mata", "fence_b", x + 0.5, techo + 0.1, 16, 12, 6, 16.0, (8, 4, 24, 16)))
-        a.append(("mata", "fence_b", x + 0.5, fondo - 0.05, 16, 8, 3, 16.0, (8, 4, 24, 12)))
-    # cabina de popa
-    p.edificios.append((CASA_TEJA_ROJA, 26.0, 14.5))
-    p.puertas = {}
-    for x in range(23, 29):
-        for z in range(12, 16):
+    mar = MAR_DEL_MUNDO
+    columnas = sorted({x for x, _ in cubierta})
+    for x in columnas:
+        norte = min(z for cx, z in cubierta if cx == x)
+        sur = max(z for cx, z in cubierta if cx == x) + 1
+        if x not in range(*PASARELA_DE_ALVIDA):
+            a.append(("falda", "a_casco", x, x + 1, mar, 16.0, sur, 0.8))        # casco rojo
+            a.append(("mata", "a_baranda", x + 0.5, sur - 0.04, 16, 11, 3, 16.0, (0, 5, 16, 16)))
+        a.append(("pared", "a_borda", x, x + 1, 16.0, 27.0, norte))               # borda con troneras
+    for x in columnas[::2]:
+        norte = min(z for cx, z in cubierta if cx == x)
+        sur = max(z for cx, z in cubierta if cx == x) + 1
+        a.append(("mata", "a_poste", x + 0.08, norte + 0.12, 8, 16, 5, 22.0, (0, 0, 8, 16)))
+        if x not in range(*PASARELA_DE_ALVIDA):
+            a.append(("mata", "a_poste", x + 0.08, sur - 0.02, 8, 16, 5, 16.0, (0, 0, 8, 16)))
+
+    def pieza(nombre, x, z, ancho, alto, huella=(), base=16.0, caida=None):
+        a.append(("mata", "a_" + nombre, x, z, ancho, alto, round(alto * 0.42) if caida is None else caida,
+                  base, (0, 0, ancho, alto)))
+        p.bloqueos.update(huella)
+
+    pieza("baupres", 3.9, 15.2, 64, 64, base=17.0)
+    pieza("palo1", 11.3, 15.6, 64, 128, huella=((11, 15), (10, 15)), caida=46)
+    pieza("palo2", 20.0, 15.6, 64, 128, huella=((20, 15), (19, 15)), caida=46)
+    pieza("castillo", 26.4, 17.0, 128, 64, huella=[(x, z) for x in range(23, 30) for z in range(13, 17)])
+    pieza("camarote", 26.8, 13.0, 128, 64, huella=[(x, z) for x in range(23, 30) for z in range(9, 13)], base=24.0)
+    pieza("escalera", 23.4, 18.0, 32, 64, huella=((23, 17),))
+    pieza("apilada", 22.5, 17.9, 16, 32)
+    pieza("bote", 18.6, 17.9, 64, 32, huella=((17, 17), (18, 17), (19, 17), (20, 17)))
+    pieza("cajas", 13.1, 17.9, 64, 32, huella=((12, 17), (13, 17), (14, 17)))
+    pieza("cajas2", 10.0, 17.9, 32, 32, huella=((9, 17), (10, 17)))
+    pieza("cajas2", 8.6, 12.0, 32, 32, huella=((8, 11), (9, 11)))
+    pieza("barriles", 18.0, 13.9, 32, 32, huella=((17, 13), (18, 13)))
+    pieza("barril", 7.5, 12.9, 16, 16, huella=((7, 12),))
+    pieza("cabrestante", 7.5, 15.9, 32, 32, huella=((7, 15),))
+    for x in (12.3, 14.4, 17.6, 20.4):                                   # cañones de la banda sur
+        a.append(("mata", "a_canon", x, 19.75, 16, 32, 9, 8.0, (0, 0, 16, 32)))
+    for x in (14.3, 15.8, 17.3):                                         # y los de la borda norte
+        pieza("canon", x, 11.8, 16, 32, huella=((int(x), 11),), base=12.0, caida=8)
+    for nombre, x, z, ancho, fondo, lado in (("escotilla", 15.0, 14.0, 2, 2, 32), ("rejilla", 9.0, 13.0, 1, 1, 16),
+                                             ("bodega", 21.6, 16.0, 1.3, 1.4, 16),
+                                             ("pie_palo", 10.6, 14.7, 1.5, 1.5, 32), ("pie_palo", 19.4, 14.7, 1.5, 1.5, 32)):
+        a.append(("losa", "a_" + nombre, x, z, ancho, fondo, 16.3, lado))
+
+    # nadie se cae por la borda: el canto de la cubierta queda cerrado salvo junto a la pasarela
+    pisable = cubierta | {(x, 19) for x in range(*PASARELA_DE_ALVIDA)}
+    for x, z in cubierta:
+        if any((x + dx, z + dz) not in pisable for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1))):
             p.bloqueos.add((x, z))
-    # dos palos con sus velas; la bandera en el de popa
-    for x in (11, 19):
-        p.bloqueos.add((x, 15))
-        a.append(("mata", "op_palo", x + 0.5, 15.8, 8, 96, 36, 16.0, (0, 0, 8, 64)))
-        a.append(("mata", "op_vela", x + 0.5, 15.9, 44, 26, 10, 66.0, (0, 0, 32, 32)))     # altas: no tapan
-    a.append(("mata", "op_bandera", 20.3, 14.2, 24, 18, 6, 96.0, (0, 0, 32, 32)))
-    a.append(("piso", "op_reja", 14, 15, 3, 2))
-    for x, z, alto in ((6, 13, 14), (7, 13, 10), (14, 19, 12), (21, 12, 14), (22, 12, 10), (24, 18, 12)):
-        a.append(("cubo", "op_caja", x, z, alto))
-        p.bloqueos.add((x, z))
-    for x, z in ((5, 17), (13, 12), (16, 19), (22, 19), (5, 18)):
-        a.append(("mata", "op_barril", x + 0.5, z + 0.8, 14, 16, 8, 16.0, (0, 0, 16, 16)))
-        p.bloqueos.add((x, z))
-    for x, z in ((13, 11), (15, 11), (17, 11), (10, 20), (13, 20), (19, 20)):
-        a.append(("mata", "op_canon", x + 0.5, z + 0.7, 16, 14, 8, 16.0, (0, 0, 16, 16)))
-        p.bloqueos.add((x, z))
+    p.puertas = {}
     return dict(nombre="Barco de Alvida", clave="alvida", mapa=67, mapa_nombre="MAP_CHERRYGROVE",
                 matriz="map_matrix_0011", ancho=1, alto=1, rejilla=p.rejilla(), edificios=p.edificios,
                 puertas=p.puertas, bloqueos=p.bloqueos, adornos=a, mar=mar, orilla=False)
@@ -1019,6 +1050,9 @@ def monte_colubo():
     return p
 
 
+COSTA = 8          # casillas de bosque alrededor de cada isla antes de que empiece el mar
+
+
 def enmarcar(isla):
     """Rodea el mapa con un trozo más por cada lado (bosque en tierra, mar en el agua) para que
     la cámara nunca enseñe el vacío. Todo lo que hay en el mapa se desplaza 32 casillas."""
@@ -1034,7 +1068,7 @@ def enmarcar(isla):
     else:
         n = 0
     w, h, r, d = 32 * isla["ancho"], 32 * isla["alto"], isla["rejilla"], 32
-    agua = "~R=d"
+    agua = "~R=dD"
 
     roca = any("Q" in f for f in r)
 
@@ -1045,6 +1079,8 @@ def enmarcar(isla):
             return junto if junto in "Qq" else "~"
         if r[min(max(az, 0), h - 1)][min(max(ax, 0), w - 1)] in agua:
             return "~"
+        if max(-ax, ax + 1 - (w - 1), -az, az + 1 - (h - 1)) > COSTA:
+            return "~"                           # más allá de la costa, el mar abierto
         return "T" if (x, z) == (ax, az) else "t"
 
     isla["rejilla"] = ["".join(r[z][x] if 0 <= x < w and 0 <= z < h else fuera(x, z)
@@ -1057,7 +1093,7 @@ def enmarcar(isla):
     for a in isla.get("adornos", ()):
         a = list(a)
         a[2] += d
-        if a[0] in ("pared", "muro"):
+        if a[0] in ("pared", "muro", "falda"):
             a[3] += d
             a[6] += d
         elif a[0] == "techo":
@@ -1074,3 +1110,19 @@ def enmarcar(isla):
 
 ISLAS = [enmarcar(i) for i in (villa_foosha(), barco_alvida(), shells_town(), orange_town(), villa_syrup(), cucharon_dorado(),
                               isla_conomi(), isla_loguetown(), reverse_mountain(), cabos_gemelos())]
+
+
+def _mundo(islas):
+    """Todas las islas comparten un único mar: una al lado de otra, en el orden de la historia, con
+    un trozo de mar abierto alrededor. "desfase" pasa a dar coordenadas de ese mundo."""
+    alto = max(i["alto"] for i in islas)
+    cx = 1
+    for i in islas:
+        i["cx"], i["cz"] = cx, 1 + alto - i["alto"]        # alineadas por el sur
+        i["desfase"] += 32 * i["cx"]
+        i["desfase_z"] += 32 * i["cz"]
+        cx += i["ancho"]
+    return cx + 1, alto + 2
+
+
+MUNDO_ANCHO, MUNDO_ALTO = _mundo(ISLAS)

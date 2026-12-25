@@ -16,9 +16,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import nsbmd
 import fieras
 import texturas_op
-from islas import ISLAS
+from islas import ISLAS, MUNDO_ALTO, MUNDO_ANCHO
 
+TOPE_DE_TEXTURAS = 66000       # con más, se pisan otros gráficos (se ven rayas)
 LAND_ORIGINALES = 676        # miembros del NARC de mapas del juego sin tocar
+MATRIZ_DEL_MUNDO = "map_matrix_0010"   # una sola matriz: todas las islas y el mar entre ellas
 ARBOL_Z = -40.8
 SUELO = 16.0
 MAR = 12.0
@@ -126,7 +128,7 @@ TERRENO = {
     "#": ("roadkk_01", False),    # empedrado de la plaza
     "a": ("beach01", False),      # arena
     "=": ("bridge_c", False),     # tablas del muelle
-    "~": ("sea_un", True),        # mar
+    "~": ("sea_un", False),       # mar abierto: se navega (comportamiento AGUA)
     "f": ("grass01gs", False),    # flores
     "F": ("grass01gs", False),
     "T": ("grass01gs", True),     # árbol (se dibuja en bloques de 2x2)
@@ -140,10 +142,13 @@ TERRENO = {
     "h": ("grass01gs", False),    # hierba alta
     "H": ("grass02", True),       # huerto
     "d": ("bridge_c", False),     # cubierta de barco
+    "D": ("a_tablas", False),     # cubierta del barco de Alvida
     "o": ("op_rocaroja", False),  # saliente de roca roja por el que se camina
     "Q": ("op_rocaroja", True),   # acantilado rojo
     "q": ("op_rocaroja", True),   # acantilado rojo, segundo escalón
 }
+AGUA = 0x0015                  # TILE_BEHAVIOR_WATER_SEA, sin bloquear: solo entra la balsa
+ORILLA_DEL_MUNDO = 12          # casillas cerradas en el borde del mundo, para no ver el vacío
 TAM = {"grass02": 16, "flower01": 16, "flower02": 16, "egrass": 16}
 
 
@@ -154,7 +159,7 @@ def adornos(lz, lista, ox, oz):
 
     for a in lista:
         tipo, tex = a[0], a[1]
-        za = a[6] if tipo in ("pared", "muro", "techo") else a[3]      # fila que decide el trozo
+        za = a[6] if tipo in ("pared", "muro", "techo", "falda") else a[3]      # fila que decide el trozo
         if not (ox <= a[2] < ox + 32 and oz < za <= oz + 32):
             continue
         if tipo == "mata":                       # (x, z, ancho, alto, caída, altura de la base)
@@ -175,6 +180,14 @@ def adornos(lz, lista, ox, oz):
             wb = mundo(xb, z)[0]
             s0, s1 = 0, 16 * (xb - xa)
             lz.cara(tex, [((wa, y0, wz), (s0, 16)), ((wb, y0, wz), (s1, 16)), ((wb, y1, wz), (s1, 0)),
+                          ((wa, y1, wz), (s0, 0))])
+        elif tipo == "falda":                    # (x0, x1, y agua, y borde, z borde, casillas que avanza)
+            xa, xb, y0, y1, z, avance = a[2:]
+            wa, wz = mundo(xa, z)
+            wb = mundo(xb, z)[0]
+            s0 = (16 * xa) % 32
+            s1, pie = s0 + 16 * (xb - xa), wz + 16 * avance
+            lz.cara(tex, [((wa, y0, pie), (s0, 32)), ((wb, y0, pie), (s1, 32)), ((wb, y1, wz), (s1, 0)),
                           ((wa, y1, wz), (s0, 0))])
         elif tipo == "muro":                     # (x0, x1, y abajo, y arriba, z, tapa): la textura se repite
             xa, xb, y0, y1, z, tapa = a[2:]
@@ -198,8 +211,9 @@ def adornos(lz, lista, ox, oz):
             x, z, an, fo = a[2:6]
             x0, z0 = mundo(x, z)
             y = a[6] if len(a) > 6 else SUELO + 0.3
-            lz.cara(tex, [((x0, y, z0), (0, 0)), ((x0, y, z0 + 16 * fo), (0, 16 * fo)),
-                          ((x0 + 16 * an, y, z0 + 16 * fo), (16 * an, 16 * fo)), ((x0 + 16 * an, y, z0), (16 * an, 0))])
+            s1, t1 = (a[7], a[7]) if len(a) > 7 else (16 * an, 16 * fo)      # con lado: la textura entera
+            x1, z1 = x0 + round(16 * an), z0 + round(16 * fo)
+            lz.cara(tex, [((x0, y, z0), (0, 0)), ((x0, y, z1), (0, t1)), ((x1, y, z1), (s1, t1)), ((x1, y, z0), (s1, 0))])
         elif tipo == "piso":                     # (x, z, ancho, fondo) sobre el suelo
             x, z, an, fo = a[2:]
             x0, z0 = mundo(x, z)
@@ -274,6 +288,8 @@ def geometria(rejilla, mar=MAR, orilla=True, extras=(), origen=(0, 0), debajo=No
                 permisos[32 * ty + tx] = 0x8000
             elif c == "h":
                 permisos[32 * ty + tx] = 0x0002                 # hierba alta: salen enemigos salvajes
+            elif c == "~":
+                permisos[32 * ty + tx] = AGUA
     lz.fundir()                 # el suelo va antes que los árboles en la lista de dibujo
     # árboles, de atrás hacia delante
     for ty, fila in enumerate(rejilla):
@@ -323,6 +339,23 @@ def texturas_de_edificios(destino, juego):
     print("texturas de edificios: %d (%d bytes)" % (len(tex), len(paquetes[juego])))
 
 
+def aligerar_texturas(ruta, trozos):
+    """La memoria de texturas de la DS es poca: del juego del exterior se quedan solo las texturas
+    y paletas que nombran nuestros trozos de mapa (ningún otro mapa usa ya ese juego)."""
+    paquetes, fnt = nsbmd.narc_leer(open(ruta, "rb").read())
+    tex, plt = nsbmd.texturas(paquetes[2], nsbmd.u32(paquetes[2], 16))
+    todo = b"".join(trozos)
+    usada = lambda n: n.encode() + b"\0" * (16 - len(n)) in todo
+    tex = {n: v for n, v in tex.items() if usada(n)}
+    plt = {n: v for n, v in plt.items() if usada(n)}
+    bytes_tex = sum(len(v[2]) for v in tex.values())
+    assert bytes_tex <= TOPE_DE_TEXTURAS, "no caben las texturas: %d bytes" % bytes_tex
+    paquetes[2] = nsbmd.btx_escribir(tex, plt)
+    with open(ruta, "wb") as f:
+        f.write(nsbmd.narc_escribir(paquetes, fnt))
+    print("texturas del exterior: %d (%d bytes)" % (len(tex), bytes_tex))
+
+
 def usar_matriz(destino, mapa, matriz):
     """Apunta la cabecera del mapa a nuestra matriz (src/data/map_headers.h)."""
     ruta = os.path.join(destino, "src", "data", "map_headers.h")
@@ -352,49 +385,92 @@ def construir(destino):
 
     texturas_de_edificios(destino, 0)
     for isla in ISLAS:
-        usar_matriz(destino, isla["mapa_nombre"], isla["matriz"])
+        usar_matriz(destino, isla["mapa_nombre"], MATRIZ_DEL_MUNDO)
 
+    def cerrar_borde(permisos, x, y):
+        """Cierra las casillas del trozo (x, y) del mundo que quedan junto al borde."""
+        for tz in range(32):
+            for tx in range(32):
+                gx, gz = 32 * x + tx, 32 * y + tz
+                if (min(gx, gz) < ORILLA_DEL_MUNDO or gx >= 32 * MUNDO_ANCHO - ORILLA_DEL_MUNDO
+                        or gz >= 32 * MUNDO_ALTO - ORILLA_DEL_MUNDO):
+                    permisos[32 * tz + tx] = 0x8000
+
+    def trozo_de_tierra(nombre, lz, permisos, edif):
+        # el juego desplaza la textura de los ocho primeros materiales de cada trozo (así se
+        # mueve el mar): el mar va el primero y, detrás, rellenos sin superficie hasta ocho,
+        # para que el suelo y los dibujos se queden quietos
+        nada = [[((-256, 0, -256), (0, 0))] * 4]
+        grupos = [dict(mats[t], caras=c) for t, c in lz.caras.items() if t == "sea_un"]
+        grupos += [dict(mats["fence_b"], mat="m_relleno%d" % k, caras=nada) for k in range(8 - len(grupos))]
+        grupos += [dict(mats[t], caras=c) for t, c in lz.caras.items() if t != "sea_un"]
+        mdl = nsbmd.modelo(nombre, grupos, info, nodos)
+        assert len(mdl) <= 60000, "trozo demasiado grande: %d bytes en %s" % (len(mdl), nombre)
+        lands.append(nsbmd.land_data(permisos, edif, mdl, nsbmd.bdhc_plano(SUELO)))
+        return len(lands) - 1
+
+    celdas = {}                                    # (x, y) del mundo -> trozo
     for isla in ISLAS:
         ancho, alto = isla["ancho"], isla["alto"]          # en trozos de 32x32
         rejilla = fieras.sembrar(isla["clave"], isla["rejilla"])
         assert len(rejilla) == 32 * alto and all(len(f) == 32 * ancho for f in rejilla), isla["nombre"]
-        indices = []
+        n = 0
         for cy in range(alto):
             for cx in range(ancho):
                 trozo = [f[32 * cx:32 * cx + 32] for f in rejilla[32 * cy:32 * cy + 32]]
                 lz, permisos = geometria(trozo, mar=isla.get("mar", MAR), orilla=isla.get("orilla", True),
                                          extras=isla.get("adornos", ()), origen=(32 * cx, 32 * cy),
-                                     debajo=rejilla[32 * cy + 32][32 * cx:32 * cx + 32] if cy + 1 < alto else None)
+                                         debajo=rejilla[32 * cy + 32][32 * cx:32 * cx + 32] if cy + 1 < alto else None)
                 for bx, bz in isla.get("bloqueos", ()):
                     if 32 * cx <= bx < 32 * cx + 32 and 32 * cy <= bz < 32 * cy + 32:
                         permisos[32 * (bz - 32 * cy) + bx - 32 * cx] = 0x8000
                 for px, pz in isla["puertas"].values():        # casillas que disparan la entrada
                     if 32 * cx <= px < 32 * cx + 32 and 32 * cy <= pz < 32 * cy + 32:
                         permisos[32 * (pz - 32 * cy) + px - 32 * cx] = 0x8069
-                # el juego desplaza la textura de los ocho primeros materiales de cada trozo (así se
-                # mueve el mar): el mar va el primero y, detrás, rellenos sin superficie hasta ocho,
-                # para que el suelo y los dibujos se queden quietos
-                nada = [[((-256, 0, -256), (0, 0))] * 4]
-                grupos = [dict(mats[t], caras=c) for t, c in lz.caras.items() if t == "sea_un"]
-                grupos += [dict(mats["fence_b"], mat="m_relleno%d" % k, caras=nada) for k in range(8 - len(grupos))]
-                grupos += [dict(mats[t], caras=c) for t, c in lz.caras.items() if t != "sea_un"]
+                x, y = isla["cx"] + cx, isla["cz"] + cy
+                cerrar_borde(permisos, x, y)
                 # edificios de este trozo: (modelo, casilla x, casilla y) en coordenadas del mapa
                 edif = [(mid, -256 + 16 * (bx - 32 * cx), SUELO, -256 + 16 * (by - 32 * cy))
                         for mid, bx, by in isla["edificios"]
                         if 32 * cx <= bx < 32 * cx + 32 and 32 * cy <= by < 32 * cy + 32]
-                mdl = nsbmd.modelo("op_%s%d" % (isla["clave"], len(indices)), grupos, info, nodos)
-                assert len(mdl) <= 60000, "trozo demasiado grande: %d bytes en %s" % (len(mdl), isla["nombre"])
-                indices.append(len(lands))
-                lands.append(nsbmd.land_data(permisos, edif, mdl, nsbmd.bdhc_plano(SUELO)))
+                celdas[x, y] = trozo_de_tierra("op_%s%d" % (isla["clave"], n), lz, permisos, edif)
+                n += 1
+        print("isla %-10s %d trozos" % (isla["nombre"], n))
 
-        nombre = b"op_" + isla["clave"].encode()
-        matriz = struct.pack("<5B", ancho, alto, 1, 0, len(nombre)) + nombre
-        matriz += struct.pack("<%dH" % (ancho * alto), *[isla["mapa"]] * (ancho * alto))
-        matriz += struct.pack("<%dH" % (ancho * alto), *indices)
-        with open(os.path.join(destino, "files", "fielddata", "mapmatrix", "map_matrix",
-                               isla["matriz"] + ".bin"), "wb") as f:
-            f.write(matriz)
-        print("isla %-10s %d trozos" % (isla["nombre"], len(indices)))
+    # lo que queda es mar abierto; cada columna pertenece a la isla que tiene encima o debajo
+    mares = {}
+    cabeceras, indices = [], []
+    for y in range(MUNDO_ALTO):
+        for x in range(MUNDO_ANCHO):
+            duena = next((i for i in ISLAS if x < i["cx"] + i["ancho"]), ISLAS[-1])
+            cabeceras.append(duena["mapa"])
+            if (x, y) not in celdas:
+                lz, permisos = geometria(["~" * 32] * 32)
+                cerrar_borde(permisos, x, y)
+                clave = bytes(1 if p == AGUA else 0 for p in permisos)
+                if clave not in mares:
+                    mares[clave] = trozo_de_tierra("op_mar%d" % len(mares), lz, permisos, [])
+                celdas[x, y] = mares[clave]
+            indices.append(celdas[x, y])
+
+    aligerar_texturas(ruta_tex, lands[LAND_ORIGINALES:])
+
+    nombre = b"op_mundo"
+    matriz = struct.pack("<5B", MUNDO_ANCHO, MUNDO_ALTO, 1, 0, len(nombre)) + nombre
+    matriz += struct.pack("<%dH" % len(cabeceras), *cabeceras)
+    matriz += struct.pack("<%dH" % len(indices), *indices)
+    with open(os.path.join(destino, "files", "fielddata", "mapmatrix", "map_matrix",
+                           MATRIZ_DEL_MUNDO + ".bin"), "wb") as f:
+        f.write(matriz)
+
+    # la partida nueva empieza en la misma casilla de Villa Foosha, ya dentro del mundo
+    ruta_inicio = os.path.join(destino, "src", "location_backup.c")
+    foosha = ISLAS[0]
+    codigo = open(ruta_inicio).read()
+    codigo, a = re.subn(r"\.x = \d+, // 23 [^\n]*", ".x = %d, // 23 en el plano" % (23 + foosha["desfase"]), codigo)
+    codigo, b = re.subn(r"\.y = \d+, // 16 [^\n]*", ".y = %d, // 16 en el plano" % (16 + foosha["desfase_z"]), codigo)
+    assert a == 1 and b == 1, "no encuentro la casilla de partida"
+    open(ruta_inicio, "w").write(codigo)
 
     with open(ruta, "wb") as f:
         f.write(nsbmd.narc_escribir(lands, fnt))

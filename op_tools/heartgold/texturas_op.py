@@ -591,6 +591,12 @@ DIBUJOS = {"op_casco": casco, "op_vela": vela, "op_palo": palo, "op_caja": caja,
            "op_ballena01": _cuarto_laboon(0, 1), "op_ballena11": _cuarto_laboon(1, 1)}
 
 
+# las piezas del barco de Alvida, recortadas de la lámina por barco_recortar.py ("a_" + nombre)
+_BARCO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "heartgold", "barco")
+for _archivo in sorted(os.listdir(_BARCO)):
+    DIBUJOS["a_" + _archivo[:-4]] = (lambda ruta: lambda: Image.open(ruta).convert("RGB"))(os.path.join(_BARCO, _archivo))
+
+
 def _bgr555(c):
     return (c[0] >> 3) | ((c[1] >> 3) << 5) | ((c[2] >> 3) << 10)
 

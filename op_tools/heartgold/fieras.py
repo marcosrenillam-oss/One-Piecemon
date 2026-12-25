@@ -56,6 +56,8 @@ def instalar(phg):
     with open(ruta) as f:
         datos = json.load(f)
     por_mapa = {e["map"]: e for e in datos["encounters"]}
+    for e in datos["encounters"]:       # navegando no sale nadie: los enemigos están en la hierba
+        e["surf"]["rate"] = 0
     for banco, minimo, quienes, _ in ZONAS.values():
         e = por_mapa[banco]
         mons = []
