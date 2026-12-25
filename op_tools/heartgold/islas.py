@@ -646,4 +646,4 @@ def enmarcar(isla):
     return isla
 
 
-ISLAS = [enmarcar(i) for i in (villa_foosha(), barco_alvida(), shells_town(), orange_town(), villa_syrup())]
+ISLAS = [enmarcar(i) for i in (villa_foosha(), barco_alvida(), shells_town(), orange_town(), villa_syrup(), cucharon_dorado())]

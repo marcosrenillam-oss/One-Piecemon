@@ -45,6 +45,13 @@ MUNECO = {
     "merry": "SPRITE_OOKIDO", "mornin": "SPRITE_GSOLDMAN1", "granjero": "SPRITE_FARMER",
     "obrero": "SPRITE_MOUNT", "tendera": "SPRITE_GSWOMAN2", "senora": "SPRITE_GSOLDWOMAN1",
     "chaval": "SPRITE_GSBOY3", "chavala": "SPRITE_GSGIRL1",
+    "carne": "SPRITE_GSLEADER5", "johnny": "SPRITE_GSLEADER9", "yosaku": "SPRITE_GSLEADER10",
+    "sanji": "SPRITE_GSLEADER11", "mihawk": "SPRITE_GSLEADER15", "marino_a": "SPRITE_GSRIVEL",
+    "marino_b": "SPRITE_DOCTOR", "marino_c": "SPRITE_MASAKI", "marino_d": "SPRITE_MINAKI",
+    "marino_e": "SPRITE_DAIGO", "marino_f": "SPRITE_GSLEADER3", "valeria": "SPRITE_CHAMPION",
+    "krieg": "SPRITE_TOWERBOSS", "zeff": "SPRITE_LEADER1", "gin": "SPRITE_LEADER8",
+    "patty": "SPRITE_LEADER3", "pearl": "SPRITE_LEADER7", "cliente_a": "SPRITE_GSGENTLEMAN", "cliente_b": "SPRITE_LADY",
+    "cliente_c": "SPRITE_GSMAN2", "cliente_d": "SPRITE_GORGGEOUSW",
 }
 
 puertas = {i["clave"]: i["puertas"] for i in ISLAS}
@@ -186,6 +193,8 @@ MAPAS = {
         ],
         puertas=[((63, 23), "MAP_VERMILION_POKEMON_FAN_CLUB", 0)],
         viajes=[((39, 58), ["Tu balsa está en la playa.", "¿Volver a Orange Town?"], "MAP_AZALEA", 47, 53,
+                 DIR_NORTE),
+                ((48, 58), ["Huele a comida desde alta mar.", "¿Ir al Cucharón Dorado?"], "MAP_MAHOGANY", 21, 27,
                  DIR_NORTE)],
     ),
     # el salón de la mansión (sobre el Club de Fans de Ciudad Carmín)
@@ -198,6 +207,48 @@ MAPAS = {
         ],
         carteles=[],
         puertas=[((7, 12), "MAP_ECRUTEAK", 0)],
+    ),
+    # El Cucharón Dorado, el restaurante flotante (ocupa el mapa de Pueblo Caoba)
+    "cucharon": dict(
+        eventos="084_T28", guion="scr_seq_0930_T28", textos="msg_0620_T28", constantes="event_T28",
+        gente=[
+            ("sanji", 30, 17, ABAJO, MIRA, ["Sanji: Mesa para uno, ¿no?", "Hoy recomiendo el guiso de mar."]),
+            ("carne", 35, 17, ABAJO, MIRA, ["Carne: ¡La cocina está a tope!", "Espera tu turno como todos."]),
+            ("valeria", 24, 18, DERECHA, MIRA, ["Valeria: En este muelle mando yo.", "Nada de peleas en cubierta."]),
+            ("mihawk", 49, 12, IZQUIERDA, QUIETO, ["Mihawk: ...", "He venido a descansar."]),
+            ("johnny", 19, 24, DERECHA, MIRA, ["Johnny: Mi compañero y yo", "cuidamos las balsas. Casi gratis."]),
+            ("yosaku", 19, 26, DERECHA, MIRA, ["Yosaku: Come fruta en los viajes.", "Hazme caso, sé de lo que hablo."]),
+            ("krieg", 43, 24, ABAJO, QUIETO, ["Krieg: Bonito barco.", "Sería un buen buque insignia."]),
+            ("zeff", 38, 17, ABAJO, MIRA, ["Zeff: Aquí se come o se paga.", "Las dos cosas, a ser posible."]),
+            ("gin", 41, 23, ABAJO, MIRA, ["Gin: Solo vine a por comida.", "No busco problemas... hoy."]),
+            ("pearl", 39, 20, ABAJO, MIRA, ["Pearl: ¡Que nadie me salpique!", "Esta armadura se oxida."]),
+            ("marino_a", 44, 26, IZQUIERDA, MIRA, ["Llevamos tres días sin comer caliente."]),
+            ("marino_b", 41, 27, DERECHA, MIRA, ["Si el jefe dice que aguantemos,", "aguantamos."]),
+            ("marino_c", 47, 20, ABAJO, MIRA, ["Esta armadura pesa una barbaridad."]),
+            ("marino_d", 16, 15, DERECHA, MIRA, ["He cruzado medio mar", "por un plato de arroz."]),
+            ("marino_e", 45, 17, IZQUIERDA, MIRA, ["Desde el palo mayor", "se ven tres islas."]),
+            ("marino_f", 20, 11, ABAJO, MIRA, ["¿Has visto mi pañuelo de repuesto?"]),
+        ],
+        carteles=[
+            (27, 17, ["EL CUCHARÓN DORADO", "Cocina flotante. No damos fiado."]),
+        ],
+        puertas=[((32, 15), "MAP_CELADON_RESTAURANT", 0)],
+        viajes=[((21, 29), ["Tu balsa está amarrada aquí.", "¿Volver a Villa Syrup?"], "MAP_ECRUTEAK", 48, 56,
+                 DIR_NORTE)],
+    ),
+    # el comedor (sobre el restaurante de Ciudad Azulona)
+    "comedor": dict(
+        eventos="340_T07R0701", guion="scr_seq_0805_T07R0701", textos="msg_0510_T07R0701",
+        constantes="event_T07R0701",
+        gente=[
+            ("patty", 5, 4, IZQUIERDA, MIRA, ["Patty: ¡Bienvenido, cliente!", "Siéntate antes de que cambie de idea."]),
+            ("cliente_a", 8, 4, ABAJO, MIRA, ["El cocinero rubio da patadas", "a quien deja comida en el plato."]),
+            ("cliente_b", 2, 6, DERECHA, MIRA, ["He reservado hace un mes.", "Y ha merecido la pena."]),
+            ("cliente_c", 7, 9, ARRIBA, QUIETO, ["No me hables, que se enfría."]),
+            ("cliente_d", 10, 9, ARRIBA, QUIETO, ["Qué vistas desde un restaurante", "que se mueve."]),
+        ],
+        carteles=[],
+        puertas=[((5, 11), "MAP_MAHOGANY", 0)],
     ),
     # la taberna de Ririka (sobre el café de Ciudad Olivo)
     "taberna": dict(
@@ -345,13 +396,15 @@ def main(destino):
     nombre_de_mapa(destino, "Olivine City", "Shells Town")
     nombre_de_mapa(destino, "Azalea Town", "Orange Town")
     nombre_de_mapa(destino, "Ecruteak City", "Villa Syrup")
+    nombre_de_mapa(destino, "Mahogany Town", "Cucharón Dorado")
     si_no(destino)
     # sin guiones automáticos al entrar (eran los del juego original)
     for hdr, c in (("scr_seq_0615_T20_hdr", "event_T20"), ("scr_seq_0647_T23R0501_hdr", "event_T23R0501"),
                    ("scr_seq_0623_T21_hdr", "event_T21"), ("scr_seq_0630_T22_hdr", "event_T22"),
                    ("scr_seq_0692_T26R0701_hdr", "event_T26R0701"), ("scr_seq_0639_T23_hdr", "event_T23"),
                    ("scr_seq_0635_T22R0301_hdr", "event_T22R0301"), ("scr_seq_0693_T27_hdr", "event_T27"),
-                   ("scr_seq_0555_T06R0301_hdr", "event_T06R0301")):
+                   ("scr_seq_0555_T06R0301_hdr", "event_T06R0301"), ("scr_seq_0703_T28_hdr", "event_T28"),
+                   ("scr_seq_0578_T07R0701_hdr", "event_T07R0701")):
         with open(os.path.join(destino, "files", "fielddata", "script", "scr_seq", hdr + ".s"), "w") as f:
             f.write('#include "constants/scrcmd.h"\n#include "fielddata/script/scr_seq/%s.h"\n'
                     '#include "constants/init_script_types.h"\n#include "macros/script.inc"\n\n'

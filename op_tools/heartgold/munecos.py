@@ -257,6 +257,26 @@ DS["buchi"] = ("syrup_buchi", (399, 500, 600), (370, 482, 595, 262), (88, 100))
 DS["kaya"] = ("syrup_kaya", (180, 290, 398), (408, 490, 570, 325), (80, 78))
 DS["merry"] = ("syrup_kaya", (1101, 1212, 1322), (408, 490, 570, 325), (80, 76))
 
+# El restaurante flotante (a 1400 de ancho)
+DS["carne"] = ("baratie_carne", (697, 932, 1200), (378, 595, 805, 163), (160, 200))
+DS["johnny"] = ("baratie_johnny", (556, 672, 797), (348, 555, 450, 240), (100, 95))
+DS["yosaku"] = ("baratie_johnny", (1052, 1180, 1302), (348, 555, 450, 240), (100, 95))
+DS["sanji"] = ("baratie_sanji", (143, 227, 312), (335, 392, 451, 277), (58, 56))
+DS["mihawk"] = ("baratie_mihawk", (590, 718, 845), (362, 507, 655, 220), (115, 135))
+for _n, _x, _y in (("marino_a", (203, 243, 285), (298, 360, 420, 240)), ("marino_b", (665, 708, 752), (298, 360, 420, 240)),
+                   ("marino_c", (1135, 1178, 1222), (298, 360, 420, 240)), ("marino_d", (205, 245, 285), (645, 704, 762, 588)),
+                   ("marino_e", (668, 710, 752), (645, 704, 762, 588)), ("marino_f", (1135, 1178, 1222), (645, 704, 762, 588))):
+    DS[_n] = ("baratie_tripulacion", _x, _y, (40, 56))
+# láminas giradas: aquí las x son las cuatro direcciones (arriba, izquierda, derecha, abajo) y las y los pasos
+GIRADA = {"valeria", "krieg"}
+DS["valeria"] = ("baratie_teniente", (758, 605, 683, 533), (110, 188, 265), (62, 76))
+DS["krieg"] = ("baratie_krieg", (370, 272, 457, 180), (372, 372, 372), (86, 100))
+
+DS["zeff"] = ("baratie_zeff", (678, 813, 955), (368, 447, 291, 216), (70, 72))
+DS["gin"] = ("baratie_gin", (531, 708, 890), (610, 790, 440, 265), (140, 160))
+DS["patty"] = ("baratie_patty", (248, 421, 589), (463, 841, 587, 713), (140, 114))
+DS["pearl"] = ("baratie_pearl", (910, 1103, 1295), (258, 323, 390, 194), (70, 57))
+
 # a qué muñeco de HGSS sustituye cada uno (de momento, sobre gráficos que no usamos).
 # Los vecinos sin nombre no sustituyen a nadie: son personajes originales del juego (ver gente.MUNECO)
 SUSTITUYE = {"shanks": "npc/kurt.png", "makino": "npc/twin.png",
@@ -283,7 +303,14 @@ SUSTITUYE = {"shanks": "npc/kurt.png", "makino": "npc/twin.png",
              "vigia": "npc/morty.png", "artillero": "npc/gym_guide.png",
              "usopp": "npc/jasmine.png", "klahadore": "npc/claire.png", "jango": "npc/karen.png",
              "sham": "npc/janine.png", "buchi": "npc/brock.png", "kaya": "npc/erika.png",
-             "merry": "npc/professor_oak.png"}
+             "merry": "npc/professor_oak.png",
+             "carne": "npc/chuck.png", "johnny": "npc/lt_surge.png", "yosaku": "npc/sabrina.png",
+             "sanji": "npc/misty.png", "mihawk": "npc/blaine.png", "marino_a": "npc/silver.png",
+             "marino_b": "npc/professor_elm.png", "marino_c": "npc/bill.png", "marino_d": "npc/eusine.png",
+             "marino_e": "npc/steven.png", "marino_f": "npc/whitney.png", "valeria": "npc/cynthia.png",
+             "krieg": "npc/palmer.png",
+             "zeff": "npc/roark.png", "gin": "npc/volkner.png", "patty": "npc/crasher_wake.png",
+             "pearl": "npc/byron.png"}
 ALTO = {"luffy": 28, "shanks": 30, "benn": 30, "lucky": 28, "makino": 27, "alcalde": 26, "gyoru": 29,
         "chicken": 28, "minatomo": 29, "pescador": 28, "agricultor": 28, "comerciante": 27, "vecina": 27,
         "nino": 24, "nina": 24, "alvida": 30, "koby": 26, "heppoko": 28, "peppoko": 29, "poppoko": 29,
@@ -294,7 +321,9 @@ ALTO = {"luffy": 28, "shanks": 30, "benn": 30, "lucky": 28, "makino": 27, "alcal
         "buggy": 31, "cabaji": 30, "mohji": 30, "boodle": 27, "chouchou": 22, "poro": 26, "hocker": 27,
         "pescador_o": 28, "comerciante_o": 28, "vendedora_o": 27, "vecina_o": 27, "nino_o": 24, "nina_o": 24,
         "malabarista": 28, "forzudo": 31, "vigia": 29, "artillero": 29,
-        "usopp": 29, "klahadore": 30, "jango": 30, "sham": 28, "buchi": 31, "kaya": 28, "merry": 28}
+        "usopp": 29, "klahadore": 30, "jango": 30, "sham": 28, "buchi": 31, "kaya": 28, "merry": 28,
+        "carne": 30, "johnny": 29, "yosaku": 29, "sanji": 29, "mihawk": 31, "marino_a": 28, "marino_b": 30,
+        "marino_c": 30, "marino_d": 29, "marino_e": 28, "marino_f": 28, "valeria": 29, "krieg": 31, "zeff": 31, "gin": 29, "patty": 30, "pearl": 30}
 
 
 # los personajes de HGSS miden unos 25 px
@@ -315,7 +344,7 @@ def limpiar(img):
 
 
 SOMBRA_OSCURA = {"kaya", "merry"}
-TOLERANCIA = {"pirata_d": 22}       # pañuelo gris claro sobre fondo crema
+TOLERANCIA = {"pirata_d": 22, "zeff": 15}       # pañuelo gris claro y gorro blanco sobre fondo crema
 
 
 def npc_ds(nombre):
@@ -323,9 +352,13 @@ def npc_ds(nombre):
     lam = Image.open(os.path.join(LAMINAS, lam_n + ".webp")).convert("RGB")
     k = lam.width / 1400
     out = {}
-    for d, y in zip(FILAS_DS, filas):
+    if nombre in GIRADA:
+        tiras = [(d, [(x, y) for y in filas]) for d, x in zip(FILAS_DS, cols)]
+    else:
+        tiras = [(d, [(x, y) for x in cols]) for d, y in zip(FILAS_DS, filas)]
+    for d, casillas in tiras:
         f = []
-        for x in cols:
+        for x, y in casillas:
             caja = (round((x - w / 2) * k), round((y - h / 2) * k), round((x + w / 2) * k), round((y + h / 2) * k))
             f.append(limpiar(L.recortar(lam, caja, None, tolerancia=TOLERANCIA.get(nombre, 30), desde_borde=True, huecos=False)))
         area = [int((np.array(i)[..., 3] > 0).sum()) for i in f]
