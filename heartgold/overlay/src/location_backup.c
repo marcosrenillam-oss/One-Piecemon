@@ -8,10 +8,10 @@
 #include "save_local_field_data.h"
 
 static const Location sLocation_PlayerRoom = {
-    .mapId = MAP_AZALEA_KURT_HOUSE, // One-Piecemon: prueba del Partys Bar
+    .mapId = MAP_NEW_BARK, // One-Piecemon: Villa Foosha
     .warpId = 0xFFFFFFFF,
-    .x = 0x00000004,
-    .y = 0x00000008,
+    .x = 23,
+    .y = 16,
     .direction = 0x00000000,
 };
 

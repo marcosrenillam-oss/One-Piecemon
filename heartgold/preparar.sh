@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Prepara el código de One-Piecemon (HeartGold): descarga pret/pokeheartgold en el commit
-# fijado en BASE_COMMIT, copia encima nuestros cambios (overlay/) y regenera los gráficos
-# que salen de las láminas. No hace falta la ROM original: el juego se compila desde el código.
+# fijado en BASE_COMMIT, copia encima nuestros cambios (overlay/) y genera los muñecos,
+# los mapas y la gente. No hace falta la ROM original: el juego se compila desde el código.
 #   heartgold/preparar.sh CARPETA        (por defecto ../pokeheartgold-op junto al repositorio)
 #   cd CARPETA && make rom               (deja build/heartgold.us/pokeheartgold.us.nds)
 set -euo pipefail
@@ -15,5 +15,8 @@ fi
 git -C "$DEST" fetch -q --depth 1 origin "$BASE"
 git -C "$DEST" checkout -q -f "$BASE"
 cp -r "$AQUI/overlay/." "$DEST/"
-python3 "$AQUI/../op_tools/heartgold/munecos.py" "$DEST"
+TOOLS="$AQUI/../op_tools/heartgold"
+python3 "$TOOLS/munecos.py" "$DEST"
+python3 "$TOOLS/mapas.py" "$DEST"
+python3 "$TOOLS/gente.py" "$DEST"
 echo "Listo en $DEST"

@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""Gente, carteles, puertas y textos de cada mapa de One-Piecemon.
+
+Los diálogos son originales (charla de pueblo). Con cada mapa se escriben sus cuatro
+ficheros del juego: eventos (json), guion (.s), constantes (.h) y textos (json).
+
+    python3 gente.py CARPETA_DE_POKEHEARTGOLD
+"""
+import json
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from islas import ISLAS
+
+ARRIBA, ABAJO, IZQUIERDA, DERECHA = 0, 1, 2, 3
+QUIETO, MIRA = 0, 2
+
+# nombre -> muñeco del juego que ocupa (ver munecos.SUSTITUYE)
+MUNECO = {
+    "shanks": "SPRITE_GANTETSU", "makino": "SPRITE_GSBABYGIRL1", "lucky": "SPRITE_GSBIGMAN",
+    "benn": "SPRITE_GSMIDDLEMAN1", "alcalde": "SPRITE_GSOLDMAN1", "gyoru": "SPRITE_GSMAN1",
+    "chicken": "SPRITE_GSWOMAN1", "minatomo": "SPRITE_GSFIGHTER", "pescador": "SPRITE_GSMAN3",
+    "agricultor": "SPRITE_GSMAN2", "comerciante": "SPRITE_GSWOMAN2", "vecina": "SPRITE_GSOLDWOMAN1",
+    "nino": "SPRITE_GSBOY1", "nina": "SPRITE_GSGIRL1",
+}
+
+puertas = {i["clave"]: i["puertas"] for i in ISLAS}
+F = puertas["foosha"]
+
+MAPAS = {
+    # exterior de Villa Foosha (ocupa el mapa de Pueblo Primavera)
+    "foosha": dict(
+        eventos="057_T20", guion="scr_seq_0842_T20", textos="msg_0542_T20", constantes="event_T20",
+        gente=[
+            ("alcalde", 41, 17, ABAJO, MIRA, ["Alcalde: Aquí se pesca, se siembra", "y se duerme la siesta. ¡En ese orden!"]),
+            ("gyoru", 29, 25, ABAJO, MIRA, ["Gyoru: Hoy el mar está tranquilo.", "Buen día para echar las redes."]),
+            ("chicken", 39, 24, ABAJO, QUIETO, ["Chicken: ¡Pescado fresco,", "recién sacado del agua!"]),
+            ("minatomo", 46, 24, IZQUIERDA, QUIETO, ["Minatomo: Voy a arreglar el muelle.", "Mientras tanto, pisa con cuidado."]),
+            ("pescador", 27, 29, ABAJO, QUIETO, ["Desde el final del muelle se ven", "otras islas en los días claros."]),
+            ("agricultor", 14, 14, IZQUIERDA, MIRA, ["Las lechugas no se riegan solas.", "Bueno, cuando llueve sí."]),
+            ("comerciante", 29, 11, ABAJO, MIRA, ["En la plaza del molino", "se entera una de todo."]),
+            ("vecina", 36, 6, ABAJO, MIRA, ["Si vas al bosque del norte,", "no te salgas del camino."]),
+            ("nino", 17, 18, DERECHA, MIRA, ["¿Jugamos a piratas?", "¡Yo me pido ser el vigía!"]),
+            ("nina", 49, 14, DERECHA, MIRA, ["Las flores de este jardín", "huelen a miel."]),
+        ],
+        carteles=[
+            (29, 8, ["VILLA FOOSHA", "Pueblo marinero del East Blue."]),
+            (24, 15, ["PARTYS BAR", "Comida, bebida y buena compañía."]),
+        ],
+        puertas=[(F["bar"], "MAP_AZALEA_KURT_HOUSE", 0)],
+    ),
+    # interior del Partys Bar (de momento, sobre la sala de madera de Kurt)
+    "bar": dict(
+        eventos="158_T23R0501", guion="scr_seq_0874_T23R0501", textos="msg_0571_T23R0501", constantes="event_T23R0501",
+        gente=[
+            ("shanks", 4, 5, ABAJO, QUIETO, ["Shanks: ¡Eh, chaval! El mar es enorme.", "Antes de zarpar, conoce bien tu pueblo."]),
+            ("makino", 6, 3, ABAJO, QUIETO, ["Makino: ¡Bienvenido al Partys Bar!", "¿Te pongo un zumo fresquito?"]),
+            ("lucky", 8, 5, IZQUIERDA, QUIETO, ["Lucky Roux: ¡La carne de este sitio", "es la mejor de toda la costa!"]),
+            ("benn", 2, 5, DERECHA, QUIETO, ["Benn Beckman: Hoy toca descansar.", "Pregunta lo que quieras."]),
+        ],
+        carteles=[],
+        puertas=[((4, 9), "MAP_NEW_BARK", 0)],
+    ),
+}
+
+
+def paginas(lineas):
+    """Parte las líneas en cuadros de dos."""
+    largas = [linea for linea in lineas if len(linea) > 40]
+    assert not largas, "no caben en el cuadro: %s" % largas
+    out = []
+    for i, linea in enumerate(lineas):
+        ultimo = i == len(lineas) - 1
+        out.append(linea + ("" if ultimo else ("\n" if i % 2 == 0 else "\r")))
+    return out
+
+
+def escribir(destino, clave, m):
+    base = os.path.join(destino, "files", "fielddata")
+    g, c, t = m["guion"], m["constantes"], m["textos"]
+    ident = g.split("_", 3)[-1]
+    mensajes, fuente, objetos, fondos, defs = [], [], [], [], []
+
+    def guion(lineas, persona):
+        n = len(mensajes)
+        mensajes.append({"id": "%s_%05d" % (t, n), "en_US": paginas(lineas)})
+        nombre = "scr_seq_%s_%03d" % (ident, n)
+        fuente.append("%s:\n\tPlaySE SEQ_SE_DP_SELECT\n\tLockAll\n%s\tNPCMsg %s_%05d\n\tWaitButton\n\tCloseMsg\n"
+                      "\tReleaseAll\n\tEnd\n" % (nombre, "\tFacePlayer\n" if persona else "", t, n))
+        return n
+
+    for k, (quien, x, z, mira, mov, lineas) in enumerate(m["gente"]):
+        n = guion(lineas, True)
+        objetos.append({"id": "obj_%s_%s" % (ident, quien), "spriteId": MUNECO[quien], "movement": mov, "type": 0,
+                        "eventFlag": "FLAG_NOTHING", "scriptId": "_EV_scr_seq_%s_%03d + 1" % (ident, n),
+                        "facingDirection": mira, "param0": 0, "param1": 0, "param2": 0,
+                        "xRange": 0, "yRange": 0, "x": x, "z": z, "y": 0})
+        defs.append("#define obj_%s_%s %d" % (ident, quien, k))
+    for x, z, lineas in m["carteles"]:
+        n = guion(lineas, False)
+        fondos.append({"scriptId": "_EV_scr_seq_%s_%03d + 1" % (ident, n), "type": 0, "x": x, "z": z, "y": 0, "dir": 0})
+
+    total = len(mensajes)
+    nombres = ["scr_seq_%s_%03d" % (ident, n) for n in range(total)]
+    with open(os.path.join(base, "script", "scr_seq", g + ".s"), "w") as f:
+        f.write('#include "constants/scrcmd.h"\n#include "fielddata/script/scr_seq/%s.h"\n'
+                '#include "msgdata/msg/%s.h"\n#include "macros/script.inc"\n\n' % (c, t))
+        f.write("".join("\tScrDef %s\n" % n for n in nombres) + "\tScrDefEnd\n\n" + "\n".join(fuente))
+    guarda = "SCR_SEQ_%s_H_" % ident
+    with open(os.path.join(base, "script", "scr_seq", c + ".h"), "w") as f:
+        f.write("#ifndef %s\n#define %s\n\n" % (guarda, guarda))
+        f.write("".join("#define _EV_scr_seq_%s_%03d %d\n" % (ident, n, n) for n in range(total)))
+        f.write("\n" + "\n".join(defs) + "\n\n#endif\n")
+
+    ruta = os.path.join(destino, "files", "msgdata", "msg", t + ".json")
+    with open(ruta) as f:
+        d = json.load(f)
+    d["messages"] = mensajes
+    with open(ruta, "w") as f:
+        json.dump(d, f, ensure_ascii=False, indent=2)
+
+    eventos = {"header": "fielddata/script/scr_seq/%s.h" % c, "bgs": fondos, "objects": objetos,
+               "warps": [{"x": x, "z": z, "header": h, "anchor": a, "y": 0} for (x, z), h, a in m["puertas"]],
+               "coords": []}
+    with open(os.path.join(base, "eventdata", "zone_event", m["eventos"] + ".json"), "w") as f:
+        json.dump(eventos, f, indent=1)
+
+
+def nombre_de_mapa(destino, viejo, nuevo):
+    d = os.path.join(destino, "files", "msgdata", "msg")
+    for f in os.listdir(d):
+        if f.startswith("msg_0279") and f.endswith(".json"):
+            p = os.path.join(d, f)
+            s = open(p).read().replace('"%s"' % viejo, '"%s"' % nuevo)
+            open(p, "w").write(s)
+
+
+def main(destino):
+    for clave, m in MAPAS.items():
+        escribir(destino, clave, m)
+        print("gente de %-8s %2d personas, %d carteles" % (clave, len(m["gente"]), len(m["carteles"])))
+    nombre_de_mapa(destino, "New Bark Town", "Villa Foosha")
+    # sin guiones automáticos al entrar (eran los del juego original)
+    for hdr, c in (("scr_seq_0615_T20_hdr", "event_T20"), ("scr_seq_0647_T23R0501_hdr", "event_T23R0501")):
+        with open(os.path.join(destino, "files", "fielddata", "script", "scr_seq", hdr + ".s"), "w") as f:
+            f.write('#include "constants/scrcmd.h"\n#include "fielddata/script/scr_seq/%s.h"\n'
+                    '#include "constants/init_script_types.h"\n#include "macros/script.inc"\n\n'
+                    "\tInitScriptEntryEnd\n\n\tInitScriptEnd\n" % c)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])

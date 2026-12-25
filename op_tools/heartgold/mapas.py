@@ -1,0 +1,299 @@
+#!/usr/bin/env python3
+"""Construye los mapas de One-Piecemon dentro del código de HeartGold.
+
+Cada mapa es una rejilla de texto (una letra por casilla) más una lista de edificios del
+propio juego. Con eso se genera el modelo 3D con las texturas originales del exterior
+(files/a/0/4/4, juego de texturas 2), las colisiones, las alturas y la matriz.
+
+    python3 mapas.py CARPETA_DE_POKEHEARTGOLD
+"""
+import os
+import re
+import struct
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import nsbmd
+from islas import ISLAS
+
+LAND_ORIGINALES = 676        # miembros del NARC de mapas del juego sin tocar
+ARBOL_Z = -40.8
+SUELO = 16.0
+MAR = 12.0
+MAX_LADO = 3                 # rectángulos de suelo pequeños: si no, la DS tapa trozos de árbol
+
+
+def partes(x):
+    p, b, m, h = struct.unpack_from("<4I", x, 0)
+    off = 16
+    if struct.unpack_from("<H", x, 16)[0] == 0x1234:
+        off = 20 + struct.unpack_from("<H", x, 18)[0]
+    return x[off + p + b:off + p + b + m]
+
+
+def materiales(lands, nombres):
+    """Busca en los mapas del juego el material que usa cada textura."""
+    u16, u32 = nsbmd.u16, nsbmd.u32
+
+    def dic(d, o):
+        n = d[o + 1]
+        ref = o + u16(d, o + 6)
+        elem, nom = u16(d, ref), ref + u16(d, ref + 2)
+        return [(d[nom + 16 * i:nom + 16 * i + 16].rstrip(b"\0").decode("latin1"),
+                 d[ref + 4 + elem * i:ref + 4 + elem * (i + 1)]) for i in range(n)]
+
+    hallados, base = {}, None
+    for x in lands:
+        d = partes(x)
+        s = u32(d, 16)
+        m = s + u32(dic(d, s + 8)[0][1], 0)
+        if base is None:
+            base = (d[m + 20:m + 64], d[m + 64:m + u32(d, m + 4)])
+        mat = m + u32(d, m + 8)
+        lista = [(n, mat + u32(v, 0)) for n, v in dic(d, mat + 4)]
+
+        def asigna(o):
+            r = {}
+            for n, v in dic(d, o):
+                io, num = u16(v, 0), v[2]
+                for k in range(num):
+                    r[d[mat + io + k]] = n
+            return r
+
+        tx, pl = asigna(mat + u16(d, mat)), asigna(mat + u16(d, mat + 2))
+        for i, (nom, o) in enumerate(lista):
+            t = tx.get(i)
+            if t in nombres and t not in hallados:
+                hallados[t] = dict(mat=nom, tex=t, plt=pl[i], bloque=d[o:o + u16(d, o + 2)])
+        if len(hallados) == len(nombres):
+            break
+    falta = set(nombres) - set(hallados)
+    assert not falta, "texturas sin material: %s" % falta
+    return hallados, base
+
+
+# ------------------------------------------------------------------ geometría
+class Lienzo:
+    def __init__(self):
+        self.caras = {}
+        self.casillas = {}
+
+    def cara(self, tex, vertices):
+        self.caras.setdefault(tex, []).append(vertices)
+
+    def suelo(self, tex, tx, ty, y=SUELO, tam=32):
+        """Casilla plana; (tx,ty) en casillas locales 0..31. tam = lado de la textura."""
+        self.casillas.setdefault((tex, y, tam), set()).add((tx, ty))
+
+    def fundir(self):
+        """Une casillas iguales vecinas en rectángulos (la textura se repite sola)."""
+        for (tex, y, tam), quedan in self.casillas.items():
+            quedan = set(quedan)
+            for ty in range(32):
+                for tx in range(32):
+                    if (tx, ty) not in quedan:
+                        continue
+                    w = 1
+                    while w < MAX_LADO and (tx + w, ty) in quedan:
+                        w += 1
+                    h = 1
+                    while h < MAX_LADO and all((tx + i, ty + h) in quedan for i in range(w)):
+                        h += 1
+                    quedan -= {(tx + i, ty + j) for i in range(w) for j in range(h)}
+                    x0, z0, x1, z1 = -256 + 16 * tx, -256 + 16 * ty, -256 + 16 * (tx + w), -256 + 16 * (ty + h)
+                    s0, t0 = (16 * tx) % tam, (16 * ty) % tam
+                    s1, t1 = s0 + 16 * w, t0 + 16 * h
+                    self.cara(tex, [((x0, y, z0), (s0, t0)), ((x0, y, z1), (s0, t1)),
+                                    ((x1, y, z1), (s1, t1)), ((x1, y, z0), (s1, t0))])
+        self.casillas = {}
+
+    def mata(self, tex, cx, cz, ancho, alto, caida, base=SUELO, uv=None):
+        """Cartel inclinado hacia la cámara (árbol, roca, valla), centrado en (cx,cz) de mundo."""
+        s0, t0, s1, t1 = uv or (0, 0, ancho, alto)
+        x0, x1 = cx - ancho / 2, cx + ancho / 2
+        v = [((x0, base, cz), (s0, t1)), ((x1, base, cz), (s1, t1)),
+             ((x1, base + alto, cz - caida), (s1, t0)), ((x0, base + alto, cz - caida), (s0, t0))]
+        self.cara(tex, v)
+
+
+# letra -> (textura del suelo, bloqueada)
+TERRENO = {
+    ".": ("grass01gs", False),
+    ",": ("grass02", False),
+    ":": ("road01", False),       # camino de tierra
+    "#": ("roadkk_01", False),    # empedrado de la plaza
+    "a": ("beach01", False),      # arena
+    "=": ("bridge_c", False),     # tablas del muelle
+    "~": ("sea_un", True),        # mar
+    "f": ("grass01gs", False),    # flores
+    "F": ("grass01gs", False),
+    "T": ("grass01gs", True),     # árbol (se dibuja en bloques de 2x2)
+    "t": ("grass01gs", True),     # resto del árbol
+    "v": ("grass01gs", True),     # valla horizontal
+    "R": ("sea_un", True),        # roca en el mar
+    "r": ("grass01gs", True),     # roca en tierra
+    "B": ("grass01gs", True),     # hueco de edificio
+    "b": ("road01", True),
+    "M": ("cliffkn", True),       # montaña
+    "h": ("grass01gs", False),    # hierba alta
+    "H": ("grass02", True),       # huerto
+}
+TAM = {"grass02": 16, "flower01": 16, "flower02": 16, "egrass": 16}
+
+
+def geometria(rejilla):
+    """rejilla: 32 cadenas de 32 letras -> (Lienzo, permisos)"""
+    lz = Lienzo()
+    permisos = [0] * 1024
+    for ty, fila in enumerate(rejilla):
+        for tx, c in enumerate(fila):
+            tex, bloq = TERRENO[c]
+            cx, cz = -256 + 16 * tx + 8, -256 + 16 * ty + 8
+            if c == "~" or c == "R":
+                lz.suelo(tex, tx, ty, y=MAR)
+                if ty and rejilla[ty - 1][tx] not in "~R=":     # orilla: baja hasta el agua con espuma
+                    x0, z0 = -256 + 16 * tx, -256 + 16 * ty
+                    s0 = (16 * tx) % 32
+                    lz.cara("swave_p", [((x0, SUELO, z0), (s0, 0)), ((x0, MAR, z0 + 6), (s0, 16)),
+                                        ((x0 + 16, MAR, z0 + 6), (s0 + 16, 16)), ((x0 + 16, SUELO, z0), (s0 + 16, 0))])
+            elif c == "=":
+                lz.suelo("sea_un", tx, ty, y=MAR)
+                lz.suelo(tex, tx, ty)
+            elif c == "M":
+                lz.suelo("cliffkn", tx, ty, y=34.0)
+                if ty + 1 < 32 and rejilla[ty + 1][tx] != "M":
+                    z = -256 + 16 * (ty + 1)
+                    x0 = -256 + 16 * tx
+                    s0 = (16 * tx) % 32
+                    lz.cara("wall01_g", [((x0, 16, z), (s0, 32)), ((x0 + 16, 16, z), (s0 + 16, 32)),
+                                         ((x0 + 16, 34, z), (s0 + 16, 0)), ((x0, 34, z), (s0, 0))])
+            else:
+                lz.suelo(tex, tx, ty, tam=TAM.get(tex, 32))
+            if c == "f":
+                lz.suelo("flower01", tx, ty, y=17.0, tam=16)
+            elif c == "F":
+                lz.suelo("flower02", tx, ty, y=17.0, tam=16)
+            elif c == "h":
+                lz.mata("egrass", cx, cz + 4, 16, 14, 8)
+            elif c == "v":
+                lz.mata("fence_b", cx, cz + 6, 16, 16, 11, uv=(8, 0, 24, 16))
+            elif c == "R":
+                lz.mata("sea_rock", cx, cz + 8, 32, 26, 18, base=MAR, uv=(0, 0, 32, 32))
+            elif c == "r":
+                lz.mata("rock01", cx, cz + 8, 24, 22, 14, uv=(0, 0, 32, 32))
+            elif c == "H":
+                lz.mata("egrass_u", cx, cz + 5, 16, 12, 6)
+            if bloq:
+                permisos[32 * ty + tx] = 0x8000
+    lz.fundir()                 # el suelo va antes que los árboles en la lista de dibujo
+    # árboles, de atrás hacia delante
+    for ty, fila in enumerate(rejilla):
+        for tx, c in enumerate(fila):
+            if c == "T":
+                lz.mata("tree01gs", -256 + 16 * tx + 16, -256 + 16 * ty + 28, 64, 50, abs(ARBOL_Z) * 0.8,
+                        uv=(0, 0, 64, 64))
+    return lz, permisos
+
+
+def anadir_edificios(destino, juego, modelos):
+    """El exterior solo carga los modelos de su lista (files/a/0/4/3): añade los que faltan."""
+    ruta = os.path.join(destino, "files", "a", "0", "4", "3")
+    listas, fnt = nsbmd.narc_leer(open(ruta, "rb").read())
+    d = listas[juego]
+    ids = list(struct.unpack_from("<%dH" % struct.unpack_from("<H", d, 0)[0], d, 2))
+    ids += [m for m in modelos if m not in ids]
+    listas[juego] = struct.pack("<%dH" % (len(ids) + 1), len(ids), *ids)
+    with open(ruta, "wb") as f:
+        f.write(nsbmd.narc_escribir(listas, fnt))
+
+
+def texturas_de_edificios(destino, juego):
+    """Los edificios del exterior toman sus texturas de un paquete común (files/a/0/7/0), no del
+    modelo: junta en él las de todos los modelos de la lista."""
+    base = os.path.join(destino, "files", "a", "0")
+    listas, _ = nsbmd.narc_leer(open(os.path.join(base, "4", "3"), "rb").read())
+    d = listas[juego]
+    ids = struct.unpack_from("<%dH" % struct.unpack_from("<H", d, 0)[0], d, 2)
+    modelos, _ = nsbmd.narc_leer(open(os.path.join(base, "4", "0"), "rb").read())
+    ruta = os.path.join(base, "7", "0")
+    paquetes, fnt = nsbmd.narc_leer(open(ruta, "rb").read())
+    tex, plt = nsbmd.texturas(paquetes[juego], nsbmd.u32(paquetes[juego], 16))
+    for m in ids:
+        x = modelos[m]
+        if nsbmd.u16(x, 14) < 2:
+            continue
+        t, p = nsbmd.texturas(x, nsbmd.u32(x, 20))
+        for n, v in t.items():
+            tex.setdefault(n, v)
+        for n, v in p.items():
+            plt.setdefault(n, v)
+    paquetes[juego] = nsbmd.btx_escribir(tex, plt)
+    with open(ruta, "wb") as f:
+        f.write(nsbmd.narc_escribir(paquetes, fnt))
+    print("texturas de edificios: %d (%d bytes)" % (len(tex), len(paquetes[juego])))
+
+
+def usar_matriz(destino, mapa, matriz):
+    """Apunta la cabecera del mapa a nuestra matriz (src/data/map_headers.h)."""
+    ruta = os.path.join(destino, "src", "data", "map_headers.h")
+    s = open(ruta).read()
+    i = s.index("[%s] = {" % mapa)
+    j = s.index("}", i)
+    bloque = re.sub(r"(\.matrixId = )NARC_map_matrix_\w+_bin", r"\1NARC_map_matrix_%s_bin" % matriz, s[i:j])
+    open(ruta, "w").write(s[:i] + bloque + s[j:])
+
+
+def construir(destino):
+    ruta = os.path.join(destino, "files", "a", "0", "6", "5")
+    lands, fnt = nsbmd.narc_leer(open(ruta, "rb").read())
+    lands = lands[:LAND_ORIGINALES]
+    usadas = {"grass01gs", "grass02", "road01", "roadkk_01", "beach01", "bridge_c", "sea_un", "flower01",
+              "flower02", "tree01gs", "fence_b", "sea_rock", "swave_p", "rock01", "cliffkn", "wall01_g", "egrass", "egrass_u"}
+    mats, (info, nodos) = materiales(lands, usadas)
+
+    anadir_edificios(destino, 0, sorted({e[0] for isla in ISLAS for e in isla["edificios"]}))
+
+    texturas_de_edificios(destino, 0)
+    for isla in ISLAS:
+        usar_matriz(destino, isla["mapa_nombre"], isla["matriz"])
+
+    for isla in ISLAS:
+        ancho, alto = isla["ancho"], isla["alto"]          # en trozos de 32x32
+        rejilla = isla["rejilla"]
+        assert len(rejilla) == 32 * alto and all(len(f) == 32 * ancho for f in rejilla), isla["nombre"]
+        indices = []
+        for cy in range(alto):
+            for cx in range(ancho):
+                trozo = [f[32 * cx:32 * cx + 32] for f in rejilla[32 * cy:32 * cy + 32]]
+                lz, permisos = geometria(trozo)
+                for bx, bz in isla.get("bloqueos", ()):
+                    if 32 * cx <= bx < 32 * cx + 32 and 32 * cy <= bz < 32 * cy + 32:
+                        permisos[32 * (bz - 32 * cy) + bx - 32 * cx] = 0x8000
+                for px, pz in isla["puertas"].values():        # casillas que disparan la entrada
+                    if 32 * cx <= px < 32 * cx + 32 and 32 * cy <= pz < 32 * cy + 32:
+                        permisos[32 * (pz - 32 * cy) + px - 32 * cx] = 0x8069
+                grupos = [dict(mats[t], caras=c) for t, c in lz.caras.items()]
+                # edificios de este trozo: (modelo, casilla x, casilla y) en coordenadas del mapa
+                edif = [(mid, -256 + 16 * (bx - 32 * cx), SUELO, -256 + 16 * (by - 32 * cy))
+                        for mid, bx, by in isla["edificios"]
+                        if 32 * cx <= bx < 32 * cx + 32 and 32 * cy <= by < 32 * cy + 32]
+                mdl = nsbmd.modelo("op_%s%d" % (isla["clave"], len(indices)), grupos, info, nodos)
+                assert len(mdl) <= 60000, "trozo demasiado grande: %d bytes en %s" % (len(mdl), isla["nombre"])
+                indices.append(len(lands))
+                lands.append(nsbmd.land_data(permisos, edif, mdl, nsbmd.bdhc_plano(SUELO)))
+
+        nombre = b"op_" + isla["clave"].encode()
+        matriz = struct.pack("<5B", ancho, alto, 1, 0, len(nombre)) + nombre
+        matriz += struct.pack("<%dH" % (ancho * alto), *[isla["mapa"]] * (ancho * alto))
+        matriz += struct.pack("<%dH" % (ancho * alto), *indices)
+        with open(os.path.join(destino, "files", "fielddata", "mapmatrix", "map_matrix",
+                               isla["matriz"] + ".bin"), "wb") as f:
+            f.write(matriz)
+        print("isla %-10s %d trozos" % (isla["nombre"], len(indices)))
+
+    with open(ruta, "wb") as f:
+        f.write(nsbmd.narc_escribir(lands, fnt))
+
+
+if __name__ == "__main__":
+    construir(sys.argv[1])

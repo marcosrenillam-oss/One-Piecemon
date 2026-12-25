@@ -73,10 +73,64 @@ NPC = {
                {"abajo": (226, 538), "arriba": (553, 875), "derecha": (890, 1196), "izquierda": (1206, 1520)},
                3, (0, 1, 2)),
 }
+# Láminas DS (tres columnas paso/reposo/paso; filas espalda, izquierda, derecha, frente).
+# Coordenadas medidas sobre la lámina reducida a 1400 de ancho.
+LAMINAS = os.path.join(RAIZ, "heartgold", "laminas")
+FILAS_DS = ("arriba", "izquierda", "derecha", "abajo")
+ARRIBA_V, ABAJO_V = (379, 432, 484, 536), (58, 52)
+DS = {
+    # nombre: (lámina, x de las 3 columnas, y de las 4 filas, (ancho, alto) de casilla)
+    "makino": ("foosha_vecinos", (107, 175, 240), ARRIBA_V, ABAJO_V),
+    "alcalde": ("foosha_vecinos", (387, 450, 516), ARRIBA_V, ABAJO_V),
+    "gyoru": ("foosha_vecinos", (664, 732, 800), ARRIBA_V, ABAJO_V),
+    "chicken": ("foosha_vecinos", (946, 1012, 1082), ARRIBA_V, ABAJO_V),
+    "minatomo": ("foosha_vecinos", (1223, 1289, 1356), ARRIBA_V, ABAJO_V),
+    "pescador": ("foosha_aldeanos", (287, 350, 417), (195, 249, 313, 374), (50, 52)),
+    "agricultor": ("foosha_aldeanos", (753, 818, 883), (195, 249, 313, 374), (50, 52)),
+    "comerciante": ("foosha_aldeanos", (1218, 1283, 1348), (195, 249, 313, 374), (50, 52)),
+    "vecina": ("foosha_aldeanos", (287, 350, 417), (546, 604, 662, 721), (50, 52)),
+    "nino": ("foosha_aldeanos", (753, 818, 883), (546, 604, 662, 721), (50, 52)),
+    "nina": ("foosha_aldeanos", (1218, 1283, 1348), (546, 604, 662, 721), (50, 52)),
+}
+
 # a qué muñeco de HGSS sustituye cada uno (de momento, sobre gráficos que no usamos)
 SUSTITUYE = {"shanks": "npc/kurt.png", "makino": "npc/twin.png",
-             "lucky": "npc/collector.png", "benn": "npc/pokefan_m.png"}
-ALTO = {"luffy": 28, "shanks": 30, "benn": 30, "lucky": 28, "makino": 27}
+             "lucky": "npc/collector.png", "benn": "npc/pokefan_m.png",
+             "alcalde": "npc/expert_m.png", "gyoru": "npc/pokemon_breeder_m.png",
+             "chicken": "npc/pokemon_breeder_f.png", "minatomo": "npc/black_belt.png",
+             "pescador": "npc/ace_trainer_m.png", "agricultor": "npc/guitarist.png",
+             "comerciante": "npc/beauty.png", "vecina": "npc/expert_f.png",
+             "nino": "npc/school_kid.png", "nina": "npc/lass.png"}
+ALTO = {"luffy": 28, "shanks": 30, "benn": 30, "lucky": 28, "makino": 27, "alcalde": 26, "gyoru": 29,
+        "chicken": 28, "minatomo": 29, "pescador": 28, "agricultor": 28, "comerciante": 27, "vecina": 27,
+        "nino": 24, "nina": 24}
+
+
+def limpiar(img):
+    """Se queda con el dibujo principal (quita restos de rayas de la cuadrícula)."""
+    a = np.array(img)
+    m = a[..., 3] > 0
+    etiq, _ = L._componentes(L._dilatar(m, 1))
+    n = int(etiq.max())
+    if n > 1:
+        mayor = max(range(1, n + 1), key=lambda i: int((m & (etiq == i)).sum()))
+        a[etiq != mayor, 3] = 0
+    img = Image.fromarray(a)
+    return img.crop(img.getbbox())
+
+
+def npc_ds(nombre):
+    lam_n, cols, filas, (w, h) = DS[nombre]
+    lam = Image.open(os.path.join(LAMINAS, lam_n + ".webp")).convert("RGB")
+    k = lam.width / 1400
+    out = {}
+    for d, y in zip(FILAS_DS, filas):
+        f = []
+        for x in cols:
+            caja = (round((x - w / 2) * k), round((y - h / 2) * k), round((x + w / 2) * k), round((y + h / 2) * k))
+            f.append(limpiar(L.recortar(lam, caja, None, tolerancia=30, desde_borde=True, huecos=False)))
+        out[d] = [f[1], f[0], f[2]]          # quieto, paso, paso
+    return out
 
 
 def npc(nombre):
@@ -99,7 +153,8 @@ def main(destino):
     base = os.path.join(destino, "files", "fielddata", "field_sprites")
     for nombre, archivo in SUSTITUYE.items():
         os.makedirs(os.path.dirname(os.path.join(base, archivo)), exist_ok=True)
-        idx, pal = hoja_hgss(npc(nombre), ALTO[nombre], correr=False)
+        figuras = npc_ds(nombre) if nombre in DS else npc(nombre)
+        idx, pal = hoja_hgss(figuras, ALTO[nombre], correr=False)
         guardar16(idx, pal, os.path.join(base, archivo))
         print(archivo, "(%s)" % nombre)
 
