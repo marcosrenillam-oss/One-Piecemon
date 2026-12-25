@@ -19,6 +19,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.normpath(os.path.join(AQUI, "..", ".."))
 sys.path.insert(0, os.path.join(RAIZ, "op_tools", "sprites"))
 import desde_lamina as L
+import muneco_hgss
 import luffy_mapa_usuario as LM
 
 REF = os.path.join(RAIZ, "op_tools", "sprites", "referencias")
@@ -537,18 +538,22 @@ def main(destino):
     carpeta = os.path.join(destino, "files", "fielddata", "field_sprites", "player")
     os.makedirs(carpeta, exist_ok=True)
     for forma, archivo in FORMAS_MAPA.items():
-        idx, pal = hoja_luffy(forma, ALTO["luffy"])
+        idx, pal = muneco_hgss.montar_luffy(destino, forma)
         guardar16(idx, pal, os.path.join(carpeta, archivo))
         print("%s (Luffy %s)" % (archivo, forma))
     # al guardar la partida sale un muñeco aparte: que sea Luffy también
-    idx, pal = hoja_luffy("base", ALTO["luffy"])
+    idx, pal = muneco_hgss.montar_luffy(destino, "base")
     guardar16(idx[4 * 32:6 * 32], pal, os.path.join(carpeta, "player_m_save.png"))
     muneco_segun_la_forma(destino)
     base = os.path.join(destino, "files", "fielddata", "field_sprites")
     for nombre, archivo in SUSTITUYE.items():
         os.makedirs(os.path.dirname(os.path.join(base, archivo)), exist_ok=True)
-        figuras = npc_ds(nombre) if nombre in DS else npc(nombre)
-        idx, pal = hoja_nativa(figuras, ALTO[nombre])
+        hecho = muneco_hgss.montar(destino, nombre)
+        if hecho:
+            idx, pal = hecho
+        else:                                   # los animales: como estaban, desde su lámina
+            figuras = npc_ds(nombre) if nombre in DS else npc(nombre)
+            idx, pal = hoja_nativa(figuras, ALTO[nombre])
         guardar16(idx, pal, os.path.join(base, archivo))
         print(archivo, "(%s)" % nombre)
 
