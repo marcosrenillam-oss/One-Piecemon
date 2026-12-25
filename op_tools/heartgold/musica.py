@@ -387,6 +387,17 @@ class Sdat:
         assert o, (clase, i)
         return self.info + o
 
+    def nombre(self, clase, i):
+        """El nombre simbólico de un registro (bloque SYMB)."""
+        u32 = lambda o: struct.unpack_from("<I", self.d, o)[0]
+        symb = u32(0x10)
+        o = u32(symb + u32(symb + 8 + 4 * clase) + 4 + 4 * i)
+        return bytes(self.d[symb + o:self.d.index(0, symb + o)]).decode() if o else ""
+
+    def cuantos(self, clase):
+        u32 = lambda o: struct.unpack_from("<I", self.d, o)[0]
+        return u32(self.info + u32(self.info + 8 + 4 * clase))
+
     def guardar(self, ruta):
         n = len(self.ficheros)
         fat = bytearray(struct.pack("<4sII", b"FAT ", 12 + 16 * n, n)) + bytes(16 * n)
@@ -419,8 +430,30 @@ INTERIORES = {"AZALEA_KURT_HOUSE": "SEQ_GS_C_TAMAMUSHI", "OLIVINE_CAFE": "SEQ_GS
               "VIOLET_POKEMON_SCHOOL": "SEQ_GS_C_TAMAMUSHI", "CELADON_RESTAURANT": "SEQ_GS_T_CHOUJI"}
 
 
+def _muda():
+    """Un archivo de ondas (SWAR) con una sola muestra en silencio."""
+    onda = struct.pack("<BBHHHI", 0, 0, 10512, 1594, 0, 4) + bytes(16)        # PCM de 8 bits, todo ceros
+    cuerpo = bytes(32) + struct.pack("<II", 1, 0x40) + onda
+    bloque = b"DATA" + struct.pack("<I", 8 + len(cuerpo)) + cuerpo
+    return b"SWAR" + struct.pack("<HHIHH", 0xFEFF, 0x0100, 0x10 + len(bloque), 0x10, 1) + bloque
+
+
+def silenciar_gritos(s):
+    """Aquí pelean personas: los gritos de los Pokémon (WAVE_ARC_PV...) quedan mudos."""
+    nuevo, mudos = len(s.ficheros), 0
+    for i in range(s.cuantos(3)):
+        if s.nombre(3, i).startswith("WAVE_ARC_PV"):
+            r = s.registro(3, i)
+            viejo = struct.unpack_from("<I", s.d, r)[0]
+            struct.pack_into("<I", s.d, r, (viejo & 0xFF000000) | nuevo)
+            mudos += 1
+    assert mudos >= 493, mudos
+    s.ficheros.append(_muda())
+
+
 def instalar(phg):
     s = Sdat(_ruta_sdat(phg))
+    silenciar_gritos(s)
     num = numeros(phg)
     ocupadas = set()
     for nombre, c in CANCIONES.items():

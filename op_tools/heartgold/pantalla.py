@@ -7,6 +7,7 @@ cubierta de tablas. Se ejecuta sobre la carpeta de pokeheartgold:
 import json
 import math
 import os
+import re
 import struct
 import sys
 
@@ -567,6 +568,25 @@ def tipos(phg):
         f.write(nsbmd.narc_escribir(miembros, fnt))
 
 
+# opciones del menú de partida que piden aparatos o servicios de Pokémon: aquí no hacen nada
+SOBRAN = ["MigrateFromAgb", "MysteryGift", "ConnectToRanger", "ConnectToWii", "NintendoWFCSetup",
+          "ConnectToPokewalker", "WiiMessageSettings"]
+
+
+def menu_de_partida(phg):
+    """Deja solo CONTINUAR y PARTIDA NUEVA."""
+    ruta = os.path.join(phg, "src", "application", "main_menu", "main_menu.c")
+    with open(ruta) as f:
+        s = f.read()
+    for nombre in SOBRAN:
+        cabeza = re.search(r"static BOOL MainMenu_Print%sButton\(MainMenuAppData \*data, u32 a1, "
+                           r"UnkStruct_ov74_02235414 \*a2, u32 \w+\) \{\n" % nombre, s)
+        assert cabeza, nombre
+        s = s[:cabeza.end()] + "    return FALSE; // One-Piecemon\n" + s[cabeza.end():]
+    with open(ruta, "w") as f:
+        f.write(s)
+
+
 def construir(phg):
     n = poner(phg, "files/a/0/1/4", 7, 8, 9, campo())
     timon_de_combate(phg)
@@ -577,6 +597,7 @@ def construir(phg):
     ficha.construir(phg)
     tipos(phg)
     resumen.construir(phg)
+    menu_de_partida(phg)
     print("pantalla de abajo: timón en el mapa (%d casillas) y en el combate" % n)
 
 
