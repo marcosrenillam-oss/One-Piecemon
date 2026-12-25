@@ -26,14 +26,19 @@ xdelta3 -d -s HeartGold.nds one-piecemon-eastblue.xdelta one-piecemon.nds
 - Empieza una **partida nueva**. Las partidas guardadas de versiones anteriores no sirven.
 - Se ha probado en el emulador DeSmuME. En melonDS y en 3DS (por ejemplo, con TWiLight
   Menu++) no está probado.
-- Se viaja con la balsa amarrada en cada puerto.
+- Se navega como en Pokémon: en el muelle, mirando al agua, pulsa A sobre tu balsa y
+  responde SÍ. El barco lo mueves tú con la cruceta (mientras navegas solo se ve el barco) y
+  desembarcas avanzando contra un muelle.
+- Tras ganar la bandera de Villa Syrup, tu barco pasa a ser el Going Merry.
+- Para salir del East Blue, navega hacia el norte hasta el Monte Remolino y déjate llevar por
+  la corriente: llegas al Cabo del Farero.
 - A los jefes se les desafía hablando con ellos.
 
 ## Jefes, banderas y niveles
 
 Cada jefe entrega una **bandera pirata**, que hace de medalla: sin ella la balsa no zarpa
 hacia la isla siguiente. Las banderas se ven en la ficha del capitán. La banda no puede
-pasar del nivel máximo de la isla (lo avisan el cartel del puerto y la llegada en balsa):
+pasar del nivel máximo de la isla (lo avisan el cartel del puerto y la llegada por mar):
 
 | Isla | Jefe (y su nivel) | Nivel máximo | Al ganar su bandera |
 |---|---|---|---|
