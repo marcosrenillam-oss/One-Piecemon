@@ -20,6 +20,7 @@ QUIETO, MIRA = 0, 2
 # nombre -> muñeco del juego que ocupa (ver munecos.SUSTITUYE)
 # los vecinos sin nombre usan personajes originales de HeartGold; el resto, tus láminas
 MUNECO = {
+    "higuma": "SPRITE_MOUNT_2",
     "shanks": "SPRITE_GANTETSU", "makino": "SPRITE_GSBABYGIRL1", "lucky": "SPRITE_GSBIGMAN",
     "benn": "SPRITE_GSMIDDLEMAN1", "alcalde": "SPRITE_GSOLDMAN1", "gyoru": "SPRITE_GSMAN1",
     "chicken": "SPRITE_GSWOMAN1", "minatomo": "SPRITE_GSFIGHTER", "pescador": "SPRITE_FISHING",
@@ -85,7 +86,13 @@ MAPAS = {
             ("vecina", 36, 6, ABAJO, MIRA, ["Si vas al bosque del norte,", "no te salgas del camino."]),
             ("nino", 17, 18, DERECHA, MIRA, ["¿Jugamos a piratas?", "¡Yo me pido ser el vigía!"]),
             ("nina", 49, 14, DERECHA, MIRA, ["Las flores de este jardín", "huelen a miel."]),
+            ("higuma", 33, 5, ABAJO, QUIETO, ["Higuma: ¿Paseas por mi monte, crío?", "Aquí se paga peaje. ¡Ven!"]),
         ],
+        combates={"higuma": ("SQUIRTLE", 6, "FLAG_UNK_22E",
+                             ["Higuma: ¿Paseas por mi monte, crío?", "Aquí se paga peaje. ¡Ven!"],
+                             ["Higuma: Vaya golpes das...", "Quédate con el camino, me largo."],
+                             ["Higuma: ¿Eso era todo?", "Vuelve cuando crezcas."],
+                             ["Higuma: Ya pagué por hoy.", "No me mires así."])},
         carteles=[
             (29, 8, ["VILLA FOOSHA", "Pueblo marinero del East Blue."]),
             (24, 15, ["PARTYS BAR", "Comida, bebida y buena compañía."]),
@@ -109,6 +116,11 @@ MAPAS = {
         ],
         carteles=[],
         puertas=[],
+        combates={"alvida": ("WARTORTLE", 10, "FLAG_UNK_230",
+                             ["Alvida: ¡Este barco es mío!", "¡Fuera de aquí a mazazos!"],
+                             ["Alvida: ¡Imposible...!", "Coge tu balsa y desaparece."],
+                             ["Alvida: Y ahora, a fregar."],
+                             ["Alvida: No quiero verte la cara."])},
         viajes=[((3, 15), ["Tu balsa está amarrada abajo.", "¿Volver a Villa Foosha?"], "MAP_NEW_BARK", 32, 30, DIR_NORTE),
                 ((29, 17), ["Se ve un puerto hacia el este.", "¿Poner rumbo a Shells Town?"], "MAP_VIOLET", 32, 57,
                  DIR_NORTE)],
@@ -134,6 +146,11 @@ MAPAS = {
             ("vendedora", 9, 49, ABAJO, QUIETO, ["¡Naranjas, sal y cuerdas!", "¡Todo para zarpar!"]),
             ("costurera", 45, 34, IZQUIERDA, MIRA, ["Coso velas para medio puerto.", "Los uniformes, ni tocarlos."]),
         ],
+        combates={"morgan": ("BLASTOISE", 14, "FLAG_UNK_231",
+                             ["Morgan: ¡De rodillas!", "Mi hacha no perdona insolentes."],
+                             ["Morgan: ¿Yo... en el suelo?", "Esta base... ya no me obedece."],
+                             ["Morgan: Así acaban los rebeldes."],
+                             ["Morgan: Déjame en paz."])},
         carteles=[
             (28, 23, ["SHELLS TOWN", "Puerto con base de la Marina."]),
             (36, 20, ["BASE DE LA MARINA", "Solo personal autorizado."]),
@@ -472,18 +489,43 @@ def escribir(destino, clave, m):
     base = os.path.join(destino, "files", "fielddata")
     g, c, t = m["guion"], m["constantes"], m["textos"]
     ident = g.split("_", 3)[-1]
-    mensajes, fuente, objetos, fondos, defs = [], [], [], [], []
+    mensajes, fuente, objetos, fondos, defs, nombres = [], [], [], [], [], []
+
+    def mensaje(lineas):
+        mensajes.append({"id": "%s_%05d" % (t, len(mensajes)), "en_US": paginas(lineas)})
+        return "%s_%05d" % (t, len(mensajes) - 1)
+
+    def nuevo():
+        nombres.append("scr_seq_%s_%03d" % (ident, len(nombres)))
+        return nombres[-1]
 
     def guion(lineas, persona):
-        n = len(mensajes)
-        mensajes.append({"id": "%s_%05d" % (t, n), "en_US": paginas(lineas)})
-        nombre = "scr_seq_%s_%03d" % (ident, n)
-        fuente.append("%s:\n\tPlaySE SEQ_SE_DP_SELECT\n\tLockAll\n%s\tNPCMsg %s_%05d\n\tWaitButton\n\tCloseMsg\n"
-                      "\tReleaseAll\n\tEnd\n" % (nombre, "\tFacePlayer\n" if persona else "", t, n))
-        return n
+        nombre = nuevo()
+        fuente.append("%s:\n\tPlaySE SEQ_SE_DP_SELECT\n\tLockAll\n%s\tNPCMsg %s\n\tWaitButton\n\tCloseMsg\n"
+                      "\tReleaseAll\n\tEnd\n" % (nombre, "\tFacePlayer\n" if persona else "", mensaje(lineas)))
+        return len(nombres) - 1
+
+    def combate(especie, nivel, bandera, antes, gana, pierde, vencido=None):
+        """Hablar con un jefe abre el combate; al vencerlo ya solo tiene una frase."""
+        nombre = nuevo()
+        di = "\tNPCMsg %s\n\tWaitButton\n\tCloseMsg\n"
+        fin = "\tReleaseAll\n\tEnd\n"
+        fuente.append(
+            "%s:\n\tPlaySE SEQ_SE_DP_SELECT\n\tLockAll\n\tFacePlayer\n\tGoToIfSet %s, %s_vencido\n" % (nombre, bandera, nombre)
+            + di % mensaje(antes)
+            + "\tSetFlag FLAG_ENGAGING_STATIC_POKEMON\n\tWildBattle SPECIES_%s, %d, 0\n"
+              "\tClearFlag FLAG_ENGAGING_STATIC_POKEMON\n" % (especie, nivel)
+            + "\tCheckBattleWon VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, 0\n\tGoToIfEq %s_pierde\n" % nombre
+            + "\tGetStaticEncounterOutcome VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, 5\n\tGoToIfEq %s_fin\n" % nombre
+            + "\tSetFlag %s\n" % bandera + di % mensaje(gana)
+            + "%s_fin:\n" % nombre + fin
+            + "\n%s_pierde:\n\tHealParty\n" % nombre + di % mensaje(pierde) + fin
+            + "\n%s_vencido:\n" % nombre + di % mensaje(vencido or gana) + fin)
+        return len(nombres) - 1
 
     for k, (quien, x, z, mira, mov, lineas) in enumerate(m["gente"]):
-        n = guion(lineas, True)
+        duelo = m.get("combates", {}).get(quien)
+        n = combate(*duelo) if duelo else guion(lineas, True)
         objetos.append({"id": "obj_%s_%s" % (ident, quien), "spriteId": MUNECO[quien], "movement": mov, "type": 0,
                         "eventFlag": "FLAG_NOTHING", "scriptId": "_EV_scr_seq_%s_%03d + 1" % (ident, n),
                         "facingDirection": mira, "param0": 0, "param1": 0, "param2": 0,
@@ -494,18 +536,16 @@ def escribir(destino, clave, m):
         fondos.append({"scriptId": "_EV_scr_seq_%s_%03d + 1" % (ident, n), "type": 0, "x": x, "z": z, "y": 0, "dir": 4})
 
     for (x, z), pregunta, mapa, dx, dz, mira in m.get("viajes", ()):
-        n = len(mensajes)
-        mensajes.append({"id": "%s_%05d" % (t, n), "en_US": paginas(pregunta)})
-        nombre = "scr_seq_%s_%03d" % (ident, n)
-        fuente.append("%s:\n\tPlaySE SEQ_SE_DP_SELECT\n\tLockAll\n\tNPCMsg %s_%05d\n\tYesNo VAR_SPECIAL_RESULT\n"
+        n = len(nombres)
+        nombre = nuevo()
+        fuente.append("%s:\n\tPlaySE SEQ_SE_DP_SELECT\n\tLockAll\n\tNPCMsg %s\n\tYesNo VAR_SPECIAL_RESULT\n"
                       "\tCompare VAR_SPECIAL_RESULT, 1\n\tGoToIfEq %s_no\n\tCloseMsg\n"
                       "\tFadeScreen 6, 1, 0, RGB_BLACK\n\tWaitFade\n\tWarp %s, 0, %d, %d, %s\n"
                       "\tFadeScreen 6, 1, 1, RGB_BLACK\n\tWaitFade\n\tReleaseAll\n\tEnd\n\n"
-                      "%s_no:\n\tCloseMsg\n\tReleaseAll\n\tEnd\n" % (nombre, t, n, nombre, mapa, dx, dz, mira, nombre))
+                      "%s_no:\n\tCloseMsg\n\tReleaseAll\n\tEnd\n" % (nombre, mensaje(pregunta), nombre, mapa, dx, dz, mira, nombre))
         fondos.append({"scriptId": "_EV_scr_seq_%s_%03d + 1" % (ident, n), "type": 0, "x": x, "z": z, "y": 0, "dir": 4})
 
-    total = len(mensajes)
-    nombres = ["scr_seq_%s_%03d" % (ident, n) for n in range(total)]
+    total = len(nombres)
     with open(os.path.join(base, "script", "scr_seq", g + ".s"), "w") as f:
         f.write('#include "constants/scrcmd.h"\n#include "fielddata/script/scr_seq/%s.h"\n'
                 '#include "msgdata/msg/%s.h"\n#include "macros/script.inc"\n\n' % (c, t))

@@ -3,7 +3,9 @@
 #include "global.h"
 
 #include "constants/easy_chat.h"
+#include "constants/items.h"
 #include "constants/mail.h"
+#include "constants/maps.h"
 #include "constants/species.h"
 
 #include "msgdata/msg.naix"
@@ -29,6 +31,7 @@
 #include "pokemon.h"
 #include "pokewalker.h"
 #include "safari_zone.h"
+#include "script_pokemon_util.h"
 #include "sav_system_info.h"
 #include "sys_flags.h"
 #include "sys_vars.h"
@@ -141,6 +144,8 @@ BOOL ov36_App_InitGameState_AfterOakSpeech_AppExec(OverlayManager *man, int *sta
     struct UnkStruct_02111868_sub *unk_work = OverlayManager_GetArgs(man);
     SaveData *saveData = unk_work->saveData;
     InitGameStateAfterOakSpeech_Internal(HEAPID_OV36, saveData, TRUE);
+    // One-Piecemon: se empieza con Luffy en la tripulación (hueco de especie 1)
+    GiveMon(HEAPID_OV36, saveData, SPECIES_BULBASAUR, 8, 0, 0, ITEM_NONE, MAP_NEW_BARK, 24);
     sub_0201838C(Save_PlayerData_GetIGTAddr(saveData));
 
     return TRUE;

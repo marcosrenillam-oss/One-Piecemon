@@ -207,6 +207,7 @@ DS = {
     "alvida": ("alvida_capitana", (222, 368, 510), (516, 662, 810, 368), (130, 136)),
     "koby": ("alvida_koby", (825, 1049, 1279), (271, 368, 471, 175), (108, 92)),
 }
+DS["higuma"] = ("foosha_higuma", (438, 815, 1193), (439, 811, 626, 260), (170, 170))
 # la tripulación de la lámina de Alvida: tres columnas por persona
 for _n, _x, _w in (("heppoko", (237, 286, 335), 46), ("peppoko", (397, 445, 493), 46), ("poppoko", (563, 618, 674), 54),
                    ("pirata_a", (737, 785, 833), 46), ("pirata_b", (912, 962, 1012), 48),
@@ -319,7 +320,7 @@ for _n, _x, _y in (("ipponmatsu", (172, 235, 296), (450, 313, 402, 264)), ("ippo
 
 # a qué muñeco de HGSS sustituye cada uno (de momento, sobre gráficos que no usamos).
 # Los vecinos sin nombre no sustituyen a nadie: son personajes originales del juego (ver gente.MUNECO)
-SUSTITUYE = {"shanks": "npc/kurt.png", "makino": "npc/twin.png",
+SUSTITUYE = {"higuma": "npc/hiker.png", "shanks": "npc/kurt.png", "makino": "npc/twin.png",
              "lucky": "npc/collector.png", "benn": "npc/pokefan_m.png",
              "alcalde": "npc/expert_m.png", "gyoru": "npc/pokemon_breeder_m.png",
              "chicken": "npc/pokemon_breeder_f.png", "minatomo": "npc/black_belt.png",
@@ -366,7 +367,7 @@ SUSTITUYE = {"shanks": "npc/kurt.png", "makino": "npc/twin.png",
              "ipponmatsu": "npc/dp_cashier_m.png", "ipponume": "npc/cashier_f.png", "sapi": "npc/dp_scientist_m.png",
              "hangar": "npc/dp_scientist_f.png", "raoul": "npc/dp_bug_catcher.png", "yu": "npc/dp_lass.png",
              "packi": "npc/dp_school_kid_m.png", "koze": "npc/dp_ninja_boy.png"}
-ALTO = {"luffy": 28, "shanks": 30, "benn": 30, "lucky": 28, "makino": 27, "alcalde": 26, "gyoru": 29,
+ALTO = {"higuma": 31, "luffy": 28, "shanks": 30, "benn": 30, "lucky": 28, "makino": 27, "alcalde": 26, "gyoru": 29,
         "chicken": 28, "minatomo": 29, "pescador": 28, "agricultor": 28, "comerciante": 27, "vecina": 27,
         "nino": 24, "nina": 24, "alvida": 30, "koby": 26, "heppoko": 28, "peppoko": 29, "poppoko": 29,
         "pirata_a": 28, "pirata_b": 30, "pirata_c": 28, "pirata_d": 28,
