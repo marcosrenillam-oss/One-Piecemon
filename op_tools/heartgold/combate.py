@@ -7,11 +7,13 @@ iconos y altura en pantalla. Se ejecuta sobre la carpeta de pokeheartgold:
 
 Los datos salen de las láminas del usuario (tabla de técnicas de Luffy) y de lo ya definido
 para Esmeralda."""
+import glob
 import json
 import os
 import re
 import struct
 import sys
+import textwrap
 
 import numpy as np
 from PIL import Image
@@ -20,9 +22,14 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 import nsbmd
 import combate_sprites as CS
+import tecnicas as T
 import textos_combate
 
-NORMAL, LUCHA, ACERO, AGUA, SINIESTRO = 0, 1, 8, 11, 17      # TYPE_*
+NOMBRES_TIPO = ["NORMAL", "FIGHTING", "FLYING", "POISON", "GROUND", "ROCK", "BUG", "GHOST", "STEEL", "MYSTERY",
+                "FIRE", "WATER", "GRASS", "ELECTRIC", "PSYCHIC", "ICE", "DRAGON", "DARK"]
+TIPO = dict(normal=0, lucha=1, cielo=2, veneno=3, tierra=4, acero=8, fuego=10, mar=11, planta=12, rayo=13,
+            haki=14, hielo=15, sombra=17)
+NORMAL, LUCHA, VENENO, ACERO, AGUA, PSIQUICO, SINIESTRO = 0, 1, 3, 8, 11, 14, 17      # TYPE_*
 FISICO, ESTADO = 0, 2
 
 # técnica: clave -> (movimiento que cede el sitio, nombre, tipo, potencia, precisión, PP, extra, descripción)
@@ -49,15 +56,6 @@ TECNICAS = {
     "tornado": ("ROLLING_KICK", "Goma Tornado", LUCHA, 110, 95, 10, None, "Gira el cuerpo y\ngolpea como un\ntorbellino."),
     "sky": ("JUMP_KICK", "Goma Sky", NORMAL, 115, 95, 10, "crit", "Salta por el aire\ny ataca desde\narriba."),
     "bajrang": ("FOCUS_PUNCH", "Bajrang Gun", LUCHA, 150, 90, 5, None, "El puñetazo final,\ngigantesco y\ndevastador."),
-    # rivales
-    "tajo": ("SLASH", "Tajo", ACERO, 40, 100, 35, "crit", "Un tajo directo."),
-    "empujon": ("POUND", "Empujón", NORMAL, 35, 100, 35, None, "Aparta al rival\nde un empujón."),
-    "intimidar": ("GROWL", "Intimidar", NORMAL, 0, 100, 30, "igual", "Baja el Ataque\ndel rival."),
-    "guardia": ("HARDEN", "Guardia", NORMAL, 0, 0, 30, "igual", "Sube su Defensa."),
-    "mazazo": ("BONE_CLUB", "Mazazo", NORMAL, 45, 90, 25, None, "Golpea con la\nmaza."),
-    "barrido": ("SLAM", "Barrido", NORMAL, 55, 90, 20, None, "Barre con todas\nsus fuerzas."),
-    "hachazo": ("METAL_CLAW", "Hachazo", ACERO, 55, 95, 25, None, "Un golpe seco con\nla mano de hacha."),
-    "fuerte": ("STRENGTH", "Golpe fuerte", LUCHA, 65, 100, 15, None, "Un puñetazo con\ntodo su peso."),
 }
 EFECTO_DE = {None: "POUND", "multi": "COMET_PUNCH", "flinch": "HEADBUTT", "prio": "MACH_PUNCH", "crit": "KARATE_CHOP"}
 
@@ -77,16 +75,140 @@ ESPECIES = {
                        tipos=(LUCHA, LUCHA), aprende=LUFFY, evo=(85, "CHARMELEON"), exp=210, icono="luffy_g4"),
     "CHARMELEON": dict(nombre="LUFFY G5", sprite=("luffy", "g5"), alto=74, stats=(110, 150, 110, 130, 90, 100),
                        tipos=(LUCHA, LUCHA), aprende=LUFFY, evo=None, exp=240, icono="luffy_g5"),
-    "SQUIRTLE": dict(nombre="HIGUMA", sprite=("higuma", "base"), alto=72, stats=(55, 60, 50, 45, 30, 40),
-                     tipos=(NORMAL, ACERO), aprende=[(1, "tajo"), (1, "empujon"), (1, "intimidar"), (5, "guardia")],
-                     evo=None, exp=220, icono="higuma"),
-    "WARTORTLE": dict(nombre="ALVIDA", sprite=("alvida", "base"), alto=72, stats=(70, 65, 60, 45, 35, 45),
-                      tipos=(NORMAL, LUCHA), aprende=[(1, "mazazo"), (1, "empujon"), (1, "intimidar"), (7, "barrido")],
-                      evo=None, exp=240, icono="alvida"),
-    "BLASTOISE": dict(nombre="MORGAN", sprite=("morgan", "base"), alto=76, stats=(80, 75, 80, 40, 35, 60),
-                      tipos=(ACERO, NORMAL), aprende=[(1, "tajo"), (1, "guardia"), (1, "hachazo"), (9, "fuerte")],
-                      evo=None, exp=255, icono="morgan"),
 }
+
+
+def _jefe(nombre, clave, alto, stats, tipos, exp, icono=None):
+    """Un personaje con sus 21 técnicas, una cada 5 niveles."""
+    return dict(nombre=nombre, sprite=(clave, "base"), alto=alto, stats=stats, tipos=tipos, exp=exp, evo=None,
+                icono=icono, quien=clave)
+
+
+ESPECIES.update({
+    "SQUIRTLE": _jefe("HIGUMA", "higuma", 72, (55, 60, 50, 45, 30, 40), (NORMAL, ACERO), 220, "higuma"),
+    "WARTORTLE": _jefe("ALVIDA", "alvida", 72, (70, 65, 60, 45, 35, 45), (NORMAL, LUCHA), 240, "alvida"),
+    "BLASTOISE": _jefe("MORGAN", "morgan", 76, (80, 75, 80, 40, 35, 60), (ACERO, NORMAL), 255, "morgan"),
+    "CATERPIE": _jefe("BUGGY", "buggy", 74, (80, 70, 65, 65, 70, 60), (NORMAL, NORMAL), 255),
+    "METAPOD": _jefe("KURO", "kuro", 76, (80, 85, 55, 95, 40, 55), (SINIESTRO, SINIESTRO), 255),
+    "BUTTERFREE": _jefe("DON KRIEG", "krieg", 76, (100, 80, 100, 35, 70, 75), (ACERO, ACERO), 255),
+    "WEEDLE": _jefe("ARLONG", "arlong", 78, (105, 95, 75, 70, 75, 70), (AGUA, SINIESTRO), 255),
+    "KAKUNA": _jefe("SMOKER", "smoker", 76, (110, 80, 80, 65, 90, 75), (VENENO, VENENO), 255),
+    "BEEDRILL": _jefe("ZORO", "zoro", 68, (70, 100, 60, 80, 50, 55), (ACERO, LUCHA), 120, "zoro"),
+    "PIDGEY": _jefe("NAMI", "nami", 68, (60, 45, 50, 90, 100, 70), (NORMAL, PSIQUICO), 120, "nami"),
+    "PIDGEOTTO": _jefe("USOPP", "usopp", 70, (65, 70, 50, 75, 75, 60), (NORMAL, NORMAL), 120),
+    "PIDGEOT": _jefe("SANJI", "sanji", 60, (70, 100, 55, 95, 50, 60), (LUCHA, LUCHA), 120),
+})
+
+
+# ---------------- técnicas de todos: un hueco de movimiento libre por nombre ----------------
+# animaciones por clase de golpe (se van turnando dentro de cada personaje)
+ANIMACIONES = {
+    "corte": ["CUT", "SLASH", "NIGHT_SLASH", "X_SCISSOR", "FURY_CUTTER", "LEAF_BLADE", "PSYCHO_CUT",
+              "CROSS_POISON", "SHADOW_CLAW", "METAL_CLAW"],
+    "golpe": ["POUND", "MEGA_PUNCH", "STRENGTH", "HAMMER_ARM", "BODY_SLAM", "BRICK_BREAK", "FORCE_PALM",
+              "DOUBLE_HIT", "BONE_CLUB", "SLAM"],
+    "patada": ["DOUBLE_KICK", "MEGA_KICK", "ROLLING_KICK", "JUMP_KICK"],
+    "carrera": ["QUICK_ATTACK", "TAKE_DOWN", "DOUBLE_EDGE", "EXTREME_SPEED", "HEADBUTT"],
+    "final": ["GIGA_IMPACT", "CLOSE_COMBAT", "SUPERPOWER", "FOCUS_PUNCH"],
+}
+A_DISTANCIA = {
+    "fuego": ["EMBER", "FLAME_WHEEL", "FLAMETHROWER", "FIRE_BLAST"], "mar": ["WATER_GUN", "WATER_PULSE", "SURF"],
+    "hielo": ["ICY_WIND", "ICE_BEAM", "BLIZZARD"], "rayo": ["THUNDER_SHOCK", "THUNDERBOLT", "THUNDER", "DISCHARGE"],
+    "cielo": ["GUST", "AIR_SLASH", "TWISTER", "AEROBLAST"], "acero": ["RAZOR_WIND", "AIR_CUTTER", "AIR_SLASH"],
+    "haki": ["PSYBEAM", "AURA_SPHERE", "DARK_PULSE"], "sombra": ["SHADOW_BALL", "DARK_PULSE"],
+    "normal": ["SWIFT", "HYPER_BEAM", "EGG_BOMB"], "lucha": ["AURA_SPHERE", "FOCUS_BLAST"],
+    "tierra": ["ROCK_SLIDE", "ROCK_BLAST"],
+}
+BAJA = {("accuracy", 1): "SAND_ATTACK", ("accuracy", 2): "SMOKE_SCREEN", ("attack", 1): "GROWL",
+        ("attack", 2): "CHARM", ("speed", 1): "SCARY_FACE", ("speed", 2): "SCARY_FACE"}
+EN_CASTELLANO = {"punteria": "accuracy", "ataque": "attack", "velocidad": "speed"}
+SUBE = {"evasion": "DOUBLE_TEAM", "defensa": "HARDEN", "defensa2": "IRON_DEFENSE", "ataque": "MEDITATE",
+        "ataque2": "SWORDS_DANCE", "velocidad": "AGILITY", "especial": "NASTY_PLOT"}
+
+
+def _efecto(clase, precision, extra):
+    """Movimiento del juego cuyo efecto tiene la técnica, y la probabilidad si lleva alguna."""
+    if clase == "ESTADO":
+        if "proteger" in extra:
+            return "PROTECT", None
+        if "lluvia" in extra:
+            return "RAIN_DANCE", None
+        if "sol" in extra:
+            return "SUNNY_DAY", None
+        if "punteria" in extra:
+            return "LOCK_ON", None
+        if "sube" in extra:
+            v = extra["sube"]
+            if isinstance(v, str):
+                return SUBE[v], None
+            if "attack" in v:
+                return ("DRAGON_DANCE" if "speed" in v else "SWORDS_DANCE" if v["attack"] > 1 else "MEDITATE"), None
+            if "evasion" in v:
+                return "DOUBLE_TEAM", None
+            if "defense" in v:
+                return ("IRON_DEFENSE" if v["defense"] > 1 else "HARDEN"), None
+            if "spAtk" in v:
+                return "NASTY_PLOT", None
+            return "AGILITY", None
+        v = extra["baja"]
+        if isinstance(v, str):
+            return BAJA[(EN_CASTELLANO[v], 1)], None
+        (est, n), = v.items()
+        return BAJA[(est, n)], None
+    for clave, mov in (("prio", "QUICK_ATTACK"), ("multi", "COMET_PUNCH"), ("doble", "DOUBLE_KICK"),
+                       ("flinch", "HEADBUTT"), ("quemar", "EMBER"), ("congelar", "POWDER_SNOW"),
+                       ("paralizar", "THUNDER_SHOCK"), ("veneno", "SLUDGE"), ("precmenos", "MUD_SLAP"),
+                       ("defmenos", "CRUNCH"), ("crit", "KARATE_CHOP")):
+        if clave in extra:
+            v = extra[clave]
+            return mov, v if clave not in ("prio", "multi", "doble", "crit") else None
+    return ("SWIFT" if not precision else "POUND"), None
+
+
+def _huecos(phg, ids):
+    """Movimientos que el código del juego no nombra: se pueden rellenar con lo que se quiera."""
+    usados = set()
+    ignora = ("unk_02091880.s", "item.c", "scrcmd_move_tutor.c", "trainer_ai.c")      # solo listas
+    for patron in ("src/**/*.c", "src/**/*.h", "asm/*.s", "files/battledata/script/effect_script/*.s",
+                   "files/battledata/script/subscript/*.s"):
+        for f in glob.glob(os.path.join(phg, patron), recursive=True):
+            if os.path.basename(f) not in ignora:
+                usados |= set(re.findall(r"\bMOVE_([A-Z0-9_]+)\b", open(f, errors="ignore").read()))
+    propios = {t[0] for t in TECNICAS.values()}
+    return [n for n, i in sorted(ids.items(), key=lambda x: x[1]) if n not in usados | propios and 0 < i <= 467]
+
+
+def repartir(phg, ids):
+    """Da a cada nombre de técnica un hueco y apunta en cada especie lo que aprende. Devuelve
+    {hueco: (tipo, clase, potencia, precisión, pp, movimiento del efecto, probabilidad,
+    movimiento de la animación, nombre, descripción)}."""
+    libres = _huecos(phg, ids)
+    por_nombre = {nombre: clave for clave, (_, nombre, *_r) in TECNICAS.items()}
+    nuevas = {}
+    for esp in ESPECIES.values():
+        if "quien" not in esp:
+            continue
+        turno, aprende = {}, []
+        for nivel, nombre, tipo, clase, pot, prec, pp, extra, desc, anim in T.PERSONAJES[esp["quien"]]:
+            clave = por_nombre.get(nombre)
+            if clave is None:
+                assert libres, "no quedan huecos de movimiento"
+                hueco = libres.pop(0)
+                clave = por_nombre[nombre] = "t_" + hueco
+                efecto, prob = _efecto(clase, prec, extra)
+                if anim.isupper():
+                    look = anim
+                elif clase == "ESTADO":
+                    look = efecto
+                else:
+                    lista = (A_DISTANCIA[tipo] if anim in ("lanza", "cielo") else ANIMACIONES.get(anim, ANIMACIONES["golpe"]))
+                    look = lista[turno.get(anim, 0) % len(lista)]
+                    turno[anim] = turno.get(anim, 0) + 1
+                TECNICAS[clave] = (hueco, nombre)
+                nuevas[hueco] = (TIPO[tipo], clase, pot, prec, pp, efecto, prob, look, nombre, desc)
+            aprende.append((nivel, clave))
+        esp["aprende"] = aprende
+    return nuevas
 
 
 def _constantes(phg, fichero, prefijo):
@@ -112,7 +234,33 @@ def movimientos(phg, ids):
     ruta, tabla, fnt = _narc(phg, "files/poketool/waza/waza_tbl.narc")
     original = list(tabla)
     nombres, mayus, desc = {}, {}, {}
-    for donante, nombre, tipo, potencia, precision, pp, extra, texto in TECNICAS.values():
+    propias = [t for t in TECNICAS.values()]
+    nuevas = repartir(phg, ids)
+    ruta_a, anims, fnt_a = _narc(phg, "files/a/0/1/0")        # la animación de cada movimiento
+    looks = list(anims)
+    carpeta = os.path.join(phg, "files", "battledata", "script", "move_script")
+    guiones = {int(re.findall(r"move_script_(\d+)", f)[-1]): f for f in glob.glob(os.path.join(carpeta, "move_script_*.s"))}
+    textos = {n: open(f).read() for n, f in guiones.items()}
+    for hueco, (tipo, clase, potencia, precision, pp, efecto, prob, look, nombre, texto) in nuevas.items():
+        m, ref = ids[hueco], ids[efecto]
+        e = bytearray(original[ref])
+        ef, cat, pot, _, prec, _, pr, rango, prio = struct.unpack_from("<HBBBBBBHb", e, 0)
+        if clase == "ESTADO":
+            pot = 0
+        else:
+            cat, pot, prec = (0 if clase == "FISICO" else 1), potencia, precision
+            pr = prob if prob is not None else pr
+        struct.pack_into("<HBBBBBBHb", e, 0, ef, cat, pot, tipo, prec, pp, pr, rango, prio)
+        tabla[m] = bytes(e)
+        anims[m] = looks[ids[look]]
+        with open(guiones[m], "w") as f:
+            f.write(textos[ref])
+        nombres[m], mayus[m] = nombre, nombre.upper()
+        lineas = textwrap.wrap(texto, 19)
+        assert len(lineas) <= 5, (nombre, lineas)
+        desc[m] = [linea + "\n" for linea in lineas]
+    open(ruta_a, "wb").write(nsbmd.narc_escribir(anims, fnt_a))
+    for donante, nombre, tipo, potencia, precision, pp, extra, texto in propias:
         m = ids[donante]
         e = bytearray(original[m])
         efecto, cat, _, _, _, _, prob, rango, prio = struct.unpack_from("<HBBBBBBHb", e, 0)
@@ -132,6 +280,9 @@ def movimientos(phg, ids):
     _textos(phg, "0749", desc)
 
 
+MUJERES = ("nami", "alvida")
+
+
 def especies(phg, numeros, movs):
     base = os.path.join(phg, "files", "poketool", "personal")
     datos = json.load(open(os.path.join(base, "personal.json")))
@@ -139,12 +290,11 @@ def especies(phg, numeros, movs):
         d = datos["baseStats"][numeros[hueco]]
         assert d["species"] == hueco, (d["species"], hueco)
         d["hp"], d["atk"], d["def"], d["speed"], d["spatk"], d["spdef"] = esp["stats"]
-        tipos = {0: "TYPE_NORMAL", 1: "TYPE_FIGHTING", 8: "TYPE_STEEL"}
-        d["types"] = [tipos[t] for t in esp["tipos"]]
+        d["types"] = ["TYPE_" + NOMBRES_TIPO[t] for t in esp["tipos"]]
         assert esp["exp"] <= 255, (hueco, "la experiencia que da cabe en un byte")
         d["expYield"] = esp["exp"]
-        d["abilities"] = ["ABILITY_KEEN_EYE", "ABILITY_NONE"]
-        d["genderRatio"] = 0
+        d["abilities"] = ["ABILITY_NONE", "ABILITY_NONE"]
+        d["genderRatio"] = 1.0 if esp.get("quien") in MUJERES else 0
         d["tms"], d["hms"] = [], []
     json.dump(datos, open(os.path.join(base, "personal.json"), "w"), indent=2)
 
@@ -178,6 +328,19 @@ def _paleta_jasc(ruta):
     return [tuple(map(int, x.split())) for x in lineas[3:3 + int(lineas[2])] if x.strip()]
 
 
+def _icono_de_combate(esp):
+    """Dos fotogramas de 32x32 sacados del frente de combate: (índices, colores)."""
+    fr = CS.dibujar(esp["sprite"][0], esp["sprite"][1], esp["alto"])[0]
+    fr = fr.crop(fr.getbbox())
+    k = min(30 / fr.width, 30 / fr.height)
+    pieza = CS.L.escalar(fr, k)
+    dos = Image.new("RGBA", (32, 64), (0, 0, 0, 0))
+    for c in (0, 1):
+        dos.paste(pieza, ((32 - pieza.width) // 2, 32 * c + 31 - pieza.height - c), pieza)
+    pal = CS.L.paleta_croma([dos])
+    return CS.L.indexar(dos, pal), np.array([(0, 0, 0)] + list(pal))
+
+
 def iconos(phg, numeros):
     """Los iconos de 32x32 (dos fotogramas) ya dibujados para Esmeralda, pasados a la paleta de
     iconos que el juego le da a cada hueco."""
@@ -188,11 +351,14 @@ def iconos(phg, numeros):
     asignada = [int(x) for x in re.findall(r"^\s*(\d+),", cuerpo[:cuerpo.index("};")], re.M)]
     for hueco, esp in ESPECIES.items():
         n = numeros[hueco]
-        im = Image.open(os.path.join(AQUI, "..", "..", "graphics", "pokemon", "onepiece", esp["icono"], "icon.png"))
-        idx = np.array(im)
-        origen = np.array(im.getpalette()[:48]).reshape(16, 3)
+        if esp["icono"]:
+            im = Image.open(os.path.join(AQUI, "..", "..", "graphics", "pokemon", "onepiece", esp["icono"], "icon.png"))
+            idx = np.array(im)
+            origen = np.array(im.getpalette()[:48]).reshape(16, 3)
+        else:
+            idx, origen = _icono_de_combate(esp)
         destino = np.array(pal[16 * asignada[n]:16 * asignada[n] + 16])
-        mapa = [0] + [1 + int(((destino[1:] - origen[i]) ** 2).sum(1).argmin()) for i in range(1, 16)]
+        mapa = [0] + [1 + int(((destino[1:] - origen[i]) ** 2).sum(1).argmin()) for i in range(1, len(origen))]
         ruta = os.path.join(carpeta, "poke_icon_%08d.png" % (n + 7))
         fuera = Image.open(ruta)
         nuevo = Image.fromarray(np.array(mapa, np.uint8)[idx], "P")
@@ -248,6 +414,34 @@ def sin_acompanante(phg):
     open(ruta, "w").write(s)
 
 
+def experiencia(phg, veces=6):
+    """Casi no hay hierba donde entrenar: cada victoria da más experiencia para que la tripulación
+    llegue al nivel de cada jefe."""
+    ruta = os.path.join(phg, "src", "battle", "battle_command.c")
+    with open(ruta) as f:
+        c = f.read()
+    viejo = "totalExp = (totalExp * ctx->battleMons[ctx->battlerIdFainted].level) / 7;"
+    assert c.count(viejo) == 1
+    c = c.replace(viejo, viejo + "\n        totalExp = totalExp > 65535 / %d ? 65535 : totalExp * %d; // One-Piecemon"
+                  % (veces, veces))
+    with open(ruta, "w") as f:
+        f.write(c)
+
+
+def nombres_largos(phg):
+    """El juego solo reserva 15 letras para el nombre de una técnica; con una más, el menú de
+    combate se llena de basura."""
+    ruta = os.path.join(phg, "src", "msgdata.c")
+    with open(ruta) as f:
+        c = f.read()
+    ini = c.index("String *GetMoveName(")
+    fin = c.index("\n}", ini)
+    assert "String_New(16, heapno)" in c[ini:fin]
+    c = c[:ini] + c[ini:fin].replace("String_New(16, heapno)", "String_New(32, heapno)") + c[fin:]
+    with open(ruta, "w") as f:
+        f.write(c)
+
+
 def perder_contra_jefes(phg):
     """Perder contra un jefe vuelve al guion (curados) en vez de mandar al centro Pokémon, que
     aquí no existe."""
@@ -272,6 +466,8 @@ def construir(phg):
     sin_entrenador(phg)
     sin_acompanante(phg)
     perder_contra_jefes(phg)
+    experiencia(phg)
+    nombres_largos(phg)
     textos_combate.traducir(phg)
     print("combate: %d personajes, %d técnicas" % (len(ESPECIES), len(TECNICAS)))
 

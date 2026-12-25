@@ -17,6 +17,12 @@ from islas import ISLAS
 ARRIBA, ABAJO, IZQUIERDA, DERECHA = 0, 1, 2, 3
 QUIETO, MIRA = 0, 2
 
+# jefe vencido -> (quién se une a la banda, su especie y su nivel, nombre)
+UNE = {
+    "morgan": ("zoro", "BEEDRILL", 16, "Zoro"), "klahadore": ("usopp", "PIDGEOTTO", 24, "Usopp"),
+    "krieg": ("sanji", "PIDGEOT", 28, "Sanji"), "arlong": ("nami", "PIDGEY", 32, "Nami"),
+}
+
 # nombre -> muñeco del juego que ocupa (ver munecos.SUSTITUYE)
 # los vecinos sin nombre usan personajes originales de HeartGold; el resto, tus láminas
 MUNECO = {
@@ -116,7 +122,7 @@ MAPAS = {
         ],
         carteles=[],
         puertas=[],
-        combates={"alvida": ("WARTORTLE", 10, "FLAG_UNK_230",
+        combates={"alvida": ("WARTORTLE", 11, "FLAG_UNK_230",
                              ["Alvida: ¡Este barco es mío!", "¡Fuera de aquí a mazazos!"],
                              ["Alvida: ¡Imposible...!", "Coge tu balsa y desaparece."],
                              ["Alvida: Y ahora, a fregar."],
@@ -146,7 +152,7 @@ MAPAS = {
             ("vendedora", 9, 49, ABAJO, QUIETO, ["¡Naranjas, sal y cuerdas!", "¡Todo para zarpar!"]),
             ("costurera", 45, 34, IZQUIERDA, MIRA, ["Coso velas para medio puerto.", "Los uniformes, ni tocarlos."]),
         ],
-        combates={"morgan": ("BLASTOISE", 14, "FLAG_UNK_231",
+        combates={"morgan": ("BLASTOISE", 16, "FLAG_UNK_231",
                              ["Morgan: ¡De rodillas!", "Mi hacha no perdona insolentes."],
                              ["Morgan: ¿Yo... en el suelo?", "Esta base... ya no me obedece."],
                              ["Morgan: Así acaban los rebeldes."],
@@ -182,6 +188,11 @@ MAPAS = {
             ("vigia", 36, 22, DERECHA, MIRA, ["Con este catalejo se ve todo.", "Menos lo que tengo detrás."]),
             ("artillero", 42, 20, IZQUIERDA, QUIETO, ["El cañón está cargado.", "Mejor no estornudes."]),
         ],
+        combates={"buggy": ("CATERPIE", 20, "FLAG_UNK_30B",
+                            ["Buggy: ¿Buscas pelea en mi función?", "¡Entrada gratis, salida no!"],
+                            ["Buggy: ¡Se acabó el espectáculo...!", "Recoged la carpa, nos vamos."],
+                            ["Buggy: ¡Aplausos, por favor!"],
+                            ["Buggy: Hoy no hay función."])},
         carteles=[
             (28, 25, ["ORANGE TOWN", "Puerto mercante del East Blue."]),
         ],
@@ -216,6 +227,11 @@ MAPAS = {
             ("sham", 85, 30, IZQUIERDA, MIRA, ["Sham: Por aquí no hay nada que ver.", "Miau."]),
             ("buchi", 81, 16, ABAJO, QUIETO, ["Buchi: Estoy de guardia.", "O echando la siesta."]),
         ],
+        combates={"klahadore": ("METAPOD", 24, "FLAG_UNK_232",
+                                ["Klahadore: Esta visita no estaba", "en mi agenda. Habrá que borrarla."],
+                                ["Klahadore: Tres años de planes...", "tirados por la borda."],
+                                ["Klahadore: Todo según lo previsto."],
+                                ["Klahadore: No tengo nada que decir."])},
         carteles=[
             (35, 49, ["VILLA SYRUP", "Una aldea tranquila junto al mar."]),
             (60, 35, ["Mansión de la familia de Kaya."]),
@@ -258,6 +274,11 @@ MAPAS = {
             ("marino_e", 45, 17, IZQUIERDA, MIRA, ["Desde el palo mayor", "se ven tres islas."]),
             ("marino_f", 20, 11, ABAJO, MIRA, ["¿Has visto mi pañuelo de repuesto?"]),
         ],
+        combates={"krieg": ("BUTTERFREE", 28, "FLAG_UNK_233",
+                            ["Krieg: Este barco me conviene.", "Quítate de en medio."],
+                            ["Krieg: Mi armadura... hecha trizas.", "Levad anclas. Nos retiramos."],
+                            ["Krieg: El mar es del más fuerte."],
+                            ["Krieg: No me mires."])},
         carteles=[
             (27, 17, ["EL CUCHARÓN DORADO", "Cocina flotante. No damos fiado."]),
         ],
@@ -333,6 +354,11 @@ MAPAS = {
             ("kuroobi", 4, 13, DERECHA, MIRA, ["Kuroobi: El karate del mar", "no se aprende en un día."]),
             ("chew", 11, 13, IZQUIERDA, MIRA, ["Chew: Tengo buena puntería.", "Incluso con agua."]),
         ],
+        combates={"arlong": ("WEEDLE", 32, "FLAG_UNK_31C",
+                             ["Arlong: ¿Vienes a echarme de mi casa?", "Inténtalo, humano."],
+                             ["Arlong: Imposible... un humano...", "El canal es vuestro."],
+                             ["Arlong: Ya sabes dónde está la puerta."],
+                             ["Arlong: Lárgate."])},
         carteles=[],
         puertas=[((7, 17), "MAP_CIANWOOD", 1)],
     ),
@@ -354,6 +380,11 @@ MAPAS = {
             ("carol", 57, 50, IZQUIERDA, MIRA, ["Carol: Mi papá tiene muy buena", "puntería. ¡Y muy mal genio!"]),
             ("dragon", 10, 45, DERECHA, MIRA, ["...", "Se levanta viento."]),
         ],
+        combates={"smoker": ("KAKUNA", 35, "FLAG_UNK_31D",
+                             ["Smoker: ¿Piratas en mi puerto?", "De aquí no zarpa nadie."],
+                             ["Smoker: Tsk. Esta vez te escapas.", "La próxima no tendrás tanta suerte."],
+                             ["Smoker: Al calabozo."],
+                             ["Smoker: Lárgate antes de que cambie", "de idea."])},
         carteles=[
             (44, 49, ["LOGUETOWN", "El gran puerto del East Blue."]),
             (43, 28, ["LA CAMPANA DEL PUERTO", "Suena cuando un barco zarpa lejos."]),
@@ -505,7 +536,7 @@ def escribir(destino, clave, m):
                       "\tReleaseAll\n\tEnd\n" % (nombre, "\tFacePlayer\n" if persona else "", mensaje(lineas)))
         return len(nombres) - 1
 
-    def combate(especie, nivel, bandera, antes, gana, pierde, vencido=None):
+    def combate(especie, nivel, bandera, antes, gana, pierde, vencido=None, une=None):
         """Hablar con un jefe abre el combate; al vencerlo ya solo tiene una frase."""
         nombre = nuevo()
         di = "\tNPCMsg %s\n\tWaitButton\n\tCloseMsg\n"
@@ -518,16 +549,27 @@ def escribir(destino, clave, m):
             + "\tCheckBattleWon VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, 0\n\tGoToIfEq %s_pierde\n" % nombre
             + "\tGetStaticEncounterOutcome VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, 5\n\tGoToIfEq %s_fin\n" % nombre
             + "\tSetFlag %s\n\tHealParty\n" % bandera + di % mensaje(gana)
+            + (se_une(*une) if une else "")
             + "%s_fin:\n" % nombre + fin
             + "\n%s_pierde:\n\tHealParty\n" % nombre + di % mensaje(pierde) + fin
             + "\n%s_vencido:\n" % nombre + di % mensaje(vencido or gana) + fin)
         return len(nombres) - 1
 
+    presentes = [g[0] for g in m["gente"]]
+    se_van = {nuevo_: m_["combates"][jefe][2] for m_ in MAPAS.values() for jefe, (nuevo_, *_r) in UNE.items()
+              if jefe in m_.get("combates", {})}
+
+    def se_une(quien, especie, nivel, nombre_):
+        """El nuevo tripulante entra en el equipo y su muñeco deja el mapa."""
+        return ("\tGiveMon SPECIES_%s, %d, 0, 0, 0, VAR_SPECIAL_RESULT\n\tPlayFanfare SEQ_ME_POKEGET\n" % (especie, nivel)
+                + "\tNPCMsg %s\n\tWaitFanfare\n\tWaitButton\n\tCloseMsg\n" % mensaje(["¡%s se une a la banda!" % nombre_])
+                + ("\tHidePerson obj_%s_%s\n" % (ident, quien) if quien in presentes else ""))
+
     for k, (quien, x, z, mira, mov, lineas) in enumerate(m["gente"]):
         duelo = m.get("combates", {}).get(quien)
-        n = combate(*duelo) if duelo else guion(lineas, True)
+        n = combate(*duelo, une=UNE.get(quien)) if duelo else guion(lineas, True)
         objetos.append({"id": "obj_%s_%s" % (ident, quien), "spriteId": MUNECO[quien], "movement": mov, "type": 0,
-                        "eventFlag": "FLAG_NOTHING", "scriptId": "_EV_scr_seq_%s_%03d + 1" % (ident, n),
+                        "eventFlag": se_van.get(quien, "FLAG_NOTHING"), "scriptId": "_EV_scr_seq_%s_%03d + 1" % (ident, n),
                         "facingDirection": mira, "param0": 0, "param1": 0, "param2": 0,
                         "xRange": 0, "yRange": 0, "x": x, "z": z, "y": 0})
         defs.append("#define obj_%s_%s %d" % (ident, quien, k))

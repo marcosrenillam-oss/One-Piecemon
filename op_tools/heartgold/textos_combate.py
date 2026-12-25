@@ -22,6 +22,7 @@ COMBATE = {
     9: "¿Dejar de aprender\n{6.1}?\r",
     10: "{1.0} no ha aprendido\n{6.1}.\r",
     11: "¿Sacar a otro compañero?" + SN,
+    1215: "Relevar", 1216: "Seguir", 1217: "Sacar a otro", 1218: "Huir",
     12: "¡{1.0}\nha fallado!",
     13: "¡{1.0}\nha fallado!",
     14: "¡{1.0}\nha fallado!",
@@ -148,8 +149,18 @@ MENU = {0: "DIARIO", 1: "BANDA", 2: "MOCHILA", 4: "GUARDAR", 5: "OPCIONES", 6: "
         23: "SIGUE", 24: "ATRÁS", 25: "VALE", 26: "SALIR", 29: "SALIR", 34: "CHARLA"}
 
 
+# msg_0006: la pantalla de la banda dentro del combate
+BANDA = {6: "Elige a un compañero.", 7: "¿Con quién usarlo?", 15: "SACAR", 18: "FICHA", 19: "TÉCNICAS",
+         20: "Sin objeto", 23: "Nv.", 25: "SIG. NV", 28: "PS", 32: "ATAQUE", 34: "DEFENSA", 36: "AT. ESP.",
+         38: "DEF. ESP.", 40: "VELOCIDAD", 48: "POTENCIA", 51: "PRECISIÓN", 53: "CLASE", 54: "FÍSICO",
+         55: "ESTADO", 56: "ESPECIAL", 58: "OLVIDAR", 59: "ATRÁS",
+         76: "¡{1.0} ya está\nluchando!", 77: "¡A {1.0} no le\nquedan fuerzas!",
+         78: "¡No se puede relevar\na {1.0}!", 81: "No tendría ningún efecto."}
+
+
 def traducir(phg):
     _cambia(phg, "msg_0196", MENU)
+    _cambia(phg, "msg_0006", BANDA)
     _cambia(phg, "msg_0197", COMBATE)
     _cambia(phg, "msg_0443", NIVEL)
     # «X usa Tal»: tres mensajes por técnica (propio, salvaje y rival)

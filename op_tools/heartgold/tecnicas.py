@@ -1,0 +1,251 @@
+"""Las 21 técnicas (una cada 5 niveles) de cada personaje para HeartGold. Las de Buggy, Kuro,
+Krieg, Arlong, Smoker, Nami, Usopp y Sanji salen de las tablas de sus láminas; las de Zoro,
+Higuma, Morgan y Alvida son las ya definidas para Esmeralda.
+
+PERSONAJES[clave] = [(nivel, nombre, tipo, clase, potencia, precisión, pp, extra, descripción,
+                      animación)]
+animación: corte, golpe, patada, carrera, lanza, cielo, humo, final, yo, rival, o el nombre de
+un movimiento cuya animación se copia tal cual."""
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "combate"))
+import fase2_tecnicas as F2
+import tripulacion_tecnicas as TT
+
+NIVELES = [1] + list(range(5, 101, 5))
+F, S, E = "FISICO", "ESPECIAL", "ESTADO"
+
+# nombres largos acortados para que quepan en el botón (16 letras)
+CORTOS = dict(F2.CORTOS)
+CORTOS.update({"Enbima Yonezu Oni Giri": "Yonezu Oni Giri", "Ippyakusanjo Hiryu Jigoku": "Hiryu Jigoku"})
+
+
+def _de_esmeralda(lista, i_nombre):
+    """Las listas de Esmeralda: (nivel, [hueco,] nombre, verbo, tipo, clase, pot, prec, pp,
+    prioridad, extras, ..., descripción[, animación])."""
+    tipos = {"TYPE_NORMAL": "normal", "TYPE_FIGHTING": "lucha", "TYPE_STEEL": "acero", "TYPE_PSYCHIC": "haki",
+             "TYPE_FIRE": "fuego", "TYPE_ICE": "hielo", "TYPE_ELECTRIC": "rayo", "TYPE_FLYING": "cielo",
+             "TYPE_WATER": "mar", "TYPE_DARK": "sombra", "TYPE_GROUND": "tierra"}
+    clases = {F2.F: F, F2.ES: S, F2.E: E}
+    out = []
+    for t in lista:
+        nombre = t[i_nombre]
+        _, tipo, clase, pot, prec, pp, prio, extra = t[i_nombre + 1:i_nombre + 9]
+        extra = dict(extra)
+        if prio:
+            extra["prio"] = prio
+        if i_nombre == 1:                       # Zoro, Morgan, Alvida: descripción y animación
+            desc, anim = t[10], t[11]
+        else:                                   # Higuma: hueco, ..., símbolo y descripción
+            desc, anim = t[12], "corte" if "corte" in extra else "yo" if clase == F2.E else "golpe"
+            if clase == F2.E and "baja" in extra:
+                anim = "rival"
+        nombre = CORTOS.get(nombre, nombre)
+        out.append((t[0], nombre, tipos[tipo], clases[clase], pot, prec, pp, extra, desc.replace("\n", " "), anim))
+    return out
+
+
+def _nueva(lista):
+    assert len(lista) == 21, len(lista)
+    return [(n,) + t for n, t in zip(NIVELES, lista)]
+
+
+BUGGY = _nueva([
+    ("Cuchillada", "acero", F, 40, 100, 35, {"crit": 1}, "Un tajo con sus cuchillos.", "CUT"),
+    ("Esquiva dividida", "normal", E, 0, 0, 20, {"sube": "evasion"}, "Parte el cuerpo y esquiva.", "DOUBLE_TEAM"),
+    ("Patada", "lucha", F, 50, 100, 30, {}, "Una patada suelta.", "patada"),
+    ("Puñetazo volador", "lucha", F, 55, 100, 25, {"prio": 1}, "El puño sale volando.", "BULLET_PUNCH"),
+    ("Bara Bara Ho", "normal", S, 60, 100, 20, {}, "Dispara la mano como un cañón.", "lanza"),
+    ("Guardia", "normal", E, 0, 0, 30, {"sube": "defensa"}, "Se pone en guardia.", "yo"),
+    ("Giro cuchillas", "acero", F, 65, 100, 20, {"crit": 1}, "Cuchillos que giran.", "X_SCISSOR"),
+    ("Huida Bara Bara", "normal", E, 0, 0, 10, {"sube": "evasion"}, "Escapa hecho pedazos.", "DOUBLE_TEAM"),
+    ("Mano furtiva", "sombra", F, 70, 100, 15, {}, "Una mano por la espalda.", "PURSUIT"),
+    ("Bombardeo", "fuego", S, 75, 95, 15, {"quemar": 10}, "Lanza bombas. Puede quemar.", "EGG_BOMB"),
+    ("Bara Bara Senbei", "normal", F, 75, 100, 15, {}, "Gira plano como una galleta.", "RAPID_SPIN"),
+    ("Bara Festival", "normal", F, 25, 100, 15, {"multi": 1}, "Trozos por todas partes: de 2 a 5 golpes.", "BARRAGE"),
+    ("Cuchillas en aro", "acero", F, 85, 100, 15, {}, "Un aro de filos.", "AIR_SLASH"),
+    ("Dispersión", "normal", E, 0, 0, 10, {"sube": "evasion"}, "Se dispersa y se aparta.", "MINIMIZE"),
+    ("Reensamblaje", "normal", E, 0, 0, 10, {"sube": "defensa2"}, "Junta sus partes. Sube mucho su Defensa.", "RECOVER"),
+    ("Buggy Ball", "fuego", S, 100, 90, 10, {}, "Su bala de cañón roja.", "FIRE_BLAST"),
+    ("Corte múltiple", "acero", F, 30, 100, 10, {"multi": 1}, "Varios cortes seguidos.", "FURY_CUTTER"),
+    ("Muggy Ball", "fuego", S, 110, 90, 5, {}, "Una bala aún mayor.", "OVERHEAT"),
+    ("Torm. fragmentos", "normal", S, 115, 90, 5, {}, "Una tormenta de pedazos.", "ROCK_SLIDE"),
+    ("Bomb. circense", "fuego", S, 130, 85, 5, {}, "Bombas de circo sin parar.", "ERUPTION"),
+    ("Gran Festival", "normal", F, 150, 90, 5, {"flinch": 30}, "Su gran número final.", "final"),
+])
+KURO = _nueva([
+    ("Zarpazo", "acero", F, 40, 100, 35, {}, "Un golpe con las garras.", "SCRATCH"),
+    ("Guardia", "normal", E, 0, 0, 30, {"sube": "defensa"}, "Se pone en guardia.", "yo"),
+    ("Paso sigiloso", "sombra", E, 0, 0, 20, {"sube": "evasion"}, "Se mueve sin ruido.", "DOUBLE_TEAM"),
+    ("Corte veloz", "acero", F, 55, 100, 25, {"prio": 1}, "Ataca antes que nadie.", "SLASH"),
+    ("Doble garra", "acero", F, 30, 100, 20, {"doble": 1}, "Dos cortes seguidos.", "DOUBLE_HIT"),
+    ("Finta", "normal", E, 0, 100, 20, {"baja": "punteria"}, "Engaña al rival.", "SAND_ATTACK"),
+    ("Tajo cruzado", "acero", F, 70, 100, 20, {"crit": 1}, "Dos cortes en cruz.", "X_SCISSOR"),
+    ("Desplazamiento", "normal", E, 0, 0, 20, {"sube": "velocidad"}, "Cambia de sitio a toda prisa.", "AGILITY"),
+    ("Contraataque", "sombra", F, 75, 100, 15, {"flinch": 20}, "Responde con un corte.", "NIGHT_SLASH"),
+    ("Corte giratorio", "acero", F, 80, 100, 15, {}, "Gira con las garras.", "AIR_SLASH"),
+    ("Nuki Ashi", "sombra", E, 0, 0, 10, {"sube": "velocidad"}, "Se desliza sin ruido.", "AGILITY"),
+    ("Garra rasante", "acero", F, 85, 100, 15, {"defmenos": 30}, "Corte bajo. Puede bajar la Defensa.", "METAL_CLAW"),
+    ("Cortes en serie", "acero", F, 30, 100, 15, {"multi": 1}, "Varios cortes rápidos.", "FURY_SWIPES"),
+    ("Ataque sorpresa", "sombra", F, 90, 100, 10, {"crit": 1}, "Ataca desde el sigilo.", "SUCKER_PUNCH"),
+    ("Ráfaga de garras", "acero", F, 35, 95, 10, {"multi": 1}, "Una lluvia de filos.", "FURY_CUTTER"),
+    ("Paso silencioso", "sombra", E, 0, 0, 10, {"sube": "evasion"}, "No se le oye llegar.", "MINIMIZE"),
+    ("Cien cortes", "acero", F, 110, 95, 5, {}, "Cortes sin fin.", "CROSS_POISON"),
+    ("Sombra veloz", "sombra", E, 0, 0, 10, {"sube": "velocidad"}, "Es solo una sombra.", "DOUBLE_TEAM"),
+    ("Shakushi", "sombra", F, 100, 100, 5, {"prio": 1}, "Velocidad extrema.", "EXTREME_SPEED"),
+    ("Torm. de garras", "acero", F, 120, 90, 5, {}, "Un torbellino de filos.", "LEAF_STORM"),
+    ("Shakushi final", "sombra", F, 150, 90, 5, {"crit": 1}, "Su técnica definitiva.", "final"),
+])
+KRIEG = _nueva([
+    ("Embestida", "normal", F, 40, 100, 35, {}, "Embiste con su armadura.", "TACKLE"),
+    ("Golpe de escudo", "acero", F, 45, 100, 30, {"flinch": 20}, "Golpea con el escudo.", "SKULL_BASH"),
+    ("Guardia", "normal", E, 0, 0, 30, {"sube": "defensa"}, "Se pone en guardia.", "yo"),
+    ("Puño acorazado", "acero", F, 60, 100, 25, {}, "Un puñetazo de metal.", "METAL_CLAW"),
+    ("Carga", "normal", F, 65, 100, 20, {}, "Avanza con todo su peso.", "carrera"),
+    ("Bloqueo", "normal", E, 0, 0, 10, {"proteger": 1}, "Para el golpe.", "PROTECT"),
+    ("Contraataque", "lucha", F, 70, 100, 15, {"flinch": 20}, "Devuelve el golpe.", "REVENGE"),
+    ("Escudo circular", "acero", F, 75, 100, 15, {}, "Gira el escudo.", "MIRROR_SHOT"),
+    ("Impacto pesado", "tierra", F, 80, 100, 10, {"flinch": 20}, "Golpe desde arriba.", "ROCK_SMASH"),
+    ("Nube violeta", "veneno", S, 65, 100, 20, {"veneno": 40}, "Gas que puede envenenar.", "SMOG"),
+    ("Barrera de acero", "acero", E, 0, 0, 10, {"sube": "defensa2"}, "Sube mucho su Defensa.", "IRON_DEFENSE"),
+    ("Golpe doble", "acero", F, 45, 100, 15, {"doble": 1}, "Dos golpes seguidos.", "DOUBLE_HIT"),
+    ("Gran escudo", "normal", E, 0, 0, 10, {"proteger": 1}, "Un escudo enorme.", "BARRIER"),
+    ("Lanza explosiva", "fuego", S, 100, 90, 10, {}, "Una lanza que estalla.", "FIRE_BLAST"),
+    ("Onda de impacto", "normal", S, 90, 100, 10, {}, "Una onda de choque.", "SHOCK_WAVE"),
+    ("Coraza veloz", "acero", E, 0, 0, 10, {"sube": "velocidad"}, "Se mueve más deprisa.", "AGILITY"),
+    ("Bombardeo morado", "veneno", S, 110, 90, 5, {"veneno": 30}, "Bombas con gas.", "SLUDGE_BOMB"),
+    ("Escudo reforzado", "acero", E, 0, 0, 10, {"sube": "defensa2"}, "Refuerza el escudo.", "IRON_DEFENSE"),
+    ("Estallido dorado", "fuego", S, 120, 90, 5, {}, "Su armadura estalla.", "ERUPTION"),
+    ("Asalto armada", "normal", S, 125, 85, 5, {}, "Ataca toda su flota.", "HYPER_BEAM"),
+    ("Lanza de guerra", "acero", F, 150, 90, 5, {}, "Una lanza gigante.", "GIGA_IMPACT"),
+])
+ARLONG = _nueva([
+    ("Mordida feroz", "sombra", F, 45, 100, 30, {}, "Muerde con gran fuerza.", "BITE"),
+    ("Ola de ataque", "mar", F, 50, 100, 25, {}, "Embiste envuelto en agua.", "AQUA_JET"),
+    ("Tajo Kiribachi", "acero", F, 55, 100, 25, {"crit": 1}, "Corte con su serrucho.", "SLASH"),
+    ("Cañón de agua", "mar", S, 65, 100, 20, {}, "Un chorro a presión.", "WATER_GUN"),
+    ("Shark on Darts", "mar", F, 80, 100, 15, {}, "Sale como un dardo.", "WATERFALL"),
+    ("Sierra ascenso", "acero", F, 75, 95, 15, {"flinch": 30}, "Tajo hacia arriba.", "NIGHT_SLASH"),
+    ("Tiburón acecha", "sombra", F, 75, 100, 15, {"crit": 1}, "Ataca desde el agua.", "CRUNCH"),
+    ("Remolino", "mar", S, 75, 95, 15, {}, "Un remolino de agua.", "WHIRLPOOL"),
+    ("Shark on Tooth", "mar", F, 85, 95, 10, {}, "Embiste mordiendo.", "DIVE"),
+    ("Doble Kiribachi", "acero", F, 50, 100, 15, {"doble": 1}, "Dos cortes seguidos.", "DOUBLE_HIT"),
+    ("Muro de agua", "mar", E, 0, 0, 10, {"sube": "defensa2"}, "Una pared de agua.", "WITHDRAW"),
+    ("Shark on Gear", "mar", F, 90, 100, 10, {}, "Gira como un engranaje.", "AQUA_TAIL"),
+    ("Sierra en cruz", "acero", F, 95, 95, 10, {"defmenos": 30}, "Puede bajar la Defensa.", "X_SCISSOR"),
+    ("Lluvia de agua", "mar", S, 30, 100, 10, {"multi": 1}, "Láminas de agua.", "BUBBLE_BEAM"),
+    ("Trituradora", "sombra", F, 100, 100, 10, {}, "Una mordida tremenda.", "HYPER_FANG"),
+    ("Furia gyojin", "normal", E, 0, 0, 10, {"sube": "ataque2"}, "Sube mucho su Ataque.", "SWORDS_DANCE"),
+    ("Oleada", "mar", S, 110, 95, 5, {}, "Una gran ola.", "SURF"),
+    ("Torbellino", "acero", F, 115, 90, 5, {}, "Gira con el serrucho.", "LEAF_BLADE"),
+    ("Shark on Break", "mar", F, 120, 90, 5, {"flinch": 30}, "Estrella al rival contra el suelo.", "CRABHAMMER"),
+    ("Prisión acuática", "mar", S, 120, 90, 5, {}, "Un torrente lo encierra.", "HYDRO_PUMP"),
+    ("Gran Kiribachi", "acero", F, 150, 90, 5, {}, "Su tajo más poderoso.", "final"),
+])
+SMOKER = _nueva([
+    ("Nube de humo", "veneno", E, 0, 0, 20, {"sube": "defensa"}, "Se vuelve humo.", "SMOKE_SCREEN"),
+    ("Golpe de Jitte", "normal", F, 40, 100, 35, {}, "Ataca con su bastón.", "POUND"),
+    ("White Blow", "veneno", S, 60, 100, 25, {"precmenos": 20}, "Una ráfaga de humo.", "SMOG"),
+    ("White Snake", "veneno", S, 65, 100, 20, {"flinch": 20}, "Humo como una serpiente.", "GUST"),
+    ("Lazo de humo", "normal", E, 0, 100, 20, {"baja": "velocidad"}, "Atrapa al rival.", "STRING_SHOT"),
+    ("White Launcher", "veneno", S, 75, 100, 15, {"flinch": 20}, "Lanza al rival con humo.", "SLUDGE"),
+    ("Cortina de humo", "normal", E, 0, 100, 15, {"baja": "punteria"}, "Cubre el campo.", "SMOKE_SCREEN"),
+    ("White Vine", "veneno", S, 80, 100, 15, {}, "Lianas de humo.", "VINE_WHIP"),
+    ("Arresto de humo", "normal", E, 0, 100, 10, {"baja": "velocidad"}, "Encierra al rival.", "HAZE"),
+    ("Impulso de humo", "veneno", E, 0, 0, 10, {"sube": "evasion"}, "Se desliza como humo.", "DOUBLE_TEAM"),
+    ("White Spark", "veneno", S, 85, 100, 10, {"precmenos": 30}, "Un estallido de humo.", "EXPLOSION"),
+    ("Cuerpo de humo", "veneno", E, 0, 0, 5, {"proteger": 1}, "Los golpes lo atraviesan.", "PROTECT"),
+    ("Jitte castigador", "acero", F, 95, 95, 10, {}, "Un golpe muy pesado.", "BONE_CLUB"),
+    ("Niebla asfixiante", "veneno", S, 100, 95, 5, {"veneno": 30}, "Una nube muy densa.", "POISON_GAS"),
+    ("Campo de humo", "normal", E, 0, 100, 10, {"baja": "ataque"}, "Baja el Ataque rival.", "MIST"),
+    ("Persecución", "veneno", F, 110, 95, 5, {"prio": 1}, "Embiste hecho humo.", "EXTREME_SPEED"),
+    ("Vórtice de humo", "veneno", S, 115, 90, 5, {}, "Un torbellino de humo.", "TWISTER"),
+    ("Cárcel de humo", "normal", E, 0, 100, 5, {"baja": "velocidad"}, "Humo espeso.", "HAZE"),
+    ("White Out", "veneno", S, 130, 90, 5, {"precmenos": 30}, "Una explosión blanca.", "BLIZZARD"),
+    ("Evasión de humo", "veneno", E, 0, 0, 5, {"sube": "evasion"}, "Se desintegra y esquiva.", "MINIMIZE"),
+    ("Juicio marino", "mar", S, 150, 90, 5, {}, "Su técnica suprema.", "HYPER_BEAM"),
+])
+# los nombres de más de 16 letras de la lámina
+SMOKER = [(t[0], "Niebla asfixia" if t[1] == "Niebla asfixiante" else t[1]) + t[2:] for t in SMOKER]
+
+NAMI = _nueva([
+    ("Golpe de bastón", "normal", F, 40, 100, 35, {}, "Golpea con su bastón.", "POUND"),
+    ("Ráfaga de brisa", "cielo", S, 45, 100, 30, {"precmenos": 20}, "Una ráfaga de viento.", "GUST"),
+    ("Tempo Espejismo", "normal", E, 0, 0, 20, {"sube": "evasion"}, "Crea imágenes falsas.", "DOUBLE_TEAM"),
+    ("Bola Fría", "hielo", S, 55, 100, 25, {"congelar": 10}, "Una bola de aire frío.", "POWDER_SNOW"),
+    ("Bola Calor", "fuego", S, 60, 100, 25, {"quemar": 10}, "Una bola de aire caliente.", "EMBER"),
+    ("Bola Trueno", "rayo", S, 65, 100, 20, {"paralizar": 20}, "Una bola eléctrica.", "THUNDER_SHOCK"),
+    ("Tempo Trueno", "rayo", S, 80, 100, 15, {}, "Un rayo de sus nubes.", "THUNDERBOLT"),
+    ("Tempo Ciclón", "cielo", S, 75, 95, 15, {}, "Un torbellino.", "TWISTER"),
+    ("Fata Morgana", "haki", E, 0, 90, 15, {"baja": "punteria"}, "Un gran espejismo.", "CONFUSE_RAY"),
+    ("Bola Negra", "sombra", S, 85, 100, 10, {}, "Una nube de presión.", "SHADOW_BALL"),
+    ("Raza de trueno", "rayo", S, 30, 100, 10, {"multi": 1}, "Varios rayos seguidos.", "DISCHARGE"),
+    ("Huevo del clima", "normal", E, 0, 0, 10, {"sube": "especial"}, "Sube mucho su At. Esp.", "NASTY_PLOT"),
+    ("Espada ráfaga", "cielo", F, 90, 100, 10, {}, "Una hoja de viento.", "AIR_SLASH"),
+    ("Lanza de trueno", "rayo", S, 100, 95, 10, {}, "Un rayo como lanza.", "ZAP_CANNON"),
+    ("Nubes de lluvia", "mar", E, 0, 0, 10, {"lluvia": 1}, "Hace llover.", "RAIN_DANCE"),
+    ("Sol brillante", "fuego", E, 0, 0, 10, {"sol": 1}, "Sube la temperatura.", "SUNNY_DAY"),
+    ("Gran ciclón", "cielo", S, 110, 90, 5, {}, "Un ciclón enorme.", "AEROBLAST"),
+    ("Oasis falso", "haki", E, 0, 90, 10, {"baja": "punteria"}, "Un oasis que engaña.", "HYPNOSIS"),
+    ("Tormenta marina", "mar", S, 115, 90, 5, {}, "Lluvia y viento a la vez.", "BRINE"),
+    ("Clima extremo", "rayo", S, 120, 90, 5, {"paralizar": 30}, "El clima se desata.", "CHARGE_BEAM"),
+    ("Rayo de Zeus", "rayo", S, 150, 90, 5, {}, "Su rayo más poderoso.", "THUNDER"),
+])
+USOPP = _nueva([
+    ("Bala de plomo", "normal", F, 40, 100, 35, {}, "Un tiro de tirachinas.", "ROCK_THROW"),
+    ("Est. de pólvora", "fuego", F, 45, 100, 30, {}, "Explota al dar.", "EMBER"),
+    ("Est. de humo", "normal", E, 0, 100, 20, {"baja": "punteria"}, "Ciega con humo.", "SMOKE_SCREEN"),
+    ("Est. de huevo", "normal", F, 55, 100, 25, {}, "Un huevazo.", "EGG_BOMB"),
+    ("Est. de pimienta", "normal", S, 60, 100, 20, {"flinch": 30}, "Pica tanto que frena.", "SWEET_SCENT"),
+    ("Est. de fuego", "fuego", S, 65, 100, 20, {"quemar": 20}, "Puede quemar.", "FLAME_WHEEL"),
+    ("Martillo Usopp", "normal", F, 75, 90, 15, {}, "Su martillazo.", "HAMMER_ARM"),
+    ("Est. explosiva", "fuego", F, 80, 95, 15, {}, "Una gran explosión.", "EXPLOSION"),
+    ("Est. pegajosa", "normal", E, 0, 95, 15, {"baja": "velocidad"}, "Frena al rival.", "STRING_SHOT"),
+    ("Est. de hielo", "hielo", S, 75, 100, 15, {"congelar": 10}, "Puede congelar.", "ICE_SHARD"),
+    ("Firebird Star", "fuego", S, 95, 90, 10, {"quemar": 20}, "Un pájaro de fuego.", "FIRE_BLAST"),
+    ("Atlas Suisei", "tierra", F, 90, 95, 10, {}, "Una piedra meteoro.", "ROCK_BLAST"),
+    ("Kabuto", "normal", F, 95, 100, 10, {"prio": 1}, "Un disparo veloz.", "BULLET_SEED"),
+    ("Estrella de sal", "normal", S, 80, 100, 15, {}, "Sal en los ojos.", "SWIFT"),
+    ("Green Devil", "planta", S, 90, 100, 10, {}, "Una planta que atrapa.", "LEECH_SEED"),
+    ("Rafflesia", "planta", S, 100, 95, 10, {}, "Una flor gigante.", "PETAL_DANCE"),
+    ("Bamboo Javelin", "planta", F, 105, 95, 10, {}, "Bambú como jabalinas.", "SEED_BOMB"),
+    ("Impact Wolf", "planta", S, 115, 90, 5, {}, "Un lobo de hierba.", "LEAF_STORM"),
+    ("Bombgrass", "planta", S, 125, 90, 5, {}, "Calaveras explosivas.", "ENERGY_BALL"),
+    ("Observación", "haki", E, 0, 0, 10, {"punteria": 1}, "El siguiente tiro no falla.", "LOCK_ON"),
+    ("Tiro supremo", "normal", F, 150, 100, 5, {"crit": 1}, "Nunca fue tan certero.", "HYPER_BEAM"),
+])
+SANJI = _nueva([
+    ("Collier", "lucha", F, 40, 100, 35, {}, "Patada al cuello.", "DOUBLE_KICK"),
+    ("Épaule", "lucha", F, 45, 100, 30, {"flinch": 10}, "Patada al hombro.", "LOW_KICK"),
+    ("Côtelette", "lucha", F, 55, 100, 25, {}, "Patada al costado.", "ROLLING_KICK"),
+    ("Selle", "lucha", F, 60, 100, 25, {}, "Patada descendente.", "STOMP"),
+    ("Poitrine", "lucha", F, 65, 100, 20, {}, "Patada al pecho.", "MEGA_KICK"),
+    ("Gigot", "lucha", F, 70, 100, 20, {}, "Patada giratoria.", "ROLLING_KICK"),
+    ("Mouton Shot", "lucha", F, 75, 95, 15, {"flinch": 20}, "Patada en salto.", "JUMP_KICK"),
+    ("Concassé", "lucha", F, 80, 100, 15, {}, "Cae con el talón.", "HI_JUMP_KICK"),
+    ("Anti-Manner", "lucha", F, 25, 100, 15, {"multi": 1}, "Patadas sin modales.", "TRIPLE_KICK"),
+    ("Deuxième Hachis", "lucha", F, 45, 100, 15, {"doble": 1}, "Dos cortes de pierna.", "DOUBLE_KICK"),
+    ("Parage Shot", "lucha", F, 85, 100, 10, {"defmenos": 30}, "Barre girando.", "LOW_KICK"),
+    ("Flambage Shot", "fuego", F, 90, 100, 10, {"quemar": 20}, "Patada en llamas.", "BLAZE_KICK"),
+    ("Diable Jambe", "fuego", F, 100, 95, 10, {"quemar": 30}, "Su pierna al rojo.", "BLAZE_KICK"),
+    ("Joue Shot", "lucha", F, 90, 100, 10, {"precmenos": 30}, "Patada a la cara.", "MEGA_KICK"),
+    ("Hell Memories", "fuego", F, 110, 90, 5, {}, "Fuego y humo.", "FLARE_BLITZ"),
+    ("Sky Walk", "cielo", E, 0, 0, 10, {"sube": "velocidad"}, "Pisa el aire.", "AGILITY"),
+    ("Bien Cuit Shot", "fuego", F, 115, 90, 5, {"quemar": 40}, "Muy hecho.", "FIRE_PUNCH"),
+    ("Spectre", "lucha", F, 35, 95, 10, {"multi": 1}, "Patadas fantasmales.", "CLOSE_COMBAT"),
+    ("Ifrit Jambe", "fuego", F, 130, 90, 5, {"quemar": 40}, "Llamas más intensas.", "OVERHEAT"),
+    ("Boeuf Burst", "lucha", F, 135, 90, 5, {}, "Una ráfaga de patadas.", "SUPERPOWER"),
+    ("Menú All Blue", "fuego", F, 150, 100, 5, {"flinch": 30}, "Su combinación final.", "final"),
+])
+
+PERSONAJES = {
+    "buggy": BUGGY, "kuro": KURO, "krieg": KRIEG, "arlong": ARLONG, "smoker": SMOKER,
+    "nami": NAMI, "usopp": USOPP, "sanji": SANJI,
+    "zoro": _de_esmeralda(F2.ZORO, 1), "morgan": _de_esmeralda(F2.MORGAN, 1), "alvida": _de_esmeralda(F2.ALVIDA, 1),
+    "higuma": _de_esmeralda(TT.HIGUMA, 2),
+}
+for _quien, _lista in PERSONAJES.items():
+    assert len(_lista) == 21 and [t[0] for t in _lista] == NIVELES, _quien
+    for _t in _lista:
+        assert len(_t[1]) <= 16, (_quien, _t[1])

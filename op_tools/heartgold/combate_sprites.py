@@ -30,6 +30,47 @@ def _lamina_luffy():
     return _luffy
 
 
+# jefes y tripulación nuevos: frente y espalda recortados de sus láminas de combate
+# (op_tools/sprites/referencias/combate_<clave>.webp): clave -> (caja del frente, caja de la espalda)
+HOJAS = {"buggy": ((8, 8, 174, 192), (182, 8, 347, 192)), "kuro": ((8, 8, 144, 260), (152, 8, 284, 260)),
+         "arlong": ((8, 8, 238, 235), (246, 8, 441, 235)), "smoker": ((8, 8, 200, 155), (208, 8, 400, 156)),
+         "usopp": ((22, 8, 163, 185), (171, 8, 319, 185)), "krieg": ((8, 8, 120, 111), (128, 8, 242, 115)),
+         "sanji": ((8, 8, 72, 65), (80, 8, 144, 80))}
+
+
+def _sin_sombra(img, recorta=True):
+    """Fuera la sombra gris que la lámina pinta bajo los pies."""
+    a = np.array(img).copy()
+    alto = a.shape[0]
+    mx, mn = a[..., :3].max(axis=2).astype(int), a[..., :3].min(axis=2).astype(int)
+    sombra = (mn > 80) & (mx - mn < 60) & (a[..., 3] > 0)
+    sombra[: alto - max(4, alto // 14)] = False
+    a[sombra, 3] = 0
+    if recorta:
+        ys, xs = np.nonzero(a[..., 3])
+        a = a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    return Image.fromarray(a, "RGBA")
+
+
+def _limpia(img):
+    """Quita lo que se cuela de la lámina: el crema encerrado (entre las piernas), la sombra
+    de los pies y los trozos sueltos pequeños."""
+    a = np.array(img).copy()
+    r, g, b = (a[..., i].astype(int) for i in range(3))
+    crema = (r >= 232) & (g >= 226) & (b >= 195) & (r - b >= 5) & (a[..., 3] > 0)
+    etq, tam = L._componentes(crema)
+    for i in range(1, len(tam)):
+        if tam[i] >= 40:
+            a[etq == i, 3] = 0
+    a = np.array(_sin_sombra(Image.fromarray(a, "RGBA"), recorta=False))
+    etq, tam = L._componentes(a[..., 3] > 0)
+    for i in range(1, len(tam)):
+        if tam[i] < 0.03 * max(tam):
+            a[etq == i, 3] = 0
+    ys, xs = np.nonzero(a[..., 3])
+    return Image.fromarray(a[ys.min():ys.max() + 1, xs.min():xs.max() + 1], "RGBA")
+
+
 def _encaja(pieza, ancho, alto, abajo):
     esc = min(ancho / pieza.size[0], alto / pieza.size[1])
     return L.colocar(L.escalar(pieza, esc), LADO, LADO, abajo=abajo)
@@ -41,8 +82,14 @@ def _piezas(clave, forma):
         A = _lamina_luffy()
         fcaja, suelo, ecaja = LU.FORMAS[forma]
         return LU.corta(A, fcaja, suelo), LU.corta(A, ecaja), {}
+    if clave in HOJAS:
+        fr, es = (_limpia(TC.cortar("combate_" + clave, c, filas_sombra=45)) for c in HOJAS[clave])
+        return fr, es, {}
     fr, es = TC.DIBUJO[clave]
-    return fr(forma), es(forma), TC.PERSONAJES[clave]["formas"][forma]
+    a, b = fr(forma), es(forma)
+    if clave in ("zoro", "nami"):
+        a, b = _sin_sombra(a), _sin_sombra(b)
+    return a, b, TC.PERSONAJES[clave]["formas"][forma]
 
 
 def dibujar(clave, forma="base", alto=72):
