@@ -20,6 +20,7 @@ from PIL import Image
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
+import banderas
 import nsbmd
 import combate_sprites as CS
 import tecnicas as T
@@ -109,6 +110,11 @@ ESPECIES.update({
     "SANDSLASH": _jefe("SABO", "sabo", 60, (55, 58, 50, 68, 45, 45), (NORMAL, NORMAL), 150),
 })
 
+
+# los ocho jefes que dan bandera pelean con un 20 % más en todo: así el tope de nivel cuenta
+ESPECIES_JEFE = ("SQUIRTLE", "WARTORTLE", "BLASTOISE", "CATERPIE", "METAPOD", "BUTTERFREE", "WEEDLE", "KAKUNA")
+for _hueco in ESPECIES_JEFE:
+    ESPECIES[_hueco]["stats"] = tuple(min(255, x * 6 // 5) for x in ESPECIES[_hueco]["stats"])
 
 ESPECIES.update(fieras.especies())
 
@@ -441,6 +447,51 @@ def experiencia(phg, veces=6):
         f.write(c)
 
 
+def topes_y_reparto(phg):
+    """Nivel máximo según las banderas ganadas (la experiencia se para ahí) y, para que nadie se
+    quede atrás, los tripulantes que no han peleado reciben la mitad."""
+    ruta = os.path.join(phg, "src", "battle", "battle_command.c")
+    with open(ruta) as f:
+        c = f.read()
+
+    def cambia(viejo, nuevo):
+        nonlocal c
+        assert c.count(viejo) == 1, viejo
+        c = c.replace(viejo, nuevo)
+
+    cambia("            ctx->partyGainedExp = 0;\n        }",
+           "            ctx->partyGainedExp = totalExp / 2; // One-Piecemon: para los que no pelean\n        }")
+    cambia("        if (itemEffect == HOLD_EFFECT_EXP_SHARE || (data->ctx->unk_A4[side] & MaskOfFlagNo(slot))) {",
+           "        if (GetMonData(mon, MON_DATA_SPECIES, NULL) != SPECIES_NONE) { // One-Piecemon: toda la banda")
+    cambia("            if (itemEffect == HOLD_EFFECT_EXP_SHARE) {",
+           "            if (itemEffect == HOLD_EFFECT_EXP_SHARE || !(data->ctx->unk_A4[side] & MaskOfFlagNo(slot))) {")
+    cambia("            newExp += totalExp;\n",
+           "            { // One-Piecemon: tope de nivel por banderas\n"
+           "                static const u8 sTopes[] = { %s };\n"
+           "                int banderas = PlayerProfile_CountBadges(BattleSystem_GetPlayerProfile(data->battleSystem, 0));\n"
+           "                // la experiencia de un jefe cuenta ya hasta el tope que abre su bandera\n"
+           "                switch (data->ctx->battleMons[data->ctx->battlerIdFainted].species) {\n"
+           "%s"
+           "                    banderas++;\n"
+           "                    break;\n"
+           "                }\n"
+           "                u32 maximo = GetMonExpBySpeciesAndLevel(GetMonData(mon, MON_DATA_SPECIES, NULL),\n"
+           "                    sTopes[banderas > 8 ? 8 : banderas]);\n"
+           "                if (newExp + totalExp > maximo) {\n"
+           "                    totalExp = maximo > newExp ? maximo - newExp : 0;\n"
+           "                }\n"
+           "            }\n"
+           "            newExp += totalExp;\n" % (", ".join(map(str, banderas.TOPES)),
+           "".join("                case SPECIES_%s:\n" % h for h in ESPECIES_JEFE)))
+    if '#include "constants/species.h"' not in c:
+        cambia('#include "constants/sndseq.h"\n', '#include "constants/sndseq.h"\n#include "constants/species.h"\n')
+    for cabecera in ("player_data.h", "pokemon.h"):
+        if '#include "%s"' % cabecera not in c:
+            cambia('#include "palette.h"\n', '#include "palette.h"\n#include "%s"\n' % cabecera)
+    with open(ruta, "w") as f:
+        f.write(c)
+
+
 def nombres_largos(phg):
     """El juego solo reserva 15 letras para el nombre de una técnica; con una más, el menú de
     combate se llena de basura."""
@@ -480,6 +531,7 @@ def construir(phg):
     sin_acompanante(phg)
     perder_contra_jefes(phg)
     experiencia(phg)
+    topes_y_reparto(phg)
     nombres_largos(phg)
     fieras.instalar(phg)
     textos_combate.traducir(phg)

@@ -13,6 +13,7 @@ import struct
 from PIL import Image, ImageDraw
 
 import combate_sprites as CS
+import banderas
 import nsbmd
 
 # índices 16-27 de las paletas de la tarjeta (solo los usa ella)
@@ -179,6 +180,9 @@ def construir(phg):
             struct.pack_into("<H", m[i], o + 2 * h, bits(c))
 
     insignias(m, datos)
+    fondo_sin_bolas(m, datos)
+    emblema_timon(m, datos)
+    banderas.poner(m, datos)
     with open(ruta, "wb") as f:
         f.write(nsbmd.narc_escribir([bytes(x) for x in m], fnt))
 
@@ -199,3 +203,48 @@ def insignias(m, datos):
             for c in range(17):
                 e[f * 32 + c] = e[f * 32 + 31]
         struct.pack_into("<%dH" % n, m[pantalla], o, *e)
+
+
+def _casillas_en(m, datos, pantalla, dibujo):
+    """(posición en el mapa, casilla) de una pantalla de 32x32 y el sitio de sus dibujos."""
+    o = datos(pantalla, b"NRCS", 0x14)
+    mapa = struct.unpack_from("<%dH" % ((len(m[pantalla]) - o) // 2), m[pantalla], o)
+    return mapa, datos(dibujo, b"RAHC", 0x20)
+
+
+def _pon_pixel(m, dibujo, base, e, x, y, v):
+    """Cambia el punto (x, y) de la casilla que señala la entrada e del mapa (4 bits)."""
+    if e & 0x400:
+        x = 7 - x
+    if e & 0x800:
+        y = 7 - y
+    o = base + 32 * (e & 0x3FF) + 4 * y + x // 2
+    m[dibujo][o] = (m[dibujo][o] & 0xF0) | v if x % 2 == 0 else (m[dibujo][o] & 0x0F) | v << 4
+
+
+def fondo_sin_bolas(m, datos):
+    """El papel de la pared llevaba Poké Balls: queda un enrejado de rombos."""
+    for pantalla, dibujo in ((49, 42), (50, 43)):
+        mapa, base = _casillas_en(m, datos, pantalla, dibujo)
+        for i in range(len(mapa)):
+            for y in range(8):
+                for x in range(8):
+                    gx, gy = (8 * (i % 32) + x) % 32, (8 * (i // 32) + y) % 32
+                    d = abs(gx - 15.5) + abs(gy - 15.5)
+                    v = 2 if 14 <= d < 17 else 4 if d < 3 else 1
+                    _pon_pixel(m, dibujo, base, mapa[i], x, y, v)
+
+
+def emblema_timon(m, datos):
+    """En el disco de la liga, un timón."""
+    mapa, base = _casillas_en(m, datos, 52, 43)
+    disco = Image.new("L", (64, 96), 0)
+    d = ImageDraw.Draw(disco)
+    cx, cy = 27, 58
+    d.ellipse((cx - 22, cy - 22, cx + 22, cy + 22), fill=12)
+    timon(d, cx, cy, 14, 10, 3)
+    for y in range(cy - 23, cy + 24):
+        for x in range(cx - 23, cx + 24):
+            v = disco.getpixel((x, y))
+            if v:
+                _pon_pixel(m, 43, base, mapa[32 * (y // 8) + x // 8], x % 8, y % 8, v)

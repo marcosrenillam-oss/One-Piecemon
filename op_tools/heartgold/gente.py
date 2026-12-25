@@ -12,6 +12,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import banderas
 from islas import ISLAS
 
 ARRIBA, ABAJO, IZQUIERDA, DERECHA = 0, 1, 2, 3
@@ -22,6 +23,15 @@ UNE = {
     "morgan": ("zoro", "BEEDRILL", 16, "Zoro"), "klahadore": ("usopp", "PIDGEOTTO", 24, "Usopp"),
     "krieg": ("sanji", "PIDGEOT", 28, "Sanji"), "arlong": ("nami", "PIDGEY", 32, "Nami"),
 }
+
+# Los jefes que hacen de «líderes de gimnasio», en orden: (jefe, isla, nombre, tope de nivel en
+# esa isla). Vencer al de posición k da la bandera pirata k (medalla k del juego) y sin ella no
+# se puede zarpar hacia delante desde su isla.
+JEFES = [("higuma", "foosha", "Higuma"), ("alvida", "alvida", "Alvida"), ("morgan", "shells", "Morgan"),
+         ("buggy", "orange", "Buggy"), ("klahadore", "syrup", "Kuro"), ("krieg", "cucharon", "Don Krieg"),
+         ("arlong", "conomi", "Arlong"), ("smoker", "loguetown", "Smoker")]
+NUMERO_DE_JEFE = {j: k for k, (j, _, _) in enumerate(JEFES)}
+JEFE_DE_ISLA = {isla: k for k, (_, isla, _) in enumerate(JEFES)}
 
 # nombre -> muñeco del juego que ocupa (ver munecos.SUSTITUYE)
 # los vecinos sin nombre usan personajes originales de HeartGold; el resto, tus láminas
@@ -596,7 +606,16 @@ def escribir(destino, clave, m):
                       "\tReleaseAll\n\tEnd\n" % (nombre, "\tFacePlayer\n" if persona else "", mensaje(lineas)))
         return len(nombres) - 1
 
-    def combate(especie, nivel, bandera, antes, gana, pierde, vencido=None, une=None):
+    def premio(jefe):
+        """La bandera pirata del jefe: la medalla, con su fanfarria y su aviso."""
+        if jefe not in NUMERO_DE_JEFE:
+            return ""
+        k = NUMERO_DE_JEFE[jefe]
+        return ("\tGiveBadge %d\n\tPlayFanfare SEQ_ME_BADGE\n\tNPCMsg %s\n\tWaitFanfare\n\tWaitButton\n\tCloseMsg\n"
+                % (k, mensaje(["¡Has ganado la bandera pirata", "de %s! (%d de 8)" % (banderas.NOMBRES[k], k + 1),
+                               "La banda ya puede llegar", "al nivel %d." % banderas.TOPES[k + 1]])))
+
+    def combate(especie, nivel, bandera, antes, gana, pierde, vencido=None, une=None, jefe=None):
         """Hablar con un jefe abre el combate; al vencerlo ya solo tiene una frase."""
         nombre = nuevo()
         di = "\tNPCMsg %s\n\tWaitButton\n\tCloseMsg\n"
@@ -608,7 +627,7 @@ def escribir(destino, clave, m):
               "\tClearFlag FLAG_ENGAGING_STATIC_POKEMON\n" % (especie, nivel)
             + "\tCheckBattleWon VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, 0\n\tGoToIfEq %s_pierde\n" % nombre
             + "\tGetStaticEncounterOutcome VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, 5\n\tGoToIfEq %s_fin\n" % nombre
-            + "\tSetFlag %s\n\tHealParty\n" % bandera + di % mensaje(gana)
+            + "\tSetFlag %s\n\tHealParty\n" % bandera + di % mensaje(gana) + premio(jefe)
             + (se_une(*une) if une else "")
             + "%s_fin:\n" % nombre + fin
             + "\n%s_pierde:\n\tHealParty\n" % nombre + di % mensaje(pierde) + fin
@@ -627,24 +646,42 @@ def escribir(destino, clave, m):
 
     for k, (quien, x, z, mira, mov, lineas) in enumerate(m["gente"]):
         duelo = m.get("combates", {}).get(quien)
-        n = combate(*duelo, une=UNE.get(quien)) if duelo else guion(lineas, True)
+        if duelo and quien in NUMERO_DE_JEFE:          # cada jefe, al nivel tope de su isla
+            duelo = (duelo[0], banderas.TOPES[NUMERO_DE_JEFE[quien]]) + tuple(duelo[2:])
+        n = combate(*duelo, une=UNE.get(quien), jefe=quien) if duelo else guion(lineas, True)
         objetos.append({"id": "obj_%s_%s" % (ident, quien), "spriteId": MUNECO[quien], "movement": mov, "type": 0,
                         "eventFlag": se_van.get(quien, "FLAG_NOTHING"), "scriptId": "_EV_scr_seq_%s_%03d + 1" % (ident, n),
                         "facingDirection": mira, "param0": 0, "param1": 0, "param2": 0,
                         "xRange": 0, "yRange": 0, "x": x, "z": z, "y": 0})
         defs.append("#define obj_%s_%s %d" % (ident, quien, k))
-    for x, z, lineas in m["carteles"]:
+    for orden, (x, z, lineas) in enumerate(m["carteles"]):
+        if orden == 0 and clave in JEFE_DE_ISLA:       # el cartel del puerto avisa del tope
+            lineas = list(lineas) + ["Nivel máximo de la banda", "en esta isla: %d." % banderas.TOPES[JEFE_DE_ISLA[clave]]]
         n = guion(lineas, False)
         fondos.append({"scriptId": "_EV_scr_seq_%s_%03d + 1" % (ident, n), "type": 0, "x": x, "z": z, "y": 0, "dir": 4})
 
     for (x, z), pregunta, mapa, dx, dz, mira in m.get("viajes", ()):
         n = len(nombres)
         nombre = nuevo()
-        fuente.append("%s:\n\tPlaySE SEQ_SE_DP_SELECT\n\tLockAll\n\tNPCMsg %s\n\tYesNo VAR_SPECIAL_RESULT\n"
+        cierra = ""
+        k = JEFE_DE_ISLA.get(clave)
+        if k is not None and ORDEN.index(clave) < ORDEN_DE_MAPA[mapa]:          # hacia delante
+            cierra = ("\tCheckBadge %d, VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, 0\n\tGoToIfEq %s_sin\n"
+                      % (k, nombre))
+        llegada = ""
+        destino_ = ORDEN[ORDEN_DE_MAPA[mapa]]
+        if ORDEN.index(clave) < ORDEN_DE_MAPA[mapa]:
+            tope = banderas.TOPES[JEFE_DE_ISLA.get(destino_, 8 if destino_ in ("reverse", "cabos") else 1)]
+            llegada = "\tNPCMsg %s\n\tWaitButton\n\tCloseMsg\n" % mensaje(["Nivel máximo de la banda", "en esta isla: %d." % tope])
+        fuente.append("%s:\n\tPlaySE SEQ_SE_DP_SELECT\n\tLockAll\n" % nombre + cierra
+                      + "\tNPCMsg %s\n\tYesNo VAR_SPECIAL_RESULT\n"
                       "\tCompare VAR_SPECIAL_RESULT, 1\n\tGoToIfEq %s_no\n\tCloseMsg\n"
                       "\tFadeScreen 6, 1, 0, RGB_BLACK\n\tWaitFade\n\tOpViaje %d, %d\n\tRestoreOverworld\n\tWarp %s, 0, %d, %d, %s\n"
-                      "\tFadeScreen 6, 1, 1, RGB_BLACK\n\tWaitFade\n\tReleaseAll\n\tEnd\n\n"
-                      "%s_no:\n\tCloseMsg\n\tReleaseAll\n\tEnd\n" % (nombre, mensaje(pregunta), nombre, ORDEN.index(clave), ORDEN_DE_MAPA[mapa], mapa, dx, dz, mira, nombre))
+                      "\tFadeScreen 6, 1, 1, RGB_BLACK\n\tWaitFade\n%s\tReleaseAll\n\tEnd\n\n"
+                      "%s_no:\n\tCloseMsg\n\tReleaseAll\n\tEnd\n" % (mensaje(pregunta), nombre, ORDEN.index(clave), ORDEN_DE_MAPA[mapa], mapa, dx, dz, mira, llegada, nombre))
+        if cierra:
+            fuente.append("%s_sin:\n\tNPCMsg %s\n\tWaitButton\n\tCloseMsg\n\tReleaseAll\n\tEnd\n"
+                          % (nombre, mensaje(["Todavía no puedes zarpar.", "Te falta la bandera de %s." % JEFES[k][2]])))
         fondos.append({"scriptId": "_EV_scr_seq_%s_%03d + 1" % (ident, n), "type": 0, "x": x, "z": z, "y": 0, "dir": 4})
 
     total = len(nombres)
