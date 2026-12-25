@@ -615,6 +615,13 @@ def escribir(destino, clave, m):
                 % (k, mensaje(["¡Has ganado la bandera pirata", "de %s! (%d de 8)" % (banderas.NOMBRES[k], k + 1),
                                "La banda ya puede llegar", "al nivel %d." % banderas.TOPES[k + 1]])))
 
+    def recuerdo(jefe):
+        """Con la bandera en la mano, un recuerdo en sepia (recuerdos.py)."""
+        if jefe not in NUMERO_DE_JEFE:
+            return ""
+        return ("\tFadeScreen 6, 1, 0, RGB_WHITE\n\tWaitFade\n\tOpRecuerdo %d\n\tRestoreOverworld\n"
+                "\tResetBGM\n\tFadeScreen 6, 1, 1, RGB_WHITE\n\tWaitFade\n" % NUMERO_DE_JEFE[jefe])
+
     def combate(especie, nivel, bandera, antes, gana, pierde, vencido=None, une=None, jefe=None):
         """Hablar con un jefe abre el combate; al vencerlo ya solo tiene una frase."""
         nombre = nuevo()
@@ -630,6 +637,7 @@ def escribir(destino, clave, m):
             + "\tGetStaticEncounterOutcome VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, 5\n\tGoToIfEq %s_fin\n" % nombre
             + "\tSetFlag %s\n\tHealParty\n" % bandera + di % mensaje(gana) + premio(jefe)
             + (se_une(*une) if une else "")
+            + recuerdo(jefe)
             + "%s_fin:\n" % nombre + fin
             + "\n%s_pierde:\n\tHealParty\n" % nombre + di % mensaje(pierde) + fin
             + "\n%s_vencido:\n" % nombre + di % mensaje(vencido or gana) + fin)
