@@ -14,6 +14,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import nsbmd
+import fieras
 import texturas_op
 from islas import ISLAS
 
@@ -271,6 +272,8 @@ def geometria(rejilla, mar=MAR, orilla=True, extras=(), origen=(0, 0), debajo=No
                 lz.mata("egrass_u", cx, cz + 5, 16, 12, 6)
             if bloq:
                 permisos[32 * ty + tx] = 0x8000
+            elif c == "h":
+                permisos[32 * ty + tx] = 0x0002                 # hierba alta: salen enemigos salvajes
     lz.fundir()                 # el suelo va antes que los árboles en la lista de dibujo
     # árboles, de atrás hacia delante
     for ty, fila in enumerate(rejilla):
@@ -353,7 +356,7 @@ def construir(destino):
 
     for isla in ISLAS:
         ancho, alto = isla["ancho"], isla["alto"]          # en trozos de 32x32
-        rejilla = isla["rejilla"]
+        rejilla = fieras.sembrar(isla["clave"], isla["rejilla"])
         assert len(rejilla) == 32 * alto and all(len(f) == 32 * ancho for f in rejilla), isla["nombre"]
         indices = []
         for cy in range(alto):

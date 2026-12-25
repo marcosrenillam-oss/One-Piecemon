@@ -15,6 +15,7 @@ import desde_lamina as L
 import retoque_combate as R
 import tripulacion_combate as TC
 import luffy_combate_usuario as LU
+import fieras
 
 TRANSP = (115, 197, 164)
 LADO = 80
@@ -77,6 +78,16 @@ def _encaja(pieza, ancho, alto, abajo):
 
 
 # Los personajes de la lámina de Esmeralda: clave -> (quién, forma)
+def _suelto(carpeta, cara):
+    """Los enemigos salvajes ya tienen su dibujo de 64x64 de la versión de Esmeralda."""
+    im = Image.open(os.path.join(AQUI, "..", "..", "graphics", "pokemon", "onepiece", carpeta, cara + ".png"))
+    a = np.array(im.convert("RGBA")).copy()
+    a[np.array(im) == 0, 3] = 0
+    a = a[:64]
+    ys, xs = np.nonzero(a[..., 3])
+    return Image.fromarray(a[ys.min():ys.max() + 1, xs.min():xs.max() + 1], "RGBA")
+
+
 def _piezas(clave, forma):
     if clave == "luffy":
         A = _lamina_luffy()
@@ -94,6 +105,10 @@ def _piezas(clave, forma):
 
 def dibujar(clave, forma="base", alto=72):
     """alto = altura del frente en píxeles (los grandes, hasta 76)."""
+    if clave in fieras.CARPETAS:            # píxel a píxel: ni se escalan ni se les repasa el borde
+        fr = L.colocar(_suelto(clave, "anim_front"), LADO, LADO, abajo=SUELO_FRENTE)
+        es = L.colocar(_suelto(clave, "back"), LADO, LADO, abajo=SUELO_ESPALDA)
+        return fr, es, L.paleta_croma([fr, fr, es])
     im_fr, im_es, cfg = _piezas(clave, forma)
     fr = R.contorno(_encaja(im_fr, LADO - 4, alto, SUELO_FRENTE))
     es = R.contorno(_encaja(im_es, LADO - 2, LADO - 2, SUELO_ESPALDA))

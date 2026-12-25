@@ -23,6 +23,7 @@ sys.path.insert(0, AQUI)
 import nsbmd
 import combate_sprites as CS
 import tecnicas as T
+import fieras
 import textos_combate
 
 NOMBRES_TIPO = ["NORMAL", "FIGHTING", "FLYING", "POISON", "GROUND", "ROCK", "BUG", "GHOST", "STEEL", "MYSTERY",
@@ -98,6 +99,9 @@ ESPECIES.update({
     "PIDGEOTTO": _jefe("USOPP", "usopp", 70, (65, 70, 50, 75, 75, 60), (NORMAL, NORMAL), 120),
     "PIDGEOT": _jefe("SANJI", "sanji", 60, (70, 100, 55, 95, 50, 60), (LUCHA, LUCHA), 120),
 })
+
+
+ESPECIES.update(fieras.especies())
 
 
 # ---------------- técnicas de todos: un hueco de movimiento libre por nombre ----------------
@@ -468,6 +472,7 @@ def construir(phg):
     perder_contra_jefes(phg)
     experiencia(phg)
     nombres_largos(phg)
+    fieras.instalar(phg)
     textos_combate.traducir(phg)
     print("combate: %d personajes, %d técnicas" % (len(ESPECIES), len(TECNICAS)))
 

@@ -249,3 +249,21 @@ for _quien, _lista in PERSONAJES.items():
     assert len(_lista) == 21 and [t[0] for t in _lista] == NIVELES, _quien
     for _t in _lista:
         assert len(_t[1]) <= 16, (_quien, _t[1])
+
+
+# los enemigos salvajes solo llevan unas pocas; las que se llaman igual que otra comparten hueco
+def _igual(nivel, lista, nombre):
+    return (nivel,) + next(t[1:] for t in lista if t[1] == nombre)
+
+
+_PUNO = ("Puñetazo", "normal", F, 40, 100, 35, {}, "Un puñetazo de recluta.", "golpe")
+PERSONAJES["marine"] = [(1,) + _PUNO, _igual(12, BUGGY, "Guardia"), _igual(20, BUGGY, "Patada"),
+                        (28, "Culatazo", "acero", F, 65, 95, 20, {}, "Golpea con la culata.", "golpe")]
+PERSONAJES["pirata"] = [(1,) + _PUNO, _igual(12, BUGGY, "Cuchillada"), _igual(22, BUGGY, "Giro cuchillas")]
+PERSONAJES["bandido"] = [_igual(1, BUGGY, "Patada"), _igual(14, BUGGY, "Cuchillada"),
+                         _igual(24, BUGGY, "Mano furtiva")]
+PERSONAJES["gaviota"] = [
+    (1, "Picotazo", "cielo", F, 35, 100, 35, {}, "Un picotazo rápido.", "golpe"),
+    (12, "Aletazo", "cielo", S, 50, 100, 25, {}, "Levanta una ráfaga.", "cielo"),
+    (24, "En picado", "cielo", F, 70, 95, 15, {}, "Se lanza desde arriba.", "carrera"),
+]
