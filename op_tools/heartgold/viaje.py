@@ -31,13 +31,14 @@ ROTULO = {
     "orange": "Rumbo a Orange Town", "syrup": "Rumbo a Villa Syrup", "cucharon": "Rumbo al Cucharón Dorado",
     "conomi": "Rumbo a la isla Conomi", "loguetown": "Rumbo a Loguetown", "reverse": "Rumbo al Monte Remolino",
     "cabos": "Rumbo al Cabo del Farero", "whiskey": "Rumbo a Whiskey Peak", "little": "Rumbo a Little Garden",
-    "drum": "Rumbo a la Isla de Drum",
+    "drum": "Rumbo a la Isla de Drum", "alabasta": "Rumbo a Alabasta",
 }
 # sitio que ocupa cada isla en la carta
 CARTA = {
     "foosha": (34, 160), "alvida": (70, 138), "shells": (64, 100), "orange": (108, 84), "syrup": (92, 50),
     "cucharon": (140, 62), "conomi": (146, 118), "loguetown": (190, 138), "reverse": (214, 98), "cabos": (206, 52),
     "whiskey": (236, 78), "little": (234, 122), "drum": (204, 154),
+    "alabasta": (164, 168),
 }
 
 
@@ -275,6 +276,25 @@ def isla_drum(d, c):
         y = 112 + (x // 16) % 2 * 4
         d.polygon((x - 7, y, x, y - 18, x + 7, y), fill=(44, 92, 92))
         d.polygon((x - 3, y - 10, x, y - 18, x + 3, y - 10), fill=(244, 250, 255))
+
+
+def isla_alabasta(d, c):
+    _playa(d, c, 108, (240, 212, 144), (184, 144, 84))
+    for x, ancho, alto in ((c - 66, 34, 26), (c + 62, 40, 30)):                       # dunas
+        d.pieslice((x - ancho, 116 - alto, x + ancho, 116 + alto), 180, 360, fill=(228, 190, 120), outline=(184, 144, 84))
+    d.polygon((c + 34, 114, c + 58, 68, c + 82, 114), fill=(212, 172, 96), outline=(140, 108, 60))   # la pirámide
+    d.polygon((c + 58, 68, c + 82, 114, c + 66, 114), fill=(184, 144, 80))
+    d.rectangle((c - 36, 88, c + 24, 114), fill=(238, 222, 184), outline=(160, 128, 88))             # la capital
+    for x, r in ((c - 22, 11), (c + 8, 9)):
+        d.rectangle((x - r + 2, 76, x + r - 2, 90), fill=(238, 222, 184), outline=(160, 128, 88))
+        d.chord((x - r, 76 - r, x + r, 76 + r), 180, 360, fill=(232, 184, 64), outline=(150, 110, 40))
+        d.line((x, 76 - r - 6, x, 76 - r), fill=(150, 110, 40))
+    for x in range(c - 30, c + 24, 12):
+        d.rounded_rectangle((x, 96, x + 5, 106), 2, fill=(72, 92, 140))
+    for x in (c - 86, c - 52):                                                       # palmeras
+        d.line((x, 116, x + 3, 92), fill=(140, 96, 56), width=3)
+        for dx, dy in ((-12, 2), (-7, -8), (5, -9), (12, 0)):
+            d.line((x + 3, 92, x + 3 + dx, 92 + dy), fill=(64, 140, 72), width=3)
 
 
 # ---------------------------------------------------------------- abajo

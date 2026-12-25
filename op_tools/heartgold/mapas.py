@@ -153,6 +153,14 @@ TERRENO = {
     "u": ("op_nieve", True),      # repecho nevado
     "W": ("op_nieve", True),      # acantilado nevado
     "w": ("op_nieve", True),      # acantilado nevado, segundo escalón
+    "s": ("op_arena", False),     # arena del desierto
+    "c": ("op_arenap", False),    # camino apisonado
+    "l": ("op_losa", False),      # empedrado de las ciudades del desierto
+    "Z": ("op_arena", False),     # matojos secos: salen enemigos
+    "A": ("sea_un", True),        # agua de río y canales: no se navega
+    "X": ("op_cimaar", True),     # murete de arenisca
+    "Y": ("op_cimaar", True),     # muralla
+    "y": ("op_cimaar", True),     # muralla alta
 }
 AGUA = 0x0015                  # TILE_BEHAVIOR_WATER_SEA, sin bloquear: solo entra la balsa
 ORILLA_DEL_MUNDO = 12          # casillas cerradas en el borde del mundo, para no ver el vacío
@@ -214,6 +222,14 @@ def adornos(lz, lista, ox, oz):
             s1, t1 = round(16 * (xb - xa)), round(16 * (za - zb))
             lz.cara(tex, [((wa, y0, wza), (0, t1)), ((wb, y0, wza), (s1, t1)), ((wb, y1, wzb), (s1, 0)),
                           ((wa, y1, wzb), (0, 0))])
+        elif tipo == "lado":                     # (x, z0, z1, y abajo, y arriba): costado de un edificio
+            x, z0, z1, y0, y1 = a[2:]
+            wx, w0 = mundo(x, z0)
+            w1 = mundo(x, z1)[1]
+            largo, h = round(abs(w1 - w0)), y1 - y0
+            for wa, wb in ((w0, w1), (w1, w0)):          # se ve desde cualquiera de los dos lados
+                lz.cara(tex, [((wx, y0, wa), (0, h)), ((wx, y0, wb), (largo, h)),
+                              ((wx, y1, wb), (largo, 0)), ((wx, y1, wa), (0, 0))])
         elif tipo == "losa":                     # (x, z, ancho, fondo) sobre el suelo, sin estirar
             x, z, an, fo = a[2:6]
             x0, z0 = mundo(x, z)
@@ -229,10 +245,11 @@ def adornos(lz, lista, ox, oz):
                           ((x0 + 16 * an, y, z0 + 16 * fo), (32, 32)), ((x0 + 16 * an, y, z0), (32, 0))])
 
 
-ALTO_ROCA = {"Q": 40.0, "q": 66.0, "u": 28.0, "W": 44.0, "w": 66.0}
+ALTO_ROCA = {"Q": 40.0, "q": 66.0, "u": 28.0, "W": 44.0, "w": 66.0, "X": 27.0, "Y": 40.0, "y": 62.0}
 # letra de acantilado -> (textura de arriba, textura de la pared)
 ROCAS = {"Q": ("op_rocaroja", "op_paredroja"), "q": ("op_rocaroja", "op_paredroja"),
-         "u": ("op_nieve", "op_pnieve"), "W": ("op_nieve", "op_pnieve"), "w": ("op_nieve", "op_pnieve")}
+         "u": ("op_nieve", "op_pnieve"), "W": ("op_nieve", "op_pnieve"), "w": ("op_nieve", "op_pnieve"),
+         "X": ("op_cimaar", "op_paredar"), "Y": ("op_cimaar", "op_paredar"), "y": ("op_cimaar", "op_paredar")}
 
 
 def _costados(lz, rejilla, mar):
@@ -277,7 +294,7 @@ def geometria(rejilla, mar=MAR, orilla=True, extras=(), origen=(0, 0), debajo=No
             cx, cz = -256 + 16 * tx + 8, -256 + 16 * ty + 8
             if c == "~" or c == "R":
                 lz.suelo(tex, tx, ty, y=mar)
-                if orilla and ty and rejilla[ty - 1][tx] not in "~R=oQquWw":     # orilla: baja hasta el agua con espuma
+                if orilla and ty and rejilla[ty - 1][tx] not in "~R=oQquWwXYy":     # orilla: baja hasta el agua con espuma
                     x0, z0 = -256 + 16 * tx, -256 + 16 * ty
                     s0 = (16 * tx) % 32
                     lz.cara("swave_p", [((x0, SUELO, z0), (s0, 0)), ((x0, mar, z0 + 6), (s0, 16)),
@@ -321,6 +338,8 @@ def geometria(rejilla, mar=MAR, orilla=True, extras=(), origen=(0, 0), debajo=No
                 lz.mata("egrass", cx, cz + 4, 16, 14, 8)
             elif c == "z":
                 lz.mata("op_mnieve", cx, cz + 4, 16, 14, 8)
+            elif c == "Z":
+                lz.mata("op_matojo", cx, cz + 4, 16, 14, 8)
             elif c == "v":
                 lz.mata("fence_b", cx, cz + 6, 16, 16, 11, uv=(8, 0, 24, 16))
             elif c == "R":
@@ -331,7 +350,7 @@ def geometria(rejilla, mar=MAR, orilla=True, extras=(), origen=(0, 0), debajo=No
                 lz.mata("egrass_u", cx, cz + 5, 16, 12, 6)
             if bloq:
                 permisos[32 * ty + tx] = 0x8000
-            elif c in "hz":
+            elif c in "hzZ":
                 permisos[32 * ty + tx] = 0x0002                 # hierba alta: salen enemigos salvajes
             elif c == "~":
                 permisos[32 * ty + tx] = AGUA

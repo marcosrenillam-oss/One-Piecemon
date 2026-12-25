@@ -270,6 +270,35 @@ CANCIONES = {
         "F5:2 A5:1 F5:1 C5:2 A4:2 | G5:2 B5:1 G5:1 D5:2 B4:2 | C5:1 D5:1 E5:1 G5:1 A5:4 | G#5:2 E5:2 B4:4",
         (MARIMBA, CUERDAS, BAJO_PUA), "contratiempo", "acecho",
         {"bombo": "X..xX..x", "aro": "..x...x.", "pandereta": "x.xxx.xx"}, ["D_KOUEN"], ligado=0.85),
+    # Alabasta: el desierto, con la escala frigia del oasis y un paso de caravana
+    "desierto": cancion(
+        100, 8, "A A Bb A Dm Gm A A Dm C Bb A Gm Bb A A",
+        "A4:2 Bb4:1 C#5:1 E5:3 r:1 | F5:1 E5:1 C#5:1 Bb4:1 A4:4 | Bb4:2 D5:2 F5:2 E5:1 D5:1 | C#5:6 r:2 |"
+        "D5:2 E5:1 F5:1 A5:3 G5:1 | G5:2 F5:1 E5:1 D5:2 Bb4:2 | C#5:1 D5:1 E5:2 G5:1 F5:1 E5:2 | E5:4 r:4 |"
+        "A5:3 Bb5:1 A5:2 F5:2 | G5:3 A5:1 G5:2 E5:2 | F5:3 G5:1 F5:2 D5:2 | E5:2 C#5:2 A4:4 |"
+        "Bb4:1 D5:1 G5:2 Bb5:2 A5:1 G5:1 | F5:1 D5:1 F5:2 Bb5:4 |"
+        "A5:1 G5:1 F5:1 E5:1 F5:1 E5:1 D5:1 C#5:1 | A4:4 r:4",
+        (OBOE, GUITARRA, BAJO_PUA), "contratiempo", "acecho",
+        {"bombo": "X..x..x.", "aro": "..x...x.", "pandereta": "x.xxx.xx"}, ["C_HANADA"], ligado=0.9),
+    # el casino de la pirámide: un swing en menor, de los que huelen a trampa
+    "casino": cancion(
+        112, 8, "Cm Cm Fm G7 Cm Ab G7 G7 Fm Fm Cm Cm Ab Ddim G7 Cm",
+        "G4:1 C5:1 Eb5:2 r:1 D5:1 C5:2 | Eb5:1 F5:1 G5:2 r:2 C5:2 | Ab5:2 F5:1 C5:1 r:1 Ab5:1 G5:2 |"
+        "G5:1 F5:1 D5:1 B4:1 G4:4 | C5:2 Eb5:2 G5:2 C6:2 | C6:1 Bb5:1 Ab5:2 Eb5:4 |"
+        "D5:1 F5:1 Ab5:1 G5:1 F5:2 D5:2 | B4:2 D5:2 G5:2 r:2 | F5:3 Ab5:1 C6:2 Ab5:2 | F5:1 G5:1 Ab5:2 F5:4 |"
+        "Eb5:3 G5:1 C6:2 G5:2 | Eb5:1 D5:1 C5:2 G4:4 | Ab4:2 C5:2 Eb5:2 Ab5:2 | D5:2 F5:2 Ab5:2 F5:2 |"
+        "G5:2 F5:1 Eb5:1 D5:2 B4:2 | C5:4 r:4",
+        (CLARINETE, GUITARRA, BAJO_PUA), "contratiempo", "pasos",
+        {"bombo": "X...x...", "charles": "..x...x.", "aro": "......x."}, ["C_TOKIWA"], swing=True),
+    # el palacio de Alubarna: solemne y sin prisa
+    "palacio": cancion(
+        84, 8, "D A Bm F#m G D Em A D F#m G D Em A D D",
+        "D5:4 F#5:2 A5:2 | E5:4 C#5:2 E5:2 | D5:2 F#5:2 B5:4 | A5:2 F#5:2 C#5:4 |"
+        "B4:2 D5:2 G5:3 A5:1 | F#5:4 D5:4 | E5:2 G5:2 B5:2 G5:2 | A5:6 r:2 |"
+        "A5:4 D6:2 A5:2 | A5:4 F#5:4 | G5:3 A5:1 B5:4 | A5:4 F#5:4 |"
+        "G5:2 F#5:2 E5:2 G5:2 | C#5:2 E5:2 A5:4 | D6:6 A5:2 | D5:6 r:2",
+        (METALES, CUERDAS, BAJO), "colchon", "pasos", {"bombo": "X...x...", "plato": "X......."},
+        ["C_KUCHIBA"], ligado=0.97),
     # Isla de Drum: nieve que cae despacio, campanillas y una flauta que se toma su tiempo
     "nieve": cancion(
         88, 6, "Am F C G Am Dm E Am F G Em Am Dm G C E",
@@ -565,6 +594,10 @@ INTERIORES = {"AZALEA_KURT_HOUSE": "SEQ_GS_C_TAMAMUSHI", "OLIVINE_CAFE": "SEQ_GS
               # Little Garden
               "VIRIDIAN": "SEQ_GS_D_KOUEN",
               # Isla de Drum: la aldea, la clínica y las dos casas suenan a nieve
+              # Alabasta: el desierto, la taberna y el café, el casino y el palacio
+              "CERULEAN": "SEQ_GS_C_HANADA", "SAFFRON_FIGHTING_DOJO": "SEQ_GS_C_TAMAMUSHI",
+              "CERULEAN_EAST_HOUSE": "SEQ_GS_C_TAMAMUSHI", "CELADON_GAME_CORNER": "SEQ_GS_C_TOKIWA",
+              "POKEMON_LEAGUE_HALL_OF_FAME": "SEQ_GS_C_KUCHIBA",
               "PEWTER": "SEQ_GS_C_NIBI", "SS_AQUA_1F_SOUTHEAST_ROOMS": "SEQ_GS_C_NIBI",
               "PEWTER_NORTHEAST_HOUSE": "SEQ_GS_C_NIBI", "PEWTER_SOUTHWEST_HOUSE": "SEQ_GS_C_NIBI"}
 

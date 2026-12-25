@@ -1077,6 +1077,304 @@ def teleferico():
     return im
 
 
+# ---------------- Grand Line: Alabasta ----------------
+def _grano(base, motas, n, semilla, w=32, h=32):
+    im, d = _lienzo(w, h, base)
+    r = random.Random(semilla)
+    for _ in range(n):
+        x, y = r.randrange(w), r.randrange(h)
+        c = motas[r.randrange(len(motas))]
+        d.point((x, y), fill=c)
+        d.point(((x + 1) % w, y), fill=c)
+    return im
+
+
+def arena():
+    im = _grano((232, 204, 140), ((244, 220, 160), (218, 186, 122)), 34, 41)
+    d = ImageDraw.Draw(im)
+    for x, y in ((3, 8), (18, 22), (22, 5), (9, 27)):          # rizos del viento
+        d.arc((x, y, x + 9, y + 5), 200, 340, fill=(214, 182, 118))
+    return im
+
+
+def arena_pisada():
+    return _grano((208, 172, 112), ((222, 190, 130), (188, 152, 96), (160, 128, 84)), 46, 42)
+
+
+def losa():
+    im, d = _lienzo(32, 32, (214, 188, 140))
+    for y in range(0, 32, 8):
+        d.line((0, y, 31, y), fill=(178, 150, 108))
+        for x in range((y // 8 % 2) * 4, 32, 8):
+            d.line((x, y, x, y + 7), fill=(178, 150, 108))
+            d.line((x + 1, y + 1, x + 6, y + 1), fill=(230, 208, 162))
+    return im
+
+
+def pared_arenisca():
+    im, d = _lienzo(32, 32, (196, 150, 92))
+    r = random.Random(43)
+    for y in range(0, 32, 8):
+        d.line((0, y, 31, y), fill=(132, 94, 58))
+        d.line((0, y + 1, 31, y + 1), fill=(224, 184, 120))
+        x = r.randrange(6)
+        while x < 32:
+            d.line((x, y + 1, x, y + 7), fill=(150, 110, 68))
+            x += 9 + r.randrange(6)
+    return im
+
+
+def cima_arenisca():
+    im = _grano((222, 186, 120), ((236, 204, 140), (196, 158, 98)), 30, 44)
+    d = ImageDraw.Draw(im)
+    d.line((0, 31, 31, 31), fill=(150, 110, 68))
+    d.line((0, 30, 31, 30), fill=(244, 216, 156))
+    return im
+
+
+def adobe():
+    im = _grano((236, 208, 156), ((244, 222, 172), (220, 190, 138)), 26, 45)
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, 31, 1), fill=(160, 112, 70))
+    d.rectangle((0, 2, 31, 3), fill=(250, 232, 190))
+    d.rectangle((0, 29, 31, 31), fill=(188, 146, 96))
+    return im
+
+
+def _azotea(suelo, borde, claro):
+    def dibujo():
+        im, d = _lienzo(32, 32, suelo)
+        for y in range(4, 32, 8):
+            d.line((0, y, 31, y), fill=borde)
+            d.line((0, y + 1, 31, y + 1), fill=claro)
+        return im
+    return dibujo
+
+
+def puerta_arco():
+    im, d = _lienzo(16, 32)
+    d.ellipse((0, 6, 15, 20), fill=(120, 72, 40))
+    d.rectangle((0, 13, 15, 31), fill=(120, 72, 40))
+    d.ellipse((2, 8, 13, 19), fill=(70, 44, 30))
+    d.rectangle((2, 14, 13, 31), fill=(70, 44, 30))
+    for x in (5, 8, 11):
+        d.line((x, 12, x, 30), fill=(96, 62, 40))
+    d.point((11, 22), fill=(232, 196, 96))
+    return im
+
+
+def ventana_arco():
+    im, d = _lienzo(16, 16)
+    d.ellipse((2, 0, 13, 9), fill=(150, 104, 64))
+    d.rectangle((2, 4, 13, 14), fill=(150, 104, 64))
+    d.ellipse((4, 2, 11, 9), fill=(56, 70, 104))
+    d.rectangle((4, 5, 11, 13), fill=(56, 70, 104))
+    d.line((7, 2, 7, 13), fill=(120, 160, 196))
+    d.rectangle((1, 14, 14, 15), fill=(250, 232, 190))
+    return im
+
+
+def _cupula(tono, luz, sombra, borde, agujas=True):
+    def dibujo():
+        im, d = _lienzo(64, 64)
+        d.chord((6, 14, 57, 76), 180, 360, fill=tono, outline=borde)      # media naranja
+        d.chord((14, 18, 40, 56), 180, 320, fill=luz)
+        for x in (20, 32, 44):
+            d.arc((x - 9, 16, x + 9, 74), 250, 290, fill=sombra)
+        d.rectangle((4, 45, 59, 50), fill=sombra, outline=borde)
+        d.rectangle((8, 51, 55, 63), fill=(236, 208, 156), outline=borde)
+        for x in range(12, 52, 8):
+            d.rectangle((x, 54, x + 3, 61), fill=(56, 70, 104))
+        if agujas:
+            d.rectangle((30, 5, 33, 15), fill=sombra, outline=borde)
+            d.ellipse((28, 0, 35, 7), fill=luz, outline=borde)
+        return im
+    return dibujo
+
+
+def pilar():
+    im, d = _lienzo(16, 32)
+    d.rectangle((3, 4, 12, 31), fill=(214, 178, 118), outline=(128, 92, 56))
+    d.rectangle((1, 0, 14, 4), fill=(244, 216, 156), outline=(128, 92, 56))
+    d.rectangle((1, 28, 14, 31), fill=(196, 150, 92), outline=(128, 92, 56))
+    d.line((6, 6, 6, 27), fill=(244, 216, 156))
+    d.line((10, 6, 10, 27), fill=(170, 128, 80))
+    return im
+
+
+def estandarte_sol():
+    im, d = _lienzo(16, 32)
+    d.rectangle((1, 1, 14, 3), fill=(132, 94, 58))
+    d.polygon((2, 4, 13, 4, 13, 28, 8, 22, 2, 28), fill=(186, 44, 44), outline=(112, 24, 30))
+    d.ellipse((5, 9, 10, 14), fill=(248, 204, 80))
+    for x0, y0, x1, y1 in ((7, 6, 7, 7), (7, 16, 7, 17), (3, 11, 3, 11), (12, 11, 12, 11)):
+        d.line((x0, y0, x1, y1), fill=(248, 204, 80))
+    return im
+
+
+def fuente_plaza():
+    im, d = _lienzo(32, 32)
+    d.ellipse((1, 18, 30, 31), fill=(214, 188, 140), outline=(128, 92, 56))
+    d.ellipse((4, 19, 27, 28), fill=(96, 168, 224), outline=(56, 112, 176))
+    d.rectangle((13, 8, 18, 24), fill=(214, 188, 140), outline=(128, 92, 56))
+    d.ellipse((9, 6, 22, 11), fill=(230, 208, 162), outline=(128, 92, 56))
+    d.arc((5, 3, 16, 22), 180, 300, fill=(204, 232, 255), width=2)
+    d.arc((15, 3, 26, 22), 240, 360, fill=(204, 232, 255), width=2)
+    d.rectangle((15, 0, 16, 6), fill=(236, 248, 255))
+    return im
+
+
+def _toldo_de(a, b):
+    def dibujo():
+        im, d = _lienzo(64, 32)
+        d.polygon((6, 2, 57, 2, 62, 14, 1, 14), fill=a, outline=(96, 48, 40))
+        for x in range(10, 56, 12):
+            d.polygon((x, 3, x + 6, 3, x + 7, 13, x - 1, 13), fill=b)
+        for x in range(2, 60, 8):
+            d.chord((x, 9, x + 7, 18), 0, 180, fill=a)
+        for x in (5, 57):
+            d.rectangle((x, 16, x + 1, 31), fill=(132, 94, 58))
+        d.rectangle((9, 22, 54, 31), fill=(160, 112, 70), outline=(96, 64, 40))
+        for x, c in ((14, (232, 140, 60)), (22, (120, 176, 72)), (30, (232, 140, 60)), (38, (208, 72, 64)),
+                     (46, (120, 176, 72))):
+            d.ellipse((x, 19, x + 6, 24), fill=c, outline=(96, 64, 40))
+        return im
+    return dibujo
+
+
+def faro():
+    im, d = _lienzo(32, 64)
+    d.polygon((8, 63, 11, 18, 20, 18, 23, 63), fill=(240, 232, 212), outline=(110, 96, 80))
+    for y0, y1 in ((28, 36), (46, 54)):
+        d.polygon((10, y0, 21, y0, 22, y1, 9, y1), fill=(196, 68, 56))
+    d.rectangle((8, 15, 23, 18), fill=(132, 94, 58), outline=(84, 56, 36))
+    d.rectangle((11, 7, 20, 14), fill=(255, 232, 132), outline=(110, 96, 80))
+    d.line((15, 7, 15, 14), fill=(110, 96, 80))
+    d.polygon((9, 7, 15, 0, 22, 7), fill=(196, 68, 56), outline=(120, 40, 36))
+    d.rectangle((13, 55, 18, 63), fill=(84, 56, 36))
+    return im
+
+
+def pared_fuerte():
+    im, d = _lienzo(32, 32, (116, 108, 112))
+    for y in range(0, 32, 8):
+        d.line((0, y, 31, y), fill=(76, 70, 78))
+        for x in range((y // 8 % 2) * 5, 32, 11):
+            d.line((x, y, x, y + 7), fill=(76, 70, 78))
+        d.line((0, y + 1, 31, y + 1), fill=(142, 134, 134))
+    d.rectangle((13, 10, 18, 20), fill=(44, 40, 52))
+    return im
+
+
+def pared_dorada():
+    im, d = _lienzo(32, 32, (240, 214, 150))
+    for y in (0, 15, 16, 31):
+        d.line((0, y, 31, y), fill=(188, 136, 56))
+    for x in (7, 23):
+        d.rectangle((x - 3, 4, x + 3, 13), fill=(190, 52, 56), outline=(188, 136, 56))
+        d.ellipse((x - 3, 1, x + 3, 7), fill=(190, 52, 56), outline=(188, 136, 56))
+        d.line((x, 5, x, 12), fill=(255, 228, 120))
+        d.rectangle((x - 3, 20, x + 3, 30), fill=(56, 70, 104), outline=(188, 136, 56))
+    d.line((0, 1, 31, 1), fill=(255, 240, 190))
+    return im
+
+
+def pared_palacio():
+    im, d = _lienzo(32, 32, (250, 236, 204))
+    d.rectangle((0, 0, 31, 3), fill=(232, 188, 72))
+    d.line((0, 4, 31, 4), fill=(172, 128, 48))
+    for x in (8, 24):
+        d.ellipse((x - 5, 8, x + 5, 18), fill=(232, 188, 72))
+        d.rectangle((x - 5, 13, x + 5, 27), fill=(232, 188, 72))
+        d.ellipse((x - 3, 10, x + 3, 17), fill=(72, 108, 168))
+        d.rectangle((x - 3, 14, x + 3, 25), fill=(72, 108, 168))
+    d.rectangle((0, 29, 31, 31), fill=(214, 188, 140))
+    d.line((16, 6, 16, 28), fill=(224, 204, 164))
+    return im
+
+
+def piramide():
+    im, d = _lienzo(64, 64)
+    d.polygon((32, 8, 2, 63, 32, 63), fill=(248, 204, 80), outline=(150, 100, 32))
+    d.polygon((32, 8, 61, 63, 32, 63), fill=(212, 160, 52), outline=(150, 100, 32))
+    for y in range(20, 63, 8):
+        m = (y - 8) * 30 // 55
+        d.line((32 - m, y, 32, y), fill=(196, 144, 44))
+        d.line((32, y, 32 + m, y), fill=(168, 118, 36))
+    d.line((32, 10, 10, 55), fill=(255, 236, 150))
+    d.ellipse((24, 0, 40, 9), fill=(96, 148, 72), outline=(48, 88, 44))      # el cocodrilo de la cima
+    d.polygon((38, 4, 50, 6, 38, 8), fill=(96, 148, 72), outline=(48, 88, 44))
+    d.point((28, 2), fill=(255, 236, 150))
+    return im
+
+
+def pozo():
+    im, d = _lienzo(32, 32)
+    d.ellipse((2, 18, 29, 31), fill=(196, 150, 92), outline=(112, 80, 48))
+    d.ellipse((6, 19, 25, 26), fill=(72, 60, 52))
+    d.rectangle((3, 24, 28, 28), fill=(214, 178, 118), outline=(112, 80, 48))
+    for x in (5, 25):
+        d.rectangle((x, 6, x + 1, 24), fill=(132, 94, 58))
+    d.polygon((1, 8, 16, 0, 30, 8), fill=(186, 112, 64), outline=(112, 64, 40))
+    d.line((16, 8, 16, 18), fill=(112, 80, 48))
+    d.rectangle((13, 17, 19, 21), fill=(150, 104, 60), outline=(96, 64, 36))
+    return im
+
+
+def cafe_arana():
+    """El Café de la Araña: redondo, de adobe, con toldos rojos y una araña en el rótulo."""
+    im, d = _lienzo(64, 64)
+    d.chord((4, 6, 59, 52), 180, 360, fill=(224, 190, 132), outline=(128, 92, 56))
+    d.rectangle((6, 28, 57, 63), fill=(236, 208, 156), outline=(128, 92, 56))
+    d.rectangle((3, 26, 60, 31), fill=(160, 112, 70), outline=(112, 76, 48))
+    for x in (8, 44):
+        d.polygon((x, 36, x + 12, 36, x + 14, 44, x - 2, 44), fill=(188, 52, 52), outline=(112, 28, 32))
+        d.line((x + 4, 37, x + 3, 43), fill=(236, 208, 156))
+        d.line((x + 9, 37, x + 10, 43), fill=(236, 208, 156))
+        d.rectangle((x + 2, 46, x + 10, 55), fill=(56, 70, 104), outline=(128, 92, 56))
+    d.rectangle((26, 42, 37, 63), fill=(120, 72, 40), outline=(70, 44, 30))
+    d.ellipse((26, 37, 37, 46), fill=(120, 72, 40), outline=(70, 44, 30))
+    d.ellipse((24, 10, 39, 24), fill=(120, 72, 40), outline=(70, 44, 30))
+    d.ellipse((29, 15, 34, 20), fill=(30, 24, 28))
+    for dx, dy in ((-6, -3), (-6, 2), (6, -3), (6, 2)):
+        d.line((31 + (dx > 0), 17, 31 + dx + (dx > 0), 17 + dy), fill=(30, 24, 28))
+    return im
+
+
+def columna():
+    im, d = _lienzo(16, 32)
+    d.rectangle((3, 8, 12, 31), fill=(190, 170, 132), outline=(112, 96, 72))
+    d.polygon((3, 8, 6, 3, 8, 7, 12, 5, 12, 9), fill=(190, 170, 132), outline=(112, 96, 72))
+    d.line((6, 10, 6, 28), fill=(214, 196, 156))
+    d.line((10, 10, 10, 28), fill=(150, 132, 100))
+    d.rectangle((1, 27, 14, 31), fill=(170, 150, 114), outline=(112, 96, 72))
+    d.line((3, 18, 8, 20), fill=(112, 96, 72))
+    return im
+
+
+def reloj():
+    im, d = _lienzo(32, 64)
+    d.rectangle((6, 16, 25, 63), fill=(236, 208, 156), outline=(128, 92, 56))
+    d.chord((5, 4, 26, 30), 180, 360, fill=(72, 132, 200), outline=(40, 76, 136))
+    d.rectangle((14, 0, 17, 6), fill=(232, 188, 72))
+    d.rectangle((3, 16, 28, 19), fill=(196, 150, 92), outline=(128, 92, 56))
+    d.ellipse((8, 22, 23, 37), fill=(250, 246, 232), outline=(72, 108, 168))
+    d.line((15, 30, 15, 24), fill=(48, 40, 40))
+    d.line((15, 30, 20, 30), fill=(48, 40, 40))
+    for y in (42, 52):
+        d.rectangle((13, y, 18, y + 6), fill=(56, 70, 104), outline=(128, 92, 56))
+    return im
+
+
+def matojo():
+    im, d = _lienzo(16, 16)
+    for x0, x1, y in ((2, 0, 5), (5, 4, 1), (8, 9, 0), (11, 14, 3), (13, 15, 8), (7, 6, 3)):
+        d.line((8, 15, x1, y), fill=(150, 120, 60))
+        d.line((8, 15, x0, y + 3), fill=(186, 156, 84))
+    d.line((5, 15, 11, 15), fill=(112, 88, 48))
+    return im
+
+
 DIBUJOS = {"op_nieve": nieve, "op_nievep": nieve_pisada, "op_hielo": hielo, "op_pnieve": pared_nieve,
            "op_pino": pino, "op_aseco": arbol_seco, "op_chozam": _choza((150, 96, 70), (116, 70, 54)),
            "op_chozav": _choza((74, 138, 96), (52, 104, 74)), "op_chozaa": _choza((74, 116, 188), (52, 86, 150)),
@@ -1102,7 +1400,22 @@ DIBUJOS = {"op_nieve": nieve, "op_nievep": nieve_pisada, "op_hielo": hielo, "op_
            "op_volcan": volcan, "op_craneo": craneo, "op_fosiln": fosil_norte, "op_fosils": fosil_sur,
            "op_costilla": costilla, "op_costillb": costilla_b, "op_hueso": hueso, "op_cera": cera, "op_pedestal": pedestal,
            "op_lila": tienda_lila, "op_estacas": empalizada, "op_tocon": tocon, "op_hoguera": hoguera,
-           "op_arco": arco, "op_estaz": estandarte_azul, "op_estro": estandarte_rojo, "op_helecho": helecho}
+           "op_arco": arco, "op_estaz": estandarte_azul, "op_estro": estandarte_rojo, "op_helecho": helecho,
+           "op_arena": arena, "op_arenap": arena_pisada, "op_losa": losa, "op_paredar": pared_arenisca,
+           "op_cimaar": cima_arenisca, "op_adobe": adobe,
+           "op_azotea": _azotea((214, 178, 118), (170, 128, 80), (236, 204, 140)),
+           "op_azoteaz": _azotea((72, 120, 188), (48, 84, 144), (120, 168, 224)),
+           "op_azoteao": _azotea((232, 188, 72), (172, 128, 48), (255, 228, 132)),
+           "op_puertaar": puerta_arco, "op_ventar": ventana_arco,
+           "op_cupulaz": _cupula((72, 128, 204), (152, 196, 244), (48, 84, 144), (32, 52, 96)),
+           "op_cupulao": _cupula((236, 188, 64), (255, 236, 148), (184, 132, 40), (128, 88, 28)),
+           "op_cupulam": _cupula((152, 96, 176), (208, 164, 228), (108, 64, 132), (68, 40, 88)),
+           "op_cupulav": _cupula((168, 156, 132), (200, 188, 160), (124, 112, 92), (84, 76, 64), False),
+           "op_pilar": pilar, "op_bandal": estandarte_sol, "op_fuente": fuente_plaza,
+           "op_toldor": _toldo_de((188, 52, 52), (244, 224, 180)), "op_toldoa": _toldo_de((64, 116, 188), (244, 224, 180)),
+           "op_faro": faro, "op_fuerte": pared_fuerte, "op_dorado": pared_dorada, "op_palacio": pared_palacio,
+           "op_piramide": piramide, "op_pozo": pozo, "op_cafe": cafe_arana, "op_columna": columna,
+           "op_reloj": reloj, "op_matojo": matojo}
 
 
 # las piezas del barco de Alvida, recortadas de la lámina por barco_recortar.py ("a_" + nombre)

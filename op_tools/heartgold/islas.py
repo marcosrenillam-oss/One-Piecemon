@@ -1480,6 +1480,236 @@ def isla_drum():
                 matriz=None, ancho=3, alto=3, rejilla=p.rejilla(), edificios=p.edificios, puertas=p.puertas,
                 bloqueos=p.bloqueos, adornos=a)
 
+def alabasta():
+    """El reino del desierto, según su atlas: al sur el puerto amurallado de Nanohana con su faro; al
+    este el oasis de Katorea; el río Sandora cruzando de norte a sur con dos puentes; en el centro las
+    ruinas de Erumalu y, al oeste, el Café de la Araña; más allá el oasis amurallado de Rainbase con su
+    casino de la pirámide; al noroeste Yuba, medio enterrada; y al nordeste Alubarna sobre su muralla,
+    con el palacio de las cúpulas doradas."""
+    p = Plano(4, 3, fondo="~")
+    a = []
+    r = random.Random(14)
+
+    def mata(tex, x, z, ancho, alto, caida=8, base=16.0, uv=None):
+        a.append(("mata", tex, x, z, ancho, alto, caida, base, uv or (0, 0, ancho, alto)))
+
+    def camino(*puntos):
+        for (x0, z0), (x1, z1) in zip(puntos, puntos[1:]):
+            p.caja(min(x0, x1), min(z0, z1), max(x0, x1) + 4, max(z0, z1) + 4, "c")
+
+    def casa(x0, x1, z, alto=30, pared="op_adobe", techo="op_azotea", fondo=3, puerta=None, ventanas=True):
+        """Casa de azotea plana: su frente en la línea z (la puerta, en la casilla (puerta, z - 1))."""
+        y = 16 + alto
+        a.append(("muro", pared, x0, x1, 16, y, float(z), 0))
+        a.append(("losa", techo, x0, z - fondo, x1 - x0, fondo, float(y)))
+        for x in (x0, x1):
+            a.append(("lado", pared, float(x), float(z - fondo), float(z), 16, y))
+        p.bloqueos.update((x, zz) for x in range(x0, x1) for zz in range(z - fondo, z))
+        hueco = puerta if puerta is not None else (x0 + x1) // 2
+        mata("op_puertaar", hueco + 0.5, z + 0.04, 16, 26, 0, 16.0, (0, 0, 16, 32))
+        if ventanas:
+            for x in range(x0, x1):
+                if abs(x - hueco) >= 2 and (x - x0) % 2 == 0 and x + 1 < x1 + 0:
+                    mata("op_ventar", x + 1.0, z + 0.04, 14, 14, 0, 16.0 + alto - 20, (0, 0, 16, 16))
+
+    def cupula(tex, x, z, lado, alto_base):
+        mata(tex, x, z, lado, lado, lado // 6, float(alto_base), (0, 0, 64, 64))
+
+    def palma(x, z):
+        mata("op_palmera", x + 0.5, z + 0.9, 32, 64, 14, 16.0, (0, 0, 32, 64))
+        p.bloqueos.add((x, z))
+
+    def cosa(tex, x, z, ancho=16, alto=16, uv=None, ocupa=((0, 0),), caida=6):
+        mata(tex, x + 0.5, z + 0.9, ancho, alto, caida, 16.0, uv or (0, 0, ancho, alto))
+        p.bloqueos.update((x + i, z + j) for i, j in ocupa)
+
+    # ---- la tierra: desierto hasta la costa
+    for z0, x0, x1, z1 in ((3, 10, 118, 8), (8, 5, 122, 36), (36, 2, 125, 74), (74, 6, 122, 80),
+                           (80, 40, 78, 84), (80, 96, 116, 83)):
+        p.caja(x0, z0, x1, z1, "s")
+
+    # ---- caminos del desierto
+    camino((56, 58), (56, 46))                       # de Nanohana a Erumalu
+    camino((56, 46), (34, 46))                       # al Café de la Araña
+    camino((34, 46), (34, 52), (28, 52))             # y a Rainbase
+    camino((56, 40), (102, 40))                      # el puente norte, hacia Alubarna
+    camino((56, 46), (56, 40))
+    camino((102, 40), (102, 34))
+    camino((76, 70), (100, 70))                      # el puente sur, hacia Katorea
+    camino((16, 38), (16, 22))                       # de Rainbase a Yuba
+
+    # ---- Nanohana: el puerto amurallado
+    p.caja(41, 62, 77, 82, "l")
+    p.caja(40, 61, 78, 62, "X")
+    p.caja(40, 62, 41, 82, "X")
+    p.caja(77, 62, 78, 82, "X")
+    p.caja(55, 61, 61, 62, "l")                      # la puerta norte
+    p.caja(77, 70, 78, 74, "l")                      # la puerta este
+    p.caja(55, 58, 61, 61, "c")
+    for x in (54, 61):
+        cosa("op_pilar", x, 62, 16, 40, (0, 0, 16, 32))
+        mata("op_bandal", x + 0.5, 63.0, 16, 32, 2, 30.0, (0, 0, 16, 32))
+    casa(67, 73, 70, 30, puerta=69)                  # la taberna del puerto
+    mata("op_jarra", 71.0, 70.08, 32, 16, 0, 34.0)
+    casa(44, 50, 70, 30, "op_adobe", "op_azotea")    # la perfumería, de cúpula morada
+    cupula("op_cupulam", 47.0, 68.5, 56, 46)
+    for x0 in (42, 72):                              # las dos torres de cúpula azul
+        casa(x0, x0 + 4, 66, 40, "op_adobe", "op_azotea", ventanas=False)
+        cupula("op_cupulaz", x0 + 2.0, 64.6, 52, 56)
+    casa(49, 54, 67, 28)
+    casa(63, 67, 66, 28)
+    casa(43, 52, 80, 26, "op_adobe", "op_azoteaz")   # los almacenes del muelle, de tejado azul
+    casa(64, 74, 80, 26, "op_adobe", "op_azoteaz")
+    casa(43, 48, 76, 28)
+    casa(70, 76, 76, 28)
+    cosa("op_fuente", 63, 72, 32, 24, (0, 0, 32, 32), ((-1, 0), (0, 0)))
+    for x, z, tex in ((50, 73, "op_toldor"), (52, 77, "op_toldoa")):
+        cosa(tex, x, z, 40, 32, (0, 0, 64, 32), ((-1, 0), (0, 0)))
+    for x, z in ((54, 68), (61, 68), (54, 79), (61, 79)):
+        palma(x, z)
+    for x, z in ((53, 81), (62, 81), (63, 81), (75, 78)):
+        cosa("op_barril", x, z, 16, 16)
+    p.objeto(CARTEL, 54, 64)
+
+    # el muelle y el faro
+    p.caja(56, 84, 60, 93, "=")
+    cosa("op_faro", 35, 78, 32, 72, (0, 0, 32, 64), ((0, 0), (-1, 0), (1, 0)))
+    for x, z in ((30, 86), (68, 88), (90, 86), (20, 85)):
+        p.poner(x, z, "R")
+
+    # ---- el río Sandora, con sus dos puentes y la cascada del norte
+    p.caja(82, 6, 87, 80, "A")
+    for z in (40, 70):
+        p.caja(82, z, 87, z + 4, "=")
+    mata("op_cascada", 84.5, 6.2, 80, 72, 6, 16.0, (0, 0, 32, 64))
+    for z in range(10, 78, 6):
+        if not (38 <= z <= 46 or 66 <= z <= 76):
+            palma(80 if z % 12 else 88, z)
+
+    # ---- Katorea: el oasis verde y el fuerte rebelde
+    p.caja(90, 56, 120, 78, ".")
+    camino((90, 70), (112, 70))
+    camino((104, 70), (104, 66))
+    p.caja(92, 74, 118, 76, "A")                     # las acequias
+    p.caja(102, 74, 106, 76, ".")
+    for x0 in (90, 95):
+        p.caja(x0, 58, x0 + 3, 64, "H")
+    casa(100, 112, 64, 34, "op_fuerte", "op_azoteaz", 4, puerta=105)
+    for x in (101.5, 109.5):
+        mata("op_bandal", x, 64.1, 16, 32, 2, 28.0, (0, 0, 16, 32))
+    casa(91, 96, 69, 26)
+    casa(114, 119, 69, 26)
+    for x, z in ((90, 66), (98, 60), (116, 58), (119, 62), (113, 77), (93, 77), (108, 77), (97, 67), (112, 66)):
+        palma(x, z)
+
+    # ---- Erumalu: las ruinas enterradas
+    casa(62, 72, 52, 22, "op_paredar", "op_arena", 4, ventanas=False)
+    cupula("op_cupulav", 67.0, 50.4, 72, 36)
+    for x, z in ((60, 44), (64, 44), (70, 44), (74, 48), (50, 50), (52, 54), (64, 56), (70, 56), (76, 54),
+                 (48, 42), (74, 38), (62, 38)):
+        cosa("op_columna", x, z, 16, 28 + 4 * r.randrange(2), (0, 0, 16, 32))
+    for x, z in ((48, 56), (66, 38), (78, 46), (46, 38)):
+        cosa("op_aseco", x, z, 32, 48, (0, 0, 32, 64), caida=12)
+    for x, z in ((74, 55), (50, 44), (52, 38)):
+        cosa("op_ruina", x, z, 32, 24, (0, 0, 32, 32), ((-1, 0), (0, 0), (1, 0)))
+    p.objeto(CARTEL, 61, 56)
+
+    # ---- el Café de la Araña
+    mata("op_cafe", 37.0, 44.05, 96, 72, 14, 16.0, (0, 0, 64, 64))
+    p.bloqueos.update((x, z) for x in range(34, 40) for z in range(41, 44))
+    for x, z in ((33, 44), (41, 44)):
+        cosa("op_cactus", x, z, 32, 32, (0, 0, 32, 32))
+
+    # ---- Rainbase: el oasis amurallado y el casino
+    p.caja(4, 38, 30, 68, "l")
+    p.caja(3, 37, 31, 38, "X")
+    p.caja(3, 38, 4, 68, "X")
+    p.caja(30, 38, 31, 68, "X")
+    p.caja(3, 68, 31, 69, "X")
+    p.caja(30, 52, 31, 56, "l")                      # la puerta este
+    p.caja(16, 37, 20, 38, "l")                      # y la norte, hacia Yuba
+    p.caja(5, 58, 29, 61, "A")                       # el canal y su puente
+    p.caja(16, 58, 20, 61, "=")
+    casa(10, 24, 49, 34, "op_dorado", "op_azoteao", 6, puerta=17, ventanas=False)
+    mata("op_piramide", 17.0, 46.0, 160, 104, 20, 50.0, (0, 0, 64, 64))
+    for x in (12.0, 22.0):
+        mata("op_bandal", x, 49.1, 16, 32, 2, 30.0, (0, 0, 16, 32))
+    casa(5, 9, 56, 28)
+    casa(24, 29, 46, 30)
+    casa(5, 10, 67, 28, "op_adobe", "op_azoteaz")
+    casa(23, 29, 67, 28)
+    for x, z, tex in ((8, 63, "op_toldor"), (25, 63, "op_toldoa"), (26, 56, "op_toldor")):
+        cosa(tex, x, z, 40, 32, (0, 0, 64, 32), ((-1, 0), (0, 0)))
+    for x, z in ((8, 50), (27, 50), (12, 63), (22, 63), (6, 40), (27, 40), (13, 55), (21, 55)):
+        palma(x, z)
+    p.objeto(CARTEL, 26, 54)
+
+    # ---- Yuba: el pozo, las casas medio enterradas y la excavación
+    p.caja(7, 10, 30, 28, "s")
+    cosa("op_pozo", 18, 18, 32, 32, (0, 0, 32, 32), ((-1, 0), (0, 0), (1, 0), (0, -1)))
+    casa(8, 13, 16, 14, ventanas=False)
+    casa(22, 28, 15, 12, ventanas=False)
+    casa(24, 29, 25, 14, ventanas=False)
+    for x0, z0, x1, z1 in ((8, 22, 14, 23), (8, 27, 14, 28), (8, 23, 9, 27)):
+        p.caja(x0, z0, x1, z1, "X")                  # el borde de la zanja
+    for x, z in ((6, 12), (30, 20), (14, 12)):
+        cosa("op_aseco", x, z, 32, 48, (0, 0, 32, 64), caida=12)
+    for x, z in ((11, 25), (28, 29), (25, 32)):
+        cosa("op_hueso", x, z, 32, 16, (0, 0, 64, 32))
+    p.objeto(CARTEL, 20, 28)
+
+    # ---- el paso rocoso, al norte
+    for x0, z0, x1, z1 in ((34, 6, 46, 14), (38, 18, 52, 24), (50, 6, 66, 12), (62, 20, 74, 28), (34, 28, 48, 33),
+                           (72, 8, 79, 16)):
+        p.caja(x0, z0 + 1, x1, z1 - 1, "Y")
+        p.caja(x0 + 1, z0, x1 - 1, z1, "Y")
+
+    # ---- Alubarna: la capital sobre su muralla
+    p.caja(90, 6, 121, 33, "l")
+    p.caja(89, 5, 122, 6, "y")
+    p.caja(89, 6, 90, 34, "Y")
+    p.caja(121, 6, 122, 34, "Y")
+    p.caja(89, 33, 122, 34, "Y")
+    p.caja(101, 33, 107, 34, "l")                    # la puerta, con su escalinata
+    p.caja(102, 34, 106, 38, "#")
+    for x in (100, 107):
+        cosa("op_pilar", x, 34, 16, 48, (0, 0, 16, 32))
+        mata("op_bandal", x + 0.5, 35.0, 16, 32, 2, 36.0, (0, 0, 16, 32))
+    casa(97, 111, 14, 44, "op_palacio", "op_azoteao", 6, puerta=104, ventanas=False)
+    cupula("op_cupulao", 104.0, 11.6, 104, 58)
+    for x0 in (93, 111):
+        casa(x0, x0 + 4, 13, 58, "op_palacio", "op_azoteao", 4, ventanas=False)
+        cupula("op_cupulao", x0 + 2.0, 11.4, 56, 74)
+    casa(114, 120, 22, 30, "op_adobe", "op_azoteaz")
+    cosa("op_reloj", 93, 22, 32, 88, (0, 0, 32, 64), ((0, 0), (-1, 0), (1, 0)))
+    casa(91, 97, 30, 28)
+    casa(113, 119, 30, 28)
+    for x, z, tex in ((111, 24, "op_toldor"), (118, 26, "op_toldoa"), (99, 27, "op_toldoa")):
+        cosa(tex, x, z, 40, 32, (0, 0, 64, 32), ((-1, 0), (0, 0)))
+    for x, z in ((98, 18), (110, 18), (98, 24), (110, 24), (101, 16), (107, 16), (91, 9), (120, 9)):
+        palma(x, z)
+    cosa("op_fuente", 100, 21, 32, 24, (0, 0, 32, 32), ((-1, 0), (0, 0)))
+    p.objeto(CARTEL, 108, 31)
+
+    # ---- cactus, huesos y piedras por las dunas
+    ocupado = set(p.bloqueos)
+    for x, z in ((32, 60), (46, 58), (30, 70), (44, 74), (22, 74), (12, 72), (66, 30), (56, 22), (44, 40),
+                 (76, 24), (94, 46), (116, 46), (120, 52), (96, 52), (34, 16), (26, 34), (44, 68), (72, 60),
+                 (48, 30), (58, 32), (112, 42), (8, 34)):
+        if p.g[z][x] == "s" and (x, z) not in ocupado:
+            if r.random() < 0.7:
+                cosa("op_cactus", x, z, 32, 24 + 8 * r.randrange(2), (0, 0, 32, 32))
+            else:
+                cosa("op_hueso", x, z, 32, 16, (0, 0, 64, 32))
+    for x, z in ((30, 30), (54, 16), (68, 16), (78, 34), (94, 38), (110, 50), (14, 76), (38, 76)):
+        if p.g[z][x] == "s" and (x, z) not in p.bloqueos:
+            cosa("op_roca", x, z, 32, 24, (0, 0, 32, 32))
+
+    p.puertas = {"taberna": (69, 69), "cafe": (37, 43), "casino": (17, 48), "palacio": (104, 13)}
+    return dict(nombre="Alabasta", clave="alabasta", mapa=52, mapa_nombre="MAP_CERULEAN",
+                matriz=None, ancho=4, alto=3, rejilla=p.rejilla(), edificios=p.edificios, puertas=p.puertas,
+                bloqueos=p.bloqueos, adornos=a)
+
 
 COSTA = 8          # casillas de bosque alrededor de cada isla antes de que empiece el mar
 
@@ -1531,6 +1761,9 @@ def enmarcar(isla):
             a[3] += d
             a[6] += d
             a[7] += d
+        elif a[0] == "lado":
+            a[3] += d
+            a[4] += d
         else:
             a[3] += d
         adornos.append(tuple(a))
@@ -1547,7 +1780,8 @@ EAST_BLUE = [enmarcar(i) for i in (villa_foosha(), barco_alvida(), shells_town()
 # El juego de área 3 usa los edificios 2 y las texturas 3; el 4, los 3 y 4; el 5, los 4 y 5; el 8, los 7 y 8
 GRAND_LINE = [("map_matrix_0047_D27R0101", 3, enmarcar(whiskey_peak())),
               ("map_matrix_0002_D01R0101", 4, enmarcar(little_garden())),
-              ("map_matrix_0003_D02R0101", 5, enmarcar(isla_drum()))]
+              ("map_matrix_0003_D02R0101", 5, enmarcar(isla_drum())),
+              ("map_matrix_0006_D05R0101", 8, enmarcar(alabasta()))]
 EDIFICIOS_DE_AREA = {2: 0, 3: 2, 4: 3, 5: 4, 8: 7}
 TEXTURAS_DE_AREA = {2: 2, 3: 3, 4: 4, 5: 5, 8: 8}
 # por dónde se cruza de un mundo al siguiente, en casillas del plano de cada isla (todo agua):
@@ -1559,6 +1793,8 @@ GRAND_LINE[0][2]["salida"] = (101, 56)
 GRAND_LINE[1][2]["llegada"] = (52, 92)      # Little Garden: en la cala
 GRAND_LINE[1][2]["salida"] = (60, 92)
 GRAND_LINE[2][2]["llegada"] = (53, 92)      # Isla de Drum: junto al muelle
+GRAND_LINE[2][2]["salida"] = (41, 92)
+GRAND_LINE[3][2]["llegada"] = (58, 94)      # Alabasta: al pie del muelle de Nanohana
 
 
 def _mundo(islas):

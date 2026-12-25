@@ -652,10 +652,254 @@ SOLDADO = _corta([_t("Estocada", "acero", F, 60, {}, "Pincha con la lanza.", ani
                   _t("Bola de Nieve", "hielo", S, 50, {}, "Una bola bien apretada.", anim="ICY_WIND"),
                   _t("Formación", "normal", E, 0, DEF, "Cierra filas.", anim="HARDEN")])
 
+# ---- Alabasta (nombres de las láminas) ----
+def _ar(nombre, pot, extra, desc, clase=S, anim=None, **kw):
+    return _t(nombre, "tierra", clase, pot, extra, desc, anim=anim, **kw)
+
+
+def _fu(nombre, pot, extra, desc, clase=S, **kw):
+    return _t(nombre, "fuego", clase, pot, extra, desc, **kw)
+
+
+def _ac(nombre, pot, extra, desc, **kw):
+    return _t(nombre, "acero", F, pot, extra, desc, **kw)
+
+
+def _yo(nombre, extra, desc, tipo="normal"):
+    return _t(nombre, tipo, E, 0, extra, desc)
+
+
+CROCODILE = _nueva([
+    _ar("Disparo de Arena", 40, {}, "Lanza arena comprimida."),
+    _ar("Corte Arenoso", 55, {"crit": 1}, "Una lámina de arena corta.", F),
+    _ar("Arenas Flotantes", 60, {"flinch": 20}, "La arena sube y golpea."),
+    _ac("Gancho Arrastre", 70, {"flinch": 10}, "Lo atrae con el garfio."),
+    _ar("Deshidratación", 60, {"drenar": 1}, "Le roba la humedad."),
+    _yo("Muro de Arena", DEF2, "Levanta un muro de arena.", "tierra"),
+    _ar("Sables de Arena", 25, {"multi": 1}, "Varios sables de arena.", F),
+    _ar("Barján", 90, {}, "Una gran ola de arena."),
+    _ar("Desierto Seco", 70, {"defmenos": 30}, "Reseca el suelo entero."),
+    _ar("Arenas Tormenta", 80, {}, "Un remolino de arena."),
+    _ar("Desert Spada", 100, {"crit": 1}, "Una espada de arena enorme.", F),
+    _ar("Clavijas Arena", 80, {"flinch": 20}, "Púas de arena bajo los pies.", F),
+    _ar("Arenas Dispersas", 50, {"precmenos": 100}, "Arena a los ojos."),
+    _ar("Desert Encierro", 85, {"flinch": 30}, "Lo encierra en arena dura."),
+    _ar("Absorción Árida", 80, {"drenar": 1}, "Drena y se recupera."),
+    _yo("Barrera Secante", DEF, "Arena que reseca al que toca.", "tierra"),
+    _ar("Tornado Desierto", 100, {}, "Un tornado de arena."),
+    _ar("Estaca Arenosa", 105, {"crit": 1}, "Una estaca gigante.", F),
+    _ar("Ground Death", 110, {"defmenos": 40}, "El suelo se vuelve mortal."),
+    _ar("Lanza Arenosa", 120, {}, "Una lanza perforante."),
+    _ar("Ciclón Desierto", 140, {}, "Todo el desierto de golpe.", prec=85, pp=5),
+])
+MR1 = _nueva([
+    _ac("Tajo", 40, {}, "Corta con el brazo."),
+    _ac("Corte Recto", 45, {"crit": 1}, "Un tajo largo y recto."),
+    _ac("Corte Cruzado", 60, {"crit": 1}, "Dos cortes en cruz."),
+    _ac("Ráfaga de Tajos", 25, {"multi": 1}, "Cortes rapidísimos."),
+    _yo("Cuerpo Cuchilla", ATQ, "Su cuerpo se vuelve filo.", "acero"),
+    _yo("Defensa Metálica", DEF2, "Dureza de acero.", "acero"),
+    _ac("Corte Lateral", 75, {}, "Un barrido amplio."),
+    _ac("Paso de Hoja", 65, {"prio": 1}, "Avanza cortando."),
+    _ac("Corte Ascendente", 80, {"flinch": 20}, "Corta hacia arriba."),
+    _ac("Corte Bajante", 90, {}, "Cae con todo el filo."),
+    _ac("Spar Claw", 95, {"crit": 1}, "Los dedos son garras."),
+    _ac("Corte Circular", 90, {}, "Gira cortando."),
+    _ac("Corte en Línea", 90, {}, "Cortes en línea recta."),
+    _ac("Corte de Área", 95, {}, "Filo por todas partes."),
+    _ac("Filo Perseguidor", 90, {}, "Una cuchilla que no suelta."),
+    _ac("Barrido Láminas", 100, {}, "Una oleada de láminas."),
+    _ac("Corte Dividido", 100, {"defmenos": 30}, "Parte la guardia."),
+    _yo("Cuerpo de Acero", DEF2, "Endurece todo el cuerpo.", "acero"),
+    _ac("Corte Desgarro", 110, {}, "Un tajo muy profundo."),
+    _ac("Lluvia de Cortes", 120, {}, "Cortes desde arriba."),
+    _ac("Atomic Spurt", 150, {}, "La descarga definitiva.", prec=85, pp=5),
+])
+DOUBLEFINGER = _nueva([
+    _ac("Stinger Finger", 40, {}, "Una púa desde el dedo.", anim="lanza"),
+    _ac("Púa Dispersa", 25, {"multi": 1}, "Púas en abanico.", anim="lanza"),
+    _ac("Stinger Step", 60, {"prio": 1}, "Un paso lleno de púas."),
+    _ac("Púa Ascendente", 65, {}, "Púas desde el suelo."),
+    _ac("Double Stinger", 40, {"doble": 1}, "Dos púas a la vez.", anim="lanza"),
+    _ac("Lluvia de Púas", 25, {"multi": 1}, "Púas desde arriba."),
+    _ac("Púa Lateral", 75, {"defmenos": 30}, "Un arco de espinas."),
+    _ac("Paso Espinoso", 70, {"flinch": 20}, "Deja un rastro de púas."),
+    _ac("Pinza de Púas", 85, {"crit": 1}, "Dos paredes que se cierran."),
+    _ac("Púa Punzante", 90, {}, "Una púa larguísima.", anim="lanza"),
+    _ac("Aro Espinoso", 80, {"flinch": 20}, "Un anillo de espinas."),
+    _ac("Púa en Cruz", 85, {"crit": 1}, "Púas en cruz."),
+    _yo("Muro de Púas", DEF2, "Una defensa que pincha.", "acero"),
+    _ac("Estallido Espina", 95, {}, "Las púas estallan."),
+    _ac("Tornado de Púas", 95, {}, "Gira llena de púas."),
+    _ac("Agujas Rastreo", 85, {}, "Agujas que persiguen.", anim="lanza"),
+    _ac("Camino Espinoso", 100, {}, "Una línea de espinas."),
+    _ac("Ráfaga Espinosa", 30, {"multi": 1}, "Una ráfaga de púas.", anim="lanza"),
+    _ac("Rejilla de Púas", 105, {"precmenos": 30}, "Una red de pinchos."),
+    _ac("Doble Oleada", 65, {"doble": 1}, "Dos oleadas seguidas."),
+    _ac("Púas Totales", 140, {}, "Púas por todo el cuerpo.", prec=85, pp=5),
+])
+BONCLAY = _nueva([
+    _t("Paso de Ballet", "lucha", F, 40, {}, "Un golpe bailando.", anim="golpe"),
+    _t("Patada Elegante", "lucha", F, 50, {"flinch": 20}, "Patada con gracia.", anim="patada"),
+    _t("Giro Danzante", "lucha", F, 60, {"precmenos": 30}, "Gira y golpea."),
+    _t("Barrido Ballet", "lucha", F, 60, {"flinch": 30}, "Le barre los pies.", anim="patada"),
+    _yo("Finta Teatral", {"confundir": 1}, "Una mueca que confunde."),
+    _yo("Pose con Gracia", VEL, "Una pose que le anima."),
+    _t("Patada Gemela", "lucha", F, 40, {"doble": 1}, "Dos patadas seguidas.", anim="patada"),
+    _t("Remolino Danza", "lucha", F, 75, {}, "Una estela elegante."),
+    _t("Salto con Gracia", "lucha", F, 80, {"flinch": 20}, "Cae con una patada."),
+    _t("Estocada Punta", "lucha", F, 85, {"defmenos": 30}, "Patada de punta.", anim="patada"),
+    _yo("Danza Provoca", {"baja": "ataque"}, "Un baile que descoloca."),
+    _t("Serie de Giros", "lucha", F, 25, {"multi": 1}, "Giros sin parar."),
+    _yo("Teatro Sombras", {"baja": "punteria"}, "Siluetas que engañan."),
+    _t("Patada en Arco", "lucha", F, 95, {}, "Una patada enorme.", anim="patada"),
+    _yo("Pasos Ilusorios", EVA, "Pasos imposibles de seguir."),
+    _yo("Danza del Cisne", CURA, "Un baile que repone."),
+    _t("Patada Giratoria", "lucha", F, 100, {"flinch": 20}, "Gira pateando.", anim="patada"),
+    _yo("Desplante", ATQ2, "Un gesto dramático."),
+    _yo("Fantasía Ballet", CURA, "Carisma que cura."),
+    _yo("Mane Mane", ATQ, "Imita a otro un instante."),
+    _t("Gran Ballet", "lucha", F, 140, {"confunde": 40}, "Su número final.", prec=85, pp=5),
+])
+ACE_AL = _nueva([
+    _fu("Puño Ígneo", 45, {"quemar": 10}, "Un puño en llamas.", F),
+    _fu("Lanza de Fuego", 55, {}, "Una llamarada recta."),
+    _fu("Onda Ígnea", 60, {"quemar": 20}, "Una onda de fuego."),
+    _fu("Estallido Ígneo", 70, {}, "Una explosión de llamas."),
+    _fu("Círculo de Fuego", 70, {"quemar": 20}, "Un aro ardiente."),
+    _fu("Bala de Fuego", 80, {}, "Una esfera de fuego."),
+    _fu("Lluvia Ígnea", 25, {"multi": 1}, "Llamas desde arriba."),
+    _fu("Pilar de Fuego", 90, {}, "Una columna ardiendo."),
+    _fu("Tormenta Brasas", 75, {"quemar": 40}, "Brasas por todas partes."),
+    _yo("Muro de Fuego", DEF2, "Una barrera de llamas.", "fuego"),
+    _fu("Hiken", 100, {}, "El gran puño de fuego."),
+    _fu("Cruz Ígnea", 95, {"quemar": 20}, "Llamas en cruz."),
+    _fu("Columnas Fuego", 100, {}, "Columnas que brotan."),
+    _fu("Cadena Ígnea", 90, {"quemar": 40}, "Llamas que se enrollan."),
+    _fu("Remolino Ígneo", 100, {}, "Un torbellino de fuego."),
+    _fu("Hotarubi", 35, {"multi": 1}, "Luciérnagas que estallan."),
+    _fu("Lluvia de Fuego", 105, {}, "Un aguacero de llamas."),
+    _fu("Higan", 110, {"quemar": 30}, "Una onda descomunal."),
+    _fu("Enkai", 120, {}, "Un mar en círculo."),
+    _fu("Shinka Shiranui", 130, {}, "Lo envuelve en llamas."),
+    _fu("Llama Suprema", 150, {"quemar": 30}, "Todo su fuego.", prec=85, pp=5),
+])
+VIVI = _nueva([
+    _ac("Golpe de Bastón", 40, {}, "Un golpe con su bastón.", anim="golpe"),
+    _ac("Lanzar Daga", 50, {"precmenos": 20}, "Una daga certera.", anim="lanza"),
+    _yo("Bomba de Humo", {"baja": "punteria"}, "Una cortina de humo."),
+    _yo("Danza Hipnótica", {"confundir": 1}, "Un abanico que marea."),
+    _ac("Peacock Slasher", 80, {"crit": 1}, "Un abanico de plumas."),
+    _yo("Auxilios", CURA, "Primeros auxilios."),
+    _yo("Orden Táctica", EVA, "Instrucciones claras."),
+    _t("Lazo Contención", "normal", F, 55, {"paralizar": 30}, "Lo ata con el lazo.", anim="lanza"),
+    _yo("Señal Alabasta", {"punteria": 1}, "Marca el punto débil."),
+    _yo("Provocar", {"baja": "ataque"}, "Palabras muy firmes."),
+    _yo("Inspirar", ATQ, "Sube la moral."),
+    _yo("Desvío Táctico", EVA, "Cambia de posición."),
+    _ac("Ataque Decidido", 85, {"flinch": 20}, "Golpea sin dudar.", anim="golpe"),
+    _yo("Motivación Real", {"purificar": 1}, "Se sacude el mal estado."),
+    _ac("Lluvia de Dagas", 25, {"multi": 1}, "Dagas en ráfaga.", anim="lanza"),
+    _yo("Danza Engaño", {"baja": "punteria"}, "Pasos que confunden."),
+    _yo("Maniobra Agente", {"proteger": 1}, "Se esfuma un turno."),
+    _yo("Apoyo Logístico", CURA, "Reparte provisiones."),
+    _yo("Liderazgo Real", ATQ2, "Voz de princesa."),
+    _t("Asalto Conjunto", "normal", F, 120, {}, "Un ataque de todos.", anim="carrera"),
+    _t("Voluntad Real", "normal", S, 140, {}, "Por su pueblo.", prec=85, pp=5, anim="final"),
+])
+
+# secundarios y fauna de Alabasta: repertorio abreviado
+MR4 = _corta([
+    _ac("Bateazo Bruto", 70, {}, "Un batazo tremendo.", anim="golpe"),
+    _t("Bola Explosiva", "fuego", S, 75, {}, "Una bola con mecha."),
+    _t("Lluvia de Bolas", "fuego", S, 25, {"multi": 1}, "Muchas bolas seguidas."),
+    _t("Pared Explosiva", "fuego", S, 90, {}, "Una fila de estallidos."),
+    _t("Rebote Explosivo", "fuego", S, 85, {"flinch": 20}, "La bola rebota."),
+    _ac("Bateazo Oleada", 90, {}, "El aire sale disparado."),
+    _t("Gran Bomba 4", "fuego", S, 120, {}, "Su bola más gorda.", prec=85, pp=5),
+])
+MERRY = _corta([
+    _ar("Excavación", 60, {}, "Sale de debajo.", F),
+    _ar("Topo Invocado", 65, {}, "Un topo asoma y muerde.", F),
+    _ar("Ráfaga Subsuelo", 70, {}, "La tierra se levanta."),
+    _ar("Embestida Drophy", 80, {"flinch": 20}, "Carga convertida en topo.", F),
+    _ar("Estampida Topos", 30, {"multi": 1}, "Topos por todas partes.", F),
+    _yo("Presa Terrenal", {"baja": "velocidad"}, "Le hunde los pies.", "tierra"),
+    _ar("Gran Excavación", 110, {}, "Revienta el suelo.", F),
+])
+LASSOO = _corta([
+    _t("Lanzar Bola", "fuego", S, 60, {}, "Escupe una bola."),
+    _t("Triple Bola", "fuego", S, 25, {"multi": 1}, "Tres disparos."),
+    _t("Rebote de Bola", "fuego", S, 70, {}, "La bola bota hacia él."),
+    _yo("Ladrido Fiero", {"baja": "ataque"}, "Un ladrido que asusta."),
+    _t("Bola Pesada", "acero", S, 90, {}, "Una bola de hierro."),
+    _t("Carrera y Bola", "normal", F, 80, {}, "Corre y dispara."),
+    _t("Ladrido en Área", "normal", S, 85, {"flinch": 20}, "Ondas de ladridos."),
+])
+PELL = _corta([
+    _t("Garra del Halcón", "cielo", F, 70, {"crit": 1}, "Un zarpazo veloz."),
+    _t("Garra Ascendente", "cielo", F, 80, {"flinch": 20}, "Corta mientras sube."),
+    _t("Ala Cortante", "cielo", F, 75, {}, "Barre con las alas."),
+    _t("Plumas Afiladas", "cielo", S, 25, {"multi": 1}, "Plumas como flechas."),
+    _t("Vuelo Rápido", "cielo", F, 70, {"prio": 1}, "Llega antes que nadie."),
+    _t("Picado de Halcón", "cielo", F, 100, {}, "Cae en picado."),
+    _yo("Cielo Protector", DEF2, "Se cubre con las alas.", "cielo"),
+])
+CHAKA = _corta([
+    _ac("Tajo de Duna", 75, {}, "Un corte preciso."),
+    _ac("Corte Veloz", 25, {"multi": 1}, "Tajos encadenados."),
+    _ac("Estocada Rayo", 85, {"prio": 1}, "Embiste con la espada."),
+    _t("Mordida Chacal", "sombra", F, 80, {"flinch": 20}, "Un mordisco feroz."),
+    _yo("Paso del Chacal", VEL, "Se mueve como el viento."),
+    _t("Forma del Chacal", "sombra", F, 95, {}, "Ataca como una fiera."),
+    _yo("Aullido Desierto", {"baja": "defensa"}, "Un aullido que encoge."),
+])
+DUGONG = _corta([_t("Golpe Marcial", "lucha", F, 60, {}, "Un golpe de escuela.", anim="golpe"),
+                 _t("Giro Acuático", "mar", S, 65, {}, "Un remolino de agua."),
+                 _t("Chapoteo", "mar", S, 50, {"precmenos": 30}, "Salpica a los ojos.")])
+CAMELLO = _corta([_t("Embestida Larga", "normal", F, 65, {"flinch": 20}, "Carga a zancadas."),
+                  _t("Coz Trasera", "normal", F, 70, {}, "Una coz hacia atrás."),
+                  _yo("Arenazo", {"baja": "punteria"}, "Levanta arena.", "tierra")])
+PATO = _corta([_t("Aleteo Fuerte", "cielo", F, 60, {}, "Golpea con las alas."),
+               _t("Picotazo Pato", "cielo", F, 65, {"flinch": 20}, "Un pico muy duro.", anim="golpe"),
+               _t("Ráfaga Alada", "cielo", S, 75, {}, "Viento de sus alas.")])
+BANANAWANI = _corta([_t("Dentellada", "mar", F, 85, {"flinch": 20}, "Una boca enorme.", anim="golpe"),
+                     _t("Lanzar Plátano", "planta", S, 55, {}, "Escupe un plátano."),
+                     _t("Golpe de Cola", "normal", F, 80, {}, "Barre con la cola.", anim="patada")])
+SANDORA = _corta([_t("Mordida Brutal", "sombra", F, 90, {}, "Fauces del desierto.", anim="golpe"),
+                  _t("Pedrada", "tierra", S, 75, {}, "Escupe una roca."),
+                  _t("Garrazo Terrenal", "tierra", F, 85, {"flinch": 20}, "Araña el suelo.", anim="golpe")])
+WARUSAGI = _corta([_t("Picotazo Ladrón", "cielo", F, 60, {}, "Picotea y escapa.", anim="golpe"),
+                   _t("Vuelo Travieso", "cielo", F, 55, {"prio": 1}, "Pasa rozando.", anim="carrera"),
+                   _yo("Graznido", {"baja": "defensa"}, "Un chillido molesto.", "cielo")])
+SOLDADO_AL = _corta([_ac("Estocada", 65, {}, "Pincha con la lanza.", anim="golpe"),
+                     _yo("Defensa Firme", DEF, "Levanta el escudo."),
+                     _ac("Lanzar Lanza", 75, {}, "La lanza vuela.", anim="lanza")])
+REBELDE = _corta([_ac("Tajo Rebelde", 65, {}, "Un sablazo."),
+                  _t("Lanzar Piedra", "tierra", S, 55, {}, "Una piedra del camino."),
+                  _yo("Cortina de Humo", {"baja": "punteria"}, "No se ve nada.")])
+TASHIGI = _corta([_ac("Tajo Marino", 65, {}, "Corte reglamentario."),
+                  _ac("Estocada Justa", 75, {"crit": 1}, "Busca el hueco."),
+                  _yo("Guardia de Filo", DEF, "La hoja por delante.", "acero"),
+                  _ac("Paso Veloz", 70, {"prio": 1}, "Avanza cortando."),
+                  _ac("Corte Triple", 30, {"multi": 1}, "Tres tajos seguidos.")])
+KOZA = _corta([_t("Golpe Rebelde", "lucha", F, 65, {}, "Un puñetazo firme.", anim="golpe"),
+               _t("Patada de Arena", "tierra", F, 60, {"precmenos": 30}, "Arena y pie.", anim="patada"),
+               _yo("Grito de Guerra", ATQ, "Se llena de rabia."),
+               _t("Carga Decidida", "normal", F, 85, {"flinch": 20}, "Va de frente.", anim="carrera")])
+KAROO = _corta([_yo("Ánimo Desierto", CURA, "Se da ánimos."),
+                _yo("Galope Veloz", VEL, "Corre en círculos."),
+                _yo("Estela de Arena", {"baja": "punteria"}, "Levanta una nube.", "tierra"),
+                _t("Salto de Dunas", "normal", F, 70, {"flinch": 20}, "Cae desde una duna.")])
+
 PERSONAJES = {
     "chopper": CHOPPER, "wapol": WAPOL, "dalton": DALTON, "chess": CHESS, "kuromarimo": KUROMARIMO,
     "chessmarimo": CHESSMARIMO, "lapahn": LAPAHN, "bear": BEAR, "walkie": WALKIE, "reno": RENO, "cabra": CABRA,
     "soldado_dr": SOLDADO,
+    "crocodile": CROCODILE, "mr1": MR1, "doublefinger": DOUBLEFINGER, "bonclay": BONCLAY, "ace_al": ACE_AL,
+    "vivi": VIVI, "mr4": MR4, "merry": MERRY, "lassoo": LASSOO, "pell": PELL, "chaka": CHAKA, "dugong": DUGONG,
+    "camello": CAMELLO, "pato": PATO, "bananawani": BANANAWANI, "sandora": SANDORA, "warusagi": WARUSAGI,
+    "soldado_al": SOLDADO_AL, "rebelde": REBELDE, "tashigi": TASHIGI, "koza": KOZA, "karoo": KAROO,
     "dorry": DORRY, "brogy": BROGY, "mr3": MR3, "goldenweek": GOLDENWEEK, "trex": TREX, "tricera": TRICERA,
     "sauro": SAURO, "ptero": PTERO, "smilodon": SMILODON, "pez": PEZ,
     "igaram": IGARAM, "missmonday": MISSMONDAY, "mr5": MR5, "valentine": VALENTINE, "robin": ROBIN,
@@ -667,7 +911,9 @@ PERSONAJES = {
 }
 # los secundarios de la Grand Line llevan el repertorio abreviado (_corta)
 CORTAS = ("russell", "mira", "kato", "vela", "mr13", "friday", "mr9", "trex", "tricera", "sauro", "ptero", "smilodon", "pez",
-          "chess", "kuromarimo", "chessmarimo", "lapahn", "bear", "walkie", "reno", "cabra", "soldado_dr")
+          "chess", "kuromarimo", "chessmarimo", "lapahn", "bear", "walkie", "reno", "cabra", "soldado_dr",
+          "mr4", "merry", "lassoo", "pell", "chaka", "dugong", "camello", "pato", "bananawani", "sandora",
+          "warusagi", "soldado_al", "rebelde", "tashigi", "koza", "karoo")
 for _quien, _lista in PERSONAJES.items():
     _n = [t[0] for t in _lista]
     assert _n == sorted(_n) if _quien in CORTAS else _n == NIVELES, _quien

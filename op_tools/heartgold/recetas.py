@@ -615,3 +615,207 @@ RECETAS.update({
     "nina_dr": R("dp_twin", pc={"pelo": "#885030", "ropa": "#e88098", "lazo": "#f8f8ff"},
                  pb={"pelo": "#885030", "ropa": "#e88098", "lazo": "#f8f8ff"}),
 })
+
+
+# ---- Alabasta: ropa de desierto y gente del reino ----
+def turbante(c="#f4f4fc", s="#c0c4d8", b="#585868", franja=None, caida=4):
+    """Paño enrollado en la cabeza que cae por los lados y la nuca. caida: cuánto baja."""
+    out = []
+    anchos = {-1: 4, 0: 6, 1: 7, 2: 8, 3: 8, 4: 8, 5: 8}
+    for dirs in ("du", "l"):
+        for y, ancho in anchos.items():
+            x0, x1 = 16 - ancho, 16 + ancho
+            for x in range(x0, x1):
+                col = b if x in (x0, x1 - 1) or y == -1 else (s if x > x1 - 4 or y == 5 else c)
+                if franja and y == 3 and col != b:
+                    col = franja
+                out.append((dirs, x, y, col, "t"))
+    for x0, borde in ((7, 7), (23, 24)):
+        for y in range(6, 8 + caida):
+            out += [("du", x0, y, b if x0 == borde else c, "t"), ("du", x0 + 1, y, b if x0 + 1 == borde else s, "t")]
+    out += [("l", x, y, c if x < 22 else s, "t") for x in (20, 21, 22, 23) for y in range(6, 8 + caida)]
+    return out
+
+
+def pelo_rapado(c="#c8c8d4", s="#9090a0"):
+    """El pelo cortado al uno sobre una cabeza calva."""
+    out = []
+    for y, x0, x1 in ((1, 13, 19), (2, 11, 21), (3, 10, 22), (4, 10, 22), (5, 10, 13), (5, 19, 22)):
+        out += [("du", x, y, s if (x + y) % 3 == 0 else c, "t") for x in range(x0, x1)]
+    for y, x0, x1 in ((1, 13, 20), (2, 11, 22), (3, 10, 23), (4, 14, 23), (5, 16, 23)):
+        out += [("l", x, y, s if (x + y) % 3 == 0 else c, "t") for x in range(x0, x1)]
+    out += [("u", x, y, s if (x + y) % 3 == 0 else c, "t") for x in range(10, 22) for y in (5, 6, 7)]
+    return out
+
+
+def velo(c="#f4f0fc", s="#c8c0e0", largo=8):
+    """Velo que cae por detrás y enmarca la cara."""
+    out = []
+    for y in range(-5, -2):
+        ancho = 4 if y == -5 else 6
+        for x in range(16 - ancho, 16 + ancho):
+            out += [("d", x, y, s if x > 18 else c, "o"), ("u", x, y, s if x > 18 else c, "o")]
+    out += [("d", x, y, c if x < 16 else s, "o") for x in (8, 9, 22, 23) for y in range(-3, largo)]
+    out += [("u", x, y, s if x > 19 or x < 11 else c, "o") for x in range(9, 23) for y in range(-2, largo)]
+    out += [("l", x, y, s if x > 20 else c, "o") for x in range(18, 23) for y in range(-4, largo)]
+    out += [("l", x, y, c, "o") for x in range(11, 18) for y in (-5, -4)]
+    return out
+
+
+def capa_corta(c="#e8d8b0", s="#b8a070"):
+    """Capa de viaje sobre los hombros."""
+    out = [(d, x, y, c if x < 17 else s, "o") for d in "du" for x in range(11, 21) for y in (3, 4)]
+    out += [("u", x, y, c if x < 17 else s, "o") for x in range(12, 20) for y in (5, 6, 7)]
+    out += [("l", x, y, c if x < 16 else s, "o") for x in range(12, 21) for y in (3, 4, 5)]
+    return out
+
+
+def pompones(c="#f8f8ff", s="#c0c0d8"):
+    bola = [".cc.", "cccs", "cccs", ".ss."]
+    out = []
+    for dirs, x0s in (("du", (7, 21)), ("l", (19,))):
+        for x0 in x0s:
+            out += [(dirs, x0 + i, -5 + j, c if ch == "c" else s, "o")
+                    for j, f in enumerate(bola) for i, ch in enumerate(f) if ch != "."]
+    return out
+
+
+def maquillaje():
+    """Las pestañas pintadas y los coloretes de bailarín."""
+    return [("d", x, y, "#2898a8", "o") for x, y in ((12, -2), (13, -1), (18, -1), (19, -2))] + \
+           [("d", 11, 2, "#f07898", "o"), ("d", 12, 2, "#f07898", "o"), ("d", 19, 2, "#f07898", "o"),
+            ("d", 20, 2, "#f07898", "o"), ("l", 12, -2, "#2898a8", "o"), ("l", 12, 2, "#f07898", "o")]
+
+
+def cicatriz_cara(c="#8c2830"):
+    """La costura que cruza la cara de lado a lado."""
+    return [("d", x, 1, c, "o") for x in range(11, 21)] + [("d", x, y, c, "o") for x in (12, 14, 17, 19) for y in (0, 2)] + \
+           [("l", x, 1, c, "o") for x in range(9, 15)] + [("l", 12, 0, c, "o"), ("l", 12, 2, c, "o")]
+
+
+def garfio(c="#f8d030", s="#b08020"):
+    """El garfio dorado, en la mano izquierda."""
+    out = []
+    for dirs, x0, m in (("d", 21, 1), ("u", 10, -1), ("l", 13, -1)):
+        out += [(dirs, x0, 5, c, "o"), (dirs, x0, 6, c, "o"), (dirs, x0 + m, 6, s, "o"), (dirs, x0, 7, c, "o"),
+                (dirs, x0 + m, 8, c, "o"), (dirs, x0 + 2 * m, 7, s, "o"), (dirs, x0 + 2 * m, 6, c, "o")]
+    return out
+
+
+def puro(c="#a86838", ascua="#f86030"):
+    return [("d", 18, 3, c, "o"), ("d", 19, 3, c, "o"), ("d", 20, 3, ascua, "o"), ("l", 9, 3, c, "o"),
+            ("l", 8, 3, c, "o"), ("l", 7, 3, ascua, "o"), ("l", 7, 2, "#d8d8e0", "o")]
+
+
+def cinta_cabeza(c="#d02830", s="#901820"):
+    out = [(d, x, -3, c if x < 18 else s, "o") for d in "du" for x in range(9, 23)]
+    out += [("l", x, -3, c if x < 18 else s, "o") for x in range(9, 22)]
+    out += [("u", x, y, s, "o") for x, y in ((19, -2), (20, -1), (21, 0))] + [("l", 22, -2, s, "o"), ("l", 22, -1, c, "o")]
+    return out
+
+
+def embozo(c="#284890", s="#182c60"):
+    """Pañuelo que tapa media cara."""
+    out = [("d", x, y, s if x > 18 else c, "o") for x in range(10, 22) for y in (2, 3)]
+    out += [("l", x, y, c, "o") for x in range(9, 17) for y in (2, 3)]
+    return out
+
+
+def gafas_frente(montura="#806840", cristal="#90d8f0"):
+    out = []
+    for x0 in (11, 17):
+        out += [("d", x0 + i, -4, montura, "o") for i in range(4)] + [("d", x0, -3, montura, "o"),
+                ("d", x0 + 3, -3, montura, "o"), ("d", x0 + 1, -3, cristal, "o"), ("d", x0 + 2, -3, cristal, "o")]
+    out += [("l", x, -4, montura, "o") for x in range(10, 15)] + [("l", 11, -3, cristal, "o"), ("l", 12, -3, cristal, "o")]
+    return out
+
+
+def visera_cuatro(rojo="#d03038"):
+    """El 4 de la gorra y la camiseta del bateador."""
+    cuatro = ((0, 0), (0, 1), (1, 1), (2, 0), (2, 1), (2, 2))
+    return [("d", 14 + x, -4 + y, rojo, "o") for x, y in cuatro] + [("d", 14 + x, 4 + y, rojo, "o") for x, y in cuatro] + \
+           [("u", 14 + x, 4 + y, rojo, "o") for x, y in cuatro]
+
+
+def marcas_ojos(c="#683890"):
+    return [("d", x, y, c, "o") for x in (12, 19) for y in (1, 2, 3)] + [("l", 12, y, c, "o") for y in (1, 2)]
+
+
+def barba_larga(c="#e8e8f0", s="#b0b0c0"):
+    out = [("d", x, y, s if x > 17 else c, "o") for y, x0, x1 in ((2, 12, 20), (3, 12, 20), (4, 13, 19), (5, 14, 18))
+           for x in range(x0, x1) if not (y == 2 and x in (15, 16))]
+    out += [("l", x, y, c, "o") for y, x0, x1 in ((2, 10, 14), (3, 10, 16), (4, 11, 15)) for x in range(x0, x1)]
+    return out
+
+
+RECETAS.update({
+    # la banda con la ropa de desierto de sus láminas
+    "zoro_al": R("waiter", "waiter", pc={"pelo": "#58c048", "chaleco": "#2c6840", "camisa": "#e8d8b0"},
+                 pb={"chaleco": "#2c6840", "camisa": "#e8d8b0"}, senas=capa_corta("#f0e8d0", "#c8b890") + espadas()),
+    "nami_al": R("misty", "lady", pc={"pelo": "#f08828"}, pb={"blanco": "#9868c0", "adorno": "#f8d868"},
+                 senas=velo() + pendientes()),
+    "usopp_al": R("black_belt", "dp_collector", pc={"pelo": "#302830"}, pb={"ropa": "#c0985c"},
+                  senas=turbante("#d8b878", "#a88850", "#584028") + gafas_frente() + nariz_larga(largo=3)),
+    "sanji_al": R("volkner", "giovanni", pc={"pelo": "#f0d048"}, pb={"traje": "#303458"},
+                  senas=capa_corta("#a8c8f0", "#6890c8") + [("d", x, y, "#f0d048", "o") for x in (16, 17, 18, 19)
+                                                            for y in (-1, 0)]),
+    "vivi_al": R("beauty", "lady", pc={"pelo": "#68b8e8"}, pb={"blanco": "#b898d8", "adorno": "#f8d868"},
+                 senas=velo() + pendientes(), cae=["pelo"]),
+    "vivi_princesa": R("beauty", "lady", pc={"pelo": "#68b8e8"}, pb={"blanco": "#f8e0ec", "adorno": "#e888b0"},
+                       senas=corona() + pendientes(), cae=["pelo"]),
+    # Baroque Works
+    "crocodile": R("lance", "lance", pc={"pelo": "#282430"}, pb={"capa": "#2c2830", "pelo": "#383038"},
+                   senas=cuello_piel("#c8b090", "#806848") + cicatriz_cara() + puro() + garfio()),
+    "mr1": R("roughneck", "roughneck", pc={"piel": "#a86840", "ropa": "#282830"},
+             pb={"ropa": "#282830", "piel": "#a86840"}, senas=pelo_rapado() + cuello_piel()),
+    "doublefinger": R("beauty", "beauty", pc={"pelo": "#283898", "ropa": "#303c98"},
+                      pb={"ropa": "#303c98", "pelo": "#283898"},
+                      senas=rizos("#283898", "#4860c0", "#141c50") + cuello_piel("#f8f8ff", "#c0c0d8") + pendientes(),
+                      cae=["pelo"]),
+    "bonclay": R("school_kid", "captain", pc={"pelo": "#202028"},
+                 pb={"abrigo": "#f088b0", "traje": "#3868b8", "oro": "#f8f8ff"},
+                 senas=pompones() + maquillaje() + cuello_piel("#f8f8ff", "#e0c0d0")),
+    "mr4": R("dp_collector", "dp_collector", pc={"pelo": "#28386c", "ropa": "#e8e8f0"}, pb={"ropa": "#e8e8f0"},
+             senas=visera_cuatro()),
+    "merry": R("mom", "cashier_f", pc={"pelo": "#882838", "cinta": "#882838"},
+               pb={"ropa": "#588038", "falda": "#383050"},
+               senas=rizos("#882838", "#b84858", "#481420") + gafas("#f0f0f8", "#e890a0") + cuello_piel()),
+    # el reino
+    "pell": R("professor_oak", "professor_oak", pc={"ropa": "#f0f0f8", "pelo": "#f0f0f8"},
+              pb={"ropa": "#f0f0f8", "bata": "#f0f0f8"},
+              senas=turbante(franja="#585098") + marcas_ojos()),
+    "chaka": R("lance", "lance", pc={"pelo": "#181820", "piel": "#c08858"},
+               pb={"capa": "#2c5040", "pelo": "#181820", "piel": "#c08858"}, senas=[
+                   (d, x, 3, "#d8b040", "o") for d in "du" for x in range(11, 21)], cae=["pelo"]),
+    "cobra": R("lance", "lance", pc={"pelo": "#281c20"}, pb={"capa": "#5c3090", "pelo": "#281c20"},
+               senas=barba_corta("#281c20") + bigote("#281c20") +
+               [(d, x, 3, "#e8c040", "o") for d in "du" for x in range(11, 21)], cae=["pelo"]),
+    "koza": R("volkner", "lance", pc={"pelo": "#f0c840"}, pb={"capa": "#b82830", "pelo": "#382830"},
+              senas=gafas("#285890")),
+    "toto": R("expert_m", pc={"ropa": "#8c6c48", "barba": "#e8e8e8"}, pb={"ropa": "#8c6c48"},
+              senas=turbante("#e8e0d0", "#b8ac90", "#685840")),
+    "terracotta": R("mom", "parasol_lady", pc={"pelo": "#983030", "cinta": "#983030"},
+                    pb={"ropa": "#b83850", "sombrilla": "#f0e8e0", "pelo": "#983030"},
+                    senas=rizos("#983030", "#c85048", "#501418") + pendientes()),
+    "ace_al": R("cowgirl", "chuck", pc={"sombrero": "#e87828", "pelo": "#282430", "ropa": "#c08060"},
+                pb={"pantalon": "#283048"}, senas=pecas() + [(d, x, 3, "#d02830" if x % 2 else "#f0a0a0", "o")
+                                                             for d in "du" for x in range(12, 20)]),
+    # soldados, rebeldes y vecinos
+    "capitan_al": R("volkner", "captain", pc={"pelo": "#c89848"}, pb={"abrigo": "#2c4c98", "traje": "#e8e8f0"},
+                    senas=gorro_alto("#2c4c98", "#1c3068", "#101838", 3)),
+    "soldado_al": R("policeman", "sailor", pc={"uniforme": "#e8e8f0"}, pb={"blanco": "#e8e8f0", "panuelo": "#2c4c98"},
+                    senas=gorro_alto("#c8d0e0", "#98a0b8", "#404860", 3)),
+    "rebelde": R("dp_youngster", "youngster", pc={"gorra": "#382830", "ropa": "#a86848"},
+                 pb={"camisa": "#a86848", "pantalon": "#584838"}, senas=cinta_cabeza()),
+    "rebelde_f": R("cashier_f", "youngster", pc={"pelo": "#587848"}, pb={"camisa": "#c8b080", "pantalon": "#685038"},
+                   senas=turbante("#e8dcc0", "#b0a078", "#605038", caida=1)),
+    "mercader_al": R("expert_m", pc={"ropa": "#e8e0c8", "barba": "#f0f0f0"}, pb={"ropa": "#e8e0c8"},
+                     senas=turbante() + barba_larga()),
+    "bailarina_al": R("beauty", "beauty", pc={"pelo": "#382030", "ropa": "#9048a8"},
+                      pb={"ropa": "#9048a8", "pelo": "#382030"}, senas=velo("#b878d0", "#8848a8", 7) + pendientes(),
+                      cae=["pelo"]),
+    "pastor_al": R("bug_catcher", "bug_catcher", pc={"pelo": "#704828", "camisa": "#e8d8a8", "pantalon": "#a88858"},
+                   pb={"camisa": "#e8d8a8", "pantalon": "#a88858"}, senas=turbante("#e8d8a8", "#b8a070", "#685030")),
+    "guarda_al": R("black_belt", "captain", pc={"pelo": "#2c4890"}, pb={"abrigo": "#2c4890", "traje": "#e0d0a8"},
+                   senas=turbante("#3858a8", "#223878", "#101c48", "#e8c860") + embozo()),
+})

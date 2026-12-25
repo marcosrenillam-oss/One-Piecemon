@@ -358,6 +358,71 @@ def nevada(d):
         d.point((x + 1, y), fill=(232, 240, 252))
 
 
+def desierto(d):
+    """Alabasta: cielo sin una nube, dunas, cúpulas lejanas y arena."""
+    degradado(d, 0, 70, (96, 168, 232), (232, 220, 188), 9)
+    d.ellipse((204, 8, 224, 28), fill=(255, 246, 200))
+    for x, ancho, alto in ((150, 9, 14), (166, 13, 20), (184, 8, 12)):       # la ciudad, a lo lejos
+        d.rectangle((x - ancho, 62 - alto, x + ancho, 66), fill=(196, 160, 116))
+        d.chord((x - ancho, 62 - alto - ancho, x + ancho, 62 - alto + ancho), 180, 360, fill=(212, 178, 120))
+    for centro, radio, base, color in ((20, 90, 66, (214, 170, 108)), (236, 110, 70, (202, 156, 96)),
+                                       (104, 130, 76, (228, 188, 122))):
+        d.chord((centro - radio, base - 18, centro + radio, base + 40), 180, 360, fill=color)
+    degradado(d, 74, AL, (220, 180, 112), (246, 214, 148), 6)
+    r = random.Random(29)
+    for _ in range(300):
+        x, y = r.randrange(AN), r.randrange(78, AL)
+        d.line((x, y, x + 3 + (y - 74) // 24, y), fill=(198, 156, 94) if r.random() < 0.6 else (252, 232, 178))
+    for x in (14, 232):                                                      # cactus en las orillas
+        d.rounded_rectangle((x - 4, 58, x + 4, 100), 4, fill=(84, 148, 88), outline=(44, 100, 60))
+        d.rounded_rectangle((x - 14, 66, x - 8, 82), 3, fill=(84, 148, 88), outline=(44, 100, 60))
+        d.rectangle((x - 9, 77, x - 3, 82), fill=(84, 148, 88))
+        d.rounded_rectangle((x + 8, 72, x + 14, 88), 3, fill=(84, 148, 88), outline=(44, 100, 60))
+        d.rectangle((x + 3, 83, x + 9, 88), fill=(84, 148, 88))
+
+
+def casino(d):
+    """Dentro de la pirámide: piedra oscura, ventanales al agua, lámparas y alfombra."""
+    degradado(d, 0, 76, (30, 26, 52), (66, 48, 80), 8)
+    for x in range(18, AN, 74):
+        d.rounded_rectangle((x, 14, x + 44, 64), 18, fill=(40, 108, 132), outline=(200, 164, 72), width=2)
+        for y in range(28, 62, 9):
+            d.line((x + 6, y, x + 38, y), fill=(74, 156, 172))
+        d.ellipse((x + 12, 36, x + 26, 43), fill=(30, 72, 76))               # algo nada ahí detrás
+    for x in (2, 76, 150, 224):
+        d.rectangle((x + 4, 0, x + 10, 76), fill=(96, 70, 92))
+        d.ellipse((x, 22, x + 14, 36), fill=(255, 212, 112))
+        d.ellipse((x + 4, 26, x + 10, 32), fill=(255, 248, 208))
+    d.rectangle((0, 70, AN, 76), fill=(200, 164, 72))
+    degradado(d, 76, AL, (116, 34, 52), (164, 52, 68), 5)
+    for y in range(82, AL, 10):
+        for x in range((y // 10 % 2) * 12, AN, 24):
+            d.polygon([(x, y), (x + 4, y - 3), (x + 8, y), (x + 4, y + 3)], fill=(196, 120, 72))
+
+
+def palacio(d):
+    """El salón real de Alubarna: mármol claro, columnas, estandartes con un sol y alfombra."""
+    degradado(d, 0, 76, (214, 196, 164), (244, 232, 204), 8)
+    for x in (44, 108, 172):
+        d.rectangle((x, 6, x + 40, 58), fill=(56, 92, 164), outline=(204, 164, 64))
+        d.polygon([(x, 58), (x + 20, 68), (x + 40, 58)], fill=(56, 92, 164))
+        d.ellipse((x + 12, 22, x + 28, 38), fill=(244, 204, 84))
+        for dx, dy in ((0, -13), (13, 0), (0, 13), (-13, 0), (9, -9), (9, 9), (-9, 9), (-9, -9)):
+            d.line((x + 20 + dx * 2 // 3, 30 + dy * 2 // 3, x + 20 + dx, 30 + dy), fill=(244, 204, 84), width=2)
+    for x in (10, 88, 152, 230):
+        d.rectangle((x, 0, x + 16, 76), fill=(236, 224, 200), outline=(168, 144, 112))
+        for dx in (4, 8, 12):
+            d.line((x + dx, 6, x + dx, 70), fill=(196, 176, 144))
+        d.rectangle((x - 3, 68, x + 19, 76), fill=(204, 164, 64))
+        d.rectangle((x - 3, 0, x + 19, 6), fill=(204, 164, 64))
+    degradado(d, 76, AL, (176, 152, 128), (224, 204, 176), 5)
+    for y in range(80, AL, 9):
+        d.line((0, y, AN, y), fill=(160, 136, 112))
+    d.polygon([(100, 76), (156, 76), (216, AL), (40, AL)], fill=(56, 92, 164))
+    d.line((100, 76, 40, AL), fill=(204, 164, 64), width=2)
+    d.line((156, 76, 216, AL), fill=(204, 164, 64), width=2)
+
+
 # zona -> (pintor, fondo del juego que ocupa, mapas que lo usan)
 ZONAS = {
     "prado": (prado, 0, ["NEW_BARK"]),
@@ -368,7 +433,10 @@ ZONAS = {
     "muelle": (muelle, 1, ["MAHOGANY", "CIANWOOD"]),
     "salon": (salon, 8, ["ECRUTEAK_DANCE_THEATER", "PALLET_TOWN_REDS_HOUSE_1F", "PALLET_TOWN_BLUES_HOUSE_1F",
                          "PALLET_TOWN_REDS_HOUSE_2F", "PALLET_TOWN_BLUES_HOUSE_2F", "VIRIDIAN_NORTHEAST_HOUSE",
-                         "VIRIDIAN_TRAINER_HOUSE_1F"]),
+                         "VIRIDIAN_TRAINER_HOUSE_1F", "SAFFRON_FIGHTING_DOJO", "CERULEAN_EAST_HOUSE"]),
+    "desierto": (desierto, 11, ["CERULEAN"]),
+    "casino": (casino, 12, ["CELADON_GAME_CORNER"]),
+    "palacio": (palacio, 13, ["POKEMON_LEAGUE_HALL_OF_FAME"]),
     "puerto": (puerto, 4, ["GOLDENROD"]),
     "cactus": (cactus_peak, 10, ["PALLET"]),
     "selva": (selva_volcanes, 9, ["VIRIDIAN"]),
@@ -434,7 +502,7 @@ def instalar(phg):
         casillas, pal = hecho[zona]
         miembros[3 + fondo] = casillas
         for hora in range(3):
-            tinte = HORAS[hora] if zona not in ("salon",) else HORAS[0]
+            tinte = HORAS[hora] if zona not in ("salon", "casino", "palacio") else HORAS[0]
             miembros[176 + 3 * fondo + hora] = _paleta(miembros[176 + 3 * fondo + hora], pal, tinte)
     open(ruta, "wb").write(nsbmd.narc_escribir(miembros, fnt))
 
@@ -470,7 +538,7 @@ def _fondos_del_juego(phg):
 
 if __name__ == "__main__":
     if sys.argv[1] == "vista":
-        hoja = Image.new("RGB", (AN * 4 + 6, AL * 3 + 4), "black")
+        hoja = Image.new("RGB", (AN * 4 + 6, AL * 4 + 6), "black")
         for k, zona in enumerate(ZONAS):
             idx, pal = _indices(pinta(zona))
             hoja.paste(Image.fromarray(pal[idx - 1]), ((k % 4) * (AN + 2), (k // 4) * (AL + 2)))

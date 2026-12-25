@@ -93,6 +93,45 @@ HUECO_DR = {"wapol": 3, "lapahn": 3}             # contornos con roturas más gr
 PIES_DR = ("dalton", "chess", "kuromarimo", "chessmarimo")
 
 
+# Alabasta: recortes de sus láminas (heartgold/laminas/al_*.webp)
+_AL = os.path.join(AQUI, "..", "..", "heartgold", "laminas", "al_")
+VARIOS.update({
+    "crocodile": (_AL + "crocodile", (1092, 205, 1262, 462), (1296, 205, 1474, 462)),
+    "crocodile_arena": (_AL + "crocodile", (1090, 610, 1272, 862), (1288, 610, 1476, 862)),
+    "mr1": (_AL + "agentes", (1182, 159, 1296, 278), (1328, 159, 1446, 278)),
+    "mr1_acero": (_AL + "agentes", (1160, 344, 1304, 466), (1316, 344, 1464, 466)),
+    "doublefinger": (_AL + "agentes", (1180, 631, 1290, 742), (1344, 631, 1444, 742)),
+    "puas": (_AL + "agentes", (1172, 838, 1302, 972), (1326, 838, 1456, 972)),
+    "bonclay": (_AL + "bonclay", (905, 132, 1140, 396), (1232, 132, 1494, 396)),
+    "bon_nami": (_AL + "bonclay", (916, 748, 1122, 985), (1248, 748, 1432, 985)),
+    "mr4": (_AL + "mr4", (918, 101, 1082, 292), (1158, 101, 1342, 292)),
+    "merry": (_AL + "mr4", (606, 394, 744, 518), (608, 552, 744, 652)),
+    "merry_topo": (_AL + "mr4", (1374, 394, 1512, 518), (1374, 552, 1512, 648)),
+    "lassoo": (_AL + "mr4", (648, 756, 806, 852), (660, 874, 794, 974)),
+    "lassoo_arma": (_AL + "mr4", (1162, 754, 1324, 846), (1174, 866, 1304, 966)),
+    "pell": (_AL + "guardianes", (18, 772, 106, 946), (116, 772, 202, 946)),
+    "pell_alado": (_AL + "guardianes", (226, 772, 350, 946), (354, 772, 468, 946)),
+    "chaka": (_AL + "guardianes", (796, 764, 884, 950), (896, 764, 990, 950)),
+    "chacal": (_AL + "guardianes", (1036, 764, 1146, 950), (1146, 764, 1254, 950)),
+    "vivi": (_AL + "reino", (416, 190, 500, 356), (502, 190, 584, 356)),
+    "koza": (_AL + "reino", (484, 504, 582, 662), (618, 504, 722, 662)),
+    "ace_al": (_AL + "marina", (762, 144, 924, 302), (952, 144, 1068, 302)),
+    "tashigi": (_AL + "marina", (772, 634, 924, 812), (952, 634, 1064, 812)),
+    "dugong": (_AL + "fauna", (22, 172, 128, 314), (132, 172, 238, 314)),
+    "camello": (_AL + "fauna", (800, 165, 896, 312), (896, 165, 990, 312)),
+    "pato": (_AL + "fauna", (22, 415, 132, 580), (138, 415, 236, 580)),
+    "bananawani": (_AL + "fauna", (780, 428, 908, 560), (902, 428, 1012, 560)),
+    "sandora": (_AL + "fauna", (14, 686, 134, 872), (134, 686, 254, 872)),
+    "soldado_al": (_AL + "fauna", (882, 676, 962, 787), (964, 690, 1038, 787)),
+    "rebelde": (_AL + "fauna", (880, 798, 960, 912), (968, 806, 1040, 912)),
+    "warusagi": (_AL + "npcs", (1318, 842, 1440, 976), (1428, 856, 1526, 976)),
+    "karoo": (_AL + "karoo", (1228, 146, 1330, 282), (1390, 146, 1484, 282)),
+})
+PIES_AL = ("crocodile", "crocodile_arena", "mr1", "mr1_acero", "doublefinger", "puas", "bonclay", "bon_nami",
+           "pell", "pell_alado", "chaka", "chacal", "koza", "ace_al", "tashigi", "vivi")
+BLANCOS_AL = ("mr4", "merry", "merry_topo", "dugong", "pato", "soldado_al", "rebelde", "pell", "pell_alado")
+
+
 def _crece(m):
     n = m.copy()
     n[1:] |= m[:-1]
@@ -131,6 +170,33 @@ def _por_contorno(lamina, caja, hueco=1, pies=False):
         fuera |= gris & bajo
     a = np.dstack([A, np.where(fuera, 0, 255)]).astype(np.uint8)
     return Image.fromarray(a, "RGBA")
+
+
+def _la_mayor(img):
+    a = np.array(img).copy()
+    etq, tam = L._componentes(a[..., 3] > 0)
+    a[etq != int(np.argmax(tam[1:])) + 1, 3] = 0
+    ys, xs = np.nonzero(a[..., 3])
+    return Image.fromarray(a[ys.min():ys.max() + 1, xs.min():xs.max() + 1], "RGBA")
+
+
+def _sin_papel(img, lamina, caja, margen=10, desde=0.0):
+    """Fuera el papel que queda encerrado (entre las piernas, bajo el arma): es del mismo color
+    que el del borde del recorte, así que la ropa blanca, que es más azulada, se salva."""
+    A = np.array(lamina.crop(caja)).astype(int)
+    orla = np.concatenate([A[0], A[-1], A[:, 0], A[:, -1]])
+    orla = orla[orla.min(axis=1) > 175]
+    papel = np.median(orla, axis=0)
+    a = np.array(img).copy()
+    rgb = a[..., :3].astype(int)
+    crema = rgb[..., 0] - rgb[..., 2] >= papel[0] - papel[2] - 9
+    cerca = (np.abs(rgb - papel).max(axis=2) <= margen) & crema & (a[..., 3] > 0)
+    etq, tam = L._componentes(cerca)
+    for i in range(1, len(tam)):
+        if tam[i] >= 45 and np.nonzero(etq == i)[0].min() >= desde * a.shape[0]:
+            a[etq == i, 3] = 0
+    ys, xs = np.nonzero(a[..., 3])
+    return Image.fromarray(a[ys.min():ys.max() + 1, xs.min():xs.max() + 1], "RGBA")
 
 
 def _rellena_arriba(img, parte=0.45):
@@ -233,10 +299,17 @@ def _piezas(clave, forma):
         return fr, es, {}
     if clave in VARIOS:
         clara = clave in FAUNA or clave == "mr3cera" or clave in CLAROS            # no hay sombra que buscar
-        if VARIOS[clave][0].startswith(_DR):            # pieles blancas: manda el contorno
+        if VARIOS[clave][0].startswith((_DR, _AL)):            # pieles blancas: manda el contorno
             lam = Image.open(VARIOS[clave][0] + ".webp").convert("RGB")
-            fr, es = (_limpia(_por_contorno(lam, c, HUECO_DR.get(clave, 1), clave in PIES_DR), sombra=False,
-                              crema_fuera=False) for c in VARIOS[clave][1:])
+            piezas = [_por_contorno(lam, c, HUECO_DR.get(clave, 1), clave in PIES_DR + PIES_AL)
+                      for c in VARIOS[clave][1:]]
+            if VARIOS[clave][0].startswith(_AL):    # se quita antes de recortar al contenido
+                margen = 18 if clave == "karoo" else 10       # el papel de Karoo es más oscuro y manchado
+                desde = 0.76 if clave in BLANCOS_AL else 0  # en los de blanco, solo entre las piernas
+                piezas = [_sin_papel(im, lam, c, margen, desde) for im, c in zip(piezas, VARIOS[clave][1:])]
+                if clave == "warusagi":                     # las alas del otro dibujo asoman en el borde
+                    piezas = [_la_mayor(im) for im in piezas]
+            fr, es = (_limpia(im, sombra=False, crema_fuera=False) for im in piezas)
             if clave == "wapol":
                 es = _rellena_arriba(es)
             return fr, es, {}

@@ -86,13 +86,49 @@ TABLAS = {
     "dalton": ("13-Isla-de-Drum/Combate/11-dalton-combate.png", None, None,
                [510, 552, 597, 642, 685, 730, 773, 817, 859, 901, 943, 987, 1030, 1072, 1116, 1158, 1204, 1250, 1297,
                 1343, 1394, 1457], True),
+    # ---- Alabasta: también en columnas fijas ----
+    "crocodile": ("14-Alabasta/Combate/09-crocodile-combate.png", None, None,
+                  [92, 143, 194, 246, 296, 348, 399, 450, 501, 551, 604, 654, 704, 757, 815, 868, 920, 972, 1023,
+                   1078, 1130, 1191], True),
+    "mr1": ("14-Alabasta/Combate/11-mr1-combate.png", None, None,
+            [88, 130, 172, 215, 257, 300, 343, 383, 419, 457, 494, 535, 575, 612, 651, 690, 730, 770, 811, 855,
+             897, 951], True),
+    "doublefinger": ("14-Alabasta/Combate/12-doublefinger-combate.png", None, None,
+                     [76, 121, 163, 205, 248, 290, 331, 374, 415, 457, 498, 538, 580, 621, 662, 700, 737, 773, 809,
+                      850, 895, 983], True),
+    "bonclay": ("14-Alabasta/Combate/14-bon-clay-combate.png", None, None,
+                [80, 122, 164, 206, 248, 289, 328, 368, 409, 448, 486, 527, 568, 607, 645, 686, 730, 769, 809, 853,
+                 918, 993], True),
+    "ace_al": ("14-Alabasta/Combate/21-ace-combate.png", None, None,
+               [226, 272, 317, 362, 405, 451, 496, 540, 584, 628, 672, 716, 761, 805, 849, 890, 932, 973, 1018,
+                1067, 1117, 1169], True),
+    "vivi": ("14-Alabasta/Recurrentes/Vivi en combate- lámina RPG 16-bit.png", None, None,
+             [(124, 146), (151, 173), (178, 201), (206, 230), (233, 257), (261, 282), (287, 309), (313, 337),
+              (339, 363), (367, 390), (393, 416), (419, 442), (447, 469), (473, 495), (498, 519), (523, 546),
+              (550, 572), (576, 599), (603, 625), (630, 655), (660, 700)], True),
 }
 # fotogramas en columnas fijas (dibujos hechos de varios trozos: flechas, lazos...)
 COLUMNAS = {
     "chopper": ((546, 592), (592, 638), (638, 694)), "wapol": ((236, 300), (300, 366), (366, 440)),
     "dalton": ((266, 322), (322, 378), (378, 443)), "chess": ((90, 140), (140, 188), (188, 247)),
     "kuromarimo": ((600, 648), (648, 697), (697, 754)), "chessmarimo": ((1110, 1158), (1158, 1204), (1204, 1262)),
+    "crocodile": ((536, 600), (600, 664), (664, 731)), "mr1": ((797, 862), (866, 930), (932, 1004)),
+    "doublefinger": ((766, 818), (818, 866), (866, 942)), "bonclay": ((766, 834), (834, 904), (904, 975)),
+    "ace_al": ((244, 296), (296, 344), (344, 398)),
+    "vivi": ((991, 1038), (1039, 1088), (1089, 1133)),
 }
+# casillas sueltas sobre azul marino: por cada técnica, las cajas de sus fotogramas
+_MR4 = "14-Alabasta/Combate/16-mr4-merry-lassoo-combate.png"
+_PELL = "14-Alabasta/Combate/18-pell-chaka-combate.png"
+_TRIOS = ((373, 424, 474), (537, 588, 639), (704, 755, 807), (869, 920, 971), (1034, 1086, 1137),
+          (1202, 1254, 1306), (1370, 1422, 1474))
+CASILLAS = {q: (_MR4, [[(x, y0, x + 48, y1) for x in trio] for trio in _TRIOS])
+            for q, y0, y1 in (("mr4", 158, 206), ("merry", 457, 503), ("lassoo", 748, 791))}
+# Pell y Chaka traen tres efectos cada uno, que se reparten entre sus siete técnicas
+_GARRA, _PLUMAS, _ALAS = (131, 597, 297, 673), (325, 599, 490, 672), (521, 597, 686, 673)
+_TAJO, _ESTELA, _AURA = (897, 596, 1066, 674), (1094, 598, 1264, 672), (1290, 596, 1464, 673)
+CASILLAS["pell"] = (_PELL, [[c] for c in (_GARRA, _GARRA, _ALAS, _PLUMAS, _PLUMAS, _GARRA, _ALAS)])
+CASILLAS["chaka"] = (_PELL, [[c] for c in (_TAJO, _TAJO, _ESTELA, _AURA, _ESTELA, _AURA, _AURA)])
 # las tres tablas de la lámina 13: siete técnicas, con los fotogramas debajo del nombre
 _BANDAS = [(392, 440), (478, 528), (566, 616), (654, 704), (741, 791), (826, 874), (914, 972)]
 for _q in ("chess", "kuromarimo", "chessmarimo"):
@@ -328,6 +364,14 @@ def de_la_lamina(carpeta, quien):
             ims = []
             for a, b in COLUMNAS[quien]:
                 rgb, m = casilla(A, (a, y0, b, y1))
+                if quien == "vivi":                 # sus efectos van sobre casillas azul marino
+                    fondo = np.array([18, 30, 80])
+                    m = np.abs(rgb.astype(int) - fondo).max(axis=2) > 48
+                    m[:2] = m[-2:] = False
+                    if n == 20:                     # el estallido dorado, en óvalo y no en rectángulo
+                        yy, xx = np.mgrid[0:m.shape[0], 0:m.shape[1]]
+                        m &= ((xx - (m.shape[1] - 1) / 2) / (m.shape[1] / 2)) ** 2 + \
+                             ((yy - (m.shape[0] - 1) / 2) / (m.shape[0] / 2)) ** 2 <= 1
                 m = sin_hilos(m)
                 im = recortar(rgb, m)
                 if im is not None and m.sum() > 6:
@@ -368,6 +412,25 @@ def de_la_lamina(carpeta, quien):
     return out
 
 
+def de_casillas(carpeta, quien):
+    """Efectos dibujados en cuadritos azul marino: se quita el azul y queda el dibujo."""
+    lamina, tecnicas = CASILLAS[quien]
+    A = np.asarray(Image.open(os.path.join(carpeta, lamina)).convert("RGB"))
+    out = []
+    for cajas in tecnicas:
+        ims = []
+        for x0, y0, x1, y1 in cajas:
+            rgb = A[y0 + 3:y1 - 3, x0 + 3:x1 - 3]
+            fondo = np.median(np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]]), axis=0)
+            m = np.abs(rgb.astype(int) - fondo).max(axis=2) > 34
+            m[:, m.mean(axis=0) > 0.85] = False        # restos del marco de la casilla
+            if m.sum() > 6:
+                ims.append(recortar(rgb, m))
+        assert ims, (quien, len(out) + 1)
+        out.append(encajar(ims))
+    return out
+
+
 def de_esmeralda(pref):
     out = []
     for n in range(21):
@@ -387,13 +450,14 @@ def main():
     carpeta = sys.argv[1]
     os.makedirs(DEST, exist_ok=True)
     indice, todas = {}, []
-    quienes = list(TABLAS) + list(YA_SACADOS)
+    quienes = list(TABLAS) + list(CASILLAS) + list(YA_SACADOS)
     if "--solo" in sys.argv:            # solo personajes nuevos: los demás se quedan como están
         quienes = sys.argv[sys.argv.index("--solo") + 1].split(",")
         with open(os.path.join(DEST, "indice.json")) as f:
             indice = json.load(f)
     for quien in quienes:
-        efectos = de_esmeralda(YA_SACADOS[quien]) if quien in YA_SACADOS else de_la_lamina(carpeta, quien)
+        efectos = (de_esmeralda(YA_SACADOS[quien]) if quien in YA_SACADOS else
+                   de_casillas(carpeta, quien) if quien in CASILLAS else de_la_lamina(carpeta, quien))
         for n, (im, (w, h, f)) in enumerate(efectos):
             nombre = "%s_%02d" % (quien, n + 1)
             im.save(os.path.join(DEST, nombre + ".png"))

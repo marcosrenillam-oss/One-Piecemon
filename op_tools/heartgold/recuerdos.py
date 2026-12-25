@@ -270,6 +270,11 @@ RECUERDOS = [
         ["Chopper: La primera vez que", "anduve a dos patas me caí", "catorce veces en la nieve."],
         ["Chopper: A la quince llegué", "hasta el pino.", "", "No había nadie mirando...",
          "Ahora sí. ¡Y no miréis tanto!"]]),
+    (atardecer, [(LUFFY, 92, 178, 2, 12), (MAKINO, 172, 178, 3, 8)], "La cantimplora", [
+        ["Un verano, Foosha se quedó", "sin lluvia dos semanas.", "", "Makino: La cantimplora se pasa",
+         "antes de beber, Luffy."],
+        ["Luffy: ¿Y si no queda para mí?", "Makino: Quedará, porque otro", "te la pasará a ti.", "",
+         "En el desierto me acordé."]]),
 ]
 
 

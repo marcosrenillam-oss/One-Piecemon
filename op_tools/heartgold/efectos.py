@@ -45,6 +45,15 @@ PATRONES = {
     "chess": "plpppdl",
     "kuromarimo": "ggrgnmu",
     "chessmarimo": "pglegmF",
+    # Alabasta
+    "crocodile": "ptcglsmolrtcndrsrpocF",
+    "mr1": "ttxmussetttrpkpottslF",
+    "doublefinger": "pmelplteteocsktplmklF",
+    "bonclay": "gtrtdumrzendrtvutudvF",
+    "ace_al": "gpopookcksGxckrmlokoF",
+    "vivi": "tpvdguupdduugudvvuueF",
+    "mr4": "gpkpaoF", "merry": "gggelrG", "lassoo": "paadaen",
+    "pell": "tztpeet", "chaka": "ttededn",
 }
 HAKI = {("luffy", 14), ("luffy", 15), ("luffy", 18), ("luffy", 21)}      # el brazo negro y rojo
 DURACION = dict(F=62, G=44, n=46, l=44, z=40, a=40, u=40, s=40, r=40, h=40, m=34, M=34, o=38, t=30, g=30, p=30,

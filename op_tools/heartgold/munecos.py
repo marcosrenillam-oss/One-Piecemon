@@ -596,6 +596,88 @@ SUSTITUYE.update({"chopper": "npc/camper.png", "lapahn": "npc/pikachu_npc.png", 
 ALTO.update({"chopper": 23, "lapahn": 30, "bear": 30, "walkie": 27, "reno": 28, "cabra": 24})
 
 
+# ---- Alabasta ----
+# Las personas salen de recetas.py; los animales, de sus láminas (casillas a 1400 de ancho).
+DS["lassoo"] = ("al_mr4", (445, 501, 559), (756, 810, 866, 705), (52, 48))
+ALTO.update({"chopper_al": 23, "lassoo": 21, "dugong": 27, "camello": 31, "pato": 27, "bananawani": 30,
+             "sandora": 31, "warusagi": 28})
+# Los animales de casillas diminutas salen de su dibujo de combate, que es grande y claro.
+DE_COMBATE = {"chopper_al": None, "dugong": "dugong", "camello": "camello", "pato": "pato",
+              "bananawani": "bananawani", "sandora": "sandora", "warusagi": "warusagi"}
+
+
+def npc_combate(nombre):
+    """Las cuatro direcciones desde el dibujo de frente y de espalda; el paso, un bote de un píxel."""
+    import combate_sprites
+    if nombre == "chopper_al":                  # su dibujo grande está en la lámina de la tripulación
+        lam = Image.open(os.path.join(LAMINAS, "al_tripulacion.webp")).convert("RGB")
+        k = lam.width / 1400
+        fr, es = (limpiar(L.recortar(lam, tuple(round(n * k) for n in c), None, tolerancia=26, desde_borde=True,
+                                     huecos=False)) for c in ((932, 520, 1030, 690), (1034, 520, 1140, 690)))
+    else:
+        fr, es, _ = combate_sprites._piezas(DE_COMBATE[nombre], "base")
+    fr, es = fr.crop(fr.getbbox()), es.crop(es.getbbox())
+
+    def paso(im, d):
+        out = Image.new("RGBA", (im.width + 4, im.height + 2), (0, 0, 0, 0))
+        out.paste(im, (2 + d, 0))
+        return out
+
+    return {d: [paso(im, 0).crop((0, 0, im.width + 4, im.height + 2)), paso(im, -1), paso(im, 1)]
+            for d, im in (("abajo", fr), ("arriba", es), ("izquierda", fr),
+                          ("derecha", fr.transpose(Image.FLIP_LEFT_RIGHT)))}
+
+
+# Ya no quedan muñecos del juego libres: estos se dan de alta como modelos nuevos (ver registrar).
+NUEVOS = ["zoro_al", "nami_al", "usopp_al", "sanji_al", "chopper_al", "vivi_al", "vivi_princesa", "crocodile",
+          "mr1", "doublefinger", "bonclay", "mr4", "merry", "lassoo", "pell", "chaka", "cobra", "koza", "toto",
+          "terracotta", "ace_al", "capitan_al", "soldado_al", "rebelde", "rebelde_f", "mercader_al",
+          "bailarina_al", "pastor_al", "guarda_al", "dugong", "camello", "pato", "bananawani", "sandora",
+          "warusagi"]
+SUSTITUYE.update({n: "npc/op_%s.png" % n for n in NUEVOS})
+
+
+def registrar(destino):
+    """Añade al juego los muñecos nuevos: textura, orden dentro del archivo, número de modelo,
+    número de sprite y su fila en la tabla sprite -> modelo."""
+    def cambiar(ruta, hacer):
+        ruta = os.path.join(destino, *ruta.split("/"))
+        with open(ruta) as f:
+            s = f.read()
+        if "op_zoro_al" not in s and "OP_ZORO_AL" not in s:
+            with open(ruta, "w") as f:
+                f.write(hacer(s))
+
+    def meson(s):
+        lista = "field_sprites_textures_32_px_single_palette = [\n"
+        assert lista in s
+        return s.replace(lista, lista + "".join("    { 'file' : 'npc/op_%s.png', 'basename' : 'op_%s' },\n" % (n, n)
+                                                for n in NUEVOS), 1)
+
+    orden = os.path.join(destino, "files", "fielddata", "field_sprites", "field_sprites.order")
+    with open(orden) as f:
+        primero = len([l for l in f.read().split("\n") if l and not l.startswith("op_")])
+    cambiar("files/fielddata/field_sprites/meson.build", meson)
+    cambiar("files/fielddata/field_sprites/field_sprites.order",
+            lambda s: s.rstrip("\n") + "".join("\nop_%s.nsbtx" % n for n in NUEVOS) + "\n")
+
+    def antes_del_final(s, texto):
+        i = s.rindex("#endif")
+        return s[:i] + texto + "\n" + s[i:]
+
+    cambiar("include/constants/mmodel.h", lambda s: antes_del_final(s, "".join(
+        "#define MMODEL_OP_%s %d\n" % (n.upper(), primero + k) for k, n in enumerate(NUEVOS))))
+    cambiar("include/constants/sprites.h", lambda s: antes_del_final(s, "".join(
+        "#define SPRITE_OP_%s %d\n" % (n.upper(), 1100 + k) for k, n in enumerate(NUEVOS))))
+
+    def tabla(s):
+        fin = "\t.short 0xFFFF, 0x0000, 0x000 | (63 << 10)"
+        assert s.count(fin) == 1
+        return s.replace(fin, "".join("\t.short SPRITE_OP_%s, MMODEL_OP_%s, 0x000 | (0 << 10)\n" % (n.upper(), n.upper())
+                                      for n in NUEVOS) + fin)
+    cambiar("asm/overlay_01_sprite_data.s", tabla)
+
+
 def grandes(destino):
     base = os.path.join(destino, "files", "fielddata", "field_sprites", "follower_pokemon")
     for nombre, (mon, alto) in GRANDES.items():
@@ -615,6 +697,7 @@ def grandes(destino):
 
 
 def main(destino):
+    registrar(destino)
     grandes(destino)
     carpeta = os.path.join(destino, "files", "fielddata", "field_sprites", "player")
     os.makedirs(carpeta, exist_ok=True)
@@ -633,7 +716,8 @@ def main(destino):
         if hecho:
             idx, pal = hecho
         else:                                   # los animales: como estaban, desde su lámina
-            figuras = npc_ds(nombre) if nombre in DS else npc(nombre)
+            figuras = (npc_combate(nombre) if nombre in DE_COMBATE else
+                       npc_ds(nombre) if nombre in DS else npc(nombre))
             idx, pal = hoja_nativa(figuras, ALTO[nombre])
         guardar16(idx, pal, os.path.join(base, archivo))
         print(archivo, "(%s)" % nombre)

@@ -165,11 +165,58 @@ ESPECIES["PSYDUCK"]["sprite"] = ("wapol_casa", "base")
 ESPECIES["GOLDUCK"]["sprite"] = ("wapol_arma", "base")
 
 
+# ---- Alabasta ----
+ESPECIES.update({
+    "MACHOP": _jefe("CROCODILE", "crocodile", 80, (115, 110, 95, 85, 115, 95), (4, SINIESTRO), 255),
+    "MACHOKE": _jefe("CROC ARENA", "crocodile", 80, (120, 115, 100, 95, 125, 100), (4, 4), 255),
+    "MACHAMP": _jefe("MR. 1", "mr1", 78, (120, 120, 130, 60, 60, 80), (ACERO, LUCHA), 255),
+    "BELLSPROUT": _jefe("MR.1 ACERO", "mr1", 78, (120, 130, 140, 60, 60, 90), (ACERO, ACERO), 255),
+    "WEEPINBELL": _jefe("MS. DOUBLE", "doublefinger", 74, (100, 105, 85, 85, 80, 80), (ACERO, NORMAL), 250),
+    "VICTREEBEL": _jefe("MS. PÚAS", "doublefinger", 76, (105, 115, 90, 85, 80, 85), (ACERO, ACERO), 250),
+    "TENTACOOL": _jefe("BON CLAY", "bonclay", 80, (105, 110, 80, 100, 80, 80), (LUCHA, NORMAL), 250),
+    "TENTACRUEL": _jefe("BON NAMI", "bonclay", 72, (105, 110, 80, 105, 80, 80), (LUCHA, NORMAL), 250),
+    "GEODUDE": _jefe("MR. 4", "mr4", 78, (130, 110, 90, 40, 80, 80), (NORMAL, 10), 240),
+    "GRAVELER": _jefe("MS. MERRY", "merry", 70, (100, 95, 95, 80, 60, 75), (NORMAL, 4), 230),
+    "GOLEM": _jefe("MS. TOPO", "merry", 72, (110, 105, 105, 85, 60, 80), (4, 4), 230),
+    "PONYTA": _jefe("LASSOO", "lassoo", 56, (90, 80, 80, 70, 95, 70), (NORMAL, NORMAL), 200),
+    "RAPIDASH": _jefe("LASS. ARMA", "lassoo", 56, (95, 80, 100, 50, 105, 80), (ACERO, 10), 200),
+    "SLOWPOKE": _jefe("PELL", "pell", 78, (100, 100, 80, 110, 80, 80), (2, NORMAL), 240),
+    "SLOWBRO": _jefe("PELL ALADO", "pell", 80, (105, 110, 80, 120, 80, 80), (2, 2), 240),
+    "MAGNEMITE": _jefe("CHAKA", "chaka", 78, (110, 115, 90, 95, 60, 75), (SINIESTRO, ACERO), 240),
+    "MAGNETON": _jefe("CHACAL", "chaka", 76, (110, 120, 95, 105, 60, 80), (SINIESTRO, SINIESTRO), 240),
+    "FARFETCHD": _jefe("ACE", "ace_al", 76, (100, 100, 80, 105, 120, 90), (10, 10), 255),
+    "DODUO": _jefe("VIVI", "vivi", 72, (85, 80, 70, 100, 80, 85), (NORMAL, PSIQUICO), 200),
+    "DODRIO": _jefe("TASHIGI", "tashigi", 74, (90, 100, 75, 90, 50, 70), (ACERO, ACERO), 220),
+    "SEEL": _jefe("KOZA", "koza", 74, (95, 95, 75, 80, 50, 70), (LUCHA, NORMAL), 220),
+    "DEWGONG": _jefe("KAROO", "karoo", 64, (90, 70, 70, 110, 60, 70), (2, NORMAL), 180),
+    "GRIMER": _jefe("SOLDADO", "soldado_al", 72, (85, 85, 85, 60, 50, 70), (ACERO, NORMAL), 190),
+    "MUK": _jefe("REBELDE", "rebelde", 72, (80, 90, 70, 70, 50, 65), (NORMAL, 4), 190),
+    "SHELLDER": _jefe("DUGONG", "dugong", 62, (90, 90, 70, 60, 60, 70), (AGUA, LUCHA), 180),
+    "CLOYSTER": _jefe("CAMELLO", "camello", 76, (100, 85, 70, 65, 40, 70), (4, NORMAL), 180),
+    "GASTLY": _jefe("PATO", "pato", 66, (80, 85, 65, 90, 75, 65), (2, NORMAL), 180),
+    "HAUNTER": _jefe("BANANAWANI", "bananawani", 76, (130, 105, 90, 45, 60, 75), (AGUA, SINIESTRO), 220),
+    "GENGAR": _jefe("SANDORA", "sandora", 80, (125, 110, 95, 60, 65, 75), (4, SINIESTRO), 220),
+    "ONIX": _jefe("WARUSAGI", "warusagi", 66, (75, 75, 60, 100, 60, 60), (2, SINIESTRO), 170),
+    "DROWZEE": _jefe("ROBIN", "robin", 76, (85, 90, 75, 95, 115, 95), (PSIQUICO, PSIQUICO), 130),
+})
+# las formas: la misma persona y las mismas técnicas, con su otro dibujo
+for _hueco, _dibujo in (("MACHOKE", "crocodile_arena"), ("BELLSPROUT", "mr1_acero"), ("VICTREEBEL", "puas"),
+                        ("TENTACRUEL", "bon_nami"), ("GOLEM", "merry_topo"), ("RAPIDASH", "lassoo_arma"),
+                        ("SLOWBRO", "pell_alado"), ("MAGNETON", "chacal")):
+    ESPECIES[_hueco]["sprite"] = (_dibujo, "base")
+ESPECIES["DODUO"]["llega"] = (66, ["Peacock Slasher", "Ataque Decidido"])
+ESPECIES["TENTACOOL"]["llega"] = (65, ["Remolino Danza", "Patada en Arco"])
+ESPECIES["TENTACRUEL"]["llega"] = (65, ["Remolino Danza", "Patada en Arco"])
+
+
+
 # los jefes que dan bandera pelean con un 20 % más en todo: así el tope de nivel cuenta
 ESPECIES["GLOOM"]["sprite"] = ("mr3cera", "base")      # la armadura: mismas técnicas, otro dibujo
 
 ESPECIES_JEFE = ("SQUIRTLE", "WARTORTLE", "BLASTOISE", "CATERPIE", "METAPOD", "BUTTERFREE", "WEEDLE", "KAKUNA",
-                 "NIDOQUEEN", "ODDISH", "GLOOM", "PERSIAN", "PSYDUCK", "GOLDUCK")
+                 "NIDOQUEEN", "ODDISH", "GLOOM", "PERSIAN", "PSYDUCK", "GOLDUCK",
+                 "MACHOP", "MACHOKE", "MACHAMP", "BELLSPROUT", "WEEPINBELL", "VICTREEBEL", "TENTACOOL",
+                 "TENTACRUEL", "GEODUDE", "GRAVELER", "GOLEM", "PONYTA", "RAPIDASH")
 for _hueco in ESPECIES_JEFE:
     ESPECIES[_hueco]["stats"] = tuple(min(255, x * 6 // 5) for x in ESPECIES[_hueco]["stats"])
 
