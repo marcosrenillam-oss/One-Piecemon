@@ -20,7 +20,8 @@ CARPETAS = {e[1] for e in ENEMIGOS.values()}
 # isla: (banco de encuentros del juego, nivel más bajo, quién sale, manchas de hierba alta)
 # las manchas son (x0, z0, x1, z1) en casillas de la rejilla de la isla
 ZONAS = {
-    "foosha": ("T20", 2, ("EKANS", "SPEAROW", "ARBOK"), [(74, 38, 79, 41)]),
+    "foosha": ("T20", 2, ("EKANS", "SPEAROW", "ARBOK"),
+               [(74, 70, 79, 73), (49, 36, 54, 39), (66, 53, 71, 55), (76, 53, 82, 55)]),   # pueblo y monte
     "shells": ("T22", 10, ("RATTATA", "ARBOK", "RATICATE"), [(56, 72, 61, 75), (72, 57, 77, 60), (53, 45, 58, 48)]),
     "orange": ("R29", 14, ("SPEAROW", "EKANS", "FEAROW"), [(83, 44, 88, 47), (59, 45, 64, 48), (34, 43, 39, 46)]),
     "syrup": ("T27", 18, ("EKANS", "FEAROW", "ARBOK"), [(80, 74, 87, 78), (75, 42, 82, 46), (87, 42, 94, 46)]),
@@ -45,7 +46,7 @@ def sembrar(clave, rejilla):
     for x0, z0, x1, z1 in ZONAS.get(clave, (None, 0, (), []))[3]:
         for z in range(z0, z1):
             for x in range(x0, x1):
-                assert filas[z][x] in ".,", (clave, x, z, filas[z][x])
+                assert filas[z][x] in ".,fF", (clave, x, z, filas[z][x])
                 filas[z][x] = "h"
     return ["".join(f) for f in filas]
 

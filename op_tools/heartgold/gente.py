@@ -71,12 +71,14 @@ MUNECO = {
     "dama": "SPRITE_OLDWOMAN1", "mercader": "SPRITE_OLDMAN1", "ipponmatsu": "SPRITE_SHOPM1",
     "ipponume": "SPRITE_SHOPW1", "sapi": "SPRITE_ASSISTANTM", "hangar": "SPRITE_ASSISTANTW", "raoul": "SPRITE_BOY3",
     "yu": "SPRITE_GIRL1", "packi": "SPRITE_BOY1", "crocus": "SPRITE_MOUNT", "mr9": "SPRITE_FISHING", "vivi": "SPRITE_PICNICGIRL", "koze": "SPRITE_BABYBOY1",
+    "garp": "SPRITE_RKANBUM", "dadan": "SPRITE_RKANBUW", "ace": "SPRITE_GIRL2", "sabo": "SPRITE_GIRL3",
+    "dogra": "SPRITE_MIDDLEWOMAN1", "magra": "SPRITE_MYSTERY",
 }
 
 puertas = {i["clave"]: i["puertas"] for i in ISLAS}
 # en coordenadas del dibujo original, como el resto de MAPAS: desplazar() les suma el margen después
-_MARGEN = next(i["desfase"] for i in ISLAS if i["clave"] == "foosha")
-F = {n: (x - _MARGEN, z - _MARGEN) for n, (x, z) in puertas["foosha"].items()}
+_MX, _MZ = next((i["desfase"], i["desfase_z"]) for i in ISLAS if i["clave"] == "foosha")
+F = {n: (x - _MX, z - _MZ) for n, (x, z) in puertas["foosha"].items()}
 # para la cinemática de viaje (viaje.py): el número de cada isla
 ORDEN = [i["clave"] for i in ISLAS]
 ORDEN_DE_MAPA = {i["mapa_nombre"]: n for n, i in enumerate(ISLAS)}
@@ -97,18 +99,46 @@ MAPAS = {
             ("nino", 17, 18, DERECHA, MIRA, ["¿Jugamos a piratas?", "¡Yo me pido ser el vigía!"]),
             ("nina", 49, 14, DERECHA, MIRA, ["Las flores de este jardín", "huelen a miel."]),
             ("higuma", 33, 5, ABAJO, QUIETO, ["Higuma: ¿Paseas por mi monte, crío?", "Aquí se paga peaje. ¡Ven!"]),
+            # el Monte Colubo, al norte del pueblo
+            ("dadan", 56, -24, ABAJO, QUIETO, ["Dadan: ¿Tú otra vez por aquí?", "¡Esto no es una posada!"]),
+            ("magra", 48, -23, DERECHA, MIRA, ["Magra: La jefa grita mucho,", "pero siempre guarda un plato de más."]),
+            ("garp", 59, -23, IZQUIERDA, QUIETO, ["Garp: ¡Ja! A ver esos puños."]),
+            ("ace", 11, -24, DERECHA, QUIETO, ["Ace: ¿Has subido tú solo hasta aquí?"]),
+            ("sabo", 19, -24, IZQUIERDA, QUIETO, ["Sabo: Desde este claro se ve el mar."]),
         ],
         combates={"higuma": ("SQUIRTLE", 6, "FLAG_UNK_22E",
                              ["Higuma: ¿Paseas por mi monte, crío?", "Aquí se paga peaje. ¡Ven!"],
                              ["Higuma: Vaya golpes das...", "Quédate con el camino, me largo."],
                              ["Higuma: ¿Eso era todo?", "Vuelve cuando crezcas."],
-                             ["Higuma: Ya pagué por hoy.", "No me mires así."])},
+                             ["Higuma: Ya pagué por hoy.", "No me mires así."]),
+                  "dadan": ("PIKACHU", 12, "FLAG_UNK_23A",
+                            ["Dadan: ¿Qué quieres entrenar?", "¡Pues luego no me vengas llorando!"],
+                            ["Dadan: Vale, vale, ya está bien.", "Anda, entra a comer algo."],
+                            ["Dadan: ¡Y ahora, a por leña!"],
+                            ["Dadan: No rompas nada al salir."]),
+                  "garp": ("RAICHU", 30, "FLAG_UNK_249",
+                           ["Garp: ¿Qué quieres hacerte a la mar?", "¡Primero aguanta a tu abuelo!"],
+                           ["Garp: ¡Ja, ja, ja! Pegas fuerte.", "Lástima que no quieras ser marine."],
+                           ["Garp: Aún te falta mucho.", "Vuelve cuando hayas entrenado."],
+                           ["Garp: Déjame dormir un rato."]),
+                  "ace": ("SANDSHREW", 8, "FLAG_UNK_239",
+                          ["Ace: Si quieres pasar el día aquí,", "tendrás que ganarme primero."],
+                          ["Ace: Vale, no eres tan flojo.", "Mañana no te dejo ganar."],
+                          ["Ace: ¿Ya está? ¡Otra vez!"],
+                          ["Ace: Estoy pensando en el mar."]),
+                  "sabo": ("SANDSLASH", 8, "FLAG_UNK_23B",
+                           ["Sabo: Practico con la barra.", "¿Me haces de pareja?"],
+                           ["Sabo: Buen combate.", "Apuntaré ese movimiento."],
+                           ["Sabo: Tienes que cubrirte más."],
+                           ["Sabo: Algún día dibujaré un mapa", "de todo lo que se ve desde aquí."])},
         carteles=[
             (29, 8, ["VILLA FOOSHA", "Pueblo marinero del East Blue."]),
             (24, 15, ["PARTYS BAR", "Comida, bebida y buena compañía."]),
+            (35, -3, ["MONTE COLUBO", "Camino de montaña. Hay bandidos."]),
         ],
         puertas=[(F["bar"], "MAP_AZALEA_KURT_HOUSE", 0),
-                 (F["alcalde"], "MAP_NEW_BARK_SOUTHWEST_HOUSE", 0)],
+                 (F["alcalde"], "MAP_NEW_BARK_SOUTHWEST_HOUSE", 0),
+                 (F["dadan"], "MAP_NEW_BARK_RIVAL_HOUSE_1F", 0)],
         viajes=[((32, 31), ["La balsa está lista.", "¿Quieres zarpar?"], "MAP_CHERRYGROVE", 6, 15, DIR_ESTE)],
     ),
     # cubierta del barco de Alvida (ocupa el mapa de Ciudad Cerezo)
@@ -488,6 +518,17 @@ MAPAS = {
         carteles=[],
         puertas=[((4, 8), "MAP_NEW_BARK", 1)],
     ),
+    # la casa de Dadan, en lo alto del monte
+    "casa_dadan": dict(
+        eventos="063_T20R0401", guion="scr_seq_0848_T20R0401", textos="msg_0548_T20R0401",
+        constantes="event_T20R0401",
+        gente=[
+            ("dogra", 6, 7, IZQUIERDA, MIRA, ["Dogra: La jefa dice que no hay sitio,", "y luego hace sitio para todos.",
+                                             "No le digas que te lo he contado."]),
+        ],
+        carteles=[],
+        puertas=[((3, 10), "MAP_NEW_BARK", 2)],
+    ),
     # interior del Partys Bar (de momento, sobre la sala de madera de Kurt)
     "bar": dict(
         eventos="158_T23R0501", guion="scr_seq_0874_T23R0501", textos="msg_0571_T23R0501", constantes="event_T23R0501",
@@ -504,17 +545,17 @@ MAPAS = {
 
 
 # las coordenadas de arriba son las del plano; el mapa lleva un borde alrededor
-DESFASE = {i["clave"]: i["desfase"] for i in ISLAS}
-DESFASE_DE_MAPA = {i["mapa_nombre"]: i["desfase"] for i in ISLAS}
+DESFASE = {i["clave"]: (i["desfase"], i["desfase_z"]) for i in ISLAS}
+DESFASE_DE_MAPA = {i["mapa_nombre"]: (i["desfase"], i["desfase_z"]) for i in ISLAS}
 
 
 def desplazar():
     for clave, m in MAPAS.items():
-        d = DESFASE.get(clave, 0)
-        m["gente"] = [(q, x + d, z + d, *r) for q, x, z, *r in m["gente"]]
-        m["carteles"] = [(x + d, z + d, t) for x, z, t in m["carteles"]]
-        m["puertas"] = [((x + d, z + d), h, a) for (x, z), h, a in m["puertas"]]
-        m["viajes"] = [((x + d, z + d), t, mapa, dx + DESFASE_DE_MAPA[mapa], dz + DESFASE_DE_MAPA[mapa], mira)
+        dx0, dz0 = DESFASE.get(clave, (0, 0))
+        m["gente"] = [(q, x + dx0, z + dz0, *r) for q, x, z, *r in m["gente"]]
+        m["carteles"] = [(x + dx0, z + dz0, t) for x, z, t in m["carteles"]]
+        m["puertas"] = [((x + dx0, z + dz0), h, a) for (x, z), h, a in m["puertas"]]
+        m["viajes"] = [((x + dx0, z + dz0), t, mapa, dx + DESFASE_DE_MAPA[mapa][0], dz + DESFASE_DE_MAPA[mapa][1], mira)
                        for (x, z), t, mapa, dx, dz, mira in m.get("viajes", ())]
 
 

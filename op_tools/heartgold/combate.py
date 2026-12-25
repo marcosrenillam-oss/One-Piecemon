@@ -101,6 +101,15 @@ ESPECIES.update({
 })
 
 
+# Monte Colubo: combates de entrenamiento (sin recompensa de tripulación)
+ESPECIES.update({
+    "PIKACHU": _jefe("DADAN", "dadan", 72, (75, 70, 70, 45, 35, 50), (NORMAL, NORMAL), 200),
+    "RAICHU": _jefe("GARP", "garp", 76, (120, 120, 100, 80, 60, 90), (LUCHA, LUCHA), 255),
+    "SANDSHREW": _jefe("ACE", "ace", 58, (55, 62, 45, 70, 50, 42), (NORMAL, NORMAL), 150),
+    "SANDSLASH": _jefe("SABO", "sabo", 60, (55, 58, 50, 68, 45, 45), (NORMAL, NORMAL), 150),
+})
+
+
 ESPECIES.update(fieras.especies())
 
 

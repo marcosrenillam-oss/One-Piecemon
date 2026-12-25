@@ -152,7 +152,7 @@ def villa_foosha():
         if all(p.g[z + j][x + i] == "." for i in (0, 1) for j in (0, 1)):
             p.arbol(x, z)
     p.flores(4, 3, 60, 23, 0.07)
-    return dict(nombre="Villa Foosha", clave="foosha", mapa=60, mapa_nombre="MAP_NEW_BARK", matriz="map_matrix_0010", ancho=2, alto=1,
+    return dict(nombre="Villa Foosha", clave="foosha", mapa=60, mapa_nombre="MAP_NEW_BARK", matriz="map_matrix_0010", ancho=2, alto=1, norte=monte_colubo(),
                 rejilla=p.rejilla(), edificios=p.edificios, puertas=p.puertas,
                 bloqueos=p.bloqueos)
 
@@ -976,9 +976,63 @@ def cabos_gemelos():
                 puertas=puertas, bloqueos=p.bloqueos, adornos=a, mar=mar, orilla=True)
 
 
+def monte_colubo():
+    """La ruta del monte, encima de Villa Foosha (32 filas más al norte), según su lámina:
+    camino de tierra, puente sobre el río, escaleras entre cortados, la casa de Dadan arriba a la
+    derecha y el claro del bosque arriba a la izquierda. Coordenadas propias: 0..31 de norte a sur."""
+    p = Plano(2, 1)
+    for z in range(32):                              # el río baja haciendo una curva
+        x = 40 if z < 8 else 41 if z < 14 else 40 if z < 24 else 39
+        p.caja(x, z, x + 3, z + 1, "~")
+    # explanada de la casa, claro y orillas: se apartan de los árboles
+    p.caja(46, 2, 62, 12, "_")
+    p.caja(7, 4, 24, 14, "_")
+    for x0, z0 in ((34, 21), (44, 21), (34, 28)):    # ensanches junto al camino (hierba alta y cartel)
+        p.caja(x0, z0, x0 + 6, z0 + 3, "_", solo=".")
+    # camino: entra por el sur, cruza el río por el puente y sube a la casa
+    p.caja(31, 18, 34, 32, ":")
+    p.caja(31, 18, 40, 20, ":")
+    p.caja(40, 18, 43, 20, "=")
+    p.caja(43, 18, 53, 20, ":")
+    p.caja(50, 11, 53, 18, ":")
+    p.caja(52, 9, 56, 11, ":")
+    # desvío al claro
+    p.caja(14, 24, 31, 26, ":")
+    p.caja(14, 12, 16, 24, ":")
+    # cortados: se suben por donde pasa el camino
+    for x0, x1, z in ((44, 50, 13), (53, 62, 13), (6, 14, 16), (16, 26, 16)):
+        p.caja(x0, z, x1, z + 1, "M")
+    p.bosque(0, 0, 64, 32)
+    p.caja(0, 0, 64, 32, ".", solo="_")
+    p.caja(12, 7, 17, 10, ":")                       # calveros del claro
+    p.caja(52, 8, 57, 10, ":")
+    p.casa(CASA_TEJA_ROJA, 55, 5, "dadan")
+    for x in range(47, 62):                          # cerca de la explanada, abierta donde llega el camino
+        if not 50 <= x < 57:
+            p.poner(x, 11, "v")
+    for x, z in ((10, 6), (20, 11)):
+        p.objeto(TRONCOS, x, z)
+    p.objeto(CARTEL, 35, 29)
+    for x, z in ((9, 12), (22, 5), (47, 4), (61, 9), (36, 23), (27, 20), (45, 24)):
+        p.poner(x, z, "r")
+    p.flores(2, 2, 62, 30, 0.09, 7)
+    return p
+
+
 def enmarcar(isla):
     """Rodea el mapa con un trozo más por cada lado (bosque en tierra, mar en el agua) para que
     la cámara nunca enseñe el vacío. Todo lo que hay en el mapa se desplaza 32 casillas."""
+    norte = isla.pop("norte", None)          # otra hilera de trozos por encima, con sus coordenadas
+    if norte:
+        n = norte.h
+        isla["rejilla"] = norte.rejilla() + isla["rejilla"]
+        isla["alto"] += norte.h // 32
+        isla["edificios"] = norte.edificios + [(m, x, z + n) for m, x, z in isla["edificios"]]
+        isla["puertas"] = dict(norte.puertas, **{k: (x, z + n) for k, (x, z) in isla["puertas"].items()})
+        isla["bloqueos"] = norte.bloqueos | {(x, z + n) for x, z in isla["bloqueos"]}
+        assert not isla.get("adornos")
+    else:
+        n = 0
     w, h, r, d = 32 * isla["ancho"], 32 * isla["alto"], isla["rejilla"], 32
     agua = "~R=d"
 
@@ -1014,7 +1068,7 @@ def enmarcar(isla):
             a[3] += d
         adornos.append(tuple(a))
     isla["adornos"] = adornos
-    isla["desfase"] = d
+    isla["desfase"], isla["desfase_z"] = d, d + n
     return isla
 
 

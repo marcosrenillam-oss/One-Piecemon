@@ -388,11 +388,19 @@ ALTO = {"higuma": 31, "luffy": 28, "shanks": 30, "benn": 30, "lucky": 28, "makin
         "sapi": 29, "hangar": 30, "raoul": 27, "yu": 23, "packi": 28, "koze": 28}
 
 
+# Monte Colubo (a 1400 de ancho)
+for _n, _x, _y in (("garp", (173, 283, 383), 0), ("dadan", (643, 746, 850), 0), ("ace", (1116, 1212, 1320), 0),
+                   ("sabo", (173, 283, 383), 1), ("dogra", (643, 746, 850), 1), ("magra", (1116, 1212, 1320), 1)):
+    DS[_n] = ("colubo_mapa", _x, ((182, 271, 354, 434), (602, 684, 767, 850))[_y], (86, 73))
+ALTO.update({"garp": 31, "dadan": 31, "ace": 25, "sabo": 26, "dogra": 27, "magra": 31})
+
 # Cabos Gemelos (a 1400 de ancho)
 DS["crocus"] = ("cabos_crocus", (166, 282, 397), (289, 621, 786, 453), (100, 122))
 DS["mr9"] = ("cabos_mr9", (541, 690, 842), (470, 688, 908, 253), (134, 156))
 TOLERANCIA_EXTRA = {"mr9": 14, "crocus": 24}
 DS["vivi"] = ("cabos_vivi", (501, 576, 650), (543, 683, 824, 404), (72, 114))
+SUSTITUYE.update({"garp": "npc/archer.png", "dadan": "npc/ariana.png", "ace": "npc/dp_battle_girl.png",
+                  "sabo": "npc/dp_school_kid_f.png", "dogra": "npc/dp_pokefan_f.png", "magra": "npc/dp_psychic.png"})
 SUSTITUYE.update({"crocus": "npc/dp_hiker.png", "mr9": "npc/dp_fisherman.png", "vivi": "npc/dp_picnicker.png"})
 ALTO.update({"crocus": 30, "mr9": 31, "vivi": 29})
 

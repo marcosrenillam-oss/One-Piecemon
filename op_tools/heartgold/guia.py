@@ -6,6 +6,7 @@ llegar a todas partes).
 import collections
 import subprocess
 
+import fieras
 from gente import MAPAS
 from islas import ISLAS
 from mapas import geometria
@@ -26,9 +27,10 @@ def cerradas(clave):
     """Casillas por las que no se puede pasar en el exterior de una isla."""
     isla = next(i for i in ISLAS if i["clave"] == clave)
     out = set(isla["bloqueos"])
+    rejilla = fieras.sembrar(clave, isla["rejilla"])          # se rodea la hierba alta
     for cy in range(isla["alto"]):
         for cx in range(isla["ancho"]):
-            _, permisos = geometria([f[32 * cx:32 * cx + 32] for f in isla["rejilla"][32 * cy:32 * cy + 32]])
+            _, permisos = geometria([f[32 * cx:32 * cx + 32] for f in rejilla[32 * cy:32 * cy + 32]])
             out |= {(32 * cx + i % 32, 32 * cy + i // 32) for i, p in enumerate(permisos) if p}
     out |= {(x, z) for _, x, z, *_ in MAPAS[clave]["gente"]}
     out |= set(isla["puertas"].values())      # solo se pisan si son el destino

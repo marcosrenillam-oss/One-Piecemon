@@ -257,6 +257,17 @@ def _igual(nivel, lista, nombre):
 
 
 _PUNO = ("Puñetazo", "normal", F, 40, 100, 35, {}, "Un puñetazo de recluta.", "golpe")
+# los del Monte Colubo (sin lámina de técnicas: unas pocas, con golpes genéricos)
+PERSONAJES["dadan"] = [(1,) + _PUNO, _igual(5, BUGGY, "Cuchillada"),
+                       (9, "Sartenazo", "normal", F, 60, 95, 20, {}, "Con lo que tenga a mano.", "golpe"),
+                       (14, "Grito de jefa", "normal", S, 55, 100, 20, {}, "Un grito que aturde.", "normal")]
+PERSONAJES["garp"] = [(1,) + _PUNO, _igual(10, BUGGY, "Patada"),
+                      (20, "Puño del abuelo", "lucha", F, 80, 95, 15, {}, "Un coscorrón enorme.", "golpe"),
+                      (28, "Bala a mano", "tierra", F, 90, 90, 10, {}, "Lanza una bala enorme.", "tierra")]
+PERSONAJES["ace"] = [(1,) + _PUNO, _igual(4, BUGGY, "Patada"),
+                     (7, "Tubería", "acero", F, 50, 100, 25, {}, "Golpe con un tubo.", "golpe")]
+PERSONAJES["sabo"] = [(1,) + _PUNO, _igual(4, BUGGY, "Patada"),
+                      (7, "Bastonazo", "acero", F, 50, 100, 25, {}, "Golpe con la barra.", "golpe")]
 PERSONAJES["marine"] = [(1,) + _PUNO, _igual(12, BUGGY, "Guardia"), _igual(20, BUGGY, "Patada"),
                         (28, "Culatazo", "acero", F, 65, 95, 20, {}, "Golpea con la culata.", "golpe")]
 PERSONAJES["pirata"] = [(1,) + _PUNO, _igual(12, BUGGY, "Cuchillada"), _igual(22, BUGGY, "Giro cuchillas")]

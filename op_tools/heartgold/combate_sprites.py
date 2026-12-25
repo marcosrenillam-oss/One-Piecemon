@@ -39,6 +39,11 @@ HOJAS = {"buggy": ((8, 8, 174, 192), (182, 8, 347, 192)), "kuro": ((8, 8, 144, 2
          "sanji": ((8, 8, 72, 65), (80, 8, 144, 80))}
 
 
+# Monte Colubo: primer fotograma de cada fila de su lámina (heartgold/laminas/colubo_combate.webp)
+COLUBO = {"garp": ((105, 311, 199, 397), (105, 401, 199, 489)), "dadan": ((616, 311, 710, 397), (616, 401, 710, 489)),
+          "ace": ((1126, 311, 1219, 397), (1126, 401, 1219, 489)), "sabo": ((105, 737, 199, 831), (105, 836, 199, 925))}
+
+
 def _sin_sombra(img, recorta=True):
     """Fuera la sombra gris que la lámina pinta bajo los pies."""
     a = np.array(img).copy()
@@ -93,6 +98,10 @@ def _piezas(clave, forma):
         A = _lamina_luffy()
         fcaja, suelo, ecaja = LU.FORMAS[forma]
         return LU.corta(A, fcaja, suelo), LU.corta(A, ecaja), {}
+    if clave in COLUBO:
+        lam = Image.open(os.path.join(AQUI, "..", "..", "heartgold", "laminas", "colubo_combate.webp")).convert("RGB")
+        fr, es = (_limpia(L.recortar(lam, c, None, tolerancia=24, desde_borde=True, huecos=False)) for c in COLUBO[clave])
+        return fr, es, {}
     if clave in HOJAS:
         fr, es = (_limpia(TC.cortar("combate_" + clave, c, filas_sombra=45)) for c in HOJAS[clave])
         return fr, es, {}
