@@ -606,6 +606,17 @@ DE_COMBATE = {"chopper_al": None, "dugong": "dugong", "camello": "camello", "pat
               "bananawani": "bananawani", "sandora": "sandora", "warusagi": "warusagi"}
 
 
+def _con_capa(im):
+    """La capa azul del desierto sobre los hombros y el cuerpo de un muñeco de Chopper."""
+    a = np.array(im).astype(float)
+    y = np.arange(a.shape[0])[:, None] / a.shape[0]
+    luz = a[..., :3].mean(axis=2)
+    tela = (a[..., 3] > 0) & (y > 0.60) & (y < 0.82) & (luz > 40)
+    tono = np.clip(luz / 120.0, 0.55, 1.35)[..., None] * np.array([112.0, 172.0, 218.0])
+    a[..., :3][tela] = np.clip(tono, 0, 255)[tela]
+    return Image.fromarray(a.astype(np.uint8), "RGBA")
+
+
 def npc_combate(nombre):
     """Las cuatro direcciones desde el dibujo de frente y de espalda; el paso, un bote de un píxel."""
     import combate_sprites
@@ -623,9 +634,16 @@ def npc_combate(nombre):
         out.paste(im, (2 + d, 0))
         return out
 
-    return {d: [paso(im, 0).crop((0, 0, im.width + 4, im.height + 2)), paso(im, -1), paso(im, 1)]
-            for d, im in (("abajo", fr), ("arriba", es), ("izquierda", fr),
-                          ("derecha", fr.transpose(Image.FLIP_LEFT_RIGHT)))}
+    out = {d: [paso(im, 0).crop((0, 0, im.width + 4, im.height + 2)), paso(im, -1), paso(im, 1)]
+           for d, im in (("abajo", fr), ("arriba", es), ("izquierda", fr),
+                         ("derecha", fr.transpose(Image.FLIP_LEFT_RIGHT)))}
+    if nombre == "chopper_al":                  # de lado, sus pasos de Drum con la capa puesta
+        lado = npc_ds("chopper")
+        for d in ("izquierda", "derecha"):
+            esc = fr.height / lado[d][0].height
+            out[d] = [_con_capa(i).resize((round(i.width * esc), round(i.height * esc)), Image.NEAREST)
+                      for i in lado[d]]
+    return out
 
 
 # Ya no quedan muñecos del juego libres: estos se dan de alta como modelos nuevos (ver registrar).
