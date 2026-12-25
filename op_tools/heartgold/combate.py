@@ -401,6 +401,67 @@ assert not [e["nombre"] for e in ESPECIES.values() if len(e["nombre"]) > 10], \
 MUJERES = ("nami", "alvida", "missmonday", "valentine", "robin", "mira", "vela", "friday")
 
 
+# El juego guarda cada técnica aprendida en 16 bits (9 para el número: como mucho 511) y aquí
+# hay muchas más: cada entrada pasa a ocupar 32 (número abajo, nivel arriba).
+FIN = 0xFFFFFFFF
+
+
+def _alargar(miembro):
+    """Una lista del juego (16 bits) en el formato largo."""
+    if len(miembro) % 4 == 0 and miembro.endswith(b"\xff\xff\xff\xff"):
+        return miembro
+    out = []
+    for v, in struct.iter_unpack("<H", miembro):
+        if v == 0xFFFF:
+            break
+        out.append((v & 0x1FF) | ((v >> 9) << 16))
+    out.append(FIN)
+    return struct.pack("<%dI" % len(out), *out)
+
+
+def _cambiar(phg, fichero, cambios):
+    """Sustituciones exactas en un fichero del juego: (viejo, nuevo, veces)."""
+    ruta = os.path.join(phg, fichero)
+    with open(ruta) as f:
+        c = f.read()
+    for viejo, nuevo, veces in cambios:
+        if c.count(viejo) == 0 and c.count(nuevo) == veces:
+            continue                                        # ya estaba cambiado
+        assert c.count(viejo) == veces, (fichero, viejo, c.count(viejo))
+        c = c.replace(viejo, nuevo)
+    with open(ruta, "w") as f:
+        f.write(c)
+
+
+def aprendizaje_largo(phg):
+    """El código que lee esas listas, para el formato de 32 bits."""
+    _cambiar(phg, "include/pokemon.h", [
+        ("#define LEVEL_UP_LEARNSET_END 0xFFFF\n", "#define LEVEL_UP_LEARNSET_END 0xFFFFFFFF\n", 1),
+        ("#define LEVEL_UP_LEARNSET_MOVEID_MASK  0x01FF", "#define LEVEL_UP_LEARNSET_MOVEID_MASK  0x0000FFFF", 1),
+        ("#define LEVEL_UP_LEARNSET_LEVEL_MASK   0xFE00", "#define LEVEL_UP_LEARNSET_LEVEL_MASK   0xFFFF0000", 1),
+        ("#define LEVEL_UP_LEARNSET_LEVEL_SHIFT  9", "#define LEVEL_UP_LEARNSET_LEVEL_SHIFT  16", 1),
+        ("int form, u16 *levelUpLearnset);", "int form, u32 *levelUpLearnset);", 1),
+    ])
+    _cambiar(phg, "src/pokemon.c", [
+        ("    u16 *levelUpLearnset;\n", "    u32 *levelUpLearnset;\n", 1),
+        ("    levelUpLearnset = Heap_Alloc(HEAP_ID_DEFAULT, MAX_LEARNED_MOVES * sizeof(u16));",
+         "    levelUpLearnset = Heap_Alloc(HEAP_ID_DEFAULT, MAX_LEARNED_MOVES * sizeof(u32));", 1),
+        ("    u16 *levelUpLearnset = Heap_Alloc(HEAP_ID_DEFAULT, MAX_LEARNED_MOVES * sizeof(u16));",
+         "    u32 *levelUpLearnset = Heap_Alloc(HEAP_ID_DEFAULT, MAX_LEARNED_MOVES * sizeof(u32));", 2),
+        ("int form, u16 *levelUpLearnset) {", "int form, u32 *levelUpLearnset) {", 1),
+    ])
+    _cambiar(phg, "src/move_relearner.c", [
+        ("    u16 *tableFromFile = Heap_Alloc(heapID, LEVEL_UP_LEARNSET_MAX * 2);",
+         "    u32 *tableFromFile = Heap_Alloc(heapID, MAX_LEARNED_MOVES * sizeof(u32));", 1),
+        ("    u16 *returnTable = Heap_Alloc(heapID, LEVEL_UP_LEARNSET_MAX * 2);",
+         "    u16 *returnTable = Heap_Alloc(heapID, MAX_LEARNED_MOVES * sizeof(u16));", 1),
+        ("i < LEVEL_UP_LEARNSET_MAX; i++)", "i < MAX_LEARNED_MOVES; i++)", 1),
+        # la lista que devuelve sigue siendo de 16 bits
+        ("returnTable[k] = LEVEL_UP_LEARNSET_END;", "returnTable[k] = 0xFFFF;", 1),
+        ("return *ptr != LEVEL_UP_LEARNSET_END;", "return *ptr != 0xFFFF;", 1),
+    ])
+
+
 def especies(phg, numeros, movs):
     base = os.path.join(phg, "files", "poketool", "personal")
     datos = json.load(open(os.path.join(base, "personal.json")))
@@ -428,13 +489,12 @@ def especies(phg, numeros, movs):
     json.dump(evo, open(os.path.join(base, "evo.json"), "w"), indent=2)
 
     ruta, tabla, fnt = _narc(phg, "files/poketool/personal/wotbl.narc")
+    tabla = [_alargar(m) for m in tabla]
     for hueco, esp in ESPECIES.items():
-        lista = [movs[TECNICAS[t][0]] | (nivel << 9) for nivel, t in esp["aprende"]]
+        lista = [movs[TECNICAS[t][0]] | (nivel << 16) for nivel, t in esp["aprende"]]
         assert len(lista) <= 21
-        lista.append(0xFFFF)
-        if len(lista) % 2:
-            lista.append(0)
-        tabla[numeros[hueco]] = struct.pack("<%dH" % len(lista), *lista)
+        lista.append(FIN)
+        tabla[numeros[hueco]] = struct.pack("<%dI" % len(lista), *lista)
     open(ruta, "wb").write(nsbmd.narc_escribir(tabla, fnt))
 
     _textos(phg, "0237", {numeros[h]: e["nombre"] for h, e in ESPECIES.items()})
@@ -626,6 +686,7 @@ def construir(phg):
     if faltan > 0:
         ampliar_movimientos(phg, movs, faltan + 8)
     movimientos(phg, movs)
+    aprendizaje_largo(phg)
     especies(phg, numeros, movs)
     sprites(phg, numeros)
     iconos(phg, numeros)
