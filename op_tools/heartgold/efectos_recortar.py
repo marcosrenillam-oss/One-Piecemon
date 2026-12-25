@@ -232,6 +232,51 @@ def sin_rayas(m):
     return m
 
 
+def _borde(m):
+    """Píxeles de la máscara que tocan el fondo (o el filo de la imagen)."""
+    p = np.pad(m, 1)
+    return m & ~(p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:])
+
+
+def sin_halo(rgb, m, pasadas=3):
+    """El ribete blanco: los píxeles del borde que todavía son casi papel (el suavizado de la lámina).
+    Se pelan desde fuera y se para en cuanto aparece color, o si el dibujo entero fuese claro."""
+    a = rgb.astype(int)
+    claros = a[~m]
+    claros = claros[claros.sum(axis=1) > 660] if len(claros) else claros
+    if len(claros) == 0:                        # casillas azul marino: no hay papel que pelar
+        return m
+    papel = np.median(claros, axis=0)
+    casi = (np.abs(a - papel).max(axis=2) < 78) & (a.min(axis=2) > 165)
+    total = m.sum()
+    m = m.copy()
+    for _ in range(pasadas):
+        fuera = _borde(m) & casi
+        if (m & ~fuera).sum() < 0.45 * total:
+            break
+        m &= ~fuera
+    return m
+
+
+def ribete(rgba):
+    """Los bordes que se han quedado claros se pintan del tono del propio efecto, más oscuro, como el
+    contorno de los sprites: así no parece una pegatina con el borde blanco."""
+    a = np.asarray(rgba).copy()
+    op = a[..., 3] >= 128
+    if not op.any():
+        return rgba
+    rgb = a[..., :3].astype(float)
+    lum = rgb @ np.array([0.299, 0.587, 0.114])
+    sat = rgb.max(axis=2) - rgb.min(axis=2)
+    vivos = op & (sat > 70) & (lum < 215)
+    tono = np.median(rgb[vivos], axis=0) if vivos.sum() >= 6 else np.array([128.0, 134.0, 168.0])
+    luz = float(tono @ np.array([0.299, 0.587, 0.114]))
+    linea = tono * min(0.78, 118.0 / max(luz, 1.0))
+    claros = _borde(op) & (lum > 158)
+    a[claros, :3] = linea.astype(np.uint8)
+    return Image.fromarray(a, "RGBA")
+
+
 def solo_efecto_de_sanji(rgb, m):
     """En su tabla el efecto va pegado al muñeco: se quedan solo los colores de las estelas
     (azul claro, fuego naranja-rojo y llama morada), no el traje, la piel ni el pelo."""
@@ -286,6 +331,17 @@ def recortar(rgb, m):
     return Image.fromarray(out, "RGBA")
 
 
+def fotogramas(ims_unida, rgb, m):
+    """Las casillas sin fotogramas sueltos traen a veces dos o tres dibujos en fila: cada uno es un
+    fotograma, y así se ven a su tamaño en vez de apretados en una sola casilla."""
+    partes = [t for t in trozos(rgb, m, 5) if not es_flecha(t)]
+    if len(partes) < 2:
+        return [ims_unida]
+    area = [np.asarray(t)[..., 3].astype(bool).sum() for t in partes]
+    grandes = [t for t, ar in zip(partes, area) if ar >= 0.3 * max(area)]
+    return grandes[:3] if len(grandes) >= 2 and ims_unida.width >= 1.5 * ims_unida.height else [ims_unida]
+
+
 def trozos(rgb, m, hueco=3):
     """Separa los dibujos de una casilla por las columnas vacías."""
     lleno = m.any(axis=0)
@@ -316,8 +372,28 @@ def medida(ims):
     return 64, 64
 
 
+def doble(im):
+    """Agranda al doble como se hace con el pixel art (Scale2x): las diagonales no salen en escalera."""
+    a = np.asarray(im)
+    v = a.astype(np.uint32)
+    v = v[..., 0] | v[..., 1] << 8 | v[..., 2] << 16 | (v[..., 3] >= 128).astype(np.uint32) << 24
+    v[v < 1 << 24] = 0
+    p = np.pad(v, 1)
+    B, D, E, F, H = p[:-2, 1:-1], p[1:-1, :-2], v, p[1:-1, 2:], p[2:, 1:-1]
+    con = (B != H) & (D != F)
+    out = np.zeros((v.shape[0] * 2, v.shape[1] * 2), np.uint32)
+    out[0::2, 0::2] = np.where(con & (D == B), D, E)
+    out[0::2, 1::2] = np.where(con & (B == F), F, E)
+    out[1::2, 0::2] = np.where(con & (D == H), D, E)
+    out[1::2, 1::2] = np.where(con & (H == F), F, E)
+    rgba = np.stack([out & 255, out >> 8 & 255, out >> 16 & 255, (out >> 24) * 255], axis=2).astype(np.uint8)
+    return Image.fromarray(rgba, "RGBA")
+
+
 def encajar(ims):
     """Todos los fotogramas a la misma escala, centrados en una casilla de sprite y con 15 colores."""
+    if max(i.width for i in ims) <= 32 and max(i.height for i in ims) <= 32:    # los menudos casi no se veían
+        ims = [doble(i) for i in ims]
     W, H = medida(ims)
     escala = min(1.0, W / max(i.width for i in ims), H / max(i.height for i in ims))
     lienzo = Image.new("RGBA", (W, H * len(ims)), (0, 0, 0, 0))
@@ -331,6 +407,7 @@ def encajar(ims):
             a[..., :3] *= np.where(alfa > 0, 255 / np.maximum(alfa, 1), 0)[..., None]
             a[..., 3] = (alfa >= 110) * 255
             im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
+        im = ribete(im)
         lienzo.paste(im, ((W - im.width) // 2, k * H + (H - im.height) // 2))
     return quince(lienzo), (W, H, len(ims))
 
@@ -350,7 +427,7 @@ def quince(im):
 def casilla(A, caja):
     x0, y0, x1, y1 = caja
     rgb = A[y0:y1, x0:x1]
-    return rgb, quitar_fondo(rgb)
+    return rgb, sin_halo(rgb, quitar_fondo(rgb))
 
 
 def de_la_lamina(carpeta, quien):
@@ -406,7 +483,7 @@ def de_la_lamina(carpeta, quien):
                 ims = ims[:3]
             else:
                 im = recortar(rgb, m)
-                ims = [im] if im is not None else []
+                ims = fotogramas(im, rgb, m) if im is not None else []
         assert ims, (quien, n + 1)
         out.append(encajar(ims))
     return out
@@ -441,7 +518,12 @@ def de_esmeralda(pref):
         rgba = np.zeros(a.shape[:2] + (4,), np.uint8)
         rgba[..., :3], rgba[..., 3] = a, (~fondo) * 255
         rgba[fondo] = 0
-        im = Image.fromarray(rgba, "RGBA")
+        op = rgba[..., 3] > 0                       # el mismo ribete crema que traen de su lámina
+        claro = (rgba[..., :3].min(axis=2) > 195) & (rgba[..., :3].astype(int).sum(axis=2) > 660)
+        fuera = _borde(op) & claro
+        if (op & ~fuera).sum() > 0.5 * op.sum():
+            rgba[fuera] = 0
+        im = quince(ribete(Image.fromarray(rgba, "RGBA")))
         out.append((im, (im.width, im.height, 1)))
     return out
 
