@@ -17,6 +17,7 @@ from PIL import Image, ImageDraw
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 import ficha
+import marcos_texto
 import resumen
 import nsbmd
 
@@ -923,6 +924,7 @@ def construir(phg):
     boton_si(phg)
     mochila(phg)
     ficha.construir(phg)
+    marcos_texto.construir(phg)
     tipos(phg)
     resumen.construir(phg)
     menu_de_partida(phg)
