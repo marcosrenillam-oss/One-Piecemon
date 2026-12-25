@@ -344,7 +344,9 @@ MAPAS = {
         puertas=[((15, 20), "MAP_GOLDENROD_NAME_RATER_HOUSE", 0), ((65, 20), "MAP_GOLDENROD_NORTHEAST_HOUSE", 0),
                  ((81, 20), "MAP_GOLDENROD_BILLS_HOUSE", 0)],
         viajes=[((47, 62), ["Tu balsa está amarrada aquí.", "¿Volver a Isla Conomi?"], "MAP_CIANWOOD", 81, 54,
-                 DIR_NORTE)],
+                 DIR_NORTE),
+                ((65, 60), ["Más allá se alza una montaña oscura.", "¿Poner rumbo al Monte Remolino?"], "MAP_OLIVINE",
+                 23, 59, DIR_NORTE)],
     ),
     "armeria": dict(
         eventos="199_T25R0901", guion="scr_seq_0898_T25R0901", textos="msg_0591_T25R0901",
@@ -378,6 +380,40 @@ MAPAS = {
         ],
         carteles=[],
         puertas=[((4, 8), "MAP_GOLDENROD", 2)],
+    ),
+    # la montaña de las cuatro corrientes (ocupa el mapa de Ciudad Olivo)
+    "reverse": dict(
+        eventos="074_T26", guion="scr_seq_0911_T26", textos="msg_0604_T26", constantes="event_T26",
+        gente=[],
+        carteles=[(24, 54, ["MONTE REMOLINO", "Aquí las corrientes van cuesta arriba."])],
+        puertas=[],
+        viajes=[((29, 31), ["La corriente ruge bajo tus pies.", "¿Coger la balsa y dejarte llevar?"],
+                 "MAP_BLACKTHORN", 21, 31, DIR_OESTE),
+                ((23, 61), ["Tu balsa está amarrada aquí.", "¿Volver a Loguetown?"], "MAP_GOLDENROD", 65, 58,
+                 DIR_NORTE)],
+    ),
+    # los dos cabos de la entrada a la Grand Line (ocupa el mapa de Ciudad Endrino)
+    "cabos": dict(
+        eventos="086_T30", guion="scr_seq_0941_T30", textos="msg_0629_T30", constantes="event_T30",
+        gente=[
+            ("crocus", 15, 31, ABAJO, MIRA, ["Crocus: Cincuenta años cuidando", "este faro. Siéntate y respira."]),
+            ("vivi", 7, 37, DERECHA, MIRA, ["Miss Wednesday: ¿Qué miras?", "Aquí no hemos venido a charlar."]),
+            ("mr9", 7, 39, DERECHA, MIRA, ["Mr. 9: ¡Qué coincidencia!", "Nosotros solo... paseábamos."]),
+        ],
+        carteles=[
+            (16, 29, ["CABO DEL FARERO", "Aquí empieza la Grand Line."]),
+            (32, 22, ["¡BUOOOOOOOH!", "La ballena sacude el mar entero."]),
+        ],
+        puertas=[((12, 28), "MAP_BLACKTHORN_WEST_HOUSE", 0)],
+        viajes=[((24, 31), ["Tu balsa está amarrada aquí.", "¿Volver al Monte Remolino?"], "MAP_OLIVINE", 27, 31,
+                 DIR_NORTE)],
+    ),
+    "casa_crocus": dict(
+        eventos="260_T30R0201", guion="scr_seq_0946_T30R0201", textos="msg_0633_T30R0201",
+        constantes="event_T30R0201",
+        gente=[],
+        carteles=[(6, 6, ["Cuaderno del farero:", "Medicina de hoy: tres barriles."])],
+        puertas=[((4, 8), "MAP_BLACKTHORN", 0)],
     ),
     # la taberna de Ririka (sobre el café de Ciudad Olivo)
     "taberna": dict(
@@ -515,6 +551,18 @@ def nombre_de_mapa(destino, viejo, nuevo):
             open(p, "w").write(s)
 
 
+def cambiar_zona(destino, mapa, zona):
+    """Le da al mapa otro nombre de zona (cuando el suyo ya se ha usado para otra isla)."""
+    ruta = os.path.join(destino, "src", "data", "map_headers.h")
+    s = open(ruta).read()
+    i = s.index("[%s] = {" % mapa)
+    j = s.index("}", i)
+    bloque = s[i:j]
+    a = bloque.index(".mapsec = ")
+    b = bloque.index(",", a)
+    open(ruta, "w").write(s[:i] + bloque[:a] + ".mapsec = " + zona + bloque[b:] + s[j:])
+
+
 def main(destino):
     for clave, m in MAPAS.items():
         escribir(destino, clave, m)
@@ -528,6 +576,9 @@ def main(destino):
     nombre_de_mapa(destino, "Mahogany Town", "Cucharón Dorado")
     nombre_de_mapa(destino, "Cianwood City", "Isla Conomi")
     nombre_de_mapa(destino, "Goldenrod City", "Loguetown")
+    cambiar_zona(destino, "MAP_OLIVINE", "MAPSEC_LAKE_OF_RAGE")
+    nombre_de_mapa(destino, "Lake of Rage", "Monte Remolino")
+    nombre_de_mapa(destino, "Blackthorn City", "Cabo del Farero")
     si_no(destino)
     # sin guiones automáticos al entrar (eran los del juego original)
     for hdr, c in (("scr_seq_0615_T20_hdr", "event_T20"), ("scr_seq_0647_T23R0501_hdr", "event_T23R0501"),
@@ -538,7 +589,8 @@ def main(destino):
                    ("scr_seq_0578_T07R0701_hdr", "event_T07R0701"), ("scr_seq_0648_T24_hdr", "event_T24"),
                    ("scr_seq_0656_T24R0701_hdr", "event_T24R0701"), ("scr_seq_0701_T27R0501_hdr", "event_T27R0501"), ("scr_seq_0658_T25_hdr", "event_T25"),
                    ("scr_seq_0671_T25R0901_hdr", "event_T25R0901"), ("scr_seq_0670_T25R0801_hdr", "event_T25R0801"),
-                   ("scr_seq_0665_T25R0401_hdr", "event_T25R0401")):
+                   ("scr_seq_0665_T25R0401_hdr", "event_T25R0401"), ("scr_seq_0684_T26_hdr", "event_T26"),
+                   ("scr_seq_0714_T30_hdr", "event_T30"), ("scr_seq_0719_T30R0201_hdr", "event_T30R0201")):
         with open(os.path.join(destino, "files", "fielddata", "script", "scr_seq", hdr + ".s"), "w") as f:
             f.write('#include "constants/scrcmd.h"\n#include "fielddata/script/scr_seq/%s.h"\n'
                     '#include "constants/init_script_types.h"\n#include "macros/script.inc"\n\n'

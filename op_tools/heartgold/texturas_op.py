@@ -495,35 +495,35 @@ def campana():
 
 
 def rocaroja():
-    im, d = _lienzo(32, 32, (190, 98, 78))
+    im, d = _lienzo(32, 32, (104, 122, 112))
     r = random.Random(23)
     for y in range(0, 32, 8):
         for x in range(0, 32, 10):
             cx, cy = (x + r.randrange(-2, 3) + (5 if y % 16 else 0)) % 32, y + r.randrange(-1, 2)
             d.polygon([(cx, cy + 1), (cx + 4, cy), (cx + 8, cy + 2), (cx + 7, cy + 6), (cx + 2, cy + 6)],
-                      fill=r.choice(((208, 116, 92), (198, 106, 84))), outline=(146, 66, 54))
-            d.line((cx + 2, cy + 2, cx + 5, cy + 1), fill=(230, 146, 116))
+                      fill=r.choice(((124, 146, 124), (114, 134, 120))), outline=(70, 86, 90))
+            d.line((cx + 2, cy + 2, cx + 5, cy + 1), fill=(158, 180, 140))
     return im
 
 
 def paredroja():
-    im, d = _lienzo(32, 32, (156, 66, 52))
+    im, d = _lienzo(32, 32, (82, 92, 110))
     r = random.Random(29)
     for x in range(0, 32, 4):
         x2 = x + r.choice((-1, 0, 1))
-        d.line((x, 0, x2, 31), fill=(108, 40, 36))
-        d.line((x + 1, 0, x2 + 1, 31), fill=(192, 92, 70))
+        d.line((x, 0, x2, 31), fill=(50, 58, 80))
+        d.line((x + 1, 0, x2 + 1, 31), fill=(112, 124, 142))
     for _ in range(22):
         x, y = r.randrange(32), r.randrange(4, 30)
-        d.line((x, y, x + r.randrange(2, 4), y), fill=(92, 34, 32))
-    d.rectangle((0, 0, 31, 1), fill=(226, 140, 110))
-    d.line((0, 2, 31, 2), fill=(108, 40, 36))
+        d.line((x, y, x + r.randrange(2, 4), y), fill=(42, 48, 70))
+    d.rectangle((0, 0, 31, 1), fill=(150, 176, 134))
+    d.line((0, 2, 31, 2), fill=(50, 58, 80))
     return im
 
 
 def cueva():
     im, d = _lienzo(64, 64)
-    d.polygon([(2, 63), (5, 34), (14, 16), (32, 3), (50, 16), (59, 34), (62, 63)], fill=(108, 40, 36))
+    d.polygon([(2, 63), (5, 34), (14, 16), (32, 3), (50, 16), (59, 34), (62, 63)], fill=(50, 58, 80))
     d.polygon([(8, 63), (11, 36), (19, 21), (32, 10), (45, 21), (53, 36), (56, 63)], fill=(40, 40, 76))
     d.polygon([(14, 63), (17, 40), (24, 27), (32, 19), (40, 27), (47, 40), (50, 63)], fill=(22, 30, 62))
     d.polygon([(22, 63), (24, 46), (32, 34), (40, 46), (42, 63)], fill=(12, 16, 40))
@@ -565,10 +565,14 @@ def laboon():
     idx = np.where(a[..., 3] > 0, np.array(q) + 1, 0).astype(np.uint8)
     mini = munecos._reducir(idx, 124 / max(a.shape[:2]), pal.mean(axis=1) < 70, len(pal))
     im = Image.new("RGB", (128, 128), NADA)
-    ox, oy = (128 - mini.shape[1]) // 2, 128 - mini.shape[0]
+    ox, oy = (128 - mini.shape[1]) // 2, 127 - mini.shape[0]          # la fila de abajo, libre
     for y, x in zip(*np.nonzero(mini)):
         im.putpixel((ox + int(x), oy + int(y)), tuple(int(v) for v in pal[mini[y, x] - 1]))
     return im
+
+
+def _cuarto_laboon(i, j):
+    return lambda: laboon().crop((64 * i, 64 * j, 64 * i + 64, 64 * j + 64))
 
 
 DIBUJOS = {"op_casco": casco, "op_vela": vela, "op_palo": palo, "op_caja": caja, "op_barril": barril,
@@ -582,7 +586,9 @@ DIBUJOS = {"op_casco": casco, "op_vela": vela, "op_palo": palo, "op_caja": caja,
            "op_alero": alero, "op_olas": olas, "op_escombro": escombro, "op_ruina": ruina,
            "op_espada": letrero_espada, "op_jarra": letrero_jarra, "op_cocina": letrero_cocina, "op_campana": campana,
            "op_rocaroja": rocaroja, "op_paredroja": paredroja, "op_cueva": cueva, "op_torbellino": torbellino,
-           "op_corriente": corriente, "op_laboon": laboon}
+           "op_corriente": corriente,
+           "op_ballena00": _cuarto_laboon(0, 0), "op_ballena10": _cuarto_laboon(1, 0),
+           "op_ballena01": _cuarto_laboon(0, 1), "op_ballena11": _cuarto_laboon(1, 1)}
 
 
 def _bgr555(c):

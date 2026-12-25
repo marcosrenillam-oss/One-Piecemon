@@ -210,7 +210,7 @@ def adornos(lz, lista, ox, oz):
 ALTO_ROCA = {"Q": 40.0, "q": 66.0}
 
 
-def geometria(rejilla, mar=MAR, orilla=True, extras=(), origen=(0, 0)):
+def geometria(rejilla, mar=MAR, orilla=True, extras=(), origen=(0, 0), debajo=None):
     """rejilla: 32 cadenas de 32 letras -> (Lienzo, permisos)"""
     lz = Lienzo()
     permisos = [0] * 1024
@@ -231,7 +231,7 @@ def geometria(rejilla, mar=MAR, orilla=True, extras=(), origen=(0, 0)):
             elif c in "Qq":
                 y = ALTO_ROCA[c]
                 lz.suelo("op_rocaroja", tx, ty, y=y)
-                sur = rejilla[ty + 1][tx] if ty + 1 < 32 else c
+                sur = rejilla[ty + 1][tx] if ty + 1 < 32 else (debajo[tx] if debajo else c)
                 base = ALTO_ROCA.get(sur, mar if sur in "~R=" else SUELO)
                 if base < y:                                   # pared hasta lo que haya delante
                     z, x0 = -256 + 16 * (ty + 1), -256 + 16 * tx
@@ -240,7 +240,7 @@ def geometria(rejilla, mar=MAR, orilla=True, extras=(), origen=(0, 0)):
                                              ((x0 + 16, y, z), (s0 + 16, 0)), ((x0, y, z), (s0, 0))])
             elif c == "o":
                 lz.suelo(tex, tx, ty)
-                if ty + 1 < 32 and rejilla[ty + 1][tx] in "~R=":
+                if (rejilla[ty + 1][tx] if ty + 1 < 32 else (debajo or "o" * 32)[tx]) in "~R=":
                     z, x0 = -256 + 16 * (ty + 1), -256 + 16 * tx
                     s0 = (16 * tx) % 32
                     lz.cara("op_paredroja", [((x0, mar, z), (s0, SUELO - mar)), ((x0 + 16, mar, z), (s0 + 16, SUELO - mar)),
@@ -360,14 +360,21 @@ def construir(destino):
             for cx in range(ancho):
                 trozo = [f[32 * cx:32 * cx + 32] for f in rejilla[32 * cy:32 * cy + 32]]
                 lz, permisos = geometria(trozo, mar=isla.get("mar", MAR), orilla=isla.get("orilla", True),
-                                         extras=isla.get("adornos", ()), origen=(32 * cx, 32 * cy))
+                                         extras=isla.get("adornos", ()), origen=(32 * cx, 32 * cy),
+                                     debajo=rejilla[32 * cy + 32][32 * cx:32 * cx + 32] if cy + 1 < alto else None)
                 for bx, bz in isla.get("bloqueos", ()):
                     if 32 * cx <= bx < 32 * cx + 32 and 32 * cy <= bz < 32 * cy + 32:
                         permisos[32 * (bz - 32 * cy) + bx - 32 * cx] = 0x8000
                 for px, pz in isla["puertas"].values():        # casillas que disparan la entrada
                     if 32 * cx <= px < 32 * cx + 32 and 32 * cy <= pz < 32 * cy + 32:
                         permisos[32 * (pz - 32 * cy) + px - 32 * cx] = 0x8069
-                grupos = [dict(mats[t], caras=c) for t, c in lz.caras.items()]
+                # el juego desplaza la textura de los ocho primeros materiales de cada trozo (así se
+                # mueve el mar): el mar va el primero y, detrás, rellenos sin superficie hasta ocho,
+                # para que el suelo y los dibujos se queden quietos
+                nada = [[((-256, 0, -256), (0, 0))] * 4]
+                grupos = [dict(mats[t], caras=c) for t, c in lz.caras.items() if t == "sea_un"]
+                grupos += [dict(mats["fence_b"], mat="m_relleno%d" % k, caras=nada) for k in range(8 - len(grupos))]
+                grupos += [dict(mats[t], caras=c) for t, c in lz.caras.items() if t != "sea_un"]
                 # edificios de este trozo: (modelo, casilla x, casilla y) en coordenadas del mapa
                 edif = [(mid, -256 + 16 * (bx - 32 * cx), SUELO, -256 + 16 * (by - 32 * cy))
                         for mid, bx, by in isla["edificios"]

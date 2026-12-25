@@ -881,17 +881,23 @@ def _rocas(p, x, z, alto=2):
             if p.g[j][i] == "Q" and all(p.g[min(max(j + dj, 0), p.h - 1)][min(max(i + di, 0), p.w - 1)] in "Qq"
                                         for di in range(-x, x + 1) for dj in range(-alto, z + 1)):
                 p.g[j][i] = "q"
+    r = random.Random(5)
+    salto = [r.randrange(4) for _ in range(p.w // 3 + 1)]
+    for j in range(p.h):
+        for i in range(p.w):
+            if p.g[j][i] == "q" and (j + salto[i // 3]) % 6 < 2:
+                p.g[j][i] = "Q"
 
 
 def reverse_mountain():
-    """La montaña de las cuatro corrientes, según el plano: cuatro canales que bajan de las
-    esquinas, el remolino del centro y la corriente que sale hacia el sur."""
+    """Monte Remolino (diseño propio): un solo cañón en forma de S que cruza la montaña, con una
+    poza redonda en medio donde gira el agua."""
     p = Plano(2, 2, fondo="~")
     a = []
     mar = 4.0
     p.caja(0, 0, 64, 52, "Q")
 
-    def canal(x0, z0, x1, z1, medio=2.6):
+    def canal(x0, z0, x1, z1, medio=3.2):
         pasos = 4 * max(abs(x1 - x0), abs(z1 - z0))
         for k in range(pasos + 1):
             cx, cz = x0 + (x1 - x0) * k / pasos, z0 + (z1 - z0) * k / pasos
@@ -900,12 +906,10 @@ def reverse_mountain():
                     if 0 <= i < p.w and 0 <= j < p.h and (i + 0.5 - cx) ** 2 + (j + 0.5 - cz) ** 2 <= medio ** 2:
                         p.g[j][i] = "~"
 
-    canal(32, 27, 15, 14); canal(15, 14, 9, 0)
-    canal(32, 27, 49, 14); canal(49, 14, 55, 0)
-    canal(32, 27, 17, 36); canal(17, 36, 0, 46)
-    canal(32, 27, 47, 36); canal(47, 36, 64, 46)
-    canal(32, 27, 32, 56, 3.2)
-    canal(32, 27, 32, 28, 6.5)                                    # el remolino
+    canal(44, 0, 46, 8, 3.4); canal(46, 8, 40, 15, 3.4); canal(40, 15, 32, 27, 3.4)
+    canal(32, 27, 32, 56, 3.4)
+    canal(32, 27, 32, 28, 6.5)                                    # la poza del remolino
+    canal(36, 40, 45, 45, 2.6); canal(45, 45, 46, 56, 2.6)        # el brazo del sur
     _rocas(p, 3, 2, 4)
     # la cornisa de la orilla oeste, del embarcadero al remolino
     p.caja(25, 31, 29, 54, "o")
@@ -916,21 +920,21 @@ def reverse_mountain():
         for x in range(29, 36):
             if p.g[z][x] == "o":
                 p.g[z][x] = "~"
-    a.append(("losa", "op_torbellino", 28.0, 23.5, 8, 8, mar + 0.3))
+    a.append(("losa", "op_torbellino", 30.0, 25.0, 4, 4, mar + 0.3))
     for z in range(34, 54, 4):
         a.append(("losa", "op_corriente", 30.5, z, 3, 3, mar + 0.3))
-    for x, z in ((9, 58), (13, 61), (40, 57), (45, 60), (52, 55), (6, 54), (58, 58), (36, 61), (50, 61)):
+    for x, z in ((9, 58), (13, 61), (40, 59), (52, 55), (6, 54), (58, 58), (36, 61), (50, 61)):
         p.poner(x, z, "R")
-    for x, z in ((13, 12), (50, 12), (10, 40), (53, 40), (32, 46)):
+    for x, z in ((45, 6), (12, 57), (53, 59)):
         p.objeto(BARCO_VELA, x, z, huella=())
     p.objeto(CARTEL, 24, 54)
-    return dict(nombre="Reverse Mountain", clave="reverse", mapa=77, mapa_nombre="MAP_OLIVINE",
+    return dict(nombre="Monte Remolino", clave="reverse", mapa=77, mapa_nombre="MAP_OLIVINE",
                 matriz="map_matrix_0047_D27R0101", ancho=2, alto=2, rejilla=p.rejilla(), edificios=p.edificios,
                 puertas={}, bloqueos=p.bloqueos, adornos=a, mar=mar)
 
 
 def cabos_gemelos():
-    """Los dos cabos con sus faros, la casa de Crocus, la boca de la montaña al norte y la
+    """Cabo del Farero (diseño propio): la casa de Crocus y su faro, la boca del monte al norte y la
     ballena esperando en el agua."""
     p = Plano(2, 2, fondo="~")
     a = []
@@ -941,8 +945,6 @@ def cabos_gemelos():
     p.caja(0, 0, 64, 3, "Q")
     _rocas(p, 2, 1, 3)
     a.append(("muro", "op_cueva", 30, 34, int(mar), 68, 3.05, 0))
-    a.append(("muro", "op_cueva", 27, 31, int(mar), 52, 3.0, 0))
-    a.append(("muro", "op_cueva", 33, 37, int(mar), 52, 3.0, 0))
     # el cabo del oeste: la casa, el sendero y su faro
     p.caja(7, 26, 18, 35, "o")
     p.caja(7, 35, 11, 44, "o")
@@ -955,22 +957,21 @@ def cabos_gemelos():
     p.casa(CASA_TEJA_ROJA, 13, 27, "casa_crocus")
     pieza(a, p, "op_banco", 15, 33, 32, 16, 6, ocupa=((0, 0), (1, 0)))
     p.objeto(FARO, 7, 46, huella=tuple((dx, dz) for dx in range(-2, 3) for dz in range(-1, 3)))
-    # el cabo del este, solo con su faro
-    p.caja(52, 41, 61, 50, "o")
-    p.caja(54, 50, 59, 53, "o")
-    p.caja(55, 36, 58, 41, "o")
-    p.objeto(FARO, 56, 45, huella=tuple((dx, dz) for dx in range(-2, 3) for dz in range(-1, 3)))
     # la pasarela por la que se llega hasta la ballena
-    p.caja(14, 22, 26, 24, "=")
-    a.append(("mata", "op_laboon", 32.0, 23.0, 112, 112, 20, mar, (0, 0, 128, 128)))
-    a.append(("losa", "op_olas", 28.5, 23.0, 7, 1, mar + 0.3))
+    p.caja(14, 22, 32, 24, "=")
+    p.caja(15, 24, 17, 26, "=")
+    # la ballena, en cuatro trozos de 64x64
+    for i, j in ((0, 0), (1, 0), (0, 1), (1, 1)):
+        abajo = 1 - j                    # la mitad de arriba se apoya sobre la de abajo
+        a.append(("mata", "op_ballena%d%d" % (i, j), 36.5 + (i - 0.5) * 3.5, 23.0 - abajo * 10 / 16, 56, 56, 10,
+                  mar + abajo * 56, (0, 0, 64, 64)))
     for x, z in ((3, 55), (12, 55), (16, 48), (2, 40), (20, 58), (48, 47), (50, 53), (61, 55), (46, 56), (42, 12),
                  (21, 16), (62, 38), (52, 56), (6, 58)):
         p.poner(x, z, "R")
     p.objeto(CARTEL, 16, 29)
     puertas = {"casa_crocus": p.puertas["casa_crocus"]}
     p.poner(puertas["casa_crocus"][0], puertas["casa_crocus"][1] + 1, ":")
-    return dict(nombre="Cabos Gemelos", clave="cabos", mapa=89, mapa_nombre="MAP_BLACKTHORN",
+    return dict(nombre="Cabo del Farero", clave="cabos", mapa=89, mapa_nombre="MAP_BLACKTHORN",
                 matriz="map_matrix_0049_D27R0103", ancho=2, alto=2, rejilla=p.rejilla(), edificios=p.edificios,
                 puertas=puertas, bloqueos=p.bloqueos, adornos=a, mar=mar, orilla=True)
 
@@ -981,13 +982,15 @@ def enmarcar(isla):
     w, h, r, d = 32 * isla["ancho"], 32 * isla["alto"], isla["rejilla"], 32
     agua = "~R=d"
 
+    roca = any("Q" in f for f in r)
+
     def fuera(x, z):
         ax, az = x - x % 2, z - z % 2            # los árboles van en bloques de 2x2
+        junto = r[min(max(z, 0), h - 1)][min(max(x, 0), w - 1)]
+        if roca:                                 # los acantilados y el mar siguen hasta el borde
+            return junto if junto in "Qq" else "~"
         if r[min(max(az, 0), h - 1)][min(max(ax, 0), w - 1)] in agua:
             return "~"
-        junto = r[min(max(z, 0), h - 1)][min(max(x, 0), w - 1)]
-        if junto in "Qq":                        # los acantilados siguen hasta el borde
-            return junto
         return "T" if (x, z) == (ax, az) else "t"
 
     isla["rejilla"] = ["".join(r[z][x] if 0 <= x < w and 0 <= z < h else fuera(x, z)
