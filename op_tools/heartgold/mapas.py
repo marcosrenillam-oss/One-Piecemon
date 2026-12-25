@@ -139,6 +139,9 @@ TERRENO = {
     "h": ("grass01gs", False),    # hierba alta
     "H": ("grass02", True),       # huerto
     "d": ("bridge_c", False),     # cubierta de barco
+    "o": ("op_rocaroja", False),  # saliente de roca roja por el que se camina
+    "Q": ("op_rocaroja", True),   # acantilado rojo
+    "q": ("op_rocaroja", True),   # acantilado rojo, segundo escalón
 }
 TAM = {"grass02": 16, "flower01": 16, "flower02": 16, "egrass": 16}
 
@@ -191,9 +194,9 @@ def adornos(lz, lista, ox, oz):
             lz.cara(tex, [((wa, y0, wza), (0, t1)), ((wb, y0, wza), (s1, t1)), ((wb, y1, wzb), (s1, 0)),
                           ((wa, y1, wzb), (0, 0))])
         elif tipo == "losa":                     # (x, z, ancho, fondo) sobre el suelo, sin estirar
-            x, z, an, fo = a[2:]
+            x, z, an, fo = a[2:6]
             x0, z0 = mundo(x, z)
-            y = SUELO + 0.3
+            y = a[6] if len(a) > 6 else SUELO + 0.3
             lz.cara(tex, [((x0, y, z0), (0, 0)), ((x0, y, z0 + 16 * fo), (0, 16 * fo)),
                           ((x0 + 16 * an, y, z0 + 16 * fo), (16 * an, 16 * fo)), ((x0 + 16 * an, y, z0), (16 * an, 0))])
         elif tipo == "piso":                     # (x, z, ancho, fondo) sobre el suelo
@@ -202,6 +205,9 @@ def adornos(lz, lista, ox, oz):
             y = SUELO + 0.4
             lz.cara(tex, [((x0, y, z0), (0, 0)), ((x0, y, z0 + 16 * fo), (0, 32)),
                           ((x0 + 16 * an, y, z0 + 16 * fo), (32, 32)), ((x0 + 16 * an, y, z0), (32, 0))])
+
+
+ALTO_ROCA = {"Q": 40.0, "q": 66.0}
 
 
 def geometria(rejilla, mar=MAR, orilla=True, extras=(), origen=(0, 0)):
@@ -214,7 +220,7 @@ def geometria(rejilla, mar=MAR, orilla=True, extras=(), origen=(0, 0)):
             cx, cz = -256 + 16 * tx + 8, -256 + 16 * ty + 8
             if c == "~" or c == "R":
                 lz.suelo(tex, tx, ty, y=mar)
-                if orilla and ty and rejilla[ty - 1][tx] not in "~R=":     # orilla: baja hasta el agua con espuma
+                if orilla and ty and rejilla[ty - 1][tx] not in "~R=oQq":     # orilla: baja hasta el agua con espuma
                     x0, z0 = -256 + 16 * tx, -256 + 16 * ty
                     s0 = (16 * tx) % 32
                     lz.cara("swave_p", [((x0, SUELO, z0), (s0, 0)), ((x0, mar, z0 + 6), (s0, 16)),
@@ -222,6 +228,23 @@ def geometria(rejilla, mar=MAR, orilla=True, extras=(), origen=(0, 0)):
             elif c == "=":
                 lz.suelo("sea_un", tx, ty, y=mar)
                 lz.suelo(tex, tx, ty)
+            elif c in "Qq":
+                y = ALTO_ROCA[c]
+                lz.suelo("op_rocaroja", tx, ty, y=y)
+                sur = rejilla[ty + 1][tx] if ty + 1 < 32 else c
+                base = ALTO_ROCA.get(sur, mar if sur in "~R=" else SUELO)
+                if base < y:                                   # pared hasta lo que haya delante
+                    z, x0 = -256 + 16 * (ty + 1), -256 + 16 * tx
+                    s0, alto = (16 * tx) % 32, y - base
+                    lz.cara("op_paredroja", [((x0, base, z), (s0, alto)), ((x0 + 16, base, z), (s0 + 16, alto)),
+                                             ((x0 + 16, y, z), (s0 + 16, 0)), ((x0, y, z), (s0, 0))])
+            elif c == "o":
+                lz.suelo(tex, tx, ty)
+                if ty + 1 < 32 and rejilla[ty + 1][tx] in "~R=":
+                    z, x0 = -256 + 16 * (ty + 1), -256 + 16 * tx
+                    s0 = (16 * tx) % 32
+                    lz.cara("op_paredroja", [((x0, mar, z), (s0, SUELO - mar)), ((x0 + 16, mar, z), (s0 + 16, SUELO - mar)),
+                                             ((x0 + 16, SUELO, z), (s0 + 16, 0)), ((x0, SUELO, z), (s0, 0))])
             elif c == "M":
                 lz.suelo("cliffkn", tx, ty, y=34.0)
                 if ty + 1 < 32 and rejilla[ty + 1][tx] != "M":

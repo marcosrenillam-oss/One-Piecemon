@@ -4,6 +4,7 @@
 Se añaden al juego de texturas del exterior (files/a/0/4/4, el 2) en formato de 16 colores.
 Los materiales se copian de uno del juego del que solo cambian el tamaño y la repetición.
 """
+import os
 import random
 import struct
 
@@ -450,6 +451,126 @@ def ruina():
     return im
 
 
+def _tabla():
+    im, d = _lienzo(32, 16)
+    d.rectangle((0, 1, 31, 14), fill=(150, 100, 56), outline=(84, 52, 30))
+    d.rectangle((2, 3, 29, 12), fill=(236, 216, 170))
+    return im, d
+
+
+def letrero_espada():
+    im, d = _tabla()
+    d.line((9, 11, 21, 4), fill=(90, 100, 120), width=2)
+    d.line((8, 8, 13, 13), fill=(184, 134, 54), width=2)
+    d.line((23, 11, 11, 4), fill=(90, 100, 120), width=2)
+    d.line((24, 8, 19, 13), fill=(184, 134, 54), width=2)
+    return im
+
+
+def letrero_jarra():
+    im, d = _tabla()
+    d.rectangle((11, 5, 18, 12), fill=(236, 172, 56), outline=(84, 52, 30))
+    d.rectangle((11, 4, 18, 6), fill=(250, 248, 238))
+    d.arc((16, 6, 23, 11), 270, 90, fill=(84, 52, 30), width=2)
+    return im
+
+
+def letrero_cocina():
+    im, d = _tabla()
+    d.line((10, 4, 10, 12), fill=(90, 100, 120))
+    for x in (8, 10, 12):
+        d.line((x, 4, x, 7), fill=(90, 100, 120))
+    d.line((21, 4, 21, 12), fill=(90, 100, 120), width=2)
+    d.ellipse((14, 5, 18, 10), fill=(204, 56, 52))
+    return im
+
+
+def campana():
+    im, d = _lienzo(16, 16)
+    d.rectangle((7, 0, 8, 3), fill=(84, 52, 30))
+    d.polygon([(5, 3), (10, 3), (12, 11), (14, 13), (1, 13), (3, 11)], fill=(224, 176, 64), outline=(120, 80, 30))
+    d.line((6, 5, 5, 10), fill=(250, 226, 140))
+    d.rectangle((7, 14, 8, 15), fill=(84, 52, 30))
+    return im
+
+
+def rocaroja():
+    im, d = _lienzo(32, 32, (190, 98, 78))
+    r = random.Random(23)
+    for y in range(0, 32, 8):
+        for x in range(0, 32, 10):
+            cx, cy = (x + r.randrange(-2, 3) + (5 if y % 16 else 0)) % 32, y + r.randrange(-1, 2)
+            d.polygon([(cx, cy + 1), (cx + 4, cy), (cx + 8, cy + 2), (cx + 7, cy + 6), (cx + 2, cy + 6)],
+                      fill=r.choice(((208, 116, 92), (198, 106, 84))), outline=(146, 66, 54))
+            d.line((cx + 2, cy + 2, cx + 5, cy + 1), fill=(230, 146, 116))
+    return im
+
+
+def paredroja():
+    im, d = _lienzo(32, 32, (156, 66, 52))
+    r = random.Random(29)
+    for x in range(0, 32, 4):
+        x2 = x + r.choice((-1, 0, 1))
+        d.line((x, 0, x2, 31), fill=(108, 40, 36))
+        d.line((x + 1, 0, x2 + 1, 31), fill=(192, 92, 70))
+    for _ in range(22):
+        x, y = r.randrange(32), r.randrange(4, 30)
+        d.line((x, y, x + r.randrange(2, 4), y), fill=(92, 34, 32))
+    d.rectangle((0, 0, 31, 1), fill=(226, 140, 110))
+    d.line((0, 2, 31, 2), fill=(108, 40, 36))
+    return im
+
+
+def cueva():
+    im, d = _lienzo(64, 64)
+    d.polygon([(2, 63), (5, 34), (14, 16), (32, 3), (50, 16), (59, 34), (62, 63)], fill=(108, 40, 36))
+    d.polygon([(8, 63), (11, 36), (19, 21), (32, 10), (45, 21), (53, 36), (56, 63)], fill=(40, 40, 76))
+    d.polygon([(14, 63), (17, 40), (24, 27), (32, 19), (40, 27), (47, 40), (50, 63)], fill=(22, 30, 62))
+    d.polygon([(22, 63), (24, 46), (32, 34), (40, 46), (42, 63)], fill=(12, 16, 40))
+    for y in (50, 55, 60):
+        d.line((16, y, 30, y), fill=(52, 96, 160))
+        d.line((36, y + 2, 48, y + 2), fill=(52, 96, 160))
+    return im
+
+
+def torbellino():
+    im, d = _lienzo(64, 64)
+    for k, (radio, color) in enumerate(((30, (150, 200, 248)), (23, (204, 232, 255)), (16, (150, 200, 248)),
+                                        (9, (236, 248, 255)))):
+        for ini in (20 + 37 * k, 200 + 37 * k):
+            d.arc((32 - radio, 32 - radio, 32 + radio, 32 + radio), ini, ini + 130, fill=color, width=3)
+    d.ellipse((28, 28, 36, 36), fill=(236, 248, 255))
+    return im
+
+
+def corriente():
+    im, d = _lienzo(32, 32)
+    r = random.Random(31)
+    for x in (4, 13, 21, 28):
+        y = r.randrange(32)
+        for k in range(12):
+            d.point((x, (y + k) % 32), fill=(204, 232, 255) if k < 8 else (150, 200, 248))
+    return im
+
+
+def laboon():
+    """La ballena de la lámina del usuario, pasada a píxeles de juego: 16 colores y línea limpia."""
+    import numpy as np
+    import munecos
+    lam = Image.open(os.path.join(munecos.LAMINAS, "cabos_laboon.webp")).convert("RGB")
+    rec = munecos.limpiar(munecos.L.recortar(lam, (0, 0) + lam.size, None, tolerancia=14, desde_borde=True, huecos=False))
+    a = np.array(rec)
+    q = Image.fromarray(a[..., :3]).quantize(14, method=Image.MEDIANCUT, dither=Image.NONE)
+    pal = np.array(q.getpalette()[:42], np.uint8).reshape(-1, 3)
+    idx = np.where(a[..., 3] > 0, np.array(q) + 1, 0).astype(np.uint8)
+    mini = munecos._reducir(idx, 124 / max(a.shape[:2]), pal.mean(axis=1) < 70, len(pal))
+    im = Image.new("RGB", (128, 128), NADA)
+    ox, oy = (128 - mini.shape[1]) // 2, 128 - mini.shape[0]
+    for y, x in zip(*np.nonzero(mini)):
+        im.putpixel((ox + int(x), oy + int(y)), tuple(int(v) for v in pal[mini[y, x] - 1]))
+    return im
+
+
 DIBUJOS = {"op_casco": casco, "op_vela": vela, "op_palo": palo, "op_caja": caja, "op_barril": barril,
            "op_canon": canon, "op_reja": reja, "op_bandera": bandera,
            "op_muro": muro, "op_ventanal": ventanal, "op_tejado": tejado, "op_portal": portal,
@@ -458,7 +579,10 @@ DIBUJOS = {"op_casco": casco, "op_vela": vela, "op_palo": palo, "op_caja": caja,
            "op_tienda": tienda, "op_toldo": toldo, "op_balas": balas, "op_roca": roca,
            "op_casco_azul": casco_azul, "op_madera": madera, "op_tejas": tejas, "op_mesa": mesa, "op_rotulo": rotulo,
            "op_arrozal": arrozal, "op_lapida": lapida, "op_naranjo": naranjo, "op_palmera": palmera, "op_sillar": sillar,
-           "op_alero": alero, "op_olas": olas, "op_escombro": escombro, "op_ruina": ruina}
+           "op_alero": alero, "op_olas": olas, "op_escombro": escombro, "op_ruina": ruina,
+           "op_espada": letrero_espada, "op_jarra": letrero_jarra, "op_cocina": letrero_cocina, "op_campana": campana,
+           "op_rocaroja": rocaroja, "op_paredroja": paredroja, "op_cueva": cueva, "op_torbellino": torbellino,
+           "op_corriente": corriente, "op_laboon": laboon}
 
 
 def _bgr555(c):

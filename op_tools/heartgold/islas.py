@@ -746,6 +746,235 @@ def isla_conomi():
                 bloqueos=p.bloqueos, adornos=a, mar=mar, orilla=False)
 
 
+def isla_loguetown():
+    """El gran puerto antes de la Grand Line, según el plano: cuartel de la Marina al norte, la
+    plaza con su tarima, calles de tiendas, el arco de entrada y los muelles (diseño propio)."""
+    p = Plano(3, 2, fondo="~")
+    a = []
+    p.caja(0, 0, 96, 54, ".")
+    p.caja(8, 12, 88, 54, "#")
+    # montes del fondo, terrazas y arboleda de los lados
+    p.caja(0, 0, 96, 2, "M")
+    for x0, x1, paso in ((8, 24, 14), (72, 88, 80)):
+        p.caja(x0, 11, x1, 12, "M")
+        p.caja(paso, 11, paso + 2, 12, ".")
+        a.append(("losa", "op_escalera", paso, 10, 2, 3))
+    p.bosque(0, 2, 24, 10)
+    p.bosque(72, 2, 96, 10)
+    p.bosque(0, 10, 8, 46)
+    p.bosque(88, 10, 96, 46)
+
+    # el cuartel de la Marina
+    p.bloqueos.update((x, z) for x in range(36, 60) for z in range(3, 12))
+    a.append(("muro", "op_ventanal", 38, 45, 16, 80, 12.0, 0))
+    a.append(("muro", "op_ventanal", 51, 58, 16, 80, 12.0, 0))
+    a.append(("techo", "op_tejado", 37.5, 58.5, 80, 108, 12.3, 8.0))
+    a.append(("muro", "op_muro", 45, 51, 16, 92, 12.3, 0))
+    a.append(("muro", "op_portal", 47, 49, 16, 48, 12.4, 0))
+    a.append(("muro", "op_escudo", 47, 49, 56, 88, 12.4, 0))
+    a.append(("techo", "op_tejado", 45, 51, 92, 120, 12.6, 9.0))
+    for x0 in (31, 62):
+        p.bloqueos.update((x, z) for x in range(x0, x0 + 3) for z in range(8, 12))
+        a.append(("muro", "op_ventanal", x0, x0 + 3, 16, 96, 12.0, 0))
+        a.append(("techo", "op_tejado", x0 - 0.25, x0 + 3.25, 94, 130, 12.3, 10.0))
+        a.append(("mata", "op_estandarte", x0 + 1.5, 9.8, 16, 32, 8, 124.0, (0, 0, 16, 32)))
+    for x0, x1 in ((24, 31), (34, 38), (58, 62), (65, 72)):
+        a.append(("muro", "op_muro", x0, x1, 16, 40, 12.0, 6))
+    p.bloqueos.update((x, 11) for x in range(24, 72))
+    a.append(("losa", "op_escalera", 46, 12, 4, 4))
+    for x in (43, 52):
+        pieza(a, p, "op_estandarte", x, 14, 16, 32, 8, 20.0)
+
+    # la plaza y su tarima: la campana que despide a los barcos
+    for x in (45, 50):
+        a.append(("muro", "op_madera", x, x + 0.5, 32, 68, 23.6, 0))
+    a.append(("muro", "op_madera", 45, 50.5, 62, 68, 23.7, 0))
+    a.append(("mata", "op_campana", 47.75, 23.9, 16, 16, 2, 46.0, (0, 0, 16, 16)))
+    a.append(("muro", "op_madera", 45, 51, 16, 32, 26.0, 0))
+    a.append(("techo", "op_madera", 45, 51, 32, 32, 26.0, 23.0))
+    a.append(("losa", "op_escalera", 47, 26, 2, 2))
+    a.append(("mata", "op_olas", 48.0, 26.15, 32, 16, 2, 16.0, (0, 0, 32, 24)))
+    p.bloqueos.update((x, z) for x in range(45, 51) for z in range(23, 26))
+    for x, z in ((41, 20), (44, 20), (51, 20), (54, 20), (41, 24), (54, 24), (41, 29), (44, 30), (51, 30), (54, 29)):
+        pieza(a, p, "op_poste", x, z, 8, 16, 4)
+    for x, z in ((38, 18), (55, 18), (38, 32), (57, 32), (26, 45), (70, 45), (44, 52), (52, 52)):
+        pieza(a, p, "op_farol", x, z, 16, 32, 10)
+
+    # tiendas del norte; solo se abren la armería, el bar y la cocina
+    p.casa(CASA_PUERTO, 16, 19, "armeria")
+    p.casa(CASA_AZUL, 24, 19)
+    p.casa(CASA_TEJA_ROJA, 32, 19)
+    p.casa(CASA_TEJA_ROJA, 66, 19, "bar_raoul")
+    p.casa(CASA_AZUL, 74, 19)
+    p.casa(CASA_PUERTO, 82, 19, "cocina")
+    for tex, x in (("op_espada", 16), ("op_jarra", 66), ("op_cocina", 82)):
+        a.append(("mata", tex, x + 0.0, 21.2, 32, 16, 4, 38.0, (0, 0, 32, 16)))
+    for x in (24, 32, 74):
+        a.append(("mata", "op_toldo", x + 0.0, 21.2, 48, 16, 6, 36.0, (0, 0, 48, 16)))
+
+    # la fuente al oeste y el mercado al este
+    p.objeto(FUENTE, 22, 31, huella=tuple((dx, dz) for dx in range(-1, 2) for dz in range(-1, 2)))
+    for x, z in ((18, 30), (26, 30), (18, 33), (26, 33)):
+        pieza(a, p, "op_banco", x, z, 32, 16, 6, ocupa=((0, 0), (1, 0)))
+    for tol, x, z in ((TOLDO_ROSA, 66, 29), (TOLDO_AZUL, 73, 29), (TOLDO_ROSA, 80, 29),
+                      (TOLDO_AZUL, 66, 34), (TOLDO_ROSA, 73, 34), (TOLDO_AZUL, 80, 34)):
+        p.objeto(tol, x, z, huella=((-2, 0), (-1, 0), (0, 0), (1, 0)))
+    for x, z in ((69, 31), (77, 31), (83, 36), (62, 36)):
+        pieza(a, p, "op_caja", x, z, 16, 16)
+
+    # barrios del sur
+    for modelo, x, k in ((CASA_PUERTO, 14, 28), (CASA_AZUL, 34, 28), (CASA_TEJA_ROJA, 14, 40), (CASA_VERDE, 22, 40),
+                         (CASA_PUERTO, 30, 40), (CASA_AZUL, 62, 41), (CASA_TEJA_ROJA, 70, 41), (CASA_VERDE, 78, 41),
+                         (CASA_PUERTO, 60, 28),
+                         (CASA_PUERTO, 10, 19), (CASA_TEJA_ROSA, 59, 19), (CASA_AZUL, 11, 34), (CASA_TEJA_ROSA, 38, 40),
+                         (CASA_TEJA_ROSA, 56, 40), (CASA_PUERTO, 32, 23), (CASA_TEJA_ROJA, 85, 28)):
+        p.casa(modelo, x, k)
+    # el arco del puerto
+    for x0, x1 in ((34, 46), (50, 62)):
+        a.append(("muro", "op_muro", x0, x1, 16, 56, 46.0, 8))
+        p.bloqueos.update((x, 45) for x in range(x0, x1))
+    a.append(("muro", "op_muro", 46, 50, 46, 60, 46.0, 8))
+    for x in (43.5, 52.5):
+        a.append(("mata", "op_estandarte", x, 46.2, 16, 32, 4, 18.0, (0, 0, 16, 32)))
+
+    # muelle y pantalanes, barcas y faro
+    for x0, x1, z1 in ((14, 17, 60), (30, 33, 60), (46, 50, 62), (64, 67, 60), (80, 83, 60)):
+        p.caja(x0, 54, x1, z1, "=")
+    for x0, x1 in ((8, 14), (17, 30), (33, 46), (50, 64), (67, 80), (83, 88)):
+        a.append(("pared", "op_muro", x0, x1, 8.0, 16.0, 54.0))
+    for x, z, alto in ((19, 52, 14), (20, 52, 10), (40, 52, 12), (58, 52, 14), (59, 52, 10), (75, 52, 12)):
+        a.append(("cubo", "op_caja", x, z, alto))
+        p.bloqueos.add((x, z))
+    for x, z in ((12, 52), (28, 52), (62, 52), (85, 52)):
+        pieza(a, p, "op_barril", x, z, 16, 16)
+    p.caja(89, 50, 96, 58, ".")
+    p.objeto(FARO, 92, 53, huella=tuple((dx, dz) for dx in range(-2, 3) for dz in range(-1, 3)))
+    for x, z in ((1, 56), (5, 60), (11, 58), (23, 62), (56, 62), (73, 61), (88, 59), (95, 60), (87, 56)):
+        p.poner(x, z, "R")
+    p.objeto(BARCA, 38, 58, huella=())
+    p.objeto(BARCO_VELA, 72, 58, huella=())
+
+    for x, z in ((39, 14), (56, 14), (10, 15), (84, 15), (84, 24), (10, 46),
+                 (38, 26), (56, 26), (86, 46)):
+        if all(p.g[z + j][x + i] in "#." and (x + i, z + j) not in p.bloqueos for i in (0, 1) for j in (0, 1)):
+            p.caja(x, z, x + 2, z + 2, ".")
+            p.arbol(x, z)
+    p.objeto(CARTEL, 44, 49)
+    p.objeto(CARTEL, 43, 28)
+    p.flores(2, 2, 94, 11, 0.08, 17)
+    abren = ("armeria", "bar_raoul", "cocina")
+    puertas = {n: p.puertas[n] for n in abren}
+    for x, z in p.puertas.values():
+        p.poner(x, z + 1, ":")
+        if (x, z) not in puertas.values():
+            p.bloqueos.add((x, z))
+    p.puertas = puertas
+    return dict(nombre="Loguetown", clave="loguetown", mapa=76, mapa_nombre="MAP_GOLDENROD", matriz="map_matrix_0040",
+                ancho=3, alto=2, rejilla=p.rejilla(), edificios=p.edificios, puertas=p.puertas,
+                bloqueos=p.bloqueos, adornos=a)
+
+
+def _rocas(p, x, z, alto=2):
+    """Segundo escalón donde el acantilado es ancho."""
+    for j in range(p.h):
+        for i in range(p.w):
+            if p.g[j][i] == "Q" and all(p.g[min(max(j + dj, 0), p.h - 1)][min(max(i + di, 0), p.w - 1)] in "Qq"
+                                        for di in range(-x, x + 1) for dj in range(-alto, z + 1)):
+                p.g[j][i] = "q"
+
+
+def reverse_mountain():
+    """La montaña de las cuatro corrientes, según el plano: cuatro canales que bajan de las
+    esquinas, el remolino del centro y la corriente que sale hacia el sur."""
+    p = Plano(2, 2, fondo="~")
+    a = []
+    mar = 4.0
+    p.caja(0, 0, 64, 52, "Q")
+
+    def canal(x0, z0, x1, z1, medio=2.6):
+        pasos = 4 * max(abs(x1 - x0), abs(z1 - z0))
+        for k in range(pasos + 1):
+            cx, cz = x0 + (x1 - x0) * k / pasos, z0 + (z1 - z0) * k / pasos
+            for j in range(int(cz - medio), int(cz + medio) + 1):
+                for i in range(int(cx - medio), int(cx + medio) + 1):
+                    if 0 <= i < p.w and 0 <= j < p.h and (i + 0.5 - cx) ** 2 + (j + 0.5 - cz) ** 2 <= medio ** 2:
+                        p.g[j][i] = "~"
+
+    canal(32, 27, 15, 14); canal(15, 14, 9, 0)
+    canal(32, 27, 49, 14); canal(49, 14, 55, 0)
+    canal(32, 27, 17, 36); canal(17, 36, 0, 46)
+    canal(32, 27, 47, 36); canal(47, 36, 64, 46)
+    canal(32, 27, 32, 56, 3.2)
+    canal(32, 27, 32, 28, 6.5)                                    # el remolino
+    _rocas(p, 3, 2, 4)
+    # la cornisa de la orilla oeste, del embarcadero al remolino
+    p.caja(25, 31, 29, 54, "o")
+    p.caja(22, 31, 29, 35, "o")
+    p.caja(20, 52, 29, 56, "o")
+    p.caja(22, 56, 25, 61, "=")
+    for z in range(31, 61):                                       # nada de la cornisa flota sobre el canal
+        for x in range(29, 36):
+            if p.g[z][x] == "o":
+                p.g[z][x] = "~"
+    a.append(("losa", "op_torbellino", 28.0, 23.5, 8, 8, mar + 0.3))
+    for z in range(34, 54, 4):
+        a.append(("losa", "op_corriente", 30.5, z, 3, 3, mar + 0.3))
+    for x, z in ((9, 58), (13, 61), (40, 57), (45, 60), (52, 55), (6, 54), (58, 58), (36, 61), (50, 61)):
+        p.poner(x, z, "R")
+    for x, z in ((13, 12), (50, 12), (10, 40), (53, 40), (32, 46)):
+        p.objeto(BARCO_VELA, x, z, huella=())
+    p.objeto(CARTEL, 24, 54)
+    return dict(nombre="Reverse Mountain", clave="reverse", mapa=77, mapa_nombre="MAP_OLIVINE",
+                matriz="map_matrix_0047_D27R0101", ancho=2, alto=2, rejilla=p.rejilla(), edificios=p.edificios,
+                puertas={}, bloqueos=p.bloqueos, adornos=a, mar=mar)
+
+
+def cabos_gemelos():
+    """Los dos cabos con sus faros, la casa de Crocus, la boca de la montaña al norte y la
+    ballena esperando en el agua."""
+    p = Plano(2, 2, fondo="~")
+    a = []
+    mar = 4.0
+    for z0, z1, borde in ((0, 6, 27), (6, 12, 24), (12, 18, 19), (18, 23, 14), (23, 27, 9), (27, 31, 5), (31, 36, 2)):
+        p.caja(0, z0, borde, z1, "Q")
+        p.caja(64 - borde, z0, 64, z1, "Q")
+    p.caja(0, 0, 64, 3, "Q")
+    _rocas(p, 2, 1, 3)
+    a.append(("muro", "op_cueva", 30, 34, int(mar), 68, 3.05, 0))
+    a.append(("muro", "op_cueva", 27, 31, int(mar), 52, 3.0, 0))
+    a.append(("muro", "op_cueva", 33, 37, int(mar), 52, 3.0, 0))
+    # el cabo del oeste: la casa, el sendero y su faro
+    p.caja(7, 26, 18, 35, "o")
+    p.caja(7, 35, 11, 44, "o")
+    p.caja(4, 43, 14, 52, "o")
+    p.caja(5, 52, 11, 54, "o")
+    p.caja(9, 30, 12, 35, ":")
+    p.caja(8, 35, 10, 45, ":")
+    p.caja(12, 30, 18, 32, ":")
+    p.caja(18, 30, 24, 32, "=")
+    p.casa(CASA_TEJA_ROJA, 13, 27, "casa_crocus")
+    pieza(a, p, "op_banco", 15, 33, 32, 16, 6, ocupa=((0, 0), (1, 0)))
+    p.objeto(FARO, 7, 46, huella=tuple((dx, dz) for dx in range(-2, 3) for dz in range(-1, 3)))
+    # el cabo del este, solo con su faro
+    p.caja(52, 41, 61, 50, "o")
+    p.caja(54, 50, 59, 53, "o")
+    p.caja(55, 36, 58, 41, "o")
+    p.objeto(FARO, 56, 45, huella=tuple((dx, dz) for dx in range(-2, 3) for dz in range(-1, 3)))
+    # la pasarela por la que se llega hasta la ballena
+    p.caja(14, 22, 26, 24, "=")
+    a.append(("mata", "op_laboon", 32.0, 23.0, 112, 112, 20, mar, (0, 0, 128, 128)))
+    a.append(("losa", "op_olas", 28.5, 23.0, 7, 1, mar + 0.3))
+    for x, z in ((3, 55), (12, 55), (16, 48), (2, 40), (20, 58), (48, 47), (50, 53), (61, 55), (46, 56), (42, 12),
+                 (21, 16), (62, 38), (52, 56), (6, 58)):
+        p.poner(x, z, "R")
+    p.objeto(CARTEL, 16, 29)
+    puertas = {"casa_crocus": p.puertas["casa_crocus"]}
+    p.poner(puertas["casa_crocus"][0], puertas["casa_crocus"][1] + 1, ":")
+    return dict(nombre="Cabos Gemelos", clave="cabos", mapa=89, mapa_nombre="MAP_BLACKTHORN",
+                matriz="map_matrix_0049_D27R0103", ancho=2, alto=2, rejilla=p.rejilla(), edificios=p.edificios,
+                puertas=puertas, bloqueos=p.bloqueos, adornos=a, mar=mar, orilla=True)
+
+
 def enmarcar(isla):
     """Rodea el mapa con un trozo más por cada lado (bosque en tierra, mar en el agua) para que
     la cámara nunca enseñe el vacío. Todo lo que hay en el mapa se desplaza 32 casillas."""
@@ -756,6 +985,9 @@ def enmarcar(isla):
         ax, az = x - x % 2, z - z % 2            # los árboles van en bloques de 2x2
         if r[min(max(az, 0), h - 1)][min(max(ax, 0), w - 1)] in agua:
             return "~"
+        junto = r[min(max(z, 0), h - 1)][min(max(x, 0), w - 1)]
+        if junto in "Qq":                        # los acantilados siguen hasta el borde
+            return junto
         return "T" if (x, z) == (ax, az) else "t"
 
     isla["rejilla"] = ["".join(r[z][x] if 0 <= x < w and 0 <= z < h else fuera(x, z)
@@ -784,4 +1016,4 @@ def enmarcar(isla):
 
 
 ISLAS = [enmarcar(i) for i in (villa_foosha(), barco_alvida(), shells_town(), orange_town(), villa_syrup(), cucharon_dorado(),
-                              isla_conomi())]
+                              isla_conomi(), isla_loguetown(), reverse_mountain(), cabos_gemelos())]

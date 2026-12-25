@@ -298,6 +298,25 @@ DS["nezumi"] = ("conomi_nezumi", (592, 667, 742), (252, 196, 142, 87), (46, 54))
 GIRADA.add("pudding")
 DS["pudding"] = ("conomi_pudding", (768, 535, 690, 610), (168, 232, 297), (60, 62))
 
+# Loguetown (a 1400 de ancho)
+DS["smoker"] = ("logue_smoker", (404, 532, 659), (245, 508, 638, 378), (112, 122))
+DS["tashigi"] = ("logue_tashigi", (398, 512, 627), (462, 575, 688, 348), (90, 105))
+DS["carmen"] = ("logue_carmen", (808, 915, 1022), (305, 378, 450, 218), (70, 68))
+DS["jose"] = ("logue_carmen", (496, 570, 645), (747, 807, 866, 689), (54, 52))
+DS["leo"] = ("logue_carmen", (1189, 1266, 1344), (747, 807, 866, 689), (54, 52))
+DS["daddy"] = ("logue_daddy", (752, 868, 982), (262, 346, 424, 175), (80, 74))
+DS["carol"] = ("logue_daddy", (703, 814, 925), (704, 772, 836, 637), (56, 58))
+DS["dragon"] = ("logue_dragon", (645, 752, 860), (385, 495, 600, 278), (74, 92))
+for _n, _x, _y in (("marinero", (257, 306, 354), (234, 283, 331, 187)), ("oficial", (957, 1004, 1053), (233, 283, 331, 187)),
+                   ("guardia", (257, 306, 354), (510, 556, 603, 462)), ("estibador", (957, 1004, 1053), (510, 556, 603, 462)),
+                   ("dama", (257, 306, 354), (786, 832, 880, 739)), ("mercader", (957, 1004, 1053), (786, 832, 880, 739))):
+    DS[_n] = ("logue_puerto", _x, (_y[0], None, _y[2], _y[3]), (34, 46))     # la izquierda, en espejo
+for _n, _x, _y in (("ipponmatsu", (172, 235, 296), (450, 313, 402, 264)), ("ipponume", (525, 587, 648), (450, 313, 402, 264)),
+                   ("sapi", (878, 940, 999), (450, 313, 402, 264)), ("hangar", (1222, 1283, 1342), (450, 313, 402, 264)),
+                   ("raoul", (172, 235, 296), (877, 730, 825, 680)), ("yu", (525, 587, 648), (877, 730, 825, 680)),
+                   ("packi", (878, 940, 999), (877, 730, 825, 680)), ("koze", (1222, 1283, 1342), (877, 730, 825, 680))):
+    DS[_n] = ("logue_barrio", _x, _y, (60 if _n == "packi" else 50, 45))
+
 # a qué muñeco de HGSS sustituye cada uno (de momento, sobre gráficos que no usamos).
 # Los vecinos sin nombre no sustituyen a nadie: son personajes originales del juego (ver gente.MUNECO)
 SUSTITUYE = {"shanks": "npc/kurt.png", "makino": "npc/twin.png",
@@ -338,7 +357,15 @@ SUSTITUYE = {"shanks": "npc/kurt.png", "makino": "npc/twin.png",
              "aldeano_b": "npc/mira.png", "aldeana_a": "npc/argenta.png", "aldeana_b": "npc/dahlia.png",
              "nezumi": "npc/thorton.png", "pudding": "npc/darach.png", "gyojin_a": "npc/gardenia.png",
              "gyojin_b": "npc/fantina.png", "gyojin_c": "npc/candice.png", "gyojin_d": "npc/maylene.png",
-             "gyojin_e": "npc/burglar.png"}
+             "gyojin_e": "npc/burglar.png",
+             "smoker": "npc/dp_ace_trainer_m.png", "tashigi": "npc/dp_ace_trainer_f.png", "carmen": "npc/dp_beauty.png",
+             "jose": "npc/dp_camper.png", "leo": "npc/dp_collector.png", "daddy": "npc/dp_gentleman.png",
+             "carol": "npc/dp_twin.png", "dragon": "npc/dp_black_belt.png", "marinero": "npc/dp_youngster.png",
+             "oficial": "npc/dp_pokemon_breeder_m.png", "guardia": "npc/dp_guitarist.png",
+             "estibador": "npc/dp_pokefan_m.png", "dama": "npc/dp_expert_f.png", "mercader": "npc/dp_expert_m.png",
+             "ipponmatsu": "npc/dp_cashier_m.png", "ipponume": "npc/cashier_f.png", "sapi": "npc/dp_scientist_m.png",
+             "hangar": "npc/dp_scientist_f.png", "raoul": "npc/dp_bug_catcher.png", "yu": "npc/dp_lass.png",
+             "packi": "npc/dp_school_kid_m.png", "koze": "npc/dp_ninja_boy.png"}
 ALTO = {"luffy": 28, "shanks": 30, "benn": 30, "lucky": 28, "makino": 27, "alcalde": 26, "gyoru": 29,
         "chicken": 28, "minatomo": 29, "pescador": 28, "agricultor": 28, "comerciante": 27, "vecina": 27,
         "nino": 24, "nina": 24, "alvida": 30, "koby": 26, "heppoko": 28, "peppoko": 29, "poppoko": 29,
@@ -354,8 +381,19 @@ ALTO = {"luffy": 28, "shanks": 30, "benn": 30, "lucky": 28, "makino": 27, "alcal
         "marino_c": 30, "marino_d": 29, "marino_e": 28, "marino_f": 28, "valeria": 29, "krieg": 31, "zeff": 31, "gin": 29, "patty": 30, "pearl": 30, "arlong": 31, "hachi": 31, "kuroobi": 31,
         "chew": 30, "momoo": 21, "nami": 28, "nojiko": 28, "genzo": 30, "nako": 27, "chabo": 24, "aldeano_a": 28,
         "aldeano_b": 29, "aldeana_a": 27, "aldeana_b": 27, "nezumi": 29, "pudding": 31, "gyojin_a": 30, "gyojin_b": 31,
-        "gyojin_c": 29, "gyojin_d": 29, "gyojin_e": 31}
+        "gyojin_c": 29, "gyojin_d": 29, "gyojin_e": 31, "smoker": 31,
+        "tashigi": 29, "carmen": 30, "jose": 29, "leo": 29, "daddy": 31, "carol": 23, "dragon": 31, "marinero": 29,
+        "oficial": 30, "guardia": 31, "estibador": 30, "dama": 29, "mercader": 28, "ipponmatsu": 29, "ipponume": 28,
+        "sapi": 29, "hangar": 30, "raoul": 27, "yu": 23, "packi": 28, "koze": 28}
 
+
+# Cabos Gemelos (a 1400 de ancho)
+DS["crocus"] = ("cabos_crocus", (166, 282, 397), (289, 621, 786, 453), (100, 122))
+DS["mr9"] = ("cabos_mr9", (541, 690, 842), (470, 688, 908, 253), (134, 156))
+TOLERANCIA_EXTRA = {"mr9": 14, "crocus": 24}
+DS["vivi"] = ("cabos_vivi", (501, 576, 650), (543, 683, 824, 404), (72, 114))
+SUSTITUYE.update({"crocus": "npc/dp_hiker.png", "mr9": "npc/dp_fisherman.png", "vivi": "npc/dp_picnicker.png"})
+ALTO.update({"crocus": 30, "mr9": 31, "vivi": 29})
 
 # los personajes de HGSS miden unos 25 px
 ALTO = {n: (v if n == "luffy" else max(21, round(v * 0.9))) for n, v in ALTO.items()}
@@ -393,7 +431,7 @@ def npc_ds(nombre):
         f = []
         for x, y in casillas:
             caja = (round((x - w / 2) * k), round((y - h / 2) * k), round((x + w / 2) * k), round((y + h / 2) * k))
-            f.append(limpiar(L.recortar(lam, caja, None, tolerancia=TOLERANCIA.get(nombre, 30), desde_borde=True, huecos=False)))
+            f.append(limpiar(L.recortar(lam, caja, None, tolerancia=TOLERANCIA.get(nombre, TOLERANCIA_EXTRA.get(nombre, 30)), desde_borde=True, huecos=False)))
         area = [int((np.array(i)[..., 3] > 0).sum()) for i in f]
         f = [f[1] if a < 0.8 * area[1] else i for i, a in zip(f, area)]     # casilla mal separada del fondo
         if nombre in SOMBRA_OSCURA:                 # la lámina pinta una sombra azul bajo los pies

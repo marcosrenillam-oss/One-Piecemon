@@ -58,6 +58,12 @@ MUNECO = {
     "aldeana_a": "SPRITE_BRAINS2", "aldeana_b": "SPRITE_BRAINS4", "nezumi": "SPRITE_BRAINS1",
     "pudding": "SPRITE_BRAINS3", "gyojin_a": "SPRITE_LEADER2", "gyojin_b": "SPRITE_LEADER5",
     "gyojin_c": "SPRITE_LEADER6", "gyojin_d": "SPRITE_LEADER4", "gyojin_e": "SPRITE_THIEF",
+    "smoker": "SPRITE_MAN3", "tashigi": "SPRITE_WOMAN3", "carmen": "SPRITE_WOMAN2", "jose": "SPRITE_CAMPBOY",
+    "leo": "SPRITE_BIGMAN", "daddy": "SPRITE_GENTLEMAN", "carol": "SPRITE_BABYGIRL1", "dragon": "SPRITE_FIGHTER",
+    "marinero": "SPRITE_BOY2", "oficial": "SPRITE_MAN1", "guardia": "SPRITE_MAN2", "estibador": "SPRITE_MIDDLEMAN1",
+    "dama": "SPRITE_OLDWOMAN1", "mercader": "SPRITE_OLDMAN1", "ipponmatsu": "SPRITE_SHOPM1",
+    "ipponume": "SPRITE_SHOPW1", "sapi": "SPRITE_ASSISTANTM", "hangar": "SPRITE_ASSISTANTW", "raoul": "SPRITE_BOY3",
+    "yu": "SPRITE_GIRL1", "packi": "SPRITE_BOY1", "crocus": "SPRITE_MOUNT", "mr9": "SPRITE_FISHING", "vivi": "SPRITE_PICNICGIRL", "koze": "SPRITE_BABYBOY1",
 }
 
 puertas = {i["clave"]: i["puertas"] for i in ISLAS}
@@ -287,6 +293,8 @@ MAPAS = {
         ],
         puertas=[((29, 19), "MAP_CIANWOOD_CENTRAL_HOUSE", 0), ((80, 17), "MAP_ECRUTEAK_DANCE_THEATER", 0)],
         viajes=[((73, 56), ["Tu balsa está amarrada aquí.", "¿Volver al Cucharón Dorado?"], "MAP_MAHOGANY", 42, 27,
+                 DIR_NORTE),
+                ((81, 56), ["El viento huele a puerto grande.", "¿Poner rumbo a Loguetown?"], "MAP_GOLDENROD", 48, 59,
                  DIR_NORTE)],
     ),
     # la casa del naranjal
@@ -310,6 +318,66 @@ MAPAS = {
         ],
         carteles=[],
         puertas=[((7, 17), "MAP_CIANWOOD", 1)],
+    ),
+    # el gran puerto antes de la Grand Line (ocupa el mapa de Ciudad Trigal)
+    "loguetown": dict(
+        eventos="073_T25", guion="scr_seq_0885_T25", textos="msg_0581_T25", constantes="event_T25",
+        gente=[
+            ("smoker", 46, 29, ABAJO, MIRA, ["Smoker: En mi puerto no quiero", "jaleo. Ni uno."]),
+            ("tashigi", 40, 22, DERECHA, MIRA, ["Tashigi: ¿Has visto mis gafas?", "...Ah, las llevo puestas."]),
+            ("marinero", 45, 13, ABAJO, QUIETO, ["Cuartel de la Marina.", "Las visitas, por la mañana."]),
+            ("oficial", 50, 13, ABAJO, QUIETO, ["Todo barco que zarpa", "queda anotado en mi libro."]),
+            ("guardia", 42, 13, DERECHA, MIRA, ["Llevo aquí desde el amanecer.", "El casco pesa lo suyo."]),
+            ("estibador", 36, 52, DERECHA, MIRA, ["Estas cajas no se cargan solas.", "¡Arriba con ellas!"]),
+            ("dama", 27, 31, IZQUIERDA, MIRA, ["La fuente del barrio oeste", "es la más fresca de la ciudad."]),
+            ("mercader", 72, 31, ABAJO, MIRA, ["¡Provisiones para la travesía!", "Más vale que sobre."]),
+            ("sapi", 76, 31, ABAJO, MIRA, ["Sapi: ¡Pescado fresco!", "Tan fresco que aún protesta."]),
+            ("hangar", 25, 21, ABAJO, MIRA, ["Hangar: Con ese sombrero,", "te pega una capa nueva."]),
+            ("daddy", 56, 50, IZQUIERDA, MIRA, ["Daddy: Cazo recompensas.", "Hoy es mi día libre."]),
+            ("carol", 57, 50, IZQUIERDA, MIRA, ["Carol: Mi papá tiene muy buena", "puntería. ¡Y muy mal genio!"]),
+            ("dragon", 10, 45, DERECHA, MIRA, ["...", "Se levanta viento."]),
+        ],
+        carteles=[
+            (44, 49, ["LOGUETOWN", "El gran puerto del East Blue."]),
+            (43, 28, ["LA CAMPANA DEL PUERTO", "Suena cuando un barco zarpa lejos."]),
+        ],
+        puertas=[((15, 20), "MAP_GOLDENROD_NAME_RATER_HOUSE", 0), ((65, 20), "MAP_GOLDENROD_NORTHEAST_HOUSE", 0),
+                 ((81, 20), "MAP_GOLDENROD_BILLS_HOUSE", 0)],
+        viajes=[((47, 62), ["Tu balsa está amarrada aquí.", "¿Volver a Isla Conomi?"], "MAP_CIANWOOD", 81, 54,
+                 DIR_NORTE)],
+    ),
+    "armeria": dict(
+        eventos="199_T25R0901", guion="scr_seq_0898_T25R0901", textos="msg_0591_T25R0901",
+        constantes="event_T25R0901",
+        gente=[
+            ("ipponmatsu", 3, 4, ABAJO, MIRA, ["Ipponmatsu: Aquí cada espada", "tiene su carácter. Y su precio."]),
+            ("ipponume", 8, 5, IZQUIERDA, MIRA, ["Ipponume: Mi marido habla con", "las espadas. Déjalo estar."]),
+        ],
+        carteles=[],
+        puertas=[((5, 8), "MAP_GOLDENROD", 0)],
+    ),
+    "bar_raoul": dict(
+        eventos="198_T25R0801", guion="scr_seq_0897_T25R0801", textos="msg_0590_T25R0801",
+        constantes="event_T25R0801",
+        gente=[
+            ("raoul", 3, 4, ABAJO, MIRA, ["Raoul: Siéntate, muchacho.", "Aquí la primera historia es gratis."]),
+            ("yu", 8, 5, IZQUIERDA, MIRA, ["Yu: De mayor quiero un barco", "más grande que este bar."]),
+            ("packi", 2, 6, DERECHA, MIRA, ["Packi: ¿Qué miras?", "Estoy a dieta. De mal humor."]),
+            ("koze", 9, 6, IZQUIERDA, MIRA, ["Koze: Yo solo acompaño.", "No paga nadie, claro."]),
+        ],
+        carteles=[],
+        puertas=[((4, 8), "MAP_GOLDENROD", 1)],
+    ),
+    "cocina": dict(
+        eventos="196_T25R0401", guion="scr_seq_0892_T25R0401", textos="msg_0586_T25R0401",
+        constantes="event_T25R0401",
+        gente=[
+            ("carmen", 3, 4, ABAJO, MIRA, ["Carmen: ¡En mi cocina se baila", "y se come! En ese orden."]),
+            ("jose", 8, 4, ABAJO, MIRA, ["Jose: Yo cargo los sacos", "y pruebo la salsa."]),
+            ("leo", 2, 6, DERECHA, MIRA, ["Leo: Dos pizcas de sal.", "Ni tres, ni una. Dos."]),
+        ],
+        carteles=[],
+        puertas=[((4, 8), "MAP_GOLDENROD", 2)],
     ),
     # la taberna de Ririka (sobre el café de Ciudad Olivo)
     "taberna": dict(
@@ -459,6 +527,7 @@ def main(destino):
     nombre_de_mapa(destino, "Ecruteak City", "Villa Syrup")
     nombre_de_mapa(destino, "Mahogany Town", "Cucharón Dorado")
     nombre_de_mapa(destino, "Cianwood City", "Isla Conomi")
+    nombre_de_mapa(destino, "Goldenrod City", "Loguetown")
     si_no(destino)
     # sin guiones automáticos al entrar (eran los del juego original)
     for hdr, c in (("scr_seq_0615_T20_hdr", "event_T20"), ("scr_seq_0647_T23R0501_hdr", "event_T23R0501"),
@@ -467,7 +536,9 @@ def main(destino):
                    ("scr_seq_0635_T22R0301_hdr", "event_T22R0301"), ("scr_seq_0693_T27_hdr", "event_T27"),
                    ("scr_seq_0555_T06R0301_hdr", "event_T06R0301"), ("scr_seq_0703_T28_hdr", "event_T28"),
                    ("scr_seq_0578_T07R0701_hdr", "event_T07R0701"), ("scr_seq_0648_T24_hdr", "event_T24"),
-                   ("scr_seq_0656_T24R0701_hdr", "event_T24R0701"), ("scr_seq_0701_T27R0501_hdr", "event_T27R0501")):
+                   ("scr_seq_0656_T24R0701_hdr", "event_T24R0701"), ("scr_seq_0701_T27R0501_hdr", "event_T27R0501"), ("scr_seq_0658_T25_hdr", "event_T25"),
+                   ("scr_seq_0671_T25R0901_hdr", "event_T25R0901"), ("scr_seq_0670_T25R0801_hdr", "event_T25R0801"),
+                   ("scr_seq_0665_T25R0401_hdr", "event_T25R0401")):
         with open(os.path.join(destino, "files", "fielddata", "script", "scr_seq", hdr + ".s"), "w") as f:
             f.write('#include "constants/scrcmd.h"\n#include "fielddata/script/scr_seq/%s.h"\n'
                     '#include "constants/init_script_types.h"\n#include "macros/script.inc"\n\n'
