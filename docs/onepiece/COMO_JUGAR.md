@@ -80,7 +80,8 @@ pasar del nivel máximo de la isla (lo avisan el cartel del puerto y la llegada 
 | Las demás | Despejado |
 
 El tiempo es solo decorado: no hace daño ni cambia nada en los combates. Además, en la calle los
-vecinos pasean, los soldados patrullan, el mar se mueve y los barcos se mecen.
+vecinos pasean, los soldados patrullan, el mar se mueve y los barcos se mecen. Las farolas se
+encienden de noche y el agua gira en el Monte Remolino (son adornos del propio juego).
 
 ## Los barcos amarrados
 
