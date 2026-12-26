@@ -819,3 +819,30 @@ RECETAS.update({
     "guarda_al": R("black_belt", "captain", pc={"pelo": "#2c4890"}, pb={"abrigo": "#2c4890", "traje": "#e0d0a8"},
                    senas=turbante("#3858a8", "#223878", "#101c48", "#e8c860") + embozo()),
 })
+
+
+# Luffy de invierno (abrigo rojo con pelo blanco) y de desierto (capa granate y paño azul)
+def _abrigo(blanco="#f8f4ec", sombra="#c8c0b8"):
+    out = cuello_piel(blanco, sombra)
+    out += [("d", x, y, blanco if y % 2 else sombra, "o") for x in (15, 16) for y in (4, 5, 6)]   # la abertura
+    out += [(d, x, 7, blanco if x % 3 else sombra, "o") for d in "du" for x in range(12, 20)]     # el bajo
+    out += [("l", x, 7, blanco if x % 3 else sombra, "o") for x in range(13, 18)]
+    return out
+
+
+def _panuelo_del_desierto(c="#b0d0f8", s="#80a8e0", b="#40507a"):
+    paño = turbante(c, s, b, caida=3)
+    atras = [("u", x, y, col, a) for d, x, y, col, a in paño if "u" in d]
+    atras += [("d", x, y, col, a) for d, x, y, col, a in paño if "d" in d and (x <= 9 or x >= 22) and y >= 3]
+    cuello = cuello_piel(c, s) + [(d, x, 4, s, "o") for d in "du" for x in range(12, 20)]
+    return atras + cuello
+
+
+def _con_traje(cuerpo, ropa, senas):
+    base = _luffy()
+    return dict(base, cuerpo=cuerpo, pb=ropa, senas=base["senas"] + senas)
+
+
+LUFFY["invierno"] = (_con_traje("lance", {"capa": "#d82830", "pelo": "#d82830"},
+                                _abrigo() + [("u", x, 6, "#f8f4ec", "o") for x in range(12, 20)]), {})
+LUFFY["desierto"] = (_con_traje("lance", {"capa": "#a83830", "pelo": "#a83830"}, _panuelo_del_desierto()), {})

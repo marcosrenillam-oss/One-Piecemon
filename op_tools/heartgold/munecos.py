@@ -154,7 +154,8 @@ def hoja_nativa(por_dir, alto, lado=32, pies=PIES):
 # las cinco formas de Luffy andando: (png del protagonista o de uno de repuesto, alto del cuerpo base)
 # Cada forma usa el hueco de un muñeco de jugador que este juego no saca nunca (ver protagonista.py).
 FORMAS_MAPA = {"base": "player_m.png", "g2": "player_f.png", "g3": "player_m_rocket.png",
-               "g4": "player_f_rocket.png", "g5": "pl_player_f.png"}
+               "g4": "player_f_rocket.png", "g5": "pl_player_f.png",
+               "invierno": "pl_player_m.png", "desierto": "dp_player_m.png"}
 
 
 def luffy_forma(forma):
@@ -527,7 +528,15 @@ def muneco_segun_la_forma(destino):
     assert c.count(firma) == 1
     funcion = ("static u32 OnePiece_MunecoDeLuffy(void) {\n"
                "    Party *party = SaveArray_Party_Get(SaveData_Get());\n"
+               "    u16 *traje = Save_VarsFlags_GetVarAddr(Save_VarsFlags_Get(SaveData_Get()), VAR_UNK_4160);\n"
                "    int i, n = Party_GetCount(party);\n"
+               "    Bag *mochila = Save_Bag_Get(SaveData_Get());\n"
+               "    // las partidas ya empezadas también tienen el BAÚL\n"
+               "    if (n > 0 && !Bag_HasItem(mochila, ITEM_AZURE_FLUTE, 1, HEAP_ID_DEFAULT)) {\n"
+               "        Bag_AddItem(mochila, ITEM_AZURE_FLUTE, 1, HEAP_ID_DEFAULT);\n    }\n"
+               "    if (*traje == 1) { // el BAÚL: invierno y desierto (vestuario.py)\n"
+               "        return SPRITE_PL_BOY01C;\n    }\n"
+               "    if (*traje == 2) {\n        return SPRITE_HERO_2;\n    }\n"
                "    for (i = 0; i < n; i++) {\n"
                "        switch (GetMonData(Party_GetMonByIndex(party, i), MON_DATA_SPECIES, NULL)) {\n"
                + "".join("        case SPECIES_%s:\n            return %s;\n" % p for p in ESPECIE_A_MUNECO.items())
@@ -536,8 +545,10 @@ def muneco_segun_la_forma(destino):
                   "        // One-Piecemon: en barca y bici aparte, el jugador es Luffy en su forma actual\n"
                   "        if (state != PLAYER_STATE_CYCLING && state != PLAYER_STATE_SURFING) {\n"
                   "            return OnePiece_MunecoDeLuffy();\n        }\n")
-    c = c.replace('#include "overlay_00_thumb.h"\n', '#include "constants/species.h"\n#include "overlay_00_thumb.h"\n'
-                  '#include "party.h"\n#include "pokemon.h"\n#include "save.h"\n')
+    c = c.replace('#include "overlay_00_thumb.h"\n', '#include "constants/items.h"\n#include "constants/species.h"\n'
+                  '#include "bag.h"\n#include "overlay_00_thumb.h"\n'
+                  '#include "party.h"\n#include "pokemon.h"\n#include "save.h"\n#include "save_vars_flags.h"\n'
+                  '#include "constants/vars.h"\n')
     with open(ruta, "w") as f:
         f.write(c)
     # al volver de un combate el mapa reutiliza el muñeco: se le pone el de ahora antes de dibujarlo

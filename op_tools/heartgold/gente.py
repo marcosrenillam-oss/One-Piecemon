@@ -15,6 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import banderas
 import munecos
 import pulsera
+import barcos
 from islas import ISLAS, MUNDOS
 
 ARRIBA, ABAJO, IZQUIERDA, DERECHA = 0, 1, 2, 3
@@ -271,6 +272,8 @@ MAPAS = {
             ("vigia", 36, 22, DERECHA, MIRA, ["Con este catalejo se ve todo.", "Menos lo que tengo detrás."]),
             ("artillero", 42, 20, IZQUIERDA, QUIETO, ["El cañón está cargado.", "Mejor no estornudes."]),
         ],
+        fases={"buggy": [("RHYHORN", ["Buggy: ¡Bara Bara Festival!", "¡Cien trozos, cien cuchillos!"]),
+                         ("RHYDON", ["Buggy: ¿Y mis piernas? ¡Eh!", "¡Aun pequeño os gano!"])]},
         combates={"buggy": ("CATERPIE", 20, "FLAG_UNK_30B",
                             ["Buggy: ¿Buscas pelea en mi función?", "¡Entrada gratis, salida no!"],
                             ["Buggy: ¡Se acabó el espectáculo...!", "Recoged la carpa, nos vamos."],
@@ -448,6 +451,8 @@ MAPAS = {
             ("carol", 57, 50, IZQUIERDA, MIRA, ["Carol: Mi papá tiene muy buena", "puntería. ¡Y muy mal genio!"]),
             ("dragon", 10, 45, DERECHA, MIRA, ["...", "Se levanta viento."]),
         ],
+        fases={"smoker": [("CHANSEY", ["Smoker: Las balas me atraviesan.", "¡Humo en las piernas!"]),
+                          ("TANGELA", ["Smoker: ¡Cuerpo de humo!", "Intenta agarrar esto."])]},
         combates={"smoker": ("KAKUNA", 35, "FLAG_UNK_31D",
                              ["Smoker: ¿Piratas en mi puerto?", "De aquí no zarpa nadie."],
                              ["Smoker: Tsk. Esta vez te escapas.", "La próxima no tendrás tanta suerte."],
@@ -704,7 +709,9 @@ MAPAS = {
         fases={"mr1": [("BELLSPROUT", ["Mr. 1: Mi cuerpo es acero."])],
                "doublefinger": [("VICTREEBEL", ["Miss Doublefinger: ¡Toge toge!", "Ahora pincho de verdad."])],
                "merry": [("GOLEM", ["Miss Merry: ¡Mogu mogu!", "¡Ahora soy toda topo!"])],
-               "lassoo": [("RAPIDASH", ["(Lassoo se convierte en cañón.)"])]},
+               "lassoo": [("RAPIDASH", ["(Lassoo se convierte en cañón.)"])],
+               "smoker_al": [("CHANSEY", ["Smoker: Las balas me atraviesan.", "¡Humo en las piernas!"]),
+                          ("TANGELA", ["Smoker: ¡Cuerpo de humo!", "Intenta agarrar esto."])]},
         combates={"smoker_al": ("KAKUNA", 68, "FLAG_UNK_52A",
                   ["Smoker: ¿Otra vez tú? Esta vez no", "hay corriente que te salve."],
                   ["Smoker: Tsk. Hoy tengo otra presa."],
@@ -1144,6 +1151,27 @@ def desplazar():
                        for (x, z), t, mapa, dx, dz, mira in m.get("viajes", ())]
 
 
+# los barcos amarrados de cada puerto (sus casillas salen de islas.py); la figura ya es la vista
+# con la que amarra, así que todos "miran" arriba: sus dos cuadros son los primeros
+MUNECO.update(barcos.MUNECO)
+for _i in ISLAS:
+    for _k, (_n, _x, _z, _mira, _lineas) in enumerate(_i.get("barcos", ())):
+        _quien = "barco_%s_%s_%d" % (_n, _mira, _k)
+        MUNECO[_quien] = barcos.MUNECO["barco_%s_%s" % (_n, _mira)]
+        MAPAS[_i["clave"]]["gente"].append((_quien, _x, _z, ARRIBA, QUIETO, _lineas))
+
+# En el East Blue el mapa gasta mucha memoria de vídeo: con más muñecos distintos de la cuenta, tu barca
+# sale en negro. Los de relleno de los puertos llenos comparten figura (marinos de uniforme, vecinos).
+for _quien, _como in (("soldado_d", "soldado_a"), ("comerciante_o", "pescador_o"), ("marino_b", "marino_a"),
+                      ("marino_e", "marino_a"), ("marino_d", "marino_c"), ("marino_f", "marino_c"),
+                      ("gyojin_e", "gyojin_a"), ("aldeana_b", "aldeana_a")):
+    MUNECO[_quien] = MUNECO[_como]
+_EAST_BLUE = {_i["clave"] for _i in MUNDOS[0]["islas"]}
+for _clave, _m in MAPAS.items():
+    if _clave in _EAST_BLUE:           # bytes de textura: 6760 cada vecino, 4344 cada barco amarrado
+        _bytes = sum(4344 if _f in barcos.MUNECO.values() else 6760 for _f in {MUNECO[_g[0]] for _g in _m["gente"]})
+        assert _bytes <= 110100, "%s: demasiados muñecos distintos (%d bytes)" % (_clave, _bytes)
+
 desplazar()
 for _i in ISLAS:
     for (_x, _z), _mapa, _a in MAPAS.get(_i["clave"], {}).get("puertas", ()):
@@ -1416,7 +1444,8 @@ def escribir(destino, clave, m):
         huye = quien if quien in m.get("huyen", ()) else None      # sale del mapa al perder
         n = (combate(*duelo, une=UNE.get(quien), jefe=quien, fase=m.get("fases", {}).get(quien), huye=huye) if duelo
              else regalo(lineas, *m["regala"][quien]) if quien in m.get("regala", ())
-             else relevo(lineas) if quien == m.get("relevo") else guion(lineas, True, quien in m.get("cura", ())))
+             else relevo(lineas) if quien == m.get("relevo")
+             else guion(lineas, not quien.startswith("barco_"), quien in m.get("cura", ())))
         objetos.append({"id": "obj_%s_%s" % (ident, quien), "spriteId": MUNECO[quien], "movement": mov, "type": 0,
                         "eventFlag": duelo[2] if huye else se_van.get(quien, "FLAG_NOTHING"), "scriptId": "_EV_scr_seq_%s_%03d + 1" % (ident, n),
                         "facingDirection": mira, "param0": 0, "param1": 0, "param2": 0,

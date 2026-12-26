@@ -70,6 +70,66 @@ pasar del nivel máximo de la isla (lo avisan el cartel del puerto y la llegada 
 - Luffy cambia de forma en los niveles 20, 35, 50 y 65, así que las cinco se ven con lo que hay
   hecho (el tope actual es 80). Su muñeco del mapa cambia con él.
 
+## Los barcos amarrados
+
+Cada puerto tiene el barco de su banda, sacado de tus láminas (puedes mirarlos desde el muelle y, si
+llegas, pulsar A):
+
+| Puerto | Barcos |
+|---|---|
+| Villa Foosha | Red Force (Shanks) y una barca de pesca |
+| Shells Town y Loguetown | Buque de la Marina |
+| Villa Syrup | Bezan Black (Kuro) |
+| Baratie | Dreadnaught Sabre (Don Krieg), Sabagashira I, la barca de Mihawk y el barco de Fullbody |
+| Isla Conomi | Shark Superb (Arlong) |
+| Alabasta | Buque de la Marina |
+| Orange Town y Whiskey Peak | Barca de pesca (provisional) |
+
+**Me faltan láminas** del barco de Buggy, de Wapol, de Baroque Works (Crocodile) y del de Dorry y Brogy.
+Si me las pasas, van a su puerto.
+
+## Evoluciones, estados y trajes
+
+Cada cambio de aspecto es de una de estas tres clases:
+
+| Clase | Cómo se consigue | Cuánto dura | ¿Da fuerza? |
+|---|---|---|---|
+| **Evolución** | Sola, al subir de nivel | Para siempre | Sí |
+| **Estado** | Con la PULSERA, en mitad del combate | Hasta salir del combate | Sí |
+| **Traje** | Con el BAÚL, cuando quieras | Hasta que lo cambies | No |
+
+| Personaje | Evoluciones | Estados | Trajes |
+|---|---|---|---|
+| Luffy | GEAR 2 (20), GEAR 3 (35), GEAR 4 (50), GEAR 5 (65) | — | Invierno, desierto |
+| Zoro | — | ASURA, REY DEL INFIERNO | Invierno, desierto |
+| Nami | — | CLIMA-TACT | Invierno, desierto |
+| Usopp | — | SOGEKING, KABUTO | Invierno, desierto |
+| Sanji | — | DIABLE JAMBE, IFRIT JAMBE, RAID SUIT | Invierno, desierto |
+| Chopper | — | WALK, JUMPING, HEAVY, GUARD, HORN, ARM | Desierto |
+| Robin | — | — | — |
+
+Los jefes que cambian de estado lo hacen solos, a mitad de su pelea:
+
+| Jefe | Estados |
+|---|---|
+| Buggy | Normal, Bara Bara Festival, Mini Buggy |
+| Smoker | Normal, humo en las piernas, cuerpo de humo |
+| Mr. 3 | Normal, armadura de cera |
+| Mr. 1, Ms. Doublefinger, Ms. Merry | Normal y su forma de fruta |
+| Lassoo, Pell, Chaka | Normal y su otra forma |
+| Bon Clay, Crocodile | Dos fases |
+| Chess, Wapol | Chessmarimo y las formas de Wapol |
+
+Kuro (mayordomo, garras, capitán), Don Krieg (armadura, náufrago) y Arlong (con la Kiribachi) tienen
+en sus láminas atuendos o armas, no estados: en combate salen con su aspecto de pelea.
+
+## El BAÚL (trajes)
+
+Está en la MOCHILA, en el bolsillo de objetos clave. Úsalo y elige **NORMAL**, **INVIERNO** o
+**DESIERTO**: la banda se cambia al momento, en combate y en el mapa (en el mapa se ve a Luffy).
+El traje de abrigo y el del desierto tapan el aspecto de los Gear; con NORMAL vuelven a verse.
+Los estados de la PULSERA se ven siempre.
+
 ## La PULSERA (estados en combate)
 
 Los personajes que no evolucionan pero tienen otros estados pueden activarlos en mitad del combate.

@@ -221,6 +221,14 @@ ESPECIES_JEFE = ("SQUIRTLE", "WARTORTLE", "BLASTOISE", "CATERPIE", "METAPOD", "B
 for _hueco in ESPECIES_JEFE:
     ESPECIES[_hueco]["stats"] = tuple(min(255, x * 6 // 5) for x in ESPECIES[_hueco]["stats"])
 pulsera.especies(ESPECIES)     # los estados de la PULSERA
+# los otros estados de combate que Buggy y Smoker tienen en sus láminas: son fases de su pelea (gente.py)
+ESTADOS_DE_JEFE = (("RHYHORN", "CATERPIE", "BUGGY", "buggy_festival", 72),
+                   ("RHYDON", "CATERPIE", "MINI BUGGY", "buggy_mini", 64),
+                   ("CHANSEY", "KAKUNA", "SMOKER", "smoker_parcial", 76),
+                   ("TANGELA", "KAKUNA", "HUMO TOTAL", "smoker_humo", 78))
+for _hueco, _base, _nombre, _dibujo, _alto in ESTADOS_DE_JEFE:
+    ESPECIES[_hueco] = dict(ESPECIES[_base], nombre=_nombre, sprite=(_dibujo, "base"), alto=_alto, icono=None)
+ESPECIES_JEFE += tuple(e[0] for e in ESTADOS_DE_JEFE)
 ESPECIES.update(fieras.especies())
 
 

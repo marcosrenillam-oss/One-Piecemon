@@ -135,6 +135,28 @@ PIES_AL = ("crocodile", "crocodile_arena", "mr1", "mr1_acero", "doublefinger", "
 BLANCOS_AL = ("mr4", "merry", "merry_topo", "dugong", "pato", "soldado_al", "rebelde", "pell", "pell_alado")
 
 
+# Vestuario: la ropa de invierno (Drum) y de desierto (Alabasta) de la banda, frente y espalda
+_INV = {"luffy": ((42, 325, 114, 401), (154, 325, 227, 401)), "zoro": ((560, 325, 634, 401), (670, 325, 742, 401)),
+        "nami": ((1072, 325, 1140, 401), (1180, 325, 1258, 401)), "usopp": ((42, 652, 114, 733), (154, 652, 227, 733)),
+        "sanji": ((560, 652, 634, 733), (670, 652, 742, 733))}
+VARIOS.update({n + "_inv": (_DR + "invierno", f, e) for n, (f, e) in _INV.items()})
+_DES = {"luffy": ((270, 165, 375, 312), (383, 165, 488, 312)), "zoro": ((1003, 165, 1112, 312), (1114, 165, 1232, 312)),
+        "nami": ((270, 400, 375, 546), (382, 400, 488, 546)), "usopp": ((998, 400, 1108, 546), (1108, 400, 1220, 546)),
+        "sanji": ((262, 636, 376, 777), (382, 636, 482, 777)), "chopper": ((1014, 645, 1138, 772), (1140, 645, 1250, 772))}
+VARIOS.update({n + "_des": (_AL + "tripulacion", f, e) for n, (f, e) in _DES.items()})
+
+
+PIES_AL = PIES_AL + tuple(n + "_des" for n in _DES)       # sin la sombra del suelo
+
+
+# los jefes de East Blue que tienen otro estado de combate en su lámina (fases del jefe)
+_EB = os.path.join(AQUI, "..", "..", "heartgold", "laminas", "eb_")
+VARIOS.update({"buggy_festival": (_EB + "buggy", (690, 126, 884, 309), (890, 126, 1076, 309)),
+               "buggy_mini": (_EB + "buggy", (1100, 126, 1288, 309), (1300, 126, 1508, 309)),
+               "smoker_parcial": (_EB + "smoker", (304, 137, 508, 283), (304, 289, 508, 441)),
+               "smoker_humo": (_EB + "smoker", (514, 137, 712, 283), (514, 289, 712, 441))})
+
+
 def _crece(m):
     n = m.copy()
     n[1:] |= m[:-1]
@@ -172,6 +194,23 @@ def _por_contorno(lamina, caja, hueco=1, pies=False):
                 fuera |= etq == i
         fuera |= gris & bajo
     a = np.dstack([A, np.where(fuera, 0, 255)]).astype(np.uint8)
+    return Image.fromarray(a, "RGBA")
+
+
+def _sin_rayas(img, grueso=4):
+    """Fuera la línea del suelo que queda entre los zapatos (más fina que cualquier parte del dibujo)."""
+    a = np.array(img).copy()
+    lleno = a[..., 3] > 0
+    alto = lleno.shape[0]
+    for x in range(lleno.shape[1]):
+        y = int(alto * 0.85)
+        while y < alto:
+            fin = y
+            while fin < alto and lleno[fin, x]:
+                fin += 1
+            if 0 < fin - y <= grueso and not lleno[y - 1, x]:
+                a[y:fin, x, 3] = 0
+            y = max(fin, y + 1)
     return Image.fromarray(a, "RGBA")
 
 
@@ -333,6 +372,14 @@ def _piezas(clave, forma):
         fr, es = (_corta(os.path.join(TC.REF, "combate_" + clave + ".webp"), c, clave) for c in HOJAS[clave])
         return fr, es, {}
     if clave in VARIOS:
+        if VARIOS[clave][0].startswith(_EB):        # las partes sueltas de Buggy y el humo se quedan
+            lam = Image.open(VARIOS[clave][0] + ".webp").convert("RGB")
+            piezas = [_por_contorno(lam, c, 1) for c in VARIOS[clave][1:]]
+            if clave.startswith("buggy"):           # el papel y la sombra del suelo, bajo los pies
+                piezas = [_sin_sombra(_sin_papel(im, lam, c, 14, 0.7)) for im, c in zip(piezas, VARIOS[clave][1:])]
+                piezas = [_sin_rayas(im) for im in piezas]
+            fr, es = (_limpia(im, sombra=False, crema_fuera=False) for im in piezas)
+            return fr, es, {}
         if VARIOS[clave][0].startswith((_DR, _AL)):            # pieles blancas: manda el contorno
             lam = Image.open(VARIOS[clave][0] + ".webp").convert("RGB")
             if clave == "chopper_arm":                  # el borde de su panel toca casi el dibujo
@@ -347,6 +394,8 @@ def _piezas(clave, forma):
                     piezas = [_la_mayor(im) for im in piezas]
             if clave in PAPEL_DENTRO:
                 piezas = [_sin_papel(im, lam, c, 14) for im, c in zip(piezas, cajas)]
+            if clave.endswith("_des"):                  # la lámina les pinta sombra en el suelo
+                piezas = [_sin_sombra(_la_mayor(im)) for im in piezas]
             fr, es = (_limpia(im, sombra=False, crema_fuera=False) for im in piezas)
             if clave == "wapol":
                 es = _rellena_arriba(es)

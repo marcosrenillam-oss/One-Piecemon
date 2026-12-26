@@ -5,6 +5,8 @@ Se levantan siguiendo las láminas del usuario y solo con piezas del propio Hear
 """
 import random
 
+import barcos
+
 MAR_DEL_MUNDO = 12.0                 # altura del mar (la misma que mapas.MAR)
 
 # modelos de casa del juego con la misma planta (5x4 casillas) y su puerta aparte
@@ -153,7 +155,6 @@ def villa_foosha():
     p.objeto(MOLINO, 56, 8)
     p.caja(31, 12, 34, 15, "#")
     p.objeto(MOLINO, 32, 12, huella=((-1, 0), (0, 0), (1, 0), (-1, 1), (0, 1), (1, 1)))
-    p.objeto(BARCA, 39, 29, huella=())
     p.objeto(PUESTO, 36, 24, huella=((-3, 0), (-2, 0), (-1, 0), (0, 0), (1, 0), (2, 0)))
     p.objeto(CARTEL, 29, 8)
     p.objeto(CARTEL, 24, 15)
@@ -352,8 +353,6 @@ def shells_town():
     for x, z in ((18, 49), (29, 46), (46, 46), (54, 49)):
         a.append(("mata", "op_barril", x + 0.5, z + 0.8, 14, 16, 8, 16.0, (0, 0, 16, 16)))
         p.bloqueos.add((x, z))
-    p.objeto(BARCO_VELA, 23, 55, huella=())
-    p.objeto(BARCO_VELA, 40, 56, huella=())
     p.objeto(CARTEL, 28, 23)
     p.objeto(CARTEL, 36, 20)
     # árboles sueltos y flores
@@ -475,8 +474,6 @@ def orange_town():
         p.caja(x0, 47, x1, z1, "=")
     for x, z in ((6, 45), (9, 46), (19, 45), (20, 45), (26, 46), (38, 45), (41, 46), (55, 45)):
         pieza(a, p, "op_caja", x, z, 16, 16)
-    p.objeto(BARCO_VELA, 22, 54, huella=())
-    p.objeto(BARCO_VELA, 41, 56, huella=())
     p.objeto(CARTEL, 28, 25)
     p.flores(2, 2, 62, 16, 0.08, 7)
     return dict(nombre="Orange Town", clave="orange", mapa=74, mapa_nombre="MAP_AZALEA", matriz="map_matrix_0001",
@@ -731,7 +728,6 @@ def isla_conomi():
     for x, z, alto in ((69, 44, 14), (70, 44, 10), (77, 44, 12), (86, 44, 14), (87, 44, 10)):
         a.append(("cubo", "op_caja", x, z, alto))
         p.bloqueos.add((x, z))
-    p.objeto(BARCA, 77, 52, huella=())
     p.caja(1, 36, 8, 38, "=")
 
     for x, z in ((6, 22), (13, 21), (25, 22), (5, 33), (19, 22), (58, 20), (60, 27), (57, 33), (10, 44), (20, 45),
@@ -853,8 +849,6 @@ def isla_loguetown():
     p.objeto(FARO, 92, 53, huella=tuple((dx, dz) for dx in range(-2, 3) for dz in range(-1, 3)))
     for x, z in ((1, 56), (5, 60), (11, 58), (23, 62), (56, 62), (73, 61), (88, 59), (95, 60), (87, 56)):
         p.poner(x, z, "R")
-    p.objeto(BARCA, 38, 58, huella=())
-    p.objeto(BARCO_VELA, 72, 58, huella=())
 
     for x, z in ((39, 14), (56, 14), (10, 15), (84, 15), (84, 24), (10, 46),
                  (38, 26), (56, 26), (86, 46)):
@@ -927,8 +921,6 @@ def reverse_mountain():
         a.append(("losa", "op_corriente", 30.5, z, 3, 3, mar + 0.3))
     for x, z in ((9, 58), (13, 61), (40, 59), (52, 55), (6, 54), (58, 58), (36, 61), (50, 61)):
         p.poner(x, z, "R")
-    for x, z in ((45, 6), (12, 57), (53, 59)):
-        p.objeto(BARCO_VELA, x, z, huella=())
     p.objeto(CARTEL, 24, 54)
     return dict(nombre="Monte Remolino", clave="reverse", mapa=77, mapa_nombre="MAP_OLIVINE",
                 matriz="map_matrix_0047_D27R0101", ancho=2, alto=2, rejilla=p.rejilla(), edificios=p.edificios,
@@ -1121,7 +1113,6 @@ def whiskey_peak():
     for x, z in ((2, 12), (1, 30), (3, 47), (5, 54), (14, 57), (36, 56), (55, 58), (74, 55), (86, 53), (93, 41),
                  (94, 20), (92, 58)):
         p.poner(x, z, "R")
-    p.objeto(BARCO_VELA, 80, 57, huella=())
     p.objeto(CARTEL, 42, 47)
     p.objeto(CARTEL, 16, 22)
     p.flores(5, 9, 91, 27, 0.05, 23)
@@ -1682,19 +1673,11 @@ def _molinos(isla):
     isla["adornos"] = adornos
 
 
-def _amarrar(isla):
-    """Los barcos de los puertos son el velero del propio juego (BARCA y BARCO_VELA son ese modelo):
-    solo hay que impedir que se navegue por encima."""
-    for modelo, x, z in [e[:3] for e in isla["edificios"] if e[0] == BARCO_VELA]:
-        isla["bloqueos"] = isla["bloqueos"] | {(int(x) + i, int(z)) for i in (-1, 0, 1)}
-
-
 def enmarcar(isla):
     """Rodea el mapa con un trozo más por cada lado (bosque en tierra, mar en el agua) para que
     la cámara nunca enseñe el vacío. Todo lo que hay en el mapa se desplaza 32 casillas."""
     norte = isla.pop("norte", None)          # otra hilera de trozos por encima, con sus coordenadas
     _molinos(isla)
-    _amarrar(isla)
     if norte:
         n = norte.h
         isla["rejilla"] = norte.rejilla() + isla["rejilla"]
@@ -1748,6 +1731,7 @@ def enmarcar(isla):
         adornos.append(tuple(a))
     isla["adornos"] = adornos
     isla["desfase"], isla["desfase_z"] = d, d + n
+    barcos.amarrar(isla)
     return isla
 
 
