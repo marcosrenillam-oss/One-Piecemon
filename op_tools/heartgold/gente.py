@@ -1172,6 +1172,34 @@ for _clave, _m in MAPAS.items():
         _bytes = sum(4344 if _f in barcos.MUNECO.values() else 6760 for _f in {MUNECO[_g[0]] for _g in _m["gente"]})
         assert _bytes <= 110100, "%s: demasiados muñecos distintos (%d bytes)" % (_clave, _bytes)
 
+# Los pueblos con vida: en la calle, los vecinos sin nombre pasean y los soldados patrullan (con las
+# animaciones de andar del juego). Los personajes de la historia se quedan donde toca.
+PASEA, PATRULLA = 3, 5                 # MOVEMENT de HeartGold: deambular y andar de lado a lado
+_PASEAN = re.compile(r"(vecin|nin[ao]|agricultor|comerciante|vendedora|aldean|mercader|chaval|granjero|obrero|senora|dama|"
+                     r"estibador|pirata_|carpintero|marinero|camello|karoo|bailarina|gyojin|pudding|rika|malabarista)")
+
+
+def con_vida(clave, quien, mov, x, z):
+    """(movement, xRange, yRange) del muñeco que está en la casilla (x, z) del mundo."""
+    isla = next((i for i in ISLAS if i["clave"] == clave), None)
+    if isla is None or mov != MIRA:
+        return mov, 0, 0
+    if quien.startswith("soldado"):
+        anda, ancho, largo = PATRULLA, 2, 0
+    elif _PASEAN.match(quien):
+        anda, ancho, largo = PASEA, 1, 1
+    else:
+        return mov, 0, 0
+    # el juego deja a los muñecos pisar el agua: solo andan los que tienen tierra firme alrededor,
+    # y ninguno junto a una puerta, para no taparla
+    col, fil = x - isla["desfase"] + isla["marco"][0], z - isla["desfase_z"] + isla["marco"][1]
+    rejilla = isla["rejilla"]
+    cerca = [rejilla[b][a] for b in range(fil - largo - 1, fil + largo + 2) for a in range(col - ancho - 1, col + ancho + 2)]
+    puerta = any(abs(px - x) <= ancho + 1 and abs(pz - z) <= largo + 1
+                 for (px, pz), *_resto in MAPAS[clave].get("puertas", ()))
+    return (mov, 0, 0) if "~" in cerca or puerta else (anda, ancho, largo)
+
+
 desplazar()
 for _i in ISLAS:
     for (_x, _z), _mapa, _a in MAPAS.get(_i["clave"], {}).get("puertas", ()):
@@ -1446,10 +1474,11 @@ def escribir(destino, clave, m):
              else regalo(lineas, *m["regala"][quien]) if quien in m.get("regala", ())
              else relevo(lineas) if quien == m.get("relevo")
              else guion(lineas, not quien.startswith("barco_"), quien in m.get("cura", ())))
-        objetos.append({"id": "obj_%s_%s" % (ident, quien), "spriteId": MUNECO[quien], "movement": mov, "type": 0,
+        anda, ancho, largo = con_vida(clave, quien, mov, x, z)
+        objetos.append({"id": "obj_%s_%s" % (ident, quien), "spriteId": MUNECO[quien], "movement": anda, "type": 0,
                         "eventFlag": duelo[2] if huye else se_van.get(quien, "FLAG_NOTHING"), "scriptId": "_EV_scr_seq_%s_%03d + 1" % (ident, n),
                         "facingDirection": mira, "param0": 0, "param1": 0, "param2": 0,
-                        "xRange": 0, "yRange": 0, "x": x, "z": z, "y": 0})
+                        "xRange": ancho, "yRange": largo, "x": x, "z": z, "y": 0})
         defs.append("#define obj_%s_%s %d" % (ident, quien, k))
     for orden, (x, z, lineas) in enumerate(m["carteles"]):
         if orden == 0 and clave in JEFE_DE_ISLA:       # el cartel del puerto avisa del tope

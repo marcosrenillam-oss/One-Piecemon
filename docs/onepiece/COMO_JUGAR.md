@@ -70,6 +70,18 @@ pasar del nivel máximo de la isla (lo avisan el cartel del puerto y la llegada 
 - Luffy cambia de forma en los niveles 20, 35, 50 y 65, así que las cinco se ven con lo que hay
   hecho (el tope actual es 80). Su muñeco del mapa cambia con él.
 
+## Ambiente de las islas
+
+| Isla | Tiempo |
+|---|---|
+| Isla de Drum | Nieva |
+| Alabasta | Viento con arena |
+| Loguetown | Llueve |
+| Las demás | Despejado |
+
+El tiempo es solo decorado: no hace daño ni cambia nada en los combates. Además, en la calle los
+vecinos pasean, los soldados patrullan, el mar se mueve y los barcos se mecen.
+
 ## Los barcos amarrados
 
 Cada puerto tiene el barco de su banda, sacado de tus láminas (puedes mirarlos desde el muelle y, si
