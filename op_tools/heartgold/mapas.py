@@ -503,8 +503,8 @@ def construir_mundo(destino, mundo, lands, mats, info, nodos, ruta_tex, todas):
                 x, y = isla["cx"] + cx, isla["cz"] + cy
                 cerrar_borde(permisos, x, y)
                 # edificios de este trozo: (modelo, casilla x, casilla y) en coordenadas del mapa
-                edif = [(mid, -256 + 16 * (bx - 32 * cx), SUELO, -256 + 16 * (by - 32 * cy))
-                        for mid, bx, by in isla["edificios"]
+                edif = [(mid, -256 + 16 * (bx - 32 * cx), y[0] if y else SUELO, -256 + 16 * (by - 32 * cy))
+                        for mid, bx, by, *y in isla["edificios"]
                         if 32 * cx <= bx < 32 * cx + 32 and 32 * cy <= by < 32 * cy + 32]
                 celdas[x, y] = trozo_de_tierra("op_%s%d" % (isla["clave"], n), lz, permisos, edif)
                 n += 1
