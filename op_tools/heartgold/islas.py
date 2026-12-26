@@ -1683,19 +1683,10 @@ def _molinos(isla):
 
 
 def _amarrar(isla):
-    """Los yates del juego que había en los puertos pasan a ser veleros de madera: el casco de
-    a_velero y uno de los palos con velas del barco de Alvida."""
-    yates = [e for e in isla["edificios"] if e[0] == BARCO_VELA]
-    if not yates:
-        return
-    isla["edificios"] = [e for e in isla["edificios"] if e[0] != BARCO_VELA]
-    adornos = list(isla.get("adornos") or ())
-    mar = isla.get("mar", MAR_DEL_MUNDO)
-    for _, x, z in yates:
-        adornos.append(("mata", "a_palo1", x, z - 0.15, 48, 80, 30, mar + 10, (0, 0, 64, 112)))
-        adornos.append(("mata", "a_velero", x, z + 0.2, 64, 32, 12, mar, (0, 0, 64, 32)))
+    """Los barcos de los puertos son el velero del propio juego (BARCA y BARCO_VELA son ese modelo):
+    solo hay que impedir que se navegue por encima."""
+    for modelo, x, z in [e[:3] for e in isla["edificios"] if e[0] == BARCO_VELA]:
         isla["bloqueos"] = isla["bloqueos"] | {(int(x) + i, int(z)) for i in (-1, 0, 1)}
-    isla["adornos"] = adornos
 
 
 def enmarcar(isla):
@@ -1711,7 +1702,7 @@ def enmarcar(isla):
         isla["edificios"] = norte.edificios + [(m, x, z + n) for m, x, z in isla["edificios"]]
         isla["puertas"] = dict(norte.puertas, **{k: (x, z + n) for k, (x, z) in isla["puertas"].items()})
         isla["bloqueos"] = norte.bloqueos | {(x, z + n) for x, z in isla["bloqueos"]}
-        isla["adornos"] = [a for a in isla.get("adornos", ()) if a[1] in ("a_palo1", "a_velero", "a_molino")]
+        isla["adornos"] = [a for a in isla.get("adornos", ()) if a[1] == "a_molino"]
         for i, a in enumerate(isla["adornos"]):
             isla["adornos"][i] = a[:3] + (a[3] + n,) + a[4:]
     else:

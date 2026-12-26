@@ -105,6 +105,12 @@ def instalar(phg):
             "BOOL ScrCmd_Surf(ScriptContext *ctx) {\n    ScriptGetVar(ctx);\n"
             "    OpZarpar_Empezar(ctx->fieldSystem, ctx->taskman); // One-Piecemon: la balsa\n")
 
+    # el agua que salpica al vadear sigue también al barco mientras está sobre el mar
+    pasos = os.path.join(phg, "asm", "unk_0205FD20.s")
+    cambiar(pasos, "\tadd r0, r1, #0\n\tbl MetatileBehavior_IsShallowWater\n\tcmp r0, #1\n\tbne _020603C6\n",
+            "\tadd r0, r1, #0\n\tbl OpHayChapoteo\n\tcmp r0, #1\n\tbne _020603C6\n")
+    cambiar(pasos, '\t.include "global.inc"\n', '\t.include "global.inc"\n\t.public OpHayChapoteo\n')
+
     avatar = os.path.join(phg, "src", "player_avatar.c")
     # con la bandera de Villa Syrup (la quinta) la balsa deja paso al Going Merry
     cambiar(avatar, "        case PLAYER_STATE_SURFING:\n            return SPRITE_SWIMHERO;\n",
@@ -117,6 +123,7 @@ def instalar(phg):
         with open(os.path.join(RAIZ, "heartgold", "navegar_op.c")) as f:
             codigo = f.read()
         cabeceras = ['"constants/sndseq.h"', '"field/field_control.h"', '"field_bgm.h"', '"field_system.h"',
+                     '"metatile_behavior.h"',
                      '"overlay_01_021F944C.h"', '"task.h"', '"unk_02062108.h"']
         s = s.replace('#include "unk_0205FD20.h"\n',
                       '#include "unk_0205FD20.h"\n' + "".join("#include %s\n" % c for c in cabeceras

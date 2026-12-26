@@ -1430,50 +1430,6 @@ for _archivo in sorted(os.listdir(_BARCO)):
     DIBUJOS["a_" + _archivo[:-4]] = (lambda ruta: lambda: Image.open(ruta).convert("RGB"))(os.path.join(_BARCO, _archivo))
 
 
-def velero():
-    """Casco de perfil de un velero amarrado, hecho con las tablas (casco.png) y la baranda del
-    barco de Alvida."""
-    madera = Image.open(os.path.join(_BARCO, "casco.png")).convert("RGB")
-    baranda = Image.open(os.path.join(_BARCO, "baranda.png")).convert("RGB")
-    im, _ = _lienzo(64, 32)
-    forma = Image.new("1", (64, 32), 0)
-    silueta = [(1, 8), (9, 11), (50, 11), (63, 5), (59, 17), (52, 28), (12, 28), (5, 21)]
-    ImageDraw.Draw(forma).polygon(silueta, fill=1)
-    tablas = Image.new("RGB", (64, 32))
-    for x in range(0, 64, 16):                          # la tabla clara, sin la tronera
-        tablas.paste(madera.crop((0, 0, 8, 32)).resize((16, 24), Image.NEAREST), (x, 8))
-    im.paste(tablas, (0, 0), forma)
-    d = ImageDraw.Draw(im)
-    for x in (20, 30, 40):                              # ojos de buey
-        d.rectangle((x, 17, x + 3, 20), fill=(48, 24, 16), outline=(222, 186, 120))
-    d.line(silueta + [silueta[0]], fill=(56, 30, 20))
-    for x in range(10, 48, 12):
-        trozo = baranda.crop((0, 5, 12, 12))
-        im.paste(trozo, (x, 4), _sin_magenta(trozo))
-    for x0 in (6, 22, 38):                              # la espuma del agua
-        d.line((x0, 29, x0 + 13, 29), fill=(232, 248, 255))
-        d.line((x0 + 4, 30, x0 + 18, 30), fill=(150, 200, 248))
-    cols = im.quantize(16, method=Image.MEDIANCUT, dither=Image.NONE).convert("RGB")
-    final = Image.new("RGB", (64, 32), NADA)
-    for y in range(32):
-        for x in range(64):
-            if im.getpixel((x, y)) != NADA:
-                final.putpixel((x, y), cols.getpixel((x, y)))
-    return final
-
-
-def _sin_magenta(trozo):
-    m = Image.new("1", trozo.size, 0)
-    for y in range(trozo.height):
-        for x in range(trozo.width):
-            r, g, b = trozo.getpixel((x, y))
-            if not (r > 200 and g < 80 and b > 200):
-                m.putpixel((x, y), 1)
-    return m
-
-
-DIBUJOS["a_velero"] = velero
-
 
 def _bgr555(c):
     return (c[0] >> 3) | ((c[1] >> 3) << 5) | ((c[2] >> 3) << 10)

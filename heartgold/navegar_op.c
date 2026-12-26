@@ -58,3 +58,9 @@ void OpZarpar_Empezar(FieldSystem *fieldSystem, TaskManager *taskman) {
     w->dir = PlayerAvatar_GetFacingDirection(fieldSystem->playerAvatar);
     TaskManager_Call(taskman, Task_OpZarpar, w);
 }
+
+// el chapoteo del juego (el de los vados) también acompaña a lo que flota: así el barco deja agua
+BOOL OpHayChapoteo(u8 casilla);
+BOOL OpHayChapoteo(u8 casilla) {
+    return MetatileBehavior_IsShallowWater(casilla) || MetatileBehavior_IsSurfableWater(casilla);
+}
