@@ -161,6 +161,7 @@ TERRENO = {
     "X": ("op_cimaar", True),     # murete de arenisca
     "Y": ("op_cimaar", True),     # muralla
     "y": ("op_cimaar", True),     # muralla alta
+    "N": ("cliffkn", True),       # meseta del desierto
 }
 AGUA = 0x0015                  # TILE_BEHAVIOR_WATER_SEA, sin bloquear: solo entra la balsa
 ORILLA_DEL_MUNDO = 12          # casillas cerradas en el borde del mundo, para no ver el vacío
@@ -245,9 +246,9 @@ def adornos(lz, lista, ox, oz):
                           ((x0 + 16 * an, y, z0 + 16 * fo), (32, 32)), ((x0 + 16 * an, y, z0), (32, 0))])
 
 
-ALTO_ROCA = {"Q": 40.0, "q": 66.0, "u": 28.0, "W": 44.0, "w": 66.0, "X": 27.0, "Y": 40.0, "y": 62.0}
+ALTO_ROCA = {"N": 34.0, "M": 34.0, "Q": 40.0, "q": 66.0, "u": 28.0, "W": 44.0, "w": 66.0, "X": 27.0, "Y": 40.0, "y": 62.0}
 # letra de acantilado -> (textura de arriba, textura de la pared)
-ROCAS = {"Q": ("op_rocaroja", "op_paredroja"), "q": ("op_rocaroja", "op_paredroja"),
+ROCAS = {"N": ("cliffkn", "op_paredar"), "M": ("cliffkn", "wall01_g"), "Q": ("op_rocaroja", "op_paredroja"), "q": ("op_rocaroja", "op_paredroja"),
          "u": ("op_nieve", "op_pnieve"), "W": ("op_nieve", "op_pnieve"), "w": ("op_nieve", "op_pnieve"),
          "X": ("op_cimaar", "op_paredar"), "Y": ("op_cimaar", "op_paredar"), "y": ("op_cimaar", "op_paredar")}
 
@@ -284,7 +285,31 @@ def _costados(lz, rejilla, mar):
                 ty = fin
 
 
-def geometria(rejilla, mar=MAR, orilla=True, extras=(), origen=(0, 0), debajo=None):
+def _muelle(lz, rejilla, tx, ty, mar, debajo, lados):
+    """Canto del muelle como en los puertos del juego (textura bridge_a): viga con las cabezas
+    de los pilotes en los lados que dan al agua, costado de madera al sur y norays."""
+    agua = "~R"
+    x0, z0 = -256 + 16 * tx, -256 + 16 * ty
+    z1, y, v = z0 + 16, SUELO + 0.4, (16 * ty) % 32
+    oeste = (rejilla[ty][tx - 1] if tx > 0 else lados[0][ty] if lados else "=") in agua
+    este = (rejilla[ty][tx + 1] if tx < 31 else lados[1][ty] if lados else "=") in agua
+    abajo = rejilla[ty + 1][tx] if ty + 1 < 32 else (debajo[tx] if debajo else "=")
+    for hay, xa, xb, ua, ub in ((oeste, x0 - 2, x0 + 7, 24, 15), (este, x0 + 9, x0 + 18, 15, 24)):
+        if hay:
+            lz.cara("bridge_a", [((xa, y, z0), (ua, v)), ((xa, y, z1), (ua, v + 16)),
+                                 ((xb, y, z1), (ub, v + 16)), ((xb, y, z0), (ub, v))])
+    if abajo in agua:
+        lz.cara("bridge_a", [((x0, mar, z1), (32, 0)), ((x0 + 16, mar, z1), (32, 16)),
+                             ((x0 + 16, y, z1), (24, 16)), ((x0, y, z1), (24, 0))])
+        lz.cara("bridge_a", [((x0, y, z1 - 6), (15, 0)), ((x0, y, z1 + 1), (22, 0)),
+                             ((x0 + 16, y, z1 + 1), (22, 16)), ((x0 + 16, y, z1 - 6), (15, 16))])
+    # norays en las esquinas y cada tres casillas del canto
+    for hay, px in ((oeste, x0 + 2), (este, x0 + 14)):
+        if hay and (ty % 3 == 0 or abajo in agua):
+            lz.mata("fence_b", px, z0 + 13, 8, 13, 5, uv=(8, 0, 16, 16))
+
+
+def geometria(rejilla, mar=MAR, orilla=True, extras=(), origen=(0, 0), debajo=None, lados=None):
     """rejilla: 32 cadenas de 32 letras -> (Lienzo, permisos)"""
     lz = Lienzo()
     permisos = [0] * 1024
@@ -294,7 +319,7 @@ def geometria(rejilla, mar=MAR, orilla=True, extras=(), origen=(0, 0), debajo=No
             cx, cz = -256 + 16 * tx + 8, -256 + 16 * ty + 8
             if c == "~" or c == "R":
                 lz.suelo(tex, tx, ty, y=mar)
-                if orilla and ty and rejilla[ty - 1][tx] not in "~R=oQquWwXYy":     # orilla: baja hasta el agua con espuma
+                if orilla and ty and rejilla[ty - 1][tx] not in "~R=oMNQquWwXYy":     # orilla: baja hasta el agua con espuma
                     x0, z0 = -256 + 16 * tx, -256 + 16 * ty
                     s0 = (16 * tx) % 32
                     lz.cara("swave_p", [((x0, SUELO, z0), (s0, 0)), ((x0, mar, z0 + 6), (s0, 16)),
@@ -302,6 +327,7 @@ def geometria(rejilla, mar=MAR, orilla=True, extras=(), origen=(0, 0), debajo=No
             elif c == "=":
                 lz.suelo("sea_un", tx, ty, y=mar)
                 lz.suelo(tex, tx, ty)
+                _muelle(lz, rejilla, tx, ty, mar, debajo, lados)
             elif c in ROCAS:
                 y = ALTO_ROCA[c]
                 cima, pared = ROCAS[c]
@@ -320,14 +346,6 @@ def geometria(rejilla, mar=MAR, orilla=True, extras=(), origen=(0, 0), debajo=No
                     s0 = (16 * tx) % 32
                     lz.cara("op_paredroja", [((x0, mar, z), (s0, SUELO - mar)), ((x0 + 16, mar, z), (s0 + 16, SUELO - mar)),
                                              ((x0 + 16, SUELO, z), (s0 + 16, 0)), ((x0, SUELO, z), (s0, 0))])
-            elif c == "M":
-                lz.suelo("cliffkn", tx, ty, y=34.0)
-                if ty + 1 < 32 and rejilla[ty + 1][tx] != "M":
-                    z = -256 + 16 * (ty + 1)
-                    x0 = -256 + 16 * tx
-                    s0 = (16 * tx) % 32
-                    lz.cara("wall01_g", [((x0, 16, z), (s0, 32)), ((x0 + 16, 16, z), (s0 + 16, 32)),
-                                         ((x0 + 16, 34, z), (s0 + 16, 0)), ((x0, 34, z), (s0, 0))])
             else:
                 lz.suelo(tex, tx, ty, tam=TAM.get(tex, 32))
             if c == "f":
@@ -471,7 +489,9 @@ def construir_mundo(destino, mundo, lands, mats, info, nodos, ruta_tex, todas):
         for cy in range(alto):
             for cx in range(ancho):
                 trozo = [f[32 * cx:32 * cx + 32] for f in rejilla[32 * cy:32 * cy + 32]]
+                columna = lambda x: "".join(f[x] for f in rejilla[32 * cy:32 * cy + 32]) if 0 <= x < 32 * ancho else "~" * 32
                 lz, permisos = geometria(trozo, mar=isla.get("mar", MAR), orilla=isla.get("orilla", True),
+                                         lados=(columna(32 * cx - 1), columna(32 * cx + 32)),
                                          extras=isla.get("adornos", ()), origen=(32 * cx, 32 * cy),
                                          debajo=rejilla[32 * cy + 32][32 * cx:32 * cx + 32] if cy + 1 < alto else None)
                 for bx, bz in isla.get("bloqueos", ()):
@@ -521,7 +541,7 @@ def construir(destino):
     ruta = os.path.join(destino, "files", "a", "0", "6", "5")
     lands, fnt = nsbmd.narc_leer(open(ruta, "rb").read())
     lands = lands[:LAND_ORIGINALES]
-    usadas = {"grass01gs", "grass02", "road01", "roadkk_01", "beach01", "bridge_c", "sea_un", "flower01",
+    usadas = {"grass01gs", "grass02", "road01", "roadkk_01", "beach01", "bridge_c", "bridge_a", "sea_un", "flower01",
               "flower02", "tree01gs", "fence_b", "sea_rock", "swave_p", "rock01", "cliffkn", "wall01_g", "egrass", "egrass_u"}
     mats, (info, nodos) = materiales(lands, usadas)
     mats.update(texturas_op.materiales(mats["fence_b"]))
@@ -535,7 +555,7 @@ def construir(destino):
         todas = nsbmd.narc_leer(f.read())[0][2]
     for mundo in MUNDOS:
         juego = EDIFICIOS_DE_AREA[mundo["area"]]
-        solo = mundo["area"] != 2
+        solo = True       # la memoria de texturas es poca: solo nuestros edificios
         anadir_edificios(destino, juego, sorted({e[0] for isla in mundo["islas"] for e in isla["edificios"]}), solo)
         texturas_de_edificios(destino, juego, solo)
         for isla in mundo["islas"]:

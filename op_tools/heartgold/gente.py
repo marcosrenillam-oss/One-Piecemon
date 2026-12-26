@@ -151,7 +151,7 @@ MAPAS = {
             ("pescador", 27, 29, ABAJO, QUIETO, ["Desde el final del muelle se ven", "otras islas en los días claros."]),
             ("agricultor", 14, 14, IZQUIERDA, MIRA, ["Las lechugas no se riegan solas.", "Bueno, cuando llueve sí."]),
             ("comerciante", 29, 11, ABAJO, MIRA, ["En la plaza del molino", "se entera una de todo."]),
-            ("vecina", 36, 6, ABAJO, MIRA, ["Si vas al bosque del norte,", "no te salgas del camino."]),
+            ("vecina", 35, 8, ABAJO, MIRA, ["Si vas al bosque del norte,", "no te salgas del camino."]),
             ("nino", 17, 18, DERECHA, MIRA, ["¿Jugamos a piratas?", "¡Yo me pido ser el vigía!"]),
             ("nina", 49, 14, DERECHA, MIRA, ["Las flores de este jardín", "huelen a miel."]),
             ("higuma", 33, 5, ABAJO, QUIETO, ["Higuma: ¿Paseas por mi monte, crío?", "Aquí se paga peaje. ¡Ven!"]),
@@ -358,7 +358,7 @@ MAPAS = {
         carteles=[
             (27, 17, ["EL CUCHARÓN DORADO", "Cocina flotante. No damos fiado."]),
         ],
-        puertas=[((32, 15), "MAP_CELADON_RESTAURANT", 0)],
+        puertas=[((37, 15), "MAP_CELADON_RESTAURANT", 0)],
     ),
     # el comedor (sobre el restaurante de Ciudad Azulona)
     "comedor": dict(
