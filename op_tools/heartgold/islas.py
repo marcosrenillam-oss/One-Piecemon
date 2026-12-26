@@ -1668,6 +1668,20 @@ def alabasta():
 COSTA = 8          # casillas de bosque alrededor de cada isla antes de que empiece el mar
 
 
+def _molinos(isla):
+    """El molino del juego sin sus aspas era un palo pelado: en su sitio va el de la lámina de
+    Villa Foosha (a_molino)."""
+    viejos = [e for e in isla["edificios"] if e[0] == MOLINO]
+    if not viejos:
+        return
+    isla["edificios"] = [e for e in isla["edificios"] if e[0] != MOLINO]
+    adornos = list(isla.get("adornos") or ())
+    for _, x, z in viejos:
+        adornos.append(("mata", "a_molino", x, z + 0.3, 64, 128, 50, 16.0, (0, 0, 64, 128)))
+        isla["bloqueos"] = isla["bloqueos"] | {(int(x) + i, int(z) - j) for i in (-1, 0, 1) for j in (0, 1)}
+    isla["adornos"] = adornos
+
+
 def _amarrar(isla):
     """Los yates del juego que había en los puertos pasan a ser veleros de madera: el casco de
     a_velero y uno de los palos con velas del barco de Alvida."""
@@ -1688,6 +1702,7 @@ def enmarcar(isla):
     """Rodea el mapa con un trozo más por cada lado (bosque en tierra, mar en el agua) para que
     la cámara nunca enseñe el vacío. Todo lo que hay en el mapa se desplaza 32 casillas."""
     norte = isla.pop("norte", None)          # otra hilera de trozos por encima, con sus coordenadas
+    _molinos(isla)
     _amarrar(isla)
     if norte:
         n = norte.h
@@ -1696,7 +1711,7 @@ def enmarcar(isla):
         isla["edificios"] = norte.edificios + [(m, x, z + n) for m, x, z in isla["edificios"]]
         isla["puertas"] = dict(norte.puertas, **{k: (x, z + n) for k, (x, z) in isla["puertas"].items()})
         isla["bloqueos"] = norte.bloqueos | {(x, z + n) for x, z in isla["bloqueos"]}
-        isla["adornos"] = [a for a in isla.get("adornos", ()) if a[1] in ("a_palo1", "a_velero")]
+        isla["adornos"] = [a for a in isla.get("adornos", ()) if a[1] in ("a_palo1", "a_velero", "a_molino")]
         for i, a in enumerate(isla["adornos"]):
             isla["adornos"][i] = a[:3] + (a[3] + n,) + a[4:]
     else:

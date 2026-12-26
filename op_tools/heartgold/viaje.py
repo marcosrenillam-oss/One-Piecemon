@@ -232,7 +232,7 @@ def isla_foosha(im, c):
     for x, y, m in ((-46, 120, 41), (4, 116, 112), (52, 122, 41)):
         _pon(im, _edificio(m), c + x, y)
     for x, y in ((-72, 112), (30, 104), (78, 112)):
-        fondos.molino(ImageDraw.Draw(im), c + x, y - 22, 22, 0.2 + x / 100)
+        _pon(im, _reducir(_textura("a_molino"), 0.75), c + x, y)
 
 
 def isla_alvida(im, c):

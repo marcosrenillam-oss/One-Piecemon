@@ -177,6 +177,49 @@ def merry_viaje(laminas):
     im.save(os.path.join(RAIZ, "graphics", "field_effects", "pics", "onepiece", "merry_viaje.png"))
 
 
+# el molino de la plaza en la lámina del mapa de Foosha: su silueta (aspas, tejado y torre), en
+# coordenadas de la lámina multiplicadas por 6 y con el origen en (730, 310)
+MOLINO = (
+    [(92, 185), (213, 62), (232, 68), (420, 325), (345, 395), (330, 385)],
+    [(455, 345), (645, 85), (662, 90), (775, 212), (768, 232), (515, 445)],
+    [(55, 640), (295, 420), (385, 505), (180, 755), (158, 758)],
+    [(445, 525), (520, 465), (755, 650), (750, 670), (660, 772), (640, 765)],
+    [(360, 380), (470, 380), (480, 500), (350, 500)],
+    [(400, 255), (450, 262), (470, 300), (465, 360), (570, 400), (655, 510), (650, 545), (600, 580), (545, 680),
+     (280, 680), (250, 600), (215, 460), (260, 400), (330, 390), (395, 300)],
+    [(240, 665), (590, 665), (635, 780), (650, 940), (640, 1070), (500, 1085), (350, 1085), (250, 1040),
+     (212, 960), (212, 860), (225, 760)],
+)
+
+
+def molino(laminas):
+    """El molino de viento, con su silueta recortada de la lámina de Villa Foosha: 64x128."""
+    lam = Image.open(os.path.join(laminas, "01-Villa-Foosha", "02-Mapas-e-interiores-DS",
+                                  "Foosha-mapa-con-etiquetas.png")).convert("RGB")
+    zoom = lam.crop((730, 310, 880, 500)).resize((900, 1140), Image.LANCZOS)
+    mascara = Image.new("L", zoom.size)
+    for forma in MOLINO:
+        ImageDraw.Draw(mascara).polygon(forma, fill=255)
+    caja = mascara.getbbox()
+    zoom, mascara = zoom.crop(caja), mascara.crop(caja)
+    ancho, alto = 64, round(zoom.height * 64 / zoom.width)
+    a = np.array(zoom)
+    dentro = np.array(mascara) > 0
+    q = Image.fromarray(a[dentro][None, :, :]).quantize(15, method=Image.MEDIANCUT, dither=Image.NONE)
+    colores = np.array(q.getpalette()[:45], np.uint8).reshape(-1, 3)
+    idx = np.zeros(dentro.shape, np.uint8)
+    idx[dentro] = np.array(q)[0] + 1
+    mini = munecos._reducir(idx, ancho / zoom.width, colores.mean(axis=1) < 62, len(colores))
+    out = np.zeros((128, 64, 3), np.uint8)
+    out[:] = NADA
+    mini = mini[:128, :64]
+    y0, x0 = 128 - mini.shape[0], (64 - mini.shape[1]) // 2
+    for y, x in zip(*np.nonzero(mini)):
+        out[y0 + y, x0 + x] = colores[mini[y, x] - 1]
+    Image.fromarray(out).save(os.path.join(DESTINO, "molino.png"))
+    return mini.shape
+
+
 def main():
     lamina = Image.open(os.path.join(sys.argv[1], "02-Alvida", "01-Mapas-DS", "Barco-de-Alvida.png")).convert("RGB")
     os.makedirs(DESTINO, exist_ok=True)
@@ -186,6 +229,7 @@ def main():
         hechas[nombre].save(os.path.join(DESTINO, nombre.replace("é", "e") + ".png"), optimize=True)
     merry(sys.argv[1])
     merry_viaje(sys.argv[1])
+    molino(sys.argv[1])
     print("barco: %d piezas y el Going Merry" % len(hechas))
     if "--hoja" in sys.argv:
         hoja = Image.new("RGB", (6 * 130, 4 * 130), (40, 100, 160))
