@@ -6,7 +6,7 @@ Aquí se dibujan las capas, se guardan al final de files/a/0/0/7 y se añade al 
 las mueve y el comando de guion "OpViaje origen, destino".
 
     python3 viaje.py CARPETA_DE_POKEHEARTGOLD     # la instala
-    python3 viaje.py vista SALIDA.png             # solo la vista previa
+    python3 viaje.py vista SALIDA.png CARPETA     # solo la vista previa
 """
 import os
 import random
@@ -20,6 +20,8 @@ from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fondos
 import nsbmd
+import texturas_op
+import vista
 from islas import ISLAS
 
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
@@ -73,13 +75,22 @@ def olas():
 
 
 def barco():
-    """Dos fotogramas del Going Merry de perfil, uno al lado del otro (al Monte Remolino ya se llega
-    con él)."""
-    hoja = _sin_fondo(Image.open(os.path.join(RAIZ, "graphics", "field_effects", "pics", "onepiece", "merry.png")))
+    """El Going Merry de perfil (dos fotogramas), recortado a buen tamaño de la lámina del usuario
+    (barco_recortar.py, merry_viaje)."""
+    hoja = _sin_fondo(Image.open(os.path.join(RAIZ, "graphics", "field_effects", "pics", "onepiece", "merry_viaje.png")))
+    im = Image.new("RGBA", (512, 256))
+    for k in range(2):
+        im.alpha_composite(hoja.crop((128 * k, 0, 128 * k + 128, 128)), (k * 256 + 4, 62))
+    return im
+
+
+def balsa():
+    """Antes de tener el Merry se viaja en la balsa (la misma del mar, al doble)."""
+    hoja = _sin_fondo(Image.open(os.path.join(RAIZ, "graphics", "field_effects", "pics", "onepiece", "balsa.png")))
     im = Image.new("RGBA", (512, 256))
     for k, f in enumerate((9, 11)):
         cuadro = hoja.crop((0, f * 64, 64, f * 64 + 64))
-        im.alpha_composite(cuadro.resize((128, 128), Image.NEAREST), (k * 256 + 4, 62))
+        im.alpha_composite(cuadro.resize((128, 128), Image.NEAREST), (k * 256 + 4, 66))
     return im
 
 
@@ -90,211 +101,279 @@ def _sin_fondo(im):
     return Image.fromarray(a)
 
 
-def _playa(d, cx, ancho, color=(236, 214, 150), borde=(184, 152, 96)):
-    d.ellipse((cx - ancho, 112, cx + ancho, 132), fill=color, outline=borde)
-    d.line((cx - ancho - 6, 133, cx + ancho + 6, 133), fill=(200, 230, 255))
+# ---------------------------------------------------------------- las islas, con piezas del juego
+# Cada isla es una maqueta: el suelo con las texturas de los mapas y, encima, los mismos edificios,
+# árboles y rocas que se pisan luego, vistos a lo lejos (a la mitad de tamaño).
+_JUEGO = {}
 
 
-def _loma(d, cx, ancho, alto, color=(96, 168, 88), sombra=(64, 128, 72)):
-    d.pieslice((cx - ancho, 120 - alto, cx + ancho, 120 + alto), 180, 360, fill=color, outline=sombra)
+def _juego(phg):
+    base = os.path.join(phg, "files", "a", "0", "4")
+    _JUEGO["modelos"] = nsbmd.narc_leer(open(os.path.join(base, "0"), "rb").read())[0]
+    d = nsbmd.narc_leer(open(os.path.join(base, "4"), "rb").read())[0][2]
+    _JUEGO["texturas"] = nsbmd.texturas(d, nsbmd.u32(d, 16))
 
 
-def _arbol(d, x, y, fruta=None):
-    d.rectangle((x - 1, y - 6, x + 1, y), fill=(112, 76, 48))
-    d.ellipse((x - 7, y - 18, x + 7, y - 4), fill=(56, 132, 68), outline=(32, 92, 52))
-    if fruta:
-        for dx, dy in ((-3, -12), (3, -9), (1, -15)):
-            d.rectangle((x + dx, y + dy, x + dx + 1, y + dy + 1), fill=fruta)
+def _textura(nombre):
+    """Una textura de los mapas: las nuestras (op_*, a_*) o una del juego."""
+    if nombre in texturas_op.DIBUJOS:
+        im = texturas_op.DIBUJOS[nombre]().convert("RGBA")
+        a = np.array(im)
+        a[(a[..., :3] == texturas_op.NADA).all(-1), 3] = 0
+        return Image.fromarray(a)
+    tex, plt = _JUEGO["texturas"]
+    paleta = next(p for p in (nombre + "_pl", nombre, nombre.replace("gs", "")) if p in plt)
+    return Image.fromarray(vista.decodificar(tex, plt, nombre, paleta)).convert("RGBA")
 
 
-def isla_foosha(d, c):
-    _playa(d, c, 92)
-    _loma(d, c - 34, 46, 34)
-    _loma(d, c + 40, 40, 26)
-    fondos.molino(d, c - 50, 90, 26, 0.5)
-    fondos.molino(d, c - 22, 92, 20, 0.9)
-    fondos.molino(d, c + 40, 100, 24, 0.2)
-    for x in (c - 12, c + 8, c + 56):
-        fondos.casa(d, x, 120, 14, 10, (240, 226, 196), (200, 84, 56), (160, 64, 40))
+def _edificio(n, k=0.5):
+    """El modelo n del exterior, pintado con la cámara del juego."""
+    x = _JUEGO["modelos"][n]
+    tex, plt = nsbmd.texturas(x, nsbmd.u32(x, 20))
+    cache, tris = {}, []
+    for t, p, cara in vista.modelo_caras(x):
+        tx = None
+        if t in tex and p in plt:
+            if (t, p) not in cache:
+                cache[t, p] = vista.decodificar(tex, plt, t, p)
+            tx = cache[t, p]
+        v = [((a[0][0], a[0][1] + 16, a[0][2]), a[1]) for a in cara]
+        tris += [(tx, (v[0], v[i], v[i + 1])) for i in range(1, len(v) - 1)]
+    pts = np.array([[a[0][0], a[0][2] - (a[0][1] - 16)] for _, t in tris for a in t])
+    (x0, z0), (x1, z1) = pts.min(0), pts.max(0)
+    a = np.array(vista.pintar(tris, int(x1 - x0) + 2, int(z1 - z0) + 2, x0, z0).convert("RGBA"))
+    a[(a[..., :3] == 0).all(-1), 3] = 0                  # el fondo de la maqueta
+    im = Image.fromarray(a)
+    return _reducir(im.crop(im.getbbox()), k)
 
 
-def isla_alvida(d, c):
-    d.polygon((c - 62, 106, c + 62, 106, c + 46, 128, c - 48, 128), fill=(92, 104, 84), outline=(48, 56, 44))
-    d.line((c - 59, 113, c + 57, 113), fill=(208, 176, 96), width=2)
-    for x in (c - 24, c + 18):
-        d.rectangle((x, 52, x + 3, 106), fill=(116, 80, 52))
-        d.polygon((x - 22, 60, x + 24, 60, x + 20, 92, x - 18, 92), fill=(150, 128, 184), outline=(92, 76, 124))
-        d.line((x - 20, 76, x + 22, 76), fill=(212, 196, 236), width=3)
-        d.polygon((x + 3, 48, x + 18, 53, x + 3, 57), fill=(232, 168, 64))
-    for x in range(c - 40, c + 44, 14):
-        d.ellipse((x, 117, x + 5, 122), fill=(40, 40, 36))
-    d.line((c - 68, 130, c + 68, 130), fill=(200, 230, 255))
+def _reducir(im, k):
+    return im if k == 1 else im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.NEAREST)
 
 
-def isla_shells(d, c):
-    _playa(d, c, 92, (206, 196, 178), (140, 130, 116))
-    d.rectangle((c - 62, 84, c + 62, 122), fill=(196, 198, 204), outline=(96, 100, 112))
-    for x in range(c - 62, c + 60, 12):
-        d.rectangle((x, 78, x + 7, 84), fill=(196, 198, 204), outline=(96, 100, 112))
-    for x in (c - 56, c + 36):
-        d.rectangle((x, 62, x + 20, 122), fill=(212, 214, 220), outline=(96, 100, 112))
-        d.polygon((x - 3, 62, x + 10, 48, x + 23, 62), fill=(64, 96, 160), outline=(40, 56, 96))
-    d.rectangle((c - 10, 100, c + 10, 122), fill=(112, 80, 56), outline=(64, 44, 32))
-    d.ellipse((c - 10, 72, c + 10, 92), fill=(246, 246, 250), outline=(48, 72, 128))
-    fondos.ancla(d, c, 83, (48, 72, 128))
+def _pon(im, pieza, x, y):
+    """Pega la pieza con el centro de su base en (x, y)."""
+    im.alpha_composite(pieza, (int(x - pieza.width // 2), int(y - pieza.height)))
 
 
-def isla_orange(d, c):
-    _playa(d, c, 92)
-    for i, x in enumerate(range(c - 80, c + 70, 22)):
-        if abs(x + 9 - c) < 26:
-            continue
-        fondos.casa(d, x, 120, 18, 12 + 6 * (i % 2), (244, 232, 208), (228, 124, 52), (168, 76, 40))
-    d.polygon((c - 26, 122, c - 22, 92, c, 66, c + 22, 92, c + 26, 122), fill=(240, 236, 232), outline=(120, 88, 88))
-    for x in (-20, -8, 4, 16):
-        d.polygon((c, 66, c + x, 92, c + x + 6, 92), fill=(56, 148, 140))
-        d.rectangle((c + x, 92, c + x + 6, 122), fill=(56, 148, 140))
-    d.line((c, 66, c, 56), fill=(96, 72, 64))
-    d.polygon((c, 56, c + 12, 60, c, 63), fill=(248, 208, 72))
+def _relleno(im, textura, forma, borde=None, tinte=None):
+    """Rellena con la textura repetida el hueco que dibuje 'forma(draw, color, contorno)'."""
+    mascara = Image.new("L", im.size)
+    forma(ImageDraw.Draw(mascara), 255, None)
+    t = _textura(textura)
+    if tinte:
+        a = np.array(t).astype(float)
+        a[..., :3] *= tinte
+        t = Image.fromarray(a.astype(np.uint8))
+    fondo = Image.new("RGBA", im.size)
+    for x in range(0, im.width, t.width):
+        for y in range(0, im.height, t.height):
+            fondo.paste(t, (x, y))
+    im.paste(fondo, (0, 0), mascara)
+    if borde:
+        forma(ImageDraw.Draw(im), None, borde)
 
 
-def isla_syrup(d, c):
-    _playa(d, c, 90)
-    _loma(d, c, 74, 46, (112, 180, 96))
-    d.rectangle((c - 24, 56, c + 24, 78), fill=(240, 236, 224), outline=(120, 112, 104))
-    d.polygon((c - 28, 56, c - 16, 44, c + 16, 44, c + 28, 56), fill=(72, 104, 140), outline=(48, 64, 96))
-    for x in range(c - 18, c + 16, 10):
-        d.rectangle((x, 62, x + 4, 70), fill=(104, 152, 196))
-    for x, y in ((c - 56, 112), (c - 40, 100), (c + 38, 98), (c + 56, 112), (c - 20, 116), (c + 18, 116)):
-        _arbol(d, x, y)
-    d.line((c, 78, c - 6, 100, c + 2, 122), fill=(226, 208, 152), width=3)
+def _elipse(caja):
+    return lambda d, c, b: d.ellipse(caja, fill=c, outline=b)
 
 
-def isla_cucharon(d, c):
-    d.polygon((c - 70, 110, c + 70, 110, c + 54, 128, c - 56, 128), fill=(160, 104, 60), outline=(80, 50, 32))
-    d.rectangle((c - 44, 82, c + 44, 110), fill=(242, 226, 186), outline=(120, 88, 56))
-    d.polygon((c - 52, 82, c, 58, c + 52, 82), fill=(188, 64, 56), outline=(104, 36, 32))
-    for x in range(c - 36, c + 32, 16):
-        d.rectangle((x, 90, x + 8, 100), fill=(248, 200, 96), outline=(120, 80, 48))
-    d.ellipse((c - 12, 24, c + 12, 46), fill=(248, 204, 72), outline=(152, 112, 32))
-    d.line((c, 46, c, 60), fill=(248, 204, 72), width=4)
-    d.line((c - 80, 130, c + 80, 130), fill=(200, 230, 255))
+def _poli(puntos):
+    return lambda d, c, b: d.polygon(puntos, fill=c, outline=b)
 
 
-def isla_conomi(d, c):
-    _playa(d, c, 92)
-    _loma(d, c - 30, 52, 30)
-    _loma(d, c + 44, 36, 20)
-    for x, y in ((c - 68, 110), (c - 54, 100), (c - 40, 108), (c - 22, 98), (c - 8, 112), (c + 8, 116)):
-        _arbol(d, x, y, (248, 152, 40))
-    d.rectangle((c + 30, 84, c + 70, 120), fill=(176, 196, 200), outline=(72, 96, 112))   # la fortaleza
-    d.polygon((c + 24, 84, c + 50, 62, c + 76, 84), fill=(72, 128, 140), outline=(40, 80, 96))
-    for x in (c + 36, c + 48, c + 60):
-        d.rectangle((x, 92, x + 5, 104), fill=(56, 88, 112))
+def _suelo(im, c, ancho, suelo="grass01gs", playa="beach01"):
+    _relleno(im, playa, _elipse((c - ancho, 104, c + ancho, 136)), (150, 130, 96))
+    if suelo:
+        _relleno(im, suelo, _elipse((c - ancho + 12, 102, c + ancho - 12, 127)), (64, 120, 84))
+    ImageDraw.Draw(im).line((c - ancho - 4, 137, c + ancho + 4, 137), fill=(200, 230, 255))
 
 
-def isla_loguetown(d, c):
-    _playa(d, c, 100, (190, 186, 190), (128, 124, 134))
-    r = random.Random(3)
-    x = c - 86
-    while x < c + 80:
-        an = r.randrange(14, 22)
-        fondos.casa(d, x, 120, an, r.randrange(14, 26), r.choice(((206, 186, 168), (214, 200, 172))),
-                    r.choice(((120, 80, 88), (88, 96, 128), (140, 96, 72))), (72, 56, 64))
-        x += an + 4
-    d.rectangle((c - 9, 58, c + 9, 120), fill=(214, 204, 188), outline=(96, 84, 76))
-    d.polygon((c - 13, 58, c, 40, c + 13, 58), fill=(152, 72, 64), outline=(96, 44, 40))
-    d.pieslice((c - 6, 62, c + 6, 78), 180, 360, fill=(72, 60, 64))
-    d.polygon((c - 3, 66, c + 3, 66, c + 5, 74, c - 5, 74), fill=(236, 188, 72))
+def _arboles(im, sitios, k=0.5):
+    arbol = _reducir(_textura("tree01gs"), k)
+    for x, y in sorted(sitios, key=lambda s: s[1]):
+        _pon(im, arbol, x, y)
 
 
-def isla_reverse(d, c):
-    d.polygon((c - 92, 126, c - 30, 36, c - 14, 58, c + 2, 22, c + 36, 74, c + 52, 62, c + 94, 126),
-              fill=(128, 116, 124), outline=(72, 60, 76))
-    d.polygon((c - 30, 36, c - 40, 56, c - 30, 52, c - 22, 62, c - 14, 58), fill=(240, 244, 250))
-    d.polygon((c + 2, 22, c - 8, 46, c + 2, 42, c + 10, 52, c + 16, 46), fill=(240, 244, 250))
-    d.polygon((c - 6, 56, c + 4, 56, c + 16, 126, c - 18, 126), fill=(112, 184, 240), outline=(216, 240, 255))
-    d.line((c - 100, 128, c + 100, 128), fill=(216, 240, 255), width=2)
+def _bosque(im, c, x0, x1, y, k=0.5, paso=14):
+    _arboles(im, [(c + x, y + (i % 2) * 4) for i, x in enumerate(range(x0, x1, paso))], k)
 
 
-def isla_cabos(d, c):
-    d.polygon((c - 80, 128, c - 60, 98, c + 10, 92, c + 60, 108, c + 84, 128), fill=(150, 130, 110), outline=(88, 72, 64))
-    d.polygon((c - 60, 98, c + 10, 92, c + 60, 108, c - 10, 106), fill=(112, 168, 96))
-    d.polygon((c - 36, 100, c - 30, 40, c - 16, 40, c - 10, 100), fill=(244, 240, 232), outline=(112, 96, 88))
-    for y in (52, 70, 88):
-        d.line((c - 33, y, c - 13, y), fill=(200, 72, 64), width=4)
-    d.rectangle((c - 32, 30, c - 14, 40), fill=(248, 224, 128), outline=(96, 80, 64))
-    d.polygon((c - 34, 30, c - 23, 20, c - 12, 30), fill=(120, 72, 72))
-    fondos.casa(d, c + 8, 100, 24, 14, (232, 214, 184), (96, 104, 136), (64, 72, 104))
+def _monte(im, x, base, ancho, alto, textura, borde, cumbre=0.18):
+    """Un pico (o volcán, con la cumbre ancha) cubierto con una textura de roca."""
+    cima = base - alto
+    puntos = (x - ancho, base, x - int(ancho * cumbre), cima, x + int(ancho * cumbre), cima, x + ancho, base)
+    _relleno(im, textura, _poli(puntos), borde)
+
+
+def _nave(im, x, y, palos=(), popa=True):
+    """Un barco grande hecho con las piezas del de Alvida."""
+    casco = _textura("a_casco")
+    ancho = 116
+    for i in palos:
+        _pon(im, _reducir(_textura("a_palo%d" % (1 + (i > 0))), 0.75), x + i, y - 18)
+    if popa:
+        _pon(im, _reducir(_textura("a_castillo"), 0.5), x + 34, y - 18)
+    forma = Image.new("L", im.size)
+    puntos = (x - ancho // 2, y - 22, x + ancho // 2, y - 22, x + ancho // 2 - 14, y, x - ancho // 2 + 16, y)
+    ImageDraw.Draw(forma).polygon(puntos, fill=255)
+    fondo = Image.new("RGBA", im.size)
+    for px in range(x - ancho // 2, x + ancho // 2, casco.width):
+        fondo.paste(_reducir(casco, 1), (px, y - 22))
+    im.paste(fondo, (0, 0), forma)
+    d = ImageDraw.Draw(im)
+    d.polygon(puntos, outline=(56, 30, 20))
+    d.line((x - ancho // 2 - 6, y + 1, x + ancho // 2 + 6, y + 1), fill=(200, 230, 255))
+
+
+def isla_foosha(im, c):
+    _suelo(im, c, 100)
+    _bosque(im, c, -80, 84, 108)
+    for x, y, m in ((-46, 120, 41), (4, 116, 112), (52, 122, 41)):
+        _pon(im, _edificio(m), c + x, y)
+    for x, y in ((-72, 112), (30, 104), (78, 112)):
+        fondos.molino(ImageDraw.Draw(im), c + x, y - 22, 22, 0.2 + x / 100)
+
+
+def isla_alvida(im, c):
+    _nave(im, c, 126, palos=(-30, 4))
+
+
+def isla_shells(im, c):
+    _suelo(im, c, 100, "roadkk_01")
+    _bosque(im, c, -82, -52, 114)
+    _bosque(im, c, 58, 88, 114)
+    for x in (-44, 44):
+        _pon(im, _edificio(113), c + x, 116)
+    _pon(im, _edificio(167, 0.6), c, 122)
+
+
+def isla_orange(im, c):
+    _suelo(im, c, 100, "roadkk_01")
+    for x, y, m in ((-70, 114, 41), (-38, 120, 102), (44, 120, 41), (76, 114, 102)):
+        _pon(im, _edificio(m), c + x, y)
+    _pon(im, _edificio(87, 0.75), c + 2, 122)
+
+
+def isla_syrup(im, c):
+    _suelo(im, c, 100)
+    _relleno(im, "grass02", lambda d, col, b: d.pieslice((c - 70, 70, c + 70, 170), 180, 360, fill=col, outline=b),
+             (56, 112, 72))
+    _bosque(im, c, -84, -34, 118)
+    _bosque(im, c, 44, 90, 118)
+    _pon(im, _edificio(317, 0.6), c, 100)
+    for x in (-52, 52):
+        _pon(im, _edificio(312, 0.4), c + x, 122)
+
+
+def isla_cucharon(im, c):
+    _nave(im, c, 128, popa=False)
+    _pon(im, _edificio(181, 0.4), c, 108)
+
+
+def isla_conomi(im, c):
+    _suelo(im, c, 100)
+    _bosque(im, c, -86, 30, 108)
+    _bosque(im, c, -80, 12, 122)
+    _pon(im, _edificio(10, 0.6), c + 46, 122)
+
+
+def isla_loguetown(im, c):
+    _suelo(im, c, 108, "roadkk_01")
+    for x, y, m, k in ((-82, 114, 41, .5), (-54, 118, 102, .5), (54, 118, 41, .5), (82, 114, 102, .5),
+                       (-24, 112, 167, .45), (26, 112, 113, .55)):
+        _pon(im, _edificio(m, k), c + x, y)
+    _pon(im, _edificio(97, 0.55), c, 126)
+
+
+def isla_reverse(im, c):
+    _monte(im, c - 46, 130, 70, 80, "cliffkn", (64, 52, 56))
+    _monte(im, c + 50, 130, 66, 68, "cliffkn", (64, 52, 56))
+    _monte(im, c, 132, 78, 112, "cliffkn", (64, 52, 56), cumbre=0.1)
+    _relleno(im, "sea_un", _poli((c - 5, 20, c + 5, 20, c + 16, 132, c - 16, 132)), (216, 240, 255))
+    roca = _reducir(_textura("sea_rock"), 1)
+    for x in (-70, -34, 40, 74):
+        _pon(im, roca, c + x, 140)
+
+
+def isla_cabos(im, c):
+    _suelo(im, c, 96, "grass02")
+    _bosque(im, c, 40, 84, 112)
+    _pon(im, _edificio(113, 0.75), c - 30, 118)
+    _pon(im, _edificio(41, 0.6), c + 18, 122)
+    for x in (-78, -60, 70):
+        _pon(im, _textura("rock01"), c + x, 134)
+
+
+def isla_little(im, c):
+    _suelo(im, c, 104)
+    for x, alto in ((c - 30, 80), (c + 34, 66)):                # los dos volcanes, humeando
+        _monte(im, x, 112, 48, alto, "cliffkn", (64, 44, 36))
+        d = ImageDraw.Draw(im)
+        cima = 112 - alto
+        d.polygon((x - 8, cima, x + 8, cima, x + 2, cima + 26, x - 3, cima + 16), fill=(240, 128, 40))
+        for dx, dy, r in ((0, -8, 7), (8, -18, 9), (2, -28, 6)):
+            d.ellipse((x + dx - r, cima + dy - r, x + dx + r, cima + dy + r), fill=(214, 212, 218), outline=(150, 146, 158))
+    _bosque(im, c, -90, 96, 116, paso=12)
+    _bosque(im, c, -76, 80, 128, paso=16)
+
+
+def isla_whiskey(im, c):
+    _suelo(im, c, 100, "road01")
+    for x, ancho, alto in ((c - 46, 26, 62), (c + 6, 34, 80), (c + 52, 24, 54)):    # montes cactus
+        def cactus(d, col, b, x=x, ancho=ancho, alto=alto):
+
+            d.rounded_rectangle((x - ancho // 2, 108 - alto, x + ancho // 2, 112), ancho // 2, fill=col, outline=b)
+            for lado, y in ((-1, 108 - alto // 2), (1, 108 - alto * 2 // 3)):
+                bx = x + lado * (ancho // 2 + 7)
+                if col is not None:                  # el codo, sin contorno
+                    d.rectangle((min(x + lado * ancho // 3, bx), y, max(x + lado * ancho // 3, bx), y + 8), fill=col)
+                d.rounded_rectangle((bx - 6, y - 16, bx + 6, y + 8), 6, fill=col, outline=b)
+        _relleno(im, "grass02", cactus, (40, 88, 60), tinte=(0.6, 0.75, 0.6))
+    for x, y in ((-70, 120), (-36, 124), (14, 122), (48, 126), (78, 118)):
+        _pon(im, _edificio(312, 0.35), c + x, y)
+
+
+def isla_drum(im, c):
+    _suelo(im, c, 104, "op_nieve", "op_nievep")
+    for x, ancho, alto in ((c - 52, 22, 52), (c + 2, 30, 52), (c + 54, 20, 44)):    # las montañas tambor
+        def tambor(d, col, b, x=x, ancho=ancho, alto=alto):
+            d.rounded_rectangle((x - ancho, 110 - alto, x + ancho, 114), 12, fill=col, outline=b)
+        _relleno(im, "cliffkn", tambor, (80, 90, 140))
+        a = np.array(im)                                        # la roca, helada
+        azul = a[..., :3].astype(int)
+        zona = Image.new("L", im.size)
+        tambor(ImageDraw.Draw(zona), 255, None)
+        sel = np.array(zona) > 0
+        gris = azul[sel].mean(axis=1)
+        a[..., :3][sel] = np.stack([gris * 0.85 + 20, gris * 0.9 + 28, gris + 60], 1).clip(0, 255).astype(np.uint8)
+        im.paste(Image.fromarray(a))
+        ImageDraw.Draw(im).chord((x - ancho, 110 - alto - 8, x + ancho, 110 - alto + 16), 180, 360, fill=(248, 251, 255))
+    _pon(im, _edificio(263, 0.16), c + 2, 62)
+    pino = _reducir(_textura("tree01gs"), 0.5)
+    a = np.array(pino).astype(int)
+    claro = (a[..., 1] > 120) & (a[..., 3] > 0)
+    a[claro, :3] = (240, 248, 255)
+    pino = Image.fromarray(a.astype(np.uint8))
+    for i, x in enumerate(range(-84, 90, 18)):
+        _pon(im, pino, c + x, 122 + (i % 2) * 5)
+
+
+def isla_alabasta(im, c):
+    _suelo(im, c, 112, None, "op_arena")
+    for x, ancho, alto in ((c - 76, 34, 22), (c + 70, 40, 28)):                     # dunas
+        _relleno(im, "op_arena", lambda d, col, b, x=x, ancho=ancho, alto=alto: d.pieslice(
+            (x - ancho, 116 - alto, x + ancho, 116 + alto), 180, 360, fill=col, outline=b), (176, 132, 76))
+    _monte(im, c + 66, 118, 32, 52, "op_arenap", (140, 104, 60), cumbre=0.0)        # la pirámide
+    _pon(im, _edificio(146, 0.45), c - 8, 114)
+    for x, y, m in ((-62, 120, 282), (-36, 128, 272), (22, 126, 272), (46, 122, 282)):
+        _pon(im, _edificio(m, 0.45), c + x, y)
 
 
 def isla(clave):
     im = Image.new("RGBA", (512, 256))
-    globals()["isla_" + clave](ImageDraw.Draw(im), 400)
+    globals()["isla_" + clave](im, 384)                       # queda en x = 168 de la pantalla
     return im
-
-
-def isla_little(d, c):
-    _playa(d, c, 96)
-    for x, alto in ((c - 26, 74), (c + 30, 60)):                        # los dos volcanes, humeando
-        cima = 104 - alto
-        d.polygon((x - 44, 108, x - 9, cima, x + 9, cima, x + 44, 108), fill=(116, 82, 64), outline=(64, 44, 36))
-        d.polygon((x - 9, cima, x + 9, cima, x + 2, cima + 30, x - 3, cima + 18), fill=(240, 128, 40))
-        for dx, dy, r in ((0, -10, 8), (8, -20, 10), (2, -30, 7)):
-            d.ellipse((x + dx - r, cima + dy - r, x + dx + r, cima + dy + r), fill=(214, 212, 218), outline=(150, 146, 158))
-    for x in range(c - 86, c + 92, 14):
-        _arbol(d, x, 116 + (x // 14) % 2 * 4)
-    d.line((c - 62, 92, c - 54, 66), fill=(104, 160, 80), width=5)       # un cuello largo entre la selva
-    d.ellipse((c - 58, 60, c - 44, 70), fill=(104, 160, 80))
-    d.point((c - 49, 63), fill=(32, 40, 32))
-
-
-def isla_whiskey(d, c):
-    _playa(d, c, 92, (214, 178, 122), (150, 112, 76))
-    for x, ancho, alto in ((c - 46, 26, 62), (c + 6, 34, 80), (c + 52, 24, 54)):
-        verde, sombra = (72, 140, 92), (44, 96, 68)
-        d.rounded_rectangle((x - ancho // 2, 108 - alto, x + ancho // 2, 112), ancho // 2, fill=verde, outline=sombra)
-        for lado, y in ((-1, 108 - alto // 2), (1, 108 - alto * 2 // 3)):
-            bx = x + lado * (ancho // 2 + 7)
-            d.rectangle((min(x, bx), y, max(x, bx), y + 7), fill=verde)
-            d.rounded_rectangle((bx - 5, y - 16, bx + 5, y + 7), 5, fill=verde, outline=sombra)
-    for x in (c - 62, c - 30, c - 2, c + 30, c + 60):
-        fondos.casa(d, x - 8, 122, 16, 11, (232, 208, 168), (176, 84, 56), (132, 60, 44))
-
-
-def isla_drum(d, c):
-    _playa(d, c, 96, (240, 246, 255), (184, 198, 228))
-    for x, ancho, alto in ((c - 48, 20, 56), (c + 4, 30, 84), (c + 52, 18, 48)):     # las montañas tambor
-        d.rounded_rectangle((x - ancho, 108 - alto, x + ancho, 112), 12, fill=(144, 160, 198), outline=(96, 110, 156))
-        d.rectangle((x - ancho + 5, 108 - alto + 12, x - ancho + 11, 108), fill=(122, 136, 178))
-        d.chord((x - ancho, 108 - alto - 8, x + ancho, 108 - alto + 16), 180, 360, fill=(248, 251, 255))
-    d.rectangle((c - 8, 14, c + 16, 26), fill=(232, 236, 244), outline=(110, 118, 146))   # el castillo arriba
-    for x in (c - 10, c + 12):
-        d.rectangle((x, 8, x + 7, 26), fill=(232, 236, 244), outline=(110, 118, 146))
-        d.polygon((x - 1, 8, x + 3, 0, x + 8, 8), fill=(66, 100, 170))
-    for x in range(c - 80, c + 86, 16):                                          # pinos nevados
-        y = 112 + (x // 16) % 2 * 4
-        d.polygon((x - 7, y, x, y - 18, x + 7, y), fill=(44, 92, 92))
-        d.polygon((x - 3, y - 10, x, y - 18, x + 3, y - 10), fill=(244, 250, 255))
-
-
-def isla_alabasta(d, c):
-    _playa(d, c, 108, (240, 212, 144), (184, 144, 84))
-    for x, ancho, alto in ((c - 66, 34, 26), (c + 62, 40, 30)):                       # dunas
-        d.pieslice((x - ancho, 116 - alto, x + ancho, 116 + alto), 180, 360, fill=(228, 190, 120), outline=(184, 144, 84))
-    d.polygon((c + 34, 114, c + 58, 68, c + 82, 114), fill=(212, 172, 96), outline=(140, 108, 60))   # la pirámide
-    d.polygon((c + 58, 68, c + 82, 114, c + 66, 114), fill=(184, 144, 80))
-    d.rectangle((c - 36, 88, c + 24, 114), fill=(238, 222, 184), outline=(160, 128, 88))             # la capital
-    for x, r in ((c - 22, 11), (c + 8, 9)):
-        d.rectangle((x - r + 2, 76, x + r - 2, 90), fill=(238, 222, 184), outline=(160, 128, 88))
-        d.chord((x - r, 76 - r, x + r, 76 + r), 180, 360, fill=(232, 184, 64), outline=(150, 110, 40))
-        d.line((x, 76 - r - 6, x, 76 - r), fill=(150, 110, 40))
-    for x in range(c - 30, c + 24, 12):
-        d.rounded_rectangle((x, 96, x + 5, 106), 2, fill=(72, 92, 140))
-    for x in (c - 86, c - 52):                                                       # palmeras
-        d.line((x, 116, x + 3, 92), fill=(140, 96, 56), width=3)
-        for dx, dy in ((-12, 2), (-7, -8), (5, -9), (12, 0)):
-            d.line((x + 3, 92, x + 3 + dx, 92 + dy), fill=(64, 140, 72), width=3)
 
 
 # ---------------------------------------------------------------- abajo
@@ -387,12 +466,13 @@ def capa(im, paleta, ancho=256):
 
 
 def capas():
-    """Los miembros nuevos, en el orden que espera el juego: cielo, balsa, olas, marcador, las
-    islas y las cartas."""
+    """Los miembros nuevos, en el orden que espera el juego: cielo, Merry, olas, marcador, las
+    islas, las cartas y la balsa."""
     m = [capa(cielo(), 0), capa(barco(), 2, 512), capa(olas(), 3), capa(marcador(), 1)]
     assert struct.unpack_from("<I", m[0])[0] <= 0x4000, "el cielo no cabe en su banco"
     m += [capa(isla(clave), 1, 512) for clave in CLAVES]
     m += [capa(carta(clave), 0) for clave in CLAVES]
+    m.append(capa(balsa(), 2, 512))
     return m
 
 
@@ -408,6 +488,7 @@ CODIGO = r"""
 typedef struct OpViajeArgs {
     u16 origen;
     u16 destino;
+    u16 balsa; // todavía sin el Going Merry (la bandera de Villa Syrup)
 } OpViajeArgs;
 
 typedef struct OpViajeWork {
@@ -530,7 +611,7 @@ static BOOL OpViaje_Init(OverlayManager *man, int *state) {
     narc = NARC_New(NARC_a_0_0_7, OP_VIAJE_HEAP);
     OpViaje_Cargar(work->bg, narc, OP_VIAJE_PRIMERO, GF_BG_LYR_MAIN_3, 0);
     OpViaje_Cargar(work->bg, narc, OP_VIAJE_PRIMERO + 4 + args->destino, GF_BG_LYR_MAIN_2, 1);
-    OpViaje_Cargar(work->bg, narc, OP_VIAJE_PRIMERO + 1, GF_BG_LYR_MAIN_1, 2);
+    OpViaje_Cargar(work->bg, narc, OP_VIAJE_PRIMERO + (args->balsa ? 4 + 2 * OP_VIAJE_ISLAS : 1), GF_BG_LYR_MAIN_1, 2);
     OpViaje_Cargar(work->bg, narc, OP_VIAJE_PRIMERO + 2, GF_BG_LYR_MAIN_0, 3);
     OpViaje_Cargar(work->bg, narc, OP_VIAJE_PRIMERO + 4 + OP_VIAJE_ISLAS + args->destino, GF_BG_LYR_SUB_1, 0);
     OpViaje_Cargar(work->bg, narc, OP_VIAJE_PRIMERO + 3, GF_BG_LYR_SUB_0, 1);
@@ -592,17 +673,19 @@ BOOL ScrCmd_OpViaje(ScriptContext *ctx) {
     *work = Heap_Alloc(HEAP_ID_FIELD2, sizeof(OpViajeArgs));
     (*work)->origen = origen;
     (*work)->destino = destino;
+    (*work)->balsa = !PlayerProfile_TestBadgeFlag(Save_PlayerData_GetProfile(ctx->fieldSystem->saveData), 4);
     FieldSystem_LaunchApplication(ctx->fieldSystem, &sOpViajeApp, *work);
     SetupNativeScript(ctx, ScrNative_WaitApplication_DestroyTaskData);
     return TRUE;
 }
 """
 
-INCLUDES = ["bg_window.h", "field_system.h", "filesystem.h", "gf_gfx_planes.h", "main.h", "overlay_manager.h",
+INCLUDES = ["player_data.h", "bg_window.h", "field_system.h", "filesystem.h", "gf_gfx_planes.h", "main.h", "overlay_manager.h",
             "screen_fade.h", "sound.h", "system.h", "constants/sndseq.h"]
 
 
 def instalar(phg):
+    _juego(phg)
     ruta = os.path.join(phg, "files", "a", "0", "0", "7")
     miembros, fnt = nsbmd.narc_leer(open(ruta, "rb").read())
     miembros = [bytes(x) for x in miembros]
@@ -646,7 +729,8 @@ def instalar(phg):
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "vista":
+    if sys.argv[1] == "vista":                                   # vista SALIDA.png CARPETA_DEL_JUEGO
+        _juego(sys.argv[3])
         hoja = Image.new("RGB", (5 * 258, 4 * 194), "black")
         base, b, o = cielo(), barco(), olas()
         for k, clave in enumerate(CLAVES):

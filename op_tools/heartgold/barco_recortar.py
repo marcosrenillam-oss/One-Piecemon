@@ -153,6 +153,30 @@ def merry(laminas):
     im.save(os.path.join(RAIZ, "graphics", "field_effects", "pics", "onepiece", "merry.png"))
 
 
+def merry_viaje(laminas):
+    """Para la travesía (viaje.py): el Merry mirando a la derecha, dos fotogramas de 128x128."""
+    lam = Image.open(os.path.join(laminas, "05-Villa-Syrup", "03-Personajes-combate-y-recursos-GBA",
+                                  "Going Merry y Bezan Black- cuatro direcciones.png")).convert("RGB")
+    cuadros = [L.recortar(lam, (x0, 814, x1, 988), [(254, 250, 235)], tolerancia=26, desde_borde=True, huecos=False)
+               for x0, x1 in ((172, 355), (563, 744))]
+    cuadros = [c.crop(c.getbbox()) for c in cuadros]
+    k = min(124 / max(c.width for c in cuadros), 120 / max(c.height for c in cuadros), 1.0)
+    tira = Image.new("RGBA", (256, 128))
+    for n, c in enumerate(cuadros):
+        c = c.resize((round(c.width * k), round(c.height * k)), Image.BOX)
+        a = np.array(c)
+        a[..., 3] = np.where(a[..., 3] >= 128, 255, 0)
+        tira.paste(Image.fromarray(a), (128 * n + (128 - c.width) // 2, 124 - c.height))
+    a = np.array(tira)
+    opaco = a[..., 3] > 0
+    q = Image.fromarray(a[opaco][:, :3].reshape(1, -1, 3)).quantize(14, method=Image.MEDIANCUT, dither=Image.NONE)
+    idx = np.zeros(opaco.shape, np.uint8)
+    idx[opaco] = np.array(q)[0] + 1
+    im = Image.fromarray(idx, "P")
+    im.putpalette([255, 0, 255] + q.getpalette()[:42])
+    im.save(os.path.join(RAIZ, "graphics", "field_effects", "pics", "onepiece", "merry_viaje.png"))
+
+
 def main():
     lamina = Image.open(os.path.join(sys.argv[1], "02-Alvida", "01-Mapas-DS", "Barco-de-Alvida.png")).convert("RGB")
     os.makedirs(DESTINO, exist_ok=True)
@@ -161,6 +185,7 @@ def main():
         hechas[nombre] = pieza(lamina, *datos)
         hechas[nombre].save(os.path.join(DESTINO, nombre.replace("é", "e") + ".png"), optimize=True)
     merry(sys.argv[1])
+    merry_viaje(sys.argv[1])
     print("barco: %d piezas y el Going Merry" % len(hechas))
     if "--hoja" in sys.argv:
         hoja = Image.new("RGB", (6 * 130, 4 * 130), (40, 100, 160))
