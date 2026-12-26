@@ -241,7 +241,20 @@ VARIOS.update({
     "sogeking": (_LAM + "us_combate", (118, 316, 278, 526), (278, 318, 412, 528)),
     "nami_clima": (_LAM + "nm_combate", (491, 125, 660, 263), (660, 128, 815, 263)),
     "chopper_heavy": (_LAM + "chopper_formas", (1350, 540, 1505, 718), (1350, 762, 1505, 944)),
+    # más estados, cada uno de la lámina de su personaje
+    "zoro_asura": (_LAM + "zr_combate", (513, 81, 749, 303), (756, 81, 995, 303)),
+    "zoro_rey": (_LAM + "zr_combate", (1008, 100, 1238, 303), (1266, 100, 1501, 303)),
+    "sanji_ifrit": (_LAM + "sj_combate", (484, 140, 557, 212), (484, 220, 557, 292)),
+    "sanji_raid": (_LAM + "sj_combate", (560, 140, 632, 212), (560, 220, 632, 292)),
+    "usopp_kabuto": (_LAM + "us_combate", (122, 533, 268, 731), (272, 533, 420, 731)),
+    "chopper_walk": (_LAM + "chopper_formas", (822, 555, 970, 722), (822, 776, 970, 942)),
+    "chopper_jump": (_DR + "rumble", (362, 786, 470, 990), (486, 786, 585, 990)),
+    "chopper_guard": (_DR + "rumble", (632, 798, 782, 978), (784, 798, 930, 978)),
+    "chopper_horn": (_DR + "rumble", (937, 790, 1083, 990), (1083, 790, 1228, 990)),
+    "chopper_arm": (_DR + "rumble", (1237, 798, 1386, 988), (1388, 798, 1524, 988)),
 })
+
+PAPEL_DENTRO = ("zoro_asura", "zoro_rey", "chopper_jump", "chopper_arm", "chopper_horn")
 
 COLUBO = {"garp": ((105, 311, 199, 397), (105, 401, 199, 489)), "dadan": ((616, 311, 710, 397), (616, 401, 710, 489)),
           "ace": ((1126, 311, 1219, 397), (1126, 401, 1219, 489)), "sabo": ((105, 737, 199, 831), (105, 836, 199, 925))}
@@ -322,6 +335,8 @@ def _piezas(clave, forma):
     if clave in VARIOS:
         if VARIOS[clave][0].startswith((_DR, _AL)):            # pieles blancas: manda el contorno
             lam = Image.open(VARIOS[clave][0] + ".webp").convert("RGB")
+            if clave == "chopper_arm":                  # el borde de su panel toca casi el dibujo
+                lam.paste((252, 248, 238), (1530, 760, lam.width, lam.height))
             cajas = [c if clave == "warusagi" else recorte.ajusta_caja(lam, c) for c in VARIOS[clave][1:]]
             piezas = [_por_contorno(lam, c, HUECO_DR.get(clave, 1), clave in PIES_DR + PIES_AL) for c in cajas]
             if VARIOS[clave][0].startswith(_AL):    # se quita antes de recortar al contenido
@@ -330,6 +345,8 @@ def _piezas(clave, forma):
                 piezas = [_sin_papel(im, lam, c, margen, desde) for im, c in zip(piezas, cajas)]
                 if clave == "warusagi":                     # las alas del otro dibujo asoman en el borde
                     piezas = [_la_mayor(im) for im in piezas]
+            if clave in PAPEL_DENTRO:
+                piezas = [_sin_papel(im, lam, c, 14) for im, c in zip(piezas, cajas)]
             fr, es = (_limpia(im, sombra=False, crema_fuera=False) for im in piezas)
             if clave == "wapol":
                 es = _rellena_arriba(es)
@@ -343,6 +360,9 @@ def _piezas(clave, forma):
                 nuevas = [(n[0], c[1], n[2], n[3]) for c, n in zip(cajas, nuevas)]
             cajas = nuevas
         fr, es = (_corta(ruta, c, clave) for c in cajas)
+        if clave in PAPEL_DENTRO:
+            lam = Image.open(ruta).convert("RGB")
+            fr, es = (_sin_papel(im, lam, c, 14) for im, c in zip((fr, es), cajas))
         if clave in FAUNA:
             fr, es = _sin_matas(fr, clave), _sin_matas(es, clave)
         return fr, es, {}

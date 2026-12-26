@@ -12,26 +12,45 @@ MOTOR = os.path.join(AQUI, "..", "..", "heartgold", "pulsera_op.c")
 # el objeto ocupa el hueco de un objeto clave que aquí no existe, con el dibujo de un brazalete
 OBJETO, NUMERO = "ITEM_SUITE_KEY", 451
 
-# hueco del personaje, hueco donde va el dibujo del estado, nombre del estado, (dibujo, forma), alto,
-# y el aviso al entrar ({0} = su nombre)
+# Cada estado: personaje, hueco donde va su dibujo, nombre, dibujo, alto, nivel desde el que se puede,
+# fuerza en % (ataque, defensa, velocidad, at. especial, def. especial) y el aviso al entrar ({0} = su nombre).
+# Los de un mismo personaje van de menor a mayor nivel: es el orden en que salen al pulsar SELECT.
 ESTADOS = (
-    ("BEEDRILL", "HYPNO", "ASURA", ("zoro", "asura"), 74,
+    ("BEEDRILL", "HYPNO", "ASURA", "zoro_asura", 74, 40, (135, 120, 120, 135, 120),
      ["¡{0} entra en modo\n", "ASURA!"]),
-    ("PIDGEOT", "KRABBY", "DIABLE", ("sanji_diable", "base"), 68,
+    ("BEEDRILL", "EXEGGCUTE", "REY INF.", "zoro_rey", 76, 65, (160, 135, 135, 150, 135),
+     ["¡{0} desata al\n", "REY DEL INFIERNO!"]),
+    ("PIDGEOT", "KRABBY", "DIABLE", "sanji_diable", 68, 40, (135, 115, 125, 135, 115),
      ["¡La pierna de {0} arde!\n", "¡DIABLE JAMBE!"]),
-    ("MEOWTH", "KINGLER", "HEAVY", ("chopper_heavy", "base"), 76,
-     ["¡{0} cambia a su\n", "HEAVY POINT!"]),
-    ("PIDGEOTTO", "VOLTORB", "SOGEKING", ("sogeking", "base"), 76,
+    ("PIDGEOT", "EXEGGUTOR", "IFRIT", "sanji_ifrit", 70, 58, (150, 125, 140, 150, 125),
+     ["¡{0} aviva las llamas!\n", "¡IFRIT JAMBE!"]),
+    ("PIDGEOT", "CUBONE", "RAID SUIT", "sanji_raid", 70, 72, (150, 160, 145, 150, 160),
+     ["¡{0} viste el\n", "RAID SUIT!"]),
+    ("PIDGEOTTO", "VOLTORB", "SOGEKING", "sogeking", 76, 40, (130, 120, 130, 140, 120),
      ["¡{0} se pone la máscara!\n", "¡Llega SOGEKING!"]),
-    ("PIDGEY", "ELECTRODE", "CLIMATACT", ("nami_clima", "base"), 72,
+    ("PIDGEOTTO", "MAROWAK", "KABUTO", "usopp_kabuto", 76, 62, (150, 130, 140, 165, 130),
+     ["¡{0} empuña el\n", "KABUTO!"]),
+    ("PIDGEY", "ELECTRODE", "CLIMATACT", "nami_clima", 72, 40, (130, 120, 125, 145, 125),
      ["¡{0} empuña el\n", "CLIMA-TACT!"]),
+    ("MEOWTH", "HITMONLEE", "WALK", "chopper_walk", 68, 1, (110, 110, 160, 110, 110),
+     ["¡{0} cambia a su\n", "WALK POINT!"]),
+    ("MEOWTH", "HITMONCHAN", "JUMPING", "chopper_jump", 76, 1, (125, 105, 150, 120, 105),
+     ["¡{0} cambia a su\n", "JUMPING POINT!"]),
+    ("MEOWTH", "KINGLER", "HEAVY", "chopper_heavy", 76, 58, (145, 130, 105, 120, 120),
+     ["¡{0} cambia a su\n", "HEAVY POINT!"]),
+    ("MEOWTH", "LICKITUNG", "GUARD", "chopper_guard", 68, 60, (105, 180, 90, 105, 180),
+     ["¡{0} cambia a su\n", "GUARD POINT!"]),
+    ("MEOWTH", "KOFFING", "HORN", "chopper_horn", 76, 64, (160, 130, 130, 120, 120),
+     ["¡{0} cambia a su\n", "HORN POINT!"]),
+    ("MEOWTH", "WEEZING", "ARM", "chopper_arm", 72, 68, (180, 130, 110, 120, 120),
+     ["¡{0} cambia a su\n", "ARM POINT!"]),
 )
 
 
 def especies(tabla):
     """Cada estado es el mismo personaje (mismas técnicas) con otro dibujo."""
-    for base, hueco, nombre, dibujo, alto, _ in ESTADOS:
-        tabla[hueco] = dict(tabla[base], nombre=nombre, sprite=dibujo, alto=alto, icono=None)
+    for base, hueco, nombre, dibujo, alto, *_ in ESTADOS:
+        tabla[hueco] = dict(tabla[base], nombre=nombre, sprite=(dibujo, "base"), alto=alto, icono=None)
 
 
 def _cambia(ruta, pares):
@@ -59,15 +78,20 @@ def _mensajes(phg, numero, cambios=None, nuevos=()):
 
 
 def instalar(phg):
-    apagada, encendida, *avisos = _mensajes(phg, "0197", nuevos=(
-        "VOLVER   SELECT: PULSERA", "VOLVER   ¡PULSERA LISTA!",
+    apagada, *textos = _mensajes(phg, "0197", nuevos=(
+        "VOLVER   SELECT: PULSERA",
+        *["VOLVER   PULSERA: %s" % estado[2] for estado in ESTADOS],
         *[[t.replace("{0}", "{STRVAR_1 1, 0, 0}") for t in estado[-1]] for estado in ESTADOS]))
+    rotulos, avisos = textos[:len(ESTADOS)], textos[len(ESTADOS):]
 
-    tabla = "static const u16 sOpEstados[][2] = {\n%s};\n" % "".join(
-        "    { SPECIES_%s, SPECIES_%s },\n" % (base, hueco) for base, hueco, *_ in ESTADOS)
+    tabla = "static const OpEstado sOpEstados[] = {\n%s};\n" % "".join(
+        "    { SPECIES_%s, SPECIES_%s, %d, { %d, %d, %d, %d, %d }, %s },\n" % (e[0], e[1], e[5], *e[6], rotulo)
+        for e, rotulo in zip(ESTADOS, rotulos))
+    tipo = ("\ntypedef struct OpEstado {\n    u16 base, especie;\n    u8 nivel;\n"
+            "    u8 fuerza[5];\n    int rotulo;\n} OpEstado;\n")
     motor = open(MOTOR).read()
     cabecera = "".join('#include "%s"\n' % h for h in (
-        "bag.h", "filesystem_files_def.h", "battle/battle.h", "battle/battle_controller.h",
+        "bag.h", "filesystem_files_def.h", "pokemon.h", "battle/battle.h", "battle/battle_controller.h",
         "battle/overlay_12_0224E4FC.h", "constants/battle.h", "constants/battle_subscript.h",
         "constants/items.h", "constants/sndseq.h", "constants/species.h"))
     previo = ("\n// One-Piecemon: la PULSERA (el código, al final del archivo)\n" + cabecera
@@ -95,8 +119,7 @@ def instalar(phg):
         c = f.read()
     if "sOpEstados" not in c:
         with open(ruta, "w") as f:
-            f.write(c + "\n#define OP_MSG_APAGADA %s\n#define OP_MSG_ENCENDIDA %s\n" % (apagada, encendida)
-                    + tabla + motor)
+            f.write(c + "\n#define OP_MSG_APAGADA %s\n" % apagada + tipo + tabla + motor)
 
     ruta = os.path.join(phg, "src", "battle", "battle_controller_player.c")
     declara = ("\n// One-Piecemon: la PULSERA (battle_input.c)\n"

@@ -72,15 +72,26 @@ pasar del nivel máximo de la isla (lo avisan el cartel del puerto y la llegada 
 
 ## La PULSERA (estados en combate)
 
-Los personajes que no evolucionan pero tienen otro estado pueden activarlo en mitad del combate.
+Los personajes que no evolucionan pero tienen otros estados pueden activarlos en mitad del combate.
 
 - La da Crocus, el farero de los Cabos Gemelos (la entrada a la Grand Line). Si ya habías pasado,
   vuelve a hablar con él.
-- En el menú de LUCHAR pulsa **SELECT** (el botón VOLVER dirá «¡PULSERA LISTA!») y elige el ataque.
-- Antes de atacar cambia de dibujo y gana fuerza (+30 % de ataque, +20 % del resto) hasta que salga
-  del combate. Solo un personaje por combate.
-- Estados: Zoro → ASURA, Sanji → DIABLE JAMBE, Chopper → HEAVY POINT, Usopp → SOGEKING,
-  Nami → CLIMA-TACT.
+- En el menú de LUCHAR pulsa **SELECT** varias veces: el botón VOLVER va diciendo el estado elegido
+  (por ejemplo «PULSERA: ASURA»). Después elige el ataque.
+- Solo salen los estados que el personaje ya puede usar a su nivel. Se puede ir directamente al más
+  alto, o entrar en uno y cambiar a otro en un turno posterior.
+- Antes de atacar cambia de dibujo y gana fuerza hasta que sale del combate. En cada combate la
+  usa un solo personaje.
+
+| Personaje | Estados y nivel desde el que se pueden usar |
+|---|---|
+| Zoro | ASURA (40), REY DEL INFIERNO (65) |
+| Sanji | DIABLE JAMBE (40), IFRIT JAMBE (58), RAID SUIT (72) |
+| Usopp | SOGEKING (40), KABUTO (62) |
+| Nami | CLIMA-TACT con Zeus (40) |
+| Chopper | WALK, JUMPING (desde que se une), HEAVY (58), GUARD (60), HORN (64), ARM (68) |
+
+Cada estado sube unas cosas más que otras: GUARD aguanta, ARM pega, WALK es rápido.
 
 ## Little Garden
 

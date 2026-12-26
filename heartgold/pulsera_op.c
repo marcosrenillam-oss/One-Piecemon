@@ -1,24 +1,35 @@
 
 // ---------------- One-Piecemon: la PULSERA ----------------
-// En el menú de LUCHAR, SELECT la enciende: antes de atacar, el personaje entra en su estado
-// (otro dibujo y más fuerza) hasta que sale del combate. En cada combate la usa solo uno.
+// En el menú de LUCHAR, SELECT va pasando por los estados que el personaje ya puede usar a su nivel:
+// antes de atacar entra en el elegido (otro dibujo y más fuerza) hasta que sale del combate. Se puede
+// ir directamente al más alto o cambiar de estado más tarde. En cada combate la usa solo uno.
 // Se escribe al final de battle_input.c (pulsera.py, que también pone la tabla sEstados).
 
-static u8 sOpArmado;     // un bit por cada luchador con la pulsera encendida
+static u8 sOpElegido[4]; // estado elegido por cada luchador: su puesto en sOpEstados más uno
 static u8 sOpQuien;      // hueco del equipo que ya la ha usado en este combate, más uno
 
 void OpPulsera_Reiniciar(void) {
-    sOpArmado = 0;
+    MI_CpuClear8(sOpElegido, sizeof(sOpElegido));
     sOpQuien = 0;
 }
 
-static int OpPulsera_Estado(int especie) {
+// el siguiente estado disponible a partir del puesto "desde" (más uno); 0 si no hay más
+static int OpPulsera_Siguiente(BattleContext *ctx, int battlerId, int desde) {
+    int especie = ctx->battleMons[battlerId].species;
+    int base = especie;
+
     for (int i = 0; i < (int)NELEMS(sOpEstados); i++) {
-        if (sOpEstados[i][0] == especie) {
-            return sOpEstados[i][1];
+        if (sOpEstados[i].especie == especie) {
+            base = sOpEstados[i].base;
         }
     }
-    return SPECIES_NONE;
+    for (int i = desde; i < (int)NELEMS(sOpEstados); i++) {
+        if (sOpEstados[i].base == base && sOpEstados[i].especie != especie
+            && ctx->battleMons[battlerId].level >= sOpEstados[i].nivel) {
+            return i + 1;
+        }
+    }
+    return 0;
 }
 
 static BOOL OpPulsera_Puede(BattleSystem *battleSystem, int battlerId) {
@@ -27,7 +38,7 @@ static BOOL OpPulsera_Puede(BattleSystem *battleSystem, int battlerId) {
     if ((BattleSystem_GetBattleType(battleSystem) & BATTLE_TYPE_LINK) || BattleSystem_GetBattlerSide(battleSystem, battlerId) != 0) {
         return FALSE;
     }
-    if (ctx->battleMons[battlerId].hp == 0 || OpPulsera_Estado(ctx->battleMons[battlerId].species) == SPECIES_NONE) {
+    if (ctx->battleMons[battlerId].hp == 0 || OpPulsera_Siguiente(ctx, battlerId, 0) == 0) {
         return FALSE;
     }
     if (sOpQuien != 0 && sOpQuien != ctx->selectedMonIndex[battlerId] + 1) {
@@ -41,25 +52,26 @@ static int OpPulsera_Luchador(BattleInput *battleInput) {
     return battleInput->menu.fight.battlerType == 4 ? 2 : 0;
 }
 
-// el rótulo de VOLVER avisa de que la pulsera está disponible o ya encendida
+// el rótulo de VOLVER avisa de que la pulsera está disponible o dice el estado elegido
 static int OpPulsera_Rotulo(BattleInput *battleInput) {
     int battlerId = OpPulsera_Luchador(battleInput);
 
     if (!OpPulsera_Puede(battleInput->battleSystem, battlerId)) {
         return msg_0197_00929; // VOLVER
     }
-    return (sOpArmado & (1 << battlerId)) ? OP_MSG_ENCENDIDA : OP_MSG_APAGADA;
+    return sOpElegido[battlerId] ? sOpEstados[sOpElegido[battlerId] - 1].rotulo : OP_MSG_APAGADA;
 }
 
 static void OpPulsera_Alternar(BattleInput *battleInput) {
     int battlerId = OpPulsera_Luchador(battleInput);
     BattleInputTextObject *texto = &battleInput->textObj[MENUTXT_CANCEL];
+    BattleContext *ctx = BattleSystem_GetBattleContext(battleInput->battleSystem);
 
     if (texto->textObj == NULL || !OpPulsera_Puede(battleInput->battleSystem, battlerId)) {
         return;
     }
-    sOpArmado ^= 1 << battlerId;
-    PlaySE((sOpArmado & (1 << battlerId)) ? SEQ_SE_DP_W100 : SEQ_SE_DP_SELECT);
+    sOpElegido[battlerId] = OpPulsera_Siguiente(ctx, battlerId, sOpElegido[battlerId]);
+    PlaySE(sOpElegido[battlerId] ? SEQ_SE_DP_W100 : SEQ_SE_DP_SELECT);
 
     FontOAM_Delete(texto->textObj);
     sub_02021B5C(&texto->unk4);
@@ -71,27 +83,30 @@ static void OpPulsera_Alternar(BattleInput *battleInput) {
 }
 
 static void OpPulsera_Cancelar(BattleInput *battleInput) {
-    sOpArmado &= ~(1 << OpPulsera_Luchador(battleInput));
+    sOpElegido[OpPulsera_Luchador(battleInput)] = 0;
 }
 
-// al empezar el turno, antes de los ataques: cambia de estado quien la haya encendido
+// al empezar el turno, antes de los ataques: cambia de estado quien lo haya elegido
 BOOL OpPulsera_Activar(BattleSystem *battleSystem, BattleContext *ctx) {
     for (int battlerId = 0; battlerId < BattleSystem_GetMaxBattlers(battleSystem); battlerId++) {
-        if (!(sOpArmado & (1 << battlerId))) {
+        if (!sOpElegido[battlerId]) {
             continue;
         }
-        sOpArmado &= ~(1 << battlerId);
+        const OpEstado *estado = &sOpEstados[sOpElegido[battlerId] - 1];
+        sOpElegido[battlerId] = 0;
         if (ctx->playerActions[battlerId].command != CONTROLLER_COMMAND_FIGHT_INPUT || !OpPulsera_Puede(battleSystem, battlerId)) {
             continue;
         }
 
+        // la fuerza sale siempre de las del personaje sin transformar: cambiar de estado no acumula
         BattleMon *mon = &ctx->battleMons[battlerId];
-        mon->species = OpPulsera_Estado(mon->species);
-        mon->atk = mon->atk * 13 / 10;
-        mon->spAtk = mon->spAtk * 13 / 10;
-        mon->def = mon->def * 12 / 10;
-        mon->spDef = mon->spDef * 12 / 10;
-        mon->speed = mon->speed * 12 / 10;
+        Pokemon *propio = BattleSystem_GetPartyMon(battleSystem, battlerId, ctx->selectedMonIndex[battlerId]);
+        mon->species = estado->especie;
+        mon->atk = GetMonData(propio, MON_DATA_ATK, NULL) * estado->fuerza[0] / 100;
+        mon->def = GetMonData(propio, MON_DATA_DEF, NULL) * estado->fuerza[1] / 100;
+        mon->speed = GetMonData(propio, MON_DATA_SPEED, NULL) * estado->fuerza[2] / 100;
+        mon->spAtk = GetMonData(propio, MON_DATA_SP_ATK, NULL) * estado->fuerza[3] / 100;
+        mon->spDef = GetMonData(propio, MON_DATA_SP_DEF, NULL) * estado->fuerza[4] / 100;
         sOpQuien = ctx->selectedMonIndex[battlerId] + 1;
 
         ctx->battlerIdTemp = battlerId;
