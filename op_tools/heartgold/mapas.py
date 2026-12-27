@@ -13,6 +13,7 @@ import struct
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import barcos3d
 import nsbmd
 import fieras
 import texturas_op
@@ -503,7 +504,7 @@ def construir_mundo(destino, mundo, lands, mats, info, nodos, ruta_tex, todas):
                 x, y = isla["cx"] + cx, isla["cz"] + cy
                 cerrar_borde(permisos, x, y)
                 # edificios de este trozo: (modelo, casilla x, casilla y) en coordenadas del mapa
-                edif = [(mid, -256 + 16 * (bx - 32 * cx), y[0] if y else SUELO, -256 + 16 * (by - 32 * cy))
+                edif = [(mid, -256 + 16 * (bx - 32 * cx), y[0] if y else SUELO, -256 + 16 * (by - 32 * cy), *y[1:])
                         for mid, bx, by, *y in isla["edificios"]
                         if 32 * cx <= bx < 32 * cx + 32 and 32 * cy <= by < 32 * cy + 32]
                 celdas[x, y] = trozo_de_tierra("op_%s%d" % (isla["clave"], n), lz, permisos, edif)
@@ -553,6 +554,15 @@ def construir(destino):
 
     with open(ruta_tex, "rb") as f:
         todas = nsbmd.narc_leer(f.read())[0][2]
+    laminas = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "heartgold", "laminas")
+    naves = barcos3d.anadir_modelos(destino, laminas, info, nodos, mats["fence_b"]["bloque"])
+    assert not {e[0] for isla in ISLAS for e in isla["edificios"]} & set(barcos3d.HUECOS), "hueco de barco en uso"
+    for isla in ISLAS:                             # los barcos amarrados: casco y velas, a ras de agua
+        for nombre, x, z, _ in isla.get("barcos", ()):
+            piezas, escala = naves[nombre]
+            mx, mz = isla["marco"]
+            isla["edificios"] = isla["edificios"] + [(m, x + mx + 0.5, z + mz + 0.5, isla.get("mar", MAR), escala)
+                                                     for m in piezas]
     for mundo in MUNDOS:
         juego = EDIFICIOS_DE_AREA[mundo["area"]]
         solo = True       # la memoria de texturas es poca: solo nuestros edificios

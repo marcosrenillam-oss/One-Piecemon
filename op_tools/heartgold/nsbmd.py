@@ -200,8 +200,8 @@ def bdhc_plano(altura):
 # -------------------------------------------------------------- land data
 def land_data(permisos, edificios, nsbmd_bytes, bdhc):
     perm = struct.pack("<1024H", *permisos)
-    bld = b"".join(struct.pack("<I9i2I", mid, int(x * 4096), int(y * 4096), int(z * 4096),
-                               0, 0, 0, 4096, 4096, 4096, 0, 0) for mid, x, y, z in edificios)
+    bld = b"".join(struct.pack("<I9i2I", mid, int(x * 4096), int(y * 4096), int(z * 4096), 0, 0, 0,
+                               *[int((e[0] if e else 1) * 4096)] * 3, 0, 0) for mid, x, y, z, *e in edificios)
     cab = struct.pack("<4I", len(perm), len(bld), len(nsbmd_bytes), len(bdhc))
     return cab + struct.pack("<HH", 0x1234, 0) + perm + bld + nsbmd_bytes + bdhc
 

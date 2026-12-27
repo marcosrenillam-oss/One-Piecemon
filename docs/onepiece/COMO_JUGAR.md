@@ -80,13 +80,14 @@ pasar del nivel máximo de la isla (lo avisan el cartel del puerto y la llegada 
 | Las demás | Despejado |
 
 El tiempo es solo decorado: no hace daño ni cambia nada en los combates. Además, en la calle los
-vecinos pasean, los soldados patrullan, el mar se mueve y los barcos se mecen. Las farolas se
+vecinos pasean, los soldados patrullan, el mar se mueve y los barcos amarrados levantan espuma. Las farolas se
 encienden de noche y el agua gira en el Monte Remolino (son adornos del propio juego).
 
 ## Los barcos amarrados
 
-Cada puerto tiene el barco de su banda, sacado de tus láminas (puedes mirarlos desde el muelle y, si
-llegas, pulsar A):
+Cada puerto tiene el barco de su banda. Son barcos 3D del propio juego (el velero de Ciudad Olivo)
+con el casco de los colores de la banda y la vela recortada de tus láminas; la barca de pesca va sin
+vela añadida. Se miran pulsando A desde el muelle o desde tu barca:
 
 | Puerto | Barcos |
 |---|---|

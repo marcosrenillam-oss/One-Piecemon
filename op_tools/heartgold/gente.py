@@ -1151,26 +1151,25 @@ def desplazar():
                        for (x, z), t, mapa, dx, dz, mira in m.get("viajes", ())]
 
 
-# los barcos amarrados de cada puerto (sus casillas salen de islas.py); la figura ya es la vista
-# con la que amarra, así que todos "miran" arriba: sus dos cuadros son los primeros
-MUNECO.update(barcos.MUNECO)
+# los barcos amarrados (modelos 3D, barcos3d.py): se miran desde las casillas que dan a ellos
 for _i in ISLAS:
-    for _k, (_n, _x, _z, _mira, _lineas) in enumerate(_i.get("barcos", ())):
-        _quien = "barco_%s_%s_%d" % (_n, _mira, _k)
-        MUNECO[_quien] = barcos.MUNECO["barco_%s_%s" % (_n, _mira)]
-        MAPAS[_i["clave"]]["gente"].append((_quien, _x, _z, ARRIBA, QUIETO, _lineas))
+    for _x, _z, _lineas in barcos.arrimos(_i) if _i.get("barcos") else ():
+        MAPAS[_i["clave"]]["carteles"].append((_x, _z, _lineas))
 
 # En el East Blue el mapa gasta mucha memoria de vídeo: con más muñecos distintos de la cuenta, tu barca
 # sale en negro. Los de relleno de los puertos llenos comparten figura (marinos de uniforme, vecinos).
 for _quien, _como in (("soldado_d", "soldado_a"), ("comerciante_o", "pescador_o"), ("marino_b", "marino_a"),
                       ("marino_e", "marino_a"), ("marino_d", "marino_c"), ("marino_f", "marino_c"),
+                      ("comerciante", "agricultor"), ("pescador", "gyoru"), ("soldado_b", "soldado_a"),
+                      ("soldado_c", "soldado_a"), ("vecina_o", "vendedora_o"), ("artillero", "hocker"),
+                      ("aldeano_b", "aldeano_a"), ("gyojin_d", "gyojin_c"),
                       ("gyojin_e", "gyojin_a"), ("aldeana_b", "aldeana_a")):
     MUNECO[_quien] = MUNECO[_como]
 _EAST_BLUE = {_i["clave"] for _i in MUNDOS[0]["islas"]}
 for _clave, _m in MAPAS.items():
-    if _clave in _EAST_BLUE:           # bytes de textura: 6760 cada vecino, 4344 cada barco amarrado
-        _bytes = sum(4344 if _f in barcos.MUNECO.values() else 6760 for _f in {MUNECO[_g[0]] for _g in _m["gente"]})
-        assert _bytes <= 110100, "%s: demasiados muñecos distintos (%d bytes)" % (_clave, _bytes)
+    if _clave in _EAST_BLUE:           # bytes de textura: 6760 cada vecino
+        _bytes = 6760 * len({MUNECO[_g[0]] for _g in _m["gente"]})
+        assert _bytes <= 90000, "%s: demasiados muñecos distintos (%d bytes)" % (_clave, _bytes)
 
 # Los pueblos con vida: en la calle, los vecinos sin nombre pasean y los soldados patrullan (con las
 # animaciones de andar del juego). Los personajes de la historia se quedan donde toca.
