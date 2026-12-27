@@ -21,6 +21,7 @@ import recorte
 TRANSP = (115, 197, 164)
 LADO = 80
 SUELO_FRENTE, SUELO_ESPALDA = 4, 0      # filas vacías bajo los pies (se anotan en height.narc)
+ALZA_LUFFY = 8                          # su espalda es de medio cuerpo: subida para que el texto no lo tape
 
 _luffy = None
 
@@ -252,6 +253,44 @@ def _rellena_arriba(img, parte=0.45):
     return Image.fromarray(a, "RGBA")
 
 
+SOMBRA_AZUL = ("ace_al", "tashigi", "koza", "karoo")
+
+
+def _sin_suelo(img, clave):
+    """Lo que la lámina pinta bajo los pies y hacía que el personaje pareciera pegado encima:
+    la sombra azulada de Alabasta y el papel y la hierba de entre las patas de la fauna."""
+    a = np.array(img).copy()
+    alto = a.shape[0]
+    r, g, b = (a[..., i].astype(int) for i in range(3))
+    mx, mn = np.maximum(np.maximum(r, g), b), np.minimum(np.minimum(r, g), b)
+    lleno = a[..., 3] > 0
+    fuera = np.zeros(lleno.shape, bool)
+    if clave in SOMBRA_AZUL:
+        sombra = lleno & (b - r >= 24) & (b - r <= 72) & (mx >= 100) & (mx <= 180) & (np.abs(g - r) <= 24)
+        sombra[: alto - alto // 12] = False
+        if clave == "karoo":                            # la suya es gris
+            gris = lleno & (mx - mn <= 40) & (mx >= 80) & (mx <= 170)
+            gris[: alto - alto // 10] = False
+            sombra |= gris
+        fuera |= sombra
+    elif clave in FAUNA and clave not in ("pez", "ptero"):
+        papel = lleno & (mn > 190) & (mx - mn < 60)
+        etq, tam = L._componentes(papel)
+        for i in range(1, len(tam)):                    # las garras y los dientes son trozos pequeños
+            if tam[i] >= 90 and np.nonzero(etq == i)[0].min() > alto * 0.6:
+                fuera |= etq == i
+        hierba = lleno & (g - r >= 10) & (mx < 150)
+        hierba[: alto - alto // 9] = False
+        fuera |= hierba
+    a[fuera, 3] = 0
+    etq, tam = L._componentes(a[..., 3] > 0)
+    for i in range(1, len(tam)):
+        if tam[i] < 0.03 * max(tam):
+            a[etq == i, 3] = 0
+    ys, xs = np.nonzero(a[..., 3])
+    return Image.fromarray(a[ys.min():ys.max() + 1, xs.min():xs.max() + 1], "RGBA")
+
+
 def _sin_matas(img, clave):
     """Quita la hierba (o la sombra azul del que vuela) que la lámina pinta bajo la fauna."""
     a = np.array(img).copy()
@@ -291,6 +330,15 @@ VARIOS.update({
     "chopper_guard": (_DR + "rumble", (632, 798, 782, 978), (784, 798, 930, 978)),
     "chopper_horn": (_DR + "rumble", (937, 790, 1083, 990), (1083, 790, 1228, 990)),
     "chopper_arm": (_DR + "rumble", (1237, 798, 1386, 988), (1388, 798, 1524, 988)),
+})
+
+# los enemigos salvajes, a toda resolución desde sus láminas (frente y espalda de verdad)
+VARIOS.update({
+    "marine_a": ("marines_shells", (718, 800, 818, 1002), (813, 800, 908, 1002)),
+    "marine_b": ("marines_shells", (918, 800, 1028, 1002), (1023, 800, 1117, 1002)),
+    "pirata_a": ("alvida_tripulacion", (768, 188, 864, 383), (866, 188, 952, 383)),
+    "pirata_b": ("alvida_tripulacion", (953, 188, 1067, 383), (1064, 188, 1147, 383)),
+    "bandido": ("bandidos", (224, 440, 324, 598), (562, 440, 664, 598)),
 })
 
 PAPEL_DENTRO = ("zoro_asura", "zoro_rey", "chopper_jump", "chopper_arm", "chopper_horn")
@@ -397,6 +445,8 @@ def _piezas(clave, forma):
             if clave.endswith("_des"):                  # la lámina les pinta sombra en el suelo
                 piezas = [_sin_sombra(_la_mayor(im)) for im in piezas]
             fr, es = (_limpia(im, sombra=False, crema_fuera=False) for im in piezas)
+            if clave in SOMBRA_AZUL:
+                fr, es = _sin_suelo(fr, clave), _sin_suelo(es, clave)
             if clave == "wapol":
                 es = _rellena_arriba(es)
             return fr, es, {}
@@ -413,7 +463,7 @@ def _piezas(clave, forma):
             lam = Image.open(ruta).convert("RGB")
             fr, es = (_sin_papel(im, lam, c, 14) for im, c in zip((fr, es), cajas))
         if clave in FAUNA:
-            fr, es = _sin_matas(fr, clave), _sin_matas(es, clave)
+            fr, es = (_sin_suelo(_sin_matas(im, clave), clave) for im in (fr, es))
         return fr, es, {}
     cfg = TC.PERSONAJES[clave]["formas"][forma]
     if clave in ("lucky", "benn"):
@@ -429,15 +479,33 @@ def _piezas(clave, forma):
     return a, b, cfg
 
 
+def _espalda_luffy(pieza, forma):
+    """Las cinco espaldas de la lámina son de medio cuerpo y a la misma escala: se reducen igual,
+    centradas en el sombrero (o la cabeza); el aura y el brazo gigante se cortan en el borde."""
+    esc = 0.70
+    a = np.array(pieza).astype(int)
+    r, g, b, al = a[..., 0], a[..., 1], a[..., 2], a[..., 3]
+    som = (al > 0) & (r > 200) & (g > 150) & (b < 90)
+    som[a.shape[0] // 2:] = False
+    xs = np.nonzero(som)[1]
+    if len(xs) < 20:
+        xs = np.nonzero((al > 0).any(axis=0))[0]
+    p = L.escalar(pieza, esc)
+    lienzo = Image.new("RGBA", (LADO, LADO), (0, 0, 0, 0))
+    lienzo.paste(p, (int(round(LADO / 2 - (xs.min() + xs.max()) / 2 * esc)), LADO - p.height - ALZA_LUFFY), p)
+    return lienzo
+
+
 def dibujar(clave, forma="base", alto=72):
     """alto = altura del frente en píxeles (los grandes, hasta 76)."""
-    if clave in fieras.CARPETAS:            # píxel a píxel: ni se escalan ni se les repasa el borde
+    if clave in fieras.DEL_JUEGO:           # solo para las hojas de prueba: en el juego van los suyos
         fr = L.colocar(_suelto(clave, "anim_front"), LADO, LADO, abajo=SUELO_FRENTE)
         es = L.colocar(_suelto(clave, "back"), LADO, LADO, abajo=SUELO_ESPALDA)
         return fr, es, L.paleta_croma([fr, fr, es])
     im_fr, im_es, cfg = _piezas(clave, forma)
     fr = R.contorno(_encaja(im_fr, LADO - 4, alto, SUELO_FRENTE))
-    es = R.contorno(_encaja(im_es, LADO - 2, LADO - 2, SUELO_ESPALDA))
+    es = R.contorno(_espalda_luffy(im_es, forma) if clave == "luffy" else
+                    _encaja(im_es, LADO - 2, LADO - 2, SUELO_ESPALDA))
     if "aura" in cfg:
         fr = R.aura(fr, *cfg["aura"], nivel=cfg["nivel"], semilla=3)
         es = R.aura(es, *cfg["aura"], nivel=cfg["nivel"], semilla=9)
@@ -454,7 +522,8 @@ def guardar(phg, numero, clave, forma="base", alto=72):
     """Los dos fotogramas de 80x80 (el segundo, respirando 1 px) en male/ y female/."""
     fr, es, pal = dibujar(clave, forma, alto)
     carpeta = os.path.join(phg, "files", "poketool", "pokegra", "pokegra", "%04d" % numero)
-    for nombre, img, suelo in (("front", fr, SUELO_FRENTE), ("back", es, SUELO_ESPALDA)):
+    for nombre, img in (("front", fr), ("back", es)):
+        suelo = LADO - img.getbbox()[3]                       # filas vacías que ya tiene por debajo
         dos = np.hstack([L.indexar(img, pal),
                          L.indexar(L.colocar(img.crop(img.getbbox()), LADO, LADO, abajo=max(0, suelo - 1),
                                              dx=img.getbbox()[0] + (img.getbbox()[2] - img.getbbox()[0]) // 2 - LADO // 2),

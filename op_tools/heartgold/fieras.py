@@ -16,6 +16,8 @@ ENEMIGOS = {
     "ARBOK": ("GAVIOTA", "gaviota", "gaviota", (38, 45, 32, 75, 45, 32), 50),
 }
 CARPETAS = {e[1] for e in ENEMIGOS.values()}
+# los que son un animal del propio juego: la gaviota es WINGULL, con sus dibujos y su icono
+DEL_JUEGO = {"gaviota": 278}
 
 # isla: (banco de encuentros del juego, nivel más bajo, quién sale, manchas de hierba alta)
 # las manchas son (x0, z0, x1, z1) en casillas de la rejilla de la isla
@@ -42,7 +44,7 @@ FRECUENCIA = 20
 
 def especies():
     """Las entradas de estos enemigos para combate.ESPECIES."""
-    return {hueco: dict(nombre=nombre, sprite=(carpeta, "base"), alto=64, stats=stats, tipos=(0, 0), exp=exp,
+    return {hueco: dict(nombre=nombre, sprite=(carpeta, "base"), alto=68, stats=stats, tipos=(0, 0), exp=exp,
                         evo=None, icono=carpeta, quien=quien)
             for hueco, (nombre, carpeta, quien, stats, exp) in ENEMIGOS.items()}
 

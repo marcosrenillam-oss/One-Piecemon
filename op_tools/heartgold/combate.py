@@ -11,6 +11,7 @@ import glob
 import json
 import os
 import re
+import shutil
 import struct
 import sys
 import textwrap
@@ -100,7 +101,7 @@ ESPECIES.update({
     "BEEDRILL": _jefe("ZORO", "zoro", 68, (70, 100, 60, 80, 50, 55), (ACERO, LUCHA), 120, "zoro"),
     "PIDGEY": _jefe("NAMI", "nami", 68, (60, 45, 50, 90, 100, 70), (NORMAL, PSIQUICO), 120, "nami"),
     "PIDGEOTTO": _jefe("USOPP", "usopp", 70, (65, 70, 50, 75, 75, 60), (NORMAL, NORMAL), 120),
-    "PIDGEOT": _jefe("SANJI", "sanji", 60, (70, 100, 55, 95, 50, 60), (LUCHA, LUCHA), 120),
+    "PIDGEOT": _jefe("SANJI", "sanji", 70, (70, 100, 55, 95, 50, 60), (LUCHA, LUCHA), 120),
 })
 
 
@@ -644,7 +645,11 @@ def iconos(phg, numeros):
     asignada = [int(x) for x in re.findall(r"^\s*(\d+),", cuerpo[:cuerpo.index("};")], re.M)]
     for hueco, esp in ESPECIES.items():
         n = numeros[hueco]
-        if esp["icono"]:
+        juego = fieras.DEL_JUEGO.get(esp["sprite"][0])
+        if juego:
+            idx = np.array(Image.open(os.path.join(carpeta, "poke_icon_%08d.png" % (juego + 7))))
+            origen = np.array(pal[16 * asignada[juego]:16 * asignada[juego] + 16])
+        elif esp["icono"]:
             im = Image.open(os.path.join(AQUI, "..", "..", "graphics", "pokemon", "onepiece", esp["icono"], "icon.png"))
             idx = np.array(im)
             origen = np.array(im.getpalette()[:48]).reshape(16, 3)
@@ -663,12 +668,21 @@ def sprites(phg, numeros):
     ruta, alturas, fnt = _narc(phg, "files/poketool/pokegra/height.narc")
     for hueco, esp in ESPECIES.items():
         n = numeros[hueco]
+        juego = fieras.DEL_JUEGO.get(esp["sprite"][0])
+        if juego:                                                   # sus dibujos y su altura, tal cual
+            base = os.path.join(phg, "files", "poketool", "pokegra", "pokegra")
+            shutil.copytree(os.path.join(base, "%04d" % juego), os.path.join(base, "%04d" % n), dirs_exist_ok=True)
+            for k in range(4):
+                alturas[4 * n + k] = alturas[4 * juego + k]
+            continue
         CS.guardar(phg, n, esp["sprite"][0], esp["sprite"][1], esp["alto"])
         carpeta = os.path.join(phg, "files", "poketool", "pokegra", "pokegra", "%04d" % n, "male")
         hueco_abajo = {}
         for cara in ("front", "back"):
             a = np.array(Image.open(os.path.join(carpeta, cara + ".png")))[:, :CS.LADO]
             hueco_abajo[cara] = CS.LADO - 1 - int(np.nonzero((a != 0).any(1))[0].max())
+        if esp["sprite"][0] == "luffy":
+            hueco_abajo["back"] = 0                              # que el juego no vuelva a bajarlo
         for k, cara in enumerate(("back", "back", "front", "front")):
             alturas[4 * n + k] = bytes([hueco_abajo[cara]])      # también el sexo que la especie no tenía
     open(ruta, "wb").write(nsbmd.narc_escribir(alturas, fnt))
