@@ -662,7 +662,7 @@ def isla_conomi():
         p.caja(x0, z, x1, z + 1, "M")
         p.caja(paso, z, paso + 2, z + 1, ":")
         a.append(("losa", "op_escalera", paso, z - 1, 2, 3))
-    a.append(("mata", "op_lapida", 50.5, 5.8, 20, 30, 8, 16.0, (0, 0, 16, 24)))
+    a.append(("mata", "op_lapida", 50.5, 5.8, 32, 32, 8, 16.0, (0, 0, 32, 32)))
     p.bloqueos.add((50, 5))
     p.arbol(52, 3)
     p.flores(47, 3, 57, 8, 0.6, 11)
@@ -678,7 +678,7 @@ def isla_conomi():
     for z in (12, 16, 20):
         for x in range(9, 41, 4):
             if all(p.g[z + j][x + i] == "." and (x + i, z + j) not in p.bloqueos for i in (0, 1) for j in (0, 1)):
-                a.append(("mata", "op_naranjo", x + 1.0, z + 1.8, 36, 36, 12, 16.0, (0, 0, 32, 32)))
+                a.append(("mata", "op_naranjo", x + 1.0, z + 1.8, 56, 56, 16, 16.0, (4, 8, 60, 64)))
                 p.bloqueos.update((x + i, z + j) for i in (0, 1) for j in (0, 1))
     # arrozales
     for x0, z0 in ((11, 36), (15, 36), (19, 36), (23, 36), (11, 41), (15, 41), (19, 41), (23, 41),
@@ -710,7 +710,7 @@ def isla_conomi():
     for x in (73.5, 86.5):
         p.edificio(CASA_PIZARRA, x, 15.0, int(x) - 2, 13, int(x) + 3, 17)
     for x, z in ((69, 14), (69, 24), (90, 14), (90, 24), (71, 18), (89, 18)):
-        a.append(("mata", "op_palmera", x + 0.5, z + 0.8, 34, 66, 18, 16.0, (0, 0, 32, 64)))
+        a.append(("mata", "op_palmera", x + 0.5, z + 0.8, 56, 64, 16, 16.0, (4, 0, 60, 64)))
         p.bloqueos.add((x, z))
     for x, z in ((73, 27), (88, 26)):
         pieza(a, p, "op_barril", x, z - 1, 16, 16)
@@ -735,7 +735,7 @@ def isla_conomi():
     for x, z in ((6, 22), (13, 21), (25, 22), (5, 33), (19, 22), (58, 20), (60, 27), (57, 33), (10, 44), (20, 45),
                  (28, 53), (57, 54), (38, 57), (90, 40), (62, 36), (86, 36), (31, 6), (66, 3)):
         if p.g[z][x] in ".a" and (x, z) not in p.bloqueos:
-            a.append(("mata", "op_palmera", x + 0.5, z + 0.8, 34, 66, 18, 16.0, (0, 0, 32, 64)))
+            a.append(("mata", "op_palmera", x + 0.5, z + 0.8, 56, 64, 16, 16.0, (4, 0, 60, 64)))
             p.bloqueos.add((x, z))
     for x0, z0, x1, z1 in ((34, 2, 44, 8), (56, 2, 68, 8), (22, 8, 34, 10), (48, 16, 62, 30), (48, 10, 62, 13),
                            (34, 24, 43, 36), (10, 10, 24, 11), (86, 30, 94, 30), (58, 30, 62, 36)):
@@ -1055,7 +1055,7 @@ def whiskey_peak():
     p.caja(17, 14, 20, 22, ":")
     for x in (11, 14, 22, 25):
         for z in (13, 16, 18):
-            pieza(a, p, "op_lapida", x, z, 16, 16, 5)
+            pieza(a, p, "op_lapida", x, z, 32, 32, 6)
     p.bloqueos.update((x, z) for x in range(14, 23) for z in range(9, 13))
     p.edificios.append((CASA_GABLETE, 18.5, 10.75))
     # almacén de los cazadores, con su grúa y sus cajas
@@ -1231,12 +1231,12 @@ def little_garden():
         medio = 19 if x0 == 10 else 75
         for x in range(x0, x1):
             if not medio - 2 <= x < medio + 4:
-                mata("op_estacas", x + 0.5, 50.9, 16, 24, 6)
+                mata("op_estacas", x + 0.5, 50.9, 16, 32, 6)
                 p.bloqueos.add((x, 50))
         for z in range(36, 50):
             for x in (x0, x1 - 1):
                 if z not in (45, 46, 47) or x not in (32, 63):
-                    mata("op_estacas", x + 0.5, z + 0.9, 16, 24, 6)
+                    mata("op_estacas", x + 0.5, z + 0.9, 16, 32, 6)
                     p.bloqueos.add((x, z))
     # ---- el campamento de cera de Mr. 3
     for x, z, t in ((13.0, 62.4, 80), (17.5, 61.2, 96), (26.0, 63.0, 64)):
@@ -1249,7 +1249,7 @@ def little_garden():
         pieza(a, p, "op_cera", x, z, 32, 32, 8)
     for x in range(8, 30):
         if not 18 <= x < 23:
-            mata("op_estacas", x + 0.5, 75.9, 16, 24, 6)
+            mata("op_estacas", x + 0.5, 75.9, 16, 32, 6)
             p.bloqueos.add((x, 75))
     # ---- el claro del duelo: el pedestal de cera
     mata("op_pedestal", 41.0, 19.6, 80, 40, 14, 16.0, (0, 0, 64, 32))
@@ -1271,12 +1271,12 @@ def little_garden():
                  (31, 64), (56, 66), (90, 40), (6, 40), (88, 56), (7, 56), (34, 10), (71, 30), (12, 26),
                  (57, 50), (86, 26)):
         if p.g[z][x] == "." and (x, z) not in p.bloqueos:
-            mata("op_palmera", x + 0.5, z + 0.8, 36, 72, 20, 16.0, (0, 0, 32, 64))
+            mata("op_palmera", x + 0.5, z + 0.8, 56, 68, 20, 16.0, (4, 0, 60, 64))
             p.bloqueos.add((x, z))
     for _ in range(90):
         x, z = r.randrange(4, 92), r.randrange(6, 80)
         if p.g[z][x] == "." and (x, z) not in p.bloqueos and p.g[z][x + 1] == ".":
-            mata("op_helecho", x + 0.5, z + 0.8, 26, 20, 7, 16.0, (0, 0, 32, 24))
+            mata("op_helecho", x + 0.5, z + 0.8, 28, 24, 7, 16.0, (2, 8, 30, 32))
     for x, z in ((33, 24), (50, 12), (73, 28), (58, 30), (35, 52), (64, 56), (52, 62), (10, 24), (90, 20), (4, 30),
                  (92, 66), (31, 82), (64, 82)):
         if p.g[z][x] == ".":
@@ -1420,7 +1420,7 @@ def isla_drum():
             if p.g[z][x] != "n" or (x, z) in ocupado or p.g[z][x + 1] != "n":
                 continue
             if r.random() < 0.55:
-                mata("op_pino", x + 1.0, z + 0.9, 32, 64, 18, 16.0, (0, 0, 32, 64))
+                mata("op_pino", x + 1.0, z + 0.9, 48, 48, 16, 16.0, (8, 16, 56, 64))
                 p.bloqueos.update(((x, z), (x + 1, z)))
     for x, z in ((40, 46), (53, 46), (30, 50), (57, 66), (38, 60), (53, 62), (27, 73), (58, 80), (40, 75),
                  (88, 42), (6, 56), (89, 66), (56, 44), (33, 44)):
@@ -1468,7 +1468,7 @@ def alabasta():
         edificio(modelo, x, k + 0.5, x - 3, k, x + 4, k + 1)
 
     def palma(x, z):
-        mata("op_palmera", x + 0.5, z + 0.9, 32, 64, 14, 16.0, (0, 0, 32, 64))
+        mata("op_palmera", x + 0.5, z + 0.9, 52, 60, 14, 16.0, (4, 0, 60, 64))
         p.bloqueos.add((x, z))
 
     def cosa(tex, x, z, ancho=16, alto=16, uv=None, ocupa=((0, 0),), caida=6):

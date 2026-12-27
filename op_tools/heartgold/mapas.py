@@ -547,6 +547,7 @@ def construir(destino):
     usadas = {"grass01gs", "grass02", "road01", "roadkk_01", "beach01", "bridge_c", "bridge_a", "sea_un", "flower01",
               "flower02", "tree01gs", "fence_b", "sea_rock", "swave_p", "rock01", "cliffkn", "wall01_g", "egrass", "egrass_u"}
     mats, (info, nodos) = materiales(lands, usadas)
+    texturas_op.cargar_juego(destino)
     mats.update(texturas_op.materiales(mats["fence_b"]))
     ruta_tex = os.path.join(destino, "files", "a", "0", "4", "4")
     paquetes, fnt_tex = nsbmd.narc_leer(open(ruta_tex, "rb").read())

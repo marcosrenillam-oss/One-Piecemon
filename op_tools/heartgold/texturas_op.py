@@ -8,6 +8,7 @@ import os
 import random
 import struct
 
+import numpy as np
 from PIL import Image, ImageDraw
 
 import nsbmd
@@ -1422,6 +1423,145 @@ DIBUJOS = {"op_nieve": nieve, "op_nievep": nieve_pisada, "op_hielo": hielo, "op_
            "op_faro": faro, "op_fuerte": pared_fuerte, "op_dorado": pared_dorada, "op_palacio": pared_palacio,
            "op_piramide": piramide, "op_pozo": pozo, "op_cafe": cafe_arana, "op_columna": columna,
            "op_reloj": reloj, "op_matojo": matojo}
+
+
+# ---- árboles y matas: las texturas del propio juego -------------------------------------------------
+
+_PAQUETES = []
+
+
+def cargar_juego(destino):
+    """Lee los paquetes de texturas de terreno del juego (files/a/0/4/4)."""
+    ruta = os.path.join(destino, "files", "a", "0", "4", "4")
+    _PAQUETES[:] = [p for p in nsbmd.narc_leer(open(ruta, "rb").read())[0] if p[:4] == b"BTX0"]
+
+
+def _del_juego(nombre):
+    import vista
+    for p in _PAQUETES:
+        tex, plt = nsbmd.texturas(p, nsbmd.u32(p, 16))
+        if nombre in tex:
+            sueltos = (nombre + "_pl", nombre, nombre.replace("gs", ""), nombre.replace("gs", "") + "_pl")
+            paleta = next((c for c in sueltos if c in plt), None) or next(c for c in plt if c.startswith(nombre[:6]))
+            return Image.fromarray(vista.decodificar(tex, plt, nombre, paleta))
+    raise KeyError(nombre)
+
+
+def _abajo(pieza, lado):
+    """La pieza centrada y apoyada abajo en un cuadro de lado x lado, con el fondo transparente."""
+    im = Image.new("RGB", (lado, lado), NADA)
+    pieza = pieza.crop(pieza.getbbox())
+    im.paste(pieza, ((lado - pieza.width) // 2, lado - pieza.height), pieza)
+    return im
+
+
+def pino_nevado():
+    """El árbol de Johto con la paleta de invierno."""
+    a = np.array(_del_juego("tree01gs"))
+    luz = a[..., :3] @ np.array((0.3, 0.59, 0.11))
+    cortes = sorted(np.percentile(luz[a[..., 3] > 0], (18, 42, 62, 80)))
+    colores = np.array(((58, 82, 100), (82, 118, 134), (136, 174, 190), (196, 220, 232), (242, 248, 252)))
+    a[..., :3] = colores[np.searchsorted(cortes, luz)]
+    return _abajo(Image.fromarray(a), 64)
+
+
+def palmera_del_juego():
+    """La palmera del juego viene en dos piezas (copa y pie): se juntan en un cuadro de 64x64."""
+    a = _del_juego("tree3_01")
+    alfa = np.array(a)[..., 3]
+    llenas = np.flatnonzero(alfa.any(1))
+    corte = next(y for y in range(llenas[0], 64) if not alfa[y].any())          # fila vacía entre las dos
+    copa, pie = a.crop((0, 0, 64, corte)), a.crop((0, corte, 64, 64))
+    copa, pie = copa.crop(copa.getbbox()), pie.crop(pie.getbbox())
+    tronco = pie.crop((0, 0, pie.width, pie.height - 9))                          # sin la sombra del suelo
+    im = Image.new("RGB", (64, 64), NADA)
+    x = (64 - pie.width) // 2
+    im.paste(pie, (x, 64 - pie.height), pie)
+    y = 64 - pie.height
+    while y > copa.height - 14:
+        y -= 8
+        im.paste(tronco, (x, y), tronco)
+    im.paste(copa, ((64 - copa.width) // 2, 0), copa)
+    return im
+
+
+def naranjo_del_juego():
+    """El árbol redondo del juego con la flor naranja del juego haciendo de fruta."""
+    arbol = _del_juego("treekn")
+    arbol = arbol.crop(arbol.getbbox())
+    flor = _del_juego("so_hana2").crop((8, 6, 16, 14))
+    for x, y in ((8, 16), (22, 8), (30, 20), (14, 27), (27, 31)):
+        arbol.paste(flor, (x, y), flor)
+    return _a_16(_abajo(arbol, 64))
+
+
+def _a_16(im):
+    """Junta los tonos más parecidos hasta que quepan en una paleta de 16 (el transparente cuenta)."""
+    a = np.array(im)
+    cols, n = np.unique(a.reshape(-1, 3), axis=0, return_counts=True)
+    cols, n = [tuple(int(v) for v in c) for c in cols], list(n)
+    while len(cols) > 16:
+        _, i, j = min((n[i] * sum((x - y) ** 2 for x, y in zip(cols[i], cols[j])), i, j)
+                      for i in range(len(cols)) for j in range(len(cols))
+                      if i != j and NADA not in (cols[i], cols[j]))
+        a[(a == cols[i]).all(-1)] = cols[j]
+        n[j] += n[i]
+        del cols[i], n[i]
+    return Image.fromarray(a)
+
+
+def mata_del_juego():
+    return _abajo(_del_juego("g02kusa_a"), 32)
+
+
+def _trozo(nombre, ancho, alto, x=0, y=None):
+    """Un recorte de una textura del juego del tamaño que pide la pieza. Con y=None se empieza en la
+    primera fila que tenga dibujo."""
+    a = np.array(_del_juego(nombre))
+    if y is None:
+        y = int(np.flatnonzero(a[..., 3].any(1))[0])
+    a = a[y:y + alto, x:x + ancho]
+    a = np.pad(a, ((0, alto - a.shape[0]), (0, ancho - a.shape[1]), (0, 0)))
+    im = Image.new("RGB", (ancho, alto), NADA)
+    pieza = Image.fromarray(a)
+    im.paste(pieza, (0, 0), pieza)
+    return im
+
+
+def tempano_del_juego():
+    """El témpano: su silueta de siempre rellena con el hielo del juego."""
+    forma = np.array(tempano())
+    hielo = np.array(_trozo("ice_fe01", 32, 32, y=0))
+    dentro = (forma != NADA).any(-1)
+    borde = dentro & ~(np.roll(dentro, 1, 0) & np.roll(dentro, -1, 0) & np.roll(dentro, 1, 1) & np.roll(dentro, -1, 1))
+    forma[dentro] = hielo[dentro]
+    forma[borde] = (64, 136, 192)
+    return _a_16(Image.fromarray(forma))
+
+
+def roca_nevada_del_juego():
+    """La roca de Johto con la paleta de invierno."""
+    a = np.array(_del_juego("rock01"))
+    luz = a[..., :3] @ np.array((0.3, 0.59, 0.11))
+    cortes = sorted(np.percentile(luz[a[..., 3] > 0], (20, 45, 65, 82)))
+    colores = np.array(((70, 84, 104), (104, 122, 144), (150, 172, 192), (204, 222, 234), (244, 250, 254)))
+    a[..., :3] = colores[np.searchsorted(cortes, luz)]
+    return _abajo(Image.fromarray(a), 32)
+
+
+def _lapida_del_juego():
+    """La piedra tallada del juego, sola y centrada."""
+    a = np.array(_del_juego("grow_saku"))[:, 8:]
+    return _abajo(Image.fromarray(a), 32)
+
+
+DIBUJOS.update({"op_pino": pino_nevado, "op_palmera": palmera_del_juego, "op_naranjo": naranjo_del_juego,
+                "op_helecho": mata_del_juego, "op_rnieve": roca_nevada_del_juego,
+                "op_tempano": tempano_del_juego,
+                "op_sillar": lambda: _trozo("cliff02gs", 32, 16, y=0),           # la roca gris de Johto
+                "op_estacas": lambda: _trozo("fence_b", 16, 32),                 # la valla de madera
+                "op_verja": lambda: _trozo("fence_a", 16, 16),                   # la valla blanca
+                "op_lapida": _lapida_del_juego})                                  # la piedra tallada
 
 
 # las piezas del barco de Alvida, recortadas de la lámina por barco_recortar.py ("a_" + nombre)

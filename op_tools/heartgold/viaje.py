@@ -112,6 +112,7 @@ def _juego(phg):
     _JUEGO["modelos"] = nsbmd.narc_leer(open(os.path.join(base, "0"), "rb").read())[0]
     d = nsbmd.narc_leer(open(os.path.join(base, "4"), "rb").read())[0][2]
     _JUEGO["texturas"] = nsbmd.texturas(d, nsbmd.u32(d, 16))
+    texturas_op.cargar_juego(phg)
 
 
 def _textura(nombre):
