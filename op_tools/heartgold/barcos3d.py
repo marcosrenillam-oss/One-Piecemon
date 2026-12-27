@@ -198,6 +198,16 @@ def mas_animaciones(destino, cuantas=48):
                 f.write(s.replace(antes, despues))
 
 
+def dibujar_enteros(destino, huecos):
+    """El juego guarda por cada hueco qué piezas de material y malla dibuja (bm_field_matshp.dat). En un
+    hueco prestado esa lista es la del edificio antiguo: se deja en blanco para que dibuje el modelo entero."""
+    ruta = os.path.join(destino, "files", "fielddata", "build_model", "bm_field_matshp.dat")
+    d = bytearray(open(ruta, "rb").read())
+    for h in huecos:
+        struct.pack_into("<HH", d, 4 + 4 * h, 0, 0xFFFF)
+    open(ruta, "wb").write(d)
+
+
 def anadir_modelos(destino, laminas, info, nodos, material):
     """Pone los modelos de cada barco. Devuelve {barco: ([casco, vela], tamaño)}."""
     mas_animaciones(destino)

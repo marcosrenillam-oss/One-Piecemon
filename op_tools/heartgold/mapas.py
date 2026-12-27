@@ -14,6 +14,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import barcos3d
+import objetos3d
 import nsbmd
 import fieras
 import texturas_op
@@ -507,6 +508,7 @@ def construir_mundo(destino, mundo, lands, mats, info, nodos, ruta_tex, todas):
                 edif = [(mid, -256 + 16 * (bx - 32 * cx), y[0] if y else SUELO, -256 + 16 * (by - 32 * cy), *y[1:])
                         for mid, bx, by, *y in isla["edificios"]
                         if 32 * cx <= bx < 32 * cx + 32 and 32 * cy <= by < 32 * cy + 32]
+                assert len(edif) <= objetos3d.POR_TROZO, "%s: %d objetos en un trozo" % (isla["clave"], len(edif))
                 celdas[x, y] = trozo_de_tierra("op_%s%d" % (isla["clave"], n), lz, permisos, edif)
                 n += 1
         print("isla %-10s %d trozos" % (isla["nombre"], n))
@@ -556,7 +558,10 @@ def construir(destino):
         todas = nsbmd.narc_leer(f.read())[0][2]
     laminas = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "heartgold", "laminas")
     naves = barcos3d.anadir_modelos(destino, laminas, info, nodos, mats["fence_b"]["bloque"])
-    assert not {e[0] for isla in ISLAS for e in isla["edificios"]} & set(barcos3d.HUECOS), "hueco de barco en uso"
+    assert not {e[0] for isla in ISLAS for e in isla["edificios"]} & set(barcos3d.HUECOS + objetos3d.HUECOS), \
+        "hueco prestado en uso"
+    objetos3d.poner(ISLAS, objetos3d.anadir_modelos(destino))
+    barcos3d.dibujar_enteros(destino, barcos3d.HUECOS + objetos3d.HUECOS)
     for isla in ISLAS:                             # los barcos amarrados: casco y velas, a ras de agua
         for nombre, x, z, _ in isla.get("barcos", ()):
             piezas, escala = naves[nombre]
