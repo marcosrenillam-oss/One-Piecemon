@@ -223,7 +223,7 @@ def _la_mayor(img):
     return Image.fromarray(a[ys.min():ys.max() + 1, xs.min():xs.max() + 1], "RGBA")
 
 
-def _sin_papel(img, lamina, caja, margen=10, desde=0.0):
+def _sin_papel(img, lamina, caja, margen=10, desde=0.0, minimo=45):
     """Fuera el papel que queda encerrado (entre las piernas, bajo el arma): es del mismo color
     que el del borde del recorte, así que la ropa blanca, que es más azulada, se salva."""
     A = np.array(lamina.crop(caja)).astype(int)
@@ -236,7 +236,7 @@ def _sin_papel(img, lamina, caja, margen=10, desde=0.0):
     cerca = (np.abs(rgb - papel).max(axis=2) <= margen) & crema & (a[..., 3] > 0)
     etq, tam = L._componentes(cerca)
     for i in range(1, len(tam)):
-        if tam[i] >= 45 and np.nonzero(etq == i)[0].min() >= desde * a.shape[0]:
+        if tam[i] >= minimo and np.nonzero(etq == i)[0].min() >= desde * a.shape[0]:
             a[etq == i, 3] = 0
     ys, xs = np.nonzero(a[..., 3])
     return Image.fromarray(a[ys.min():ys.max() + 1, xs.min():xs.max() + 1], "RGBA")
@@ -341,10 +341,24 @@ VARIOS.update({
     "bandido": ("bandidos", (224, 440, 324, 598), (562, 440, 664, 598)),
 })
 
-PAPEL_DENTRO = ("zoro_asura", "zoro_rey", "chopper_jump", "chopper_arm", "chopper_horn")
+PAPEL_DENTRO = ("zoro_asura", "zoro_rey", "chopper_jump", "chopper_arm", "chopper_horn",
+                "sanji", "sanji_diable", "sanji_ifrit", "sanji_raid")
 
 COLUBO = {"garp": ((105, 311, 199, 397), (105, 401, 199, 489)), "dadan": ((616, 311, 710, 397), (616, 401, 710, 489)),
           "ace": ((1126, 311, 1219, 397), (1126, 401, 1219, 489)), "sabo": ((105, 737, 199, 831), (105, 836, 199, 925))}
+
+
+def _sin_tarima(img):
+    """Fuera la tarima parda que la casilla de Garp trae entre las botas."""
+    a = np.array(img).copy()
+    r, g, b = (a[..., i].astype(int) for i in range(3))
+    pardo = (r > 140) & (r < 210) & (g > 115) & (g < 175) & (b > 85) & (b < 145) & (r - b > 35)
+    papel = (r > 230) & (g > 215) & (b > 180) & (r - b > 30) & (r - b < 60)
+    fuera = pardo | papel
+    fuera[: a.shape[0] - a.shape[0] // 8] = False
+    a[fuera, 3] = 0
+    ys, xs = np.nonzero(a[..., 3])
+    return Image.fromarray(a[ys.min():ys.max() + 1, xs.min():xs.max() + 1], "RGBA")
 
 
 def _sin_sombra(img, recorta=True):
@@ -415,6 +429,8 @@ def _piezas(clave, forma):
     if clave in COLUBO:
         ruta = os.path.join(AQUI, "..", "..", "heartgold", "laminas", "colubo_combate.webp")
         fr, es = (_corta(ruta, c, clave) for c in COLUBO[clave])
+        if clave == "garp":
+            fr, es = _sin_tarima(fr), _sin_tarima(es)
         return fr, es, {}
     if clave in HOJAS:
         fr, es = (_corta(os.path.join(TC.REF, "combate_" + clave + ".webp"), c, clave) for c in HOJAS[clave])
@@ -462,6 +478,8 @@ def _piezas(clave, forma):
         if clave in PAPEL_DENTRO:
             lam = Image.open(ruta).convert("RGB")
             fr, es = (_sin_papel(im, lam, c, 14) for im, c in zip((fr, es), cajas))
+            if clave.startswith("sanji"):                   # y las motas claras de entre los pies
+                fr, es = (_sin_papel(im, lam, c, 40, 0.75, 6) for im, c in zip((fr, es), cajas))
         if clave in FAUNA:
             fr, es = (_sin_suelo(_sin_matas(im, clave), clave) for im in (fr, es))
         return fr, es, {}
