@@ -1180,15 +1180,14 @@ def little_garden():
         while p.g[z][x1] in "~:" and x1 < x0 + 8 and (p.g[z + 2][x1] == "~" or p.g[z - 1][x1] == "~"):
             x1 += 1
         p.caja(x0, z, x1, z + 2, "=")
-    mata("op_cascada", 54.0, 14.6, 32, 40, 4, 16.0, (0, 0, 32, 32))
 
     # la cala de llegada: arena, el muelle y el agua
     for z0, x0, x1, z1 in ((76, 33, 60, 79), (79, 34, 61, 85)):
         p.caja(x0, z0, x1, z1, "a")
     p.caja(36, 84, 60, 96, "~")
     p.caja(34, 87, 62, 96, "~")
-    p.caja(44, 80, 46, 90, "=")
     camino((43, 80), (43, 71))
+    p.caja(44, 80, 46, 90, "=")                  # el muelle, encima del camino
 
     # ---- campamento de Dorry: el cráneo con cuernos, su carpa, la hoguera y la empalizada azul
     mata("op_craneo", 18.0, 36.6, 128, 112, 30, 16.0, (0, 0, 64, 64))
@@ -1371,12 +1370,10 @@ def isla_drum():
         mata("op_copo", x0 + 1.0, 24.1, 16, 32, 2, 16.0, (0, 0, 16, 32))
         p.bloqueos.update(((x0, 23), (x0 + 1, 23)))
 
-    # ---- Bighorn (oeste): los grandes cuernos sobre la casa principal y el puesto de la Cruz
+    # ---- Bighorn (oeste): la casa de Dalton y las de alrededor
     for x, z in ((11, 52), (31, 52), (11, 64), (31, 64), (22, 64)):
         choza(x, z)
     choza(22, 52)                                # la casa de Dalton
-    mata("op_cuernos", 23.0, 50.4, 64, 32, 6, 62.0, (0, 0, 64, 32))
-    mata("op_cruz", 12.0, 51.6, 16, 16, 2, 58.0, (0, 0, 16, 16))
     for x in list(range(6, 16)) + list(range(19, 28)):        # la valla de piedra, con su entrada
         if x not in (13, 14):
             mata("op_sillar", x + 0.5, 46.0, 16, 12, 3, 16.0, (0, 0, 16, 16))
@@ -1388,12 +1385,9 @@ def isla_drum():
     for x, z in ((68, 70), (78, 69), (86, 72), (70, 78), (82, 78)):
         choza(x, z)
     # ---- la cabaña del médico y su árbol
-    choza(14, 66)
+    choza(17, 64)
     mata("op_aseco", 9.0, 68.0, 32, 64, 14)
     p.bloqueos.add((8, 67))
-    # el teleférico, colgado sobre las paredes del este
-    for x, z, h in ((70.0, 30.0, 70.0), (82.0, 40.0, 56.0)):
-        mata("op_cable", x, z, 32, 32, 4, h, (0, 0, 32, 32))
 
     # el pinar y las rocas: todo lo que no es camino, aldea ni claro
     claros = ((8, 46, 34, 66), (66, 45, 90, 80), (8, 60, 22, 72), (36, 76, 56, 82), (30, 56, 42, 70),
