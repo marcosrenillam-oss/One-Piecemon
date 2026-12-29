@@ -85,9 +85,9 @@ encienden de noche y el agua gira en el Monte Remolino (son adornos del propio j
 
 ## Los barcos amarrados
 
-Cada puerto tiene el barco de su banda. Son barcos 3D del propio juego (el velero de Ciudad Olivo)
-con el casco de los colores de la banda y la vela recortada de tus láminas; la barca de pesca va sin
-vela añadida. Se miran pulsando A desde el muelle o desde tu barca:
+Cada puerto tiene el barco de su banda. Son modelos 3D con la forma de tus diseños: el casco, la
+cubierta, los mástiles y las velas salen de la vista de lado de tus láminas. La barca de pesca es la
+del juego. Se miran pulsando A desde el muelle o desde tu barca:
 
 | Puerto | Barcos |
 |---|---|
@@ -101,6 +101,22 @@ vela añadida. Se miran pulsando A desde el muelle o desde tu barca:
 
 **Me faltan láminas** del barco de Buggy, de Wapol, de Baroque Works (Crocodile) y del de Dorry y Brogy.
 Si me las pasas, van a su puerto.
+
+## Los fondos de combate
+
+Donde tus láminas traen escenas de combate, el fondo sale de ellas (quitando personajes y marcadores):
+
+| Sitio | Lámina |
+|---|---|
+| Villa Syrup | Usopp |
+| Baratie | Sanji |
+| Barco de Alvida | Zoro |
+| Isla Conomi (Arlong Park) | Nami |
+| Loguetown | Smoker |
+| Alabasta | Fauna de Alabasta |
+
+En los demás sitios se ve el fondo original del juego (pradera, ciudad, montaña, bosque, nieve o
+interior). Si me pasas escenas de esos sitios, las pongo.
 
 ## Evoluciones, estados y trajes
 

@@ -27,7 +27,7 @@ ZONAS = {
     "shells": ("T22", 10, ("RATTATA", "ARBOK", "RATICATE"), [(56, 72, 61, 75), (72, 57, 77, 60), (53, 45, 58, 48)]),
     "orange": ("R29", 14, ("SPEAROW", "EKANS", "FEAROW"), [(83, 44, 88, 47), (59, 45, 64, 48), (34, 43, 39, 46)]),
     "syrup": ("T27", 18, ("EKANS", "FEAROW", "ARBOK"), [(80, 74, 87, 78), (75, 42, 82, 46), (87, 42, 94, 46)]),
-    "conomi": ("T24", 28, ("FEAROW", "RATICATE", "EKANS"), [(78, 76, 85, 80), (59, 81, 66, 85), (107, 72, 114, 76)]),
+    "conomi": ("T24", 28, ("FEAROW", "RATICATE", "EKANS"), [(79, 63, 86, 67), (41, 69, 48, 73), (107, 72, 114, 76)]),
     "loguetown": ("R30", 32, ("RATTATA", "RATICATE", "FEAROW"), [(33, 78, 40, 82), (120, 78, 127, 82)]),
     # Grand Line: en Whiskey Peak rondan los cazarrecompensas sin nombre
     "little": ("R31", 44, ("PARAS", "VENOMOTH", "DIGLETT"), [(65, 88, 69, 93), (86, 63, 92, 67), (76, 41, 81, 45)]),
