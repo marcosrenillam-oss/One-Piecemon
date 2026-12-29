@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Los barcos amarrados de cada puerto: dónde va cada uno y qué se lee al mirarlo.
 
-Se ven como modelos 3D del propio juego con los colores y las velas de cada banda (barcos3d.py).
+Se ven como modelos 3D hechos con la vista de perfil de las láminas de cada banda (barcos3d.py).
 No hay lámina del barco de Buggy, de Wapol ni de Baroque Works: en esos puertos queda un pesquero."""
 import barcos3d
 

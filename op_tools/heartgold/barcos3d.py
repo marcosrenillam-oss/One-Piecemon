@@ -1,40 +1,50 @@
 #!/usr/bin/env python3
-"""Los barcos amarrados son modelos 3D, no dibujos sueltos: el casco es el velero del propio juego
-(as_yacht, el de Ciudad Olivo) con los colores de cada banda, y encima van sus velas y su bandera,
-recortadas de las láminas del usuario y puestas como una pieza más del modelo.
+"""Los barcos amarrados son modelos 3D hechos a partir de la vista de perfil de cada barco en las
+láminas del usuario: el casco tiene volumen (proa en punta, costados abiertos, castillos), encima va
+una cubierta con las tablas del propio juego y sobre ella el aparejo con sus velas y banderas.
 
 Ocupan el sitio de edificios de ciudades de Johto que aquí no existen, en el archivo de edificios del
-exterior (files/a/0/4/0 y su lista de animaciones, files/a/1/0/7): el juego los carga y los anima
-igual que a los suyos. (Añadirlos al final, a partir del 340, cuelga el juego.)"""
+exterior (files/a/0/4/0 y su lista de animaciones, files/a/1/0/7): el juego los carga igual que a los
+suyos. (Añadirlos al final, a partir del 340, cuelga el juego.)"""
+import math
 import os
 import struct
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageEnhance
 
 import nsbmd
+import texturas_op
 
-VELERO = 119                    # as_yacht
 # los huecos: edificios de Ciudad Trigal, Ciudad Orquídea y compañía
 HUECOS = list(range(251, 262)) + list(range(284, 291))
 
-# nombre: (tamaño, color del casco, color de la madera, lámina, recuadro de la vela y la bandera,
-#          ancho de la vela en el juego, a unidades de 16 por casilla)
-# La memoria de vídeo va justa: el pesquero va sin vela (le vale la del velero) y los dos de la
-# Marina comparten la misma.
-BARCOS = {
-    "redforce": (1.3, (176, 48, 40), (214, 150, 60), "rojo", (295, 505, 562, 767), 58),
-    "bezan": (1.1, (66, 56, 84), (176, 132, 52), "syrup", (964, 218, 1078, 330), 46),
-    "dreadnaught": (1.3, (74, 62, 60), (132, 52, 44), "baratie", (795, 106, 927, 238), 56),
-    "mihawk": (0.65, (64, 50, 70), (110, 44, 52), "baratie", (813, 319, 907, 405), 36),
-    "sabagashira": (1.0, (222, 170, 40), (170, 92, 40), "baratie", (838, 519, 884, 590), 26),
-    "fullbody": (0.9, (200, 214, 236), (44, 84, 160), "arlong", (152, 498, 240, 589), 44),
-    "shark": (1.1, (130, 122, 156), (132, 60, 52), "arlong", (143, 229, 247, 318), 50),
-    "marina": (1.0, (206, 220, 240), (36, 78, 150), "arlong", (152, 498, 240, 589), 46),
-    "pesquero": (0.65, (150, 96, 58), (102, 62, 40), None, None, 0),
-}
+# La memoria de vídeo de la DS va muy justa (si se pasa, lo último en cargar, tu barco, sale a
+# rayas negras): cada barco gasta según su tamaño. (casco, aparejo) en téxeles.
+def tamanos(largo):
+    if largo >= 120:
+        return (128, 16), (64, 64)
+    if largo >= 90:
+        return (128, 16), (64, 32)
+    return (64, 16), (32, 32)
 
-LADO = 64                       # las velas: textura de 64 de alto y 64 (32 las estrechas) de ancho, 16 colores
+
+# nombre: (tamaño, largo en el juego, manga, lámina, x0, y0, x1, cubierta, agua, castillos)
+# Las medidas son puntos de la lámina del usuario, sobre la vista de perfil con la proa a la
+# izquierda: de arriba (y0) a la cubierta va el aparejo y de la cubierta al agua, el casco.
+# Los castillos (xa, xb, techo) son lo que sube por encima de la cubierta y forma parte del casco:
+# el castillo de popa, los mascarones de cabeza de gato, pez o tiburón.
+BARCOS = {
+    "redforce": (1.3, 136, 17, "rojo", 806, 20, 1432, 296, 402, ((1318, 1432, 205), (868, 946, 250))),
+    "bezan": (1.1, 104, 15, "syrup", 931, 622, 1104, 740, 773, ((931, 972, 682), (1038, 1104, 712))),
+    "dreadnaught": (1.3, 136, 17, "baratie", 990, 136, 1230, 252, 284, ((1148, 1230, 218),)),
+    "mihawk": (0.65, 64, 10, "baratie", 1032, 334, 1180, 454, 480, ()),
+    "sabagashira": (1.0, 100, 16, "baratie", 1003, 522, 1228, 636, 669, ((1003, 1072, 590), (1166, 1228, 596))),
+    "fullbody": (0.9, 96, 14, "baratie", 1004, 716, 1218, 846, 879, ((1150, 1218, 826),)),
+    "shark": (1.1, 104, 16, "arlong", 262, 236, 390, 346, 370, ((262, 306, 308), (352, 390, 326))),
+    "marina": (1.0, 100, 15, "arlong", 262, 514, 386, 608, 629, ((346, 386, 588),)),
+    "pesquero": (0.65, 62, 11, "arlong", 268, 748, 380, 820, 843, ()),
+}
 
 
 def _bgr555(c):
@@ -54,70 +64,21 @@ def _tono(color, luz):
     return tuple(int(c * k) for c in color)
 
 
-def _paleta_casco(pal, casco, madera):
-    """Los blancos y grises del velero toman el color del casco; los marrones, el de la madera."""
-    out = bytearray()
-    for k in range(len(pal) // 2):
-        r, g, b = _rgb(struct.unpack_from("<H", pal, 2 * k)[0])
-        luz = (0.3 * r + 0.59 * g + 0.11 * b) / 255
-        gris = max(r, g, b) - min(r, g, b) <= 40
-        if k and gris and 0.28 < luz:
-            r, g, b = _tono(casco, luz)
-        elif k and r > b + 30 and 0.12 < luz < 0.6:                   # la madera de la cubierta
-            r, g, b = _tono(madera, min(1.0, luz * 1.6))
-        out += struct.pack("<H", _bgr555((r, g, b)))
-    return bytes(out)
-
-
-def _renombrar(mdl, cambios):
-    """Cambia en un bloque MDL0 los nombres de las texturas y paletas que piden sus materiales
-    (no los de los materiales, que usan las animaciones)."""
-    mdl = bytearray(mdl)
-    n = mdl[9]
-    base = 8 + 8 + 4 * (n + 1) + 4 + 16 * n          # MDL0, diccionario de modelos
-    modelo = nsbmd.u32(mdl, 8 + 8 + 4 * (n + 1) + 4)
-    mat = modelo + nsbmd.u32(mdl, modelo + 8)
-    del base
-    for o in (mat + nsbmd.u16(mdl, mat), mat + nsbmd.u16(mdl, mat + 2)):
-        cuantos = mdl[o + 1]
-        ref = o + nsbmd.u16(mdl, o + 6)
-        elem, nombres = nsbmd.u16(mdl, ref), ref + nsbmd.u16(mdl, ref + 2)
-        entradas = []
-        for i in range(cuantos):
-            nom = bytes(mdl[nombres + 16 * i:nombres + 16 * i + 16]).rstrip(b"\0").decode("latin1")
-            entradas.append((cambios.get(nom, nom), bytes(mdl[ref + 4 + elem * i:ref + 4 + elem * (i + 1)])))
-        nuevo = nsbmd.diccionario(entradas)
-        mdl[o:o + len(nuevo)] = nuevo
-    return bytes(mdl)
-
-
 def _juntar(mdl, tex0):
     """Un BMD0 con su modelo y sus texturas."""
     cab = struct.pack("<4sHHIHH", b"BMD0", 0xFEFF, 2, 24 + len(mdl) + len(tex0), 16, 2)
     return cab + struct.pack("<II", 24, 24 + len(mdl)) + mdl + tex0
 
 
-def _casco(yate, k, casco, madera):
-    o_mdl, o_tex = nsbmd.u32(yate, 16), nsbmd.u32(yate, 20)
-    tex, plt = nsbmd.texturas(yate, o_tex)
-    paleta = "op_c%d_pl" % k
-    # la imagen es la misma para todos (una sola copia en la memoria de vídeo): cambia la paleta
-    bandera, colores = plt.pop("as_yacht_pl")
-    plt[paleta] = (bandera, _paleta_casco(colores, casco, madera))
-    mdl = yate[o_mdl:o_mdl + nsbmd.u32(yate, o_mdl + 4)]
-    mdl = _renombrar(mdl, {"as_yacht_pl": paleta})
-    return _juntar(mdl, nsbmd.btx_escribir(tex, plt)[20:])
-
-
-def aparejo(laminas, lamina, caja, lado):
-    """La vela y la bandera del dibujo del usuario, sin el papel de alrededor, en lado x 64."""
-    a = np.array(Image.open(os.path.join(laminas, "barcos_%s.webp" % lamina)).convert("RGB").crop(caja)).astype(int)
+def _sin_papel(a):
+    """La vista de la lámina con el papel de alrededor transparente (RGBA)."""
     orla = np.concatenate([a[0], a[:, 0], a[:, -1]])
     fondo = np.median(orla, axis=0)
-    igual = np.abs(a - fondo).max(axis=2) <= 30
+    igual = np.abs(a - fondo).max(axis=2) <= 34
     if fondo.min() > 215:
-        igual |= (a.min(axis=2) > 226) & (a.max(axis=2) - a.min(axis=2) < 12)
-    # solo es fondo lo que se alcanza desde el borde (las velas también son blancas)
+        igual |= (a.min(axis=2) > 222) & (a.max(axis=2) - a.min(axis=2) < 16)
+    # solo es fondo lo que se alcanza desde el borde (las velas también son blancas) y los huecos
+    # grandes entre palos y jarcias
     fuera = np.zeros_like(igual)
     fuera[0], fuera[-1], fuera[:, 0], fuera[:, -1] = igual[0], igual[-1], igual[:, 0], igual[:, -1]
     while True:
@@ -130,19 +91,36 @@ def aparejo(laminas, lamina, caja, lado):
         if (mas == fuera).all():
             break
         fuera = mas
-    rgba = np.dstack([a, np.where(fuera, 0, 255)]).astype(np.uint8)
-    im = Image.fromarray(rgba, "RGBA")
-    im = im.crop(im.getbbox())
-    k = min(lado / im.width, LADO / im.height)
-    w, h = max(1, round(im.width * k)), max(1, round(im.height * k))
-    peq = im.resize((w, h), Image.LANCZOS)
-    out = Image.new("RGBA", (lado, LADO))
-    out.paste(peq, ((lado - w) // 2, LADO - h))          # apoyada abajo, centrada
-    return out, (w, h)
+    if fondo.min() <= 215:                       # sobre fondo oscuro no hay blancos que confundir
+        fuera = igual
+    else:                                        # papel encerrado entre cabos: es más blanco que una vela
+        fuera = fuera | (a.min(axis=2) > 247)
+    return np.dstack([a, np.where(fuera, 0, 255)]).astype(np.uint8)
+
+
+def vistas(laminas, ficha):
+    """Del perfil del usuario salen dos dibujos: el casco (con sus castillos) y el aparejo."""
+    _, _, _, lamina, x0, y0, x1, yc, ya, castillos = ficha
+    im = Image.open(os.path.join(laminas, "barcos_%s.webp" % lamina)).convert("RGB")
+    a = _sin_papel(np.array(im.crop((x0 - 3, y0 - 3, x1 + 3, ya))).astype(int))[3:, 3:-3]
+    alto_casco = ya - min([yc] + [t for _, _, t in castillos])
+    casco = a[ya - y0 - alto_casco:].copy()
+    aparejo = a[:yc - y0].copy()
+    en_castillo = np.zeros(a.shape[:2], bool)
+    for xa, xb, t in castillos:
+        en_castillo[t - y0:, xa - x0:xb - x0] = True
+    aparejo[en_castillo[:yc - y0]] = 0
+    fuera = ~en_castillo[ya - y0 - alto_casco:]
+    fuera[alto_casco - (ya - yc):] = False
+    casco[fuera] = 0
+    tam_casco, tam_aparejo = tamanos(ficha[1])
+    return (Image.fromarray(casco).resize(tam_casco, Image.LANCZOS),
+            Image.fromarray(aparejo).resize(tam_aparejo, Image.LANCZOS))
 
 
 def _textura_rgba(im):
-    a = np.array(im)
+    """Textura de 16 colores (el 0, transparente) de cualquier tamaño potencia de dos."""
+    a = np.array(im.convert("RGBA"))
     solido = a[..., 3] >= 128
     pix = Image.fromarray(a[..., :3][solido][None, :, :])
     pal = pix.quantize(15, Image.MEDIANCUT, dither=Image.NONE)
@@ -150,34 +128,108 @@ def _textura_rgba(im):
     dif = ((a[..., None, :3].astype(int) - cols[None, None]) ** 2).sum(axis=-1)
     idx = np.where(solido, dif.argmin(axis=-1) + 1, 0).astype(np.uint8).ravel()
     datos = bytes((idx[0::2] | (idx[1::2] << 4)).astype(np.uint8))
-    ancho = im.width
-    param = ((ancho.bit_length() - 4) << 20) | (3 << 23) | (3 << 26) | (1 << 29)
+    ancho, alto = im.size
+    param = ((ancho.bit_length() - 4) << 20) | ((alto.bit_length() - 4) << 23) | (3 << 26) | (1 << 29)
     paleta = struct.pack("<H", _bgr555((255, 0, 255)))
     paleta += b"".join(struct.pack("<H", _bgr555(tuple(int(v) for v in c))) for c in cols)
     paleta += b"\0" * (32 - len(paleta))
-    return (param, 0x80008000 | ancho | (LADO << 11), datos), (0, paleta)
+    return (param, 0x80008000 | ancho | (alto << 11), datos), (0, paleta)
 
 
-def _vela(k, dibujo, im, tam, ancho, info, nodos, material):
-    """Un plano de pie, mirando al sur (a la cámara), con la vela pintada. Las que comparten dibujo
-    comparten también la textura."""
-    nombre, paleta = "op_v%d" % dibujo, "op_v%d_pl" % dibujo
-    tex, plt = _textura_rgba(im)
-    w, h = tam
-    bloque = bytearray(material)
-    lado = im.width
-    struct.pack_into("<HH", bloque, 32, lado, LADO)
-    struct.pack_into("<ii", bloque, 36, 4096, 4096)
-    escala = ancho / w
-    medio, alto = lado * escala / 2, LADO * escala
-    base = 24.0                                                  # la cubierta del velero
-    z, x = 2.0, 4.0                                              # por delante del mástil
-    cara = [((x - medio, base + alto, z - 6), (0, 0)), ((x - medio, base, z), (0, LADO)),
-            ((x + medio, base, z), (lado, LADO)), ((x + medio, base + alto, z - 6), (lado, 0))]
-    grupo = dict(mat="m_" + nombre, tex=nombre, plt=paleta, bloque=bytes(bloque), caras=[cara])
-    bmd = nsbmd.modelo("op_vela%d" % k, [grupo], info, nodos)
+def _manga(u):
+    """Media anchura del casco a lo largo (0 proa, 1 popa): proa en punta y popa redondeada."""
+    if u < 0.34:
+        return 0.08 + 0.92 * math.sin(u / 0.34 * math.pi / 2) ** 0.8
+    if u > 0.84:
+        return 1.0 - (u - 0.84) / 0.16 * 0.4
+    return 1.0
+
+
+def _mallas(ficha):
+    """Las caras del barco: costados del casco (con volumen), cubierta de tablas, cierres de popa
+    y de los castillos, y el aparejo, algo abombado y echado hacia atrás para que la cámara lo vea."""
+    _, largo, manga, _, x0, y0, x1, yc, ya, castillos = ficha
+    k = largo / (x1 - x0)
+    alto_casco = (ya - min([yc] + [t for _, _, t in castillos])) * k
+    cubierta = (ya - yc) * k
+    alto_tela = min((yc - y0) * k, 76.0)
+    casco, tablas, tela = [], [], []
+    (ancho_casco, alto_t_casco), (ancho_tela, alto_t) = tamanos(largo)
+    n = 16
+    cortes = {0.0, 1.0} | {i / n for i in range(n + 1)}
+    for xa, xb, _ in castillos:
+        cortes |= {(xa - x0) / (x1 - x0), (xb - x0) / (x1 - x0)}
+    cortes = sorted(min(1.0, max(0.0, c)) for c in cortes)
+
+    def piso(u):
+        x = x0 + u * (x1 - x0)
+        techos = [t for xa, xb, t in castillos if xa <= x <= xb]
+        return (ya - min(techos)) * k if techos else cubierta
+
+    def t_de(y):
+        return alto_t_casco * (alto_casco - y) / alto_casco
+
+    pisos = []
+    for ua, ub in zip(cortes, cortes[1:]):
+        if ub - ua < 1e-6:
+            continue
+        xa, xb = -largo / 2 + largo * ua, -largo / 2 + largo * ub
+        wa, wb = manga * _manga(ua), manga * _manga(ub)
+        sa, sb = ancho_casco * ua, ancho_casco * ub
+        for lado in (1, -1):
+            # bajo la cubierta el costado se abre hacia arriba, como un casco
+            casco.append([((xa, 0, lado * wa * 0.62), (sa, alto_t_casco)), ((xb, 0, lado * wb * 0.62), (sb, alto_t_casco)),
+                          ((xb, cubierta, lado * wb), (sb, t_de(cubierta))),
+                          ((xa, cubierta, lado * wa), (sa, t_de(cubierta)))])
+            if alto_casco > cubierta + 0.5:        # borda y castillos, en vertical
+                casco.append([((xa, cubierta, lado * wa), (sa, t_de(cubierta))),
+                              ((xb, cubierta, lado * wb), (sb, t_de(cubierta))),
+                              ((xb, alto_casco, lado * wb), (sb, 0)), ((xa, alto_casco, lado * wa), (sa, 0))])
+        h = piso((ua + ub) / 2) - 1.5
+        largo_t = min(16.0, xb - xa)
+        for za, zb in ((-wa * 0.95, 0), (0, wa * 0.95)):
+            s1 = largo_t
+            t1 = min(16.0, zb - za)
+            tablas.append([((xa, h, za), (0, 0)), ((xa, h, zb), (0, t1)),
+                           ((xb, h, zb * wb / wa), (s1, t1)), ((xb, h, za * wb / wa), (s1, 0))])
+        pisos.append((xa, h, wa * 0.95))
+    # el frente de cada castillo y el espejo de popa, de tablas
+    saltos = [(x, min(a, b), max(a, b), w) for (_, a, _), (x, b, w) in zip(pisos, pisos[1:]) if abs(a - b) > 1]
+    saltos.append((largo / 2, 0.5, pisos[-1][1], manga * _manga(1.0) * 0.8))
+    for x, abajo, arriba, w in saltos:
+        alto = min(16.0, arriba - abajo)
+        for za, zb in ((-w, 0), (0, w)):
+            ancho_t = min(16.0, zb - za)
+            tablas.append([((x, abajo, za), (0, alto)), ((x, abajo, zb), (ancho_t, alto)),
+                           ((x, arriba, zb), (ancho_t, 0)), ((x, arriba, za), (0, 0))])
+    m = 6
+    base = cubierta - 1.0
+    for i in range(m):
+        ua, ub = i / m, (i + 1) / m
+        xa, xb = -largo / 2 + largo * ua, -largo / 2 + largo * ub
+        za, zb = 4.5 * math.sin(math.pi * ua), 4.5 * math.sin(math.pi * ub)
+        tela.append([((xa, base + alto_tela, za - 7), (ancho_tela * ua, 0)), ((xa, base, za), (ancho_tela * ua, alto_t)),
+                     ((xb, base, zb), (ancho_tela * ub, alto_t)), ((xb, base + alto_tela, zb - 7), (ancho_tela * ub, 0))])
+    return casco, tela, tablas
+
+
+def _barco(k, ficha, laminas, info, nodos, material, cubierta):
+    """Un modelo 3D entero con sus tres texturas: casco y aparejo del dibujo, tablas del juego."""
+    casco, aparejo = vistas(laminas, ficha)
+    imagenes = {"op_bc%d" % k: casco, "op_bv%d" % k: aparejo, "op_btab": cubierta}
+    tex, plt = {}, {}
+    for nombre, im in imagenes.items():
+        tex[nombre], plt[nombre + "_pl"] = _textura_rgba(im)
+    grupos = []
+    for nombre, caras in zip(imagenes, _mallas(ficha)):
+        ancho, alto = imagenes[nombre].size
+        bloque = bytearray(material)
+        struct.pack_into("<HH", bloque, 32, ancho, alto)
+        struct.pack_into("<ii", bloque, 36, 4096, 4096)
+        grupos.append(dict(mat="m_" + nombre, tex=nombre, plt=nombre + "_pl", bloque=bytes(bloque), caras=caras))
+    bmd = nsbmd.modelo("op_barco%d" % k, grupos, info, nodos)
     mdl = bmd[nsbmd.u32(bmd, 16):]
-    return _juntar(mdl, nsbmd.btx_escribir({nombre: tex}, {paleta: plt})[20:])
+    return _juntar(mdl, nsbmd.btx_escribir(tex, plt)[20:])
 
 
 def mas_animaciones(destino, cuantas=48):
@@ -209,26 +261,22 @@ def dibujar_enteros(destino, huecos):
 
 
 def anadir_modelos(destino, laminas, info, nodos, material):
-    """Pone los modelos de cada barco. Devuelve {barco: ([casco, vela], tamaño)}."""
+    """Pone los modelos de cada barco. Devuelve {barco: ([modelo], escala)}."""
     mas_animaciones(destino)
     base = os.path.join(destino, "files", "a")
     ruta_m, ruta_a = os.path.join(base, "0", "4", "0"), os.path.join(base, "1", "0", "7")
     modelos, fnt = nsbmd.narc_leer(open(ruta_m, "rb").read())
     anims, fnt_a = nsbmd.narc_leer(open(ruta_a, "rb").read())
-    yate, quieto = modelos[VELERO], anims[0]
-    out, huecos, dibujos = {}, iter(HUECOS), []
-    for k, (nombre, (escala, casco, madera, lamina, caja, ancho)) in enumerate(BARCOS.items()):
+    quieto = anims[0]
+    # tablas del juego, más oscuras que las de los muelles para que no se confundan
+    cubierta = texturas_op._del_juego("bridge_c").convert("RGBA").crop((0, 0, 16, 16))
+    cubierta = ImageEnhance.Brightness(cubierta).enhance(0.72)
+    out, huecos = {}, iter(HUECOS)
+    for k, (nombre, ficha) in enumerate(BARCOS.items()):
         c = next(huecos)
-        modelos[c], anims[c] = _casco(yate, k, casco, madera), anims[VELERO]
-        out[nombre] = ([c], escala)
-        if lamina:
-            if (lamina, caja) not in dibujos:
-                dibujos.append((lamina, caja))
-            im, tam = aparejo(laminas, lamina, caja, 32 if ancho <= 40 else 64)
-            v = next(huecos)
-            modelos[v], anims[v] = _vela(k, dibujos.index((lamina, caja)), im, tam, ancho, info, nodos, material), quieto
-            out[nombre][0].append(v)
+        modelos[c], anims[c] = _barco(k, ficha, laminas, info, nodos, material, cubierta), quieto
+        out[nombre] = ([c], 1.0)
     open(ruta_m, "wb").write(nsbmd.narc_escribir(modelos, fnt))
     open(ruta_a, "wb").write(nsbmd.narc_escribir(anims, fnt_a))
-    print("barcos 3D: %d modelos" % sum(len(m) for m, _ in out.values()))
+    print("barcos 3D: %d modelos" % len(out))
     return out
