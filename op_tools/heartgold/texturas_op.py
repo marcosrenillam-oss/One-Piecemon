@@ -569,7 +569,30 @@ def laboon():
     ox, oy = (128 - mini.shape[1]) // 2, 127 - mini.shape[0]          # la fila de abajo, libre
     for y, x in zip(*np.nonzero(mini)):
         im.putpixel((ox + int(x), oy + int(y)), tuple(int(v) for v in pal[mini[y, x] - 1]))
+    _sin_recuadro(im)
     return im
+
+
+def _sin_recuadro(im):
+    """La lámina trae un recuadro y su raya asomaba por los lados de la ballena: en las filas donde
+    aparece, la silueta vuelve a ir de la fila de encima a la de debajo."""
+    def extremos(y):
+        xs = [x for x in range(im.width) if im.getpixel((x, y)) != NADA]
+        return (xs[0], xs[-1]) if xs else (0, -1)
+
+    anchos = [b - a + 1 for a, b in (extremos(y) for y in range(im.height // 2))]
+    malas = [y for y in range(1, len(anchos) - 6) if anchos[y - 1] and anchos[y] > anchos[y - 1] + 30]
+    if not malas:
+        return
+    y0 = malas[0]
+    y1 = next(y for y in range(y0 + 1, len(anchos)) if anchos[y] < anchos[y0] - 30)
+    (a0, b0), (a1, b1) = extremos(y0 - 1), extremos(y1)
+    for y in range(y0, y1):
+        k = (y - y0 + 1) / (y1 - y0 + 1)
+        desde, hasta = a0 + (a1 - a0) * k, b0 + (b1 - b0) * k
+        for x in range(im.width):
+            if not desde <= x <= hasta:
+                im.putpixel((x, y), NADA)
 
 
 def _cuarto_laboon(i, j):
@@ -1428,12 +1451,15 @@ DIBUJOS = {"op_nieve": nieve, "op_nievep": nieve_pisada, "op_hielo": hielo, "op_
 # ---- árboles y matas: las texturas del propio juego -------------------------------------------------
 
 _PAQUETES = []
+_CASCADA = []
 
 
 def cargar_juego(destino):
     """Lee los paquetes de texturas de terreno del juego (files/a/0/4/4)."""
     ruta = os.path.join(destino, "files", "a", "0", "4", "4")
     _PAQUETES[:] = [p for p in nsbmd.narc_leer(open(ruta, "rb").read())[0] if p[:4] == b"BTX0"]
+    edificios = nsbmd.narc_leer(open(os.path.join(destino, "files", "a", "0", "4", "0"), "rb").read())[0]
+    _CASCADA[:] = [edificios[144]]                       # la catarata del juego, para sus texturas
 
 
 def _del_juego(nombre):
@@ -1603,6 +1629,44 @@ def _pisada_en_nieve():
     return Image.fromarray(colores[np.searchsorted(cortes, luz)])
 
 
+def _pared_nevada():
+    """La pared de roca de las rutas de montaña, con la paleta de invierno: sobre el suelo blanco
+    la pared lisa de las Ruinas Sinjoh no se distinguía y la montaña parecía un bloque."""
+    a = np.array(_pared_del_juego("wall01_g")).astype(float)
+    luz = a @ np.array((0.3, 0.59, 0.11))
+    tonos = sorted(set(luz.ravel()))
+    paleta = np.array(((62, 76, 104), (92, 110, 140), (128, 148, 176), (170, 188, 210), (214, 228, 242), (248, 252, 255)))
+    pos = np.array([tonos.index(v) for v in luz.ravel()]).reshape(luz.shape) * (len(paleta) - 1) / max(1, len(tonos) - 1)
+    return Image.fromarray(paleta[np.rint(pos).astype(int)].astype(np.uint8))
+
+
+def _caida_del_juego(helada=False):
+    """El agua que cae y la espuma de la catarata del juego (modelo 144); helada, con su paleta en
+    blanco azulado."""
+    import vista
+    x = _CASCADA[0]
+    tex, plt = nsbmd.texturas(x, nsbmd.u32(x, 20))
+
+    def saca(nombre):
+        pal = next(c for c in (nombre + "_pl", nombre, nombre.split(".")[0] + "_pl", nombre.split(".")[0]) if c in plt)
+        return Image.fromarray(vista.decodificar(tex, plt, nombre, pal)).convert("RGBA")
+
+    im = Image.new("RGBA", (32, 64))
+    im.paste(saca("wfall").resize((32, 64), Image.NEAREST), (0, 0))
+    espuma = saca("wfall_c.1")
+    for sitio in ((0, 48), (16, 47)):
+        im.alpha_composite(espuma, sitio)
+    a = np.array(im)[..., :3].astype(float)
+    if helada:
+        luz = a @ np.array((0.3, 0.59, 0.11))
+        cortes = sorted(set(luz.ravel()))
+        tonos = np.linspace((132, 180, 220), (244, 251, 255), len(cortes))
+        a = tonos[np.searchsorted(cortes, luz)]
+    im = Image.fromarray(a.astype(np.uint8))
+    im.paste(NADA, (0, 63, 32, 64))                     # que la espuma no asome por arriba al repetirse
+    return _a_16(im)
+
+
 def _pieza(nombre, lado, ancho=None):
     """Una planta o roca del juego como pieza de pie, del tamaño pedido y con el fondo transparente."""
     a = _del_juego(nombre)
@@ -1625,7 +1689,9 @@ DIBUJOS.update({
     "op_nieve": lambda: _suelo_del_juego("grass01gs", paquete=100),
     "op_nievep": _pisada_en_nieve,
     "op_hielo": lambda: _a_16(_del_juego("ice_fe01").convert("RGB").resize((32, 32), Image.NEAREST)),
-    "op_pnieve": lambda: _suelo_del_juego("wall01_d", paquete=100),
+    "op_pnieve": _pared_nevada,
+    "op_cascada": _caida_del_juego,
+    "op_hielofall": lambda: _caida_del_juego(helada=True),
     "op_mnieve": lambda: _pieza("shin_yuki2", 16),
     "op_matojo": lambda: _pieza("ms10_05", 16),
     "op_cactus": lambda: _pieza("ms10_05", 32),
@@ -1637,7 +1703,8 @@ DIBUJOS.update({
 
 # adornos que el juego no tiene de ninguna forma: no se ponen
 SIN_EQUIVALENTE = {"op_hueso", "op_costilla", "op_costillb", "op_craneo", "op_fosiln", "op_fosils", "op_cera",
-                   "op_toldo", "op_tienda", "op_poste", "op_pedestal"}
+                   "op_toldo", "op_tienda", "op_poste", "op_pedestal",
+                   "op_cuernos", "op_cruz", "op_cable", "op_grua"}
 
 
 # las piezas del barco de Alvida, recortadas de la lámina por barco_recortar.py ("a_" + nombre)

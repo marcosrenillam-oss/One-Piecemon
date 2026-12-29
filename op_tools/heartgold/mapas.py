@@ -576,6 +576,7 @@ def construir(destino):
         "hueco prestado en uso"
     objetos3d.poner(ISLAS, objetos3d.anadir_modelos(destino))
     barcos3d.dibujar_enteros(destino, barcos3d.HUECOS + objetos3d.HUECOS)
+    objetos3d.poner(ISLAS, {"a_molino": (naves["molino"][0][0], 1.0)})     # los molinos, también en 3D
     for isla in ISLAS:                             # los barcos amarrados: casco y velas, a ras de agua
         for nombre, x, z, _ in isla.get("barcos", ()):
             piezas, escala = naves[nombre]

@@ -220,13 +220,13 @@ def barco_alvida():
     pieza("castillo", 26.4, 17.0, 128, 64, huella=[(x, z) for x in range(23, 30) for z in range(13, 17)])
     pieza("camarote", 26.8, 13.0, 128, 64, huella=[(x, z) for x in range(23, 30) for z in range(9, 13)], base=24.0)
     pieza("escalera", 23.4, 18.0, 32, 64, huella=((23, 17),))
-    pieza("apilada", 22.5, 17.9, 16, 32)
     pieza("bote", 18.6, 17.9, 64, 32, huella=((17, 17), (18, 17), (19, 17), (20, 17)))
-    pieza("cajas", 13.1, 17.9, 64, 32, huella=((12, 17), (13, 17), (14, 17)))
-    pieza("cajas2", 10.0, 17.9, 32, 32, huella=((9, 17), (10, 17)))
-    pieza("cajas2", 8.6, 12.0, 32, 32, huella=((8, 11), (9, 11)))
-    pieza("barriles", 18.0, 13.9, 32, 32, huella=((17, 13), (18, 13)))
-    pieza("barril", 7.5, 12.9, 16, 16, huella=((7, 12),))
+    # los barriles y las cajas son los 3D del juego (objetos3d.py), no recortes planos
+    for tex, casillas in (("op_caja", ((22, 17), (9, 17), (10, 17), (12, 17), (14, 17), (8, 11), (9, 11))),
+                          ("op_barril", ((13, 17), (17, 13), (18, 13), (7, 12)))):
+        for x, z in casillas:
+            a.append(("mata", tex, x + 0.5, z + 0.5, 16, 16, 8, 16.0, (0, 0, 16, 16)))
+            p.bloqueos.add((x, z))
     pieza("cabrestante", 7.5, 15.9, 32, 32, huella=((7, 15),))
     for x in (12.3, 14.4, 17.6, 20.4):                                   # cañones de la banda sur
         a.append(("mata", "a_canon", x, 19.75, 16, 32, 9, 8.0, (0, 0, 16, 32)))
@@ -414,8 +414,6 @@ def orange_town():
         p.bloqueos.update((x + dx, z) for dx in (-1, 0, 1))
     for x, z in ((24, 4), (43, 6), (25, 7), (41, 7)):
         pieza(a, p, "op_caja", x, z, 16, 16)
-    a.append(("losa", "op_balas", 32, 5, 1, 1))
-    p.bloqueos.add((32, 5))
     # casa del alcalde, tras su verja de piedra
     p.caja(5, 11, 17, 16, ".")
     p.caja(7, 11, 15, 14, "B")
@@ -432,18 +430,11 @@ def orange_town():
     for x0, x1 in ((36, 41), (44, 49)):
         a.append(("muro", "op_muro", x0, x1, 16, 26, 27.0, 5))
         p.bloqueos.update((x, 26) for x in range(x0, x1))
-    a.append(("muro", "op_carpa", 43, 47, 16, 48, 21.6, 0))
-    a.append(("mata", "op_pico", 45.0, 21.7, 64, 32, 14, 48.0, (0, 0, 64, 32)))
-    a.append(("muro", "op_portal", 44.5, 45.5, 16, 32, 21.7, 0))
+    a.append(("mata", "op_circo", 44.5, 20.0, 16, 16, 8, 16.0, (0, 0, 16, 16)))    # la carpa (objetos3d.py)
     p.bloqueos.update((x, z) for x in range(43, 47) for z in range(18, 22))
-    pieza(a, p, "op_canon", 39, 21, 16, 16, ocupa=((0, 0),))
-    a.append(("mata", "op_canon", 40.5, 21.9, 32, 28, 12, 16.0, (0, 0, 16, 16)))
-    p.bloqueos.add((40, 21))
-    pieza(a, p, "op_balas", 41, 22, 16, 16)
+    for x in (39, 40):                                                   # los cañones de la lámina
+        pieza(a, p, "a_canon", x, 21, 16, 32)
     pieza(a, p, "op_caja", 37, 23, 16, 16)
-    a.append(("mata", "op_palo", 37.5, 18.8, 8, 64, 20, 16.0, (0, 0, 8, 64)))
-    a.append(("mata", "op_bandera", 38.7, 18.9, 32, 24, 8, 56.0, (0, 0, 32, 32)))
-    p.bloqueos.add((37, 18))
     # casas: izquierda (librería y tienda de mascotas entre ellas) y derecha
     for x, k in ((6, 20), (6, 27), (10, 25), (17, 24), (7, 34), (11, 38), (6, 43), (52, 20), (58, 22),
                  (59, 28), (48, 32), (44, 34), (47, 39), (59, 41), (52, 41)):
@@ -1063,8 +1054,6 @@ def whiskey_peak():
     p.caja(52, 13, 78, 17, "#")
     p.edificios.append((SALON_ROJO, 60.5, 11.0))
     p.bloqueos.update((x, 13) for x in (57, 58, 59, 61, 62, 63))
-    a.append(("mata", "op_grua", 72.0, 12.5, 32, 64, 10, 16.0, (0, 0, 32, 64)))
-    p.bloqueos.update(((71, 12), (72, 12)))
     for x, z in ((53, 12), (68, 13), (69, 13), (68, 14), (75, 12), (76, 12), (76, 13)):
         pieza(a, p, "op_caja", x, z, 16, 16)
     for x, z in ((51, 13), (70, 12)):
@@ -1243,8 +1232,8 @@ def little_garden():
         mata("op_cera", x, z, t, t, 20, 16.0, (0, 0, 32, 32))
         p.bloqueos.update((int(x) + dx, int(z) - 1) for dx in (-1, 0))
     for x, z in ((13.0, 68.0), (25.0, 70.0)):
-        mata("op_lila", x, z, 96, 48, 16, 16.0, (0, 0, 64, 32))
-        p.bloqueos.update((int(x) + dx, int(z) - dz) for dx in (-2, -1, 0, 1) for dz in (1, 2))
+        mata("op_lila", x, z - 1.5, 96, 48, 16, 16.0, (0, 0, 64, 32))        # en 3D (objetos3d.py)
+        p.bloqueos.update((int(x) + dx, int(z) - dz) for dx in (-2, -1, 0, 1) for dz in (0, 1, 2, 3))
     for x, z in ((21, 72), (10, 72), (28, 66)):
         pieza(a, p, "op_cera", x, z, 32, 32, 8)
     for x in range(8, 30):
@@ -1422,6 +1411,16 @@ def isla_drum():
             if r.random() < 0.55:
                 mata("op_pino", x + 1.0, z + 0.9, 48, 48, 16, 16.0, (8, 16, 56, 64))
                 p.bloqueos.update(((x, z), (x + 1, z)))
+    # el pinar de las cumbres: sin árboles encima, las mesetas se veían como bloques blancos
+    for z in range(5, 44, 2):
+        for x in range(8 + (z // 2) % 2, 88, 2):
+            if 32 <= x < 64 and z < 30:                       # el castillo y su patio quedan despejados
+                continue
+            letra = p.g[z][x]
+            if letra not in "wW" or any(p.g[j][i] != letra for i in (x, x + 1) for j in (z - 1, z, z + 1)):
+                continue
+            if r.random() < 0.7:
+                mata("op_pino", x + 1.0, z + 0.9, 48, 48, 16, {"W": 44.0, "w": 66.0}[letra], (8, 16, 56, 64))
     for x, z in ((40, 46), (53, 46), (30, 50), (57, 66), (38, 60), (53, 62), (27, 73), (58, 80), (40, 75),
                  (88, 42), (6, 56), (89, 66), (56, 44), (33, 44)):
         if p.g[z][x] == "n" and (x, z) not in p.bloqueos:

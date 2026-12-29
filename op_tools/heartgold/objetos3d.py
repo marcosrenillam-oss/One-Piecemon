@@ -17,9 +17,13 @@ OBJETOS = {
     "op_roca": (EXTERIOR, 196, 1.0, None),
     "op_tocon": (EXTERIOR, 193, 1.0, None),
     "op_estandarte": (EXTERIOR, 96, 1.0, None),
+    "op_aseco": (EXTERIOR, 234, 1.0, None),        # el árbol seco
+    "op_lila": (EXTERIOR, 87, 0.7, None),          # las tiendas del campamento: la carpa del juego
+    "op_pozo": (EXTERIOR, 200, 1.0, None),         # la fuente pequeña
+    "op_circo": (EXTERIOR, 87, 1.0, "circo"),      # la carpa de Buggy, en rojo
 }
-# huecos para los de interior: edificios de Ciudad Orquídea que aquí no existen
-HUECOS = [236, 237, 238]
+# huecos para los de interior y los repintados: edificios que aquí no existen
+HUECOS = [236, 237, 238, 239]
 POR_TROZO = 32                  # el juego no carga más edificios que estos en cada trozo de mapa
 
 
@@ -34,7 +38,10 @@ def _repintado(modelo, color):
         nueva = bytearray()
         for k in range(len(pal) // 2):
             r, g, b = _rgb(struct.unpack_from("<H", pal, 2 * k)[0])
-            if k:
+            if k and color == "circo":              # de la carpa solo cambia la lona: de morada a roja
+                if b > g and r > g:
+                    r, g, b = min(255, b + 40), g // 3, g // 3
+            elif k:
                 r, g, b = _tono(color, (0.3 * r + 0.59 * g + 0.11 * b) / 255)
             nueva += struct.pack("<H", _bgr555((r, g, b)))
         i = bytes(d).find(bytes(pal), o_tex)
@@ -52,9 +59,10 @@ def anadir_modelos(destino):
     dentro, _ = nsbmd.narc_leer(open(os.path.join(base, "1", "4", "8"), "rb").read())
     out, huecos = {}, iter(HUECOS)
     for adorno, (archivo, n, escala, color) in OBJETOS.items():
-        if archivo == INTERIOR:
+        if archivo == INTERIOR or color:
             h = next(huecos)
-            modelos[h] = _repintado(dentro[n], color) if color else dentro[n]
+            original = dentro[n] if archivo == INTERIOR else modelos[n]
+            modelos[h] = _repintado(original, color) if color else original
             anims[h] = anims[0]                             # quieto
             out[adorno] = (h, escala)
         else:

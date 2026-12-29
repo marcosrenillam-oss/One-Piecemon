@@ -232,6 +232,67 @@ def _barco(k, ficha, laminas, info, nodos, material, cubierta):
     return _juntar(mdl, nsbmd.btx_escribir(tex, plt)[20:])
 
 
+def _texturas_molino():
+    """Del molino de la lámina del usuario: la fachada con su puerta, la pared, el tejado y las aspas."""
+    im = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "heartgold",
+                                 "barco", "molino.png")).convert("RGB")
+    a = np.array(im)
+    fondo = (a[..., 0] > 240) & (a[..., 1] < 20) & (a[..., 2] > 240)
+    rgba = Image.fromarray(np.dstack([a, np.where(fondo, 0, 255)]).astype(np.uint8), "RGBA")
+    fachada = rgba.crop((17, 93, 49, 125))
+    pared = rgba.crop((18, 93, 26, 117)).resize((16, 32), Image.NEAREST)
+    tejado = rgba.crop((22, 76, 42, 90)).resize((32, 16), Image.NEAREST)
+    # un aspa (la de arriba a la izquierda, que no tapa a la torre) y sus tres giros
+    aspa = np.array(rgba.crop((4, 37, 32, 65)))
+    y, x = np.mgrid[0:28, 0:28]
+    aspa[..., 3] = np.where((np.abs(x - y) <= 9) & (x + y < 49), aspa[..., 3], 0)
+    aspa = Image.fromarray(aspa, "RGBA")
+    aspas = Image.new("RGBA", (64, 64))
+    for giro, sitio in ((0, (4, 4)), (270, (32, 4)), (180, (32, 32)), (90, (4, 32))):
+        girada = aspa.rotate(giro, Image.NEAREST)
+        aspas.alpha_composite(girada, sitio)
+    eje = np.array(aspas)
+    yy, xx = np.mgrid[0:64, 0:64]
+    d = np.hypot(xx - 31.5, yy - 31.5)
+    eje[d <= 5] = (74, 40, 30, 255)
+    eje[d <= 3] = (150, 88, 52, 255)
+    return {"op_mof": fachada, "op_mop": pared, "op_mot": tejado, "op_moa": Image.fromarray(eje, "RGBA")}
+
+
+def _molino(info, nodos, material):
+    """El molino entero en 3D: torre de ocho caras, tejado en punta y las aspas delante."""
+    imagenes = _texturas_molino()
+    caras = {n: [] for n in imagenes}
+
+    def punto(k, radio, y):
+        f = math.radians(67.5 + 45 * k)
+        return (radio * math.cos(f), y, radio * math.sin(f))
+
+    for k in range(8):
+        nombre = "op_mof" if k == 0 else "op_mop"
+        w, h = imagenes[nombre].size
+        # la cara 0 mira al sur; de izquierda a derecha va del vértice k+1 al k
+        caras[nombre].append([(punto(k + 1, 19, 0), (0, h)), (punto(k, 19, 0), (w, h)),
+                              (punto(k, 15, 32), (w, 0)), (punto(k + 1, 15, 32), (0, 0))])
+        caras["op_mot"].append([(punto(k + 1, 19, 31), (0, 16)), (punto(k, 19, 31), (16, 16)),
+                                ((0, 50, 0), (8, 0)), ((0, 50, 0), (8, 0))])
+    caras["op_moa"].append([((-32, 8, 25), (0, 64)), ((32, 8, 25), (64, 64)),
+                            ((32, 66, 5), (64, 0)), ((-32, 66, 5), (0, 0))])
+    tex, plt = {}, {}
+    for nombre, im in imagenes.items():
+        tex[nombre], plt[nombre + "_pl"] = _textura_rgba(im)
+    grupos = []
+    for nombre, lista in caras.items():
+        ancho, alto = imagenes[nombre].size
+        bloque = bytearray(material)
+        struct.pack_into("<HH", bloque, 32, ancho, alto)
+        struct.pack_into("<ii", bloque, 36, 4096, 4096)
+        grupos.append(dict(mat="m_" + nombre, tex=nombre, plt=nombre + "_pl", bloque=bytes(bloque), caras=lista))
+    bmd = nsbmd.modelo("op_molino", grupos, info, nodos)
+    mdl = bmd[nsbmd.u32(bmd, 16):]
+    return _juntar(mdl, nsbmd.btx_escribir(tex, plt)[20:])
+
+
 def mas_animaciones(destino, cuantas=48):
     """El juego solo admite 16 animaciones de edificio a la vez: con los barcos y los edificios
     de un puerto se pasaba y se colgaba."""
@@ -276,6 +337,9 @@ def anadir_modelos(destino, laminas, info, nodos, material):
         c = next(huecos)
         modelos[c], anims[c] = _barco(k, ficha, laminas, info, nodos, material, cubierta), quieto
         out[nombre] = ([c], 1.0)
+    c = next(huecos)
+    modelos[c], anims[c] = _molino(info, nodos, material), quieto
+    out["molino"] = ([c], 1.0)
     open(ruta_m, "wb").write(nsbmd.narc_escribir(modelos, fnt))
     open(ruta_a, "wb").write(nsbmd.narc_escribir(anims, fnt_a))
     print("barcos 3D: %d modelos" % len(out))

@@ -17,8 +17,8 @@ void OpZarpar_Empezar(FieldSystem *fieldSystem, TaskManager *taskman);
 // casilla (y con ella las colisiones y el bajar a tierra) es la misma.
 #define OP_APARTA_LADO  (10 * FX32_ONE)
 #define OP_APARTA_ATRAS (5 * FX32_ONE)
-#define OP_APARTA_AGUA  (28 * FX32_ONE) // con tierra detrás, el casco baja hacia el agua libre
-#define OP_APARTA_POCO  (14 * FX32_ONE) // lo mismo en un canal estrecho, con tierra también delante
+#define OP_APARTA_AGUA  (42 * FX32_ONE) // con tierra detrás, el casco baja hacia el agua libre
+#define OP_APARTA_POCO  (18 * FX32_ONE) // lo mismo en un canal estrecho, con tierra también delante
 #define OP_APARTA_PASO  (2 * FX32_ONE)
 
 extern u8 GetMetatileBehavior(FieldSystem *fieldSystem, int x, int z);
@@ -55,7 +55,7 @@ void OpBarco_Desplaza(LocalMapObject *obj, VecFx32 *v) {
     if (OpEsTierra(fieldSystem, x, z + 1)) {
         metaZ = -OP_APARTA_ATRAS;
     } else if (OpEsTierra(fieldSystem, x, z - 1) || OpEsTierra(fieldSystem, x - 1, z - 1) || OpEsTierra(fieldSystem, x + 1, z - 1)) {
-        metaZ = OpEsTierra(fieldSystem, x, z + 2) ? OP_APARTA_POCO : OP_APARTA_AGUA;
+        metaZ = OpEsTierra(fieldSystem, x, z + 2) || OpEsTierra(fieldSystem, x, z + 3) ? OP_APARTA_POCO : OP_APARTA_AGUA;
     } else if (!OpEsTierra(fieldSystem, x, z + 2) && (OpEsTierra(fieldSystem, x, z - 2) || OpEsTierra(fieldSystem, x - 1, z - 2) || OpEsTierra(fieldSystem, x + 1, z - 2))) {
         metaZ = OP_APARTA_POCO; // la vela es alta: también se ve encima de lo que está dos casillas más arriba
     }

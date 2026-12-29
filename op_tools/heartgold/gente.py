@@ -888,7 +888,7 @@ MAPAS = {
             ("walkie", 72, 64, ABAJO, QUIETO, ["(Un walkie blanco bosteza.)"]),
             ("reno", 20, 70, IZQUIERDA, QUIETO, ["(Un reno escarba en la nieve.)"]),
             ("cabra", 15, 57, DERECHA, MIRA, ["(Una cabra mastica tu manga.)", "¡Beee!"]),
-            ("aldeano_dr", 29, 56, ABAJO, MIRA, ["Aldeano: Los cuernos de la casa", "grande dan nombre a Bighorn."]),
+            ("aldeano_dr", 29, 56, ABAJO, MIRA, ["Aldeano: Bienvenido a Bighorn,", "el pueblo más grande de la isla."]),
             ("aldeana_dr", 17, 56, ABAJO, MIRA, ["Aldeana: El rey se llevó a todos", "los médicos. Solo queda la Doctora."]),
             ("aldeano_dr2", 74, 57, ABAJO, MIRA, ["Aldeano: En Cocoa Weed el río se", "hiela entero. Cruza por el puente."]),
             ("aldeana_dr2", 80, 57, ABAJO, MIRA, ["Aldeana: Cuidado en las matas.", "Los lapahn cazan en manada."]),
