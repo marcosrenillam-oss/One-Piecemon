@@ -12,6 +12,57 @@ typedef struct OpZarpar {
 extern void ov01_021FE9F4(u32 efecto, int sigue);
 void OpZarpar_Empezar(FieldSystem *fieldSystem, TaskManager *taskman);
 
+// El dibujo del barco es más ancho que una casilla. Junto a un muelle, la playa, las rocas o los
+// árboles se aparta hacia el agua para que no se les monte encima: se mueve solo el dibujo, la
+// casilla (y con ella las colisiones y el bajar a tierra) es la misma.
+#define OP_APARTA_LADO  (10 * FX32_ONE)
+#define OP_APARTA_ATRAS (5 * FX32_ONE)
+#define OP_APARTA_AGUA  (7 * FX32_ONE) // con tierra detrás, el casco baja hacia el agua libre
+#define OP_APARTA_PASO  (2 * FX32_ONE)
+
+extern u8 GetMetatileBehavior(FieldSystem *fieldSystem, int x, int z);
+void OpBarco_Desplaza(LocalMapObject *obj, VecFx32 *v);
+
+static fx32 sOpApartaX, sOpApartaZ;
+
+static fx32 OpAcercar(fx32 ahora, fx32 meta) {
+    if (ahora + OP_APARTA_PASO < meta) {
+        return ahora + OP_APARTA_PASO;
+    }
+    if (ahora - OP_APARTA_PASO > meta) {
+        return ahora - OP_APARTA_PASO;
+    }
+    return meta;
+}
+
+static BOOL OpEsTierra(FieldSystem *fieldSystem, int x, int z) {
+    return !MetatileBehavior_IsSurfableWater(GetMetatileBehavior(fieldSystem, x, z));
+}
+
+void OpBarco_Desplaza(LocalMapObject *obj, VecFx32 *v) {
+    FieldSystem *fieldSystem = MapObject_GetFieldSystem(obj);
+    int x = MapObject_GetXCoord(obj);
+    int z = MapObject_GetZCoord(obj);
+    BOOL oeste = OpEsTierra(fieldSystem, x - 1, z) || OpEsTierra(fieldSystem, x - 1, z - 1);
+    BOOL este = OpEsTierra(fieldSystem, x + 1, z) || OpEsTierra(fieldSystem, x + 1, z - 1);
+    fx32 metaX = 0;
+    fx32 metaZ = 0;
+
+    if (oeste != este) {
+        metaX = oeste ? OP_APARTA_LADO : -OP_APARTA_LADO;
+    }
+    if (OpEsTierra(fieldSystem, x, z + 1)) {
+        metaZ = -OP_APARTA_ATRAS;
+    } else if (OpEsTierra(fieldSystem, x, z - 1)) {
+        metaZ = OP_APARTA_AGUA;
+    }
+    sOpApartaX = OpAcercar(sOpApartaX, metaX);
+    sOpApartaZ = OpAcercar(sOpApartaZ, metaZ);
+    v->x += sOpApartaX;
+    v->z += sOpApartaZ;
+    sub_0205F9A0(obj, v);
+}
+
 static BOOL Task_OpZarpar(TaskManager *taskman) {
     FieldSystem *fieldSystem = TaskManager_GetFieldSystem(taskman);
     OpZarpar *w = TaskManager_GetEnvironment(taskman);
@@ -20,6 +71,8 @@ static BOOL Task_OpZarpar(TaskManager *taskman) {
     case 0: {
         u32 x = PlayerAvatar_GetXCoord(w->avatar) + GetDeltaXByFacingDirection(w->dir);
         u32 z = PlayerAvatar_GetZCoord(w->avatar) + GetDeltaZByFacingDirection(w->dir);
+        sOpApartaX = 0;
+        sOpApartaZ = 0;
         FieldBGM_SetOverride(fieldSystem, 0);
         FieldBGM_TryFadeOut(fieldSystem, SEQ_GS_NAMINORI, 1);
         // el juego sigue esperando aquí su "montura" de Surf: se crea, pero ya no se dibuja

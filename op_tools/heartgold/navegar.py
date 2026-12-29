@@ -32,13 +32,42 @@ def cambiar(ruta, viejo, nuevo, veces=1):
         f.write(s.replace(viejo, nuevo))
 
 
-def hoja_de_barco(dibujo, ruta):
+def encoger(cuadro, k, fondo):
+    """Reduce un cuadro de 64x64 sin mezclar colores (en cada píxel gana el color que más ocupa,
+    y el contorno oscuro no se pierde), sin mover la base ni el centro."""
+    mapa, paleta = cuadro
+    n = 4
+    grande = np.repeat(np.repeat(mapa, n, 0), n, 1)
+    ys, xs = np.nonzero(mapa != fondo)
+    base, centro = (ys.max() + 1) * n, 32 * n
+    fuera = np.full_like(mapa, fondo)
+    oscuro = {c for c in np.unique(mapa) if c != fondo and sum(paleta[3 * int(c):3 * int(c) + 3]) < 240}
+    paso = n / k
+    for y in range(64):
+        for x in range(64):
+            y0 = base - (ys.max() + 1 - y) * paso
+            x0 = centro + (x - 32) * paso
+            trozo = grande[max(0, int(round(y0))):max(0, int(round(y0 + paso))),
+                           max(0, int(round(x0))):max(0, int(round(x0 + paso)))]
+            if not trozo.size:
+                continue
+            colores, veces = np.unique(trozo, return_counts=True)
+            parte = dict(zip(colores.tolist(), (veces / trozo.size).tolist()))
+            if 1 - parte.get(int(fondo), 0) < 0.5:
+                continue
+            negro = sum(parte.get(int(c), 0) for c in oscuro)
+            candidatos = [c for c in parte if c != int(fondo) and (negro < 0.34 or c in oscuro)]
+            fuera[y, x] = max(candidatos, key=parte.get)
+    return fuera
+
+
+def hoja_de_barco(dibujo, ruta, escala):
     """El formato de los muñecos grandes: 8 cuadros de 64x64 (arriba, abajo, izquierda, derecha;
     dos de cada). En el dibujo van: abajo 0-2, arriba 3-5, izquierda 6-8, derecha 9-11."""
     origen = Image.open(os.path.join(RAIZ, "graphics", "field_effects", "pics", "onepiece", dibujo + ".png"))
     im, paleta = np.array(origen), origen.getpalette()
     fondo = im[0, 0]
-    cuadros = [im[64 * f:64 * f + 64] for f in (3, 5, 0, 2, 6, 8, 9, 11)]
+    cuadros = [encoger((im[64 * f:64 * f + 64], paleta), escala, fondo) for f in (3, 5, 0, 2, 6, 8, 9, 11)]
     hoja = np.concatenate(cuadros)
     usados = [c for c in np.unique(hoja) if c != fondo]
     assert len(usados) <= 15, "%s tiene demasiados colores: %d" % (dibujo, len(usados))
@@ -52,9 +81,11 @@ def instalar(phg):
     sprites = os.path.join(phg, "files", "fielddata", "field_sprites")
     meson = os.path.join(sprites, "meson.build")
     # la balsa ocupa el muñeco del jugador en barca; el Going Merry, el de la jugadora (que no se usa)
-    for dibujo, png, base, sprite in (("balsa", "player_m_surf", "swimhero", "SWIMHERO"),
-                                      ("merry", "player_f_surf", "swimheroine", "SWIMHEROINE")):
-        hoja_de_barco(dibujo, os.path.join(sprites, "player", png + ".png"))
+    # (a su tamaño de dibujo tapaban muelles y árboles: la balsa queda de dos casillas y el
+    # Merry un poco más grande)
+    for dibujo, png, base, sprite, escala in (("balsa", "player_m_surf", "swimhero", "SWIMHERO", 0.82),
+                                              ("merry", "player_f_surf", "swimheroine", "SWIMHEROINE", 0.76)):
+        hoja_de_barco(dibujo, os.path.join(sprites, "player", png + ".png"), escala)
         linea = "    { 'file' : 'player/%s.png', 'basename' : '%s' },\n" % (png, base)
         cambiar(meson, linea, "")
         cambiar(meson, "field_sprites_textures_64_px_single_palette = [\n",
@@ -70,6 +101,10 @@ def instalar(phg):
             "\tadd r3, r1, #0\n\tadd r6, r0, #0\n\tb _021FE9E6\n\tldr r0, [r3]\n")
     cambiar(montura, "\tlsl r0, r0, #0xe\n\tadd r1, r1, r0\n\tstr r1, [sp, #0x10]\n",
             "\tlsl r0, r0, #0xe\n\tstr r1, [sp, #0x10]\n")
+    # y junto a tierra el dibujo se aparta hacia el agua (heartgold/navegar_op.c)
+    cambiar(montura, "\tadd r1, sp, #0xc\n\tbl sub_0205F9A0\n", "\tadd r1, sp, #0xc\n\tbl OpBarco_Desplaza\n")
+    cambiar(os.path.join(phg, "asm", "include", "overlay_01_021FE780.inc"),
+            "#pragma once\n", "#pragma once\n.public OpBarco_Desplaza\n")
 
     # pulsar A frente al agua: sin medalla ni técnica
     cambiar(os.path.join(phg, "src", "field", "field_control.c"),

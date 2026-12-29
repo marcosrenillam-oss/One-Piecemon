@@ -165,6 +165,7 @@ TERRENO = {
     "y": ("op_cimaar", True),     # muralla alta
     "N": ("cliffkn", True),       # meseta del desierto
 }
+ALTOS = "TtMQqWwXYyNB"         # casillas cuyo dibujo sube lo bastante como para tapar un barco
 AGUA = 0x0015                  # TILE_BEHAVIOR_WATER_SEA, sin bloquear: solo entra la balsa
 ORILLA_DEL_MUNDO = 12          # casillas cerradas en el borde del mundo, para no ver el vacío
 TAM = {"grass02": 16, "flower01": 16, "flower02": 16, "egrass": 16}
@@ -496,6 +497,14 @@ def construir_mundo(destino, mundo, lands, mats, info, nodos, ruta_tex, todas):
                                          lados=(columna(32 * cx - 1), columna(32 * cx + 32)),
                                          extras=isla.get("adornos", ()), origen=(32 * cx, 32 * cy),
                                          debajo=rejilla[32 * cy + 32][32 * cx:32 * cx + 32] if cy + 1 < alto else None)
+                # el barco no entra donde lo taparía algo alto que tiene justo delante (árboles,
+                # montañas, murallas, casas): esas casillas de agua quedan cerradas
+                for tz in range(32):
+                    for tx in range(32):
+                        gx, gz = 32 * cx + tx, 32 * cy + tz
+                        if rejilla[gz][gx] == "~" and any(gz + d < 32 * alto and rejilla[gz + d][gx] in ALTOS
+                                                          for d in (1, 2)):
+                            permisos[32 * tz + tx] = 0x8000
                 for bx, bz in isla.get("bloqueos", ()):
                     if 32 * cx <= bx < 32 * cx + 32 and 32 * cy <= bz < 32 * cy + 32:
                         permisos[32 * (bz - 32 * cy) + bx - 32 * cx] = 0x8000

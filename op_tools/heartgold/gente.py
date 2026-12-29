@@ -1502,6 +1502,7 @@ def escribir(destino, clave, m):
                       + "\tNPCMsg %s\n\tYesNo VAR_SPECIAL_RESULT\n"
                       "\tCompare VAR_SPECIAL_RESULT, 1\n\tGoToIfEq %s_no\n\tCloseMsg\n"
                       "\tFadeScreen 6, 1, 0, RGB_BLACK\n\tWaitFade\n\tOpViaje %d, %d\n\tRestoreOverworld\n\tWarp %s, 0, %d, %d, %s\n"
+                      "\tSetAvatarBits 1 // PLAYER_TRANSITION_WALKING: se llega a pie aunque se saliera en el barco\n\tUpdateAvatarState\n"
                       "\tFadeScreen 6, 1, 1, RGB_BLACK\n\tWaitFade\n%s\tReleaseAll\n\tEnd\n\n"
                       "%s_no:\n\tCloseMsg\n\tReleaseAll\n\tEnd\n" % (mensaje(pregunta), nombre, ORDEN.index(clave), ORDEN_DE_MAPA[mapa], mapa, dx, dz, mira, llegada, nombre))
         if cierra:
