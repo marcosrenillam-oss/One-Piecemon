@@ -1564,6 +1564,82 @@ DIBUJOS.update({"op_pino": pino_nevado, "op_palmera": palmera_del_juego, "op_nar
                 "op_lapida": _lapida_del_juego})                                  # la piedra tallada
 
 
+# ---- suelos, paredes y plantas: todo sale del propio juego ----------------------------------------
+# El desierto es el de la Zona Safari (arena, rocas rojas y su planta espinosa: el juego no tiene
+# cactus), la nieve y los acantilados nevados son los de las Ruinas Sinjoh y las columnas, sus ruinas.
+
+def _suelo_del_juego(nombre, paquete=None):
+    """Una textura de suelo del juego, repetida hasta 32x32."""
+    if paquete is None:
+        a = _del_juego(nombre)
+    else:
+        import vista
+        p = _PAQUETES[paquete]
+        tex, plt = nsbmd.texturas(p, nsbmd.u32(p, 16))
+        paleta = next(c for c in (nombre + "_pl", nombre, nombre[:-2] + "_pl", nombre[:-2]) if c in plt)
+        a = Image.fromarray(vista.decodificar(tex, plt, nombre, paleta))
+    im = Image.new("RGB", (32, 32))
+    for y in range(0, 32, a.height):
+        for x in range(0, 32, a.width):
+            im.paste(a, (x, y))
+    return _a_16(im)
+
+
+def _pared_del_juego(nombre):
+    """La mitad de abajo de un acantilado del juego, sin la franja de suelo, para poder apilarla."""
+    cara = _del_juego(nombre).crop((0, 16, 32, 32)).convert("RGB")
+    im = Image.new("RGB", (32, 32))
+    im.paste(cara, (0, 0))
+    im.paste(cara, (0, 16))
+    return _a_16(im)
+
+
+def _pisada_en_nieve():
+    """El camino de tierra del juego con la paleta de invierno."""
+    a = np.array(_suelo_del_juego("road01")).astype(float)
+    luz = a @ np.array((0.3, 0.59, 0.11))
+    cortes = sorted(set(luz.ravel()))
+    colores = np.linspace((168, 184, 208), (220, 230, 244), len(cortes)).astype(np.uint8)
+    return Image.fromarray(colores[np.searchsorted(cortes, luz)])
+
+
+def _pieza(nombre, lado, ancho=None):
+    """Una planta o roca del juego como pieza de pie, del tamaño pedido y con el fondo transparente."""
+    a = _del_juego(nombre)
+    a = a.crop(a.getbbox())
+    k = min((ancho or lado) / a.width, lado / a.height)
+    a = a.resize((max(1, round(a.width * k)), max(1, round(a.height * k))), Image.NEAREST)
+    im = Image.new("RGB", (ancho or lado, lado), NADA)
+    im.paste(a, (((ancho or lado) - a.width) // 2, lado - a.height), a)
+    return _a_16(im)
+
+
+DIBUJOS.update({
+    "op_arena": lambda: _suelo_del_juego("gsm_dsand01"),
+    "op_arenap": lambda: _suelo_del_juego("road01"),
+    "op_losa": lambda: _suelo_del_juego("ms05_03"),
+    "op_cimaar": lambda: _suelo_del_juego("ms05_01"),
+    "op_paredar": lambda: _pared_del_juego("ms10_03"),
+    "op_rocaroja": lambda: _suelo_del_juego("ms11_02"),
+    "op_paredroja": lambda: _pared_del_juego("ms05_02"),
+    "op_nieve": lambda: _suelo_del_juego("grass01gs", paquete=100),
+    "op_nievep": _pisada_en_nieve,
+    "op_hielo": lambda: _a_16(_del_juego("ice_fe01").convert("RGB").resize((32, 32), Image.NEAREST)),
+    "op_pnieve": lambda: _suelo_del_juego("wall01_d", paquete=100),
+    "op_mnieve": lambda: _pieza("shin_yuki2", 16),
+    "op_matojo": lambda: _pieza("ms10_05", 16),
+    "op_cactus": lambda: _pieza("ms10_05", 32),
+    "op_picocactus": lambda: _pieza("ms10_04", 64),
+    "op_volcan": lambda: _pieza("ms05_06", 64),
+    "op_columna": lambda: _trozo("colum_a", 16, 32, x=8, y=0),
+    "op_muro": lambda: _trozo("cliff02gs", 32, 32, y=0),
+})
+
+# adornos que el juego no tiene de ninguna forma: no se ponen
+SIN_EQUIVALENTE = {"op_hueso", "op_costilla", "op_costillb", "op_craneo", "op_fosiln", "op_fosils", "op_cera",
+                   "op_toldo", "op_tienda", "op_poste", "op_pedestal"}
+
+
 # las piezas del barco de Alvida, recortadas de la lámina por barco_recortar.py ("a_" + nombre)
 _BARCO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "heartgold", "barco")
 for _archivo in sorted(os.listdir(_BARCO)):

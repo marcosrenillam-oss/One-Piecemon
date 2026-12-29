@@ -233,7 +233,7 @@ def _barco(k, ficha, laminas, info, nodos, material, cubierta):
 
 
 def mas_animaciones(destino, cuantas=48):
-    """El juego solo admite 16 animaciones de edificio a la vez y cada velero usa dos: con los barcos
+    """El juego solo admite 16 animaciones de edificio a la vez: con los barcos y los edificios
     de un puerto se pasaba y se colgaba."""
     for ruta, antes, despues in (
             (("include", "field", "map_prop_animation.h"),

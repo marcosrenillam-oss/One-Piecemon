@@ -325,6 +325,9 @@ def geometria(rejilla, mar=MAR, orilla=True, extras=(), origen=(0, 0), debajo=No
                 if orilla and ty and rejilla[ty - 1][tx] not in "~R=oMNQquWwXYy":     # orilla: baja hasta el agua con espuma
                     x0, z0 = -256 + 16 * tx, -256 + 16 * ty
                     s0 = (16 * tx) % 32
+                    # agua también bajo el borde de tierra: por lo transparente de la espuma
+                    # se veía el vacío (una raya negra en la orilla)
+                    lz.suelo(tex, tx, ty - 1, y=mar)
                     lz.cara("swave_p", [((x0, SUELO, z0), (s0, 0)), ((x0, mar, z0 + 6), (s0, 16)),
                                         ((x0 + 16, mar, z0 + 6), (s0 + 16, 16)), ((x0 + 16, SUELO, z0), (s0 + 16, 0))])
             elif c == "=":
@@ -495,7 +498,8 @@ def construir_mundo(destino, mundo, lands, mats, info, nodos, ruta_tex, todas):
                 columna = lambda x: "".join(f[x] for f in rejilla[32 * cy:32 * cy + 32]) if 0 <= x < 32 * ancho else "~" * 32
                 lz, permisos = geometria(trozo, mar=isla.get("mar", MAR), orilla=isla.get("orilla", True),
                                          lados=(columna(32 * cx - 1), columna(32 * cx + 32)),
-                                         extras=isla.get("adornos", ()), origen=(32 * cx, 32 * cy),
+                                         extras=[a for a in isla.get("adornos", ()) if a[1] not in texturas_op.SIN_EQUIVALENTE],
+                                         origen=(32 * cx, 32 * cy),
                                          debajo=rejilla[32 * cy + 32][32 * cx:32 * cx + 32] if cy + 1 < alto else None)
                 # el barco no entra donde lo taparía algo alto que tiene justo delante (árboles,
                 # montañas, murallas, casas): esas casillas de agua quedan cerradas
