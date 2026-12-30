@@ -52,6 +52,12 @@ PATRONES = {
     "bonclay": "gtrtdumrzendrtvutudvF",
     "ace_al": "gpopookcksGxckrmlokoF",
     "vivi": "tpvdguupdduugudvvuueF",
+    # Jaya
+    "bellamy": "gguggmeeggzmumwuezerF",
+    "sarquiss": "tsdttxrsetxetsxtwtxpF",
+    "cricket": "gpkekgnglrckkekzpnopF",
+    "augur": "ppdppuppkpdppuplpdplF",
+    "docq": "aaunnnneeddnnaannedkF",
     "mr4": "gpkpaoF", "merry": "gggelrG", "lassoo": "paadaen",
     "pell": "tztpeet", "chaka": "ttededn",
 }

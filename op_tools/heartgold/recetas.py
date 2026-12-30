@@ -821,6 +821,88 @@ RECETAS.update({
 })
 
 
+def barba_espesa(c="#282028", s="#181418"):
+    """Barba cerrada que cubre la mandíbula."""
+    out = [("d", x, y, c if x < 17 else s, "o") for y in (2, 3) for x in range(11, 21) if not (y == 2 and x in (15, 16))]
+    out += [("d", x, 4, s, "o") for x in range(13, 19)]
+    out += [("l", x, y, c, "o") for y in (2, 3) for x in range(10, 16)]
+    return out
+
+
+def mascara_luchador(c="#283058", oro="#e8a830"):
+    """El antifaz de luchador de Burgess."""
+    out = [("d", x, y, c, "o") for x in range(11, 21) for y in (-1, 0, 1) if not (x in (13, 18) and y == 0)]
+    out += [("d", x, -2, oro, "o") for x in range(12, 20)] + [("d", x, 0, oro, "o") for x in (12, 14, 17, 19)]
+    out += [("l", x, y, c, "o") for x in range(10, 15) for y in (-1, 0, 1) if not (x == 12 and y == 0)]
+    out += [("l", x, -2, oro, "o") for x in range(11, 16)]
+    return out
+
+
+def monoculo(aro="#a8b0c0", cristal="#88c8f8"):
+    return [("d", x, y, aro, "o") for x, y in ((17, -1), (18, -1), (16, 0), (19, 0), (17, 1), (18, 1))] + \
+           [("d", 17, 0, cristal, "o"), ("d", 18, 0, cristal, "o"), ("l", 12, 0, aro, "o"), ("l", 11, 0, cristal, "o")]
+
+
+def gorrito_marinero(c="#f8f8f8", s="#b8c0d8", franja="#3858a8"):
+    out = []
+    for dirs in ("du", "l"):
+        for x in range(12, 20):
+            out += [(dirs, x, 0, c, "t"), (dirs, x, 1, s if x > 16 else c, "t"), (dirs, x, 2, franja, "t")]
+    return out
+
+
+# ---- Jaya ----
+RECETAS.update({
+    "bellamy": R("volkner", "school_kid", pc={"pelo": "#f8d848"}, pb={"ropa": "#384890", "piel": "#e8b080"},
+                 senas=camiseta("#e8b080", "#c88858")),
+    "sarquiss": R("cheryl", "koga", pc={"pelo": "#3858b0"}, pb={"bufanda": "#783858", "pelo": "#3858b0"},
+                  senas=gafas_sol() + cuello_piel("#f0e8d0", "#c8b890"), cae=["pelo"]),
+    "cricket": R("volkner", "black_belt", pc={"pelo": "#f0d060"}, pb={"ropa": "#e0a878", "pelo": "#f0d060"},
+                 senas=[("d", x, y, "#8c4828" if x == 15 else "#683018", "o") for x in (15, 16) for y in (-9, -8, -7, -6, -5)] +
+                 [("u", x, y, "#8c4828", "o") for x in (15, 16) for y in (-9, -8, -7, -6)] + gafas_frente() +
+                 [(d, x, y, "#283858", "o") for d in "du" for x in range(12, 20) for y in (6, 7)] +
+                 [("u", x, y, "#b8c0d0", "o") for x in (14, 15, 16, 17) for y in (3, 4, 5)]),
+    "masira": R("brock", "chuck", pc={"pelo": "#5c3828", "piel": "#e0a878", "ropa": "#f0c830"},
+                pb={"pantalon": "#383048", "piel": "#8c5838"},
+                senas=barba_espesa("#5c3828", "#44281c") + gorrito_marinero() +
+                [(d, x, y, "#f0c830", "o") for d in "du" for x in (11, 12, 19, 20) for y in (3, 4, 5)]),
+    "shoujou": R("lance", "lance", pc={"pelo": "#588038", "piel": "#c89060"}, pb={"capa": "#684098", "pelo": "#588038", "piel": "#c89060"},
+                 senas=barba_espesa("#5c3828", "#44281c") + cuello_piel("#f8f4ec", "#c8c0b8"), cae=["pelo"]),
+    # la banda de Barbanegra
+    "teach": R("brock", "lance", pc={"pelo": "#302830", "piel": "#c88858"},
+               pb={"capa": "#2c2838", "pelo": "#302830", "piel": "#c88858"},
+               senas=barba_espesa() + [(d, x, 3, "#e8b830", "o") for d in "du" for x in (10, 11, 12, 19, 20, 21)] +
+               [("d", x, 6, "#c03830", "o") for x in range(13, 19)]),
+    "burgess": R("black_belt", "black_belt", pc={"pelo": "#785098", "ropa": "#282830", "piel": "#d89860"},
+                 pb={"ropa": "#282830", "piel": "#d89860"}, senas=mascara_luchador()),
+    "augur": R("professor_oak", "lance", pc={"pelo": "#b88848", "bata": "#302c58"},
+               pb={"capa": "#302c58", "pelo": "#b88848"},
+               senas=gorro_alto("#282850", "#1c1c38", "#0c0c1c", 3) + monoculo()),
+    "docq": R("gentleman", "gentleman", pc={"traje": "#38303c", "cinta": "#201c24", "barba": "#e8d8a8"},
+              pb={"traje": "#38303c", "cinta": "#201c24", "barba": "#e8d8a8"},
+              senas=[(d, x, y, "#e8d8a8", "o") for d in "du" for x in (9, 10, 21, 22) for y in range(0, 6)] +
+              [("l", x, y, "#e8d8a8", "o") for x in (17, 18, 19) for y in range(0, 6)]),
+    # la gente de Mock Town
+    "terry": R("waiter", "waiter", pc={"pelo": "#8c5030", "chaleco": "#a86838", "camisa": "#f0e8d8"},
+               pb={"chaleco": "#f0e8d8", "camisa": "#f0e8d8"}, senas=cinta_cabeza()),
+    "roshio": R("jogger", "roughneck", pc={"gorro": "#c83838", "visera": "#c83838", "cinta": "#c83838"},
+                pb={"ropa": "#683858"}),
+    "spector": R("professor_oak", "giovanni", pc={"pelo": "#a8a8b0"}, pb={"traje": "#303040", "camisa": "#e8e8f0"},
+                 senas=gafas()),
+    "jy_bruto": R("jogger", "roughneck", pc={"gorro": "#3858a8", "visera": "#3858a8", "cinta": "#3858a8"},
+                  pb={"ropa": "#b87848"}),
+    "jy_espada": R("volkner", "captain", pc={"pelo": "#f0c840"}, pb={"abrigo": "#883830", "traje": "#584038"},
+                   senas=gorro_alto("#483028", "#302018", "#180c08", 2)),
+    "jy_artillero": R("dp_collector", "waiter", pc={"pelo": "#683828", "ropa": "#883830"},
+                      pb={"chaleco": "#883830", "camisa": "#e8d8b0"}, senas=gafas_frente()),
+    "jy_grumete": R("school_kid", "youngster", pc={"pelo": "#704828"}, pb={"camisa": "#f0f0f8",
+                                                                             "pantalon": "#5878b0"},
+                    senas=turbante("#f0f0f8", "#b8c0d8", "#606880", caida=1)),
+    "vecina_jy": R("beauty", "beauty", pc={"pelo": "#302030", "ropa": "#e05848"},
+                   pb={"ropa": "#e05848", "pelo": "#302030"}, senas=pendientes(), cae=["pelo"]),
+})
+
+
 # Luffy de invierno (abrigo rojo con pelo blanco) y de desierto (capa granate y paño azul)
 def _abrigo(blanco="#f8f4ec", sombra="#c8c0b8"):
     out = cuello_piel(blanco, sombra)

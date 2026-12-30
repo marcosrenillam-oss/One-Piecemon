@@ -7,6 +7,7 @@ esa escena; las demás, el fondo original del juego.
 """
 import math
 import os
+import random
 import re
 import struct
 import sys
@@ -132,6 +133,12 @@ ESCENAS = {
                             (2, (214, 52, 252, 130), (250, 52), True),
                             (0, (0, 52, 56, 100), (288, 52), True),
                             (2, (160, 98, 224, 134), (288, 98), False)]),
+    "selva": dict(lamina="jy_fauna",               # el claro del bosque de Jaya
+                  paneles=[(534, 141, 754, 292)],
+                  base=0, ventana=(2, 9, 218, 151), suelo=125, alargo=1.16,
+                  # los árboles de la mitad derecha, en espejo; el suelo, con retales de hierba limpia
+                  parches=[(0, (2, 9, 112, 58), (110, 9), True)],
+                  retales=(54, [(10, 45, 110, 60), (110, 84, 200, 106)])),
     "desierto": dict(lamina="al_fauna",            # Alabasta
                      paneles=[(562, 180, 750, 328), (1332, 180, 1520, 328), (570, 446, 756, 594), (1334, 446, 1520, 594)],
                      base=3, ventana=(0, 0, 186, 146), suelo=96,
@@ -145,7 +152,9 @@ DEL_JUEGO = {
     "CITY": ["VIOLET", "AZALEA"],
     "BUILDING_1": ["ECRUTEAK_DANCE_THEATER", "PALLET_TOWN_REDS_HOUSE_1F", "PALLET_TOWN_BLUES_HOUSE_1F",
                    "PALLET_TOWN_REDS_HOUSE_2F", "PALLET_TOWN_BLUES_HOUSE_2F", "VIRIDIAN_NORTHEAST_HOUSE",
-                   "VIRIDIAN_TRAINER_HOUSE_1F", "SAFFRON_FIGHTING_DOJO", "CERULEAN_EAST_HOUSE"],
+                   "VIRIDIAN_TRAINER_HOUSE_1F", "SAFFRON_FIGHTING_DOJO", "CERULEAN_EAST_HOUSE",
+                   "VERMILION_CENTRAL_HOUSE", "VERMILION_SOUTH_HOUSE", "VERMILION_FISHING_DUDE_HOUSE",
+                   "LAVENDER_SOUTHWEST_HOUSE"],
     "BUILDING_2": ["CELADON_GAME_CORNER"],
     "BATTLE_CASTLE": ["BATTLE_FRONTIER_BATTLE_CASTLE"],
     "MOUNTAIN": ["PALLET"],
@@ -161,6 +170,7 @@ ZONAS = {
     "arlong": ("KAREN", "BUILDING", ["CIANWOOD"]),
     "puerto": ("LANCE", "BUILDING", ["GOLDENROD"]),
     "desierto": ("DISTORTION_WORLD", "SAND", ["CERULEAN"]),
+    "selva": ("BATTLE_TOWER", "GRASS", ["VERMILION"]),
 }
 HORAS = [(1.0, 1.0, 1.0), (1.0, 0.84, 0.72), (0.55, 0.62, 0.86)]     # día, tarde, noche
 
@@ -174,6 +184,8 @@ def pinta(zona):
     for k, trozo, donde, espejo in e["parches"]:
         t = paneles[k].crop(trozo)
         limpio.paste(t.transpose(Image.FLIP_LEFT_RIGHT) if espejo else t, donde)
+    if "retales" in e:
+        _empedrar(limpio, *e["retales"])
     x0, y0, x1, y1 = e["ventana"]
     im = limpio.crop((x0, y0, x1, y1))
     # hacia abajo, el suelo se repite dándole la vuelta cada vez
@@ -193,6 +205,27 @@ def pinta(zona):
         junto.paste(banda, (0, im.height))
         im = junto
     return im.resize((AN, round(im.height * alta)), Image.LANCZOS).crop((0, 0, AN, AL))
+
+
+def _empedrar(im, desde, fuentes, semilla=7):
+    """Rellena de 'desde' para abajo con retales pequeños, solapados y difuminados, sacados de las
+    zonas limpias del propio suelo: sin franjas repetidas."""
+    r = random.Random(semilla)
+    origen = im.copy()
+    an, al = 16, 8
+    yy, xx = np.mgrid[0:al, 0:an]
+    alfa = np.clip(np.minimum(np.minimum(xx + 1, an - xx) / 5.0, np.minimum(yy + 1, al - yy) / 3.0), 0, 1)
+    for y in range(desde - 2, im.height, al - 3):
+        for x in range(-6 - r.randrange(6), im.width, an - 5):
+            x0, y0, x1, y1 = fuentes[r.randrange(len(fuentes))]
+            sx, sy = r.randrange(x0, x1 - an), r.randrange(y0, y1 - al)
+            trozo = origen.crop((sx, sy, sx + an, sy + al))
+            if r.random() < 0.5:
+                trozo = trozo.transpose(Image.FLIP_LEFT_RIGHT)
+            borde = alfa.copy()
+            if y <= desde:                      # la primera fila se funde con el paisaje de arriba
+                borde *= np.clip((np.arange(al) + 1) / 5.0, 0, 1)[:, None]
+            im.paste(trozo, (x, y), Image.fromarray((borde * 255).astype(np.uint8)))
 
 
 def _indices(im):

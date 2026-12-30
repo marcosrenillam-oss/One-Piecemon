@@ -892,7 +892,288 @@ KAROO = _corta([_yo("Ánimo Desierto", CURA, "Se da ánimos."),
                 _yo("Estela de Arena", {"baja": "punteria"}, "Levanta una nube.", "tierra"),
                 _t("Salto de Dunas", "normal", F, 70, {"flinch": 20}, "Cae desde una duna.")])
 
+# ---------------- Jaya ----------------
+# Bellamy, Sarquiss, Cricket, Augur y Doc Q usan los efectos de sus láminas; los de Masira, Shoujou,
+# Teach y Burgess son dibujos del propio personaje, así que sus golpes usan animaciones del juego.
+def _fi(nombre, pot, extra, desc, tipo="lucha", clase=F, **kw):
+    return _t(nombre, tipo, clase, pot, extra, desc, **kw)
+
+
+def _ag(nombre, pot, extra, desc, clase=S, **kw):
+    return _t(nombre, "mar", clase, pot, extra, desc, **kw)
+
+
+BELLAMY = _nueva([
+    _fi("Puñetazo Duro", 40, {}, "Un puñetazo seco."),
+    _fi("Patada Resorte", 45, {}, "La pierna es un muelle."),
+    _yo("Salto Elástico", EVA, "Salta sobre resortes.", "lucha"),
+    _fi("Golpe Rebote", 60, {}, "Pega al rebotar."),
+    _fi("Patada Rebote", 65, {}, "Rebota y patea."),
+    _fi("Lluvia de Puños", 18, {"multi": 1}, "Puñetazos sin parar."),
+    _fi("Avance Elástico", 60, {"prio": 1}, "Sale disparado."),
+    _fi("Rebote Lateral", 75, {}, "Ataca desde un lado."),
+    _fi("Doble Resorte", 40, {"doble": 1}, "Dos patadas seguidas."),
+    _fi("Puño Compresor", 85, {}, "Carga el brazo muelle."),
+    _fi("Salto Aplastante", 90, {"flinch": 20}, "Cae con las dos piernas."),
+    _fi("Rebote en Cadena", 18, {"multi": 1}, "Rebota una y otra vez."),
+    _yo("Carrera Resorte", VEL, "Coge carrerilla."),
+    _fi("Combo Elástico", 90, {}, "Golpes desde los muelles."),
+    _fi("Giro Resorte", 95, {}, "Gira como un muelle."),
+    _yo("Salto Extendido", ATQ2, "Comprime las piernas."),
+    _fi("Rebote Múltiple", 100, {}, "Rebota por todo el campo."),
+    _fi("Patada Voladora", 110, {}, "Una patada desde el aire."),
+    _fi("Asalto Rebotante", 100, {"flinch": 20}, "No hay quien lo pare."),
+    _fi("Tornado Muelle", 120, {}, "Un ciclón de resortes."),
+    _fi("Spring Hopper", 150, {}, "Su salto definitivo.", prec=85, pp=5),
+])
+
+SARQUISS = _nueva([
+    _ac("Corte Inicial", 40, {}, "Tajo veloz y preciso."),
+    _yo("Desvío Ágil", DEF, "Para y se aparta.", "acero"),
+    _yo("Finta Errante", EVA, "Engaña al moverse."),
+    _ac("Tajo Ascendente", 55, {}, "Corte hacia arriba."),
+    _ac("Tajo Descendente", 65, {}, "Corte desde arriba."),
+    _ac("Corte en Aspa", 70, {"crit": 1}, "Dos tajos en X."),
+    _ac("Remolino Breve", 70, {}, "Gira con la hoja."),
+    _yo("Parada de Hoja", DEF2, "Bloquea con el filo.", "acero"),
+    _ac("Finta Retirada", 60, {"prio": 1}, "Cede y contraataca."),
+    _ac("Media Luna", 80, {}, "Un tajo muy amplio."),
+    _ac("Danza de Cortes", 25, {"multi": 1}, "Tajos encadenados."),
+    _ac("Paso Fantasma", 75, {"prio": 1}, "Cruza cortando."),
+    _ac("Tajo Profundo", 90, {}, "Un corte horizontal."),
+    _yo("Desvío y Contra", ATQ, "Para y se crece.", "acero"),
+    _ac("Cortes Gemelos", 45, {"doble": 1}, "Dos arcos a la vez."),
+    _ac("Sierra de Hoja", 95, {"defmenos": 30}, "Desgasta la guardia."),
+    _yo("Giro Evasivo", EVA, "Esquiva girando."),
+    _ac("Tajo del Vacío", 100, {"defmenos": 30}, "Abre la guardia."),
+    _ac("Cadena Errante", 30, {"multi": 1}, "Cortes en serie."),
+    _ac("Filo Perseguidor", 110, {}, "Sigue al rival."),
+    _ac("Ciclón Final", 140, {}, "El giro definitivo.", prec=85, pp=5),
+])
+
+CRICKET = _nueva([
+    _fi("Puño Buceador", 45, {}, "Golpe directo."),
+    _ag("Tajo Corriente", 50, {}, "Una corriente cortante."),
+    _ag("Golpe Burbuja", 55, {}, "Burbujas de impacto."),
+    _ag("Carga Submarina", 60, {"prio": 1}, "Embiste como un pez.", clase=F),
+    _fi("Guante Explosivo", 75, {}, "Explota al pegar."),
+    _ag("Oleaje Alto", 75, {}, "Levanta con agua.", clase=F),
+    _ag("Presión Abisal", 80, {"defmenos": 20}, "Aplasta con presión."),
+    _fi("Codo de Arrecife", 80, {"crit": 1}, "Duro como el coral."),
+    _ag("Mil Burbujas", 25, {"multi": 1}, "Burbujas explosivas."),
+    _ag("Remolino Marino", 85, {}, "Arrastra al rival."),
+    _ag("Martillo Hondo", 95, {}, "Cae con todo el mar.", clase=F),
+    _fi("Doble Guantelete", 50, {"doble": 1}, "Los dos puños."),
+    _fi("Ruptura de Coral", 90, {"defmenos": 30}, "Rompe la defensa."),
+    _ag("Impulso de Aleta", 80, {"prio": 1}, "Barrido veloz.", clase=F),
+    _ag("Bomba Profunda", 100, {}, "Estalla en un punto."),
+    _fi("Vuelo Corriente", 100, {}, "Salta y cae girando."),
+    _ag("Lanza de Agua", 100, {}, "Un chorro a presión."),
+    _ag("Cápsula Presión", 95, {"precmenos": 30}, "Lo encierra en burbuja."),
+    _ag("Ola de Impacto", 110, {}, "Una onda expansiva."),
+    _ag("Cañón Submarino", 120, {}, "Agua comprimida."),
+    _ag("Máxima Hondura", 150, {}, "Presión y marea.", prec=85, pp=5),
+])
+
+
+def _mo(nombre, pot, extra, desc, mov, tipo="lucha", clase=F, **kw):
+    """Una técnica con la animación de un movimiento del juego."""
+    return _t(nombre, tipo, clase, pot, extra, desc, anim=mov, **kw)
+
+
+def _mo_yo(nombre, extra, desc, mov, tipo="normal"):
+    return _t(nombre, tipo, E, 0, extra, desc, anim=mov)
+
+
+MASIRA = _nueva([
+    _mo("Puño de Simio", 45, {}, "Directo y potente.", "MEGA_PUNCH"),
+    _mo("Agarre Rescate", 55, {}, "Lo estampa al suelo.", "SEISMIC_TOSS"),
+    _mo("Brazos de Grúa", 60, {}, "Lo levanta y lo lanza.", "VITAL_THROW"),
+    _mo("Impulso Acuático", 65, {}, "Embiste con el agua.", "AQUA_JET", tipo="mar"),
+    _mo_yo("Cuerda Rescate", {"baja": "velocidad"}, "Ata al rival.", "BIND"),
+    _mo("Golpe Astillero", 75, {}, "Sacude el terreno.", "HAMMER_ARM"),
+    _mo("Nado Veloz", 70, {"prio": 1}, "Pega al pasar.", "AQUA_TAIL", tipo="mar"),
+    _mo("Giro Náufrago", 80, {}, "Barre con los brazos.", "CROSS_CHOP"),
+    _mo("Ancla Errante", 85, {}, "Lanza su ancla.", "IRON_TAIL", tipo="acero"),
+    _mo_yo("Red Recuperadora", {"baja": "velocidad2"}, "Lo atrapa en la red.", "STRING_SHOT"),
+    _mo("Presa Capitana", 85, {}, "Aplasta con fuerza.", "SUBMISSION"),
+    _mo("Remolino Carga", 90, {}, "Embiste girando.", "WHIRLPOOL", tipo="mar", clase=S),
+    _mo("Peso del Dique", 100, {"flinch": 20}, "Cae con todo su peso.", "BODY_SLAM"),
+    _mo("Cabo Remolque", 90, {}, "Lo arrastra atado.", "POWER_WHIP"),
+    _mo_yo("Despertar Marea", ATQ2, "La fuerza del mar.", "BULK_UP", tipo="mar"),
+    _mo("Torre Salvamento", 100, {}, "Lanza escombros.", "ROCK_SLIDE", tipo="tierra"),
+    _mo("Vórtice Rescate", 100, {}, "Un remolino enorme.", "SURF", tipo="mar", clase=S),
+    _mo("Gancho Naufragio", 105, {}, "Lo trae y lo golpea.", "DYNAMIC_PUNCH"),
+    _mo("Oleada Escombros", 110, {}, "Una ola con restos.", "MUDDY_WATER", tipo="mar", clase=S),
+    _mo("Salvamento Total", 120, {}, "Golpes y lanzamientos.", "CLOSE_COMBAT"),
+    _mo("Gran Capitán", 150, {}, "Un golpe de ancla.", "GIGA_IMPACT", prec=85, pp=5),
+])
+
+
+def _vo(nombre, pot, extra, desc, mov="HYPER_VOICE", **kw):
+    return _t(nombre, "normal", S, pot, extra, desc, anim=mov, **kw)
+
+
+SHOUJOU = _nueva([
+    _vo("Voz Bravía", 40, {}, "Un grito que golpea.", "SNORE"),
+    _vo("Alarido Pirata", 50, {}, "Chilla con fuerza.", "UPROAR"),
+    _vo("Eco del Simio", 55, {}, "El grito vuelve.", "SNORE"),
+    _mo_yo("Rugido Capitán", {"baja": "ataque"}, "Impone al rival.", "GROWL"),
+    _vo("Onda de Voz", 65, {}, "Una onda sonora.", "SUPERSONIC"),
+    _vo("Vibración Pecho", 70, {}, "Vibra todo el pecho.", "UPROAR"),
+    _mo_yo("Grito Estremecer", {"baja": "defensa"}, "Estremece al oírlo.", "SCREECH"),
+    _vo("Pulso Sónico", 75, {}, "Un pulso de sonido.", "BUG_BUZZ"),
+    _vo("Resonancia", 80, {}, "El aire resuena.", "ASTONISH"),
+    _vo("Gran Estruendo", 85, {"flinch": 20}, "Un estruendo enorme.", "HYPER_VOICE"),
+    _vo("Cañón de Voz", 95, {}, "Un grito concentrado."),
+    _mo_yo("Sonar Capitán", {"punteria": 1}, "Localiza al rival.", "LOCK_ON"),
+    _vo("Temblor Sónico", 90, {}, "Tiembla el suelo.", "EARTH_POWER"),
+    _vo("Eco Encadenado", 30, {"multi": 1}, "Gritos en cadena.", "UPROAR"),
+    _mo_yo("Rugido de Banda", ATQ2, "Su banda lo anima.", "HOWL"),
+    _vo("Pulso de Isla", 100, {}, "La isla entera vibra."),
+    _mo_yo("Sonar Total", {"baja": "punteria"}, "Aturde los oídos.", "METAL_SOUND"),
+    _vo("Terremoto de Voz", 110, {}, "Rompe la tierra.", "EARTHQUAKE"),
+    _vo("Rugido Rey Simio", 110, {"flinch": 20}, "Nadie aguanta en pie.", "ROAR_OF_TIME"),
+    _vo("Voz del Océano", 120, {}, "El mar responde.", "HYPER_VOICE"),
+    _vo("Voz Imperial", 150, {}, "Su grito definitivo.", "HYPER_VOICE", prec=85, pp=5),
+])
+
+TEACH = _nueva([
+    _mo("Puño Bruto", 45, {}, "Golpe contundente.", "MEGA_PUNCH"),
+    _mo("Golpe al Vientre", 50, {"defmenos": 20}, "Quiebra la guardia.", "FORCE_PALM"),
+    _mo("Gancho Pesado", 60, {}, "Un gancho amplio.", "SKY_UPPERCUT"),
+    _mo("Doble Puñetazo", 40, {"doble": 1}, "Dos golpes seguidos.", "DOUBLE_HIT"),
+    _mo("Patada Brutal", 70, {"flinch": 20}, "Hace tambalear.", "MEGA_KICK"),
+    _mo("Pisotón Cruel", 75, {}, "Con todo su peso.", "STOMP"),
+    _mo("Empellón Colosal", 80, {}, "Embiste para derribar.", "TAKE_DOWN"),
+    _mo("Agarre Pirata", 80, {}, "Lo sacude con brutalidad.", "SUBMISSION"),
+    _mo("Lanzar Forajido", 85, {}, "Lo arroja lejos.", "SEISMIC_TOSS"),
+    _mo("Cabezazo Salvaje", 90, {"flinch": 20}, "Aturde al rival.", "HEADBUTT"),
+    _mo_yo("Risa Intimidante", {"baja": "ataque"}, "Zehahaha...", "SWAGGER"),
+    _mo_yo("Presión Capitán", {"baja": "defensa"}, "Se impone al rival.", "LEER"),
+    _mo_yo("Guardia Relajada", DEF2, "Aguanta el castigo.", "DEFENSE_CURL"),
+    _mo_yo("Vigor de Bestia", {"curar": 1}, "Su enorme vigor.", "BULK_UP"),
+    _mo("Contra Salvaje", 100, {}, "Devuelve el golpe.", "REVENGE"),
+    _mo("Barrido Gigante", 95, {"flinch": 20}, "Derriba las piernas.", "LOW_KICK"),
+    _mo("Golpes de Motín", 30, {"multi": 1}, "Pelea de taberna.", "COMET_PUNCH"),
+    _mo_yo("Rugido Pirata", {"baja": "ataque2"}, "Mina la moral.", "GROWL"),
+    _mo("Embate Firme", 110, {}, "Nada lo frena.", "DOUBLE_EDGE"),
+    _mo_yo("Dominio Combate", ATQ2, "Lleva él el ritmo.", "SWORDS_DANCE"),
+    _mo("Golpe Final", 150, {}, "Toda su fuerza.", "FOCUS_PUNCH", prec=85, pp=5),
+])
+
+BURGESS = _nueva([
+    _mo("Agarre Básico", 45, {}, "Sujeta y sacude.", "VITAL_THROW"),
+    _mo("Lariat Bestial", 55, {}, "Un lazo de brazos.", "MACH_PUNCH"),
+    _mo("Suplex de Jaya", 65, {}, "De espaldas al suelo.", "SEISMIC_TOSS"),
+    _mo("Cuerpo a Cuerpo", 60, {"prio": 1}, "Embiste con su peso.", "TACKLE"),
+    _mo("Prensa Campeón", 70, {}, "Lo inmoviliza.", "BODY_SLAM"),
+    _mo("Giro Luchador", 75, {}, "Gira y lanza.", "VITAL_THROW"),
+    _mo("Plancha Gigante", 85, {}, "Cae sobre el rival.", "BODY_SLAM"),
+    _mo_yo("Llave de Campeón", {"baja": "velocidad2"}, "Una llave que ahoga.", "BIND"),
+    _mo("Alzada Colosal", 85, {}, "Lo alza y lo arroja.", "STRENGTH"),
+    _mo("Cañón de Hombro", 90, {}, "Un golpe de hombro.", "TAKE_DOWN"),
+    _mo("Castigo Esquina", 30, {"multi": 1}, "Golpea sin parar.", "ARM_THRUST"),
+    _mo("Lanzar al Ring", 90, {}, "Toma impulso y lanza.", "SUBMISSION"),
+    _mo("Golpe de Aplauso", 95, {"flinch": 20}, "Una onda de palmas.", "WAKE_UP_SLAP"),
+    _mo("Mazazo Doble", 100, {}, "Con los dos puños.", "HAMMER_ARM"),
+    _mo("Sacudida Total", 95, {}, "Lo agita con ondas.", "SUPERPOWER"),
+    _mo("Salto Campeón", 100, {}, "Cae en gran arco.", "JUMP_KICK"),
+    _mo("Giro de Fuerza", 100, {}, "Barre alrededor.", "CROSS_CHOP"),
+    _mo("Rompehuesos", 110, {"defmenos": 30}, "Alza y deja caer.", "BRICK_BREAK"),
+    _mo("Impacto Campeón", 120, {}, "Un puñetazo total.", "FOCUS_PUNCH"),
+    _mo("Súplex Ruina", 120, {}, "Desde muy alto.", "HI_JUMP_KICK"),
+    _mo("Bomba Campeón", 150, {}, "La plancha definitiva.", "GIGA_IMPACT", prec=85, pp=5),
+])
+
+
+def _bala(nombre, pot, extra, desc, **kw):
+    return _t(nombre, "normal", S, pot, extra, desc, anim="lanza", **kw)
+
+
+AUGUR = _nueva([
+    _bala("Disparo Preciso", 45, {}, "Un tiro certero."),
+    _bala("Doble Disparo", 30, {"doble": 1}, "Dos tiros seguidos."),
+    _yo("Bala de Señal", {"punteria": 1}, "Marca al objetivo."),
+    _bala("Tiro de Rebote", 60, {}, "Rebota y alcanza."),
+    _bala("Tiro Supresor", 65, {"flinch": 20}, "Obliga a cubrirse."),
+    _yo("Paso Evasivo", EVA, "Busca mejor ángulo."),
+    _bala("Tiro de Abertura", 75, {"crit": 1}, "Aprovecha el hueco."),
+    _bala("Disparo Disperso", 25, {"multi": 1}, "Balas en abanico."),
+    _bala("Tiro Aturdidor", 75, {"flinch": 30}, "Corta la acción."),
+    _bala("Larga Vista", 90, {}, "Tiro de muy lejos.", prec=100),
+    _yo("Falsa Apertura", {"baja": "defensa"}, "Un señuelo."),
+    _bala("Tiro de Pinza", 45, {"doble": 1}, "Dos balas que cierran."),
+    _bala("Tiro de Candado", 85, {"defmenos": 20}, "Fuego continuo."),
+    _yo("Paso en Sombra", EVA, "Finta y se aparta."),
+    _bala("Tiro de Acoso", 80, {"precmenos": 20}, "No lo deja moverse."),
+    _bala("Balas Desgaste", 30, {"multi": 1}, "Impactos sumados."),
+    _bala("Intercepción", 90, {"prio": 1}, "Dispara primero."),
+    _yo("Tiro de Demora", {"baja": "velocidad2"}, "Lo frena."),
+    _bala("Línea Perfecta", 100, {"crit": 1}, "Sin fallo posible."),
+    _bala("Lluvia de Balas", 115, {}, "Llueven disparos."),
+    _bala("Tiro Horizonte", 150, {}, "Su tiro definitivo.", prec=90, pp=5),
+])
+
+
+def _ve(nombre, pot, extra, desc, clase=S, anim="lanza", **kw):
+    return _t(nombre, "veneno", clase, pot, extra, desc, anim=anim, **kw)
+
+
+DOCQ = _nueva([
+    _ve("Frasco Insalubre", 40, {"veneno": 30}, "Miasma en un frasco."),
+    _fi("Manzana Dudosa", 55, {}, "Explota al momento.", tipo="fuego", clase=S, anim="lanza"),
+    _yo("Medicina Casera", {"curar": 1}, "Recupera vida."),
+    _ve("Estornudo Malo", 50, {}, "Esparce gérmenes."),
+    _ve("Tos Contagiosa", 60, {"veneno": 30}, "Tose toxinas."),
+    _yo("Polvo Irónico", {"confundir": 1}, "Marea al rival.", "veneno"),
+    _yo("Jarabe de Sueño", {"dormir": 1}, "Da mucho sueño.", "veneno"),
+    _yo("Trote Decaído", VEL, "Monta a Stronger."),
+    _fi("Coz de Stronger", 70, {}, "Embestida torpe.", tipo="normal"),
+    _yo("Tónico Flojo", {"baja": "ataque2"}, "Baja el ataque.", "veneno"),
+    _yo("Ungüento Malo", {"baja": "defensa2"}, "Baja la defensa.", "veneno"),
+    _ve("Fiebre Inducida", 75, {"quemar": 30}, "Sube la fiebre."),
+    _ve("Vómito Tóxico", 85, {"veneno": 30}, "Sustancias nocivas."),
+    _ve("Trampa Frascos", 90, {}, "Frascos que estallan."),
+    _fi("Apple Lejana", 95, {}, "Manzana explosiva.", tipo="fuego", clase=S, anim="lanza"),
+    _ve("Mezcla Asquerosa", 95, {"veneno": 50}, "Toxinas y miasmas."),
+    _yo("Dosis Confusa", {"confundir": 1}, "Altera los sentidos.", "veneno"),
+    _fi("Apoyo Stronger", 90, {"flinch": 30}, "El caballo derriba.", tipo="normal"),
+    _yo("Brebaje Agotador", {"baja": "velocidad2"}, "Agota al rival.", "veneno"),
+    _ve("Falsa Medicina", 120, {}, "Estalla en la cara."),
+    _ve("Pandemia Doc Q", 140, {"veneno": 50}, "Una nube enorme.", prec=85, pp=5),
+])
+
+STRONGER = _corta([_t("Coz Cansada", "normal", F, 60, {}, "Una coz sin ganas.", anim="patada"),
+                   _t("Embestida Coja", "normal", F, 75, {"flinch": 20}, "Carga como puede.", anim="carrera"),
+                   _yo("Relincho Triste", {"baja": "ataque"}, "Da mucha pena.")])
+JY_BRUTO = _corta([_t("Golpe Pesado", "lucha", F, 75, {}, "Con la porra.", anim="golpe"),
+                   _t("Embiste", "normal", F, 70, {"flinch": 20}, "Carga de frente.", anim="carrera"),
+                   _yo("Grito Amenazante", {"baja": "ataque"}, "Pone los pelos.")])
+JY_ESPADA = _corta([_ac("Corte Veloz", 70, {}, "Un tajo rápido."),
+                    _ac("Estocada Pirata", 75, {"crit": 1}, "Va al hueco.", anim="golpe"),
+                    _ac("Tajo Creciente", 85, {}, "Un arco de filo.")])
+JY_ARTILLERO = _corta([_bala("Pistoletazo", 65, {}, "Un tiro de pistola."),
+                       _bala("Tiro Apuntado", 80, {"crit": 1}, "Apunta bien."),
+                       _yo("Humo Cobertura", {"baja": "punteria"}, "Levanta polvo.")])
+JY_GRUMETE = _corta([_ac("Tajo Torpe", 60, {}, "Con su cuchillo.", anim="golpe"),
+                     _t("Botellazo", "normal", S, 65, {}, "Lanza una botella.", anim="lanza"),
+                     _yo("Pedir Refuerzo", ATQ, "Se envalentona.")])
+ESCARABAJO = _corta([_t("Cornada", "planta", F, 80, {"flinch": 20}, "Empuja con el cuerno.", anim="golpe"),
+                     _t("Patas Afiladas", "acero", F, 70, {}, "Corta con las patas.", anim="corte"),
+                     _yo("Caparazón Duro", DEF2, "Se encoge.")])
+REPTIL = _corta([_t("Mordisco Selva", "sombra", F, 75, {"flinch": 20}, "Muerde fuerte.", anim="BITE"),
+                 _t("Coletazo Verde", "normal", F, 80, {}, "Barre con la cola.", anim="patada"),
+                 _t("Salto Salvaje", "normal", F, 85, {}, "Salta encima.", anim="golpe")])
+SOUTHBIRD = _corta([_t("Picotazo Sur", "cielo", F, 65, {}, "Con su gran pico.", anim="PECK"),
+                    _t("Aleteo Tropical", "cielo", S, 70, {}, "Viento de sus alas.", anim="GUST"),
+                    _yo("Mirar al Sur", {"punteria": 1}, "Siempre sabe dónde.")])
+
 PERSONAJES = {
+    "bellamy": BELLAMY, "sarquiss": SARQUISS, "cricket": CRICKET, "masira": MASIRA, "shoujou": SHOUJOU,
+    "teach": TEACH, "burgess": BURGESS, "augur": AUGUR, "docq": DOCQ, "stronger": STRONGER,
+    "jy_bruto": JY_BRUTO, "jy_espada": JY_ESPADA, "jy_artillero": JY_ARTILLERO, "jy_grumete": JY_GRUMETE,
+    "escarabajo": ESCARABAJO, "reptil": REPTIL, "southbird": SOUTHBIRD,
     "chopper": CHOPPER, "wapol": WAPOL, "dalton": DALTON, "chess": CHESS, "kuromarimo": KUROMARIMO,
     "chessmarimo": CHESSMARIMO, "lapahn": LAPAHN, "bear": BEAR, "walkie": WALKIE, "reno": RENO, "cabra": CABRA,
     "soldado_dr": SOLDADO,
@@ -913,7 +1194,8 @@ PERSONAJES = {
 CORTAS = ("russell", "mira", "kato", "vela", "mr13", "friday", "mr9", "trex", "tricera", "sauro", "ptero", "smilodon", "pez",
           "chess", "kuromarimo", "chessmarimo", "lapahn", "bear", "walkie", "reno", "cabra", "soldado_dr",
           "mr4", "merry", "lassoo", "pell", "chaka", "dugong", "camello", "pato", "bananawani", "sandora",
-          "warusagi", "soldado_al", "rebelde", "tashigi", "koza", "karoo")
+          "warusagi", "soldado_al", "rebelde", "tashigi", "koza", "karoo",
+          "stronger", "jy_bruto", "jy_espada", "jy_artillero", "jy_grumete", "escarabajo", "reptil", "southbird")
 for _quien, _lista in PERSONAJES.items():
     _n = [t[0] for t in _lista]
     assert _n == sorted(_n) if _quien in CORTAS else _n == NIVELES, _quien

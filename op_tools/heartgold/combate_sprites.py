@@ -150,6 +150,33 @@ VARIOS.update({n + "_des": (_AL + "tripulacion", f, e) for n, (f, e) in _DES.ite
 PIES_AL = PIES_AL + tuple(n + "_des" for n in _DES)       # sin la sombra del suelo
 
 
+# Jaya: recortes de sus láminas (heartgold/laminas/jy_*.webp, a 1536 de ancho)
+_JY = os.path.join(AQUI, "..", "..", "heartgold", "laminas", "jy_")
+VARIOS.update({
+    "bellamy": (_JY + "bellamy", (750, 140, 950, 415), (968, 150, 1146, 415)),
+    "bellamy_resorte": (_JY + "bellamy", (1182, 138, 1346, 350), (1356, 138, 1506, 350)),
+    "sarquiss": (_JY + "bellamy", (748, 640, 960, 952), (975, 640, 1190, 952)),
+    "cricket": (_JY + "monos", (930, 55, 1222, 308), (1242, 55, 1495, 308)),
+    "masira": (_JY + "monos", (938, 355, 1215, 636), (1238, 355, 1500, 636)),
+    "shoujou": (_JY + "monos", (928, 672, 1220, 955), (1248, 672, 1498, 955)),
+    "teach": (_JY + "teach", (704, 92, 884, 286), (904, 92, 1072, 286)),
+    "burgess": (_JY + "teach", (704, 340, 878, 530), (912, 340, 1064, 530)),
+    "augur": (_JY + "teach", (716, 582, 884, 766), (904, 582, 1052, 766)),
+    "docq": (_JY + "teach", (696, 828, 890, 1010), (910, 828, 1080, 1010)),
+    "stronger": (_JY + "teach", (1134, 828, 1290, 990), (1326, 828, 1470, 990)),
+    "jy_bruto": (_JY + "fauna", (14, 122, 152, 274), (164, 122, 284, 274)),
+    "jy_espada": (_JY + "fauna", (788, 122, 912, 274), (924, 122, 1042, 274)),
+    "jy_artillero": (_JY + "fauna", (26, 352, 162, 500), (170, 352, 288, 500)),
+    "jy_grumete": (_JY + "fauna", (794, 352, 908, 500), (924, 352, 1038, 500)),
+    "escarabajo": (_JY + "fauna", (12, 576, 162, 716), (166, 576, 292, 716)),
+    "reptil": (_JY + "fauna", (772, 576, 922, 720), (932, 576, 1048, 704)),
+    "southbird": (_JY + "fauna", (598, 806, 698, 988), (704, 806, 804, 988)),
+})
+PIES_AL = PIES_AL + ("bellamy", "bellamy_resorte", "sarquiss", "cricket", "masira", "shoujou", "teach", "burgess",
+                     "augur", "docq", "stronger", "jy_bruto", "jy_espada", "jy_artillero", "jy_grumete", "southbird")
+BLANCOS_AL = BLANCOS_AL + ("stronger", "jy_grumete")
+
+
 # los jefes de East Blue que tienen otro estado de combate en su lámina (fases del jefe)
 _EB = os.path.join(AQUI, "..", "..", "heartgold", "laminas", "eb_")
 VARIOS.update({"buggy_festival": (_EB + "buggy", (690, 126, 884, 309), (890, 126, 1076, 309)),
@@ -444,13 +471,13 @@ def _piezas(clave, forma):
                 piezas = [_sin_rayas(im) for im in piezas]
             fr, es = (_limpia(im, sombra=False, crema_fuera=False) for im in piezas)
             return fr, es, {}
-        if VARIOS[clave][0].startswith((_DR, _AL)):            # pieles blancas: manda el contorno
+        if VARIOS[clave][0].startswith((_DR, _AL, _JY)):            # pieles blancas: manda el contorno
             lam = Image.open(VARIOS[clave][0] + ".webp").convert("RGB")
             if clave == "chopper_arm":                  # el borde de su panel toca casi el dibujo
                 lam.paste((252, 248, 238), (1530, 760, lam.width, lam.height))
             cajas = [c if clave == "warusagi" else recorte.ajusta_caja(lam, c) for c in VARIOS[clave][1:]]
             piezas = [_por_contorno(lam, c, HUECO_DR.get(clave, 1), clave in PIES_DR + PIES_AL) for c in cajas]
-            if VARIOS[clave][0].startswith(_AL):    # se quita antes de recortar al contenido
+            if VARIOS[clave][0].startswith((_AL, _JY)):    # se quita antes de recortar al contenido
                 margen = 18 if clave == "karoo" else 10       # el papel de Karoo es más oscuro y manchado
                 desde = 0.76 if clave in BLANCOS_AL else 0  # en los de blanco, solo entre las piernas
                 piezas = [_sin_papel(im, lam, c, margen, desde) for im, c in zip(piezas, cajas)]

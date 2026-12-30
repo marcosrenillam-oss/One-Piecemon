@@ -275,6 +275,11 @@ RECUERDOS = [
          "antes de beber, Luffy."],
         ["Luffy: ¿Y si no queda para mí?", "Makino: Quedará, porque otro", "te la pasará a ti.", "",
          "En el desierto me acordé."]]),
+    (prado, [(LUFFY, 96, 176, 2, 4), (MAKINO, 180, 172, 3, 8)], "La nube con forma de isla", [
+        ["Una tarde vi una nube", "igualita que una isla,", "con su playa y todo.", "",
+         "Luffy: ¡Makino, hay tierra arriba!"],
+        ["Makino: Pues algún día subes", "y me cuentas cómo es.", "", "No se rió. Por eso me",
+         "acuerdo tan bien."]]),
 ]
 
 

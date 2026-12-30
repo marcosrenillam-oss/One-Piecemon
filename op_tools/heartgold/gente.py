@@ -35,7 +35,7 @@ JEFES = [("higuma", "foosha", "Higuma"), ("alvida", "alvida", "Alvida"), ("morga
          ("buggy", "orange", "Buggy"), ("klahadore", "syrup", "Kuro"), ("krieg", "cucharon", "Don Krieg"),
          ("arlong", "conomi", "Arlong"), ("smoker", "loguetown", "Smoker"),
          ("mr5", "whiskey", "Mr. 5"), ("mr3", "little", "Mr. 3"), ("wapol", "drum", "Wapol"),
-         ("crocodile", "alabasta", "Crocodile")]
+         ("crocodile", "alabasta", "Crocodile"), ("bellamy", "jaya", "Bellamy")]
 NUMERO_DE_JEFE = {j: k for k, (j, _, _) in enumerate(JEFES)}
 JEFE_DE_ISLA = {isla: k for k, (_, isla, _) in enumerate(JEFES)}
 
@@ -121,6 +121,10 @@ MUNECO.update({"robin_al": MUNECO["robin"], "igaram_al": MUNECO["igaram"], "karo
                "smoker_al": MUNECO["smoker"], "tashigi_al": MUNECO["tashigi"], "mr3_al": MUNECO["mr3"],
                "goldenweek_al": MUNECO["goldenweek"]})
 
+# Jaya: la banda va como siempre
+MUNECO.update({n + "_jy": MUNECO[n] for n in ("zoro", "nami", "usopp", "sanji", "chopper", "robin")})
+MUNECO["jy_grumete2"] = MUNECO["jy_grumete"]
+
 puertas = {i["clave"]: i["puertas"] for i in ISLAS}
 # en coordenadas del dibujo original, como el resto de MAPAS: desplazar() les suma el margen después
 # de coordenadas del mundo a las del plano de Foosha (sus puertas ya vienen con el marco de mar)
@@ -136,6 +140,7 @@ def puertas_del_plano(clave):
 W = puertas_del_plano("whiskey")
 D = puertas_del_plano("drum")
 A = puertas_del_plano("alabasta")
+J = puertas_del_plano("jaya")
 # para la cinemática de viaje (viaje.py): el número de cada isla
 ORDEN = [i["clave"] for i in ISLAS]
 ORDEN_DE_MAPA = {i["mapa_nombre"]: n for n, i in enumerate(ISLAS)}
@@ -233,7 +238,7 @@ MAPAS = {
             ("zoro", 54, 11, ABAJO, QUIETO, ["Zoro: El que no entrena se oxida.", "Yo entreno hasta dormido. Casi."]),
             ("helmeppo", 33, 27, ABAJO, MIRA, ["Helmeppo: Mi padre dirige la base.", "¿Es que no sabes quién soy?"]),
             ("soro", 34, 28, IZQUIERDA, QUIETO, ["Soro: ¡Grrr...! ¡Guau!"]),
-            ("rika", 15, 31, ABAJO, MIRA, ["Rika: ¡Hola! ¿Vienes de muy lejos?", "Casi nunca llega gente nueva."]),
+            ("rika", 17, 31, ABAJO, MIRA, ["Rika: ¡Hola! ¿Vienes de muy lejos?", "Casi nunca llega gente nueva."]),
             ("soldado_d", 28, 51, ARRIBA, MIRA, ["Vigilo el puerto por si asoma", "una bandera pirata."]),
             ("marinero", 33, 54, IZQUIERDA, QUIETO, ["La marea sube deprisa.", "No dejes la balsa mal atada."]),
             ("carpintero", 21, 50, ABAJO, MIRA, ["Con estas tablas arreglo el muelle.", "Otra vez."]),
@@ -249,7 +254,7 @@ MAPAS = {
             (28, 23, ["SHELLS TOWN", "Puerto con base de la Marina."]),
             (36, 20, ["BASE DE LA MARINA", "Solo personal autorizado."]),
         ],
-        puertas=[((13, 29), "MAP_OLIVINE_CAFE", 0)],
+        puertas=[((15, 29), "MAP_OLIVINE_CAFE", 0)],
     ),
     # Orange Town (ocupa el mapa de Pueblo Azalea)
     "orange": dict(
@@ -1133,6 +1138,157 @@ MAPAS = {
         carteles=[],
         puertas=[((5, 8), "MAP_PALLET", 5)],
     ),
+    "jaya": dict(
+        eventos="051_T06", guion="scr_seq_0776_T06", textos="msg_0483_T06", constantes="event_T06",
+        gente=[
+            # la banda, junto a los muelles
+            ("chopper_jy", 21, 47, DERECHA, MIRA, ["Chopper: Este pueblo huele a bronca.", "Ven, que te curo."]),
+            ("usopp_jy", 16, 35, DERECHA, QUIETO, ["Usopp: Me quedo vigilando el barco.", "Por valentía, claro."]),
+            ("zoro_jy", 17, 51, DERECHA, MIRA, ["Zoro: Si alguien busca pelea, avisa.", "O no avises. Me enteraré."]),
+            ("nami_jy", 17, 55, DERECHA, MIRA, ["Nami: Nada de líos en este pueblo.", "Buscamos un rumbo, no un golpe."]),
+            ("sanji_jy", 20, 60, ARRIBA, MIRA, ["Sanji: La fruta del puesto no está", "mal. El que la vende, peor."]),
+            ("robin_jy", 20, 41, ABAJO, MIRA, ["Robin: Los mapas viejos de esta isla", "no encajan. Falta un trozo."]),
+            # Mock Town
+            ("roshio", 30, 38, ABAJO, MIRA, ["Roshio: En este pueblo se paga por", "adelantado. Y se huye después."]),
+            ("vecina_jy", 36, 44, IZQUIERDA, MIRA, ["Aquí las ventanas se cambian cada", "semana. Ya ni las cerramos."]),
+            ("jy_grumete", 11, 40, IZQUIERDA, QUIETO, ["(Un grumete ronca sobre un cabo", "enrollado.)"]),
+            ("jy_bruto", 41, 50, IZQUIERDA, QUIETO, ["Pirata: ¿Qué miras?"]),
+            ("jy_espada", 30, 53, ARRIBA, QUIETO, ["Espadachín: Mi hoja tiene sed."]),
+            ("jy_artillero", 18, 66, ARRIBA, QUIETO, ["Artillero: ¡Aparta del cañón!"]),
+            ("burgess", 22, 41, ABAJO, QUIETO, ["Burgess: ¡Wiiihahaha!"]),
+            ("augur", 40, 30, ABAJO, QUIETO, ["Augur: El viento ha cambiado."]),
+            ("docq", 35, 40, ABAJO, QUIETO, ["Doc Q: Cof, cof..."]),
+            ("stronger", 36, 40, ABAJO, QUIETO, ["(El caballo tose más que su dueño.)"]),
+            # el bosque
+            ("escarabajo", 60, 46, ABAJO, QUIETO, ["(Un escarabajo enorme zumba.)"]),
+            ("reptil", 74, 57, IZQUIERDA, QUIETO, ["(Un reptil te enseña los dientes.)"]),
+            ("southbird", 71, 43, ABAJO, QUIETO, ["(Un pájaro mira siempre al sur.)"]),
+            # la costa de Cricket
+            ("masira", 103, 42, ABAJO, QUIETO, ["Masira: ¡Este mar es mi terreno!"]),
+            ("shoujou", 112, 42, ABAJO, QUIETO, ["Shoujou: ¡Sondeando el fondo!"]),
+            ("jy_grumete2", 99, 46, DERECHA, MIRA, ["Los jefes sacan barcos del fondo.", "Yo solo achico agua."]),
+        ],
+        cura=("chopper_jy",),
+        relevo="usopp_jy",
+        huyen=("southbird",),
+        combates={
+            "jy_bruto": ("PINSIR", 66, "FLAG_UNK_53B",
+                         ["Pirata: ¿Qué miras? En este pueblo", "mirar se paga."],
+                         ["Pirata: Vale, mira lo que quieras."], ["Pirata: Vuelve con suelto."],
+                         ["Pirata: Yo no he visto nada."]),
+            "jy_espada": ("TAUROS", 67, "FLAG_UNK_53C",
+                          ["Espadachín: Mi hoja lleva todo el", "día sin trabajo."],
+                          ["Espadachín: La guardo una temporada."], ["Espadachín: Siguiente."],
+                          ["Espadachín: La estoy afilando."]),
+            "jy_artillero": ("MAGIKARP", 66, "FLAG_UNK_53D",
+                             ["Artillero: ¡Aparta del cañón o", "vas dentro!"],
+                             ["Artillero: Se me mojó la mecha."], ["Artillero: ¡Fuego!"],
+                             ["Artillero: Hoy no disparo más."]),
+            "burgess": ("SCYTHER", 69, "FLAG_UNK_53E",
+                        ["Burgess: ¡Wiiihahaha! ¿Luchamos?", "¡Yo nací campeón!"],
+                        ["Burgess: ¡Qué pedazo de golpe!"], ["Burgess: ¡Campeóóón!"],
+                        ["Burgess: La revancha, otro día."]),
+            "augur": ("JYNX", 69, "FLAG_UNK_53F",
+                      ["Augur: El destino te ha puesto", "delante de mi mira."],
+                      ["Augur: He fallado... Curioso."], ["Augur: Estaba escrito."],
+                      ["Augur: Nos volveremos a ver."]),
+            "docq": ("ELECTABUZZ", 68, "FLAG_UNK_540",
+                     ["Doc Q: ¿Una manzana? Una de ellas", "tiene sorpresa. Cof."],
+                     ["Doc Q: Tienes suerte, chico."], ["Doc Q: Se te acabó la suerte."],
+                     ["Doc Q: Cof... déjame descansar."]),
+            "stronger": ("MAGMAR", 67, "FLAG_UNK_541",
+                         ["(El caballo enfermizo se pone en", "pie, muy ofendido.)"],
+                         ["(Vuelve a tumbarse.)"], ["(Relincha y tose.)"], ["(Estornuda.)"]),
+            "escarabajo": ("LAPRAS", 65, "FLAG_UNK_542",
+                           ["(El escarabajo baja en picado.)"],
+                           ["(Se aleja zumbando.)"], ["(Zumba victorioso.)"], ["(Trepa a un árbol.)"]),
+            "reptil": ("DITTO", 66, "FLAG_UNK_543",
+                       ["(El reptil se lanza desde la", "hojarasca.)"],
+                       ["(Se escabulle entre las raíces.)"], ["(Silba contento.)"], ["(Toma el sol.)"]),
+            "southbird": ("EEVEE", 70, "FLAG_UNK_544",
+                          ["(¡El pájaro del sur! Grazna y se", "lanza contra ti.)"],
+                          ["(Se deja coger un momento, señala", "al sur y echa a volar.)"],
+                          ["(Se burla desde una rama.)"], ["(Ha volado.)"]),
+            "masira": ("STARYU", 70, "FLAG_UNK_545",
+                       ["Masira: ¿Has venido a robarme el", "botín del fondo? ¡Ni hablar!"],
+                       ["Masira: Pegas como un cañonazo.", "Me caes bien."],
+                       ["Masira: ¡Al agua, patos!"], ["Masira: A bucear otra vez."]),
+            "shoujou": ("STARMIE", 70, "FLAG_UNK_546",
+                        ["Shoujou: Mi voz rompe tablas.", "¡Tápate los oídos!"],
+                        ["Shoujou: Me has dejado afónico."], ["Shoujou: ¡Sonar perfecto!"],
+                        ["Shoujou: Shhh... estoy escuchando."]),
+        },
+        carteles=[
+            (16, 47, ["MOCK TOWN", "Se ruega romper poco."]),
+            (46, 45, ["BOSQUE DE JAYA", "Al fondo vive un pájaro muy raro."]),
+            (110, 39, ["Casa de Cricket.", "Los sueños se guardan dentro."]),
+        ],
+        puertas=[(J["pub"], "MAP_VERMILION_CENTRAL_HOUSE", 0),
+                 (J["cherry"], "MAP_VERMILION_SOUTH_HOUSE", 0),
+                 (J["hotel"], "MAP_VERMILION_FISHING_DUDE_HOUSE", 0),
+                 (J["cricket"], "MAP_LAVENDER_SOUTHWEST_HOUSE", 0)],
+    ),
+    "pub_jy": dict(                                     # el pub de Mock Town
+        eventos="320_T06R0401", guion="scr_seq_0783_T06R0401", textos="msg_0489_T06R0401",
+        constantes="event_T06R0401",
+        gente=[
+            ("terry", 5, 7, ABAJO, MIRA, ["Terry: Aquí se sirve sin preguntas.", "Y se cobra sin respuestas."]),
+            ("teach", 7, 9, ARRIBA, QUIETO, ["Teach: ¡Zehahaha!"]),
+            ("comerciante", 10, 10, IZQUIERDA, MIRA, ["Ese grandullón lleva cinco tartas.", "Dice que así se sueña mejor."]),
+        ],
+        combates={"teach": ("MR_MIME", 71, "FLAG_UNK_547",
+                  ["Teach: ¡Zehahaha! Un sueño grande", "se pelea. ¿Echamos uno?"],
+                  ["Teach: ¡Zehahaha! Los sueños no", "se acaban, chico."],
+                  ["Teach: ¡Zehahaha! Invita tú."],
+                  ["Teach: Nos veremos en el mar."])},
+        carteles=[],
+        puertas=[((5, 11), "MAP_VERMILION", 0)],
+    ),
+    "cherry_jy": dict(                                  # el bar de moda, con su pista
+        eventos="321_T06R0601", guion="scr_seq_0784_T06R0601", textos="msg_0490_T06R0601",
+        constantes="event_T06R0601",
+        gente=[
+            ("bellamy", 7, 12, ABAJO, QUIETO, ["Bellamy: ¿Todavía aquí?"]),
+            ("sarquiss", 11, 13, IZQUIERDA, QUIETO, ["Sarquiss: Este local tiene dueño."]),
+        ],
+        fases={"bellamy": [("SEADRA", ["Bellamy: ¡Muelles en las piernas!", "A ver si me sigues con la vista."])]},
+        combates={"sarquiss": ("GOLDEEN", 70, "FLAG_UNK_548",
+                  ["Sarquiss: ¿Venís a brindar por las", "islas del cielo? ¡Qué risa!"],
+                  ["Sarquiss: Se me ha torcido la hoja."],
+                  ["Sarquiss: Fuera, soñadores."],
+                  ["Sarquiss: No digas que perdí."]),
+                  "bellamy": ("HORSEA", 72, "FLAG_UNK_549",
+                  ["Bellamy: Los sueños son para los", "que no saben robar. ¡Vamos!"],
+                  ["Bellamy: ¿Cómo... puede pegar así", "alguien que cree en cuentos?"],
+                  ["Bellamy: Sigue soñando, en el suelo."],
+                  ["Bellamy: ..."])},
+        carteles=[],
+        puertas=[((7, 17), "MAP_VERMILION", 1)],
+    ),
+    "hotel_jy": dict(
+        eventos="318_T06R0101", guion="scr_seq_0781_T06R0101", textos="msg_0487_T06R0101",
+        constantes="event_T06R0101",
+        gente=[
+            ("spector", 5, 5, ABAJO, MIRA, ["Spector: El mejor hotel de Jaya.", "Descansa, que te cuido la bolsa."]),
+        ],
+        cura=("spector",),
+        carteles=[],
+        puertas=[((4, 8), "MAP_VERMILION", 2)],
+    ),
+    "casa_cricket": dict(
+        eventos="391_T05R0301", guion="scr_seq_0772_T05R0301", textos="msg_0479_T05R0301",
+        constantes="event_T05R0301",
+        gente=[
+            ("cricket", 5, 5, ABAJO, QUIETO, ["Cricket: El cielo está ahí arriba.", "Lo sé, aunque nadie me crea."]),
+        ],
+        combates={"cricket": ("SEAKING", 71, "FLAG_UNK_54A",
+                  ["Cricket: Para subir allá arriba hay", "que tener cabeza dura. ¿La tienes?"],
+                  ["Cricket: Dura de sobra. Busca el", "pájaro del sur en el bosque."],
+                  ["Cricket: Todavía estás verde."],
+                  ["Cricket: Cuando salte la corriente,", "no te lo pienses."])},
+        carteles=[],
+        puertas=[((4, 8), "MAP_VERMILION", 3)],
+    ),
 }
 
 
@@ -1587,6 +1743,11 @@ VESTIDOS = {
                                        tuple(c for c in PROPIOS if c != "mapsec") + ("areaDataBank", "matrixId")),
     "MAP_VIRIDIAN_NORTHEAST_HOUSE": ("MAP_ECRUTEAK_DANCE_THEATER", PROPIOS),
     "MAP_VIRIDIAN_TRAINER_HOUSE_1F": ("MAP_GOLDENROD_NAME_RATER_HOUSE", PROPIOS),
+    "MAP_VERMILION": ("MAP_NEW_BARK", PROPIOS + ("areaDataBank", "matrixId")),    # Jaya
+    "MAP_VERMILION_CENTRAL_HOUSE": ("MAP_CELADON_RESTAURANT", PROPIOS),
+    "MAP_VERMILION_SOUTH_HOUSE": ("MAP_ECRUTEAK_DANCE_THEATER", PROPIOS),
+    "MAP_VERMILION_FISHING_DUDE_HOUSE": ("MAP_BLACKTHORN_WEST_HOUSE", PROPIOS),
+    "MAP_LAVENDER_SOUTHWEST_HOUSE": ("MAP_NEW_BARK_SOUTHWEST_HOUSE", PROPIOS),
 }
 
 
@@ -1607,7 +1768,7 @@ def vestir_mapas(destino):
     for mapa, (molde, propios) in VESTIDOS.items():
         nuevo, viejo = campos(molde), campos(mapa)
         nuevo.update({k: viejo[k] for k in propios if k in viejo})
-        if mapa not in ("MAP_PALLET", "MAP_VIRIDIAN", "MAP_PEWTER", "MAP_CERULEAN") and "mapsec" in propios:
+        if mapa not in ("MAP_PALLET", "MAP_VIRIDIAN", "MAP_PEWTER", "MAP_CERULEAN", "MAP_VERMILION") and "mapsec" in propios:
             nuevo["mapsec"] = "MAPSEC_PALLET_TOWN"
         i, j = bloque(mapa)
         s = s[:i] + "".join("\n        .%s = %s," % kv for kv in nuevo.items()) + "\n    " + s[j:]
@@ -1636,6 +1797,10 @@ def main(destino):
     for mapa in ("MAP_SAFFRON_FIGHTING_DOJO", "MAP_CERULEAN_EAST_HOUSE", "MAP_CELADON_GAME_CORNER",
                  "MAP_BATTLE_FRONTIER_BATTLE_CASTLE"):
         cambiar_zona(destino, mapa, "MAPSEC_CERULEAN_CITY")
+    nombre_de_mapa(destino, "Vermilion City", "Jaya")
+    for mapa in ("MAP_VERMILION_CENTRAL_HOUSE", "MAP_VERMILION_SOUTH_HOUSE", "MAP_VERMILION_FISHING_DUDE_HOUSE",
+                 "MAP_LAVENDER_SOUTHWEST_HOUSE"):
+        cambiar_zona(destino, mapa, "MAPSEC_VERMILION_CITY")
     nombre_de_mapa(destino, "Lake of Rage", "Monte Remolino")
     nombre_de_mapa(destino, "Blackthorn City", "Cabo del Farero")
     si_no(destino)
@@ -1648,7 +1813,10 @@ def main(destino):
                    ("scr_seq_0578_T07R0701_hdr", "event_T07R0701"), ("scr_seq_0648_T24_hdr", "event_T24"),
                    ("scr_seq_0656_T24R0701_hdr", "event_T24R0701"), ("scr_seq_0701_T27R0501_hdr", "event_T27R0501"), ("scr_seq_0658_T25_hdr", "event_T25"),
                    ("scr_seq_0671_T25R0901_hdr", "event_T25R0901"), ("scr_seq_0670_T25R0801_hdr", "event_T25R0801"),
-                   ("scr_seq_0665_T25R0401_hdr", "event_T25R0401"), ("scr_seq_0684_T26_hdr", "event_T26"),
+                   ("scr_seq_0665_T25R0401_hdr", "event_T25R0401"),
+                   ("scr_seq_0549_T06_hdr", "event_T06"), ("scr_seq_0554_T06R0101_hdr", "event_T06R0101"),
+                   ("scr_seq_0556_T06R0401_hdr", "event_T06R0401"), ("scr_seq_0557_T06R0601_hdr", "event_T06R0601"),
+                   ("scr_seq_0545_T05R0301_hdr", "event_T05R0301"), ("scr_seq_0684_T26_hdr", "event_T26"),
                    ("scr_seq_0714_T30_hdr", "event_T30"), ("scr_seq_0719_T30R0201_hdr", "event_T30R0201"),
                    ("scr_seq_0508_T01_hdr", "event_T01"), ("scr_seq_0509_T01R0101_hdr", "event_T01R0101"),
                    ("scr_seq_0511_T01R0201_hdr", "event_T01R0201"), ("scr_seq_0510_T01R0102_hdr", "event_T01R0102"),

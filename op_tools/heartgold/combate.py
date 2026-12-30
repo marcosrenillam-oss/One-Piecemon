@@ -35,6 +35,7 @@ NOMBRES_TIPO = ["NORMAL", "FIGHTING", "FLYING", "POISON", "GROUND", "ROCK", "BUG
 TIPO = dict(normal=0, lucha=1, cielo=2, veneno=3, tierra=4, acero=8, fuego=10, mar=11, planta=12, rayo=13,
             haki=14, hielo=15, sombra=17)
 NORMAL, LUCHA, VENENO, ACERO, AGUA, PSIQUICO, SINIESTRO = 0, 1, 3, 8, 11, 14, 17      # TYPE_*
+PLANTA_T = 12
 FISICO, ESTADO = 0, 2
 
 # técnica: clave -> (movimiento que cede el sitio, nombre, tipo, potencia, precisión, PP, extra, descripción)
@@ -212,13 +213,37 @@ ESPECIES["TENTACRUEL"]["llega"] = (65, ["Remolino Danza", "Patada en Arco"])
 
 
 
+# ---- Jaya ----
+ESPECIES.update({
+    "HORSEA": _jefe("BELLAMY", "bellamy", 78, (115, 120, 90, 110, 50, 80), (LUCHA, NORMAL), 255),
+    "SEADRA": _jefe("B. RESORTE", "bellamy", 78, (115, 125, 85, 130, 50, 80), (LUCHA, LUCHA), 255),
+    "GOLDEEN": _jefe("SARQUISS", "sarquiss", 80, (100, 110, 85, 100, 50, 75), (ACERO, ACERO), 250),
+    "SEAKING": _jefe("CRICKET", "cricket", 76, (120, 115, 105, 70, 100, 90), (AGUA, LUCHA), 255),
+    "STARYU": _jefe("MASIRA", "masira", 80, (135, 120, 95, 60, 60, 80), (LUCHA, AGUA), 250),
+    "STARMIE": _jefe("SHOUJOU", "shoujou", 80, (130, 70, 85, 70, 120, 90), (NORMAL, NORMAL), 250),
+    "MR_MIME": _jefe("TEACH", "teach", 80, (150, 125, 110, 60, 70, 100), (NORMAL, SINIESTRO), 255),
+    "SCYTHER": _jefe("BURGESS", "burgess", 80, (130, 135, 110, 65, 50, 85), (LUCHA, LUCHA), 255),
+    "JYNX": _jefe("VAN AUGUR", "augur", 78, (90, 70, 75, 115, 130, 85), (NORMAL, NORMAL), 250),
+    "ELECTABUZZ": _jefe("DOC Q", "docq", 80, (100, 65, 90, 60, 115, 100), (VENENO, VENENO), 240),
+    "MAGMAR": _jefe("STRONGER", "stronger", 72, (85, 80, 70, 95, 40, 70), (NORMAL, NORMAL), 180),
+    "PINSIR": _jefe("P. BRUTO", "jy_bruto", 76, (100, 100, 80, 55, 40, 65), (LUCHA, NORMAL), 190),
+    "TAUROS": _jefe("ESPADACHÍN", "jy_espada", 74, (85, 95, 70, 90, 40, 60), (ACERO, ACERO), 190),
+    "MAGIKARP": _jefe("ARTILLERO", "jy_artillero", 72, (80, 70, 60, 80, 95, 60), (NORMAL, NORMAL), 190),
+    "GYARADOS": _jefe("GRUMETE", "jy_grumete", 70, (80, 80, 65, 75, 50, 60), (NORMAL, NORMAL), 160),
+    "LAPRAS": _jefe("ESCARABAJO", "escarabajo", 64, (100, 100, 120, 45, 45, 70), (PLANTA_T, ACERO), 190),
+    "DITTO": _jefe("REPTIL", "reptil", 60, (80, 100, 70, 100, 45, 60), (NORMAL, SINIESTRO), 180),
+    "EEVEE": _jefe("SOUTH BIRD", "southbird", 72, (80, 75, 65, 95, 75, 65), (2, NORMAL), 180),
+})
+ESPECIES["SEADRA"]["sprite"] = ("bellamy_resorte", "base")
+
+
 # los jefes que dan bandera pelean con un 20 % más en todo: así el tope de nivel cuenta
 ESPECIES["GLOOM"]["sprite"] = ("mr3cera", "base")      # la armadura: mismas técnicas, otro dibujo
 
 ESPECIES_JEFE = ("SQUIRTLE", "WARTORTLE", "BLASTOISE", "CATERPIE", "METAPOD", "BUTTERFREE", "WEEDLE", "KAKUNA",
                  "NIDOQUEEN", "ODDISH", "GLOOM", "PERSIAN", "PSYDUCK", "GOLDUCK",
                  "MACHOP", "MACHOKE", "MACHAMP", "BELLSPROUT", "WEEPINBELL", "VICTREEBEL", "TENTACOOL",
-                 "TENTACRUEL", "GEODUDE", "GRAVELER", "GOLEM", "PONYTA", "RAPIDASH")
+                 "TENTACRUEL", "GEODUDE", "GRAVELER", "GOLEM", "PONYTA", "RAPIDASH", "HORSEA", "SEADRA", "GOLDEEN")
 for _hueco in ESPECIES_JEFE:
     ESPECIES[_hueco]["stats"] = tuple(min(255, x * 6 // 5) for x in ESPECIES[_hueco]["stats"])
 pulsera.especies(ESPECIES)     # los estados de la PULSERA
@@ -251,12 +276,13 @@ A_DISTANCIA = {
     "haki": ["PSYBEAM", "AURA_SPHERE", "DARK_PULSE"], "sombra": ["SHADOW_BALL", "DARK_PULSE"],
     "normal": ["SWIFT", "HYPER_BEAM", "EGG_BOMB"], "lucha": ["AURA_SPHERE", "FOCUS_BLAST"],
     "tierra": ["ROCK_SLIDE", "ROCK_BLAST"], "planta": ["RAZOR_LEAF", "MAGICAL_LEAF", "PETAL_DANCE"],
+    "veneno": ["SMOG", "SLUDGE", "SLUDGE_BOMB"],
 }
 BAJA = {("accuracy", 1): "SAND_ATTACK", ("accuracy", 2): "SMOKE_SCREEN", ("attack", 1): "GROWL",
         ("attack", 2): "CHARM", ("speed", 1): "SCARY_FACE", ("speed", 2): "SCARY_FACE",
         ("defense", 1): "TAIL_WHIP", ("defense", 2): "SCREECH"}
 EN_CASTELLANO = {"punteria": "accuracy", "ataque": "attack", "velocidad": "speed", "defensa": "defense",
-                 "defensa2": "defense"}
+                 "defensa2": "defense", "velocidad2": "speed", "ataque2": "attack", "punteria2": "accuracy"}
 SUBE = {"evasion": "DOUBLE_TEAM", "defensa": "HARDEN", "defensa2": "IRON_DEFENSE", "ataque": "MEDITATE",
         "ataque2": "SWORDS_DANCE", "velocidad": "AGILITY", "especial": "NASTY_PLOT"}
 

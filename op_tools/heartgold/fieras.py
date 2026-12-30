@@ -35,10 +35,12 @@ ZONAS = {
              [(49, 90, 54, 94), (83, 107, 88, 111), (97, 89, 102, 93), (83, 89, 88, 93)]),   # la nieve alta
     "alabasta": ("R33", 62, ("ONIX", "SHELLDER", "GENGAR"),                  # el desierto abierto
                  [(41, 61, 47, 65), (64, 68, 70, 72), (79, 45, 85, 49), (59, 36, 65, 40), (100, 61, 106, 65)]),
+    # en Jaya la hierba alta ya está en su plano (islas.jaya): el escarabajo, el reptil y un artillero
+    "jaya": ("R34", 64, ("LAPRAS", "DITTO", "MAGIKARP"), []),
     "whiskey": ("T01", 36, ("SPEAROW", "EKANS", "FEAROW"), [(64, 42, 72, 46), (105, 50, 111, 55), (36, 61, 40, 65)]),
 }
 # los dos pueblos cuyo mapa original no tenía encuentros usan el banco de una ruta que aquí no existe
-BANCOS_PRESTADOS = {"AZALEA": "R29", "GOLDENROD": "R30", "VIRIDIAN": "R31", "PEWTER": "R32", "CERULEAN": "R33"}
+BANCOS_PRESTADOS = {"AZALEA": "R29", "GOLDENROD": "R30", "VIRIDIAN": "R31", "PEWTER": "R32", "CERULEAN": "R33", "VERMILION": "R34"}
 FRECUENCIA = 20
 
 

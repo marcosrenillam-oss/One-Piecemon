@@ -33,14 +33,14 @@ ROTULO = {
     "orange": "Rumbo a Orange Town", "syrup": "Rumbo a Villa Syrup", "cucharon": "Rumbo al Cucharón Dorado",
     "conomi": "Rumbo a la isla Conomi", "loguetown": "Rumbo a Loguetown", "reverse": "Rumbo al Monte Remolino",
     "cabos": "Rumbo al Cabo del Farero", "whiskey": "Rumbo a Whiskey Peak", "little": "Rumbo a Little Garden",
-    "drum": "Rumbo a la Isla de Drum", "alabasta": "Rumbo a Alabasta",
+    "drum": "Rumbo a la Isla de Drum", "alabasta": "Rumbo a Alabasta", "jaya": "Rumbo a Jaya",
 }
 # sitio que ocupa cada isla en la carta
 CARTA = {
     "foosha": (34, 160), "alvida": (70, 138), "shells": (64, 100), "orange": (108, 84), "syrup": (92, 50),
     "cucharon": (140, 62), "conomi": (146, 118), "loguetown": (190, 138), "reverse": (214, 98), "cabos": (206, 52),
     "whiskey": (236, 78), "little": (234, 122), "drum": (204, 154),
-    "alabasta": (164, 168),
+    "alabasta": (164, 168), "jaya": (120, 166),
 }
 
 
@@ -369,6 +369,23 @@ def isla_alabasta(im, c):
     _pon(im, _edificio(146, 0.45), c - 8, 114)
     for x, y, m in ((-62, 120, 282), (-36, 128, 272), (22, 126, 272), (46, 122, 282)):
         _pon(im, _edificio(m, 0.45), c + x, y)
+
+
+def isla_jaya(im, c):
+    _suelo(im, c, 110)
+    for x, ancho, alto in ((c - 78, 30, 46), (c + 68, 34, 38)):                     # los acantilados
+        _monte(im, x, 116, ancho, alto, "cliffkn", (96, 76, 52), cumbre=0.6)
+    _bosque(im, c, -54, 58, 104, paso=12)
+    _bosque(im, c, -44, 48, 118, paso=14)
+    for x, y, m, f in ((-70, 126, 41, 0.45), (-46, 130, 37, 0.45), (52, 128, 41, 0.45)):
+        _pon(im, _edificio(m, f), c + x, y)
+    _pon(im, _edificio(113, 0.5), c + 78, 122)                                      # la torre de Cricket
+    d = ImageDraw.Draw(im)                                                          # la corriente al cielo
+    d.rectangle((c + 100, 8, c + 114, 112), fill=(176, 214, 250))
+    for x, col in ((c + 103, (244, 250, 255)), (c + 109, (214, 236, 255))):
+        d.line((x, 8, x, 112), fill=col, width=3)
+    for dx, dy, r in ((-6, 112, 8), (8, 110, 10), (20, 114, 7), (6, 12, 12), (20, 18, 8), (-6, 18, 8)):
+        d.ellipse((c + 100 + dx - r, dy - r, c + 100 + dx + r, dy + r), fill=(246, 250, 255))
 
 
 def isla(clave):

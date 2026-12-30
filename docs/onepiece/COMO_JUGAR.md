@@ -1,4 +1,4 @@
-# Cómo jugar One-Piecemon (versión HeartGold: East Blue y Grand Line hasta Alabasta)
+# Cómo jugar One-Piecemon (versión HeartGold: East Blue y Grand Line hasta Jaya)
 
 El juego se reparte como **parche**: un archivo que solo contiene los cambios. La ROM no
 se publica nunca.
@@ -40,6 +40,8 @@ xdelta3 -d -s HeartGold.nds one-piecemon.xdelta one-piecemon.nds
   Drum. Se desembarca en el muelle del sur.
 - Desde la Isla de Drum, con la bandera de Wapol, navega hacia el este para ir a Alabasta. Se
   desembarca en el puerto de Nanohana, al sur.
+- Desde Alabasta, con la bandera de Crocodile, navega hacia el este para ir a Jaya. Se
+  desembarca en los muelles de Mock Town, al oeste.
 - A los jefes se les desafía hablando con ellos.
 
 ## Jefes, banderas y niveles
@@ -61,14 +63,15 @@ pasar del nivel máximo de la isla (lo avisan el cartel del puerto y la llegada 
 | Whiskey Peak | Mr. 5, 45 | 45 | 52 |
 | Little Garden | Mr. 3, 52 (dos fases) | 52 | 60 |
 | Isla de Drum | Wapol, 60 (tres formas) | 60 | 70 |
-| Alabasta | Crocodile, 70 (dos fases) | 70 | 80 |
+| Alabasta | Crocodile, 70 (dos fases) | 70 | 72 |
+| Jaya | Bellamy, 72 (dos fases) | 72 | 74 |
 
 - Un jefe vencido deja que su experiencia llegue hasta el nivel siguiente.
 - Los tripulantes que no pelean reciben la mitad de la experiencia.
 - Tras cada bandera hay un recuerdo en sepia: se pasa con A o B.
 - A partir de la novena bandera, la ficha del capitán añade una segunda fila.
 - Luffy cambia de forma en los niveles 20, 35, 50 y 65, así que las cinco se ven con lo que hay
-  hecho (el tope actual es 80). Su muñeco del mapa cambia con él.
+  hecho (el tope actual es 74). Su muñeco del mapa cambia con él.
 
 ## Ambiente de las islas
 
@@ -97,6 +100,7 @@ del juego. Se miran pulsando A desde el muelle o desde tu barca:
 | Baratie | Dreadnaught Sabre (Don Krieg), Sabagashira I, la barca de Mihawk y el barco de Fullbody |
 | Isla Conomi | Shark Superb (Arlong) |
 | Alabasta | Buque de la Marina |
+| Jaya | Dos barcas de Mock Town |
 | Orange Town y Whiskey Peak | Barca de pesca (provisional) |
 
 **Me faltan láminas** del barco de Buggy, de Wapol, de Baroque Works (Crocodile) y del de Dorry y Brogy.
@@ -114,6 +118,7 @@ Donde tus láminas traen escenas de combate, el fondo sale de ellas (quitando pe
 | Isla Conomi (Arlong Park) | Nami |
 | Loguetown | Smoker |
 | Alabasta | Fauna de Alabasta |
+| Jaya (fuera) | Fauna de Jaya |
 
 En los demás sitios se ve el fondo original del juego (pradera, ciudad, montaña, bosque, nieve o
 interior). Si me pasas escenas de esos sitios, las pongo.
@@ -217,3 +222,13 @@ Cada estado sube unas cosas más que otras: GUARD aguanta, ARM pega, WALK es rá
   banda**.
 - La banda lleva como máximo seis: si ya van seis, el nuevo espera en el barco. En el puerto,
   Usopp hace los relevos: se elige quién se queda a bordo (el capitán no puede).
+
+## Jaya
+
+- Se desembarca en **Mock Town**, al oeste: el pub Pub and Pies (Teach), el bar Wild Cherry
+  (Sarquiss y Bellamy) y el Hotel Tropical, donde curan a la banda. En el puerto, Chopper también
+  cura y Usopp hace los relevos.
+- Al este, en la costa, está la casa de Cricket, con Masira y Shoujou en la orilla.
+- En medio queda la selva, con el pájaro del sur, un escarabajo enorme y reptiles. En las manchas
+  de hierba alta hay combates al azar.
+- El jefe es Bellamy, en el Wild Cherry. Pelea en dos fases.

@@ -662,7 +662,14 @@ NUEVOS = ["zoro_al", "nami_al", "usopp_al", "sanji_al", "chopper_al", "vivi_al",
           "mr1", "doublefinger", "bonclay", "mr4", "merry", "lassoo", "pell", "chaka", "cobra", "koza", "toto",
           "terracotta", "ace_al", "capitan_al", "soldado_al", "rebelde", "rebelde_f", "mercader_al",
           "bailarina_al", "pastor_al", "guarda_al", "dugong", "camello", "pato", "bananawani", "sandora",
-          "warusagi"]
+          "warusagi",
+          # Jaya
+          "bellamy", "sarquiss", "cricket", "masira", "shoujou", "teach", "burgess", "augur", "docq",
+          "terry", "roshio", "spector", "jy_bruto", "jy_espada", "jy_artillero", "jy_grumete", "vecina_jy",
+          "stronger", "escarabajo", "reptil", "southbird"]
+# En Jaya, el caballo de Doc Q y los animales del bosque salen de su dibujo de combate.
+DE_COMBATE.update({n: n for n in ("stronger", "escarabajo", "reptil", "southbird")})
+ALTO.update({"stronger": 30, "escarabajo": 24, "reptil": 24, "southbird": 26})
 SUSTITUYE.update({n: "npc/op_%s.png" % n for n in NUEVOS})
 
 

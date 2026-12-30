@@ -138,8 +138,8 @@ def villa_foosha():
     # casa del alcalde (derecha de la plaza)
     p.caja(40, 12, 47, 16, "B")
     p.edificios.append((CASONA, 43.5, 14.5))
-    p.puertas["alcalde"] = (42, 15)
-    p.poner(42, 16, ":")
+    p.puertas["alcalde"] = (41, 15)
+    p.poner(41, 16, ":")
     # casas del sur
     p.casa(CASA_AZUL, 9, 21, "casa6")
     p.casa(CASA_TEJA_ROJA, 20, 21, "casa7")
@@ -323,8 +323,8 @@ def shells_town():
         for z in range(25, 29):
             p.bloqueos.add((x, z))
     p.edificios.append((TABERNA_GRANDE, 13.3, 27.5))
-    p.puertas["taberna"] = (13, 29)
-    p.caja(13, 30, 14, 33, ":")
+    p.puertas["taberna"] = (15, 29)
+    p.caja(15, 30, 16, 33, ":")
     for x in (10, 16):
         a.append(("mata", "op_barril", x + 0.5, 29.8, 14, 16, 8, 16.0, (0, 0, 16, 16)))
         p.bloqueos.add((x, 29))
@@ -412,7 +412,7 @@ def orange_town():
     for x, z in ((26, 3), (29, 2), (36, 3), (40, 4)):
         a.append(("mata", "op_tienda", x + 0.5, z + 0.9, 52, 44, 16, 16.0, (0, 0, 32, 32)))
         p.bloqueos.update((x + dx, z) for dx in (-1, 0, 1))
-    for x, z in ((24, 4), (43, 6), (25, 7), (41, 7)):
+    for x, z in ((19, 5), (43, 6), (25, 7), (41, 7)):
         pieza(a, p, "op_caja", x, z, 16, 16)
     # casa del alcalde, tras su verja de piedra
     p.caja(5, 11, 17, 16, ".")
@@ -1069,7 +1069,7 @@ def whiskey_peak():
     # casas del pueblo
     p.caja(33, 16, 42, 22, "B")
     p.edificios.append((CASONA, 37.5, 20.5))
-    p.puertas["taberna_wp"] = (36, 21)
+    p.puertas["taberna_wp"] = (35, 21)
     for x in (33.4, 41.6):
         a.append(("mata", "op_toldo", x, 22.2, 48, 16, 6, 36.0, (0, 0, 48, 16)))
     for modelo, x, k, nombre in ((CASA_PUERTO, 10, 24, "oficina"), (CASA_TEJA_ROJA, 23, 24, "posada"),
@@ -1654,6 +1654,146 @@ def alabasta():
                 bloqueos=p.bloqueos, adornos=a)
 
 
+def jaya():
+    """Jaya, según su atlas: al oeste Mock Town, el pueblo de los piratas, con sus muelles, su plaza
+    y sus tabernas; en el centro el bosque tropical donde se esconde el pájaro del sur; al norte la
+    meseta y al sur los acantilados; al este la casa de Cricket, con su fachada de castillo; y mar
+    adentro, al nordeste, la corriente que sube hasta el cielo."""
+    p = Plano(4, 3, fondo="~")
+    a = []
+    r = random.Random(15)
+
+    def mata(tex, x, z, ancho, alto, caida=8, base=16.0, uv=None):
+        a.append(("mata", tex, x, z, ancho, alto, caida, base, uv or (0, 0, ancho, alto)))
+
+    def camino(*puntos):
+        for (x0, z0), (x1, z1) in zip(puntos, puntos[1:]):
+            p.caja(min(x0, x1), min(z0, z1), max(x0, x1) + 3, max(z0, z1) + 3, ":")
+
+    def palma(x, z):
+        mata("op_palmera", x + 0.5, z + 0.9, 52, 60, 14, 16.0, (4, 0, 60, 64))
+        p.bloqueos.add((x, z))
+
+    def cosa(tex, x, z, ancho=16, alto=16, uv=None, ocupa=((0, 0),), caida=6):
+        mata(tex, x + 0.5, z + 0.9, ancho, alto, caida, 16.0, uv or (0, 0, ancho, alto))
+        p.bloqueos.update((x + i, z + j) for i, j in ocupa)
+
+    # ---- la isla: hierba con su costa de arena
+    for x0, z0, x1, z1 in ((24, 8, 100, 14), (14, 14, 112, 30), (10, 24, 116, 58), (14, 58, 112, 72),
+                           (20, 72, 100, 78), (26, 78, 92, 82)):
+        p.caja(x0 - 2, z0 - 2, x1 + 2, z1 + 2, "a")
+    for x0, z0, x1, z1 in ((24, 8, 100, 14), (14, 14, 112, 30), (10, 24, 116, 58), (14, 58, 112, 72),
+                           (20, 72, 100, 78), (26, 78, 92, 82)):
+        p.caja(x0, z0, x1, z1, ".")
+
+    # ---- la meseta del norte y los acantilados del sur
+    for x0, z0, x1, z1 in ((42, 8, 60, 16), (64, 8, 86, 14), (48, 76, 66, 82), (70, 74, 90, 82)):
+        p.caja(x0, z0 + 1, x1, z1 - 1, "M")
+        p.caja(x0 + 1, z0, x1 - 1, z1, "M")
+    for x in (61.5, 80.0):                                   # las cascadas
+        mata("op_cascada", x, 16.2 if x < 70 else 14.2, 48, 40, 4, 16.0, (0, 0, 32, 64))
+
+    # ---- los caminos: del pueblo a la casa de Cricket, por el borde del bosque y por dentro
+    camino((40, 46), (50, 46), (50, 24), (66, 24), (66, 18), (92, 18), (92, 38), (104, 38), (104, 44))
+    camino((50, 46), (50, 66), (68, 66), (68, 70), (96, 70), (96, 52), (104, 52), (104, 44))
+    camino((50, 46), (68, 46))                               # hasta el claro del pájaro
+    camino((68, 46), (68, 34), (80, 34))
+    camino((68, 46), (68, 56), (82, 56))
+    camino((82, 48), (82, 56))                               # al otro claro de hierba
+
+    # ---- Mock Town: el empedrado, los muelles y las casas
+    p.caja(14, 28, 44, 68, "l")
+    camino((43, 46), (50, 46))
+    for z in (32, 46, 62):
+        p.caja(3, z, 14, z + 3, "=")
+    p.caja(10, 28, 14, 68, "=")                              # la pasarela del puerto
+    for x, z in ((10, 36), (10, 41), (10, 55), (12, 66)):
+        cosa("op_barril", x, z)
+    for x, z in ((12, 30), (13, 30), (11, 58), (12, 58)):
+        cosa("op_caja", x, z)
+
+    p.caja(19, 33, 26, 37, "B")                              # Pub and Pies
+    p.edificios.append((TABERNA_GRANDE, 22.3, 35.5))
+    p.puertas["pub"] = (24, 37)
+    p.caja(32, 32, 41, 38, "B")                              # Wild Cherry
+    p.edificios.append((CASONA, 36.5, 36.5))
+    p.puertas["cherry"] = (34, 37)
+    mata("op_toldo", 33.4, 38.2, 48, 16, 6, 36.0, (0, 0, 48, 16))
+    p.casa(CASA_GABLETE, 23, 56, "hotel")                    # el Hotel Tropical
+    p.casa(CASA_TEJA_ROJA, 37, 58)                           # el comercio, cerrado
+    for x, k, modelo in ((18, 44, CASA_TEJA_ROJA), (39, 46, CASA_TEJA_ROSA), (18, 64, CASA_TEJA_ROSA),
+                         (30, 64, CASA_TEJA_ROJA), (40, 66, CASA_TEJA_ROJA), (26, 30, CASA_TEJA_ROSA)):
+        p.casa(modelo, x, k)
+    p.objeto(FUENTE, 29, 46, huella=tuple((dx, dz) for dx in range(-1, 2) for dz in range(-1, 2)))
+    for x, z in ((24, 42), (34, 42), (24, 51), (34, 51)):
+        p.objeto(FAROL, x, z)
+    for x, z in ((26, 42), (31, 42), (26, 51), (31, 51)):
+        p.edificios.append((BANCO, x + 1.0, z + 0.5))
+        p.bloqueos.update(((x, z), (x + 1, z)))
+    for x, z in ((23, 44), (35, 44), (23, 49), (35, 49), (15, 30), (42, 30), (15, 52), (42, 54), (28, 58),
+                 (15, 40)):
+        palma(x, z)
+    p.objeto(PUESTO_FRUTA, 30, 58, huella=tuple((dx, 0) for dx in range(-3, 4)))
+    p.objeto(CARTEL, 16, 47)
+
+    # ---- la casa de Cricket: su fachada de castillo, la mesa de trabajo y la barca
+    p.caja(96, 26, 116, 50, "a")
+    camino((92, 38), (104, 38), (104, 44))
+    p.casa(CASA_TEJA_ROJA, 108, 33, "cricket")
+    for x in (100.5, 116.0):
+        p.edificio(TORRE, x, 32.0, int(x) - 2, 30, int(x) + 2, 35)
+    for x0, x1 in ((103, 105), (111, 114)):
+        p.caja(x0, 33, x1, 35, "X")
+    cosa("op_mesa", 100, 42, 32, 24, (0, 0, 32, 24), ((0, 0), (1, 0)))
+    cosa("op_barril", 113, 40)
+    cosa("op_barril", 114, 40)
+    cosa("op_caja", 98, 40)
+    p.objeto(CARTEL, 110, 39)
+    p.caja(116, 44, 123, 47, "=")
+    for x, z in ((97, 28), (98, 47), (114, 47), (96, 56), (112, 28)):
+        palma(x, z)
+
+    # ---- el claro del pájaro del sur
+    p.caja(66, 40, 76, 50, ".")
+    camino((68, 46), (72, 46))
+    p.flores(66, 40, 76, 50, 0.3, 5)
+    cosa("op_tocon", 73, 42, 32, 24, (0, 0, 32, 24))
+
+    # ---- hierba alta a los lados de los caminos (salen animales)
+    for x0, z0, x1, z1 in ((53, 30, 60, 36), (74, 22, 82, 28), (54, 54, 62, 62), (76, 60, 88, 66),
+                           (84, 42, 90, 50), (30, 72, 40, 76)):
+        p.caja(x0, z0, x1, z1, "h", solo=".")
+
+    # ---- el bosque: todo lo que queda de hierba lejos de los caminos
+    for z in range(16, 74, 2):
+        for x in range(44, 96, 2):
+            if (66 <= x < 76 and 40 <= z < 50) or r.random() < 0.08:
+                continue
+            if all(p.g[z + j][x + i] == "." and (x + i, z + j) not in p.bloqueos for i in (0, 1) for j in (0, 1)):
+                p.arbol(x, z)
+    p.bosque(24, 10, 40, 24)
+    p.bosque(14, 70, 28, 74)
+    p.bosque(106, 58, 114, 70)
+    for x, z in ((44, 22), (60, 72), (92, 62), (108, 56), (22, 76), (90, 26), (46, 74), (34, 14)):
+        if p.g[z][x] in ".a":
+            palma(x, z)
+
+    # ---- el mar: arrecifes, y la corriente del nordeste con su remolino
+    for x, z in ((6, 20), (8, 78), (30, 90), (70, 90), (100, 86), (122, 70), (118, 90), (50, 3), (90, 3),
+                 (3, 74), (124, 34)):
+        p.poner(x, z, "R")
+    for x, z in ((116, 10), (121, 10)):
+        mata("op_cascada", x + 0.5, z + 0.5, 56, 96, 6, 12.0, (0, 0, 32, 64))
+        p.bloqueos.update((x + i, z + j) for i in (-1, 0, 1) for j in (-1, 0))
+    for x, z in ((119.0, 14.0), (113.0, 12.0)):
+        p.edificios.append((REMOLINO, x, z, MAR_DEL_MUNDO + 0.3))
+    p.objeto(CARTEL, 46, 45)
+
+    return dict(nombre="Jaya", clave="jaya", mapa=54, mapa_nombre="MAP_VERMILION",
+                matriz=None, ancho=4, alto=3, rejilla=p.rejilla(), edificios=p.edificios, puertas=p.puertas,
+                bloqueos=p.bloqueos, adornos=a)
+
+
 COSTA = 8          # casillas de bosque alrededor de cada isla antes de que empiece el mar
 
 
@@ -1742,9 +1882,10 @@ EAST_BLUE = [enmarcar(i) for i in (villa_foosha(), barco_alvida(), shells_town()
 GRAND_LINE = [("map_matrix_0047_D27R0101", 3, enmarcar(whiskey_peak())),
               ("map_matrix_0002_D01R0101", 4, enmarcar(little_garden())),
               ("map_matrix_0003_D02R0101", 5, enmarcar(isla_drum())),
-              ("map_matrix_0006_D05R0101", 8, enmarcar(alabasta()))]
-EDIFICIOS_DE_AREA = {2: 0, 3: 2, 4: 3, 5: 4, 8: 7}
-TEXTURAS_DE_AREA = {2: 2, 3: 3, 4: 4, 5: 5, 8: 8}
+              ("map_matrix_0006_D05R0101", 8, enmarcar(alabasta())),
+              ("map_matrix_0008_D10R0101", 6, enmarcar(jaya()))]
+EDIFICIOS_DE_AREA = {2: 0, 3: 2, 4: 3, 5: 4, 8: 7, 6: 5}
+TEXTURAS_DE_AREA = {2: 2, 3: 3, 4: 4, 5: 5, 8: 8, 6: 6}
 # por dónde se cruza de un mundo al siguiente, en casillas del plano de cada isla (todo agua):
 # "llegada", donde aparece el barco que viene de la isla anterior (por el oeste);
 # "salida", donde aparece el que vuelve desde la isla siguiente (por el este)
@@ -1756,6 +1897,8 @@ GRAND_LINE[1][2]["salida"] = (60, 92)
 GRAND_LINE[2][2]["llegada"] = (53, 92)      # Isla de Drum: junto al muelle
 GRAND_LINE[2][2]["salida"] = (41, 92)
 GRAND_LINE[3][2]["llegada"] = (58, 94)      # Alabasta: al pie del muelle de Nanohana
+GRAND_LINE[3][2]["salida"] = (66, 94)
+GRAND_LINE[4][2]["llegada"] = (-6, 58)      # Jaya: frente a los muelles de Mock Town
 
 
 def _mundo(islas):
