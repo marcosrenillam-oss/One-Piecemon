@@ -228,6 +228,43 @@ _CORMORAN = {
 VARIOS.update({n: (_NV + h, f, e) for n, (h, f, e) in _CORMORAN.items()})
 
 
+# Praderas del Anillo: los sprites de combate de las láminas (frente y espalda)
+_AN = os.path.join(AQUI, "..", "..", "heartgold", "laminas", "lr_")
+_ANILLO = {
+    "foxy": ("foxy", (255, 618, 333, 712), (524, 620, 596, 712)),
+    "porche": ("porche", (718, 48, 822, 165), (846, 48, 962, 165)),
+    "hamburg": ("groggy", (24, 360, 263, 575), (279, 362, 492, 575)),
+    "pickles": ("groggy", (541, 358, 769, 575), (786, 362, 1002, 575)),
+    "bigpan": ("groggy", (1078, 354, 1245, 580), (1316, 354, 1473, 578)),
+    "capote": ("tripulacion", (264, 138, 396, 272), (400, 138, 496, 272)),
+    "chiqi": ("guepardo", (16, 232, 146, 356), (158, 232, 272, 356)),
+    "chiqi_animal": ("guepardo", (288, 250, 444, 356), (462, 248, 558, 356)),
+}
+VARIOS.update({n: (_AN + h, f, e) for n, (h, f, e) in _ANILLO.items()})
+
+
+def _anillo_recorte(lamina, caja, huecos=False):
+    """Fuera el fondo liso del panel (azul noche o crema) y las motas sueltas."""
+    claro = np.median(np.array(lamina.crop(caja))[0]) > 190          # panel crema o azul noche
+    im = L.recortar(lamina, caja, None, tolerancia=40 if claro else 26, desde_borde=True, huecos=False)
+    a = np.array(im.convert("RGBA"))
+    etq, tam = L._componentes(a[..., 3] > 0)
+    for i in range(1, len(tam)):                    # motas y la raya del marco
+        if tam[i] < 0.02 * max(tam) or np.ptp(np.nonzero(etq == i)[0]) < 5:
+            a[etq == i, 3] = 0
+    if huecos:                                      # y el papel encerrado (entre piernas y brazos)
+        orig = np.array(lamina.crop(caja)).astype(int)
+        papel = np.median(np.concatenate([orig[0], orig[:, 0], orig[:, -1]]), axis=0)
+        rgb = a[..., :3].astype(int)
+        igual = (np.abs(rgb - papel).max(axis=2) <= 16) & (a[..., 3] > 0)
+        etq, tam = L._componentes(igual)
+        for i in range(1, len(tam)):
+            if tam[i] >= 30:
+                a[etq == i, 3] = 0
+    out = Image.fromarray(a, "RGBA")
+    return out.crop(out.getbbox())
+
+
 def _cormoran_recorte(lamina, caja, clave):
     """Quita el papel crema de esas láminas. La marinería tiene un papel manchado (tolerancia ancha);
     a los oficiales, de abrigo blanco, hay que tratarlos con la justa y limpiarles aparte los huecos."""
@@ -611,6 +648,10 @@ def _piezas(clave, forma):
                 piezas = [_sin_sombra(_sin_papel(im, lam, c, 14, 0.7)) for im, c in zip(piezas, VARIOS[clave][1:])]
                 piezas = [_sin_rayas(im) for im in piezas]
             fr, es = (_limpia(im, sombra=False, crema_fuera=False) for im in piezas)
+            return fr, es, {}
+        if VARIOS[clave][0].startswith(_AN):
+            lam = Image.open(VARIOS[clave][0] + ".webp").convert("RGB")
+            fr, es = (_anillo_recorte(lam, c, clave == "porche") for c in VARIOS[clave][1:])
             return fr, es, {}
         if VARIOS[clave][0].startswith((_DR, _AL, _JY, _SK, _NV)):       # pieles blancas: manda el contorno
             lam = Image.open(VARIOS[clave][0] + ".webp").convert("RGB")

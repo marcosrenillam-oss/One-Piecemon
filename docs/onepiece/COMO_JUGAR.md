@@ -1,4 +1,4 @@
-# Cómo jugar One-Piecemon (versión HeartGold: East Blue y Grand Line hasta el Bastión Cormorán)
+# Cómo jugar One-Piecemon (versión HeartGold: East Blue y Grand Line hasta las Praderas del Anillo)
 
 El juego se reparte como **parche**: un archivo que solo contiene los cambios. La ROM no
 se publica nunca.
@@ -46,6 +46,8 @@ xdelta3 -d -s HeartGold.nds one-piecemon.xdelta one-piecemon.nds
   cielo. Se desembarca en la Puerta del Cielo, al sur.
 - Desde Skypiea, con la bandera de Enel, navega hacia el este para ir al Bastión Cormorán. Se
   desembarca en la dársena, dentro de la herradura de roca.
+- Desde el Bastión Cormorán, con la bandera de Jonathan, navega hacia el este para ir a las
+  Praderas del Anillo. Se desembarca al oeste.
 - A los jefes se les desafía hablando con ellos.
 
 ## Jefes, banderas y niveles
@@ -71,13 +73,14 @@ pasar del nivel máximo de la isla (lo avisan el cartel del puerto y la llegada 
 | Jaya | Bellamy, 72 (dos fases) | 72 | 74 |
 | Skypiea | Enel, 74 (dos fases) | 74 | 76 |
 | Bastión Cormorán | Jonathan, 76 | 76 | 78 |
+| Praderas del Anillo | Foxy, 78 | 78 | 80 |
 
 - Un jefe vencido deja que su experiencia llegue hasta el nivel siguiente.
 - Los tripulantes que no pelean reciben la mitad de la experiencia.
 - Tras cada bandera hay un recuerdo en sepia: se pasa con A o B.
 - A partir de la novena bandera, la ficha del capitán añade una segunda fila.
 - Luffy cambia de forma en los niveles 20, 35, 50 y 65, así que las cinco se ven con lo que hay
-  hecho (el tope actual es 78). Su muñeco del mapa cambia con él.
+  hecho (el tope actual es 80). Su muñeco del mapa cambia con él.
 - Luffy es de goma: los ataques de rayo no le hacen nada, en ninguna de sus formas.
 
 ## Ambiente de las islas
@@ -264,3 +267,14 @@ piezas del juego. Los personajes, sus muñecos y los iconos de sus técnicas sal
   mecánicos.
 - El jefe es el comandante de la base, **Jonathan**, en el edificio de mando. Con su bandera (el
   Baluarte) el tope sube a 78.
+
+## Praderas del Anillo
+
+Islotes de pasto en anillo alrededor de una laguna. El plano es propio, hecho con piezas del juego;
+los personajes, sus muñecos y los iconos de sus técnicas salen de tus láminas.
+
+- Al norte están la cabaña de Tonjit y Shelly y el cercado de los animales de patas largas.
+- En la cancha del este se puede retar a **Hamburg**, **Pickles**, **Big Pan** y **Capote**.
+- En la pista del sur, a **Porche** y a **Chiqi** (dos fases).
+- El jefe es **Foxy**, en el camarote de su barco: se sube por la pasarela de la laguna. El barco es
+  el barco grande del propio juego. Con su bandera (la Pradera) el tope sube a 80.

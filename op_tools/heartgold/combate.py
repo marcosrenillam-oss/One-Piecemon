@@ -280,6 +280,15 @@ ESPECIES.update({
     "CROBAT": _jefe("MARINERO", "marino_nv", 70, (85, 95, 75, 80, 55, 65), (NORMAL, NORMAL), 180),
     "CHINCHOU": _jefe("OFICIAL", "oficial_nv", 74, (95, 105, 85, 85, 70, 75), (ACERO, NORMAL), 200),
     "LANTURN": _jefe("MECÁNICO", "mecanico", 72, (100, 100, 95, 55, 65, 65), (ACERO, NORMAL), 180),
+    # Praderas del Anillo
+    "SMOOCHUM": _jefe("PORCHE", "porche", 70, (80, 80, 65, 95, 80, 70), (PLANTA_T, NORMAL), 180),
+    "CLEFFA": _jefe("HAMBURG", "hamburg", 76, (110, 110, 90, 60, 50, 60), (LUCHA, NORMAL), 200),
+    "IGGLYBUFF": _jefe("PICKLES", "pickles", 76, (120, 100, 100, 40, 50, 70), (NORMAL, LUCHA), 200),
+    "TOGEPI": _jefe("BIG PAN", "bigpan", 80, (125, 105, 90, 50, 60, 70), (AGUA, NORMAL), 200),
+    "NATU": _jefe("CAPOTE", "capote", 68, (80, 95, 70, 95, 60, 60), (AGUA, NORMAL), 180),
+    "MAREEP": _jefe("CHIQI", "chiqi", 72, (85, 100, 70, 115, 60, 60), (NORMAL, LUCHA), 200),
+    "FLAAFFY": _jefe("CHIQI", "chiqi_animal", 52, (85, 110, 70, 130, 55, 60), (NORMAL, SINIESTRO), 200),
+    "XATU": _jefe("FOXY", "foxy", 72, (110, 105, 90, 80, 105, 95), (NORMAL, SINIESTRO), 255),
 })
 
 # los jefes que dan bandera pelean con un 20 % más en todo: así el tope de nivel cuenta
@@ -290,7 +299,7 @@ ESPECIES_JEFE = ("SQUIRTLE", "WARTORTLE", "BLASTOISE", "CATERPIE", "METAPOD", "B
                  "MACHOP", "MACHOKE", "MACHAMP", "BELLSPROUT", "WEEPINBELL", "VICTREEBEL", "TENTACOOL",
                  "TENTACRUEL", "GEODUDE", "GRAVELER", "GOLEM", "PONYTA", "RAPIDASH", "HORSEA", "SEADRA", "GOLDEEN",
                  "VAPOREON", "FLAREON", "PORYGON", "OMANYTE", "OMASTAR", "KABUTO",
-                 "LEDYBA", "LEDIAN", "SPINARAK")
+                 "LEDYBA", "LEDIAN", "SPINARAK", "XATU")
 for _hueco in ESPECIES_JEFE:
     ESPECIES[_hueco]["stats"] = tuple(min(255, x * 6 // 5) for x in ESPECIES[_hueco]["stats"])
 pulsera.especies(ESPECIES)     # los estados de la PULSERA
@@ -835,6 +844,9 @@ def topes_y_reparto(phg):
            "            { // One-Piecemon: tope de nivel por banderas\n"
            "                static const u8 sTopes[] = { %s };\n"
            "                int banderas = PlayerProfile_CountBadges(BattleSystem_GetPlayerProfile(data->battleSystem, 0));\n"
+           "                for (int f = 0x%X; f < 0x%X; f++) { // de la 17 en adelante van en flags\n"
+           "                    banderas += Save_VarsFlags_CheckFlagInArray(Save_VarsFlags_Get(SaveData_Get()), f) != 0;\n"
+           "                }\n"
            "                // la experiencia de un jefe cuenta ya hasta el tope que abre su bandera\n"
            "                switch (data->ctx->battleMons[data->ctx->battlerIdFainted].species) {\n"
            "%s"
@@ -847,12 +859,12 @@ def topes_y_reparto(phg):
            "                    totalExp = maximo > newExp ? maximo - newExp : 0;\n"
            "                }\n"
            "            }\n"
-           "            newExp += totalExp;\n" % (", ".join(map(str, banderas.TOPES)),
+           "            newExp += totalExp;\n" % (", ".join(map(str, banderas.TOPES)), banderas.PRIMER_FLAG, banderas.PRIMER_FLAG + 16,
            "".join("                case SPECIES_%s:\n" % h for h in ESPECIES_JEFE),
            len(banderas.TOPES) - 1, len(banderas.TOPES) - 1))
     if '#include "constants/species.h"' not in c:
         cambia('#include "constants/sndseq.h"\n', '#include "constants/sndseq.h"\n#include "constants/species.h"\n')
-    for cabecera in ("player_data.h", "pokemon.h"):
+    for cabecera in ("player_data.h", "pokemon.h", "save.h", "save_vars_flags.h"):
         if '#include "%s"' % cabecera not in c:
             cambia('#include "palette.h"\n', '#include "palette.h"\n#include "%s"\n' % cabecera)
     with open(ruta, "w") as f:

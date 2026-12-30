@@ -36,9 +36,17 @@ JEFES = [("higuma", "foosha", "Higuma"), ("alvida", "alvida", "Alvida"), ("morga
          ("arlong", "conomi", "Arlong"), ("smoker", "loguetown", "Smoker"),
          ("mr5", "whiskey", "Mr. 5"), ("mr3", "little", "Mr. 3"), ("wapol", "drum", "Wapol"),
          ("crocodile", "alabasta", "Crocodile"), ("bellamy", "jaya", "Bellamy"), ("enel", "skypiea", "Enel"),
-         ("jonathan", "cormoran", "Jonathan")]
+         ("jonathan", "cormoran", "Jonathan"), ("foxy", "anillo", "Foxy")]
 NUMERO_DE_JEFE = {j: k for k, (j, _, _) in enumerate(JEFES)}
 JEFE_DE_ISLA = {isla: k for k, (_, isla, _) in enumerate(JEFES)}
+
+def _sin_bandera(k, etiqueta):
+    """Salta a `etiqueta` si todavía no se tiene la bandera k (medalla o, de la 17 en adelante, flag)."""
+    if k < banderas.MEDALLAS:
+        return ("\tCheckBadge %d, VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, 0\n\tGoToIfEq %s\n"
+                % (k, etiqueta))
+    return "\tGoToIfUnset %s, %s\n" % (banderas.flag_de(k), etiqueta)
+
 
 # nombre -> muñeco del juego que ocupa (ver munecos.SUSTITUYE)
 # los vecinos sin nombre usan personajes originales de HeartGold; el resto, tus láminas
@@ -127,6 +135,9 @@ MUNECO.update({n + "_jy": MUNECO[n] for n in ("zoro", "nami", "usopp", "sanji", 
 MUNECO["jy_grumete2"] = MUNECO["jy_grumete"]
 MUNECO.update({n + "_sk": MUNECO[n] for n in ("nami", "usopp", "chopper", "vecina")})
 MUNECO["vecino_sk"] = MUNECO["gyoru"]
+# Praderas del Anillo: la banda como siempre; el presentador, el árbitro y la carpintera, de su hoja
+MUNECO.update({n + "_an": MUNECO[n] for n in ("zoro", "nami", "usopp", "sanji", "chopper", "robin")})
+MUNECO.update({"presentador": "SPRITE_OP_ITOMIMIZU", "banda_an": "SPRITE_OP_ROKUROSHI", "banda_an2": "SPRITE_OP_GINA"})
 # Bastión Cormorán: los repetidos comparten figura
 MUNECO.update({"%s%d" % (n, k): MUNECO[n] for n, k in (("centinela", 2), ("centinela", 3), ("marino_nv", 2),
                ("marino_nv", 3), ("marino_nv", 4), ("marino_nv", 5), ("oficial_nv", 2), ("oficial_nv", 3),
@@ -150,6 +161,7 @@ A = puertas_del_plano("alabasta")
 J = puertas_del_plano("jaya")
 S = puertas_del_plano("skypiea")
 C = puertas_del_plano("cormoran")
+AN = puertas_del_plano("anillo")
 # para la cinemática de viaje (viaje.py): el número de cada isla
 ORDEN = [i["clave"] for i in ISLAS]
 ORDEN_DE_MAPA = {i["mapa_nombre"]: n for n, i in enumerate(ISLAS)}
@@ -1636,6 +1648,107 @@ MAPAS = {
         carteles=[],
         puertas=[((9, 11), "MAP_FUCHSIA", 6)],
     ),
+    "anillo": dict(                                    # las Praderas del Anillo
+        eventos="052_T07", guion="scr_seq_0785_T07", textos="msg_0491_T07", constantes="event_T07",
+        gente=[
+            # la banda, junto al muelle
+            ("zoro_an", 17, 56, DERECHA, MIRA, ["Zoro: Hierba, arena y vacas largas.", "Aquí se duerme de maravilla."]),
+            ("nami_an", 22, 46, DERECHA, MIRA, ["Nami: La marea baja deja pasos de", "arena. Que no se os olvide."]),
+            ("usopp_an", 15, 46, DERECHA, QUIETO, ["Usopp: Yo gané un torneo de sacos.", "En mi pueblo. Con un saco solo."]),
+            ("sanji_an", 24, 53, ARRIBA, MIRA, ["Sanji: Con esta leche haría un", "postre que os haría llorar."]),
+            ("chopper_an", 18, 53, ARRIBA, MIRA, ["Chopper: Si te haces daño en los", "juegos, ven corriendo."]),
+            ("robin_an", 28, 44, ABAJO, MIRA, ["Robin: Los pastores de aquí mueven", "el campamento con las mareas."]),
+            # el prado del pastor
+            ("tonjit", 56, 19, ABAJO, MIRA, ["Tonjit: Desde los zancos se ve", "todo el anillo de islas."]),
+            ("shelly", 54, 19, DERECHA, QUIETO, ["(La yegua de patas largas te", "olisquea la gorra.)"]),
+            ("perrolargo", 70, 12, ABAJO, MIRA, ["(Un perro larguísimo menea la cola", "allá arriba.)"]),
+            ("gatolargo", 74, 11, IZQUIERDA, QUIETO, ["(El gato largo se estira. Y sigue", "estirándose.)"]),
+            ("ciervolargo", 76, 15, IZQUIERDA, MIRA, ["(El ciervo mastica sin prisa, a", "tres metros del suelo.)"]),
+            ("presentador", 94, 45, IZQUIERDA, QUIETO, ["Presentador: ¡Pasen y vean! La", "cancha está abierta a retadores."]),
+            # la cancha de los juegos
+            ("hamburg", 108, 39, IZQUIERDA, QUIETO, ["Hamburg: En el aro no se empuja.", "Bueno... solo un poco."]),
+            ("pickles", 108, 43, IZQUIERDA, QUIETO, ["Pickles: Yo no corro. Los demás", "rebotan en mí."]),
+            ("bigpan", 108, 47, IZQUIERDA, QUIETO, ["Big Pan: Desde aquí arriba la", "canasta queda facilísima."]),
+            ("capote", 103, 43, IZQUIERDA, QUIETO, ["Capote: Balón prisionero. El balón", "lo pongo yo."]),
+            # la pista
+            ("porche", 60, 70, ABAJO, QUIETO, ["Porche: ¿Una carrera? Primero", "tendrás que seguirme el ritmo."]),
+            ("chiqi", 78, 70, ABAJO, QUIETO, ["Chiqi: Con patines o a cuatro", "patas, a mí no me alcanzas."]),
+            ("banda_an", 68, 63, ABAJO, MIRA, ["Árbitro: El jefe recibe en el", "barco. Sube por la pasarela."]),
+        ],
+        cura=("chopper_an",),
+        combates={"porche": ("SMOOCHUM", 76, "FLAG_OP_031",
+                  ["Porche: ¡A ver ese ritmo!"],
+                  ["Porche: Vaya, me has sacado una", "vuelta entera."],
+                  ["Porche: Sin fondo no hay carrera."],
+                  ["Porche: Entrena las piernas."]),
+                  "hamburg": ("CLEFFA", 76, "FLAG_OP_032",
+                  ["Hamburg: ¡Al aro!"],
+                  ["Hamburg: Me has sacado del aro..."],
+                  ["Hamburg: Punto para la casa."],
+                  ["Hamburg: Otra ronda cuando quieras."]),
+                  "pickles": ("IGGLYBUFF", 76, "FLAG_OP_033",
+                  ["Pickles: Empuja si puedes."],
+                  ["Pickles: Pues sí que puedes."],
+                  ["Pickles: Como contra un muro, ¿eh?"],
+                  ["Pickles: Descansaré un rato."]),
+                  "bigpan": ("TOGEPI", 77, "FLAG_OP_034",
+                  ["Big Pan: ¡Te veo muy pequeño!"],
+                  ["Big Pan: Pequeño, pero escurridizo."],
+                  ["Big Pan: Mira por dónde pisas."],
+                  ["Big Pan: Qué buen partido."]),
+                  "capote": ("NATU", 76, "FLAG_OP_035",
+                  ["Capote: ¡Balón va!"],
+                  ["Capote: Eliminado yo... qué cosas."],
+                  ["Capote: ¡Eliminado!"],
+                  ["Capote: Recojo los balones."]),
+                  "chiqi": ("MAREEP", 77, "FLAG_OP_036",
+                  ["Chiqi: ¡Preparados... ya!"],
+                  ["Chiqi: Nadie me había adelantado", "en mi propia pista."],
+                  ["Chiqi: Ni me has visto pasar."],
+                  ["Chiqi: Vuelvo a calentar."])},
+        fases={"chiqi": [("FLAAFFY", ["Chiqi: ¡Ahora a cuatro patas!"])]},
+        carteles=[
+            (62, 23, ["PRADO DEL PASTOR", "No asustar a los animales."]),
+            (95, 39, ["CANCHA DE LOS JUEGOS", "Reglas: las pone la casa."]),
+            (66, 64, ["LA PISTA", "Al norte, la pasarela del barco."]),
+        ],
+        puertas=[(AN["choza"], "MAP_CELADON_CONDOMINIUMS_1F", 0),
+                 (AN["caseta"], "MAP_CELADON_CONDOMINIUMS_2F", 0),
+                 (AN["sexyfoxy"], "MAP_CELADON_CONDOMINIUMS_3F", 0)],
+    ),
+    "majada": dict(                                    # la cabaña del pastor
+        eventos="333_T07R0201", guion="scr_seq_0796_T07R0201", textos="msg_0501_T07R0201",
+        constantes="event_T07R0201",
+        gente=[
+            ("vecina", 7, 5, ABAJO, MIRA, ["Pastora: Queso, leche y una silla.", "A un viajero no le falta nada."]),
+        ],
+        carteles=[],
+        puertas=[((4, 9), "MAP_CELADON", 0)],
+    ),
+    "cantina": dict(                                   # la caseta de la banda
+        eventos="334_T07R0202", guion="scr_seq_0797_T07R0202", textos="msg_0502_T07R0202",
+        constantes="event_T07R0202",
+        gente=[
+            ("banda_an2", 5, 7, ABAJO, MIRA, ["Gina: Soy carpintera, pero hoy hay", "caldo. Siéntate y descansa."]),
+        ],
+        cura=("banda_an2",),
+        carteles=[],
+        puertas=[((5, 11), "MAP_CELADON", 1)],
+    ),
+    "camarote": dict(                                  # el camarote del capitán, a bordo
+        eventos="335_T07R0203", guion="scr_seq_0798_T07R0203", textos="msg_0503_T07R0203",
+        constantes="event_T07R0203",
+        gente=[
+            ("foxy", 6, 5, ABAJO, QUIETO, ["Foxy: ¡Fuahaha! ¿Vienes a por la", "bandera? Antes, el duelo final."]),
+        ],
+        combates={"foxy": ("XATU", 78, "FLAG_OP_037",
+                  ["Foxy: ¡Fuahaha! Aquí mando yo,", "y las reglas también."],
+                  ["Foxy: Perder... ¿yo? Llévate la", "bandera antes de que llore."],
+                  ["Foxy: ¡Demasiado lento!"],
+                  ["Foxy: Vuelve cuando quieras."])},
+        carteles=[],
+        puertas=[((9, 11), "MAP_CELADON", 2)],
+    ),
 }
 
 
@@ -1766,8 +1879,7 @@ def paso_por_mar(clave, fuente, nombres, nuevo, mensaje, ident):
         fuente.append("%s:\n\tLockAll\n\tGetPlayerFacing VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, %s\n"
                       "\tGoToIfNe %s_fuera\n" % (nombre, mira, nombre))
         if este and k is not None:
-            fuente.append("\tCheckBadge %d, VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, 0\n\tGoToIfEq %s_atras\n"
-                          % (k, nombre))
+            fuente.append(_sin_bandera(k, nombre + "_atras"))
         fuente.append("\tNPCMsg %s\n\tYesNo VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, 1\n\tGoToIfEq %s_no\n"
                       "\tCloseMsg\n\tFadeScreen 6, 1, 0, RGB_BLACK\n\tWaitFade\n\tOpViaje %d, %d\n\tRestoreOverworld\n"
                       "\tWarp %s, 0, %d, %d, %s\n"
@@ -1812,9 +1924,9 @@ def paso_por_mar(clave, fuente, nombres, nuevo, mensaje, ident):
     else:
         tope = tope_de(ORDEN[n_isla + 1])
         aviso = ["La corriente te empuja hacia atrás.", "Te falta la bandera de %s." % JEFES[k][2]]
-        fuente.append("\tCheckBadge %d, VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, 0\n\tGoToIfEq %s_atras\n"
+        fuente.append(_sin_bandera(k, nombre + "_atras") +
                       "\tCompare %s, %d\n\tGoToIfGe %s_fin\n\tSetVar %s, %d\n\tNPCMsg %s\n\tWaitButton\n\tCloseMsg\n"
-                      % (k, nombre, VAR_RUTA, n_isla + 1, nombre, VAR_RUTA, n_isla + 1,
+                      % (VAR_RUTA, n_isla + 1, nombre, VAR_RUTA, n_isla + 1,
                          mensaje(["Entras en aguas nuevas.", "Nivel máximo de la banda: %d." % tope])))
         fuente.append("%s_fin:\n\tReleaseAll\n\tEnd\n\n" % nombre)
     fuente.append("%s_atras:\n\tNPCMsg %s\n\tWaitButton\n\tCloseMsg\n\tApplyMovement obj_player, %s_mov\n"
@@ -1910,8 +2022,9 @@ def escribir(destino, clave, m):
         if jefe not in NUMERO_DE_JEFE:
             return ""
         k = NUMERO_DE_JEFE[jefe]
-        return ("\tGiveBadge %d\n\tPlayFanfare SEQ_ME_BADGE\n\tNPCMsg %s\n\tWaitFanfare\n\tWaitButton\n\tCloseMsg\n"
-                % (k, mensaje(["¡Has ganado la bandera pirata", "%s! (%d de %d)" % (("del " + banderas.NOMBRES[k][3:]) if banderas.NOMBRES[k].startswith("el ")
+        return ("\t%s\n\tPlayFanfare SEQ_ME_BADGE\n\tNPCMsg %s\n\tWaitFanfare\n\tWaitButton\n\tCloseMsg\n"
+                % ("GiveBadge %d" % k if k < banderas.MEDALLAS else "SetFlag %s" % banderas.flag_de(k),
+                   mensaje(["¡Has ganado la bandera pirata", "%s! (%d de %d)" % (("del " + banderas.NOMBRES[k][3:]) if banderas.NOMBRES[k].startswith("el ")
                                                        else "de " + banderas.NOMBRES[k], k + 1, len(banderas.NOMBRES)),
                                "La banda ya puede llegar", "al nivel %d." % banderas.TOPES[k + 1]])))
 
@@ -1997,8 +2110,7 @@ def escribir(destino, clave, m):
         cierra = ""
         k = JEFE_DE_ISLA.get(clave)
         if k is not None and ORDEN.index(clave) < ORDEN_DE_MAPA[mapa]:          # hacia delante
-            cierra = ("\tCheckBadge %d, VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, 0\n\tGoToIfEq %s_sin\n"
-                      % (k, nombre))
+            cierra = _sin_bandera(k, nombre + "_sin")
         llegada = ""
         destino_ = ORDEN[ORDEN_DE_MAPA[mapa]]
         if ORDEN.index(clave) < ORDEN_DE_MAPA[mapa]:
@@ -2111,6 +2223,10 @@ VESTIDOS = {
     "MAP_FUCHSIA_GYM": ("MAP_OLIVINE_CAFE", PROPIOS),
     "MAP_FUCHSIA_PAL_PARK_ENTRANCE": ("MAP_SS_AQUA_1F_NORTHWEST_ROOMS", PROPIOS),
     "MAP_SAFFRON_COPYCAT_HOUSE_1F": ("MAP_SS_AQUA_1F_NORTHEAST_ROOMS", PROPIOS),
+    "MAP_CELADON": ("MAP_NEW_BARK", PROPIOS + ("areaDataBank", "matrixId")),      # Praderas del Anillo
+    "MAP_CELADON_CONDOMINIUMS_1F": ("MAP_AZALEA_CHARCOAL_KILN", PROPIOS),
+    "MAP_CELADON_CONDOMINIUMS_2F": ("MAP_CELADON_RESTAURANT", PROPIOS),
+    "MAP_CELADON_CONDOMINIUMS_3F": ("MAP_SS_AQUA_CAPTAIN_ROOM", PROPIOS),
 }
 
 
@@ -2132,7 +2248,7 @@ def vestir_mapas(destino):
         nuevo, viejo = campos(molde), campos(mapa)
         nuevo.update({k: viejo[k] for k in propios if k in viejo})
         if mapa not in ("MAP_PALLET", "MAP_VIRIDIAN", "MAP_PEWTER", "MAP_CERULEAN", "MAP_VERMILION",
-                        "MAP_LAVENDER", "MAP_FUCHSIA") and "mapsec" in propios:
+                        "MAP_LAVENDER", "MAP_FUCHSIA", "MAP_CELADON") and "mapsec" in propios:
             nuevo["mapsec"] = "MAPSEC_PALLET_TOWN"
         i, j = bloque(mapa)
         s = s[:i] + "".join("\n        .%s = %s," % kv for kv in nuevo.items()) + "\n    " + s[j:]
@@ -2186,6 +2302,9 @@ def main(destino):
                  "MAP_FUCHSIA_POKEMART", "MAP_FUCHSIA_GYM", "MAP_FUCHSIA_PAL_PARK_ENTRANCE",
                  "MAP_SAFFRON_COPYCAT_HOUSE_1F"):
         cambiar_zona(destino, mapa, "MAPSEC_FUCHSIA_CITY")
+    nombre_de_mapa(destino, "Celadon City", "Praderas Anillo")
+    for mapa in ("MAP_CELADON_CONDOMINIUMS_1F", "MAP_CELADON_CONDOMINIUMS_2F", "MAP_CELADON_CONDOMINIUMS_3F"):
+        cambiar_zona(destino, mapa, "MAPSEC_CELADON_CITY")
     nombre_de_mapa(destino, "Lake of Rage", "Monte Remolino")
     nombre_de_mapa(destino, "Blackthorn City", "Cabo del Farero")
     si_no(destino)
@@ -2217,7 +2336,10 @@ def main(destino):
                    ("scr_seq_0580_T08_hdr", "event_T08"), ("scr_seq_0581_T08FS0101_hdr", "event_T08FS0101"),
                    ("scr_seq_0582_T08GYM0101_hdr", "event_T08GYM0101"), ("scr_seq_0585_T08R0201_hdr", "event_T08R0201"),
                    ("scr_seq_0586_T08R0401_hdr", "event_T08R0401"), ("scr_seq_0587_T08R0601_hdr", "event_T08R0601"),
-                   ("scr_seq_0606_T11R0501_hdr", "event_T11R0501"), ("scr_seq_0613_T11R0801_hdr", "event_T11R0801")):
+                   ("scr_seq_0606_T11R0501_hdr", "event_T11R0501"), ("scr_seq_0613_T11R0801_hdr", "event_T11R0801"),
+                   # Praderas del Anillo
+                   ("scr_seq_0558_T07_hdr", "event_T07"), ("scr_seq_0569_T07R0201_hdr", "event_T07R0201"),
+                   ("scr_seq_0570_T07R0202_hdr", "event_T07R0202"), ("scr_seq_0571_T07R0203_hdr", "event_T07R0203")):
         with open(os.path.join(destino, "files", "fielddata", "script", "scr_seq", hdr + ".s"), "w") as f:
             f.write('#include "constants/scrcmd.h"\n#include "fielddata/script/scr_seq/%s.h"\n'
                     '#include "constants/init_script_types.h"\n#include "macros/script.inc"\n\n'

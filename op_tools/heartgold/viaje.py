@@ -35,6 +35,7 @@ ROTULO = {
     "cabos": "Rumbo al Cabo del Farero", "whiskey": "Rumbo a Whiskey Peak", "little": "Rumbo a Little Garden",
     "drum": "Rumbo a la Isla de Drum", "alabasta": "Rumbo a Alabasta", "jaya": "Rumbo a Jaya",
     "skypiea": "Rumbo a Skypiea", "cormoran": "Rumbo al Bastión Cormorán",
+    "anillo": "Rumbo a las Praderas",
 }
 # sitio que ocupa cada isla en la carta
 CARTA = {
@@ -43,6 +44,7 @@ CARTA = {
     "whiskey": (236, 78), "little": (234, 122), "drum": (204, 154),
     "alabasta": (164, 168), "jaya": (120, 166), "skypiea": (84, 150),
     "cormoran": (140, 144),
+    "anillo": (108, 132),
 }
 
 
@@ -422,6 +424,14 @@ def isla_cormoran(im, c):
     d.chord((c - 12, 96, c + 10, 128), 180, 360, fill=(48, 52, 76))                  # la puerta del mar
     for x, y, m in ((-46, 128, 272), (30, 126, 282)):
         _pon(im, _edificio(m, 0.45), c + x, y)
+
+
+def isla_anillo(im, c):
+    _suelo(im, c, 118, "grass01gs")
+    _bosque(im, c, -104, -40, 112, paso=16)
+    _bosque(im, c, 48, 108, 110, paso=15)
+    for x, y, m in ((-18, 118, 41), (26, 122, 37)):
+        _pon(im, _edificio(m, 0.5), c + x, y)
 
 
 def isla(clave):

@@ -548,6 +548,34 @@ ALTO.update({"jonathan": 29, "drake": 31, "shepherd": 29, "mekao": 24, "jessica"
              "shinpachi": 27, "billy": 29, "marley": 29, "marley2": 26, "marino_nv": 26, "oficial_nv": 27,
              "centinela": 27, "mecanico": 27, "cocina_nv": 27, "enfermera_nv": 26})
 
+
+# ---- Praderas del Anillo: fotogramas de caminar recortados de las láminas del usuario ----
+for _n, _xs, _ys, _caja in (("foxy", (537, 621, 706), (317, 407, 489, 236), (66, 76)),
+                            ("porche", (1303, 1384, 1466), (317, 407, 489, 236), (58, 76)),
+                            ):
+    _cuatro(_n, "lr_foxy", 1536, _xs, _ys, _caja)
+for _n, _xs, _caja in (("hamburg", (173, 298, 423), (100, 74)), ("pickles", (681, 809, 936), (96, 76)),
+                       ("bigpan", (1193, 1316, 1438), (82, 76))):
+    _cuatro(_n, "lr_groggy", 1536, _xs, (778, 866, 955, 694), _caja)
+_cuatro("chiqi", "lr_chiqi", 1536, (358, 492, 631), (655, 735, 815, 578), (74, 74))
+for _n, _xs, _ys, _caja in (("tonjit", (227, 293, 445), (378, 499, 458, 417), (32, 40)),
+                            ("shelly", (724, 793, 947), (377, 498, 457, 416), (48, 40)),
+                            ("perrolargo", (1237, 1306, 1467), (376, 498, 459, 416), (56, 40)),
+                            ("gatolargo", (223, 295, 450), (790, 932, 886, 842), (60, 46)),
+                            ("ciervolargo", (720, 787, 937), (789, 934, 886, 840), (50, 50))):
+    _cuatro(_n, "lr_fauna", 1536, _xs, _ys, _caja)
+# la hoja de la tripulación trae dos pasos por dirección, en columnas (frente, espalda, izda., dcha.)
+for _n, _xs, _y1, _y2, _caja in (("capote", (41, 100, 159, 229), 184, 245, (60, 56)),
+                                 ("itomimizu", (1062, 1122, 1183, 1245), 184, 246, (36, 56)),
+                                 ("gina", (553, 616, 677, 742), 404, 463, (44, 56)),
+                                 ("rokuroshi", (1063, 1125, 1191, 1253), 614, 669, (42, 52))):
+    _sueltas(_n, "lr_tripulacion", 1536, {"abajo|": (_xs[0], _y1, _y1, _y2), "arriba|": (_xs[1], _y1, _y1, _y2),
+                                          "izquierda|": (_xs[2], _y1, _y1, _y2),
+                                          "derecha|": (_xs[3], _y1, _y1, _y2)}, _caja)
+ALTO.update({"capote": 30, "itomimizu": 30, "gina": 30, "rokuroshi": 30})
+ALTO.update({"foxy": 30, "porche": 30, "hamburg": 31, "pickles": 31, "bigpan": 31, "chiqi": 29, "tonjit": 30,
+             "shelly": 30, "perrolargo": 29, "gatolargo": 29, "ciervolargo": 31})
+
 def limpiar(img):
     """Se queda con el dibujo principal (quita restos de rayas de la cuadrícula)."""
     a = np.array(img)
@@ -777,7 +805,11 @@ NUEVOS = ["zoro_al", "nami_al", "usopp_al", "sanji_al", "chopper_al", "vivi_al",
           "ejecutora", "shandia_a", "shandia_b", "amaru", "pierre", "nola", "holy", "fuza", "su",
           # Bastión Cormorán
           "jonathan", "drake", "shepherd", "mekao", "jessica", "kobato", "shinpachi", "billy", "marley",
-          "marley2", "marino_nv", "oficial_nv", "centinela", "mecanico", "cocina_nv", "enfermera_nv"]
+          "marley2", "marino_nv", "oficial_nv", "centinela", "mecanico", "cocina_nv", "enfermera_nv",
+          # Praderas del Anillo
+          "foxy", "porche", "hamburg", "pickles", "bigpan", "chiqi", "tonjit", "shelly", "perrolargo",
+          "gatolargo", "ciervolargo",
+          "capote", "itomimizu", "gina", "rokuroshi"]
 # En Jaya, el caballo de Doc Q y los animales del bosque salen de su dibujo de combate.
 DE_COMBATE.update({n: n for n in ("stronger", "escarabajo", "reptil", "southbird")})
 ALTO.update({"stronger": 30, "escarabajo": 24, "reptil": 24, "southbird": 26})

@@ -25,6 +25,7 @@ MOLINO, TABERNA, CASONA, BARCA, PUESTO, CARTEL, BUZON, MACETA, TRONCOS = 27, 118
 CHOZA, ESTATUA, TOTEM, ANTORCHA, PILAR, ESTATUA_BLANCA, PEDESTAL = 132, 208, 64, 328, 65, 169, 200
 # adornos del propio juego: la farola (se enciende de noche), el banco y el remolino que gira
 FAROL, BANCO, REMOLINO = 95, 115, 43
+BARCO_DEL_JUEGO = 168                  # el barco grande del puerto (modelo del juego)
 
 
 class Plano:
@@ -2103,6 +2104,101 @@ def cormoran():
                 bloqueos=p.bloqueos, adornos=a)
 
 
+def anillo():
+    """Las Praderas del Anillo, un archipiélago de diseño propio: cinco islotes de hierba cosidos por
+    bancos de arena alrededor de una laguna. Se desembarca a poniente; al norte pasta el ganado, a
+    levante está la cancha de los juegos, al sur la pista y, en la laguna, el barco de Foxy."""
+    p = Plano(4, 3, fondo="~")
+
+    def islote(x0, z0, x1, z1):
+        """Orilla de arena de dos casillas y hierba dentro, con las esquinas recortadas."""
+        for c, m in (("a", 0), (".", 3)):
+            a0, b0, a1, b1 = x0 + m, z0 + m, x1 - m, z1 - m
+            p.caja(a0 + 3, b0, a1 - 3, b1, c)
+            p.caja(a0, b0 + 3, a1, b1 - 3, c)
+            p.caja(a0 + 1, b0 + 1, a1 - 1, b1 - 1, c)
+
+    # ---- los islotes
+    islote(12, 34, 40, 64)          # el desembarcadero
+    islote(38, 4, 84, 34)           # el prado del pastor
+    islote(88, 24, 122, 64)         # la cancha
+    islote(44, 62, 92, 92)          # la pista
+    islote(12, 70, 36, 90)          # los juncos
+    # ---- los bancos de arena que los cosen
+    for x0, z0, x1, z1 in ((24, 20, 28, 36), (24, 20, 42, 24),                    # poniente - norte
+                           (82, 16, 104, 20), (100, 16, 104, 27),                  # norte - levante
+                           (100, 62, 104, 80), (90, 76, 104, 80),                  # levante - sur
+                           (34, 80, 46, 84), (22, 62, 26, 72)):                    # sur - juncos - poniente
+        p.caja(x0, z0, x1, z1, "a", solo="~")
+    # ---- el muelle de tu barco
+    p.caja(2, 48, 14, 51, "=")
+
+    # ---- caminos
+    for x0, z0, x1, z1 in ((14, 49, 37, 50), (26, 36, 27, 49), (25, 49, 26, 62),
+                           (59, 19, 60, 31), (48, 23, 72, 24),
+                           (93, 41, 94, 56), (93, 41, 97, 42), (93, 55, 103, 56), (101, 56, 102, 61),
+                           (60, 66, 76, 67), (100, 27, 101, 33), (93, 33, 101, 34), (93, 33, 94, 41)):
+        p.caja(x0, z0, x1, z1, ":", solo=".a")
+
+    # ---- el prado del pastor: su cabaña, el cercado del ganado y hierba alta
+    p.casa(CASA_TEJA_ROJA, 61, 16, "choza")
+    p.valla(68, 9, 79, 18, puerta=(73, 17))
+    for x, z in ((51, 14), (52, 26), (70, 29)):
+        p.objeto(FAROL, x, z)
+    p.objeto(CARTEL, 62, 23)
+
+    # ---- la cancha de los juegos: valla, arena y graderío de cajas
+    p.caja(96, 35, 114, 51, "a")
+    p.valla(96, 35, 114, 51, puerta=(96, 41))
+    p.poner(96, 42, "a")
+    p.casa(CASA_TEJA_ROSA, 109, 57, "caseta")
+    p.objeto(PUESTO_FRUTA, 99, 58, huella=((-2, 0), (-1, 0), (0, 0), (1, 0)))
+    p.objeto(CARTEL, 95, 39)
+    for x, z in ((116, 37), (116, 39), (116, 41), (116, 45), (116, 47), (116, 49)):
+        p.objeto(BANCO, x, z, huella=((0, 0), (1, 0)))
+
+    # ---- la pista: un óvalo de tierra alrededor de una charca
+    p.caja(54, 68, 84, 86, ":")
+    p.caja(58, 72, 80, 82, ".")
+    p.caja(62, 74, 76, 80, "A")
+    p.objeto(CARTEL, 66, 64)
+    for x in (56, 82):
+        for z in (66, 87):
+            p.objeto(FAROL, x, z)
+
+    # ---- la laguna: la pasarela que lleva al barco de Foxy
+    p.caja(70, 52, 72, 64, "=")
+    # el barco de la banda de Foxy es el barco grande que trae el propio juego
+    p.edificios.append((BARCO_DEL_JUEGO, 71.0, 49.2, MAR_DEL_MUNDO))
+    p.bloqueos.update((x, z) for x in range(64, 79) for z in range(44, 52))
+    p.puertas["sexyfoxy"] = (70, 52)
+    p.edificios.append((PUERTA, 71.126, 52.364))        # la escotilla, pegada al casco
+
+    # ---- árboles largos, flores y rocas
+    for x, z in ((16, 40), (18, 56), (32, 38), (34, 56), (30, 58), (16, 46),
+                 (42, 10), (46, 8), (54, 8), (42, 22), (76, 24), (78, 28), (44, 28), (66, 28),
+                 (92, 30), (108, 28), (114, 30), (116, 54), (92, 58),
+                 (48, 66), (86, 66), (86, 82), (48, 84),
+                 (16, 76), (28, 74), (22, 84), (28, 82)):
+        if all(p.g[z + j][x + i] == "." for i in (0, 1) for j in (0, 1)):
+            p.arbol(x, z)
+    for x0, z0, x1, z1, d, semilla in ((12, 34, 40, 64, 0.06, 3), (38, 4, 84, 34, 0.08, 5),
+                                       (88, 24, 122, 34, 0.08, 7), (44, 62, 92, 92, 0.04, 9),
+                                       (12, 70, 36, 90, 0.10, 11)):
+        p.flores(x0, z0, x1, z1, d, semilla)
+    for x, z in ((36, 42), (50, 30), (80, 20), (118, 34), (90, 86), (20, 72)):
+        if p.g[z][x] == ".":
+            p.poner(x, z, "r")
+    for x, z in p.puertas.values():
+        if (x, z) != p.puertas["sexyfoxy"]:
+            p.poner(x, z + 1, ":")
+            p.bloqueos.discard((x, z + 1))
+
+    return dict(nombre="Praderas del Anillo", clave="anillo", mapa=55, mapa_nombre="MAP_CELADON",
+                matriz=None, ancho=4, alto=3, rejilla=p.rejilla(), edificios=p.edificios, puertas=p.puertas,
+                bloqueos=p.bloqueos, adornos=[])
+
+
 COSTA = 8          # casillas de bosque alrededor de cada isla antes de que empiece el mar
 
 
@@ -2194,9 +2290,12 @@ GRAND_LINE = [("map_matrix_0047_D27R0101", 3, enmarcar(whiskey_peak())),
               ("map_matrix_0006_D05R0101", 8, enmarcar(alabasta())),
               ("map_matrix_0008_D10R0101", 6, enmarcar(jaya())),
               ("map_matrix_0005_D02R0103", 9, enmarcar(skypiea())),
-              ("map_matrix_0009", 7, enmarcar(cormoran()))]
-EDIFICIOS_DE_AREA = {2: 0, 3: 2, 4: 3, 5: 4, 8: 7, 6: 5, 9: 8, 7: 6}
-TEXTURAS_DE_AREA = {2: 2, 3: 3, 4: 4, 5: 5, 8: 8, 6: 6, 9: 9, 7: 7}
+              ("map_matrix_0009", 7, enmarcar(cormoran())),
+              ("map_matrix_0012_D15R0101", 10, enmarcar(anillo()))]
+EDIFICIOS_DE_AREA = {2: 0, 3: 2, 4: 3, 5: 4, 8: 7, 6: 5, 9: 8, 7: 6,
+                     10: 9}
+TEXTURAS_DE_AREA = {2: 2, 3: 3, 4: 4, 5: 5, 8: 8, 6: 6, 9: 9, 7: 7,
+                    10: 10}
 # por dónde se cruza de un mundo al siguiente, en casillas del plano de cada isla (todo agua):
 # "llegada", donde aparece el barco que viene de la isla anterior (por el oeste);
 # "salida", donde aparece el que vuelve desde la isla siguiente (por el este)
@@ -2214,6 +2313,8 @@ GRAND_LINE[4][2]["salida"] = (133, 58)      # mar adentro, al este de la casa de
 GRAND_LINE[5][2]["llegada"] = (-6, 82)      # Skypiea: ante la Puerta del Cielo
 GRAND_LINE[5][2]["salida"] = (133, 82)
 GRAND_LINE[6][2]["llegada"] = (-6, 50)      # Bastión Cormorán: ante la bocana
+GRAND_LINE[6][2]["salida"] = (133, 50)
+GRAND_LINE[7][2]["llegada"] = (-6, 50)      # Praderas del Anillo: ante el muelle de poniente
 
 
 def _mundo(islas):

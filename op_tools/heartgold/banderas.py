@@ -12,12 +12,12 @@ from PIL import Image
 # nivel máximo de la tripulación según las banderas ganadas (de 0 a 8): un par de niveles por encima
 # del jefe que toca; con las ocho del East Blue, 45, que es cuando Luffy puede llegar a Gear 2.
 # De la novena en adelante, las de la Grand Line (medallas 9 a 12 del juego)
-TOPES = [9, 13, 18, 22, 26, 30, 34, 37, 45, 52, 60, 70, 72, 74, 76, 78]
+TOPES = [9, 13, 18, 22, 26, 30, 34, 37, 45, 52, 60, 70, 72, 74, 76, 78, 80, 82, 84, 86, 88, 90, 92, 94, 96, 98]
 
 # en el orden de las medallas (= orden de los jefes)
 NOMBRES = ["la Montaña", "la Maza de Hierro", "el Hacha", "la Función", "la Noche", "la Armadura",
            "el Canal", "el Humo", "la Pólvora", "la Cera", "el Invierno", "la Arena",
-           "el Resorte", "el Trueno", "el Baluarte"]
+           "el Resorte", "el Trueno", "el Baluarte", "la Pradera"]
 
 #          transparente   borde          negro         blanco           hueso           rojo
 PALETA = [(0, 0, 0), (32, 24, 24), (56, 56, 72), (248, 248, 248), (200, 200, 208), (216, 56, 48),
@@ -66,7 +66,7 @@ def _pinta(a, dibujo, x, y, color):
 
 def pano(k):
     """La tela (24x19) de la bandera k, sin ondear."""
-    fondo = [MADERA, ROSA, AZUL, ROJO, NEGRO, VERDE, MAR, GRIS, GRANATE, MORADO, PLATA, ORO, VERDE, AZUL, GRIS][k]
+    fondo = [MADERA, ROSA, AZUL, ROJO, NEGRO, VERDE, MAR, GRIS, GRANATE, MORADO, PLATA, ORO, VERDE, AZUL, GRIS, VERDE][k]
     a = np.full((19, 24), fondo, np.uint8)
     if k == 0:                                               # montañas al pie
         for x in range(24):
@@ -128,6 +128,12 @@ def pano(k):
             a[9:12, x0 + 2] = NEGRO
         for x in range(24):
             a[17 - (x // 3) % 2:, x] = AZUL
+    if k == 15:                                              # un corro de arena sobre la hierba
+        y, x = np.mgrid[0:19, 0:24]
+        r = np.hypot(x - 11.5, (y - 9) * 1.25)
+        a[(r <= 11.2) & (r > 8.6)] = ORO
+        for x0 in (1, 20):
+            _pinta(a, [".#.", "###", ".#.", ".#."], x0, 1, BLANCO)
     if k == 2:
         _pinta(a, HACHAS, 4, 6, PLATA)
     else:
@@ -176,9 +182,19 @@ def _teselas(a):
     return bytes(d)
 
 
+# El juego solo tiene 16 medallas: de la 17 en adelante la bandera se apunta en un flag de evento
+# (cuenta para el tope de nivel y para zarpar, pero la ficha ya no tiene sitio para dibujarla).
+MEDALLAS = 16
+PRIMER_FLAG = 0x900            # FLAG_UNK_900..90F, que el juego no usa
+
+
+def flag_de(k):
+    return "FLAG_UNK_%03X" % (PRIMER_FLAG + k - MEDALLAS)
+
+
 def poner(m, datos):
     o = datos(46, b"RAHC", 0x20)
-    for k in range(len(NOMBRES)):          # las 8 de Johto y las 4 primeras de Kanto del juego
+    for k in range(min(MEDALLAS, len(NOMBRES))):          # las 8 de Johto y las 8 de Kanto
         d = b"".join(_teselas(cuadro(k, f)) for f in range(12))
         m[46][o + 6144 * k:o + 6144 * (k + 1)] = d
     o = datos(30, b"TTLP", 0x18)
