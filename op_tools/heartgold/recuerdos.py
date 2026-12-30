@@ -300,6 +300,16 @@ RECUERDOS = [
          "me desperté."],
         ["Makino: Mejor así.", "Lo que se ve dormido", "no cuenta.", "",
          "Así que habrá que ir despierto."]]),
+    (puerto, [(LUFFY, 92, 178, 2, 12), (MAKINO, 172, 176, 3, 8)], "Las reglas de las chapas", [
+        ["En el muelle jugábamos a las", "chapas. El mayor cambiaba las", "reglas cuando perdía.", "",
+         "Luffy: ¡Así no vale!"],
+        ["Makino: Pues juega a ganar", "sin hacer lo mismo que él.", "", "Perdí tres chapas. Pero no",
+         "cambié ni una regla."]]),
+    (cocina, [(LUFFY, 108, 180, 2, 4), (MAKINO, 186, 180, 3, 8)], "Un trozo de hielo", [
+        ["Un agosto, un barco del norte", "trajo hielo a la taberna.", "", "Makino me dio un trozo",
+         "envuelto en un paño."],
+        ["Quise guardarlo para enseñarlo", "al volver del monte.", "", "Makino: Lo frío no se guarda,",
+         "Luffy. Se comparte."]]),
 ]
 
 

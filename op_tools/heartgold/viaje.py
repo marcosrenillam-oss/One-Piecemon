@@ -37,6 +37,7 @@ ROTULO = {
     "skypiea": "Rumbo a Skypiea", "cormoran": "Rumbo al Bastión Cormorán",
     "anillo": "Rumbo a las Praderas",
     "duermevela": "Rumbo a Duermevela",
+    "temporal": "Rumbo a la Cala",
 }
 # sitio que ocupa cada isla en la carta
 CARTA = {
@@ -47,6 +48,7 @@ CARTA = {
     "cormoran": (140, 144),
     "anillo": (108, 132),
     "duermevela": (174, 108),
+    "temporal": (210, 130),
 }
 
 
@@ -449,6 +451,15 @@ def isla_duermevela(im, c):
     for x, y, a in ((-96, 116, 90), (-30, 122, 70), (44, 112, 80), (90, 124, 90), (0, 92, 60)):
         d.ellipse((c + x - 46, y - 7, c + x + 46, y + 7), fill=(232, 236, 250, a))
     im.alpha_composite(velo)
+
+
+def isla_temporal(im, c):
+    _monte(im, c - 74, 116, 46, 58, "cliffkn", (96, 92, 120), cumbre=0.55)      # el farallón de la gruta
+    _monte(im, c + 76, 116, 44, 38, "op_nieve", (176, 196, 224), cumbre=0.4)     # el cabo helado
+    _suelo(im, c, 116, "grass01gs")
+    _bosque(im, c, -52, -14, 110, paso=13)
+    _pon(im, _edificio(272, 0.42), c - 58, 124)
+    _pon(im, _edificio(168, 0.3), c + 26, 150)                                  # el barco fondeado
 
 
 def isla(clave):

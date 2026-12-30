@@ -17,7 +17,8 @@ import nsbmd
 CLIMA = {"MAP_PEWTER": "WEATHER_SNOW",              # Isla de Drum: nevando
          "MAP_CERULEAN": "WEATHER_SANDSTORM",       # Alabasta: viento con arena
          "MAP_GOLDENROD": "WEATHER_RAIN",           # Loguetown: llueve
-         "MAP_SAFFRON": "WEATHER_UNKNOWN_10"}        # Isla Duermevela: niebla
+         "MAP_SAFFRON": "WEATHER_UNKNOWN_10",        # Isla Duermevela: niebla
+         "MAP_INDIGO_PLATEAU": "WEATHER_RAIN"}       # Cala del Temporal: la tormenta
 
 # listas de recursos del archivo de clima a/0/6/3 (dibujo, paleta, celdas, animación) y los miembros
 # que usa la nieve; la arena es una entrada más en cada lista con la paleta nueva

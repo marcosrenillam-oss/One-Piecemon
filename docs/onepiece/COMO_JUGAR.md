@@ -1,4 +1,4 @@
-# Cómo jugar One-Piecemon (versión HeartGold: East Blue y Grand Line hasta la Isla Duermevela)
+# Cómo jugar One-Piecemon (versión HeartGold: East Blue y Grand Line hasta la Cala del Temporal)
 
 El juego se reparte como **parche**: un archivo que solo contiene los cambios. La ROM no
 se publica nunca.
@@ -50,6 +50,8 @@ xdelta3 -d -s HeartGold.nds one-piecemon.xdelta one-piecemon.nds
   Praderas del Anillo. Se desembarca al oeste.
 - Desde las Praderas del Anillo, con la bandera de Foxy, navega hacia el este para ir a la Isla
   Duermevela. Se desembarca en el muelle del sur.
+- Desde la Isla Duermevela, con la bandera de Tatsu, navega hacia el este para ir a la Cala del
+  Temporal. Se desembarca en el muelle del oeste.
 - A los jefes se les desafía hablando con ellos.
 
 ## Jefes, banderas y niveles
@@ -77,13 +79,15 @@ pasar del nivel máximo de la isla (lo avisan el cartel del puerto y la llegada 
 | Bastión Cormorán | Jonathan, 76 | 76 | 78 |
 | Praderas del Anillo | Foxy, 78 | 78 | 80 |
 | Isla Duermevela | Tatsu, 80 (dos fases) | 80 | 82 |
+| Cala del Temporal (barco) | Kibagaeru, 82 | 84 | 84 |
+| Cala del Temporal (cabo) | Kuzan, 84 | 84 | 86 |
 
 - Un jefe vencido deja que su experiencia llegue hasta el nivel siguiente.
 - Los tripulantes que no pelean reciben la mitad de la experiencia.
 - Tras cada bandera hay un recuerdo en sepia: se pasa con A o B.
 - A partir de la novena bandera, la ficha del capitán añade una segunda fila.
 - Luffy cambia de forma en los niveles 20, 35, 50 y 65, así que las cinco se ven con lo que hay
-  hecho (el tope actual es 82). Su muñeco del mapa cambia con él.
+  hecho (el tope actual es 86). Su muñeco del mapa cambia con él.
 - Luffy es de goma: los ataques de rayo no le hacen nada, en ninguna de sus formas.
 
 ## Ambiente de las islas
@@ -292,3 +296,17 @@ juego; los personajes, sus muñecos y los iconos de sus técnicas salen de tus l
 - Al norte, una senda cruza el bosque hasta el palacio. Drim anda perdido por el camino.
 - El jefe es **Tatsu**, el caballito que guarda recuerdos, en el santuario del palacio. Pelea en dos
   fases. Con su bandera (la Bruma) el tope sube a 82.
+
+## Cala del Temporal
+
+Una ensenada bajo la lluvia, de diseño propio y hecha con piezas del juego. Los personajes, sus
+muñecos, sus sprites de combate y los nombres de sus técnicas salen de tus láminas.
+
+- Junto al muelle están la banda (Chopper cura) y Porche, que pide ayuda.
+- El barco de Foxy (el barco grande del propio juego) está tomado: en la pasarela hay una pirata,
+  en la orilla otro puesto, y dentro de la cabina pelea **Kibagaeru** (bandera la Tormenta).
+- En la gruta del farallón, al oeste, Foxy recibe a su manera: con su cangrejo de hierro.
+- Al noreste, por el paso nevado, está el Cabo de la Escarcha: allí espera **Kuzan** (bandera la
+  Escarcha). Es el combate más duro hasta ahora: pega fuerte con hielo, así que lleva a la banda
+  curada.
+

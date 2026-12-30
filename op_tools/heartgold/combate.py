@@ -35,6 +35,7 @@ NOMBRES_TIPO = ["NORMAL", "FIGHTING", "FLYING", "POISON", "GROUND", "ROCK", "BUG
 TIPO = dict(normal=0, lucha=1, cielo=2, veneno=3, tierra=4, acero=8, fuego=10, mar=11, planta=12, rayo=13,
             haki=14, hielo=15, sombra=17)
 NORMAL, LUCHA, VENENO, ACERO, AGUA, PSIQUICO, SINIESTRO = 0, 1, 3, 8, 11, 14, 17      # TYPE_*
+HIELO = 15
 PLANTA_T = 12
 CIELO, FUEGO, RAYO = 2, 10, 13
 FISICO, ESTADO = 0, 2
@@ -292,6 +293,14 @@ ESPECIES.update({
     # Isla Duermevela: el caballito y su forma hinchada (segunda parte de la pelea)
     "AZURILL": _jefe("TATSU", "tatsu", 56, (100, 70, 90, 75, 80, 90), (AGUA, NORMAL), 255),
     "BUDEW": _jefe("TATSU", "tatsu", 76, (130, 70, 100, 50, 80, 100), (AGUA, NORMAL), 255),
+    # Cala del Temporal: Kibagaeru, sus piratas, el cangrejo de Foxy y Kuzan
+    "ELEKID": _jefe("KIBAGAERU", "kiba", 68, (110, 105, 90, 70, 60, 80), (NORMAL, ACERO), 255),
+    "MAGBY": _jefe("BRUTO", "pira", 62, (80, 85, 65, 60, 40, 55), (NORMAL, ACERO), 170),
+    "WYNAUT": _jefe("MAÑOSO", "pirb", 62, (75, 75, 60, 80, 50, 55), (NORMAL, ACERO), 170),
+    "CHINGLING": _jefe("ÁGIL", "muja", 58, (70, 80, 55, 100, 40, 55), (NORMAL, ACERO), 170),
+    "BONSLY": _jefe("TIRADORA", "mujb", 58, (70, 75, 55, 90, 60, 55), (NORMAL, NORMAL), 170),
+    "MIME_JR": _jefe("CANGREJO", "cangrejo", 74, (110, 100, 120, 45, 70, 90), (AGUA, ACERO), 220),
+    "HAPPINY": _jefe("KUZAN", "kuzan", 72, (110, 100, 95, 80, 100, 100), (HIELO, HIELO), 255),
 })
 
 # (en la pelea usa cuatro concretas de las suyas, no las últimas que tocan por nivel)
@@ -307,7 +316,7 @@ ESPECIES_JEFE = ("SQUIRTLE", "WARTORTLE", "BLASTOISE", "CATERPIE", "METAPOD", "B
                  "MACHOP", "MACHOKE", "MACHAMP", "BELLSPROUT", "WEEPINBELL", "VICTREEBEL", "TENTACOOL",
                  "TENTACRUEL", "GEODUDE", "GRAVELER", "GOLEM", "PONYTA", "RAPIDASH", "HORSEA", "SEADRA", "GOLDEEN",
                  "VAPOREON", "FLAREON", "PORYGON", "OMANYTE", "OMASTAR", "KABUTO",
-                 "LEDYBA", "LEDIAN", "SPINARAK", "XATU", "AZURILL", "BUDEW")
+                 "LEDYBA", "LEDIAN", "SPINARAK", "XATU", "AZURILL", "BUDEW", "ELEKID", "HAPPINY")
 for _hueco in ESPECIES_JEFE:
     ESPECIES[_hueco]["stats"] = tuple(min(255, x * 6 // 5) for x in ESPECIES[_hueco]["stats"])
 pulsera.especies(ESPECIES)     # los estados de la PULSERA

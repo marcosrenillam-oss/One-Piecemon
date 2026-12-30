@@ -592,6 +592,17 @@ for _n, _v in (("lira", {"abajo": 199, "arriba": 165, "izquierda": 199, "derecha
 ALTO.update({"tatsu": 27, "tatsu_g": 31, "drim": 26, "lira": 26, "maro": 30, "tejedora": 27, "selo": 23})
 
 
+# ---- Cala del Temporal: Kibagaeru, sus piratas, el cangrejo de Foxy y Kuzan ----
+for _n, _xs, _caja in (("kiba", (181, 312, 440), (96, 80)), ("pira", (697, 826, 953), (80, 80)),
+                       ("pirb", (1207, 1338, 1465), (80, 80))):
+    _cuatro(_n, "rf_personajes", 1536, _xs, (297, 380, 463, 214), _caja)
+for _n, _xs, _caja in (("muja", (188, 312, 437), (80, 80)), ("mujb", (697, 826, 953), (80, 80)),
+                       ("cangrejo", (1207, 1338, 1465), (112, 80))):
+    _cuatro(_n, "rf_personajes", 1536, _xs, (741, 828, 912, 657), _caja)
+_cuatro("kuzan", "kz_personaje", 1536, (1141, 1273, 1409), (438, 555, 670, 327), (80, 104))
+ALTO.update({"kiba": 32, "pira": 28, "pirb": 29, "muja": 27, "mujb": 27, "cangrejo": 30, "kuzan": 33})
+
+
 def limpiar(img):
     """Se queda con el dibujo principal (quita restos de rayas de la cuadrícula)."""
     a = np.array(img)
@@ -827,7 +838,8 @@ NUEVOS = ["zoro_al", "nami_al", "usopp_al", "sanji_al", "chopper_al", "vivi_al",
           "gatolargo", "ciervolargo",
           "capote", "itomimizu", "gina", "rokuroshi",
           # Isla Duermevela
-          "tatsu", "tatsu_g", "drim", "lira", "maro", "tejedora", "selo"]
+          "tatsu", "tatsu_g", "drim", "lira", "maro", "tejedora", "selo", "kiba", "pira",
+          "pirb", "muja", "mujb", "cangrejo", "kuzan"]
 # En Jaya, el caballo de Doc Q y los animales del bosque salen de su dibujo de combate.
 DE_COMBATE.update({n: n for n in ("stronger", "escarabajo", "reptil", "southbird")})
 ALTO.update({"stronger": 30, "escarabajo": 24, "reptil": 24, "southbird": 26})

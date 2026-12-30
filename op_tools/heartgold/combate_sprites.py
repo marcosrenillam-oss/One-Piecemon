@@ -249,7 +249,35 @@ VARIOS.update({"tatsu": (_OD + "combate", (448, 186, 496, 275), (376, 186, 428, 
                "tatsu_g": (_OD + "combate", (605, 178, 694, 274), (522, 182, 604, 276))})
 
 
-def _anillo_recorte(lamina, caja, huecos=False):
+# Cala del Temporal: Kibagaeru y sus piratas (lámina de combate), el cangrejo de Foxy y Kuzan
+_RF = os.path.join(AQUI, "..", "..", "heartgold", "laminas", "rf_")
+_KZ = os.path.join(AQUI, "..", "..", "heartgold", "laminas", "kz_")
+VARIOS.update({n: (_RF + "combate", (318, y0, 498, y1), (612, y0, 792, y1))
+               for n, y0, y1 in (("kiba", 130, 258), ("pira", 318, 442), ("pirb", 500, 626),
+                                 ("muja", 682, 808), ("mujb", 866, 992))})
+VARIOS.update({"cangrejo": (_RF + "maquina", (1060, 501, 1311, 647), (1312, 501, 1519, 647)),
+               "kuzan": (_KZ + "personaje", (1008, 62, 1142, 196), (1178, 62, 1312, 196))})
+
+def _sin_sombra_azul(img):
+    a = np.array(img).copy()
+    r, g, b = (a[..., i].astype(int) for i in range(3))
+    mx = np.maximum(np.maximum(r, g), b)
+    sombra = (a[..., 3] > 0) & (b - r >= 12) & (b - r <= 90) & (mx >= 95) & (mx <= 225)
+    sombra[: a.shape[0] - a.shape[0] // 8] = False
+    a[sombra, 3] = 0
+    # y el filo claro que queda del borde de esa sombra: rayas de uno o dos puntos de alto
+    lleno = a[..., 3] > 0
+    claro = lleno & (a[..., :3].min(axis=2) > 110)
+    libre = np.pad(~lleno, ((3, 3), (0, 0)), constant_values=True)
+    arriba = libre[2:-4] | libre[1:-5] | libre[:-6]
+    abajo = libre[4:-2] | libre[5:-1] | libre[6:]
+    filo = claro & arriba & abajo
+    filo[: a.shape[0] - a.shape[0] // 4] = False
+    a[filo, 3] = 0
+    out = Image.fromarray(a, "RGBA")
+    return out.crop(out.getbbox())
+
+def _anillo_recorte(lamina, caja, huecos=False, bajo=0.0):
     """Fuera el fondo liso del panel (azul noche o crema) y las motas sueltas."""
     claro = np.median(np.array(lamina.crop(caja))[0]) > 190          # panel crema o azul noche
     im = L.recortar(lamina, caja, None, tolerancia=40 if claro else 26, desde_borde=True, huecos=False)
@@ -265,7 +293,7 @@ def _anillo_recorte(lamina, caja, huecos=False):
         igual = (np.abs(rgb - papel).max(axis=2) <= 16) & (a[..., 3] > 0)
         etq, tam = L._componentes(igual)
         for i in range(1, len(tam)):
-            if tam[i] >= 30:
+            if tam[i] >= 30 and np.nonzero(etq == i)[0].max() >= bajo * a.shape[0]:
                 a[etq == i, 3] = 0
     out = Image.fromarray(a, "RGBA")
     return out.crop(out.getbbox())
@@ -655,9 +683,12 @@ def _piezas(clave, forma):
                 piezas = [_sin_rayas(im) for im in piezas]
             fr, es = (_limpia(im, sombra=False, crema_fuera=False) for im in piezas)
             return fr, es, {}
-        if VARIOS[clave][0].startswith((_AN, _OD)):
+        if VARIOS[clave][0].startswith((_AN, _OD, _RF, _KZ)):
             lam = Image.open(VARIOS[clave][0] + ".webp").convert("RGB")
-            fr, es = (_anillo_recorte(lam, c, clave == "porche") for c in VARIOS[clave][1:])
+            fr, es = (_anillo_recorte(lam, c, clave in ("porche", "kuzan", "cangrejo"),
+                                  0.82 if clave == "cangrejo" else 0.0) for c in VARIOS[clave][1:])
+            if clave in ("kuzan", "cangrejo", "porche"):    # fuera la raya de sombra del suelo
+                fr, es = (_sin_sombra_azul(im) for im in (fr, es))
             return fr, es, {}
         if VARIOS[clave][0].startswith((_DR, _AL, _JY, _SK, _NV)):       # pieles blancas: manda el contorno
             lam = Image.open(VARIOS[clave][0] + ".webp").convert("RGB")

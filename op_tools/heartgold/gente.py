@@ -37,7 +37,8 @@ JEFES = [("higuma", "foosha", "Higuma"), ("alvida", "alvida", "Alvida"), ("morga
          ("mr5", "whiskey", "Mr. 5"), ("mr3", "little", "Mr. 3"), ("wapol", "drum", "Wapol"),
          ("crocodile", "alabasta", "Crocodile"), ("bellamy", "jaya", "Bellamy"), ("enel", "skypiea", "Enel"),
          ("jonathan", "cormoran", "Jonathan"), ("foxy", "anillo", "Foxy"),
-         ("tatsu", "duermevela", "Tatsu")]
+         ("tatsu", "duermevela", "Tatsu"),
+         ("kiba", "temporal", "Kibagaeru"), ("kuzan", "temporal", "Kuzan")]
 NUMERO_DE_JEFE = {j: k for k, (j, _, _) in enumerate(JEFES)}
 JEFE_DE_ISLA = {isla: k for k, (_, isla, _) in enumerate(JEFES)}
 
@@ -142,6 +143,11 @@ MUNECO.update({"presentador": "SPRITE_OP_ITOMIMIZU", "banda_an": "SPRITE_OP_ROKU
 # Isla Duermevela: la banda como siempre; el caballito y los soñadores, de su hoja
 MUNECO.update({n + "_du": MUNECO[n] for n in ("zoro", "nami", "usopp", "sanji", "chopper", "robin")})
 MUNECO.update({n: "SPRITE_OP_" + n.upper() for n in ("tatsu", "drim", "lira", "maro", "tejedora", "selo")})
+# Cala del Temporal: la banda como siempre; Foxy y los suyos vienen de las Praderas
+MUNECO.update({n + "_te": MUNECO[n] for n in ("zoro", "nami", "usopp", "sanji", "chopper", "robin", "foxy",
+               "porche", "hamburg")})
+MUNECO.update({n: "SPRITE_OP_" + n.upper() for n in ("kiba", "pira", "pirb", "muja", "mujb", "cangrejo", "kuzan")})
+MUNECO["pescadora_te"] = MUNECO["vecina"]
 # Bastión Cormorán: los repetidos comparten figura
 MUNECO.update({"%s%d" % (n, k): MUNECO[n] for n, k in (("centinela", 2), ("centinela", 3), ("marino_nv", 2),
                ("marino_nv", 3), ("marino_nv", 4), ("marino_nv", 5), ("oficial_nv", 2), ("oficial_nv", 3),
@@ -167,6 +173,7 @@ S = puertas_del_plano("skypiea")
 C = puertas_del_plano("cormoran")
 AN = puertas_del_plano("anillo")
 DU = puertas_del_plano("duermevela")
+TE = puertas_del_plano("temporal")
 # para la cinemática de viaje (viaje.py): el número de cada isla
 ORDEN = [i["clave"] for i in ISLAS]
 ORDEN_DE_MAPA = {i["mapa_nombre"]: n for n, i in enumerate(ISLAS)}
@@ -1811,6 +1818,95 @@ MAPAS = {
         carteles=[],
         puertas=[((6, 19), "MAP_SAFFRON", 2)],
     ),
+    "temporal": dict(                                  # la Cala del Temporal
+        eventos="055_T10", guion="scr_seq_0818_T10", textos="msg_0521_T10", constantes="event_T10",
+        gente=[
+            # la banda, junto al muelle
+            ("zoro_te", 24, 56, DERECHA, QUIETO, ["Zoro: Una tormenta y el barco de", "Foxy acaba aquí. Qué puntería."]),
+            ("nami_te", 26, 50, ABAJO, MIRA, ["Nami: El barómetro se desploma.", "No os alejéis mucho."]),
+            ("usopp_te", 30, 57, ARRIBA, MIRA, ["Usopp: Desde aquí veo el barco.", "Os cubro... desde aquí."]),
+            ("sanji_te", 32, 44, ABAJO, MIRA, ["Sanji: Porche necesita ayuda.", "¡Allá voy sin preguntar!"]),
+            ("chopper_te", 30, 50, ABAJO, MIRA, ["Chopper: Estáis empapados.", "Secaos, que os curo."]),
+            ("robin_te", 45, 38, ABAJO, MIRA, ["Robin: Esa bandera era de Foxy.", "Ahora la usa otro capitán."]),
+            # los náufragos
+            ("porche_te", 39, 53, IZQUIERDA, MIRA, ["Porche: ¡Nos han quitado el barco!", "Los nuestros se hartaron.",
+                                                    "El jefe está en la gruta del", "oeste. ¡Ayudadnos!"]),
+            ("hamburg_te", 52, 84, DERECHA, QUIETO, ["Hamburg: Ahora manda Kibagaeru.", "Está en la cabina del barco."]),
+            ("pescadora_te", 31, 74, ABAJO, MIRA, ["Pescadora: Al cabo del noreste", "hoy no suben ni las gaviotas."]),
+            # los amotinados
+            ("pira", 57, 81, IZQUIERDA, QUIETO, ["Amotinado: Por aquí no se sube."]),
+            ("pirb", 49, 38, ABAJO, MIRA, ["Amotinada: Este campamento es", "nuestro."]),
+            # el final de la travesía
+            ("kuzan", 105, 13, ABAJO, QUIETO, ["(Alguien duerme de pie en", "medio de la escarcha.)"]),
+        ],
+        cura=("chopper_te",),
+        combates={"pira": ("MAGBY", 79, "FLAG_OP_039",
+                  ["Amotinado: ¡Este barco ya no es", "de Foxy! ¡Fuera!"],
+                  ["Amotinado: Vale, vale... sube."],
+                  ["Amotinado: ¡Al agua contigo!"],
+                  ["Amotinado: Kibagaeru paga poco,", "pero paga."]),
+                  "pirb": ("WYNAUT", 80, "FLAG_OP_040",
+                  ["Amotinada: ¡Nadie toca el botín!"],
+                  ["Amotinada: Para lo que había..."],
+                  ["Amotinada: ¡Te lo advertí!"],
+                  ["Amotinada: Foxy nos debe tres", "pagas. Díselo."]),
+                  "kuzan": ("HAPPINY", 84, "FLAG_OP_045",
+                  ["Kuzan: Vaya... buscaba una siesta", "y encuentro una banda entera.",
+                   "Si vais a seguir por este mar,", "a ver si aguantáis el frío."],
+                  ["Kuzan: Bueno. No está mal.", "Marchaos antes de que me lo piense."],
+                  ["Kuzan: Tranquilos. Solo estáis", "un poco congelados."],
+                  ["Kuzan: ¿Todavía aquí?", "Qué pereza."])},
+        carteles=[
+            (24, 50, ["CALA DEL TEMPORAL", "Amarrad doble si sopla el oeste."]),
+            (96, 30, ["CABO DE LA ESCARCHA", "Helado incluso en verano."]),
+        ],
+        puertas=[(TE["cabina"], "MAP_CERULEAN_NORTH_HOUSE", 0),
+                 (TE["gruta"], "MAP_CERULEAN_WEST_HOUSE", 0)],
+    ),
+    "cabina": dict(                                    # la cabina del barco de Foxy, tomada
+        eventos="384_T04R0101", guion="scr_seq_0763_T04R0101", textos="msg_0471_T04R0101",
+        constantes="event_T04R0101",
+        gente=[
+            ("kiba", 6, 5, ABAJO, QUIETO, ["Kibagaeru: Este barco es mío."]),
+            ("muja", 4, 7, DERECHA, QUIETO, ["Amotinada: El capitán manda."]),
+            ("mujb", 11, 8, IZQUIERDA, QUIETO, ["Amotinada: No te acerques."]),
+        ],
+        huyen=("kiba",),
+        combates={"muja": ("CHINGLING", 80, "FLAG_OP_041",
+                  ["Amotinada: ¡Intrusos en cabina!"],
+                  ["Amotinada: ¡Capitán, que pasan!"],
+                  ["Amotinada: ¡Demasiado lentos!"],
+                  ["Amotinada: Yo solo cumplo", "órdenes."]),
+                  "mujb": ("BONSLY", 81, "FLAG_OP_042",
+                  ["Amotinada: ¡Apunto y disparo!"],
+                  ["Amotinada: Me he quedado sin", "pólvora..."],
+                  ["Amotinada: En el blanco."],
+                  ["Amotinada: Ya no disparo más."]),
+                  "kiba": ("ELEKID", 82, "FLAG_OP_043",
+                  ["Kibagaeru: ¿Un duelo? Yo no he", "aceptado ninguna regla.",
+                   "En mi barco se pelea y ya está."],
+                  ["Kibagaeru: ¡Maldita sea!", "Quedaos con este cascarón."],
+                  ["Kibagaeru: Así se gana: sin", "árbitros."],
+                  ["Kibagaeru: ..."])},
+        carteles=[],
+        puertas=[((9, 11), "MAP_INDIGO_PLATEAU", 0)],
+    ),
+    "gruta": dict(                                     # la gruta del farallón
+        eventos="386_T04R0301", guion="scr_seq_0765_T04R0301", textos="msg_0473_T04R0301",
+        constantes="event_T04R0301",
+        gente=[
+            ("foxy_te", 24, 85, ABAJO, MIRA, ["Foxy: ¡Fuahaha! ¿Rescatarme?", "Estaba descansando.",
+                                              "Mi cangrejo te dará las gracias", "a mi manera."]),
+            ("cangrejo", 26, 86, ABAJO, QUIETO, ["(El cangrejo de hierro echa", "vapor.)"]),
+        ],
+        combates={"cangrejo": ("MIME_JR", 82, "FLAG_OP_044",
+                  ["Foxy: ¡Traición! ¡Mi especialidad!", "¡A por ellos, cangrejo!"],
+                  ["Foxy: ¡Mi cangrejo! Me rindo,", "me rindo... por hoy."],
+                  ["Foxy: ¡Fuahaha! ¡Pinzado!"],
+                  ["(El cangrejo ya no echa vapor.)"])},
+        carteles=[],
+        puertas=[((27, 93), "MAP_INDIGO_PLATEAU", 1)],
+    ),
 }
 
 
@@ -1950,7 +2046,7 @@ def paso_por_mar(clave, fuente, nombres, nuevo, mensaje, ident):
                       "\tFadeScreen 6, 1, 1, RGB_BLACK\n\tWaitFade\n"
                       % (mensaje(["El mar sigue abierto." if este else "Las aguas de atrás.",
                                   "¿Poner rumbo %s?" % (("al " if otra["nombre"].startswith("Bastión") else
-                                                         "a la " if otra["nombre"].startswith("Isla") else "a ")
+                                                         "a la " if otra["nombre"].startswith(("Isla", "Cala")) else "a ")
                                                         + otra["nombre"])]), nombre, n_isla, j,
                          otra["mapa_nombre"], x, z, mira))
         if este:
@@ -2293,7 +2389,14 @@ VESTIDOS = {
     "MAP_SAFFRON_POKEMART": ("MAP_CELADON_RESTAURANT", PROPIOS),
     "MAP_SAFFRON_COPYCAT_HOUSE_2F": ("MAP_AZALEA_CHARCOAL_KILN", PROPIOS),
     "MAP_SAFFRON_SILPH_CO_HQ": ("MAP_DRAGONS_DEN_SHRINE", PROPIOS),
+    "MAP_INDIGO_PLATEAU": ("MAP_NEW_BARK", PROPIOS + ("areaDataBank", "matrixId")),   # Cala del Temporal
+    "MAP_CERULEAN_NORTH_HOUSE": ("MAP_SS_AQUA_CAPTAIN_ROOM", PROPIOS),
+    "MAP_CERULEAN_WEST_HOUSE": ("MAP_UNION_CAVE_1F", PROPIOS),
 }
+
+
+ROTULO_DE_CUEVA = {"MAP_CERULEAN_WEST_HOUSE": "MAPSEC_INDIGO_PLATEAU",
+                   "MAP_SAFFRON_SILPH_CO_HQ": "MAPSEC_SAFFRON_CITY"}
 
 
 def vestir_mapas(destino):
@@ -2314,8 +2417,11 @@ def vestir_mapas(destino):
         nuevo, viejo = campos(molde), campos(mapa)
         nuevo.update({k: viejo[k] for k in propios if k in viejo})
         if mapa not in ("MAP_PALLET", "MAP_VIRIDIAN", "MAP_PEWTER", "MAP_CERULEAN", "MAP_VERMILION",
-                        "MAP_LAVENDER", "MAP_FUCHSIA", "MAP_CELADON", "MAP_SAFFRON") and "mapsec" in propios:
+                        "MAP_LAVENDER", "MAP_FUCHSIA", "MAP_CELADON", "MAP_SAFFRON",
+                        "MAP_INDIGO_PLATEAU") and "mapsec" in propios:
             nuevo["mapsec"] = "MAPSEC_PALLET_TOWN"
+        if mapa in ROTULO_DE_CUEVA:                  # las cuevas anuncian el sitio al entrar: el suyo
+            nuevo["mapsec"] = ROTULO_DE_CUEVA[mapa]
         i, j = bloque(mapa)
         s = s[:i] + "".join("\n        .%s = %s," % kv for kv in nuevo.items()) + "\n    " + s[j:]
     open(ruta, "w").write(s)
@@ -2374,6 +2480,7 @@ def main(destino):
     for mapa in ("MAP_CELADON_CONDOMINIUMS_1F", "MAP_CELADON_CONDOMINIUMS_2F", "MAP_CELADON_CONDOMINIUMS_3F"):
         cambiar_zona(destino, mapa, "MAPSEC_CELADON_CITY")
     nombre_de_mapa(destino, "Saffron City", "Isla Duermevela")
+    nombre_de_mapa(destino, "Indigo Plateau", "Cala del Temporal")
     for mapa in ("MAP_SAFFRON_POKEMART", "MAP_SAFFRON_COPYCAT_HOUSE_2F", "MAP_SAFFRON_SILPH_CO_HQ"):
         cambiar_zona(destino, mapa, "MAPSEC_SAFFRON_CITY")
     nombre_de_mapa(destino, "Lake of Rage", "Monte Remolino")
@@ -2389,7 +2496,8 @@ def main(destino):
                    ("scr_seq_0656_T24R0701_hdr", "event_T24R0701"), ("scr_seq_0701_T27R0501_hdr", "event_T27R0501"), ("scr_seq_0658_T25_hdr", "event_T25"),
                    ("scr_seq_0671_T25R0901_hdr", "event_T25R0901"), ("scr_seq_0670_T25R0801_hdr", "event_T25R0801"),
                    ("scr_seq_0665_T25R0401_hdr", "event_T25R0401"),
-                   ("scr_seq_0549_T06_hdr", "event_T06"), ("scr_seq_0554_T06R0101_hdr", "event_T06R0101"),
+                   ("scr_seq_0549_T06_hdr", "event_T06"), ("scr_seq_0591_T10_hdr", "event_T10"),
+                   ("scr_seq_0536_T04R0101_hdr", "event_T04R0101"), ("scr_seq_0538_T04R0301_hdr", "event_T04R0301"), ("scr_seq_0554_T06R0101_hdr", "event_T06R0101"),
                    ("scr_seq_0556_T06R0401_hdr", "event_T06R0401"), ("scr_seq_0557_T06R0601_hdr", "event_T06R0601"),
                    ("scr_seq_0545_T05R0301_hdr", "event_T05R0301"), ("scr_seq_0684_T26_hdr", "event_T26"),
                    ("scr_seq_0714_T30_hdr", "event_T30"), ("scr_seq_0719_T30R0201_hdr", "event_T30R0201"),

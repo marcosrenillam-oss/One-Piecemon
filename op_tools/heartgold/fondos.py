@@ -157,7 +157,7 @@ ESCENAS = {
 # zonas sin escena en las láminas: se quedan con el fondo original del juego
 DEL_JUEGO = {
     "GENERAL": ["NEW_BARK", "CELADON"],
-    "CAVE_1": ["SAFFRON_SILPH_CO_HQ"],
+    "CAVE_1": ["SAFFRON_SILPH_CO_HQ", "CERULEAN_WEST_HOUSE"],
     "CITY": ["VIOLET", "AZALEA", "FUCHSIA", "SAFFRON"],
     "BUILDING_1": ["ECRUTEAK_DANCE_THEATER", "PALLET_TOWN_REDS_HOUSE_1F", "PALLET_TOWN_BLUES_HOUSE_1F",
                    "PALLET_TOWN_REDS_HOUSE_2F", "PALLET_TOWN_BLUES_HOUSE_2F", "VIRIDIAN_NORTHEAST_HOUSE",
@@ -169,7 +169,7 @@ DEL_JUEGO = {
                    "CELADON_CONDOMINIUMS_1F", "CELADON_CONDOMINIUMS_2F", "SAFFRON_POKEMART", "SAFFRON_COPYCAT_HOUSE_2F"],
     "BUILDING_2": ["CELADON_GAME_CORNER"],
     "BATTLE_CASTLE": ["BATTLE_FRONTIER_BATTLE_CASTLE"],
-    "MOUNTAIN": ["PALLET"],
+    "MOUNTAIN": ["PALLET", "INDIGO_PLATEAU"],
     "FOREST": ["VIRIDIAN"],
     "SNOW": ["PEWTER", "SS_AQUA_1F_SOUTHEAST_ROOMS", "PEWTER_NORTHEAST_HOUSE", "PEWTER_SOUTHWEST_HOUSE"],
 }
@@ -178,7 +178,8 @@ DEL_JUEGO = {
 ZONAS = {
     "jardin": ("WILL", "PLAIN", ["ECRUTEAK"]),
     "muelle": ("KOGA", "BUILDING", ["MAHOGANY"]),
-    "cubierta": ("BRUNO", "BUILDING", ["CHERRYGROVE", "CELADON_CONDOMINIUMS_3F"]),
+    "cubierta": ("BRUNO", "BUILDING", ["CHERRYGROVE", "CELADON_CONDOMINIUMS_3F",
+                                      "CERULEAN_NORTH_HOUSE"]),
     "arlong": ("KAREN", "BUILDING", ["CIANWOOD"]),
     "puerto": ("LANCE", "BUILDING", ["GOLDENROD"]),
     "desierto": ("DISTORTION_WORLD", "SAND", ["CERULEAN"]),
@@ -317,6 +318,13 @@ def instalar(phg):
         viejo = "[BATTLE_BG_%s] = TERRAIN_%s," % (sala, sala)
         assert viejo in c, viejo
         c = c.replace(viejo, "[BATTLE_BG_%s] = TERRAIN_%s," % (sala, suelo))
+    # el cabo helado de la Cala del Temporal: su escena es la de nieve del juego, no la de la cala
+    if '#include "constants/maps.h"' not in c:
+        c = c.replace('#include "', '#include "constants/maps.h"\n#include "', 1)
+    a = "    setup->battleBg = MapHeader_GetBattleBg(fieldSystem->location->mapId);\n"
+    assert c.count(a) == 1
+    c = c.replace(a, a + "    if (fieldSystem->location->mapId == MAP_INDIGO_PLATEAU && fieldSystem->location->x >= 148\n"
+                  "        && fieldSystem->location->y <= 112) {\n        setup->battleBg = BATTLE_BG_SNOW;\n    }\n")
     with open(ruta, "w") as f:
         f.write(c)
     print("fondos de combate: %d escenas de las láminas" % len(ZONAS))

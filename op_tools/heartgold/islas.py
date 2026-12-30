@@ -2276,6 +2276,92 @@ def duermevela():
                 bloqueos=p.bloqueos, adornos=[])
 
 
+def temporal():
+    """La Cala del Temporal, de diseño propio: una ensenada donde fondeó el barco que los piratas de
+    Kibagaeru le han quitado a Foxy, un farallón con su gruta a poniente y, al noreste, un cabo que
+    amanece helado."""
+    p = Plano(4, 3, fondo="~")
+
+    def redonda(x0, z0, x1, z1, c, corte=3):
+        p.caja(x0 + corte, z0, x1 - corte, z1, c)
+        p.caja(x0, z0 + corte, x1, z1 - corte, c)
+        p.caja(x0 + 1, z0 + 1, x1 - 1, z1 - 1, c)
+
+    # ---- la cala: orilla de arena, hierba dentro y la ensenada abierta al sur
+    redonda(16, 24, 82, 92, "a", 5)
+    redonda(19, 27, 79, 89, ".", 4)
+    p.caja(38, 60, 76, 82, "a")
+    p.caja(40, 62, 74, 82, "~")
+    for x0, z0, x1, z1 in ((40, 62, 43, 63), (40, 64, 41, 65), (71, 62, 74, 63), (73, 64, 74, 66),      # la ensenada,
+                           (40, 80, 43, 82), (40, 78, 41, 79), (71, 80, 74, 82), (73, 77, 74, 79)):     # redondeada
+        p.caja(x0, z0, x1, z1, "a")
+    for x, z in ((45, 66), (70, 68), (68, 79)):
+        p.poner(x, z, "R")
+    p.caja(4, 52, 22, 55, "=")                                   # el muelle de poniente
+    for x0, z0, x1, z1 in ((22, 53, 34, 54), (33, 40, 34, 58), (33, 40, 62, 41), (61, 32, 62, 58),
+                           (34, 56, 38, 57), (37, 56, 38, 86), (38, 85, 74, 86), (62, 32, 78, 33)):
+        p.caja(x0, z0, x1, z1, ":", solo=".a")
+
+    # ---- el barco de Foxy (el grande del propio juego) y la pasarela desde la orilla
+    p.caja(56, 77, 58, 85, "=")
+    p.edificios.append((BARCO_DEL_JUEGO, 57.0, 74.2, MAR_DEL_MUNDO))
+    p.bloqueos.update((x, z) for x in range(50, 65) for z in range(69, 77))
+    p.puertas["cabina"] = (56, 77)
+    p.edificios.append((PUERTA, 57.126, 77.364))
+
+    # ---- el farallón y su gruta
+    p.caja(21, 30, 34, 36, "M")
+    p.caja(23, 28, 32, 29, "M")
+    p.caja(25, 26, 29, 27, "M")
+    p.caja(19, 33, 20, 38, "M")
+    p.caja(35, 32, 36, 35, "M")
+    for x, z in ((20, 41), (23, 38), (32, 38), (37, 36), (22, 46), (36, 47)):
+        p.poner(x, z, "r")
+    for x0, z0, x1, z1 in ((24, 43, 29, 48), (50, 52, 57, 56), (66, 28, 74, 30), (24, 68, 33, 69)):
+        p.caja(x0, z0, x1, z1, ",", solo=".")
+    p.puertas["gruta"] = (27, 36)
+    p.edificios.append((PUERTA, 28.126, 36.364))
+    p.caja(27, 37, 28, 41, ":")
+    p.caja(27, 40, 34, 41, ":")
+
+    # ---- el campamento de los de Kibagaeru y las casas de la cala
+    p.casa(CASA_BLANCA, 46, 34, "cobertizo")
+    p.casa(CASA_GABLETE, 25, 70, "lonja")
+    p.objeto(PUESTO_FRUTA, 46, 52, huella=((-2, 0), (-1, 0), (0, 0), (1, 0)))
+    for x, z in ((36, 38), (60, 38), (36, 62), (40, 84), (72, 84)):
+        p.objeto(FAROL, x, z)
+    p.objeto(CARTEL, 24, 50)
+    p.objeto(CARTEL, 96, 30)
+
+    # ---- el cabo helado, al noreste: nieve, placas de hielo y un paredón al norte
+    redonda(86, 8, 120, 44, "n", 6)
+    p.caja(78, 31, 87, 34, "n")                                  # el paso helado desde la cala
+    for x0, z0, x1, z1 in ((90, 44, 99, 46), (101, 44, 103, 45), (118, 15, 121, 16), (121, 36, 123, 39),
+                           (82, 36, 84, 37), (83, 27, 85, 28)):                     # témpanos
+        p.caja(x0, z0, x1, z1, "i", solo="~")
+    for x0, z0, x1, z1 in ((86, 32, 95, 33), (94, 20, 95, 33), (94, 20, 106, 21), (105, 14, 106, 21)):
+        p.caja(x0, z0, x1, z1, "p", solo="n")
+    p.caja(92, 6, 114, 10, "W")
+    p.caja(96, 4, 110, 7, "w")
+    for x0, z0, x1, z1 in ((88, 16, 90, 18), (114, 24, 116, 26), (90, 38, 92, 40), (112, 36, 115, 38),
+                           (100, 30, 102, 32)):
+        p.caja(x0, z0, x1, z1, "u")
+
+    # ---- arbolado, flores y rocas
+    for x0, z0, x1, z1 in ((38, 26, 56, 30), (64, 36, 76, 46), (66, 48, 78, 58), (20, 58, 32, 66),
+                           (20, 76, 34, 86), (40, 44, 56, 50)):
+        p.bosque(x0, z0, x1, z1)
+    for x0, z0, x1, z1, d, semilla in ((19, 27, 79, 58, 0.04, 3), (19, 58, 37, 89, 0.06, 5)):
+        p.flores(x0, z0, x1, z1, d, semilla)
+    for x, z in ((12, 40), (10, 70), (84, 60), (92, 66), (46, 96 - 3), (114, 56), (6, 20), (124, 8), (81, 39), (122, 22), (124, 30), (112, 50),
+                 (84, 22), (10, 80), (30, 14), (96, 80)):
+        p.poner(x, z, "R")
+
+    return dict(nombre="Cala del Temporal", clave="temporal", mapa=58, mapa_nombre="MAP_INDIGO_PLATEAU",
+                matriz=None, ancho=4, alto=3, rejilla=p.rejilla(), edificios=p.edificios, puertas=p.puertas,
+                bloqueos=p.bloqueos, adornos=[])
+
+
 COSTA = 8          # casillas de bosque alrededor de cada isla antes de que empiece el mar
 
 
@@ -2369,11 +2455,12 @@ GRAND_LINE = [("map_matrix_0047_D27R0101", 3, enmarcar(whiskey_peak())),
               ("map_matrix_0005_D02R0103", 9, enmarcar(skypiea())),
               ("map_matrix_0009", 7, enmarcar(cormoran())),
               ("map_matrix_0012_D15R0101", 10, enmarcar(anillo())),
-              ("map_matrix_0013_D15R0102", 11, enmarcar(duermevela()))]
+              ("map_matrix_0013_D15R0102", 11, enmarcar(duermevela())),
+              ("map_matrix_0014_D15R0103", 12, enmarcar(temporal()))]
 EDIFICIOS_DE_AREA = {2: 0, 3: 2, 4: 3, 5: 4, 8: 7, 6: 5, 9: 8, 7: 6,
-                     10: 9, 11: 10}
+                     10: 9, 11: 10, 12: 11}
 TEXTURAS_DE_AREA = {2: 2, 3: 3, 4: 4, 5: 5, 8: 8, 6: 6, 9: 9, 7: 7,
-                    10: 10, 11: 11}
+                    10: 10, 11: 11, 12: 12}
 # por dónde se cruza de un mundo al siguiente, en casillas del plano de cada isla (todo agua):
 # "llegada", donde aparece el barco que viene de la isla anterior (por el oeste);
 # "salida", donde aparece el que vuelve desde la isla siguiente (por el este)
@@ -2395,6 +2482,8 @@ GRAND_LINE[6][2]["salida"] = (133, 50)
 GRAND_LINE[7][2]["llegada"] = (-6, 50)      # Praderas del Anillo: ante el muelle de poniente
 GRAND_LINE[7][2]["salida"] = (133, 50)
 GRAND_LINE[8][2]["llegada"] = (-6, 80)      # Isla Duermevela: al sur, camino del muelle
+GRAND_LINE[8][2]["salida"] = (133, 80)
+GRAND_LINE[9][2]["llegada"] = (-6, 54)      # Cala del Temporal: ante el muelle de poniente
 
 
 def _mundo(islas):
