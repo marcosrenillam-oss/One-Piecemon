@@ -157,7 +157,7 @@ ESCENAS = {
 # zonas sin escena en las láminas: se quedan con el fondo original del juego
 DEL_JUEGO = {
     "GENERAL": ["NEW_BARK"],
-    "CITY": ["VIOLET", "AZALEA"],
+    "CITY": ["VIOLET", "AZALEA", "FUCHSIA"],
     "BUILDING_1": ["ECRUTEAK_DANCE_THEATER", "PALLET_TOWN_REDS_HOUSE_1F", "PALLET_TOWN_BLUES_HOUSE_1F",
                    "PALLET_TOWN_REDS_HOUSE_2F", "PALLET_TOWN_BLUES_HOUSE_2F", "VIRIDIAN_NORTHEAST_HOUSE",
                    "VIRIDIAN_TRAINER_HOUSE_1F", "SAFFRON_FIGHTING_DOJO", "CERULEAN_EAST_HOUSE",
@@ -178,7 +178,7 @@ ZONAS = {
     "muelle": ("KOGA", "BUILDING", ["MAHOGANY"]),
     "cubierta": ("BRUNO", "BUILDING", ["CHERRYGROVE"]),
     "arlong": ("KAREN", "BUILDING", ["CIANWOOD"]),
-    "puerto": ("LANCE", "BUILDING", ["GOLDENROD", "FUCHSIA"]),
+    "puerto": ("LANCE", "BUILDING", ["GOLDENROD"]),
     "desierto": ("DISTORTION_WORLD", "SAND", ["CERULEAN"]),
     "selva": ("BATTLE_TOWER", "GRASS", ["VERMILION"]),
     "cielo": ("BATTLE_FACTORY", "BUILDING", ["LAVENDER", "LAVENDER_NAME_RATER"]),

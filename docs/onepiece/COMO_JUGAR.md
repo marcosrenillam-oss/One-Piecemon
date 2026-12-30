@@ -127,7 +127,6 @@ Donde tus láminas traen escenas de combate, el fondo sale de ellas (quitando pe
 | Alabasta | Fauna de Alabasta |
 | Jaya (fuera) | Fauna de Jaya |
 | Skypiea (fuera) | Escena del cielo de tu lámina de personajes |
-| Bastión Cormorán (fuera) | Smoker (el puerto) |
 
 En los demás sitios se ve el fondo original del juego (pradera, ciudad, montaña, bosque, nieve o
 interior). Si me pasas escenas de esos sitios, las pongo.
