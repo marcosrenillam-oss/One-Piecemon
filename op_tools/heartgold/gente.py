@@ -35,7 +35,8 @@ JEFES = [("higuma", "foosha", "Higuma"), ("alvida", "alvida", "Alvida"), ("morga
          ("buggy", "orange", "Buggy"), ("klahadore", "syrup", "Kuro"), ("krieg", "cucharon", "Don Krieg"),
          ("arlong", "conomi", "Arlong"), ("smoker", "loguetown", "Smoker"),
          ("mr5", "whiskey", "Mr. 5"), ("mr3", "little", "Mr. 3"), ("wapol", "drum", "Wapol"),
-         ("crocodile", "alabasta", "Crocodile"), ("bellamy", "jaya", "Bellamy"), ("enel", "skypiea", "Enel")]
+         ("crocodile", "alabasta", "Crocodile"), ("bellamy", "jaya", "Bellamy"), ("enel", "skypiea", "Enel"),
+         ("jonathan", "cormoran", "Jonathan")]
 NUMERO_DE_JEFE = {j: k for k, (j, _, _) in enumerate(JEFES)}
 JEFE_DE_ISLA = {isla: k for k, (_, isla, _) in enumerate(JEFES)}
 
@@ -126,6 +127,10 @@ MUNECO.update({n + "_jy": MUNECO[n] for n in ("zoro", "nami", "usopp", "sanji", 
 MUNECO["jy_grumete2"] = MUNECO["jy_grumete"]
 MUNECO.update({n + "_sk": MUNECO[n] for n in ("nami", "usopp", "chopper", "vecina")})
 MUNECO["vecino_sk"] = MUNECO["gyoru"]
+# Bastión Cormorán: los repetidos comparten figura
+MUNECO.update({"%s%d" % (n, k): MUNECO[n] for n, k in (("centinela", 2), ("centinela", 3), ("marino_nv", 2),
+               ("marino_nv", 3), ("marino_nv", 4), ("marino_nv", 5), ("oficial_nv", 2), ("oficial_nv", 3),
+               ("mecanico", 2), ("mecanico", 3), ("enfermera_nv", 2))})
 
 puertas = {i["clave"]: i["puertas"] for i in ISLAS}
 # en coordenadas del dibujo original, como el resto de MAPAS: desplazar() les suma el margen después
@@ -144,6 +149,7 @@ D = puertas_del_plano("drum")
 A = puertas_del_plano("alabasta")
 J = puertas_del_plano("jaya")
 S = puertas_del_plano("skypiea")
+C = puertas_del_plano("cormoran")
 # para la cinemática de viaje (viaje.py): el número de cada isla
 ORDEN = [i["clave"] for i in ISLAS]
 ORDEN_DE_MAPA = {i["mapa_nombre"]: n for n, i in enumerate(ISLAS)}
@@ -1495,6 +1501,141 @@ MAPAS = {
         carteles=[],
         puertas=[((15, 24), "MAP_LAVENDER", 2)],
     ),
+    "cormoran": dict(                                    # Bastión Cormorán, la base de la Marina
+        eventos="053_T08", guion="scr_seq_0807_T08", textos="msg_0512_T08", constantes="event_T08",
+        gente=[
+            ("marino_nv", 57, 66, DERECHA, MIRA, ["Marinero: Las amarras se revisan", "cada vez que cambia la marea."]),
+            ("centinela", 29, 33, ABAJO, QUIETO, ["Centinela: Desde la torre norte", "se ve quién entra en el puerto."]),
+            ("centinela2", 29, 65, ARRIBA, QUIETO, ["Centinela: Ningún barco pasa la", "bocana sin que yo lo anote."]),
+            ("oficial_nv", 56, 27, ABAJO, QUIETO, ["Oficial: Arriba está el mando.", "Límpiate las botas antes de subir."]),
+            ("mecanico", 92, 44, IZQUIERDA, MIRA, ["Mecánico: Un casco bien calafateado", "aguanta lo que le echen."]),
+            ("marino_nv2", 56, 75, ARRIBA, MIRA, ["Marinero: Hoy en el comedor", "hay guiso. Corre, que se acaba."]),
+            ("enfermera_nv", 47, 75, DERECHA, MIRA, ["Enfermera: Bebe agua. El sol", "pega fuerte en estas piedras."]),
+            ("marley", 62, 68, DERECHA, QUIETO, ["Marley mayor: Las cuentas de este", "puerto no cuadran. Nunca cuadran."]),
+            ("marley2", 64, 67, IZQUIERDA, QUIETO, ["Marley menor: Algún día tendré un", "despacho más grande que el suyo."]),
+            ("mecanico2", 96, 56, ARRIBA, QUIETO, ["Mecánico: ¿Intrusos en el astillero?", "¡Con mi llave inglesa no puedes!"]),
+            ("drake", 63, 32, ABAJO, QUIETO, ["Drake: Alto. Nadie sube al mando", "sin pasar antes por mí."]),
+            ("shepherd", 47, 31, DERECHA, QUIETO, ["Shepherd: Inspección. Tú no estás", "en mi lista, y eso se corrige."]),
+        ],
+        combates={"mecanico2": ("LANTURN", 72, "FLAG_OP_027",
+                  ["Mecánico: ¿Intrusos en el astillero?", "¡Con mi llave inglesa no puedes!"],
+                  ["Mecánico: Vale, vale. Cuidado con", "la pintura fresca."],
+                  ["Mecánico: Vuelve a tu barco."],
+                  ["Mecánico: A trabajar."]),
+                  "drake": ("LEDIAN", 75, "FLAG_OP_025",
+                  ["Drake: Alto. Nadie sube al mando", "sin pasar antes por mí."],
+                  ["Drake: Pasa. El comandante", "sabrá qué hacer contigo."],
+                  ["Drake: Hasta aquí has llegado."],
+                  ["Drake: Está en su despacho."]),
+                  "shepherd": ("SPINARAK", 75, "FLAG_OP_026",
+                  ["Shepherd: Inspección. Tú no estás", "en mi lista, y eso se corrige."],
+                  ["Shepherd: ... Lo anotaré como", "incidencia menor."],
+                  ["Shepherd: Expediente cerrado."],
+                  ["Shepherd: No te he visto."])},
+        carteles=[
+            (56, 66, ["BASTIÓN CORMORÁN", "Base de la Marina."]),
+            (66, 27, ["Al norte: el mando.", "A levante: el astillero."]),
+        ],
+        puertas=[(C["oficina"], "MAP_FUCHSIA_SAFARI_ZONE_WARDEN_HOUSE", 0),
+                 (C["prision"], "MAP_SAFFRON_MR_PSYCHIC_HOUSE", 0),
+                 (C["taller"], "MAP_FUCHSIA_SOUTHWEST_HOUSE", 0),
+                 (C["almacen"], "MAP_FUCHSIA_POKEMART", 0),
+                 (C["comedor"], "MAP_FUCHSIA_GYM", 0),
+                 (C["enfermeria"], "MAP_FUCHSIA_PAL_PARK_ENTRANCE", 0),
+                 (C["barracones"], "MAP_SAFFRON_COPYCAT_HOUSE_1F", 0)],
+    ),
+    "mando": dict(                                     # el despacho del comandante
+        eventos="436_T08R0601", guion="scr_seq_0814_T08R0601", textos="msg_0518_T08R0601",
+        constantes="event_T08R0601",
+        gente=[
+            ("jonathan", 6, 5, ABAJO, QUIETO, ["Jonathan: Pasa, pasa. Un invitado", "no llama a la puerta todos los días."]),
+        ],
+        combates={"jonathan": ("LEDYBA", 76, "FLAG_OP_024",
+                  ["Jonathan: Antes de charlar, veamos", "de qué madera está hecha tu banda."],
+                  ["Jonathan: ¡Ja! Hacía años que no", "disfrutaba tanto."],
+                  ["Jonathan: Come algo y vuelve", "a intentarlo."],
+                  ["Jonathan: Mi puerto está abierto.", "Por hoy."])},
+        carteles=[],
+        puertas=[((9, 11), "MAP_FUCHSIA", 0)],
+    ),
+    "calabozo": dict(                                  # la prisión
+        eventos="356_T11R0501", guion="scr_seq_0833_T11R0501", textos="msg_0534_T11R0501",
+        constantes="event_T11R0501",
+        gente=[
+            ("centinela3", 13, 25, ABAJO, QUIETO, ["Centinela: En las celdas no se", "admiten visitas. Ni meriendas."]),
+            ("oficial_nv2", 20, 24, IZQUIERDA, MIRA, ["Oficial: Las llaves las tengo yo.", "No preguntes dónde."]),
+        ],
+        combates={"centinela3": ("ARIADOS", 72, "FLAG_OP_028",
+                  ["Centinela: ¿Qué haces aquí abajo?"],
+                  ["Centinela: No diré nada si tú", "tampoco lo haces."],
+                  ["Centinela: A la celda del fondo."],
+                  ["Centinela: Circula."])},
+        carteles=[],
+        puertas=[((10, 29), "MAP_FUCHSIA", 1)],
+    ),
+    "carpinteria": dict(                               # el taller de carpintería naval
+        eventos="434_T08R0401", guion="scr_seq_0813_T08R0401", textos="msg_0517_T08R0401",
+        constantes="event_T08R0401",
+        gente=[
+            ("mekao", 7, 5, ABAJO, MIRA, ["Mekao: La madera buena se nota", "al golpearla. ¿Oyes? Esta canta."]),
+            ("mecanico3", 3, 5, DERECHA, QUIETO, ["Mecánico: El jefe lleva aquí más", "años que las vigas."]),
+        ],
+        carteles=[],
+        puertas=[((4, 9), "MAP_FUCHSIA", 2)],
+    ),
+    "oro": dict(                                       # el almacén
+        eventos="431_T08FS0101", guion="scr_seq_0808_T08FS0101", textos="msg_0513_T08FS0101",
+        constantes="event_T08FS0101",
+        gente=[
+            ("marino_nv3", 25, 6, ABAJO, QUIETO, ["Marinero: Todo lo que hay aquí", "está contado. Dos veces."]),
+        ],
+        carteles=[],
+        puertas=[((28, 4), "MAP_FUCHSIA", 3)],
+    ),
+    "rancho": dict(                                    # el comedor
+        eventos="433_T08GYM0101", guion="scr_seq_0809_T08GYM0101", textos="msg_0514_T08GYM0101",
+        constantes="event_T08GYM0101",
+        gente=[
+            ("jessica", 8, 4, IZQUIERDA, QUIETO, ["Jessica: En mi cocina se come", "a la hora. Siéntate."]),
+            ("shinpachi", 2, 6, DERECHA, MIRA, ["Shinpachi: Estoy probando una", "salsa. No me distraigas."]),
+            ("billy", 7, 7, IZQUIERDA, MIRA, ["Billy: ¿Picante? Yo a todo", "le pongo picante."]),
+            ("cocina_nv", 9, 8, ARRIBA, QUIETO, ["Cocinero: Las patatas no se", "pelan solas, por desgracia."]),
+        ],
+        carteles=[],
+        puertas=[((5, 10), "MAP_FUCHSIA", 4)],
+    ),
+    "botiquin": dict(                                  # la enfermería
+        eventos="432_T08R0201", guion="scr_seq_0812_T08R0201", textos="msg_0516_T08R0201",
+        constantes="event_T08R0201",
+        gente=[
+            ("kobato", 4, 5, DERECHA, MIRA, ["Kobato: A ver esa garganta.", "Di “aaa”. Estás como un roble."]),
+            ("enfermera_nv2", 10, 5, ABAJO, QUIETO, ["Enfermera: Túmbate un momento.", "Saldréis como nuevos."]),
+        ],
+        cura=("enfermera_nv2",),
+        carteles=[],
+        puertas=[((9, 11), "MAP_FUCHSIA", 5)],
+    ),
+    "literas": dict(                                   # los barracones
+        eventos="361_T11R0801", guion="scr_seq_0840_T11R0801", textos="msg_0540_T11R0801",
+        constantes="event_T11R0801",
+        gente=[
+            ("marino_nv4", 6, 4, ABAJO, QUIETO, ["Recluta: ¡Firmes! ... Ah, no eres", "el oficial. ¡Pues a pelear!"]),
+            ("marino_nv5", 3, 7, DERECHA, MIRA, ["Recluta: Ronco. Me lo dicen", "todas las noches."]),
+            ("oficial_nv3", 11, 7, IZQUIERDA, QUIETO, ["Oficial: La diana es antes", "del amanecer. Sin excusas."]),
+        ],
+        combates={"marino_nv4": ("CROBAT", 71, "FLAG_OP_029",
+                  ["Recluta: ¡Pues a pelear!"],
+                  ["Recluta: Me vuelvo a la litera."],
+                  ["Recluta: ¡He ganado a alguien!"],
+                  ["Recluta: No me despiertes."]),
+                  "oficial_nv3": ("CHINCHOU", 74, "FLAG_OP_030",
+                  ["Oficial: ¿Visitas en los barracones?", "Explícamelo luchando."],
+                  ["Oficial: Explicación aceptada."],
+                  ["Oficial: Arresto preventivo."],
+                  ["Oficial: Descansa."])},
+        carteles=[],
+        puertas=[((9, 11), "MAP_FUCHSIA", 6)],
+    ),
 }
 
 
@@ -1634,7 +1775,9 @@ def paso_por_mar(clave, fuente, nombres, nuevo, mensaje, ident):
                       "\tWait 20, VAR_SPECIAL_RESULT // que el barco ya esté puesto al abrir la imagen\n"
                       "\tFadeScreen 6, 1, 1, RGB_BLACK\n\tWaitFade\n"
                       % (mensaje(["El mar sigue abierto." if este else "Las aguas de atrás.",
-                                  "¿Poner rumbo a %s?" % (("la " if otra["nombre"].startswith("Isla") else "") + otra["nombre"])]), nombre, n_isla, j,
+                                  "¿Poner rumbo %s?" % (("al " if otra["nombre"].startswith("Bastión") else
+                                                         "a la " if otra["nombre"].startswith("Isla") else "a ")
+                                                        + otra["nombre"])]), nombre, n_isla, j,
                          otra["mapa_nombre"], x, z, mira))
         if este:
             fuente.append("\tCompare %s, %d\n\tGoToIfGe %s_fin\n\tSetVar %s, %d\n\tNPCMsg %s\n\tWaitButton\n\tCloseMsg\n"
@@ -1960,6 +2103,14 @@ VESTIDOS = {
     "MAP_LAVENDER_VOLUNTEER_POKEMON_HOUSE": ("MAP_AZALEA_CHARCOAL_KILN",        # la choza: leña y tablas
                                              PROPIOS),
     "MAP_LAVENDER_NAME_RATER": ("MAP_BELL_TOWER_ROOF", PROPIOS),
+    "MAP_FUCHSIA": ("MAP_NEW_BARK", PROPIOS + ("areaDataBank", "matrixId")),      # Bastión Cormorán
+    "MAP_FUCHSIA_SAFARI_ZONE_WARDEN_HOUSE": ("MAP_SS_AQUA_CAPTAIN_ROOM", PROPIOS),
+    "MAP_SAFFRON_MR_PSYCHIC_HOUSE": ("MAP_TEAM_ROCKET_HEADQUARTERS_B2F", PROPIOS),
+    "MAP_FUCHSIA_SOUTHWEST_HOUSE": ("MAP_AZALEA_CHARCOAL_KILN", PROPIOS),
+    "MAP_FUCHSIA_POKEMART": ("MAP_GOLDENROD_TUNNEL_WAREHOUSE", PROPIOS),
+    "MAP_FUCHSIA_GYM": ("MAP_OLIVINE_CAFE", PROPIOS),
+    "MAP_FUCHSIA_PAL_PARK_ENTRANCE": ("MAP_SS_AQUA_1F_NORTHWEST_ROOMS", PROPIOS),
+    "MAP_SAFFRON_COPYCAT_HOUSE_1F": ("MAP_SS_AQUA_1F_NORTHEAST_ROOMS", PROPIOS),
 }
 
 
@@ -1981,7 +2132,7 @@ def vestir_mapas(destino):
         nuevo, viejo = campos(molde), campos(mapa)
         nuevo.update({k: viejo[k] for k in propios if k in viejo})
         if mapa not in ("MAP_PALLET", "MAP_VIRIDIAN", "MAP_PEWTER", "MAP_CERULEAN", "MAP_VERMILION",
-                        "MAP_LAVENDER") and "mapsec" in propios:
+                        "MAP_LAVENDER", "MAP_FUCHSIA") and "mapsec" in propios:
             nuevo["mapsec"] = "MAPSEC_PALLET_TOWN"
         i, j = bloque(mapa)
         s = s[:i] + "".join("\n        .%s = %s," % kv for kv in nuevo.items()) + "\n    " + s[j:]
@@ -2030,6 +2181,11 @@ def main(destino):
     nombre_de_mapa(destino, "Lavender Town", "Skypiea")
     for mapa in ("MAP_LAVENDER_HOUSE_OF_MEMORIES", "MAP_LAVENDER_VOLUNTEER_POKEMON_HOUSE", "MAP_LAVENDER_NAME_RATER"):
         cambiar_zona(destino, mapa, "MAPSEC_LAVENDER_TOWN")
+    nombre_de_mapa(destino, "Fuchsia City", "Bastión Cormorán")
+    for mapa in ("MAP_FUCHSIA_SAFARI_ZONE_WARDEN_HOUSE", "MAP_SAFFRON_MR_PSYCHIC_HOUSE", "MAP_FUCHSIA_SOUTHWEST_HOUSE",
+                 "MAP_FUCHSIA_POKEMART", "MAP_FUCHSIA_GYM", "MAP_FUCHSIA_PAL_PARK_ENTRANCE",
+                 "MAP_SAFFRON_COPYCAT_HOUSE_1F"):
+        cambiar_zona(destino, mapa, "MAPSEC_FUCHSIA_CITY")
     nombre_de_mapa(destino, "Lake of Rage", "Monte Remolino")
     nombre_de_mapa(destino, "Blackthorn City", "Cabo del Farero")
     si_no(destino)
@@ -2056,7 +2212,12 @@ def main(destino):
                    ("scr_seq_0530_T03R0601_hdr", "event_T03R0601"), ("scr_seq_0531_T04_hdr", "event_T04"),
                    ("scr_seq_0605_T11R0101_hdr", "event_T11R0101"), ("scr_seq_0537_T04R0201_hdr", "event_T04R0201"),
                    ("scr_seq_0579_T07SP0101_hdr", "event_T07SP0101"),
-                   ("scr_seq_0347_D32R0501_hdr", "event_D32R0501")):
+                   ("scr_seq_0347_D32R0501_hdr", "event_D32R0501"),
+                   # Bastión Cormorán
+                   ("scr_seq_0580_T08_hdr", "event_T08"), ("scr_seq_0581_T08FS0101_hdr", "event_T08FS0101"),
+                   ("scr_seq_0582_T08GYM0101_hdr", "event_T08GYM0101"), ("scr_seq_0585_T08R0201_hdr", "event_T08R0201"),
+                   ("scr_seq_0586_T08R0401_hdr", "event_T08R0401"), ("scr_seq_0587_T08R0601_hdr", "event_T08R0601"),
+                   ("scr_seq_0606_T11R0501_hdr", "event_T11R0501"), ("scr_seq_0613_T11R0801_hdr", "event_T11R0801")):
         with open(os.path.join(destino, "files", "fielddata", "script", "scr_seq", hdr + ".s"), "w") as f:
             f.write('#include "constants/scrcmd.h"\n#include "fielddata/script/scr_seq/%s.h"\n'
                     '#include "constants/init_script_types.h"\n#include "macros/script.inc"\n\n'

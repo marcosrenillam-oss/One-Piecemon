@@ -34,7 +34,7 @@ ROTULO = {
     "conomi": "Rumbo a la isla Conomi", "loguetown": "Rumbo a Loguetown", "reverse": "Rumbo al Monte Remolino",
     "cabos": "Rumbo al Cabo del Farero", "whiskey": "Rumbo a Whiskey Peak", "little": "Rumbo a Little Garden",
     "drum": "Rumbo a la Isla de Drum", "alabasta": "Rumbo a Alabasta", "jaya": "Rumbo a Jaya",
-    "skypiea": "Rumbo a Skypiea",
+    "skypiea": "Rumbo a Skypiea", "cormoran": "Rumbo al Bastión Cormorán",
 }
 # sitio que ocupa cada isla en la carta
 CARTA = {
@@ -42,6 +42,7 @@ CARTA = {
     "cucharon": (140, 62), "conomi": (146, 118), "loguetown": (190, 138), "reverse": (214, 98), "cabos": (206, 52),
     "whiskey": (236, 78), "little": (234, 122), "drum": (204, 154),
     "alabasta": (164, 168), "jaya": (120, 166), "skypiea": (84, 150),
+    "cormoran": (140, 144),
 }
 
 
@@ -397,6 +398,29 @@ def isla_skypiea(im, c):
     _bosque(im, c, 20, 96, 104, paso=12)
     _pon(im, _edificio(97, 0.5), c - 8, 126)                                       # la Puerta del Cielo
     for x, y, m in ((-96, 112, 282), (-62, 120, 272), (56, 122, 113)):
+        _pon(im, _edificio(m, 0.45), c + x, y)
+
+
+def isla_cormoran(im, c):
+    _suelo(im, c, 112, "road01")
+    for x, ancho, alto in ((c - 76, 30, 64), (c + 74, 34, 56)):                      # las dos puntas de roca
+        _monte(im, x, 118, ancho, alto, "cliffkn", (84, 80, 92), cumbre=0.55)
+    d = ImageDraw.Draw(im)
+    for x0 in (-64, 40):                                                             # las torres de la bocana
+        def torre(d, col, b, x0=c + x0):
+            d.rectangle((x0, 62, x0 + 22, 116), fill=col, outline=b)
+            for k in (0, 9, 18):
+                d.rectangle((x0 + k, 54, x0 + k + 4, 62), fill=col, outline=b)
+        _relleno(im, "cliffkn", torre, (96, 96, 112), tinte=(1.15, 1.2, 1.3))
+        d.rectangle((c + x0 + 8, 76, c + x0 + 14, 86), fill=(40, 40, 60))
+
+    def muralla(d, col, b):
+        d.rectangle((c - 40, 84, c + 38, 112), fill=col, outline=b)
+        for x in range(c - 40, c + 36, 12):
+            d.rectangle((x, 78, x + 6, 84), fill=col, outline=b)
+    _relleno(im, "cliffkn", muralla, (96, 96, 112), tinte=(1.1, 1.14, 1.22))
+    d.chord((c - 12, 96, c + 10, 128), 180, 360, fill=(48, 52, 76))                  # la puerta del mar
+    for x, y, m in ((-46, 128, 272), (30, 126, 282)):
         _pon(im, _edificio(m, 0.45), c + x, y)
 
 

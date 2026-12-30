@@ -271,6 +271,17 @@ ESPECIES.update({
 })
 
 
+# ---- Bastión Cormorán ----
+ESPECIES.update({
+    "LEDYBA": _jefe("JONATHAN", "jonathan", 74, (130, 120, 120, 80, 100, 100), (ACERO, NORMAL), 255),
+    "LEDIAN": _jefe("DRAKE", "drake", 74, (110, 120, 105, 95, 70, 80), (ACERO, LUCHA), 250),
+    "SPINARAK": _jefe("SHEPHERD", "shepherd", 74, (100, 110, 95, 95, 100, 90), (SINIESTRO, ACERO), 250),
+    "ARIADOS": _jefe("CENTINELA", "centinela", 72, (90, 95, 90, 70, 60, 70), (ACERO, NORMAL), 180),
+    "CROBAT": _jefe("MARINERO", "marino_nv", 70, (85, 95, 75, 80, 55, 65), (NORMAL, NORMAL), 180),
+    "CHINCHOU": _jefe("OFICIAL", "oficial_nv", 74, (95, 105, 85, 85, 70, 75), (ACERO, NORMAL), 200),
+    "LANTURN": _jefe("MECÁNICO", "mecanico", 72, (100, 100, 95, 55, 65, 65), (ACERO, NORMAL), 180),
+})
+
 # los jefes que dan bandera pelean con un 20 % más en todo: así el tope de nivel cuenta
 ESPECIES["GLOOM"]["sprite"] = ("mr3cera", "base")      # la armadura: mismas técnicas, otro dibujo
 
@@ -278,7 +289,8 @@ ESPECIES_JEFE = ("SQUIRTLE", "WARTORTLE", "BLASTOISE", "CATERPIE", "METAPOD", "B
                  "NIDOQUEEN", "ODDISH", "GLOOM", "PERSIAN", "PSYDUCK", "GOLDUCK",
                  "MACHOP", "MACHOKE", "MACHAMP", "BELLSPROUT", "WEEPINBELL", "VICTREEBEL", "TENTACOOL",
                  "TENTACRUEL", "GEODUDE", "GRAVELER", "GOLEM", "PONYTA", "RAPIDASH", "HORSEA", "SEADRA", "GOLDEEN",
-                 "VAPOREON", "FLAREON", "PORYGON", "OMANYTE", "OMASTAR", "KABUTO")
+                 "VAPOREON", "FLAREON", "PORYGON", "OMANYTE", "OMASTAR", "KABUTO",
+                 "LEDYBA", "LEDIAN", "SPINARAK")
 for _hueco in ESPECIES_JEFE:
     ESPECIES[_hueco]["stats"] = tuple(min(255, x * 6 // 5) for x in ESPECIES[_hueco]["stats"])
 pulsera.especies(ESPECIES)     # los estados de la PULSERA
@@ -471,6 +483,8 @@ def repartir(phg, ids):
         quien = esp["quien"]
         propio = quien in efectos.PATRONES
         for n, (nivel, nombre, tipo, clase, pot, prec, pp, extra, desc, anim) in enumerate(T.PERSONAJES[quien]):
+            if "multi" in extra:
+                pot = min(pot, 25)       # de 2 a 5 golpes: con más potencia, un solo turno tumbaba a cualquiera
             llave = (quien, nombre) if propio else nombre
             clave = por_nombre.get(llave)
             if clave is None and not propio:            # las que los demás cogen de Buggy

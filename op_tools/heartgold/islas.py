@@ -1996,6 +1996,113 @@ def skypiea():
                 bloqueos=p.bloqueos, adornos=a)
 
 
+def cormoran():
+    """Bastión Cormorán, una base de la Marina de diseño propio: un puerto en herradura con la bocana
+    al oeste, entre dos puntas con sus torres; el mando arriba, al norte, sobre un escalón de roca;
+    el astillero a levante y, al sur, el comedor, la enfermería y los barracones."""
+    p = Plano(4, 3, fondo="~")
+    a = []
+
+    def mata(tex, x, z, ancho, alto, caida=8, base=16.0, uv=None):
+        a.append(("mata", tex, x, z, ancho, alto, caida, base, uv or (0, 0, ancho, alto)))
+
+    def cosa(tex, x, z, ancho=16, alto=16, ocupa=((0, 0),), caida=8):
+        mata(tex, x + 0.5, z + 0.9, ancho, alto, caida)
+        p.bloqueos.update((x + i, z + j) for i, j in ocupa)
+
+    def roca(x0, z0, x1, z1):
+        """Peñasco de esquinas recortadas."""
+        p.caja(x0, z0 + 2, x1, z1 - 2, "M")
+        p.caja(x0 + 2, z0, x1 - 2, z1, "M")
+        p.caja(x0 + 1, z0 + 1, x1 - 1, z1 - 1, "M")
+
+    # ---- la roca: el espinazo del norte, el costado de levante, la muralla del sur y las dos puntas
+    roca(22, 4, 116, 15)
+    roca(104, 8, 120, 88)
+    roca(22, 78, 116, 90)
+    roca(14, 8, 32, 34)
+    roca(12, 64, 32, 88)
+    # ---- los muelles de piedra, por dentro
+    p.caja(32, 15, 104, 34, "#")                        # el del mando
+    p.caja(88, 34, 104, 64, "#")                        # el del astillero
+    p.caja(32, 64, 104, 78, "#")                        # el de servicios
+    p.caja(22, 26, 32, 34, "#")                         # el pie de la torre norte
+    p.caja(22, 64, 32, 72, "#")                         # y el de la torre sur
+    # el escalón de roca del mando, con su escalera
+    for x0, x1 in ((36, 58), (68, 90)):
+        p.caja(x0, 25, x1, 27, "M")
+    a.append(("losa", "op_escalera", 59, 25, 8, 2))
+    # ---- los muelles de tablas: el de tu barco sale del sur
+    p.caja(58, 50, 62, 64, "=")
+    p.caja(52, 56, 68, 59, "=")
+    for x0, z0, x1, z1 in ((80, 40, 88, 43), (80, 54, 88, 57), (42, 58, 45, 64), (76, 58, 79, 64),
+                           (46, 34, 49, 40), (72, 34, 75, 40)):
+        p.caja(x0, z0, x1, z1, "=")
+
+    # ---- el mando
+    p.edificio(NAVE_AZUL, 63.0, 17.0, 58, 15, 69, 20)
+    p.casa(CASA_AZUL, 75, 17, "oficina")
+    p.edificio(CASA_PIZARRA, 43.0, 17.0, 41, 15, 46, 19)
+    p.edificio(CASA_GABLETE, 85.0, 17.0, 83, 15, 88, 19)
+    p.edificio(CASA_CUPULA, 97.0, 18.0, 94, 16, 100, 20)     # la sala de señales
+    for x in (53.5, 56.5, 69.5):
+        mata("op_estandarte", x, 20.5, 16, 32, 10, 24.0)
+    p.casa(CASA_VERDE, 40, 29, "prision")
+    # las torres de las puntas
+    for x, z in ((27.0, 30.0), (27.0, 68.0)):
+        p.edificio(TORRE, x, z, int(x) - 1, int(z) - 1, int(x) + 2, int(z) + 2)
+        mata("op_estandarte", x + 3.0, z + 0.5, 16, 32, 10, 24.0)
+
+    # ---- el astillero, a levante
+    p.edificio(LONJA, 98.0, 39.0, 94, 36, 103, 41)
+    p.casa(CASA_TEJA_ROJA, 97, 49, "taller")
+    p.casa(CASA_AZUL, 97, 72, "almacen")
+    p.objeto(BARCA, 92, 58, huella=((-1, 0), (0, 0), (1, 0)))
+    for x, z in ((100, 44), (101, 44), (101, 45), (90, 36), (91, 36), (101, 58), (100, 60), (102, 66), (92, 76)):
+        a.append(("cubo", "op_caja", x, z, 14 if (x + z) % 2 else 10))
+        p.bloqueos.add((x, z))
+
+    # ---- el muelle de servicios, al sur
+    p.casa(CASA_TEJA_ROJA, 42, 71, "comedor")
+    p.casa(CASA_TEJA_ROSA, 52, 71, "enfermeria")
+    p.objeto(PUESTO_FRUTA, 67, 70, huella=((-2, 0), (-1, 0), (0, 0), (1, 0)))
+    p.casa(CASA_AZUL, 76, 71, "barracones")
+    p.edificio(CASA_GABLETE_2, 86.0, 70.0, 84, 68, 89, 72)
+
+    # ---- faroles, bancos, barriles y banderas
+    for x, z in ((34, 33), (56, 33), (69, 33), (90, 33), (89, 48), (34, 65), (56, 65), (69, 65), (89, 65),
+                 (48, 21), (78, 21)):
+        p.objeto(FAROL, x, z)
+    for x, z in ((51, 29), (73, 29)):
+        p.edificios.append((BANCO, x + 1.0, z + 0.5))
+        p.bloqueos.update(((x, z), (x + 1, z)))
+    p.objeto(FUENTE, 62, 29, huella=tuple((dx, dz) for dx in range(-1, 2) for dz in range(-1, 2)))
+    for x, z in ((33, 67), (34, 67), (61, 74), (62, 74), (92, 30), (93, 30), (45, 29), (94, 55)):
+        cosa("op_barril", x, z, 14, 16)
+    p.objeto(CARTEL, 56, 66)
+    p.objeto(CARTEL, 66, 27)
+
+    # ---- más pertrechos (sin árboles: en el empedrado se les veía un cuadro de hierba suelta)
+    for x, z in ((35, 18), (36, 18), (35, 19), (90, 17), (58, 75), (71, 75)):
+        if (x, z) not in p.bloqueos:
+            cosa("op_barril", x, z, 14, 16)
+    for x, z in ((50, 17), (51, 17), (37, 34), (89, 29), (90, 73), (91, 73)):
+        a.append(("cubo", "op_caja", x, z, 14 if (x + z) % 2 else 10))
+        p.bloqueos.add((x, z))
+    # delante de un peñasco (al norte de él) no se puede estar: la roca taparía a quien pasara
+    for z in range(93):
+        for x in range(128):
+            if p.g[z][x] == "#" and "M" in (p.g[z + 1][x], p.g[z + 2][x]):
+                p.bloqueos.add((x, z))
+    for x, z in p.puertas.values():
+        p.poner(x, z + 1, "#")
+        p.bloqueos.discard((x, z + 1))
+
+    return dict(nombre="Bastión Cormorán", clave="cormoran", mapa=56, mapa_nombre="MAP_FUCHSIA",
+                matriz=None, ancho=4, alto=3, rejilla=p.rejilla(), edificios=p.edificios, puertas=p.puertas,
+                bloqueos=p.bloqueos, adornos=a)
+
+
 COSTA = 8          # casillas de bosque alrededor de cada isla antes de que empiece el mar
 
 
@@ -2086,9 +2193,10 @@ GRAND_LINE = [("map_matrix_0047_D27R0101", 3, enmarcar(whiskey_peak())),
               ("map_matrix_0003_D02R0101", 5, enmarcar(isla_drum())),
               ("map_matrix_0006_D05R0101", 8, enmarcar(alabasta())),
               ("map_matrix_0008_D10R0101", 6, enmarcar(jaya())),
-              ("map_matrix_0005_D02R0103", 9, enmarcar(skypiea()))]
-EDIFICIOS_DE_AREA = {2: 0, 3: 2, 4: 3, 5: 4, 8: 7, 6: 5, 9: 8}
-TEXTURAS_DE_AREA = {2: 2, 3: 3, 4: 4, 5: 5, 8: 8, 6: 6, 9: 9}
+              ("map_matrix_0005_D02R0103", 9, enmarcar(skypiea())),
+              ("map_matrix_0009", 7, enmarcar(cormoran()))]
+EDIFICIOS_DE_AREA = {2: 0, 3: 2, 4: 3, 5: 4, 8: 7, 6: 5, 9: 8, 7: 6}
+TEXTURAS_DE_AREA = {2: 2, 3: 3, 4: 4, 5: 5, 8: 8, 6: 6, 9: 9, 7: 7}
 # por dónde se cruza de un mundo al siguiente, en casillas del plano de cada isla (todo agua):
 # "llegada", donde aparece el barco que viene de la isla anterior (por el oeste);
 # "salida", donde aparece el que vuelve desde la isla siguiente (por el este)
@@ -2104,6 +2212,8 @@ GRAND_LINE[3][2]["salida"] = (66, 94)
 GRAND_LINE[4][2]["llegada"] = (-6, 58)      # Jaya: frente a los muelles de Mock Town
 GRAND_LINE[4][2]["salida"] = (133, 58)      # mar adentro, al este de la casa de Cricket
 GRAND_LINE[5][2]["llegada"] = (-6, 82)      # Skypiea: ante la Puerta del Cielo
+GRAND_LINE[5][2]["salida"] = (133, 82)
+GRAND_LINE[6][2]["llegada"] = (-6, 50)      # Bastión Cormorán: ante la bocana
 
 
 def _mundo(islas):

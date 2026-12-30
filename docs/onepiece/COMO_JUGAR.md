@@ -1,4 +1,4 @@
-# Cómo jugar One-Piecemon (versión HeartGold: East Blue y Grand Line hasta Skypiea)
+# Cómo jugar One-Piecemon (versión HeartGold: East Blue y Grand Line hasta el Bastión Cormorán)
 
 El juego se reparte como **parche**: un archivo que solo contiene los cambios. La ROM no
 se publica nunca.
@@ -44,6 +44,8 @@ xdelta3 -d -s HeartGold.nds one-piecemon.xdelta one-piecemon.nds
   desembarca en los muelles de Mock Town, al oeste.
 - Desde Jaya, con la bandera de Bellamy, navega hacia el este para ir a Skypiea, la isla del
   cielo. Se desembarca en la Puerta del Cielo, al sur.
+- Desde Skypiea, con la bandera de Enel, navega hacia el este para ir al Bastión Cormorán. Se
+  desembarca en la dársena, dentro de la herradura de roca.
 - A los jefes se les desafía hablando con ellos.
 
 ## Jefes, banderas y niveles
@@ -68,13 +70,14 @@ pasar del nivel máximo de la isla (lo avisan el cartel del puerto y la llegada 
 | Alabasta | Crocodile, 70 (dos fases) | 70 | 72 |
 | Jaya | Bellamy, 72 (dos fases) | 72 | 74 |
 | Skypiea | Enel, 74 (dos fases) | 74 | 76 |
+| Bastión Cormorán | Jonathan, 76 | 76 | 78 |
 
 - Un jefe vencido deja que su experiencia llegue hasta el nivel siguiente.
 - Los tripulantes que no pelean reciben la mitad de la experiencia.
 - Tras cada bandera hay un recuerdo en sepia: se pasa con A o B.
 - A partir de la novena bandera, la ficha del capitán añade una segunda fila.
 - Luffy cambia de forma en los niveles 20, 35, 50 y 65, así que las cinco se ven con lo que hay
-  hecho (el tope actual es 76). Su muñeco del mapa cambia con él.
+  hecho (el tope actual es 78). Su muñeco del mapa cambia con él.
 - Luffy es de goma: los ataques de rayo no le hacen nada, en ninguna de sus formas.
 
 ## Ambiente de las islas
@@ -124,6 +127,7 @@ Donde tus láminas traen escenas de combate, el fondo sale de ellas (quitando pe
 | Alabasta | Fauna de Alabasta |
 | Jaya (fuera) | Fauna de Jaya |
 | Skypiea (fuera) | Escena del cielo de tu lámina de personajes |
+| Bastión Cormorán (fuera) | Smoker (el puerto) |
 
 En los demás sitios se ve el fondo original del juego (pradera, ciudad, montaña, bosque, nieve o
 interior). Si me pasas escenas de esos sitios, las pongo.
@@ -248,3 +252,16 @@ Cada estado sube unas cosas más que otras: GUARD aguanta, ARM pega, WALK es rá
 - En las manchas de hierba alta salen al azar un camarón, un pez y un tiburón del cielo.
 - El jefe es Enel, en el santuario de lo alto. Pelea en dos fases. Sus golpes con el bastón sí
   duelen a Luffy; sus rayos, no.
+
+## Bastión Cormorán
+
+La base de la Marina. Su plano es propio: una herradura de roca con la bocana al oeste, hecha con
+piezas del juego. Los personajes, sus muñecos y los iconos de sus técnicas salen de tus láminas.
+
+- En la dársena se desembarca. Al norte, subiendo la escalera, está el edificio de mando; alrededor,
+  el taller de carpintería, el almacén del oro, el comedor, la enfermería, las literas y el calabozo.
+- Chopper cura en la enfermería.
+- Puedes retar a **Drake** y a **Shepherd** en la terraza, a los marinos de guardia y a los
+  mecánicos.
+- El jefe es el comandante de la base, **Jonathan**, en el edificio de mando. Con su bandera (el
+  Baluarte) el tope sube a 78.

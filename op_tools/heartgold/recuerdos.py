@@ -285,6 +285,11 @@ RECUERDOS = [
          "el relámpago y el trueno."],
         ["Luffy: ¡Uno, dos... tres!", "Makino: Si el número crece,", "es que ya se va.", "",
          "Desde entonces, cuento."]]),
+    (noche, [(LUFFY, 96, 162, 2, 4), (MAKINO, 172, 166, 3, 8)], "La luz de la ventana", [
+        ["Makino dejaba un farol", "encendido en la ventana", "hasta que volvía el último bote.", "",
+         "Luffy: ¿Y si no vuelve nadie?"],
+        ["Makino: Entonces se apaga", "cuando sale el sol.", "Y esa noche se enciende otra vez.", "",
+         "Todo puerto necesita una luz."]]),
 ]
 
 

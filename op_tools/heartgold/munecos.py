@@ -523,6 +523,31 @@ ALTO.update({"enel": 30, "amaru": 31, "satori": 27, "shura": 28, "gedatsu": 30, 
              "hotori": 25, "kotori": 25, "ejecutor": 28, "pagaya": 28, "ejecutora": 27, "shandia_a": 28, "shandia_b": 27})
 
 
+
+# ---- Bastión Cormorán: fotogramas de caminar recortados de las láminas del usuario ----
+# (lámina, x de las columnas paso-quieto-paso, y de las filas arriba-izquierda-derecha-abajo, casilla)
+for _n, _lam, _xs, _ys, _caja in (
+        ("jonathan", "nv_oficiales", (287, 440, 592), (533, 795, 910, 667), (80, 116)),
+        ("drake", "nv_oficiales", (1055, 1208, 1362), (533, 795, 910, 667), (100, 116)),
+        ("shepherd", "nv_visita", (231, 650, 441), (655, 855, 953, 755), (90, 92)),
+        ("mekao", "nv_visita", (1004, 1420, 1212), (655, 855, 953, 755), (90, 92)),
+        ("jessica", "nv_civiles", (1171, 1302, 1433), (155, 355, 456, 255), (74, 94)),
+        ("kobato", "nv_civiles", (1171, 1302, 1433), (625, 833, 935, 731), (74, 98)),
+        ("shinpachi", "nv_cocina", (136, 225, 307), (782, 868, 965, 698), (70, 80)),
+        ("billy", "nv_cocina", (522, 606, 688), (782, 868, 965, 698), (76, 80)),
+        ("marley", "nv_cocina", (908, 992, 1076), (782, 868, 965, 698), (70, 80)),
+        ("marley2", "nv_cocina", (1292, 1378, 1464), (782, 868, 965, 698), (84, 80))):
+    _cuatro(_n, _lam, 1536, _xs, _ys, _caja)
+# la lámina de la marinería va por filas: sur, norte, este y oeste, de tres en tres
+for _n, _y in (("marino_nv", 218), ("oficial_nv", 336), ("centinela", 452), ("mecanico", 566),
+               ("cocina_nv", 681), ("enfermera_nv", 795)):
+    _sueltas(_n, "nv_marines", 1536, {"abajo": (419, 456, 492, _y), "arriba": (541, 577, 614, _y),
+                                      "derecha": (662, 704, 747, _y), "izquierda": (793, 836, 878, _y)},
+             (34, 68))
+ALTO.update({"jonathan": 29, "drake": 31, "shepherd": 29, "mekao": 24, "jessica": 28, "kobato": 28,
+             "shinpachi": 27, "billy": 29, "marley": 29, "marley2": 26, "marino_nv": 26, "oficial_nv": 27,
+             "centinela": 27, "mecanico": 27, "cocina_nv": 27, "enfermera_nv": 26})
+
 def limpiar(img):
     """Se queda con el dibujo principal (quita restos de rayas de la cuadrícula)."""
     a = np.array(img)
@@ -749,7 +774,10 @@ NUEVOS = ["zoro_al", "nami_al", "usopp_al", "sanji_al", "chopper_al", "vivi_al",
           # Skypiea
           "enel", "satori", "shura", "gedatsu", "ohm", "wyper", "kamakiri", "braham", "genbo", "raki", "ganfall",
           "yama", "hotori", "kotori", "noland", "kalgara", "conis", "pagaya", "amazona", "aisa", "jefe_shandia", "ejecutor",
-          "ejecutora", "shandia_a", "shandia_b", "amaru", "pierre", "nola", "holy", "fuza", "su"]
+          "ejecutora", "shandia_a", "shandia_b", "amaru", "pierre", "nola", "holy", "fuza", "su",
+          # Bastión Cormorán
+          "jonathan", "drake", "shepherd", "mekao", "jessica", "kobato", "shinpachi", "billy", "marley",
+          "marley2", "marino_nv", "oficial_nv", "centinela", "mecanico", "cocina_nv", "enfermera_nv"]
 # En Jaya, el caballo de Doc Q y los animales del bosque salen de su dibujo de combate.
 DE_COMBATE.update({n: n for n in ("stronger", "escarabajo", "reptil", "southbird")})
 ALTO.update({"stronger": 30, "escarabajo": 24, "reptil": 24, "southbird": 26})

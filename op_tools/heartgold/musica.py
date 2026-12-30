@@ -607,7 +607,12 @@ INTERIORES = {"AZALEA_KURT_HOUSE": "SEQ_GS_C_TAMAMUSHI", "OLIVINE_CAFE": "SEQ_GS
               # Skypiea: la ciudad del cielo, sus casas y el santuario de Enel
               "LAVENDER": "SEQ_GS_C_ENJU", "LAVENDER_HOUSE_OF_MEMORIES": "SEQ_GS_C_KIKYOU",
               "LAVENDER_VOLUNTEER_POKEMON_HOUSE": "SEQ_GS_C_TAMAMUSHI",
-              "LAVENDER_NAME_RATER": "SEQ_GS_TO_SUZU"}
+              "LAVENDER_NAME_RATER": "SEQ_GS_TO_SUZU",
+              # Bastión Cormorán: la base y sus salas
+              "FUCHSIA": "SEQ_GS_C_KUCHIBA", "FUCHSIA_SAFARI_ZONE_WARDEN_HOUSE": "SEQ_GS_C_NIBI",
+              "SAFFRON_MR_PSYCHIC_HOUSE": "SEQ_GS_D_KOUEN", "FUCHSIA_SOUTHWEST_HOUSE": "SEQ_GS_C_KIKYOU",
+              "FUCHSIA_POKEMART": "SEQ_GS_C_KIKYOU", "FUCHSIA_GYM": "SEQ_GS_C_TAMAMUSHI",
+              "FUCHSIA_PAL_PARK_ENTRANCE": "SEQ_GS_C_ENJU", "SAFFRON_COPYCAT_HOUSE_1F": "SEQ_GS_C_NIBI"}
 
 
 def _muda():

@@ -214,6 +214,43 @@ _SKY = {
 }
 VARIOS.update({n: (_SK + h, f, e) for n, (h, f, e) in _SKY.items()})
 
+# Bastión Cormorán: el «sprite de encuentro» (frente y espalda) de las láminas de caminar
+_NV = os.path.join(AQUI, "..", "..", "heartgold", "laminas", "nv_")
+_CORMORAN = {
+    "jonathan": ("oficiales", (492, 74, 592, 336), (620, 74, 722, 336)),
+    "drake": ("oficiales", (1244, 74, 1356, 336), (1378, 74, 1474, 336)),
+    "shepherd": ("visita", (396, 180, 524, 458), (576, 180, 714, 458)),
+    "marino_nv": ("marines", (924, 172, 994, 280), (1006, 172, 1078, 280)),
+    "oficial_nv": ("marines", (924, 288, 994, 396), (1006, 288, 1078, 396)),
+    "centinela": ("marines", (924, 404, 994, 512), (1006, 404, 1078, 512)),
+    "mecanico": ("marines", (924, 520, 994, 630), (1006, 520, 1078, 630)),
+}
+VARIOS.update({n: (_NV + h, f, e) for n, (h, f, e) in _CORMORAN.items()})
+
+
+def _cormoran_recorte(lamina, caja, clave):
+    """Quita el papel crema de esas láminas. La marinería tiene un papel manchado (tolerancia ancha);
+    a los oficiales, de abrigo blanco, hay que tratarlos con la justa y limpiarles aparte los huecos."""
+    ancha = clave in ("marino_nv", "oficial_nv", "centinela", "mecanico")
+    im = L.recortar(lamina, caja, None, tolerancia=30 if ancha else 14, desde_borde=True, huecos=ancha)
+    a = np.array(im.convert("RGBA")).astype(int)
+    orig = np.array(lamina.crop(caja)).astype(int)
+    papel = np.median(np.concatenate([orig[0], orig[:, 0], orig[:, -1]]), axis=0)
+    if a.shape[:2] == orig.shape[:2]:
+        igual = (np.abs(orig - papel).max(axis=2) <= 9) & (a[..., 3] > 0)
+    else:
+        igual = (np.abs(a[..., :3] - papel).max(axis=2) <= 9) & (a[..., 3] > 0)
+    etq, tam = L._componentes(igual)
+    for i in range(1, len(tam)):                    # el papel que queda entre las piernas
+        if tam[i] >= 25 and np.nonzero(etq == i)[0].min() > 0.5 * a.shape[0]:
+            a[etq == i, 3] = 0
+    etq, tam = L._componentes(a[..., 3] > 0)
+    for i in range(1, len(tam)):                    # motas y rayas sueltas
+        if tam[i] < 0.02 * max(tam):
+            a[etq == i, 3] = 0
+    out = Image.fromarray(a.astype(np.uint8), "RGBA")
+    return out.crop(out.getbbox())
+
 
 # los jefes de East Blue que tienen otro estado de combate en su lámina (fases del jefe)
 _EB = os.path.join(AQUI, "..", "..", "heartgold", "laminas", "eb_")
@@ -575,12 +612,15 @@ def _piezas(clave, forma):
                 piezas = [_sin_rayas(im) for im in piezas]
             fr, es = (_limpia(im, sombra=False, crema_fuera=False) for im in piezas)
             return fr, es, {}
-        if VARIOS[clave][0].startswith((_DR, _AL, _JY, _SK)):            # pieles blancas: manda el contorno
+        if VARIOS[clave][0].startswith((_DR, _AL, _JY, _SK, _NV)):       # pieles blancas: manda el contorno
             lam = Image.open(VARIOS[clave][0] + ".webp").convert("RGB")
             if clave == "chopper_arm":                  # el borde de su panel toca casi el dibujo
                 lam.paste((252, 248, 238), (1530, 760, lam.width, lam.height))
             if clave.startswith("amaru"):               # sobre azul noche: manda la luz, no el contorno
                 fr, es = (_sobre_oscuro(lam.crop(c)) for c in VARIOS[clave][1:])
+                return fr, es, {}
+            if VARIOS[clave][0].startswith(_NV):
+                fr, es = (_cormoran_recorte(lam, c, clave) for c in VARIOS[clave][1:])
                 return fr, es, {}
             if VARIOS[clave][0].startswith(_SK):
                 fr, es = (_sin_sombra(_sin_fondo(lam, c, clave in _SK_PIERNAS, clave == "enel", 2 if clave == "kotori" else 1))

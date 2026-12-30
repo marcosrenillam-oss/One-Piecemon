@@ -548,17 +548,54 @@ def de_esmeralda(pref):
     return out
 
 
+# Bastión Cormorán: el efecto de cada técnica es el icono de su fila en la lámina de combate
+_NV = "17-G8-Navarone/03-Combate/"
+ICONOS = {   # personaje: (lámina, x del centro de la columna de iconos, y del centro de cada fila)
+    "jonathan": ("11-jonathan-combate.png", 65, (327, 367, 406, 447, 488, 525, 563, 600, 635, 670, 704, 739, 775,
+                                                  811, 847, 882, 918, 953, 988, 1027, 1072)),
+    "drake": ("12-drake-combate.png", 285, (290, 335, 378, 421, 465, 509, 553, 594, 635, 676, 717, 759, 801, 843,
+                                             884, 925, 967, 1010, 1053, 1099, 1146)),
+    "shepherd": ("13-shepherd-combate.png", 79, (272, 314, 355, 398, 440, 481, 524, 570, 609, 651, 694, 737, 779,
+                                                  821, 863, 905, 943, 983, 1029, 1085, 1143)),
+}
+
+
+def de_iconos(carpeta, quien):
+    """Busca el cuadro azul marino de cada icono y se queda con su dibujo."""
+    lamina, x, centros = ICONOS[quien]
+    A = np.asarray(Image.open(os.path.join(carpeta, _NV + lamina)).convert("RGB")).astype(int)
+    out = []
+    for y in centros:
+        v = A[y - 18:y + 19, x - 24:x + 25]
+        marino = (v[..., 2] > 45) & (v[..., 0] < 70) & (v[..., 2] - v[..., 0] > 30)
+        filas = np.nonzero(marino.sum(axis=1) > 5)[0]
+        cols = np.nonzero(marino.sum(axis=0) > 5)[0]
+        assert len(filas) and len(cols), (quien, len(out) + 1)
+        rgb = v[filas[0] + 2:filas[-1] - 1, cols[0] + 2:cols[-1] - 1]
+        claro = (rgb[..., 0] > 90) | (rgb.sum(axis=2) > 330)          # el dibujo del icono
+        for _ in range(3):                              # fuera el marco que asome por las esquinas
+            for yy in (0, -1):
+                for xx in (0, -1):
+                    claro[yy if yy == 0 else claro.shape[0] - 3:(3 if yy == 0 else None),
+                          xx if xx == 0 else claro.shape[1] - 3:(3 if xx == 0 else None)] = False
+        assert claro.sum() > 20, (quien, len(out) + 1)
+        im = recortar(rgb.astype(np.uint8), claro)
+        f = 56 / max(im.size)                            # todos a la misma talla
+        out.append(encajar([im.resize((max(1, round(im.width * f)), max(1, round(im.height * f))), Image.NEAREST)]))
+    return out
+
 def main():
     carpeta = sys.argv[1]
     os.makedirs(DEST, exist_ok=True)
     indice, todas = {}, []
-    quienes = list(TABLAS) + list(CASILLAS) + list(YA_SACADOS)
+    quienes = list(TABLAS) + list(CASILLAS) + list(ICONOS) + list(YA_SACADOS)
     if "--solo" in sys.argv:            # solo personajes nuevos: los demás se quedan como están
         quienes = sys.argv[sys.argv.index("--solo") + 1].split(",")
         with open(os.path.join(DEST, "indice.json")) as f:
             indice = json.load(f)
     for quien in quienes:
         efectos = (de_esmeralda(YA_SACADOS[quien]) if quien in YA_SACADOS else
+                   de_iconos(carpeta, quien) if quien in ICONOS else
                    de_casillas(carpeta, quien) if quien in CASILLAS else de_la_lamina(carpeta, quien))
         for n, (im, (w, h, f)) in enumerate(efectos):
             nombre = "%s_%02d" % (quien, n + 1)

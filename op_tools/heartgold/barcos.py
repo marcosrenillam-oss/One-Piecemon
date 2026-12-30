@@ -22,6 +22,8 @@ PUERTOS = {
                   ("pesquero", 72, 59, _PESCA)],
     "whiskey": [("pesquero", 68, 55, _PESCA)],
     "alabasta": [("marina", 63, 90, ["Un buque de la Marina.", "Siguen a alguien."])],
+    "cormoran": [("marina", 39, 47, ["Un buque de la Marina.", "Acaba de salir del astillero."]),
+                 ("marina", 72, 47, ["Un buque de la Marina.", "Está cargando provisiones."])],
     "jaya": [("pesquero", 6, 39, ["Una barca de Mock Town.", "Le faltan tablas y le sobra ron."]),
              ("pesquero", 6, 56, ["Alguien ha remendado la vela", "con un mantel."])],
 }

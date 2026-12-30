@@ -1538,12 +1538,109 @@ EJECUTOR = _sk([("Lanzar Lanza", "acero", 65, "HORN_ATTACK", "Arroja la lanza.")
 GUERRERO = _sk([("Estocada Tribal", "acero", 65, "HORN_ATTACK", "Lanzazo."),
                 ("Tiro de Piedra", "tierra", 65, "ROCK_THROW", "Con su honda.", {}, F),
                 ("Grito de Guerra", "lucha", 0, "BULK_UP", "Se envalentona.", {"sube": "ataque"})], _corta)
+
+# ---- Bastión Cormorán (nombres de las tablas de las láminas, acortados a 16 letras) ----
+JONATHAN = _sk([
+    ("Convocar Guardia", "normal", 55, "DOUBLE_TEAM", "Sus marinos embisten.", {}, F),
+    ("Ojo Preciso", "normal", 0, "FORESIGHT", "Lee la formación rival.", {"punteria": 1}),
+    ("Línea de Fuego", "acero", 0, "HARDEN", "Ordena una fila firme.", {"sube": "defensa"}),
+    ("Formación Cuña", "lucha", 0, "BULK_UP", "Avanzan en cuña.", {"sube": "ataque"}),
+    ("Defensa Cerrada", "acero", 0, "IRON_DEFENSE", "Cierra el frente.", {"sube": "defensa2"}),
+    ("Falsa Retirada", "sombra", 0, "SAND_ATTACK", "Retrocede y confunde.", {"baja": "punteria"}),
+    ("Dominar Terreno", "tierra", 0, "DOUBLE_TEAM", "Usa el relieve.", {"sube": "evasion"}),
+    ("Reforzar Flanco", "normal", 70, "DOUBLE_HIT", "Llegan por un lado.", {}, F),
+    ("Ataque Conjunto", "lucha", 80, "BRICK_BREAK", "Todos a la vez."),
+    ("Red Contención", "normal", 0, "STRING_SHOT", "Corta la huida.", {"baja": "velocidad2"}),
+    ("Gran Rodeo", "normal", 80, "AERIAL_ACE", "Rodea al rival.", {}, F),
+    ("Tambores", "normal", 0, "SWORDS_DANCE", "Sube el ánimo.", {"sube": "ataque"}),
+    ("Vigía Avanzado", "cielo", 0, "FORESIGHT", "Nada se le escapa.", {"punteria": 1}),
+    ("Despliegue Navío", "fuego", 90, "EGG_BOMB", "Un barco dispara.", {}, S),
+    ("Baluarte Puerto", "acero", 0, "BARRIER", "Levanta un parapeto.", {"sube": "defensa2"}),
+    ("Cambio de Filas", "normal", 0, "AGILITY", "Reorganiza sin pausa.", {"sube": "velocidad"}),
+    ("Plan de Desgaste", "sombra", 75, "PURSUIT", "Presiona sin descanso.", {"baja": "defensa"}, F),
+    ("Control del Mar", "mar", 95, "SURF", "La marea, de su lado."),
+    ("Disciplina G-8", "acero", 0, "IRON_DEFENSE", "Orden ante todo.", {"sube": "especial"}),
+    ("Refuerzos", "normal", 100, "FURY_SWIPES", "Llega otro pelotón.", {}, F),
+    ("Estrategia Total", "haki", 130, "GIGA_IMPACT", "El plan completo.", {}, F),
+])
+DRAKE = _sk([
+    ("Tajo de Cadete", "acero", 45, "SLASH", "Un corte de academia."),
+    ("Paso de Guardia", "normal", 0, "HARDEN", "Se cubre al avanzar.", {"sube": "defensa"}),
+    ("Estocada Oficial", "acero", 55, "HORN_ATTACK", "Estocada de manual."),
+    ("Instrucción", "acero", 60, "CUT", "Corta como enseña."),
+    ("Orden: Formación", "normal", 0, "BULK_UP", "Cuadra la fila.", {"sube": "ataque"}),
+    ("Guardia Cerrada", "acero", 0, "IRON_DEFENSE", "No cede ni un paso.", {"sube": "defensa2"}),
+    ("Rompelíneas", "lucha", 75, "BRICK_BREAK", "Abre brecha."),
+    ("Impulso Oficial", "normal", 0, "AGILITY", "Toma la iniciativa.", {"sube": "velocidad"}),
+    ("Carga Conjunta", "lucha", 80, "DOUBLE_HIT", "Carga con los suyos."),
+    ("Temple de Acero", "acero", 0, "HARDEN", "Templa los nervios.", {"sube": "especial"}),
+    ("Tajo Cobertura", "acero", 75, "SLASH", "Corta y se cubre.", {"sube": "defensa"}),
+    ("Presión Avance", "lucha", 85, "ARM_THRUST", "Empuja sin parar."),
+    ("Corte de Desarme", "acero", 70, "METAL_CLAW", "Golpea el arma.", {"baja": "ataque"}),
+    ("Avance General", "normal", 85, "TAKE_DOWN", "Todos adelante."),
+    ("Ráfaga de Filo", "acero", 35, "FURY_CUTTER", "Tajos en ráfaga.", {"multi": 1}),
+    ("Fortaleza G-8", "acero", 0, "BARRIER", "Se planta como un muro.", {"sube": "defensa2"}),
+    ("Corte Implacable", "acero", 95, "NIGHT_SLASH", "Sin segunda vuelta.", {"crit": 1}),
+    ("Llamar Guardia", "normal", 90, "DOUBLE_TEAM", "La guardia responde.", {}, F),
+    ("Cerco Total", "sombra", 90, "PURSUIT", "Cierra la salida.", {"baja": "velocidad"}, F),
+    ("Asalto Táctico", "lucha", 105, "CROSS_CHOP", "Golpe bien medido."),
+    ("Juicio Capitán", "haki", 125, "X_SCISSOR", "El último tajo.", {}, F),
+])
+SHEPHERD = _sk([
+    ("Inspección", "normal", 0, "FORESIGHT", "Mira con lupa.", {"punteria": 1}),
+    ("Revisar Equipo", "normal", 0, "HARDEN", "Nada fuera de sitio.", {"sube": "defensa"}),
+    ("Amonestación", "sombra", 50, "DOUBLE_SLAP", "Una falta grave."),
+    ("Postura Firme", "acero", 0, "IRON_DEFENSE", "Se cuadra.", {"sube": "defensa2"}),
+    ("Orden: Atención", "normal", 0, "GROWL", "El rival se distrae.", {"baja": "ataque"}),
+    ("Evasión Táctica", "normal", 0, "DOUBLE_TEAM", "Se hace a un lado.", {"sube": "evasion"}),
+    ("Tajo Oficial", "acero", 70, "SLASH", "Según reglamento."),
+    ("Tiro de Aviso", "fuego", 70, "EMBER", "Al aire... casi.", {}, S),
+    ("Sello Inspector", "sombra", 75, "KNOCK_OFF", "¡Rechazado!", {}, F),
+    ("Estandarte Naval", "normal", 0, "SWORDS_DANCE", "Alza la bandera.", {"sube": "ataque"}),
+    ("Nota Minuciosa", "normal", 0, "FORESIGHT", "Apunta cada detalle.", {"punteria": 1}),
+    ("Informe Urgente", "cielo", 75, "AIR_CUTTER", "Papeles volando."),
+    ("Reordenamiento", "normal", 0, "AGILITY", "Todo en su sitio.", {"sube": "velocidad"}),
+    ("Toque de Bandera", "acero", 85, "IRON_TAIL", "Golpea con el asta."),
+    ("Disciplina", "acero", 0, "BULK_UP", "Da ejemplo.", {"sube": "especial"}),
+    ("Avance Ordenado", "lucha", 90, "TAKE_DOWN", "Paso a paso."),
+    ("Documentación", "normal", 0, "BARRIER", "Se cubre con papeles.", {"sube": "defensa2"}),
+    ("Reprimenda", "sombra", 95, "DARK_PULSE", "Una bronca severa."),
+    ("Maniobra Rutina", "lucha", 95, "ARM_THRUST", "Lo de siempre."),
+    ("Auditoría Total", "sombra", 110, "NIGHT_SLASH", "No se libra nadie."),
+    ("Inspec. Suprema", "haki", 125, "GIGA_IMPACT", "El veredicto final.", {}, F),
+])
+CENTINELA_NV = _sk([
+    ("Ojo de Vigía", "normal", 0, "FORESIGHT", "Lo ve venir.", {"punteria": 1}),
+    ("Lanza Precisa", "acero", 70, "HORN_ATTACK", "Apunta bien."),
+    ("Lazo de Cuerda", "normal", 0, "STRING_SHOT", "Enreda los pies.", {"baja": "velocidad"}),
+    ("Señal de Alerta", "normal", 0, "GROWL", "Grita la alarma.", {"baja": "ataque"}),
+], _corta)
+MARINO_NV = _sk([
+    ("Corte Naval", "acero", 65, "CUT", "Con el sable."),
+    ("Embestida Naval", "normal", 70, "TACKLE", "Empuja de lleno."),
+    ("Barrido Cubierta", "lucha", 65, "LOW_KICK", "Barre los pies."),
+    ("Golpe de Bota", "normal", 60, "STOMP", "Un pisotón.", {"flinch": 20}),
+], _corta)
+OFICIAL_NV = _sk([
+    ("Orden de Avance", "normal", 0, "BULK_UP", "Da la orden.", {"sube": "ataque"}),
+    ("Tajo de Mando", "acero", 75, "SLASH", "Sablazo de mando."),
+    ("Directiva", "normal", 0, "AGILITY", "Mueve sus piezas.", {"sube": "velocidad"}),
+    ("Reagrupación", "normal", 0, "HARDEN", "Cierran filas.", {"sube": "defensa"}),
+], _corta)
+MECANICO_NV = _sk([
+    ("Ajuste Rápido", "acero", 60, "VICE_GRIP", "Aprieta de más."),
+    ("Bomba de Taller", "fuego", 75, "EGG_BOMB", "Cuidado al suelo.", {}, S),
+    ("Engranaje", "acero", 0, "AGILITY", "Coge revoluciones.", {"sube": "velocidad"}),
+    ("Reparación", "normal", 0, "HARDEN", "Se apaña una coraza.", {"sube": "defensa"}),
+], _corta)
 # los que sacan los dibujos de su lámina: el movimiento de cada técnica (letras de anim_op.c)
 PATRONES_SKY = {q: "".join(f[5] for f in tabla) for q, tabla in (("gedatsu", _GED), ("ohm", _OHM), ("genbo", _GEN),
                                                                  ("raki", _RAK))}
 PATRONES_SKY["satori"] = "".join(f[4] for f in _BOLA)
 
 PERSONAJES = {
+    "jonathan": JONATHAN, "drake": DRAKE, "shepherd": SHEPHERD, "centinela": CENTINELA_NV,
+    "marino_nv": MARINO_NV, "oficial_nv": OFICIAL_NV, "mecanico": MECANICO_NV,
     "enel": ENEL, "satori": SATORI, "shura": SHURA, "gedatsu": GEDATSU, "ohm": OHM, "wyper": WYPER,
     "ganfall": GANFALL, "kamakiri": KAMAKIRI, "braham": BRAHAM, "genbo": GENBO, "raki": RAKI,
     "kalgara": KALGARA, "noland": NOLAND, "yama": YAMA, "hotori": HOTORI, "kotori": KOTORI, "nola": NOLA,
@@ -1576,7 +1673,7 @@ CORTAS = ("russell", "mira", "kato", "vela", "mr13", "friday", "mr9", "trex", "t
           "warusagi", "soldado_al", "rebelde", "tashigi", "koza", "karoo",
           "stronger", "jy_bruto", "jy_espada", "jy_artillero", "jy_grumete", "escarabajo", "reptil", "southbird",
           "hotori", "kotori", "nola", "fuza", "holy", "su", "tiburon_cielo", "pez_cielo", "camaron", "pierre",
-          "ejecutor", "ejecutora", "shandia_a", "shandia_b")
+          "ejecutor", "ejecutora", "shandia_a", "shandia_b", "centinela", "marino_nv", "oficial_nv", "mecanico")
 for _quien, _lista in PERSONAJES.items():
     _n = [t[0] for t in _lista]
     assert _n == sorted(_n) if _quien in CORTAS else _n == NIVELES, _quien
