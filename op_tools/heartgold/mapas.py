@@ -449,6 +449,50 @@ def aligerar_texturas(ruta, trozos, juego, todas):
     print("texturas del exterior %d: %d (%d bytes)" % (juego, len(tex), bytes_tex))
 
 
+# el cielo (juego de área 9): el mar es de nubes y las ruinas, de oro
+NUBE = ((142, 180, 236), (255, 255, 255))           # del tono más oscuro del agua al más claro
+ORO = ((112, 72, 24), (255, 236, 138))
+SUELO_NUBE = ((196, 210, 236), (255, 255, 255))     # la tierra de nube, con algo de relieve
+CIELO_SUELO = {"sea_un": NUBE, "op_losa": ORO, "op_nieve": SUELO_NUBE}
+CIELO_EDIFICIOS = (155, 156, 158, 160)              # las ruinas de Shandora
+
+
+def tenir(ruta, juego, colores):
+    """Cambia las paletas de un paquete de texturas: cada color pasa a la rampa (oscuro, claro) según
+    su luminosidad. 'colores' va por nombre de textura o de paleta (sin el sufijo "_pl")."""
+    paquetes, fnt = nsbmd.narc_leer(open(ruta, "rb").read())
+    tex, plt = nsbmd.texturas(paquetes[juego], nsbmd.u32(paquetes[juego], 16))
+    hechas = 0
+    for nombre, (bandera, datos) in plt.items():
+        rampa = colores.get(nombre) or colores.get(nombre[:-3] if nombre.endswith("_pl") else nombre)
+        if not rampa:
+            continue
+        v = struct.unpack("<%dH" % (len(datos) // 2), datos)
+        luz = [(c & 31) * 3 + ((c >> 5) & 31) * 6 + ((c >> 10) & 31) for c in v]
+        lo, hi = min(luz), max(max(luz), min(luz) + 1)
+        nuevos = []
+        for c, l in zip(v, luz):
+            k = (l - lo) / (hi - lo)
+            r, g, b = (int(round((a + (z - a) * k) / 8.23)) for a, z in zip(*rampa))
+            nuevos.append(r | g << 5 | b << 10 | (c & 0x8000))
+        plt[nombre] = (bandera, struct.pack("<%dH" % len(nuevos), *nuevos))
+        hechas += 1
+    assert hechas, ("nada que teñir", sorted(plt))
+    paquetes[juego] = nsbmd.btx_escribir(tex, plt)
+    with open(ruta, "wb") as f:
+        f.write(nsbmd.narc_escribir(paquetes, fnt))
+    print("paletas del cielo: %d" % hechas)
+
+
+def paletas_de_modelos(destino, ids):
+    """Los nombres de las paletas que traen unos modelos de edificio."""
+    modelos, _ = nsbmd.narc_leer(open(os.path.join(destino, "files", "a", "0", "4", "0"), "rb").read())
+    nombres = set()
+    for m in ids:
+        nombres |= set(nsbmd.texturas(modelos[m], nsbmd.u32(modelos[m], 20))[1])
+    return nombres
+
+
 def usar_matriz(destino, mapa, matriz, area):
     """Apunta la cabecera del mapa a nuestra matriz (src/data/map_headers.h)."""
     ruta = os.path.join(destino, "src", "data", "map_headers.h")
@@ -543,6 +587,8 @@ def construir_mundo(destino, mundo, lands, mats, info, nodos, ruta_tex, todas):
             indices.append(celdas[x, y])
 
     aligerar_texturas(ruta_tex, lands[primer_land:], TEXTURAS_DE_AREA[mundo["area"]], todas)
+    if mundo["area"] == 9:
+        tenir(ruta_tex, TEXTURAS_DE_AREA[9], CIELO_SUELO)
 
     nombre = b"op_mundo"
     matriz = struct.pack("<5B", ancho_m, alto_m, 1, 0, len(nombre)) + nombre
@@ -588,6 +634,9 @@ def construir(destino):
         solo = True       # la memoria de texturas es poca: solo nuestros edificios
         anadir_edificios(destino, juego, sorted({e[0] for isla in mundo["islas"] for e in isla["edificios"]}), solo)
         texturas_de_edificios(destino, juego, solo)
+        if mundo["area"] == 9:
+            tenir(os.path.join(destino, "files", "a", "0", "7", "0"), juego,
+                  {n: ORO for n in paletas_de_modelos(destino, CIELO_EDIFICIOS)})
         for isla in mundo["islas"]:
             usar_matriz(destino, isla["mapa_nombre"], mundo["matriz"], mundo["area"])
         construir_mundo(destino, mundo, lands, mats, info, nodos, ruta_tex, todas)

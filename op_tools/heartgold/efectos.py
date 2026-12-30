@@ -69,6 +69,9 @@ FORMA = {(32, 16): (1, 2), (32, 32): (0, 2), (64, 32): (1, 3), (64, 64): (0, 3)}
 CUADROS = 3
 
 
+from tecnicas import PATRONES_SKY     # las de Skypiea van junto a sus técnicas
+PATRONES.update(PATRONES_SKY)
+
 # ---------------- formatos de sprite de DS ----------------
 def _fichero(magia, version, bloques):
     cuerpo = b"".join(n + struct.pack("<I", len(d) + 8) + d for n, d in bloques)

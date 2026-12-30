@@ -34,13 +34,14 @@ ROTULO = {
     "conomi": "Rumbo a la isla Conomi", "loguetown": "Rumbo a Loguetown", "reverse": "Rumbo al Monte Remolino",
     "cabos": "Rumbo al Cabo del Farero", "whiskey": "Rumbo a Whiskey Peak", "little": "Rumbo a Little Garden",
     "drum": "Rumbo a la Isla de Drum", "alabasta": "Rumbo a Alabasta", "jaya": "Rumbo a Jaya",
+    "skypiea": "Rumbo a Skypiea",
 }
 # sitio que ocupa cada isla en la carta
 CARTA = {
     "foosha": (34, 160), "alvida": (70, 138), "shells": (64, 100), "orange": (108, 84), "syrup": (92, 50),
     "cucharon": (140, 62), "conomi": (146, 118), "loguetown": (190, 138), "reverse": (214, 98), "cabos": (206, 52),
     "whiskey": (236, 78), "little": (234, 122), "drum": (204, 154),
-    "alabasta": (164, 168), "jaya": (120, 166),
+    "alabasta": (164, 168), "jaya": (120, 166), "skypiea": (84, 150),
 }
 
 
@@ -386,6 +387,17 @@ def isla_jaya(im, c):
         d.line((x, 8, x, 112), fill=col, width=3)
     for dx, dy, r in ((-6, 112, 8), (8, 110, 10), (20, 114, 7), (6, 12, 12), (20, 18, 8), (-6, 18, 8)):
         d.ellipse((c + 100 + dx - r, dy - r, c + 100 + dx + r, dy + r), fill=(246, 250, 255))
+
+
+def isla_skypiea(im, c):
+    d = ImageDraw.Draw(im)
+    for x0, x1, y in ((-140, 150, 112), (-110, 120, 124), (-70, 90, 134)):        # el suelo de nubes
+        for x in range(x0, x1, 14):
+            d.ellipse((c + x - 14, y - 10, c + x + 14, y + 10), fill=(246, 250, 255))
+    _bosque(im, c, 20, 96, 104, paso=12)
+    _pon(im, _edificio(97, 0.5), c - 8, 126)                                       # la Puerta del Cielo
+    for x, y, m in ((-96, 112, 282), (-62, 120, 272), (56, 122, 113)):
+        _pon(im, _edificio(m, 0.45), c + x, y)
 
 
 def isla(clave):

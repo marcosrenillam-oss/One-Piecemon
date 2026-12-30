@@ -603,7 +603,11 @@ INTERIORES = {"AZALEA_KURT_HOUSE": "SEQ_GS_C_TAMAMUSHI", "OLIVINE_CAFE": "SEQ_GS
               # Jaya: Mock Town, sus dos locales, el hotel y la casa de Cricket
               "VERMILION": "SEQ_GS_C_TANBA", "VERMILION_CENTRAL_HOUSE": "SEQ_GS_C_TAMAMUSHI",
               "VERMILION_SOUTH_HOUSE": "SEQ_GS_C_TAMAMUSHI", "VERMILION_FISHING_DUDE_HOUSE": "SEQ_GS_C_NIBI",
-              "LAVENDER_SOUTHWEST_HOUSE": "SEQ_GS_C_FUSUBE"}
+              "LAVENDER_SOUTHWEST_HOUSE": "SEQ_GS_C_FUSUBE",
+              # Skypiea: la ciudad del cielo, sus casas y el santuario de Enel
+              "LAVENDER": "SEQ_GS_C_ENJU", "LAVENDER_HOUSE_OF_MEMORIES": "SEQ_GS_C_KIKYOU",
+              "LAVENDER_VOLUNTEER_POKEMON_HOUSE": "SEQ_GS_C_TAMAMUSHI",
+              "LAVENDER_NAME_RATER": "SEQ_GS_TO_SUZU"}
 
 
 def _muda():

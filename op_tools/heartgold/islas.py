@@ -21,6 +21,8 @@ NAVE_AZUL, CASA_PIZARRA, CASA_GABLETE, CASA_GABLETE_2, VILLA_VERDE, CASA_NEVADA 
 CASTILLO, PAGODA, SALON_ROJO, ARCO_BLANCO, ATALAYA, LONJA = 263, 10, 6, 97, 249, 181
 RUINA_1, RUINA_2, TOCON = 156, 160, 193
 MOLINO, TABERNA, CASONA, BARCA, PUESTO, CARTEL, BUZON, MACETA, TRONCOS = 27, 118, 21, 119, 174, 29, 30, 52, 93
+# del cielo: chozas de paja, estatuas, tótems, antorchas, pilares, pedestales
+CHOZA, ESTATUA, TOTEM, ANTORCHA, PILAR, ESTATUA_BLANCA, PEDESTAL = 132, 208, 64, 328, 65, 169, 200
 # adornos del propio juego: la farola (se enciende de noche), el banco y el remolino que gira
 FAROL, BANCO, REMOLINO = 95, 115, 43
 
@@ -1794,6 +1796,206 @@ def jaya():
                 bloqueos=p.bloqueos, adornos=a)
 
 
+def skypiea():
+    """La isla del cielo, según su atlas: el mar de nubes; al sur la Puerta del Cielo; al oeste Angel
+    Island, la ciudad blanca de cúpulas con su playa y sus muelles; al norte la aldea shandian, de
+    chozas sobre las nubes; y al este el Upper Yard, con su bosque, las ruinas doradas de Shandora,
+    el santuario, el altar y el mirador de las nubes."""
+    p = Plano(4, 3, fondo="~")
+    a = []
+    r = random.Random(16)
+
+    def mata(tex, x, z, ancho, alto, caida=8, base=16.0, uv=None):
+        a.append(("mata", tex, x, z, ancho, alto, caida, base, uv or (0, 0, ancho, alto)))
+
+    def camino(c, *puntos):
+        for (x0, z0), (x1, z1) in zip(puntos, puntos[1:]):
+            p.caja(min(x0, x1), min(z0, z1), max(x0, x1) + 3, max(z0, z1) + 3, c)
+
+    def nube(*cajas):
+        """Tierra de nube: cada caja con las esquinas recortadas, para que se vea redondeada."""
+        for x0, z0, x1, z1 in cajas:
+            p.caja(x0, z0 + 2, x1, z1 - 2, "n")
+            p.caja(x0 + 2, z0, x1 - 2, z1, "n")
+            p.caja(x0 + 1, z0 + 1, x1 - 1, z1 - 1, "n")
+
+    def palma(x, z):
+        mata("op_palmera", x + 0.5, z + 0.9, 52, 60, 14, 16.0, (4, 0, 60, 64))
+        p.bloqueos.add((x, z))
+
+    def pieza(modelo, x, z, medio=1, fondo=1):
+        """Objeto del juego de medio*2 x fondo casillas, centrado en x."""
+        p.objeto(modelo, x, z, huella=tuple((dx, -dz) for dx in range(-medio, medio + 1) for dz in range(fondo)))
+
+    # ---- la Puerta del Cielo, al sur, con su campanario y sus banderas
+    nube((30, 76, 54, 90))
+    p.caja(39, 80, 45, 90, "l")
+    p.edificios.append((ARCO_BLANCO, 41.7, 83.5))
+    p.bloqueos.update((x, z) for x in (38, 39, 44, 45) for z in (83, 84))
+    for x in (33, 50):
+        pieza(ESTATUA_BLANCA, x, 80, 0)
+        pieza(ANTORCHA, x, 86, 0)
+    p.objeto(CARTEL, 36, 84)
+
+    # ---- Angel Island: la ciudad blanca
+    nube((6, 34, 48, 62), (10, 30, 40, 40), (8, 56, 46, 68))
+    p.caja(41, 66, 47, 78, "n")                              # el puente de nubes de la Puerta
+    camino("p", (42, 64), (42, 79))
+    p.caja(8, 58, 24, 66, "a")                               # la Playa del Ángel
+    for z in (68, 72):
+        p.caja(28, z - 2, 31, z + 3, "=")
+    p.caja(28, 66, 40, 69, "=")
+    p.caja(36, 68, 39, 75, "=")
+    p.caja(20, 42, 36, 52, "l")                              # la plaza central
+    camino("l", (26, 50), (26, 62), (31, 62), (31, 66))
+    camino("p", (20, 46), (12, 46), (12, 58))
+    camino("p", (34, 46), (46, 46))
+    camino("p", (26, 42), (26, 40))
+    camino("p", (34, 44), (38, 44), (38, 38), (42, 38))
+    camino("p", (20, 44), (16, 44), (16, 38))
+    p.edificio(CASA_CUPULA, 27.5, 37.0, 24, 34, 31, 40)      # el templo de la cúpula
+    p.casa(CASA_BLANCA, 42, 35, "conis")                     # la casa de Conis y Pagaya
+    for x, k in ((16, 35), (12, 40), (44, 52), (14, 53), (42, 59)):
+        p.casa(CASA_BLANCA, x, k)
+    p.edificio(CASA_CUPULA, 40.5, 42.5, 38, 40, 44, 45)
+    p.edificio(CASA_CUPULA, 9.5, 49.0, 7, 46, 12, 51)
+    for x in (18, 22, 34, 38):                               # Lovely Street: los puestos
+        pieza(PUESTO_FRUTA if x % 4 == 2 else PUESTO_FLORES, x, 55, 1)
+    pieza(FUENTE, 27, 47, 1, 2)
+    for x, z in ((21, 43), (34, 43), (21, 50), (34, 50)):
+        p.objeto(FAROL, x, z)
+    for x, z in ((10, 60), (14, 58), (22, 60), (9, 55), (32, 58), (46, 56), (8, 38), (33, 32), (20, 32),
+                 (46, 44), (45, 63), (18, 50), (36, 51)):
+        palma(x, z)
+    p.objeto(CARTEL, 33, 64)
+    p.objeto(CARTEL, 45, 43)
+
+    # ---- el puente de nubes que lleva al Upper Yard
+    p.caja(46, 46, 68, 49, "n")
+    p.caja(46, 47, 68, 48, "p")
+    for x in (50, 62):
+        pieza(ESTATUA_BLANCA, x, 45, 0)
+
+    # ---- la aldea shandian, al norte
+    nube((8, 6, 46, 26), (14, 2, 38, 10))
+    p.caja(20, 14, 34, 22, "l")
+    camino("p", (26, 21), (26, 24))
+    p.caja(35, 24, 41, 33, "n")                              # el puente de nubes a la ciudad
+    camino("p", (36, 22), (36, 33))
+    for x, z, puerta in ((27, 9, "shandia"), (14, 12, None), (40, 12, None), (14, 21, None), (41, 21, None)):
+        p.edificios.append((CHOZA, x + 1.0, z + 0.5))     # el hueco de la puerta queda sobre la casilla x
+        p.bloqueos.update((x + dx, z + dz) for dx in range(-1, 3) for dz in range(-2, 2))
+        p.caja(x - 1, z + 2, x + 2, z + 3, "p")
+        if puerta:
+            p.puertas[puerta] = (x, z + 1)
+            p.bloqueos.discard((x, z + 1))
+    for x in (21, 33):
+        pieza(TOTEM, x, 15, 0)
+        pieza(ANTORCHA, x, 20, 0)
+    for x, z in ((19, 8), (34, 8), (10, 17), (44, 17), (32, 23), (18, 23)):
+        palma(x, z)
+    mata("op_hoguera", 27.5, 17.9, 24, 24, 6)
+    p.bloqueos.add((27, 17))
+    p.objeto(CARTEL, 23, 23)
+
+    # ---- el Upper Yard: tierra de verdad, con su borde de nubes
+    nube((64, 6, 124, 84), (60, 20, 70, 72))
+    for x0, z0, x1, z1 in ((68, 10, 120, 76), (66, 22, 122, 70), (74, 74, 112, 80)):
+        p.caja(x0, z0, x1, z1, ".")
+    camino(":", (67, 46), (76, 46), (76, 58), (92, 58), (92, 70), (92, 74))
+    camino(":", (76, 46), (76, 30), (78, 30), (78, 29))
+    camino(":", (78, 30), (96, 30), (96, 36), (110, 36), (110, 20), (113, 20), (113, 18))
+    camino(":", (92, 58), (110, 58), (110, 36))
+    camino(":", (96, 36), (96, 58))
+
+    # ---- Shandora: la ciudad de oro
+    p.caja(78, 60, 108, 74, "l")
+    camino("l", (92, 58), (92, 74))
+    for x, z, m in ((82, 64, RUINA), (103, 64, RUINA_2), (83, 72, RUINA_1), (102, 72, RUINA)):
+        p.edificio(m, x + 0.5, z + 0.5, x - 3, z - 3, x + 4, z + 3)
+    p.edificio(RUINA_CON_PUERTA, 92.5, 64.0, 89, 61, 96, 67)  # la gran pirámide de ruinas
+    camino("l", (86, 68), (98, 68), (98, 60))
+    camino("l", (86, 68), (86, 60))
+    for x, z in ((89, 71), (96, 71), (80, 68), (107, 68)):
+        pieza(PEDESTAL, x, z, 0)
+
+    # ---- el santuario de Dios, al noroeste del bosque
+    p.caja(70, 14, 88, 31, "l")
+    p.edificio(PALACIO, 78.5, 21.5, 73, 15, 85, 27)
+    p.puertas["santuario"] = (78, 27)
+    for x in (73, 83):
+        pieza(ANTORCHA, x, 29, 0)
+        pieza(ESTATUA, x, 28, 0)
+
+    # ---- el Mirador de las Nubes: una plaza redonda de pilares con su estatua
+    p.caja(94, 24, 104, 33, "l")
+    p.caja(96, 22, 102, 33, "l")
+    pieza(ESTATUA_BLANCA, 99, 25, 0)
+    for x, z in ((96, 23), (102, 23), (95, 27), (103, 27), (96, 31), (102, 31)):
+        pieza(PEDESTAL, x, z, 0)
+
+    # ---- el altar, al nordeste
+    p.caja(108, 10, 120, 20, "l")
+    for x in (109, 118):
+        for z in (11, 17):
+            pieza(PEDESTAL, x, z, 0)
+    pieza(ESTATUA, 114, 12, 0)
+    for x in (111, 117):
+        pieza(ANTORCHA, x, 14, 0)
+
+    # ---- las cascadas contra la pared de piedra
+    p.caja(108, 42, 120, 45, "M")
+    for x in (111.0, 116.5):
+        mata("op_cascada", x, 45.2, 48, 40, 4, 16.0, (0, 0, 32, 64))
+
+    # ---- los claros de las cuatro pruebas
+    for x0, z0, x1, z1 in ((80, 34, 90, 44), (80, 48, 90, 56), (112, 48, 120, 56), (100, 44, 108, 54)):
+        p.caja(x0, z0, x1, z1, ".")
+    camino(":", (84, 40), (94, 40), (96, 40))
+    camino(":", (84, 52), (76, 52))
+    camino(":", (114, 52), (110, 52))
+    camino(":", (102, 48), (96, 48))
+    for x0, z0, x1, z1 in ((101, 45, 104, 47), (105, 49, 107, 52), (101, 51, 103, 53)):
+        p.caja(x0, z0, x1, z1, "A")                          # el pantano
+
+    # ---- hierba alta junto a los caminos (salen animales)
+    for x0, z0, x1, z1 in ((68, 34, 74, 42), (68, 56, 74, 64), (80, 31, 92, 34), (112, 24, 120, 32),
+                           (112, 60, 120, 68), (68, 66, 76, 72)):
+        p.caja(x0, z0, x1, z1, "h", solo=".")
+
+    # ---- el bosque: todo lo que queda de hierba lejos de los caminos
+    claros = ((80, 34, 90, 44), (80, 48, 90, 56), (112, 48, 120, 56), (100, 44, 108, 54))
+    for z in range(10, 80, 2):
+        for x in range(66, 122, 2):
+            if any(x0 <= x < x1 and z0 <= z < z1 for x0, z0, x1, z1 in claros) or r.random() < 0.06:
+                continue
+            # la copa tapa la casilla de arriba: que no sea camino ni claro, o no se te vería
+            if any(p.g[z - 1][x + i] in ":l" or any(x0 <= x + i < x1 and z0 <= z - 1 < z1 for x0, z0, x1, z1 in claros)
+                   for i in (0, 1)):
+                continue
+            if all(p.g[z + j][x + i] == "." and (x + i, z + j) not in p.bloqueos for i in (0, 1) for j in (0, 1)):
+                p.arbol(x, z)
+    for x, z in ((66, 26), (66, 66), (120, 24), (120, 72), (70, 74), (114, 78)):
+        if p.g[z][x] in ".n":
+            palma(x, z)
+    p.objeto(CARTEL, 70, 45)
+    p.objeto(CARTEL, 95, 75)
+
+    # ---- jirones de nube sueltos sobre el mar blanco
+    for x, z, w, h in ((56, 6, 9, 6), (50, 24, 6, 5), (56, 62, 8, 6), (62, 88, 7, 5), (12, 80, 9, 6),
+                       (116, 90, 8, 5), (2, 20, 6, 5), (20, 90, 6, 4), (74, 1, 8, 4), (103, 1, 9, 4)):
+        nube((x, z, x + w, z + h))
+        p.bloqueos.update((i, j) for j in range(z, z + h) for i in range(x, x + w)     # son de adorno: el
+                          if p.g[j][i] == "n")                                          # barco no atraca
+
+    # ---- la orilla del Upper Yard donde se deja el barco
+    p.caja(91, 78, 94, 87, "=")
+
+    return dict(nombre="Skypiea", clave="skypiea", mapa=53, mapa_nombre="MAP_LAVENDER",
+                matriz=None, ancho=4, alto=3, rejilla=p.rejilla(), edificios=p.edificios, puertas=p.puertas,
+                bloqueos=p.bloqueos, adornos=a)
+
+
 COSTA = 8          # casillas de bosque alrededor de cada isla antes de que empiece el mar
 
 
@@ -1883,9 +2085,10 @@ GRAND_LINE = [("map_matrix_0047_D27R0101", 3, enmarcar(whiskey_peak())),
               ("map_matrix_0002_D01R0101", 4, enmarcar(little_garden())),
               ("map_matrix_0003_D02R0101", 5, enmarcar(isla_drum())),
               ("map_matrix_0006_D05R0101", 8, enmarcar(alabasta())),
-              ("map_matrix_0008_D10R0101", 6, enmarcar(jaya()))]
-EDIFICIOS_DE_AREA = {2: 0, 3: 2, 4: 3, 5: 4, 8: 7, 6: 5}
-TEXTURAS_DE_AREA = {2: 2, 3: 3, 4: 4, 5: 5, 8: 8, 6: 6}
+              ("map_matrix_0008_D10R0101", 6, enmarcar(jaya())),
+              ("map_matrix_0005_D02R0103", 9, enmarcar(skypiea()))]
+EDIFICIOS_DE_AREA = {2: 0, 3: 2, 4: 3, 5: 4, 8: 7, 6: 5, 9: 8}
+TEXTURAS_DE_AREA = {2: 2, 3: 3, 4: 4, 5: 5, 8: 8, 6: 6, 9: 9}
 # por dónde se cruza de un mundo al siguiente, en casillas del plano de cada isla (todo agua):
 # "llegada", donde aparece el barco que viene de la isla anterior (por el oeste);
 # "salida", donde aparece el que vuelve desde la isla siguiente (por el este)
@@ -1899,6 +2102,8 @@ GRAND_LINE[2][2]["salida"] = (41, 92)
 GRAND_LINE[3][2]["llegada"] = (58, 94)      # Alabasta: al pie del muelle de Nanohana
 GRAND_LINE[3][2]["salida"] = (66, 94)
 GRAND_LINE[4][2]["llegada"] = (-6, 58)      # Jaya: frente a los muelles de Mock Town
+GRAND_LINE[4][2]["salida"] = (133, 58)      # mar adentro, al este de la casa de Cricket
+GRAND_LINE[5][2]["llegada"] = (-6, 82)      # Skypiea: ante la Puerta del Cielo
 
 
 def _mundo(islas):

@@ -144,6 +144,14 @@ ESCENAS = {
                      base=3, ventana=(0, 0, 186, 146), suelo=96,
                      parches=[(0, (0, 122, 120, 146), (x, y), bool((x // 120 + y // 24) % 2))
                               for y in (48, 72, 96, 120) for x in (0, 120)]),
+    "cielo": dict(lamina="sk_npcs",                # el patio de nubes de Skypiea
+                  paneles=[(845, 567, 1225, 760)],
+                  base=0, ventana=(10, 0, 380, 193), suelo=98, alargo=1.2,
+                  # fuera el rótulo del turno y lo que sobresale de los combatientes del panel
+                  parches=[(0, (76, 0, 150, 27), (3, 0), True), (0, (297, 46, 372, 98), (211, 46), False),
+                           (0, (148, 46, 213, 98), (6, 46), True), (0, (158, 46, 186, 98), (68, 46), False),
+                           (0, (286, 80, 358, 98), (90, 80), False), (0, (186, 66, 200, 97), (208, 66), False)],
+                  retales=(97, [(0, 156, 120, 190), (130, 157, 250, 190), (156, 134, 208, 152)])),
 }
 
 # zonas sin escena en las láminas: se quedan con el fondo original del juego
@@ -154,7 +162,7 @@ DEL_JUEGO = {
                    "PALLET_TOWN_REDS_HOUSE_2F", "PALLET_TOWN_BLUES_HOUSE_2F", "VIRIDIAN_NORTHEAST_HOUSE",
                    "VIRIDIAN_TRAINER_HOUSE_1F", "SAFFRON_FIGHTING_DOJO", "CERULEAN_EAST_HOUSE",
                    "VERMILION_CENTRAL_HOUSE", "VERMILION_SOUTH_HOUSE", "VERMILION_FISHING_DUDE_HOUSE",
-                   "LAVENDER_SOUTHWEST_HOUSE"],
+                   "LAVENDER_SOUTHWEST_HOUSE", "LAVENDER_HOUSE_OF_MEMORIES", "LAVENDER_VOLUNTEER_POKEMON_HOUSE"],
     "BUILDING_2": ["CELADON_GAME_CORNER"],
     "BATTLE_CASTLE": ["BATTLE_FRONTIER_BATTLE_CASTLE"],
     "MOUNTAIN": ["PALLET"],
@@ -171,6 +179,7 @@ ZONAS = {
     "puerto": ("LANCE", "BUILDING", ["GOLDENROD"]),
     "desierto": ("DISTORTION_WORLD", "SAND", ["CERULEAN"]),
     "selva": ("BATTLE_TOWER", "GRASS", ["VERMILION"]),
+    "cielo": ("BATTLE_FACTORY", "BUILDING", ["LAVENDER", "LAVENDER_NAME_RATER"]),
 }
 HORAS = [(1.0, 1.0, 1.0), (1.0, 0.84, 0.72), (0.55, 0.62, 0.86)]     # día, tarde, noche
 
@@ -319,7 +328,7 @@ def _fondos_del_juego(phg):
 
 if __name__ == "__main__":
     if sys.argv[1] == "vista":
-        hoja = Image.new("RGB", (AN * 3 + 4, AL * 2 + 2), "black")
+        hoja = Image.new("RGB", (AN * 3 + 4, (AL + 2) * ((len(ZONAS) + 2) // 3)), "black")
         for k, zona in enumerate(ZONAS):
             idx, pal = _indices(pinta(zona))
             hoja.paste(Image.fromarray(pal[idx - 1]), ((k % 3) * (AN + 2), (k // 3) * (AL + 2)))

@@ -7,7 +7,7 @@ guardar(dir_phg, numero, clave) escribe los PNG de files/poketool/pokegra/pokegr
 """
 import os, shutil, sys
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFilter
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, "..", "sprites"))
@@ -175,6 +175,44 @@ VARIOS.update({
 PIES_AL = PIES_AL + ("bellamy", "bellamy_resorte", "sarquiss", "cricket", "masira", "shoujou", "teach", "burgess",
                      "augur", "docq", "stronger", "jy_bruto", "jy_espada", "jy_artillero", "jy_grumete", "southbird")
 BLANCOS_AL = BLANCOS_AL + ("stronger", "jy_grumete")
+
+
+# Skypiea (heartgold/laminas/sk_*.webp)
+_SK = os.path.join(AQUI, "..", "..", "heartgold", "laminas", "sk_")
+_SKY = {
+    "enel": ("enel", (606, 180, 812, 466), (606, 516, 812, 818)),
+    "amaru": ("enel", (1262, 182, 1514, 462), (1262, 510, 1514, 808)),
+    "satori": ("sacerdotes", (702, 145, 872, 350), (886, 152, 1064, 350)),
+    "shura": ("sacerdotes", (694, 478, 892, 642), (902, 478, 1060, 642)),
+    "gedatsu": ("sacerdotes", (724, 732, 862, 920), (912, 732, 1062, 920)),
+    "ohm": ("sacerdotes", (698, 1046, 872, 1212), (916, 1046, 1056, 1212)),
+    "wyper": ("shandia", (1132, 160, 1264, 302), (1276, 160, 1402, 302)),
+    "kamakiri": ("shandia", (1126, 346, 1270, 484), (1296, 346, 1530, 484)),
+    "braham": ("shandia", (1136, 522, 1282, 658), (1302, 522, 1474, 658)),
+    "genbo": ("shandia", (1132, 688, 1288, 818), (1332, 688, 1484, 818)),
+    "raki": ("shandia", (1138, 866, 1308, 998), (1326, 866, 1484, 998)),
+    "ganfall": ("ganfall", (1104, 172, 1248, 320), (1254, 172, 1392, 320)),
+    "pierre": ("ganfall", (1096, 336, 1250, 470), (1250, 336, 1402, 470)),
+    "pierre_caballo": ("ganfall", (1106, 488, 1228, 628), (1264, 488, 1364, 628)),
+    "pierre_alado": ("ganfall", (1092, 636, 1242, 788), (1246, 636, 1390, 788)),
+    "yama": ("yama", (4, 132, 180, 378), (192, 228, 338, 382)),
+    "hotori": ("npcs", (19, 521, 171, 641), (179, 521, 309, 641)),
+    "kotori": ("npcs", (25, 662, 171, 776), (182, 662, 309, 776)),
+    "noland": ("noland", (1048, 208, 1200, 334), (1292, 208, 1452, 334)),
+    "kalgara": ("noland", (1022, 374, 1218, 542), (1286, 374, 1442, 542)),
+    "nola": ("fauna", (12, 128, 186, 258), (188, 130, 342, 258)),
+    "holy": ("fauna", (1036, 122, 1190, 258), (1214, 126, 1348, 258)),
+    "fuza": ("fauna", (526, 134, 702, 262), (704, 134, 872, 262)),
+    "su": ("fauna", (1166, 586, 1278, 712), (1282, 586, 1398, 712)),
+    "tiburon_cielo": ("bestiario", (954, 236, 1132, 316), (1138, 240, 1284, 316)),
+    "pez_cielo": ("bestiario", (952, 322, 1098, 392), (1146, 322, 1268, 392)),
+    "camaron": ("fauna", (10, 588, 142, 712), (146, 588, 278, 712)),
+    "ejecutor": ("yama", (212, 578, 300, 722), (210, 742, 304, 892)),
+    "ejecutora": ("yama", (400, 578, 472, 722), (396, 742, 474, 892)),
+    "shandia_a": ("yama", (972, 578, 1050, 722), (968, 742, 1054, 892)),
+    "shandia_b": ("yama", (1150, 578, 1232, 722), (1146, 742, 1232, 892)),
+}
+VARIOS.update({n: (_SK + h, f, e) for n, (h, f, e) in _SKY.items()})
 
 
 # los jefes de East Blue que tienen otro estado de combate en su lámina (fases del jefe)
@@ -448,6 +486,72 @@ def _corta(ruta, caja, clave, **kw):
                           tolerancia=TOLERANCIA.get(clave, 17), **kw)
 
 
+def _sobre_oscuro(im):
+    """Una figura blanca y dorada pintada sobre azul noche con rayos: se queda la mancha clara mayor."""
+    a = np.array(im.convert("RGB")).astype(int)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    claro = ((r > 135) & (g > 150)) | ((r > 170) & (g > 110) & (b < 140))
+    # cerrar los surcos del dibujo (dilatar y erosionar) y soltar los hilos de los rayos
+    m = Image.fromarray(np.where(claro, 255, 0).astype(np.uint8), "L")
+    m = m.filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.MinFilter(7))
+    m = m.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MaxFilter(3))
+    fondo = m.copy()
+    ancho, alto = fondo.size
+    for x in range(ancho):                       # lo que no toca el borde queda dentro de la figura
+        for y in (0, alto - 1):
+            if fondo.getpixel((x, y)) == 0:
+                ImageDraw.floodfill(fondo, (x, y), 128)
+    for y in range(alto):
+        for x in (0, ancho - 1):
+            if fondo.getpixel((x, y)) == 0:
+                ImageDraw.floodfill(fondo, (x, y), 128)
+    lleno = np.array(fondo) != 128
+    out = np.dstack([a, np.where(lleno, 255, 0)]).astype(np.uint8)
+    im = _la_mayor(Image.fromarray(out, "RGBA"))
+    return im.crop(im.getbbox())
+
+
+# sin blanco propio abajo: se puede limpiar a fondo el papel entre las piernas
+_SK_PIERNAS = ("enel", "shandia_a", "shandia_b", "genbo", "noland", "kalgara", "pierre_caballo", "wyper", "kamakiri",
+               "braham", "raki")
+
+
+def _sin_fondo(lamina, caja, piernas=False, aros=False, hueco=1):
+    """Recorte para las láminas de Skypiea: muchos blancos del dibujo son casi el color del papel,
+    así que manda el contorno. El papel entra desde el borde hasta lo que no es claro (engordado
+    hueco píxeles para tapar roturas) y el encerrado solo se quita abajo, entre las piernas."""
+    A = np.array(lamina.crop(caja)).astype(int)
+    mx, mn = A.max(axis=2), A.min(axis=2)
+    claro = (mn > 205) & (mx - mn < 45)
+    muro = ~claro
+    for _ in range(hueco):
+        muro = _crece(muro)
+    etq, _ = L._componentes(~muro)
+    borde = set(np.concatenate([etq[0], etq[-1], etq[:, 0], etq[:, -1]])) - {0}
+    fuera = np.isin(etq, list(borde))
+    for _ in range(hueco + 1):
+        fuera |= _crece(fuera) & claro
+    papel = np.median(A[fuera], axis=0)
+    igual = (np.abs(A - papel).max(axis=2) <= 5) & ~fuera
+    etq, tam = L._componentes(igual)
+    for i in range(1, len(tam)):                    # el papel que queda entre las piernas
+        if tam[i] >= 30 and (aros or np.nonzero(etq == i)[0].min() > 0.68 * A.shape[0]):
+            fuera |= etq == i
+    if piernas:
+        etq, tam = L._componentes(claro & ~fuera)
+        for i in range(1, len(tam)):
+            if tam[i] >= 8 and np.nonzero(etq == i)[0].min() > 0.76 * A.shape[0]:
+                fuera |= etq == i
+    a = np.dstack([A, np.where(fuera, 0, 255)]).astype(np.uint8)
+    etq, tam = L._componentes(a[..., 3] > 0)
+    for i in range(1, len(tam)):                    # rayas del marco del panel y motas
+        ys, xs = np.nonzero(etq == i)
+        if min(np.ptp(ys), np.ptp(xs)) <= 5 or tam[i] < 0.02 * max(tam):
+            a[etq == i, 3] = 0
+    im = Image.fromarray(a, "RGBA")
+    return im.crop(im.getbbox())
+
+
 def _piezas(clave, forma):
     if clave == "luffy":
         A = _lamina_luffy()
@@ -471,10 +575,17 @@ def _piezas(clave, forma):
                 piezas = [_sin_rayas(im) for im in piezas]
             fr, es = (_limpia(im, sombra=False, crema_fuera=False) for im in piezas)
             return fr, es, {}
-        if VARIOS[clave][0].startswith((_DR, _AL, _JY)):            # pieles blancas: manda el contorno
+        if VARIOS[clave][0].startswith((_DR, _AL, _JY, _SK)):            # pieles blancas: manda el contorno
             lam = Image.open(VARIOS[clave][0] + ".webp").convert("RGB")
             if clave == "chopper_arm":                  # el borde de su panel toca casi el dibujo
                 lam.paste((252, 248, 238), (1530, 760, lam.width, lam.height))
+            if clave.startswith("amaru"):               # sobre azul noche: manda la luz, no el contorno
+                fr, es = (_sobre_oscuro(lam.crop(c)) for c in VARIOS[clave][1:])
+                return fr, es, {}
+            if VARIOS[clave][0].startswith(_SK):
+                fr, es = (_sin_sombra(_sin_fondo(lam, c, clave in _SK_PIERNAS, clave == "enel", 2 if clave == "kotori" else 1))
+                          for c in VARIOS[clave][1:])
+                return fr, es, {}
             cajas = [c if clave == "warusagi" else recorte.ajusta_caja(lam, c) for c in VARIOS[clave][1:]]
             piezas = [_por_contorno(lam, c, HUECO_DR.get(clave, 1), clave in PIES_DR + PIES_AL) for c in cajas]
             if VARIOS[clave][0].startswith((_AL, _JY)):    # se quita antes de recortar al contenido

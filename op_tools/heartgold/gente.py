@@ -35,7 +35,7 @@ JEFES = [("higuma", "foosha", "Higuma"), ("alvida", "alvida", "Alvida"), ("morga
          ("buggy", "orange", "Buggy"), ("klahadore", "syrup", "Kuro"), ("krieg", "cucharon", "Don Krieg"),
          ("arlong", "conomi", "Arlong"), ("smoker", "loguetown", "Smoker"),
          ("mr5", "whiskey", "Mr. 5"), ("mr3", "little", "Mr. 3"), ("wapol", "drum", "Wapol"),
-         ("crocodile", "alabasta", "Crocodile"), ("bellamy", "jaya", "Bellamy")]
+         ("crocodile", "alabasta", "Crocodile"), ("bellamy", "jaya", "Bellamy"), ("enel", "skypiea", "Enel")]
 NUMERO_DE_JEFE = {j: k for k, (j, _, _) in enumerate(JEFES)}
 JEFE_DE_ISLA = {isla: k for k, (_, isla, _) in enumerate(JEFES)}
 
@@ -124,6 +124,8 @@ MUNECO.update({"robin_al": MUNECO["robin"], "igaram_al": MUNECO["igaram"], "karo
 # Jaya: la banda va como siempre
 MUNECO.update({n + "_jy": MUNECO[n] for n in ("zoro", "nami", "usopp", "sanji", "chopper", "robin")})
 MUNECO["jy_grumete2"] = MUNECO["jy_grumete"]
+MUNECO.update({n + "_sk": MUNECO[n] for n in ("nami", "usopp", "chopper", "vecina")})
+MUNECO["vecino_sk"] = MUNECO["gyoru"]
 
 puertas = {i["clave"]: i["puertas"] for i in ISLAS}
 # en coordenadas del dibujo original, como el resto de MAPAS: desplazar() les suma el margen después
@@ -141,6 +143,7 @@ W = puertas_del_plano("whiskey")
 D = puertas_del_plano("drum")
 A = puertas_del_plano("alabasta")
 J = puertas_del_plano("jaya")
+S = puertas_del_plano("skypiea")
 # para la cinemática de viaje (viaje.py): el número de cada isla
 ORDEN = [i["clave"] for i in ISLAS]
 ORDEN_DE_MAPA = {i["mapa_nombre"]: n for n, i in enumerate(ISLAS)}
@@ -1289,6 +1292,209 @@ MAPAS = {
         carteles=[],
         puertas=[((4, 8), "MAP_VERMILION", 3)],
     ),
+    "skypiea": dict(
+        eventos="050_T05", guion="scr_seq_0767_T05", textos="msg_0475_T05", constantes="event_T05",
+        gente=[
+            # la banda, junto a los muelles de la ciudad blanca
+            ("chopper_sk", 29, 63, DERECHA, MIRA, ["Chopper: ¡Camino sobre las nubes!", "Ven, que te curo."]),
+            ("usopp_sk", 33, 63, IZQUIERDA, QUIETO, ["Usopp: Yo vigilo el barco.", "Aquí arriba no hay fondo."]),
+            ("nami_sk", 23, 57, DERECHA, MIRA, ["Nami: Este mar es de nube.", "No hay carta que lo explique."]),
+            # la Puerta del Cielo
+            ("amazona", 37, 86, DERECHA, QUIETO, ["Amazona: Sellos, cámara y paciencia.", "Así se entra en la isla del cielo."]),
+            ("ganfall", 48, 84, IZQUIERDA, QUIETO, ["Gan Fall: Los cielos no perdonan", "a quien viaja sin escudero."]),
+            ("pierre", 51, 84, IZQUIERDA, QUIETO, ["(El ave moteada te mira y resopla.)"]),
+            # Angel Island
+            ("vecina_sk", 31, 45, DERECHA, MIRA, ["¡Hesó! Así se saluda aquí.", "Prueba: ¡Hesó!"]),
+            ("vecino_sk", 17, 50, DERECHA, MIRA, ["Los dials guardan viento, luz y", "sonido. Sin ellos no sabríamos vivir."]),
+            ("ejecutor", 44, 44, ABAJO, QUIETO, ["Ejecutor: El puente lleva al bosque", "de Dios. Piénsalo dos veces."]),
+            ("ejecutora", 66, 46, IZQUIERDA, QUIETO, ["Ejecutora: Quien pisa el Upper Yard", "acepta las pruebas."]),
+            # la aldea shandian
+            ("wyper", 24, 18, DERECHA, QUIETO, ["Wyper: No me fío de la gente", "de abajo."]),
+            ("genbo", 31, 17, IZQUIERDA, QUIETO, ["Genbo: Mi cañón está cargado.", "Que no se te olvide."]),
+            ("raki", 18, 16, DERECHA, QUIETO, ["Raki: Desde lo alto se ve todo.", "Hasta tus dudas."]),
+            ("shandia_a", 31, 21, IZQUIERDA, QUIETO, ["Guerrero: Las chozas se levantan", "donde la nube aguanta."]),
+            ("shandia_b", 21, 21, DERECHA, QUIETO, ["Guerrera: Cuando suena la campana,", "nadie de aquí se queda quieto."]),
+            # las pruebas del Upper Yard
+            ("satori", 85, 39, ABAJO, QUIETO, ["Satori: ¡Ho ho hooo! ¿Has venido", "a jugar con las bolas?"]),
+            ("hotori", 82, 37, ABAJO, QUIETO, ["Hotori: ¡Somos dos!"]),
+            ("kotori", 88, 37, ABAJO, QUIETO, ["Kotori: ¡Y valemos por cuatro!"]),
+            ("shura", 85, 51, IZQUIERDA, QUIETO, ["Shura: Mira dónde pisas.", "Aquí el aire está lleno de hilos."]),
+            ("fuza", 88, 51, IZQUIERDA, QUIETO, ["(El ave de fuego eriza las plumas.)"]),
+            ("gedatsu", 100, 50, DERECHA, QUIETO, ["Gedatsu: ...", "(Se le ha olvidado respirar.)"]),
+            ("ohm", 116, 51, IZQUIERDA, QUIETO, ["Ohm: Todo camino acaba en una", "puerta de hierro."]),
+            ("holy", 118, 53, IZQUIERDA, QUIETO, ["(El perro blanco se sienta a dos", "patas y te enseña los puños.)"]),
+            ("yama", 81, 31, ABAJO, QUIETO, ["Yama: ¡Alto! La balanza decide", "quién sigue subiendo."]),
+            ("nola", 101, 31, IZQUIERDA, QUIETO, ["(Una serpiente enorme duerme con", "un ojo abierto.)"]),
+        ],
+        cura=("chopper_sk",),
+        relevo="usopp_sk",
+        combates={"ganfall": ("ZAPDOS", 72, "FLAG_OP_000",
+                  ["Gan Fall: Antes de seguir, deja que", "mida tu temple. ¡En guardia!"],
+                  ["Gan Fall: Buen temple. Que el cielo", "te sea propicio."],
+                  ["Gan Fall: Descansa y vuelve."],
+                  ["Gan Fall: La lanza recuerda el golpe."]),
+                  "pierre": ("MOLTRES", 71, "FLAG_OP_001",
+                  ["(Pierre abre las alas. Quiere", "jugar fuerte.)"],
+                  ["(Pierre agacha la cabeza, contento.)"],
+                  ["(Pierre relincha, orgulloso.)"],
+                  ["(Pierre picotea tu sombrero.)"]),
+                  "ejecutor": ("SENTRET", 71, "FLAG_OP_002",
+                  ["Ejecutor: Nadie cruza sin dar", "cuentas. ¡Defiéndete!"],
+                  ["Ejecutor: Pasa. Yo no he visto nada."],
+                  ["Ejecutor: Vuelve por donde viniste."],
+                  ["Ejecutor: Informaré... algún día."]),
+                  "ejecutora": ("FURRET", 71, "FLAG_OP_003",
+                  ["Ejecutora: Las pruebas empiezan", "aquí mismo."],
+                  ["Ejecutora: Esta la has superado."],
+                  ["Ejecutora: Prueba no superada."],
+                  ["Ejecutora: Sigue adelante."]),
+                  "wyper": ("KABUTO", 73, "FLAG_OP_004",
+                  ["Wyper: Si vas a pisar esta tierra,", "demuestra que puedes."],
+                  ["Wyper: ...Pegas en serio. No estorbes", "y nos llevaremos bien."],
+                  ["Wyper: Vuelve al mar."],
+                  ["Wyper: La próxima no será un juego."]),
+                  "genbo": ("SNORLAX", 72, "FLAG_OP_005",
+                  ["Genbo: ¿Aguantas un cañonazo de nube?"],
+                  ["Genbo: Aguantas. Me gusta."],
+                  ["Genbo: Sales volando."],
+                  ["Genbo: Recargo y repetimos."]),
+                  "raki": ("ARTICUNO", 72, "FLAG_OP_006",
+                  ["Raki: A ver si eres tan rápido como", "hablas."],
+                  ["Raki: Buena puntería la tuya."],
+                  ["Raki: Te faltó mirar arriba."],
+                  ["Raki: Cuida la retaguardia."]),
+                  "shandia_a": ("HOOTHOOT", 71, "FLAG_OP_007",
+                  ["Guerrero: ¡Entrena conmigo!"],
+                  ["Guerrero: Aprendo de esta derrota."],
+                  ["Guerrero: Más piernas."],
+                  ["Guerrero: Aquí estaré."]),
+                  "shandia_b": ("NOCTOWL", 71, "FLAG_OP_008",
+                  ["Guerrera: ¿Vienes a mirar o a pelear?"],
+                  ["Guerrera: Vale, has venido a pelear."],
+                  ["Guerrera: Venías a mirar."],
+                  ["Guerrera: Buen combate."]),
+                  "satori": ("FLAREON", 72, "FLAG_OP_009",
+                  ["Satori: ¡Ordeal de las bolas!", "¡Ho ho hooo!"],
+                  ["Satori: ¡Hooo... se me han pinchado", "todas!"],
+                  ["Satori: ¡Ho ho! ¡Explotaste!"],
+                  ["Satori: Ho... sin bolas no hay juego."]),
+                  "hotori": ("MEWTWO", 71, "FLAG_OP_010",
+                  ["Hotori: ¡Dial en mano! ¡Vamos!"],
+                  ["Hotori: ¡Hermano, me han ganado!"],
+                  ["Hotori: ¡Uno a cero!"],
+                  ["Hotori: Sin revancha, sin merienda."]),
+                  "kotori": ("MEW", 71, "FLAG_OP_011",
+                  ["Kotori: ¡Yo vengo a mi hermano!"],
+                  ["Kotori: ¡Ay, que a mí también!"],
+                  ["Kotori: ¡Vengado!"],
+                  ["Kotori: Volveremos con más dials."]),
+                  "shura": ("PORYGON", 72, "FLAG_OP_012",
+                  ["Shura: Ordeal de los hilos. De aquí", "no se sale andando."],
+                  ["Shura: ¿Has cortado mis hilos?"],
+                  ["Shura: Atrapado. Como todos."],
+                  ["Shura: Los volveré a tender."]),
+                  "fuza": ("QUILAVA", 71, "FLAG_OP_013",
+                  ["(Fuza grazna y escupe chispas.)"],
+                  ["(Fuza apaga sus plumas y se echa.)"],
+                  ["(Fuza grazna victoriosa.)"],
+                  ["(Fuza se sacude la ceniza.)"]),
+                  "gedatsu": ("OMANYTE", 72, "FLAG_OP_014",
+                  ["Gedatsu: Ordeal del pantano.", "Espera... ¿yo era de los buenos?"],
+                  ["Gedatsu: Me he hundido en mi propio", "pantano."],
+                  ["Gedatsu: ¿He ganado? Qué sorpresa."],
+                  ["Gedatsu: Tenía los ojos en blanco."]),
+                  "ohm": ("OMASTAR", 73, "FLAG_OP_015",
+                  ["Ohm: Ordeal de hierro. No hay", "salida más que por mí."],
+                  ["Ohm: La puerta... queda abierta."],
+                  ["Ohm: Lo sabía desde el principio."],
+                  ["Ohm: Sigue tu camino."]),
+                  "holy": ("CYNDAQUIL", 71, "FLAG_OP_016",
+                  ["(Holy levanta las patas como un", "boxeador.)"],
+                  ["(Holy se tumba panza arriba.)"],
+                  ["(Holy aúlla contento.)"],
+                  ["(Holy mueve la cola.)"]),
+                  "yama": ("DRAGONITE", 73, "FLAG_OP_017",
+                  ["Yama: ¡Mi balanza dice que pesas", "demasiado poco! ¡A juicio!"],
+                  ["Yama: La balanza... se ha roto."],
+                  ["Yama: Culpable."],
+                  ["Yama: Absuelto, por esta vez."]),
+                  "nola": ("MEGANIUM", 73, "FLAG_OP_018",
+                  ["(Nola abre el otro ojo. Y la boca.)"],
+                  ["(Nola se enrosca y vuelve a dormir.)"],
+                  ["(Nola bosteza, satisfecha.)"],
+                  ["(Nola ronca.)"])},
+        carteles=[
+            (36, 84, ["PUERTA DEL CIELO", "Bienvenidos, viajeros del mar."]),
+            (33, 64, ["ANGEL ISLAND", "La ciudad blanca sobre las nubes."]),
+            (45, 43, ["Al este: el puente del Upper Yard.", "Cruzar es cosa de cada uno."]),
+            (23, 23, ["ALDEA SHANDIAN"]),
+            (70, 45, ["UPPER YARD", "Cuatro pruebas guardan el bosque."]),
+            (95, 75, ["SHANDORA", "La ciudad de oro."]),
+        ],
+        puertas=[(S["conis"], "MAP_LAVENDER_HOUSE_OF_MEMORIES", 0),
+                 (S["shandia"], "MAP_LAVENDER_VOLUNTEER_POKEMON_HOUSE", 0),
+                 (S["santuario"], "MAP_LAVENDER_NAME_RATER", 0)],
+    ),
+    "casa_conis": dict(                                  # la casa de Conis y Pagaya
+        eventos="393_T05R0601", guion="scr_seq_0774_T05R0601", textos="msg_0481_T05R0601",
+        constantes="event_T05R0601",
+        gente=[
+            ("conis", 5, 5, ABAJO, QUIETO, ["Conis: ¡Hesó! Pasad y sentaos.", "Hoy hay fruta de la isla."]),
+            ("pagaya", 7, 5, IZQUIERDA, MIRA, ["Pagaya: Perdón, perdón. Arreglo", "dials y se me va el santo."]),
+            ("su", 3, 6, DERECHA, QUIETO, ["(El zorro de nube se hace el", "dormido.)"]),
+        ],
+        carteles=[],
+        puertas=[((4, 8), "MAP_LAVENDER", 0)],
+    ),
+    "choza_shandia": dict(                               # la choza del jefe shandian
+        eventos="390_T05R0201", guion="scr_seq_0771_T05R0201", textos="msg_0478_T05R0201",
+        constantes="event_T05R0201",
+        gente=[
+            ("jefe_shandia", 5, 4, ABAJO, QUIETO, ["Jefe: Junto al fuego se entrena.", "Mis mejores guerreros te esperan."]),
+            ("aisa", 7, 6, IZQUIERDA, MIRA, ["Aisa: Oigo las voces de todos.", "La tuya hace mucho ruido."]),
+            ("kamakiri", 2, 5, DERECHA, QUIETO, ["Kamakiri: Afilo la hoja."]),
+            ("braham", 8, 4, IZQUIERDA, QUIETO, ["Braham: Parpadea y habrás perdido."]),
+            ("kalgara", 3, 3, ABAJO, QUIETO, ["Kalgara: Un guerrero nunca llega", "tarde a un buen combate."]),
+            ("noland", 7, 3, ABAJO, QUIETO, ["Noland: He recorrido muchos mares.", "Siempre queda algo por ver."]),
+        ],
+        combates={"kamakiri": ("KABUTOPS", 72, "FLAG_OP_019",
+                  ["Kamakiri: ¿Probamos el filo?"],
+                  ["Kamakiri: Se me ha mellado la hoja."],
+                  ["Kamakiri: Un corte limpio."],
+                  ["Kamakiri: Vuelve cuando quieras."]),
+                  "braham": ("AERODACTYL", 72, "FLAG_OP_020",
+                  ["Braham: A ver quién dispara antes."],
+                  ["Braham: Tú. Por poco."],
+                  ["Braham: Yo. Como siempre."],
+                  ["Braham: Buenos reflejos."]),
+                  "kalgara": ("BAYLEEF", 74, "FLAG_OP_021",
+                  ["Kalgara: ¡Muéstrame tu orgullo!"],
+                  ["Kalgara: Eso es un corazón firme."],
+                  ["Kalgara: Levántate y prueba otra vez."],
+                  ["Kalgara: Me has recordado a alguien."]),
+                  "noland": ("CHIKORITA", 74, "FLAG_OP_022",
+                  ["Noland: Un explorador también sabe", "defenderse. ¿Listo?"],
+                  ["Noland: Magnífico. Lo anotaré."],
+                  ["Noland: Aún te queda camino."],
+                  ["Noland: Buen viaje, compañero."])},
+        carteles=[],
+        puertas=[((4, 9), "MAP_LAVENDER", 1)],
+    ),
+    "santuario": dict(                                   # el santuario de Dios, en lo alto
+        eventos="392_T05R0401", guion="scr_seq_0773_T05R0401", textos="msg_0480_T05R0401",
+        constantes="event_T05R0401",
+        gente=[
+            ("enel", 15, 16, ABAJO, QUIETO, ["Enel: Los rayos obedecen a un solo", "dueño. ¿Algo más?"]),
+        ],
+        fases={"enel": [("JOLTEON", ["Enel: Basta de juegos, mortal.", "Mira lo que es un dios: ¡AMARU!"])]},
+        combates={"enel": ("VAPOREON", 74, "FLAG_OP_023",
+                  ["Enel: ¿Una banda del mar azul en mi", "santuario? Arrodillaos."],
+                  ["Enel: ¿Goma...? ¡Los dioses no", "caen ante una goma!"],
+                  ["Enel: Así castiga el cielo."],
+                  ["Enel: ..."])},
+        carteles=[],
+        puertas=[((15, 24), "MAP_LAVENDER", 2)],
+    ),
 }
 
 
@@ -1562,7 +1768,8 @@ def escribir(destino, clave, m):
             return ""
         k = NUMERO_DE_JEFE[jefe]
         return ("\tGiveBadge %d\n\tPlayFanfare SEQ_ME_BADGE\n\tNPCMsg %s\n\tWaitFanfare\n\tWaitButton\n\tCloseMsg\n"
-                % (k, mensaje(["¡Has ganado la bandera pirata", "de %s! (%d de %d)" % (banderas.NOMBRES[k], k + 1, len(banderas.NOMBRES)),
+                % (k, mensaje(["¡Has ganado la bandera pirata", "%s! (%d de %d)" % (("del " + banderas.NOMBRES[k][3:]) if banderas.NOMBRES[k].startswith("el ")
+                                                       else "de " + banderas.NOMBRES[k], k + 1, len(banderas.NOMBRES)),
                                "La banda ya puede llegar", "al nivel %d." % banderas.TOPES[k + 1]])))
 
     def recuerdo(jefe):
@@ -1748,6 +1955,11 @@ VESTIDOS = {
     "MAP_VERMILION_SOUTH_HOUSE": ("MAP_ECRUTEAK_DANCE_THEATER", PROPIOS),
     "MAP_VERMILION_FISHING_DUDE_HOUSE": ("MAP_BLACKTHORN_WEST_HOUSE", PROPIOS),
     "MAP_LAVENDER_SOUTHWEST_HOUSE": ("MAP_NEW_BARK_SOUTHWEST_HOUSE", PROPIOS),
+    "MAP_LAVENDER": ("MAP_NEW_BARK", PROPIOS + ("areaDataBank", "matrixId")),     # Skypiea
+    "MAP_LAVENDER_HOUSE_OF_MEMORIES": ("MAP_NEW_BARK_SOUTHWEST_HOUSE", PROPIOS),
+    "MAP_LAVENDER_VOLUNTEER_POKEMON_HOUSE": ("MAP_AZALEA_CHARCOAL_KILN",        # la choza: leña y tablas
+                                             PROPIOS),
+    "MAP_LAVENDER_NAME_RATER": ("MAP_BELL_TOWER_ROOF", PROPIOS),
 }
 
 
@@ -1768,14 +1980,28 @@ def vestir_mapas(destino):
     for mapa, (molde, propios) in VESTIDOS.items():
         nuevo, viejo = campos(molde), campos(mapa)
         nuevo.update({k: viejo[k] for k in propios if k in viejo})
-        if mapa not in ("MAP_PALLET", "MAP_VIRIDIAN", "MAP_PEWTER", "MAP_CERULEAN", "MAP_VERMILION") and "mapsec" in propios:
+        if mapa not in ("MAP_PALLET", "MAP_VIRIDIAN", "MAP_PEWTER", "MAP_CERULEAN", "MAP_VERMILION",
+                        "MAP_LAVENDER") and "mapsec" in propios:
             nuevo["mapsec"] = "MAPSEC_PALLET_TOWN"
         i, j = bloque(mapa)
         s = s[:i] + "".join("\n        .%s = %s," % kv for kv in nuevo.items()) + "\n    " + s[j:]
     open(ruta, "w").write(s)
 
 
+def banderas_propias(destino):
+    """Las banderas libres del juego se han acabado: FLAG_OP_nnn usa el tramo de entrenadores (que aquí
+    no hay: todos los combates son de guion)."""
+    ruta = os.path.join(destino, "include", "constants", "flags.h")
+    s = open(ruta).read()
+    if "FLAG_OP_000" not in s:
+        bloque = "".join("#define FLAG_OP_%03d (TRAINER_FLAG_BASE + 0x1B0 + %d)\n" % (k, k) for k in range(256))
+        marca = "#define FLAG_TRAINER(tr)  (TRAINER_FLAG_BASE + (tr))\n"
+        assert marca in s
+        open(ruta, "w").write(s.replace(marca, marca + "\n// One-Piecemon\n" + bloque))
+
+
 def main(destino):
+    banderas_propias(destino)
     for clave, m in MAPAS.items():
         escribir(destino, clave, m)
         print("gente de %-8s %2d personas, %d carteles" % (clave, len(m["gente"]), len(m["carteles"])))
@@ -1801,6 +2027,9 @@ def main(destino):
     for mapa in ("MAP_VERMILION_CENTRAL_HOUSE", "MAP_VERMILION_SOUTH_HOUSE", "MAP_VERMILION_FISHING_DUDE_HOUSE",
                  "MAP_LAVENDER_SOUTHWEST_HOUSE"):
         cambiar_zona(destino, mapa, "MAPSEC_VERMILION_CITY")
+    nombre_de_mapa(destino, "Lavender Town", "Skypiea")
+    for mapa in ("MAP_LAVENDER_HOUSE_OF_MEMORIES", "MAP_LAVENDER_VOLUNTEER_POKEMON_HOUSE", "MAP_LAVENDER_NAME_RATER"):
+        cambiar_zona(destino, mapa, "MAPSEC_LAVENDER_TOWN")
     nombre_de_mapa(destino, "Lake of Rage", "Monte Remolino")
     nombre_de_mapa(destino, "Blackthorn City", "Cabo del Farero")
     si_no(destino)

@@ -1,4 +1,4 @@
-# Cómo jugar One-Piecemon (versión HeartGold: East Blue y Grand Line hasta Jaya)
+# Cómo jugar One-Piecemon (versión HeartGold: East Blue y Grand Line hasta Skypiea)
 
 El juego se reparte como **parche**: un archivo que solo contiene los cambios. La ROM no
 se publica nunca.
@@ -42,6 +42,8 @@ xdelta3 -d -s HeartGold.nds one-piecemon.xdelta one-piecemon.nds
   desembarca en el puerto de Nanohana, al sur.
 - Desde Alabasta, con la bandera de Crocodile, navega hacia el este para ir a Jaya. Se
   desembarca en los muelles de Mock Town, al oeste.
+- Desde Jaya, con la bandera de Bellamy, navega hacia el este para ir a Skypiea, la isla del
+  cielo. Se desembarca en la Puerta del Cielo, al sur.
 - A los jefes se les desafía hablando con ellos.
 
 ## Jefes, banderas y niveles
@@ -65,13 +67,15 @@ pasar del nivel máximo de la isla (lo avisan el cartel del puerto y la llegada 
 | Isla de Drum | Wapol, 60 (tres formas) | 60 | 70 |
 | Alabasta | Crocodile, 70 (dos fases) | 70 | 72 |
 | Jaya | Bellamy, 72 (dos fases) | 72 | 74 |
+| Skypiea | Enel, 74 (dos fases) | 74 | 76 |
 
 - Un jefe vencido deja que su experiencia llegue hasta el nivel siguiente.
 - Los tripulantes que no pelean reciben la mitad de la experiencia.
 - Tras cada bandera hay un recuerdo en sepia: se pasa con A o B.
 - A partir de la novena bandera, la ficha del capitán añade una segunda fila.
 - Luffy cambia de forma en los niveles 20, 35, 50 y 65, así que las cinco se ven con lo que hay
-  hecho (el tope actual es 74). Su muñeco del mapa cambia con él.
+  hecho (el tope actual es 76). Su muñeco del mapa cambia con él.
+- Luffy es de goma: los ataques de rayo no le hacen nada, en ninguna de sus formas.
 
 ## Ambiente de las islas
 
@@ -119,6 +123,7 @@ Donde tus láminas traen escenas de combate, el fondo sale de ellas (quitando pe
 | Loguetown | Smoker |
 | Alabasta | Fauna de Alabasta |
 | Jaya (fuera) | Fauna de Jaya |
+| Skypiea (fuera) | Escena del cielo de tu lámina de personajes |
 
 En los demás sitios se ve el fondo original del juego (pradera, ciudad, montaña, bosque, nieve o
 interior). Si me pasas escenas de esos sitios, las pongo.
@@ -232,3 +237,14 @@ Cada estado sube unas cosas más que otras: GUARD aguanta, ARM pega, WALK es rá
 - En medio queda la selva, con el pájaro del sur, un escarabajo enorme y reptiles. En las manchas
   de hierba alta hay combates al azar.
 - El jefe es Bellamy, en el Wild Cherry. Pelea en dos fases.
+
+## Skypiea
+
+- **Angel Island**, al oeste: la plaza, la casa de Conis y Pagaya y los puestos. Chopper cura,
+  Usopp hace los relevos y Nami os espera junto al puerto.
+- Al norte, cruzando el puente de nubes, está la **aldea shandian**, con la choza del jefe.
+- Al este está el **Upper Yard**: las cuatro pruebas (Satori y sus hermanos, Shura, Gedatsu y
+  Ohm), Shandora, la ciudad de oro, y el Mirador de las Nubes.
+- En las manchas de hierba alta salen al azar un camarón, un pez y un tiburón del cielo.
+- El jefe es Enel, en el santuario de lo alto. Pelea en dos fases. Sus golpes con el bastón sí
+  duelen a Luffy; sus rayos, no.

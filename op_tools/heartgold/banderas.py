@@ -12,12 +12,12 @@ from PIL import Image
 # nivel máximo de la tripulación según las banderas ganadas (de 0 a 8): un par de niveles por encima
 # del jefe que toca; con las ocho del East Blue, 45, que es cuando Luffy puede llegar a Gear 2.
 # De la novena en adelante, las de la Grand Line (medallas 9 a 12 del juego)
-TOPES = [9, 13, 18, 22, 26, 30, 34, 37, 45, 52, 60, 70, 72, 74]
+TOPES = [9, 13, 18, 22, 26, 30, 34, 37, 45, 52, 60, 70, 72, 74, 76]
 
 # en el orden de las medallas (= orden de los jefes)
 NOMBRES = ["la Montaña", "la Maza de Hierro", "el Hacha", "la Función", "la Noche", "la Armadura",
            "el Canal", "el Humo", "la Pólvora", "la Cera", "el Invierno", "la Arena",
-           "el Resorte"]
+           "el Resorte", "el Trueno"]
 
 #          transparente   borde          negro         blanco           hueso           rojo
 PALETA = [(0, 0, 0), (32, 24, 24), (56, 56, 72), (248, 248, 248), (200, 200, 208), (216, 56, 48),
@@ -66,7 +66,7 @@ def _pinta(a, dibujo, x, y, color):
 
 def pano(k):
     """La tela (24x19) de la bandera k, sin ondear."""
-    fondo = [MADERA, ROSA, AZUL, ROJO, NEGRO, VERDE, MAR, GRIS, GRANATE, MORADO, PLATA, ORO, VERDE][k]
+    fondo = [MADERA, ROSA, AZUL, ROJO, NEGRO, VERDE, MAR, GRIS, GRANATE, MORADO, PLATA, ORO, VERDE, AZUL][k]
     a = np.full((19, 24), fondo, np.uint8)
     if k == 0:                                               # montañas al pie
         for x in range(24):
@@ -114,6 +114,12 @@ def pano(k):
             for y in range(2, 18):
                 x = x0 + (0, 1, 2, 3, 2, 1)[y % 6]
                 a[y, x:x + 2] = PLATA
+    if k == 13:                                              # nubes abajo y dos chispas
+        y, x = np.mgrid[0:19, 0:24]
+        for cx, cy, r in ((2, 18, 4), (8, 19, 4), (15, 19, 4), (22, 18, 4)):
+            a[(x - cx) ** 2 + (y - cy) ** 2 <= r * r] = BLANCO
+        for x0 in (1, 19):
+            _pinta(a, ["..##", ".##.", "###.", ".##.", "##..", "#..."], x0, 1, ORO)
     if k == 2:
         _pinta(a, HACHAS, 4, 6, PLATA)
     else:

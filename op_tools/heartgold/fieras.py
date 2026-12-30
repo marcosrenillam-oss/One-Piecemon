@@ -37,10 +37,13 @@ ZONAS = {
                  [(41, 61, 47, 65), (64, 68, 70, 72), (79, 45, 85, 49), (59, 36, 65, 40), (100, 61, 106, 65)]),
     # en Jaya la hierba alta ya está en su plano (islas.jaya): el escarabajo, el reptil y un artillero
     "jaya": ("R34", 64, ("LAPRAS", "DITTO", "MAGIKARP"), []),
+    # en Skypiea igual: la fauna del cielo de tus láminas (camarón, pez y tiburón de las nubes)
+    "skypiea": ("R35", 68, ("CROCONAW", "FERALIGATR", "TOTODILE"), []),
     "whiskey": ("T01", 36, ("SPEAROW", "EKANS", "FEAROW"), [(64, 42, 72, 46), (105, 50, 111, 55), (36, 61, 40, 65)]),
 }
 # los dos pueblos cuyo mapa original no tenía encuentros usan el banco de una ruta que aquí no existe
-BANCOS_PRESTADOS = {"AZALEA": "R29", "GOLDENROD": "R30", "VIRIDIAN": "R31", "PEWTER": "R32", "CERULEAN": "R33", "VERMILION": "R34"}
+BANCOS_PRESTADOS = {"AZALEA": "R29", "GOLDENROD": "R30", "VIRIDIAN": "R31", "PEWTER": "R32", "CERULEAN": "R33", "VERMILION": "R34",
+                   "LAVENDER": "R35"}
 FRECUENCIA = 20
 
 

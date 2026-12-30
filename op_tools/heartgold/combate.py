@@ -36,6 +36,7 @@ TIPO = dict(normal=0, lucha=1, cielo=2, veneno=3, tierra=4, acero=8, fuego=10, m
             haki=14, hielo=15, sombra=17)
 NORMAL, LUCHA, VENENO, ACERO, AGUA, PSIQUICO, SINIESTRO = 0, 1, 3, 8, 11, 14, 17      # TYPE_*
 PLANTA_T = 12
+CIELO, FUEGO, RAYO = 2, 10, 13
 FISICO, ESTADO = 0, 2
 
 # técnica: clave -> (movimiento que cede el sitio, nombre, tipo, potencia, precisión, PP, extra, descripción)
@@ -237,13 +238,47 @@ ESPECIES.update({
 ESPECIES["SEADRA"]["sprite"] = ("bellamy_resorte", "base")
 
 
+# ---- Skypiea ----
+ESPECIES.update({
+    "VAPOREON": _jefe("ENEL", "enel", 80, (140, 110, 90, 125, 140, 100), (RAYO, RAYO), 255),
+    "FLAREON": _jefe("SATORI", "satori", 72, (125, 90, 85, 70, 95, 85), (PSIQUICO, NORMAL), 240),
+    "PORYGON": _jefe("SHURA", "shura", 78, (95, 115, 85, 115, 90, 75), (CIELO, ACERO), 245),
+    "OMANYTE": _jefe("GEDATSU", "gedatsu", 80, (110, 100, 95, 80, 100, 85), (NORMAL, CIELO), 245),
+    "OMASTAR": _jefe("OHM", "ohm", 80, (105, 130, 105, 95, 70, 90), (ACERO, LUCHA), 250),
+    "KABUTO": _jefe("WYPER", "wyper", 76, (115, 125, 90, 105, 85, 85), (FUEGO, LUCHA), 255),
+    "KABUTOPS": _jefe("KAMAKIRI", "kamakiri", 76, (90, 115, 75, 110, 80, 65), (FUEGO, ACERO), 230),
+    "AERODACTYL": _jefe("BRAHAM", "braham", 76, (90, 80, 70, 115, 110, 70), (NORMAL, RAYO), 230),
+    "SNORLAX": _jefe("GENBO", "genbo", 80, (140, 105, 100, 45, 95, 80), (LUCHA, FUEGO), 235),
+    "ARTICUNO": _jefe("RAKI", "raki", 74, (85, 80, 65, 100, 105, 75), (NORMAL, NORMAL), 220),
+    "ZAPDOS": _jefe("GAN FALL", "ganfall", 80, (105, 110, 115, 70, 75, 95), (ACERO, CIELO), 240),
+    "MOLTRES": _jefe("PIERRE", "pierre", 70, (90, 80, 65, 100, 70, 70), (CIELO, NORMAL), 180),
+    "DRAGONITE": _jefe("YAMA", "yama", 80, (150, 120, 100, 50, 60, 80), (LUCHA, LUCHA), 240),
+    "MEWTWO": _jefe("HOTORI", "hotori", 66, (95, 75, 75, 80, 100, 75), (NORMAL, FUEGO), 180),
+    "MEW": _jefe("KOTORI", "kotori", 66, (95, 75, 75, 85, 95, 75), (NORMAL, CIELO), 180),
+    "CHIKORITA": _jefe("NOLAND", "noland", 76, (115, 120, 100, 85, 75, 95), (ACERO, NORMAL), 255),
+    "BAYLEEF": _jefe("KALGARA", "kalgara", 80, (125, 135, 95, 90, 60, 80), (ACERO, LUCHA), 255),
+    "MEGANIUM": _jefe("NOLA", "nola", 80, (140, 100, 90, 70, 60, 80), (NORMAL, NORMAL), 230),
+    "CYNDAQUIL": _jefe("HOLY", "holy", 70, (90, 90, 70, 80, 40, 65), (NORMAL, LUCHA), 180),
+    "QUILAVA": _jefe("FUZA", "fuza", 74, (90, 85, 70, 100, 90, 70), (FUEGO, CIELO), 200),
+    "TYPHLOSION": _jefe("SU", "su", 52, (70, 55, 55, 95, 60, 65), (NORMAL, CIELO), 140),
+    "TOTODILE": _jefe("T. CELESTE", "tiburon_cielo", 70, (90, 95, 70, 80, 45, 55), (AGUA, CIELO), 180),
+    "CROCONAW": _jefe("PEZ CIELO", "pez_cielo", 66, (80, 75, 60, 90, 50, 55), (AGUA, CIELO), 160),
+    "FERALIGATR": _jefe("CAMARÓN", "camaron", 80, (110, 110, 100, 55, 60, 75), (AGUA, AGUA), 210),
+    "SENTRET": _jefe("EJECUTOR", "ejecutor", 72, (85, 90, 75, 70, 70, 65), (ACERO, NORMAL), 180),
+    "FURRET": _jefe("EJECUTORA", "ejecutora", 72, (80, 85, 70, 90, 70, 65), (ACERO, CIELO), 180),
+    "HOOTHOOT": _jefe("GUERRERO", "shandia_a", 72, (90, 95, 75, 80, 60, 65), (LUCHA, NORMAL), 180),
+    "NOCTOWL": _jefe("GUERRERA", "shandia_b", 72, (80, 80, 65, 95, 80, 65), (NORMAL, LUCHA), 180),
+})
+
+
 # los jefes que dan bandera pelean con un 20 % más en todo: así el tope de nivel cuenta
 ESPECIES["GLOOM"]["sprite"] = ("mr3cera", "base")      # la armadura: mismas técnicas, otro dibujo
 
 ESPECIES_JEFE = ("SQUIRTLE", "WARTORTLE", "BLASTOISE", "CATERPIE", "METAPOD", "BUTTERFREE", "WEEDLE", "KAKUNA",
                  "NIDOQUEEN", "ODDISH", "GLOOM", "PERSIAN", "PSYDUCK", "GOLDUCK",
                  "MACHOP", "MACHOKE", "MACHAMP", "BELLSPROUT", "WEEPINBELL", "VICTREEBEL", "TENTACOOL",
-                 "TENTACRUEL", "GEODUDE", "GRAVELER", "GOLEM", "PONYTA", "RAPIDASH", "HORSEA", "SEADRA", "GOLDEEN")
+                 "TENTACRUEL", "GEODUDE", "GRAVELER", "GOLEM", "PONYTA", "RAPIDASH", "HORSEA", "SEADRA", "GOLDEEN",
+                 "VAPOREON", "FLAREON", "PORYGON", "OMANYTE", "OMASTAR", "KABUTO")
 for _hueco in ESPECIES_JEFE:
     ESPECIES[_hueco]["stats"] = tuple(min(255, x * 6 // 5) for x in ESPECIES[_hueco]["stats"])
 pulsera.especies(ESPECIES)     # los estados de la PULSERA
@@ -251,7 +286,10 @@ pulsera.especies(ESPECIES)     # los estados de la PULSERA
 ESTADOS_DE_JEFE = (("RHYHORN", "CATERPIE", "BUGGY", "buggy_festival", 72),
                    ("RHYDON", "CATERPIE", "MINI BUGGY", "buggy_mini", 64),
                    ("CHANSEY", "KAKUNA", "SMOKER", "smoker_parcial", 76),
-                   ("TANGELA", "KAKUNA", "HUMO TOTAL", "smoker_humo", 78))
+                   ("TANGELA", "KAKUNA", "HUMO TOTAL", "smoker_humo", 78),
+                   ("JOLTEON", "VAPOREON", "AMARU", "amaru", 80),
+                   ("DRATINI", "MOLTRES", "PIERRE C.", "pierre_caballo", 76),
+                   ("DRAGONAIR", "MOLTRES", "PEGASO", "pierre_alado", 80))
 for _hueco, _base, _nombre, _dibujo, _alto in ESTADOS_DE_JEFE:
     ESPECIES[_hueco] = dict(ESPECIES[_base], nombre=_nombre, sprite=(_dibujo, "base"), alto=_alto, icono=None)
 ESPECIES_JEFE += tuple(e[0] for e in ESTADOS_DE_JEFE)
@@ -284,7 +322,7 @@ BAJA = {("accuracy", 1): "SAND_ATTACK", ("accuracy", 2): "SMOKE_SCREEN", ("attac
 EN_CASTELLANO = {"punteria": "accuracy", "ataque": "attack", "velocidad": "speed", "defensa": "defense",
                  "defensa2": "defense", "velocidad2": "speed", "ataque2": "attack", "punteria2": "accuracy"}
 SUBE = {"evasion": "DOUBLE_TEAM", "defensa": "HARDEN", "defensa2": "IRON_DEFENSE", "ataque": "MEDITATE",
-        "ataque2": "SWORDS_DANCE", "velocidad": "AGILITY", "especial": "NASTY_PLOT"}
+        "ataque2": "SWORDS_DANCE", "velocidad": "AGILITY", "velocidad2": "AGILITY", "especial": "NASTY_PLOT"}
 
 
 def _efecto(clase, precision, extra):
@@ -540,7 +578,8 @@ def movimientos(phg, ids):
 assert not [e["nombre"] for e in ESPECIES.values() if len(e["nombre"]) > 10], \
     [e["nombre"] for e in ESPECIES.values() if len(e["nombre"]) > 10]
 
-MUJERES = ("nami", "alvida", "missmonday", "valentine", "robin", "mira", "vela", "friday", "goldenweek")
+MUJERES = ("nami", "alvida", "missmonday", "valentine", "robin", "mira", "vela", "friday", "goldenweek",
+           "raki", "ejecutora", "shandia_b")
 
 
 # El juego guarda cada técnica aprendida en 16 bits (9 para el número: como mucho 511) y aquí
@@ -834,6 +873,22 @@ def perder_contra_jefes(phg):
         open(p, "w").write(s)
 
 
+def cuerpo_de_goma(phg):
+    """Luffy es de goma: las técnicas de rayo no le hacen nada (sirve contra Enel; el bastón, sí)."""
+    ruta = os.path.join(phg, "src", "battle", "overlay_12_0224E4FC.c")
+    s = open(ruta).read()
+    a = ("    if (CheckBattlerAbilityIfNotIgnored(ctx, battlerIdAttacker, battlerIdTarget, ABILITY_LEVITATE) == TRUE "
+         "&& moveType == TYPE_GROUND && itemTarget != HOLD_EFFECT_SPEED_DOWN_GROUNDED) {\n")
+    assert s.count(a) == 1
+    goma = " || ".join("ctx->battleMons[battlerIdTarget].species == SPECIES_%s" % k
+                       for k, e in ESPECIES.items() if e["sprite"][0] == "luffy")
+    s = s.replace(a, "    if (moveType == TYPE_ELECTRIC && (%s)) { // One-Piecemon: cuerpo de goma\n"
+                     "        *moveStatusFlag |= MOVE_STATUS_NO_EFFECT;\n    } else " % goma + a.lstrip())
+    if '#include "constants/species.h"' not in s:
+        s = '#include "constants/species.h"\n' + s
+    open(ruta, "w").write(s)
+
+
 def construir(phg):
     numeros = _constantes(phg, "species.h", "SPECIES_")
     movs = _constantes(phg, "moves.h", "MOVE_")
@@ -848,6 +903,7 @@ def construir(phg):
     sin_entrenador(phg)
     sin_acompanante(phg)
     perder_contra_jefes(phg)
+    cuerpo_de_goma(phg)
     experiencia(phg)
     topes_y_reparto(phg)
     nombres_largos(phg)

@@ -280,6 +280,11 @@ RECUERDOS = [
          "Luffy: ¡Makino, hay tierra arriba!"],
         ["Makino: Pues algún día subes", "y me cuentas cómo es.", "", "No se rió. Por eso me",
          "acuerdo tan bien."]]),
+    (cuarto, [(LUFFY, 100, 180, 2, 4), (MAKINO, 180, 180, 3, 8)], "Contar los truenos", [
+        ["Una noche de tormenta", "no había quien durmiera.", "", "Makino: Cuenta despacio entre",
+         "el relámpago y el trueno."],
+        ["Luffy: ¡Uno, dos... tres!", "Makino: Si el número crece,", "es que ya se va.", "",
+         "Desde entonces, cuento."]]),
 ]
 
 

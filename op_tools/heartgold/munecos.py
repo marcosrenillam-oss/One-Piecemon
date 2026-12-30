@@ -460,6 +460,69 @@ ALTO.update({"igaram": 31, "missmonday": 31, "mr5": 31, "valentine": 29, "robin"
 ALTO = {n: (v if n == "luffy" else max(21, round(v * 0.9))) for n, v in ALTO.items()}
 
 
+# ---- Skypiea: los muñecos salen de los fotogramas de mapa de las láminas ----
+def _de(ancho, v):
+    return tuple(round(n * 1400 / ancho) for n in v)
+
+
+def _sueltas(nombre, lamina, ancho, por_dir, caja):
+    """por_dir: {dirección: (x1, x2, x3, y)} o {dirección: (x, y1, y2, y3)} si van en columna;
+    el del medio es el de estar quieto."""
+    casillas = {}
+    for d, v in por_dir.items():
+        if d.endswith("|"):
+            x, ys = v[0], v[1:]
+            casillas[d[:-1]] = [(_de(ancho, (x,))[0], _de(ancho, (y,))[0]) for y in ys]
+        else:
+            xs, y = v[:3], v[3]
+            casillas[d] = [(_de(ancho, (x,))[0], _de(ancho, (y,))[0]) for x in xs]
+    DS[nombre] = (lamina, None, casillas, _de(ancho, caja))
+    SOMBRA_AZUL.add(nombre)
+
+
+def _cuatro(nombre, lamina, ancho, xs, filas, caja):
+    """filas: la y de arriba, izquierda, derecha y abajo; xs: paso, quieto, paso."""
+    _sueltas(nombre, lamina, ancho, {d: (*xs, y) for d, y in zip(FILAS_DS, filas)}, caja)
+
+
+SOMBRA_AZUL = set()
+_cuatro("enel", "sk_enel", 1536, (387, 471, 554), (531, 643, 755, 420), (76, 104))
+_cuatro("amaru", "sk_enel", 1536, (977, 1085, 1193), (531, 643, 755, 420), (96, 104))
+for _n, _f in (("satori", (236, 285, 336, 187)), ("shura", (535, 584, 635, 487)),
+               ("gedatsu", (822, 869, 918, 777)), ("ohm", (1100, 1150, 1201, 1053))):
+    _cuatro(_n, "sk_sacerdotes", 1247, (510, 580, 650), _f, (60, 41))
+for _n, _y in (("wyper", 228), ("kamakiri", 394), ("braham", 570), ("genbo", 734), ("raki", 914)):
+    _sueltas(_n, "sk_shandia", 1536, {"derecha": (510, 558, 608, _y), "izquierda": (672, 720, 770, _y),
+                                      "abajo": (828, 878, 930, _y), "arriba": (988, 1038, 1090, _y)},
+             (48, 102))
+for _n, _a, _b, _w in (("ganfall", 185, 256, 84), ("pierre", 337, 409, 84)):
+    _sueltas(_n, "sk_ganfall", 1536, {"abajo": (582, 667, 754, _a), "derecha": (845, 934, 1022, _a),
+                                      "arriba": (582, 667, 754, _b), "izquierda": (845, 934, 1022, _b)},
+             (_w, 66))
+# estas van en columnas: una por dirección y los pasos de arriba abajo
+for _n, _x, _y, _caja in (("conis", (196, 235, 282, 320), (218, 273, 328), (40, 52)),
+                          ("amazona", (912, 955, 1002, 1043), (218, 273, 328), (40, 52)),
+                          ("aisa", (205, 242, 282, 320), (691, 745, 799), (38, 48)),
+                          ("jefe_shandia", (555, 592, 632, 671), (691, 745, 799), (40, 48)),
+                          ("su", (912, 955, 997, 1040), (691, 745, 799), (42, 46)),
+                          ("pagaya", (555, 592, 632, 671), (218, 273, 328), (40, 52))):
+    _sueltas(_n, "sk_conis", 1536, {"izquierda|": (_x[0], *_y), "abajo|": (_x[1], *_y),
+                                    "arriba|": (_x[2], *_y), "derecha|": (_x[3], *_y)}, _caja)
+for _n, _x, _y, _caja in (("noland", (572, 655, 740, 827), (244, 297, 350), (78, 50)),
+                          ("kalgara", (572, 655, 740, 827), (465, 515, 565), (78, 48))):
+    _sueltas(_n, "sk_noland", 1536, {"abajo|": (_x[0], *_y), "arriba|": (_x[1], *_y),
+                                     "izquierda|": (_x[2], *_y), "derecha|": (_x[3], *_y)}, _caja)
+for _n, _xs in (("yama", (370, 420, 475)), ("hotori", (880, 932, 985)), ("kotori", (1390, 1442, 1495))):
+    _cuatro(_n, "sk_yama", 1536, _xs, (388, 260, 320, 195), (50, 58))
+for _n, _xs, _w in (("ejecutor", (328, 352, 376), 25), ("ejecutora", (508, 532, 555), 23),
+                    ("shandia_a", (1094, 1118, 1140), 23), ("shandia_b", (1275, 1300, 1324), 23)):
+    _cuatro(_n, "sk_yama", 1536, _xs, (866, 708, 816, 653), (_w, 46))
+ALTO.update({"enel": 30, "amaru": 31, "satori": 27, "shura": 28, "gedatsu": 30, "ohm": 30, "wyper": 29,
+             "kamakiri": 29, "braham": 29, "genbo": 31, "raki": 28, "ganfall": 28, "pierre": 26, "conis": 27,
+             "amazona": 27, "aisa": 23, "jefe_shandia": 30, "su": 21, "noland": 29, "kalgara": 31, "yama": 31,
+             "hotori": 25, "kotori": 25, "ejecutor": 28, "pagaya": 28, "ejecutora": 27, "shandia_a": 28, "shandia_b": 27})
+
+
 def limpiar(img):
     """Se queda con el dibujo principal (quita restos de rayas de la cuadrícula)."""
     a = np.array(img)
@@ -477,12 +540,26 @@ SOMBRA_OSCURA = {"kaya", "merry"}
 TOLERANCIA = {"pirata_d": 22, "zeff": 15, "nako": 16, "nezumi": 16, "aldeana_b": 18, "pudding": 18}       # pañuelo gris claro y gorro blanco sobre fondo crema
 
 
+def sin_sombra_azul(img):
+    """Quita la sombra azulada que las láminas pintan bajo los pies."""
+    a = np.array(img).astype(int)
+    r, b = a[..., 0], a[..., 2]
+    lum = a[..., :3].mean(axis=2)
+    sombra = (a[..., 3] > 0) & (b >= r + 14) & (lum > 45) & (lum < 215)
+    sombra[: int(a.shape[0] * 0.86)] = False
+    a[sombra, 3] = 0
+    out = Image.fromarray(a.astype(np.uint8), "RGBA")
+    return out.crop(out.getbbox())
+
+
 def npc_ds(nombre):
     lam_n, cols, filas, (w, h) = DS[nombre]
     lam = Image.open(os.path.join(LAMINAS, lam_n + ".webp")).convert("RGB")
     k = lam.width / 1400
     out = {}
-    if nombre in GIRADA:
+    if isinstance(filas, dict):                     # casillas dadas una a una
+        tiras = list(filas.items())
+    elif nombre in GIRADA:
         tiras = [(d, [(x, y) for y in filas]) for d, x in zip(FILAS_DS, cols)]
     else:
         tiras = [(d, [(x, y) for x in cols]) for d, y in zip(FILAS_DS, filas)]
@@ -497,6 +574,8 @@ def npc_ds(nombre):
         f = [f[1] if a < 0.8 * area[1] else i for i, a in zip(f, area)]     # casilla mal separada del fondo
         if nombre in SOMBRA_OSCURA:                 # la lámina pinta una sombra azul bajo los pies
             f = [i.crop((0, 0, i.width, round(i.height * 0.93))) for i in f]
+        if nombre in globals().get("SOMBRA_AZUL", ()):
+            f = [sin_sombra_azul(i) for i in f]
         out[d] = [f[1], f[0], f[2]]          # quieto, paso, paso
     if "izquierda" not in out:
         out["izquierda"] = [i.transpose(Image.FLIP_LEFT_RIGHT) for i in out["derecha"]]
@@ -666,10 +745,17 @@ NUEVOS = ["zoro_al", "nami_al", "usopp_al", "sanji_al", "chopper_al", "vivi_al",
           # Jaya
           "bellamy", "sarquiss", "cricket", "masira", "shoujou", "teach", "burgess", "augur", "docq",
           "terry", "roshio", "spector", "jy_bruto", "jy_espada", "jy_artillero", "jy_grumete", "vecina_jy",
-          "stronger", "escarabajo", "reptil", "southbird"]
+          "stronger", "escarabajo", "reptil", "southbird",
+          # Skypiea
+          "enel", "satori", "shura", "gedatsu", "ohm", "wyper", "kamakiri", "braham", "genbo", "raki", "ganfall",
+          "yama", "hotori", "kotori", "noland", "kalgara", "conis", "pagaya", "amazona", "aisa", "jefe_shandia", "ejecutor",
+          "ejecutora", "shandia_a", "shandia_b", "amaru", "pierre", "nola", "holy", "fuza", "su"]
 # En Jaya, el caballo de Doc Q y los animales del bosque salen de su dibujo de combate.
 DE_COMBATE.update({n: n for n in ("stronger", "escarabajo", "reptil", "southbird")})
 ALTO.update({"stronger": 30, "escarabajo": 24, "reptil": 24, "southbird": 26})
+# en Skypiea, los animales sin fotogramas de mapa salen de su dibujo de combate
+DE_COMBATE.update({n: n for n in ("nola", "holy", "fuza")})
+ALTO.update({"nola": 30, "holy": 28, "fuza": 30})
 SUSTITUYE.update({n: "npc/op_%s.png" % n for n in NUEVOS})
 
 
