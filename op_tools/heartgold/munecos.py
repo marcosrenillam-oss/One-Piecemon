@@ -576,6 +576,22 @@ ALTO.update({"capote": 30, "itomimizu": 30, "gina": 30, "rokuroshi": 30})
 ALTO.update({"foxy": 30, "porche": 30, "hamburg": 31, "pickles": 31, "bigpan": 31, "chiqi": 29, "tonjit": 30,
              "shelly": 30, "perrolargo": 29, "gatolargo": 29, "ciervolargo": 31})
 
+# ---- Isla Duermevela: recortados de la lámina de personajes del usuario ----
+_cuatro("tatsu", "od_personajes", 1536, (470, 537, 606), (226, 281, 337, 171), (44, 49))
+# hinchado, la vista del vientre es la de frente (los rótulos de la hoja van cambiados)
+_cuatro("tatsu_g", "od_personajes", 1536, (472, 542, 610), (431, 544, 601, 489), (56, 54))
+_sueltas("drim", "od_personajes", 1536, {"abajo": (241, 241, 241, 753), "arriba": (307, 307, 307, 753),
+                                         "izquierda": (369, 369, 369, 753), "derecha": (432, 432, 432, 753)},
+         (50, 66))
+# los vecinos tienen una vista por postura: se quedan quietos; lo que falta, en espejo
+for _n, _v in (("lira", {"abajo": 199, "arriba": 165, "izquierda": 199, "derecha": 231}),
+               ("maro", {"abajo": 369, "arriba": 369, "derecha": 402}),
+               ("tejedora", {"abajo": 611, "arriba": 611, "izquierda": 645, "derecha": 713}),
+               ("selo", {"abajo": 950, "arriba": 883, "derecha": 849})):
+    _sueltas(_n, "od_personajes", 1536, {d: (x, x, x, 948) for d, x in _v.items()}, (33, 48))
+ALTO.update({"tatsu": 27, "tatsu_g": 31, "drim": 26, "lira": 26, "maro": 30, "tejedora": 27, "selo": 23})
+
+
 def limpiar(img):
     """Se queda con el dibujo principal (quita restos de rayas de la cuadrícula)."""
     a = np.array(img)
@@ -809,7 +825,9 @@ NUEVOS = ["zoro_al", "nami_al", "usopp_al", "sanji_al", "chopper_al", "vivi_al",
           # Praderas del Anillo
           "foxy", "porche", "hamburg", "pickles", "bigpan", "chiqi", "tonjit", "shelly", "perrolargo",
           "gatolargo", "ciervolargo",
-          "capote", "itomimizu", "gina", "rokuroshi"]
+          "capote", "itomimizu", "gina", "rokuroshi",
+          # Isla Duermevela
+          "tatsu", "tatsu_g", "drim", "lira", "maro", "tejedora", "selo"]
 # En Jaya, el caballo de Doc Q y los animales del bosque salen de su dibujo de combate.
 DE_COMBATE.update({n: n for n in ("stronger", "escarabajo", "reptil", "southbird")})
 ALTO.update({"stronger": 30, "escarabajo": 24, "reptil": 24, "southbird": 26})

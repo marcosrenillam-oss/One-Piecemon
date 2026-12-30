@@ -2199,6 +2199,83 @@ def anillo():
                 bloqueos=p.bloqueos, adornos=[])
 
 
+def duermevela():
+    """Isla Duermevela, de diseño propio: se desembarca por el sur, el pueblo de los soñadores rodea
+    la fuente, un bosque de niebla con una sola senda que se retuerce sube hasta los riscos y arriba,
+    metido en la montaña, está el palacio donde el caballito guarda los recuerdos."""
+    p = Plano(4, 3, fondo="~")
+
+    # ---- la isla: orilla de arena de tres casillas y hierba dentro, con las esquinas recortadas
+    for c, m in (("a", 0), (".", 3)):
+        a0, b0, a1, b1 = 18 + m, 6 + m, 110 - m, 80 - m
+        p.caja(a0 + 6, b0, a1 - 6, b1, c)
+        p.caja(a0, b0 + 6, a1, b1 - 6, c)
+        p.caja(a0 + 3, b0 + 2, a1 - 3, b1 - 2, c)
+        p.caja(a0 + 1, b0 + 4, a1 - 1, b1 - 4, c)
+    p.caja(61, 77, 66, 92, "=", solo="~a")                    # el muelle
+
+    # ---- los riscos y, entre ellos, la terraza del palacio
+    for x0, z0, x1, z1 in ((38, 12, 90, 30), (42, 10, 86, 12), (44, 30, 60, 32), (68, 30, 84, 32)):
+        p.caja(x0, z0, x1, z1, "M", solo=".")
+    p.caja(50, 15, 78, 28, "#")
+    p.caja(62, 28, 66, 33, ":")                               # la subida
+    for x in range(57, 72):                                   # el palacio
+        for z in range(15, 21):
+            p.poner(x, z, "B")
+    p.edificios.append((CASTILLO, 64.0, 17.625))
+    p.edificios.append((PUERTA, 64.126, 20.364))
+    p.puertas["palacio"] = (63, 20)
+    for x in (55, 72):
+        p.objeto(FAROL, x, 23)
+    for x in (58, 69):
+        p.objeto(ESTATUA_BLANCA, x, 23)
+
+    # ---- el pueblo: la plaza con la fuente y las casas
+    p.caja(52, 54, 76, 68, "#")
+    p.objeto(PEDESTAL, 63, 60, huella=((-1, -1), (0, -1), (1, -1), (-1, 0), (0, 0), (1, 0)))
+    p.casa(CASA_AZUL, 44, 58, "posada")
+    p.casa(CASA_TEJA_ROJA, 86, 58, "tejedora")
+    p.casa(CASA_BLANCA, 44, 69)
+    p.casa(CASA_TEJA_ROSA, 86, 69)
+    p.casa(CASA_GABLETE, 33, 58)
+    p.casa(CASA_VERDE, 97, 58)
+    for x0, z0, x1, z1 in ((62, 68, 66, 78), (32, 60, 52, 61), (76, 60, 98, 61), (33, 71, 52, 72),
+                           (76, 71, 88, 72), (51, 61, 52, 72), (76, 61, 77, 72), (63, 44, 65, 54)):
+        p.caja(x0, z0, x1, z1, ":", solo=".a")
+    p.objeto(PUESTO_FRUTA, 56, 73, huella=tuple((dx, 0) for dx in range(-3, 4)))
+    p.objeto(PUESTO_FLORES, 72, 73, huella=tuple((dx, 0) for dx in range(-3, 4)))
+    p.objeto(CARTEL, 60, 76)
+    for x in (52, 75):
+        p.objeto(FAROL, x, 54)
+    p.edificio(TORRE, 27.0, 70.0, 25, 68, 29, 73)             # el faro de los que vuelven
+
+    # ---- el bosque de niebla: una sola senda, que da vueltas
+    for x0, z0, x1, z1 in ((52, 44, 65, 46), (52, 36, 54, 45), (54, 36, 76, 38), (74, 36, 76, 42),
+                           (63, 32, 65, 37)):
+        p.caja(x0, z0, x1, z1, ":", solo=".")
+    for x0, z0, x1, z1 in ((28, 32, 100, 34), (24, 34, 104, 36), (22, 36, 106, 44), (24, 44, 104, 46),
+                           (28, 46, 100, 48), (34, 48, 46, 50), (82, 48, 94, 50)):     # sin esquinas rectas
+        p.bosque(x0, z0, x1, z1)
+    for x, z in ((24, 14), (30, 12), (28, 20), (34, 18), (24, 26), (32, 26), (92, 12), (98, 16),
+                 (94, 22), (102, 24), (92, 28), (100, 30), (24, 52), (104, 68), (24, 62)):
+        if all(p.g[z + j][x + i] == "." for i in (0, 1) for j in (0, 1)):
+            p.arbol(x, z)
+
+    # ---- flores, matas y rocas
+    for x0, z0, x1, z1, d, semilla in ((22, 10, 38, 32, 0.12, 3), (90, 10, 106, 32, 0.12, 5),
+                                       (28, 50, 100, 76, 0.05, 7), (50, 15, 78, 28, 0.0, 9)):
+        p.flores(x0, z0, x1, z1, d, semilla)
+    for x, z in ((10, 30), (12, 56), (116, 24), (118, 62), (44, 88), (82, 86), (112, 82), (14, 80)):
+        p.poner(x, z, "R")
+    for x, z in p.puertas.values():
+        p.poner(x, z + 1, "#" if z < 30 else ":")
+        p.bloqueos.discard((x, z + 1))
+
+    return dict(nombre="Isla Duermevela", clave="duermevela", mapa=59, mapa_nombre="MAP_SAFFRON",
+                matriz=None, ancho=4, alto=3, rejilla=p.rejilla(), edificios=p.edificios, puertas=p.puertas,
+                bloqueos=p.bloqueos, adornos=[])
+
+
 COSTA = 8          # casillas de bosque alrededor de cada isla antes de que empiece el mar
 
 
@@ -2291,11 +2368,12 @@ GRAND_LINE = [("map_matrix_0047_D27R0101", 3, enmarcar(whiskey_peak())),
               ("map_matrix_0008_D10R0101", 6, enmarcar(jaya())),
               ("map_matrix_0005_D02R0103", 9, enmarcar(skypiea())),
               ("map_matrix_0009", 7, enmarcar(cormoran())),
-              ("map_matrix_0012_D15R0101", 10, enmarcar(anillo()))]
+              ("map_matrix_0012_D15R0101", 10, enmarcar(anillo())),
+              ("map_matrix_0013_D15R0102", 11, enmarcar(duermevela()))]
 EDIFICIOS_DE_AREA = {2: 0, 3: 2, 4: 3, 5: 4, 8: 7, 6: 5, 9: 8, 7: 6,
-                     10: 9}
+                     10: 9, 11: 10}
 TEXTURAS_DE_AREA = {2: 2, 3: 3, 4: 4, 5: 5, 8: 8, 6: 6, 9: 9, 7: 7,
-                    10: 10}
+                    10: 10, 11: 11}
 # por dónde se cruza de un mundo al siguiente, en casillas del plano de cada isla (todo agua):
 # "llegada", donde aparece el barco que viene de la isla anterior (por el oeste);
 # "salida", donde aparece el que vuelve desde la isla siguiente (por el este)
@@ -2315,6 +2393,8 @@ GRAND_LINE[5][2]["salida"] = (133, 82)
 GRAND_LINE[6][2]["llegada"] = (-6, 50)      # Bastión Cormorán: ante la bocana
 GRAND_LINE[6][2]["salida"] = (133, 50)
 GRAND_LINE[7][2]["llegada"] = (-6, 50)      # Praderas del Anillo: ante el muelle de poniente
+GRAND_LINE[7][2]["salida"] = (133, 50)
+GRAND_LINE[8][2]["llegada"] = (-6, 80)      # Isla Duermevela: al sur, camino del muelle
 
 
 def _mundo(islas):

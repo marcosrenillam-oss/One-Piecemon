@@ -36,6 +36,7 @@ ROTULO = {
     "drum": "Rumbo a la Isla de Drum", "alabasta": "Rumbo a Alabasta", "jaya": "Rumbo a Jaya",
     "skypiea": "Rumbo a Skypiea", "cormoran": "Rumbo al Bastión Cormorán",
     "anillo": "Rumbo a las Praderas",
+    "duermevela": "Rumbo a Duermevela",
 }
 # sitio que ocupa cada isla en la carta
 CARTA = {
@@ -45,6 +46,7 @@ CARTA = {
     "alabasta": (164, 168), "jaya": (120, 166), "skypiea": (84, 150),
     "cormoran": (140, 144),
     "anillo": (108, 132),
+    "duermevela": (174, 108),
 }
 
 
@@ -432,6 +434,21 @@ def isla_anillo(im, c):
     _bosque(im, c, 48, 108, 110, paso=15)
     for x, y, m in ((-18, 118, 41), (26, 122, 37)):
         _pon(im, _edificio(m, 0.5), c + x, y)
+
+
+def isla_duermevela(im, c):
+    _monte(im, c, 116, 92, 66, "cliffkn", (96, 92, 120), cumbre=0.4)
+    _suelo(im, c, 120, "grass01gs")
+    _pon(im, _edificio(263, 0.32), c, 76)
+    _bosque(im, c, -108, -40, 114, paso=13)
+    _bosque(im, c, 46, 110, 112, paso=13)
+    for x, m in ((-22, 22), (24, 41)):
+        _pon(im, _edificio(m, 0.42), c + x, 126)
+    velo = Image.new("RGBA", im.size)                                # la niebla a ras de suelo
+    d = ImageDraw.Draw(velo)
+    for x, y, a in ((-96, 116, 90), (-30, 122, 70), (44, 112, 80), (90, 124, 90), (0, 92, 60)):
+        d.ellipse((c + x - 46, y - 7, c + x + 46, y + 7), fill=(232, 236, 250, a))
+    im.alpha_composite(velo)
 
 
 def isla(clave):

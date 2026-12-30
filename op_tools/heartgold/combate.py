@@ -289,7 +289,15 @@ ESPECIES.update({
     "MAREEP": _jefe("CHIQI", "chiqi", 72, (85, 100, 70, 115, 60, 60), (NORMAL, LUCHA), 200),
     "FLAAFFY": _jefe("CHIQI", "chiqi_animal", 52, (85, 110, 70, 130, 55, 60), (NORMAL, SINIESTRO), 200),
     "XATU": _jefe("FOXY", "foxy", 72, (110, 105, 90, 80, 105, 95), (NORMAL, SINIESTRO), 255),
+    # Isla Duermevela: el caballito y su forma hinchada (segunda parte de la pelea)
+    "AZURILL": _jefe("TATSU", "tatsu", 56, (100, 70, 90, 75, 80, 90), (AGUA, NORMAL), 255),
+    "BUDEW": _jefe("TATSU", "tatsu", 76, (130, 70, 100, 50, 80, 100), (AGUA, NORMAL), 255),
 })
+
+# (en la pelea usa cuatro concretas de las suyas, no las últimas que tocan por nivel)
+ESPECIES["BUDEW"]["sprite"] = ("tatsu_g", "base")
+ESPECIES["AZURILL"]["sabe"] = ("Burbuja", "Cola Espiral", "Absorción", "Sueño Breve")
+ESPECIES["BUDEW"]["sabe"] = ("Giro Flotante", "Marea Mental", "Eco Perdido", "Cuerpo Inflado")
 
 # los jefes que dan bandera pelean con un 20 % más en todo: así el tope de nivel cuenta
 ESPECIES["GLOOM"]["sprite"] = ("mr3cera", "base")      # la armadura: mismas técnicas, otro dibujo
@@ -299,7 +307,7 @@ ESPECIES_JEFE = ("SQUIRTLE", "WARTORTLE", "BLASTOISE", "CATERPIE", "METAPOD", "B
                  "MACHOP", "MACHOKE", "MACHAMP", "BELLSPROUT", "WEEPINBELL", "VICTREEBEL", "TENTACOOL",
                  "TENTACRUEL", "GEODUDE", "GRAVELER", "GOLEM", "PONYTA", "RAPIDASH", "HORSEA", "SEADRA", "GOLDEEN",
                  "VAPOREON", "FLAREON", "PORYGON", "OMANYTE", "OMASTAR", "KABUTO",
-                 "LEDYBA", "LEDIAN", "SPINARAK", "XATU")
+                 "LEDYBA", "LEDIAN", "SPINARAK", "XATU", "AZURILL", "BUDEW")
 for _hueco in ESPECIES_JEFE:
     ESPECIES[_hueco]["stats"] = tuple(min(255, x * 6 // 5) for x in ESPECIES[_hueco]["stats"])
 pulsera.especies(ESPECIES)     # los estados de la PULSERA
@@ -518,6 +526,9 @@ def repartir(phg, ids):
             aprende.append((nivel, clave))
         if "llega" in esp:
             aprende = _al_llegar(aprende, *esp["llega"])
+        if "sabe" in esp:
+            nombres = [f[1] for f in T.PERSONAJES[quien]]
+            aprende = [(1, aprende[nombres.index(n)][1]) for n in esp["sabe"]]
         esp["aprende"] = aprende
     return nuevas, dibujos
 

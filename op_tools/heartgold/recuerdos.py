@@ -290,6 +290,16 @@ RECUERDOS = [
          "Luffy: ¿Y si no vuelve nadie?"],
         ["Makino: Entonces se apaga", "cuando sale el sol.", "Y esa noche se enciende otra vez.", "",
          "Todo puerto necesita una luz."]]),
+    (prado, [(LUFFY, 96, 176, 2, 12), (MAKINO, 172, 176, 3, 8)], "A tres piernas", [
+        ["En las fiestas de Foosha había", "carreras a tres piernas.", "", "Makino me ató el tobillo",
+         "al suyo."],
+        ["Luffy: ¡Corre más!", "Makino: Si corres solo,", "nos caemos los dos.", "",
+         "Quedamos terceros. De tres."]]),
+    (noche, [(LUFFY, 112, 162, 3, 4)], "El final del mar", [
+        ["Una noche soñé que llegaba", "al final del mar.", "", "Y justo antes de ver qué había,",
+         "me desperté."],
+        ["Makino: Mejor así.", "Lo que se ve dormido", "no cuenta.", "",
+         "Así que habrá que ir despierto."]]),
 ]
 
 

@@ -1801,7 +1801,32 @@ CAPOTE = _sk([
     ("Gran Embestida", "mar", 120, "GIGA_IMPACT", "Su mejor carrera."),
 ])
 
+# el caballito de los recuerdos (Isla Duermevela): las 21 de su lámina
+TATSU = _sk([
+    ("Eco Débil", "haki", 40, "SUPERSONIC", "Ondas que rebotan."),
+    ("Burbuja", "mar", 45, "BUBBLE_BEAM", "Un chorro de burbujas."),
+    ("Mirada Confusa", "haki", 0, "CONFUSE_RAY", "Ojos que dan vueltas.", {"confundir": 1}),
+    ("Niebla Onírica", "normal", 0, "MIST", "Una niebla de sueños.", {"baja": "punteria"}),
+    ("Robo de Recuerdo", "normal", 55, "THIEF", "Se queda un recuerdo.", {"drenar": 1}, "ESPECIAL"),
+    ("Espejismo", "normal", 0, "DOUBLE_TEAM", "Siluetas que engañan.", EVA),
+    ("Cola Espiral", "mar", 65, "AQUA_TAIL", "Barre con la cola."),
+    ("Eco Perdido", "haki", 65, "PSYBEAM", "Un eco que aturde."),
+    ("Sueño Breve", "haki", 0, "HYPNOSIS", "Una cabezada corta.", {"dormir": 1}),
+    ("Ilusión Familiar", "normal", 0, "RECOVER", "Un buen recuerdo cura.", {"curar": 1}),
+    ("Ilusión Hostil", "normal", 70, "SHADOW_BALL", "Una sombra enorme.", {}, "ESPECIAL"),
+    ("Recuerdo Roto", "normal", 75, "PSYCHO_CUT", "Cristales de memoria.", {}, "ESPECIAL"),
+    ("Absorción", "normal", 60, "GIGA_DRAIN", "Bebe fuerzas ajenas.", {"drenar": 1}, "ESPECIAL"),
+    ("Cuerpo Inflado", "normal", 0, "BULK_UP", "Se hincha como un globo.", DEF2),
+    ("Giro Flotante", "mar", 70, "WHIRLPOOL", "Gira en el aire.", FL),
+    ("Nube de Sueño", "normal", 0, "SLEEP_POWDER", "Da mucho sueño.", {"dormir": 1}),
+    ("Visión Enemiga", "normal", 0, "FORESIGHT", "Adivina al rival.", {"sube": "evasion"}),
+    ("Olvido", "normal", 0, "AMNESIA", "Se te va de la cabeza.", {"baja": "ataque2"}),
+    ("Marea Mental", "mar", 85, "SURF", "Una ola de recuerdos."),
+    ("Memoria Total", "normal", 0, "HEAL_BELL", "Todo vuelve a su sitio.", {"curar": 1}),
+    ("Sueño del Océano", "haki", 100, "EXTRASENSORY", "El mar entero sueña.", {}),
+])
 PERSONAJES = {
+    "tatsu": TATSU,
     "foxy": FOXY, "porche": PORCHE, "hamburg": HAMBURG, "pickles": PICKLES, "bigpan": BIGPAN, "chiqi": CHIQI,
     "chiqi_animal": CHIQI, "capote": CAPOTE,
     "jonathan": JONATHAN, "drake": DRAKE, "shepherd": SHEPHERD, "centinela": CENTINELA_NV,

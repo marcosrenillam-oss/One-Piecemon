@@ -1,4 +1,4 @@
-# Cómo jugar One-Piecemon (versión HeartGold: East Blue y Grand Line hasta las Praderas del Anillo)
+# Cómo jugar One-Piecemon (versión HeartGold: East Blue y Grand Line hasta la Isla Duermevela)
 
 El juego se reparte como **parche**: un archivo que solo contiene los cambios. La ROM no
 se publica nunca.
@@ -48,6 +48,8 @@ xdelta3 -d -s HeartGold.nds one-piecemon.xdelta one-piecemon.nds
   desembarca en la dársena, dentro de la herradura de roca.
 - Desde el Bastión Cormorán, con la bandera de Jonathan, navega hacia el este para ir a las
   Praderas del Anillo. Se desembarca al oeste.
+- Desde las Praderas del Anillo, con la bandera de Foxy, navega hacia el este para ir a la Isla
+  Duermevela. Se desembarca en el muelle del sur.
 - A los jefes se les desafía hablando con ellos.
 
 ## Jefes, banderas y niveles
@@ -74,13 +76,14 @@ pasar del nivel máximo de la isla (lo avisan el cartel del puerto y la llegada 
 | Skypiea | Enel, 74 (dos fases) | 74 | 76 |
 | Bastión Cormorán | Jonathan, 76 | 76 | 78 |
 | Praderas del Anillo | Foxy, 78 | 78 | 80 |
+| Isla Duermevela | Tatsu, 80 (dos fases) | 80 | 82 |
 
 - Un jefe vencido deja que su experiencia llegue hasta el nivel siguiente.
 - Los tripulantes que no pelean reciben la mitad de la experiencia.
 - Tras cada bandera hay un recuerdo en sepia: se pasa con A o B.
 - A partir de la novena bandera, la ficha del capitán añade una segunda fila.
 - Luffy cambia de forma en los niveles 20, 35, 50 y 65, así que las cinco se ven con lo que hay
-  hecho (el tope actual es 80). Su muñeco del mapa cambia con él.
+  hecho (el tope actual es 82). Su muñeco del mapa cambia con él.
 - Luffy es de goma: los ataques de rayo no le hacen nada, en ninguna de sus formas.
 
 ## Ambiente de las islas
@@ -278,3 +281,14 @@ los personajes, sus muñecos y los iconos de sus técnicas salen de tus láminas
 - En la pista del sur, a **Porche** y a **Chiqi** (dos fases).
 - El jefe es **Foxy**, en el camarote de su barco: se sube por la pasarela de la laguna. El barco es
   el barco grande del propio juego. Con su bandera (la Pradera) el tope sube a 80.
+
+## Isla Duermevela
+
+Una isla con niebla donde la gente sueña cosas raras. El plano es propio, hecho con piezas del
+juego; los personajes, sus muñecos y los iconos de sus técnicas salen de tus láminas.
+
+- Al sur, el pueblo con la plaza y la fuente, la posada de Lira (cura) y el telar de la tejedora.
+- Chopper también cura, en la plaza.
+- Al norte, una senda cruza el bosque hasta el palacio. Drim anda perdido por el camino.
+- El jefe es **Tatsu**, el caballito que guarda recuerdos, en el santuario del palacio. Pelea en dos
+  fases. Con su bandera (la Bruma) el tope sube a 82.

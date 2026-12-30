@@ -120,7 +120,7 @@ def instalar(phg):
     m = d["messages"][14]
     assert m["id"] == "msg_0211_00014"
     for idioma in [k for k in m if k != "id"]:
-        m[idioma] = ["La balsa está lista.\n", "¿Zarpar? {YESNO 0}"]
+        m[idioma] = ["El barco está listo.\n", "¿Zarpar? {YESNO 0}"]
     with open(ruta, "w") as f:
         json.dump(d, f, ensure_ascii=False, indent=2)
 

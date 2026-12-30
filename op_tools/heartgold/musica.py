@@ -615,7 +615,10 @@ INTERIORES = {"AZALEA_KURT_HOUSE": "SEQ_GS_C_TAMAMUSHI", "OLIVINE_CAFE": "SEQ_GS
               "FUCHSIA_PAL_PARK_ENTRANCE": "SEQ_GS_C_ENJU", "SAFFRON_COPYCAT_HOUSE_1F": "SEQ_GS_C_NIBI",
               # Praderas del Anillo: el prado, la cabaña, la caseta y el camarote
               "CELADON": "SEQ_GS_C_YOSHINO", "CELADON_CONDOMINIUMS_1F": "SEQ_GS_C_KIKYOU",
-              "CELADON_CONDOMINIUMS_2F": "SEQ_GS_C_TAMAMUSHI", "CELADON_CONDOMINIUMS_3F": "SEQ_GS_C_KUCHIBA"}
+              "CELADON_CONDOMINIUMS_2F": "SEQ_GS_C_TAMAMUSHI", "CELADON_CONDOMINIUMS_3F": "SEQ_GS_C_KUCHIBA",
+              # Isla Duermevela: el pueblo, la posada, el telar y el santuario
+              "SAFFRON": "SEQ_GS_T_CHION", "SAFFRON_POKEMART": "SEQ_GS_C_TAMAMUSHI",
+              "SAFFRON_COPYCAT_HOUSE_2F": "SEQ_GS_C_KIKYOU", "SAFFRON_SILPH_CO_HQ": "SEQ_GS_RYUUNOANA"}
 
 
 def _muda():

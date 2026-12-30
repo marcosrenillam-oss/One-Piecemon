@@ -36,7 +36,8 @@ JEFES = [("higuma", "foosha", "Higuma"), ("alvida", "alvida", "Alvida"), ("morga
          ("arlong", "conomi", "Arlong"), ("smoker", "loguetown", "Smoker"),
          ("mr5", "whiskey", "Mr. 5"), ("mr3", "little", "Mr. 3"), ("wapol", "drum", "Wapol"),
          ("crocodile", "alabasta", "Crocodile"), ("bellamy", "jaya", "Bellamy"), ("enel", "skypiea", "Enel"),
-         ("jonathan", "cormoran", "Jonathan"), ("foxy", "anillo", "Foxy")]
+         ("jonathan", "cormoran", "Jonathan"), ("foxy", "anillo", "Foxy"),
+         ("tatsu", "duermevela", "Tatsu")]
 NUMERO_DE_JEFE = {j: k for k, (j, _, _) in enumerate(JEFES)}
 JEFE_DE_ISLA = {isla: k for k, (_, isla, _) in enumerate(JEFES)}
 
@@ -138,6 +139,9 @@ MUNECO["vecino_sk"] = MUNECO["gyoru"]
 # Praderas del Anillo: la banda como siempre; el presentador, el árbitro y la carpintera, de su hoja
 MUNECO.update({n + "_an": MUNECO[n] for n in ("zoro", "nami", "usopp", "sanji", "chopper", "robin")})
 MUNECO.update({"presentador": "SPRITE_OP_ITOMIMIZU", "banda_an": "SPRITE_OP_ROKUROSHI", "banda_an2": "SPRITE_OP_GINA"})
+# Isla Duermevela: la banda como siempre; el caballito y los soñadores, de su hoja
+MUNECO.update({n + "_du": MUNECO[n] for n in ("zoro", "nami", "usopp", "sanji", "chopper", "robin")})
+MUNECO.update({n: "SPRITE_OP_" + n.upper() for n in ("tatsu", "drim", "lira", "maro", "tejedora", "selo")})
 # Bastión Cormorán: los repetidos comparten figura
 MUNECO.update({"%s%d" % (n, k): MUNECO[n] for n, k in (("centinela", 2), ("centinela", 3), ("marino_nv", 2),
                ("marino_nv", 3), ("marino_nv", 4), ("marino_nv", 5), ("oficial_nv", 2), ("oficial_nv", 3),
@@ -162,6 +166,7 @@ J = puertas_del_plano("jaya")
 S = puertas_del_plano("skypiea")
 C = puertas_del_plano("cormoran")
 AN = puertas_del_plano("anillo")
+DU = puertas_del_plano("duermevela")
 # para la cinemática de viaje (viaje.py): el número de cada isla
 ORDEN = [i["clave"] for i in ISLAS]
 ORDEN_DE_MAPA = {i["mapa_nombre"]: n for n, i in enumerate(ISLAS)}
@@ -1749,6 +1754,63 @@ MAPAS = {
         carteles=[],
         puertas=[((9, 11), "MAP_CELADON", 2)],
     ),
+    "duermevela": dict(                                # la Isla Duermevela
+        eventos="056_T11", guion="scr_seq_0827_T11", textos="msg_0529_T11", constantes="event_T11",
+        gente=[
+            # la banda, entre el muelle y la plaza
+            ("zoro_du", 60, 72, DERECHA, QUIETO, ["Zoro: No me acuerdo de haber", "bajado del barco. Raro."]),
+            ("nami_du", 67, 70, IZQUIERDA, MIRA, ["Nami: La niebla borra las rutas.", "Dibujo el mapa dos veces."]),
+            ("usopp_du", 57, 66, DERECHA, MIRA, ["Usopp: He soñado que era valiente.", "O sea: lo de siempre."]),
+            ("sanji_du", 55, 56, ABAJO, MIRA, ["Sanji: Soñé un plato perfecto y", "no recuerdo ni un ingrediente."]),
+            ("chopper_du", 69, 66, IZQUIERDA, MIRA, ["Chopper: Si te mareas, siéntate.", "Yo te miro el pulso."]),
+            ("robin_du", 72, 57, ABAJO, MIRA, ["Robin: Aquí apuntan los sueños", "al despertar para no perderlos."]),
+            # los soñadores
+            ("maro", 48, 61, ABAJO, MIRA, ["Maro: Anoche soñé que pescaba.", "Amanecí con la caña en la cama."]),
+            ("selo", 72, 63, IZQUIERDA, MIRA, ["Selo: El caballito guarda lo que", "se te olvida. ¿No lo sabías?"]),
+            ("drim", 58, 44, ABAJO, MIRA, ["Drim: Llevo tres días buscando", "la salida del bosque. Creo."]),
+        ],
+        cura=("chopper_du",),
+        carteles=[
+            (60, 76, ["ISLA DUERMEVELA", "Apunta tus sueños al despertar."]),
+        ],
+        puertas=[(DU["posada"], "MAP_SAFFRON_POKEMART", 0),
+                 (DU["tejedora"], "MAP_SAFFRON_COPYCAT_HOUSE_2F", 0),
+                 (DU["palacio"], "MAP_SAFFRON_SILPH_CO_HQ", 0)],
+    ),
+    "posada": dict(                                    # la posada de la plaza
+        eventos="365_T11FS0101", guion="scr_seq_0828_T11FS0101", textos="msg_0530_T11FS0101",
+        constantes="event_T11FS0101",
+        gente=[
+            ("lira", 5, 7, ABAJO, QUIETO, ["Lira: Sopa caliente y cama sin", "pesadillas. Descansad."]),
+        ],
+        cura=("lira",),
+        carteles=[],
+        puertas=[((5, 11), "MAP_SAFFRON", 0)],
+    ),
+    "telar": dict(                                     # la casa de la tejedora
+        eventos="362_T11R0802", guion="scr_seq_0841_T11R0802", textos="msg_0541_T11R0802",
+        constantes="event_T11R0802",
+        gente=[
+            ("tejedora", 7, 5, ABAJO, MIRA, ["Tejedora: Tejo lo que me cuentan", "para que no se vaya volando."]),
+        ],
+        carteles=[],
+        puertas=[((4, 9), "MAP_SAFFRON", 1)],
+    ),
+    "santuario": dict(                                 # el santuario de los recuerdos
+        eventos="359_T11R0701", guion="scr_seq_0837_T11R0701", textos="msg_0537_T11R0701",
+        constantes="event_T11R0701",
+        gente=[
+            ("tatsu", 6, 9, ABAJO, QUIETO, ["(El caballito flota entre la", "niebla, medio dormido.)"]),
+        ],
+        combates={"tatsu": ("AZURILL", 80, "FLAG_OP_038",
+                  ["(El caballito abre los ojos y la", "sala se llena de recuerdos.)"],
+                  ["(El caballito suelta lo que", "guardaba y sonríe despacio.)"],
+                  ["(Ya no sabes por qué habías", "subido hasta aquí...)"],
+                  ["(El caballito duerme tranquilo.)"])},
+        fases={"tatsu": [("BUDEW", ["(¡El caballito se hincha como un", "globo y se eleva!)"])]},
+        carteles=[],
+        puertas=[((6, 19), "MAP_SAFFRON", 2)],
+    ),
 }
 
 
@@ -2227,6 +2289,10 @@ VESTIDOS = {
     "MAP_CELADON_CONDOMINIUMS_1F": ("MAP_AZALEA_CHARCOAL_KILN", PROPIOS),
     "MAP_CELADON_CONDOMINIUMS_2F": ("MAP_CELADON_RESTAURANT", PROPIOS),
     "MAP_CELADON_CONDOMINIUMS_3F": ("MAP_SS_AQUA_CAPTAIN_ROOM", PROPIOS),
+    "MAP_SAFFRON": ("MAP_NEW_BARK", PROPIOS + ("areaDataBank", "matrixId")),      # Isla Duermevela
+    "MAP_SAFFRON_POKEMART": ("MAP_CELADON_RESTAURANT", PROPIOS),
+    "MAP_SAFFRON_COPYCAT_HOUSE_2F": ("MAP_AZALEA_CHARCOAL_KILN", PROPIOS),
+    "MAP_SAFFRON_SILPH_CO_HQ": ("MAP_DRAGONS_DEN_SHRINE", PROPIOS),
 }
 
 
@@ -2248,7 +2314,7 @@ def vestir_mapas(destino):
         nuevo, viejo = campos(molde), campos(mapa)
         nuevo.update({k: viejo[k] for k in propios if k in viejo})
         if mapa not in ("MAP_PALLET", "MAP_VIRIDIAN", "MAP_PEWTER", "MAP_CERULEAN", "MAP_VERMILION",
-                        "MAP_LAVENDER", "MAP_FUCHSIA", "MAP_CELADON") and "mapsec" in propios:
+                        "MAP_LAVENDER", "MAP_FUCHSIA", "MAP_CELADON", "MAP_SAFFRON") and "mapsec" in propios:
             nuevo["mapsec"] = "MAPSEC_PALLET_TOWN"
         i, j = bloque(mapa)
         s = s[:i] + "".join("\n        .%s = %s," % kv for kv in nuevo.items()) + "\n    " + s[j:]
@@ -2268,6 +2334,8 @@ def banderas_propias(destino):
 
 
 def main(destino):
+    import recuerdos
+    assert len(recuerdos.RECUERDOS) >= len(JEFES), "a algún jefe le falta su recuerdo"
     banderas_propias(destino)
     for clave, m in MAPAS.items():
         escribir(destino, clave, m)
@@ -2305,6 +2373,9 @@ def main(destino):
     nombre_de_mapa(destino, "Celadon City", "Praderas Anillo")
     for mapa in ("MAP_CELADON_CONDOMINIUMS_1F", "MAP_CELADON_CONDOMINIUMS_2F", "MAP_CELADON_CONDOMINIUMS_3F"):
         cambiar_zona(destino, mapa, "MAPSEC_CELADON_CITY")
+    nombre_de_mapa(destino, "Saffron City", "Isla Duermevela")
+    for mapa in ("MAP_SAFFRON_POKEMART", "MAP_SAFFRON_COPYCAT_HOUSE_2F", "MAP_SAFFRON_SILPH_CO_HQ"):
+        cambiar_zona(destino, mapa, "MAPSEC_SAFFRON_CITY")
     nombre_de_mapa(destino, "Lake of Rage", "Monte Remolino")
     nombre_de_mapa(destino, "Blackthorn City", "Cabo del Farero")
     si_no(destino)
@@ -2339,7 +2410,9 @@ def main(destino):
                    ("scr_seq_0606_T11R0501_hdr", "event_T11R0501"), ("scr_seq_0613_T11R0801_hdr", "event_T11R0801"),
                    # Praderas del Anillo
                    ("scr_seq_0558_T07_hdr", "event_T07"), ("scr_seq_0569_T07R0201_hdr", "event_T07R0201"),
-                   ("scr_seq_0570_T07R0202_hdr", "event_T07R0202"), ("scr_seq_0571_T07R0203_hdr", "event_T07R0203")):
+                   ("scr_seq_0570_T07R0202_hdr", "event_T07R0202"), ("scr_seq_0571_T07R0203_hdr", "event_T07R0203"),
+                   ("scr_seq_0600_T11_hdr", "event_T11"), ("scr_seq_0601_T11FS0101_hdr", "event_T11FS0101"),
+                   ("scr_seq_0614_T11R0802_hdr", "event_T11R0802"), ("scr_seq_0610_T11R0701_hdr", "event_T11R0701")):
         with open(os.path.join(destino, "files", "fielddata", "script", "scr_seq", hdr + ".s"), "w") as f:
             f.write('#include "constants/scrcmd.h"\n#include "fielddata/script/scr_seq/%s.h"\n'
                     '#include "constants/init_script_types.h"\n#include "macros/script.inc"\n\n'

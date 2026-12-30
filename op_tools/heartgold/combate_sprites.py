@@ -243,6 +243,12 @@ _ANILLO = {
 VARIOS.update({n: (_AN + h, f, e) for n, (h, f, e) in _ANILLO.items()})
 
 
+# Isla Duermevela: el caballito de los recuerdos, pequeño e hinchado, de la lámina de combate
+_OD = os.path.join(AQUI, "..", "..", "heartgold", "laminas", "od_")
+VARIOS.update({"tatsu": (_OD + "combate", (448, 186, 496, 275), (376, 186, 428, 275)),
+               "tatsu_g": (_OD + "combate", (605, 178, 694, 274), (522, 182, 604, 276))})
+
+
 def _anillo_recorte(lamina, caja, huecos=False):
     """Fuera el fondo liso del panel (azul noche o crema) y las motas sueltas."""
     claro = np.median(np.array(lamina.crop(caja))[0]) > 190          # panel crema o azul noche
@@ -649,7 +655,7 @@ def _piezas(clave, forma):
                 piezas = [_sin_rayas(im) for im in piezas]
             fr, es = (_limpia(im, sombra=False, crema_fuera=False) for im in piezas)
             return fr, es, {}
-        if VARIOS[clave][0].startswith(_AN):
+        if VARIOS[clave][0].startswith((_AN, _OD)):
             lam = Image.open(VARIOS[clave][0] + ".webp").convert("RGB")
             fr, es = (_anillo_recorte(lam, c, clave == "porche") for c in VARIOS[clave][1:])
             return fr, es, {}

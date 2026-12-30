@@ -16,7 +16,8 @@ import nsbmd
 # mapa -> tiempo (include/constants/weather.h)
 CLIMA = {"MAP_PEWTER": "WEATHER_SNOW",              # Isla de Drum: nevando
          "MAP_CERULEAN": "WEATHER_SANDSTORM",       # Alabasta: viento con arena
-         "MAP_GOLDENROD": "WEATHER_RAIN"}           # Loguetown: llueve
+         "MAP_GOLDENROD": "WEATHER_RAIN",           # Loguetown: llueve
+         "MAP_SAFFRON": "WEATHER_UNKNOWN_10"}        # Isla Duermevela: niebla
 
 # listas de recursos del archivo de clima a/0/6/3 (dibujo, paleta, celdas, animación) y los miembros
 # que usa la nieve; la arena es una entrada más en cada lista con la paleta nueva
@@ -120,6 +121,28 @@ static void ov01_021ED070(""", """        if (""" + es_arena % ("a0", "a0") + ""
 static void ov01_021ED070(""")
 
 
+def bruma_suave(destino):
+    """La niebla del juego es blanca y lo lava todo: más lejana y de un lila de sueño (solo la
+    usan WEATHER_UNKNOWN_9 y 10, que aquí son los de la Isla Duermevela)."""
+    ruta = os.path.join(destino, "src", "field", "weather_manager.c")
+    for viejo, nuevo in (("GX_FOGSLOPE_0x0200, 0x7555, 0x7fff, 1, v0->unkF64);",
+                          "GX_FOGSLOPE_0x0200, 0x7A00, GX_RGB(22, 23, 31), 1, v0->unkF64);"),
+                         ("ov01_021EC678(v1->unk1C.fog, GX_FOGSLOPE_0x0200, 0x7555, 0x7fff);",
+                          "ov01_021EC678(v1->unk1C.fog, GX_FOGSLOPE_0x0200, 0x7A00, GX_RGB(22, 23, 31));")):
+        cambia(ruta, viejo, nuevo)
+    # lo que de verdad blanquea es la capa de niebla, a 9/16 de opacidad: se queda en 4/16
+    s = open(ruta).read()
+    i = s.index("static void ov01_021ED584(SysTask *task, void *data) {")
+    j = s.index("static void ov01_021ED710(SysTask *task, void *data) {", i)
+    trozo = s[i:j]
+    for viejo, nuevo in (("ov01_021EB830(&v1->unk0, 0, 9, 30);", "ov01_021EB830(&v1->unk0, 0, 4, 30);"),
+                         ("ov01_021EB818(9, 7);", "ov01_021EB818(4, 12);"),
+                         ("ov01_021EB830(&v1->unk0, 9, 0, 30);", "ov01_021EB830(&v1->unk0, 4, 0, 30);")):
+        assert trozo.count(viejo) == 1, viejo
+        trozo = trozo.replace(viejo, nuevo)
+    open(ruta, "w").write(s[:i] + trozo + s[j:])
+
+
 def sin_clima_en_combate(destino):
     cambia(os.path.join(destino, "src", "battle", "battle_setup.c"),
            "setup->weatherType = LocalFieldData_GetWeatherType(local);",
@@ -130,6 +153,7 @@ def main(destino):
     poner_en_los_mapas(destino)
     efecto_de_arena(destino, recursos_de_arena(destino))
     sin_clima_en_combate(destino)
+    bruma_suave(destino)
     print("clima: %s" % ", ".join("%s %s" % (m[4:], t[8:]) for m, t in CLIMA.items()))
 
 
