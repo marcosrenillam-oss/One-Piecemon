@@ -275,6 +275,15 @@ VARIOS.update({n: (_W7 + h, f, e) for n, h, f, e in (
     ("jerry", "jerry", (394, 6, 540, 208), (546, 6, 690, 208)))})
 
 
+# Post-Enies Lobby: la Marina de visita (nombre, caja de frente, caja de espalda)
+_PE = os.path.join(AQUI, "..", "..", "heartgold", "laminas", "pe_marina")
+VARIOS.update({n: (_PE, f, e) for n, f, e in (
+    ("garp_v", (262, 396, 432, 531), (280, 536, 422, 668)),
+    ("koby_v", (662, 408, 752, 536), (680, 547, 752, 668)),
+    ("helmeppo_v", (1006, 410, 1136, 534), (1012, 540, 1132, 668)),
+    ("bogard", (1363, 410, 1514, 532), (1398, 536, 1497, 668)),
+)})
+
 # Enies Lobby (nombre, lámina, caja de frente, caja de espalda)
 VARIOS.update({n: (_EL + h, f, e) for n, h, f, e in (
     ("jabra", "zoan", (196, 722, 330, 962), (392, 722, 525, 962)),
@@ -343,6 +352,31 @@ def _sin_sombra_azul(img):
     a[filo, 3] = 0
     out = Image.fromarray(a, "RGBA")
     return out.crop(out.getbbox())
+
+def _marina_recorte(lamina, caja):
+    """La lámina de la Marina: papel crema (la ropa blanca es azulada) y sombra gris en el suelo."""
+    a = np.array(lamina.crop(caja).convert("RGBA"))
+    r, g, b = (a[..., i].astype(int) for i in range(3))
+    crema = (r >= 236) & (g >= 232) & (r - b >= 7) & (r - b <= 40)
+    etq, tam = L._componentes(crema)
+    borde = set(etq[0]) | set(etq[-1]) | set(etq[:, 0]) | set(etq[:, -1])
+    for i in range(1, len(tam)):
+        if i in borde or tam[i] >= 30:
+            a[etq == i, 3] = 0
+    gris = (np.maximum(np.maximum(r, g), b) - np.minimum(np.minimum(r, g), b) < 24) & (r >= 140)
+    gris[: a.shape[0] - a.shape[0] // 9] = False
+    a[gris, 3] = 0
+    for _ in range(4):                               # el filo claro por fuera del contorno negro
+        libre = np.pad(a[..., 3] == 0, 1, constant_values=True)
+        junto = libre[:-2, 1:-1] | libre[2:, 1:-1] | libre[1:-1, :-2] | libre[1:-1, 2:]
+        a[junto & (a[..., :3].astype(int).mean(axis=2) > 185), 3] = 0
+    etq, tam = L._componentes(a[..., 3] > 0)
+    for i in range(1, len(tam)):                    # motas, rótulos y las rayas del suelo
+        if tam[i] < 0.08 * max(tam):
+            a[etq == i, 3] = 0
+    out = Image.fromarray(a, "RGBA")
+    return out.crop(out.getbbox())
+
 
 def _anillo_recorte(lamina, caja, huecos=False, bajo=0.0):
     """Fuera el fondo liso del panel (azul noche o crema) y las motas sueltas."""
@@ -762,6 +796,10 @@ def _piezas(clave, forma):
                 fr, es = (_sin_crema_baja(im) for im in (fr, es))
             if clave in ("nero", "jerry", "tbone", "franky"):
                 fr, es = (_sin_raya_suelo(im) for im in (fr, es))
+            return fr, es, {}
+        if VARIOS[clave][0] == _PE:
+            lam = Image.open(_PE + ".webp").convert("RGB")
+            fr, es = (_marina_recorte(lam, c) for c in VARIOS[clave][1:])
             return fr, es, {}
         if VARIOS[clave][0].startswith(_EL):
             lam = Image.open(VARIOS[clave][0] + ".webp").convert("RGB")

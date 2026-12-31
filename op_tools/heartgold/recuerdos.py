@@ -328,6 +328,11 @@ RECUERDOS = [
         ["Volví tardísimo y la sopa", "ya estaba fría.", "", "Makino: Te la caliento."],
         ["Luffy: Fría también está rica.", "Makino: Mentiroso.", "",
          "Me la calentó igual y se sentó", "conmigo sin decir nada."]]),
+    (prado, [(LUFFY, 120, 172, 3, 4)], "Las visitas del abuelo", [
+        ["En Foosha había un día raro:", "cuando venía el abuelo.", "",
+         "Garp: ¡Firme! Que voy a ver", "cuánto has crecido."],
+        ["Luffy: ¿Y mis regalos?", "Garp: Un saco de piedras.", "",
+         "Luffy: ...", "Garp: Para los brazos."]]),
 ]
 
 

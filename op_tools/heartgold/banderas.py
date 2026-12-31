@@ -19,7 +19,8 @@ NOMBRES = ["la Montaña", "la Maza de Hierro", "el Hacha", "la Función", "la No
            "el Canal", "el Humo", "la Pólvora", "la Cera", "el Invierno", "la Arena",
            "el Resorte", "el Trueno", "el Baluarte", "la Pradera", "la Bruma", "la Tormenta", "la Escarcha",
            "el Astillero", "la Paloma",
-           "el Lobo", "el Fallo"]
+           "el Lobo", "el Fallo",
+           "el Abuelo"]
 
 #          transparente   borde          negro         blanco           hueso           rojo
 PALETA = [(0, 0, 0), (32, 24, 24), (56, 56, 72), (248, 248, 248), (200, 200, 208), (216, 56, 48),

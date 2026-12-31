@@ -96,6 +96,15 @@ def barco():
     return im
 
 
+def sunny():
+    """El Thousand Sunny de perfil (barco_recortar.py, sunny)."""
+    hoja = Image.open(os.path.join(RAIZ, "graphics", "field_effects", "pics", "onepiece", "sunny_viaje.png")).convert("RGBA")
+    im = Image.new("RGBA", (512, 256))
+    for k in range(2):
+        im.alpha_composite(hoja.crop((192 * k, 0, 192 * k + 192, 128)), (k * 256 + 4, 62))
+    return im
+
+
 def balsa():
     """Antes de tener el Merry se viaja en la balsa (la misma del mar, al doble)."""
     hoja = _sin_fondo(Image.open(os.path.join(RAIZ, "graphics", "field_effects", "pics", "onepiece", "balsa.png")))
@@ -583,12 +592,13 @@ def capa(im, paleta, ancho=256):
 
 def capas():
     """Los miembros nuevos, en el orden que espera el juego: cielo, Merry, olas, marcador, las
-    islas, las cartas y la balsa."""
+    islas, las cartas, la balsa y el Sunny."""
     m = [capa(cielo(), 0), capa(barco(), 2, 512), capa(olas(), 3), capa(marcador(), 1)]
     assert struct.unpack_from("<I", m[0])[0] <= 0x4000, "el cielo no cabe en su banco"
     m += [capa(isla(clave), 1, 512) for clave in CLAVES]
     m += [capa(carta(clave), 0) for clave in CLAVES]
     m.append(capa(balsa(), 2, 512))
+    m.append(capa(sunny(), 2, 512))
     return m
 
 
@@ -604,7 +614,7 @@ CODIGO = r"""
 typedef struct OpViajeArgs {
     u16 origen;
     u16 destino;
-    u16 balsa; // todavía sin el Going Merry (la bandera de Villa Syrup)
+    u16 barco; // 0 el Going Merry, 1 la balsa (antes de Villa Syrup), 2 el Thousand Sunny
 } OpViajeArgs;
 
 typedef struct OpViajeWork {
@@ -727,7 +737,7 @@ static BOOL OpViaje_Init(OverlayManager *man, int *state) {
     narc = NARC_New(NARC_a_0_0_7, OP_VIAJE_HEAP);
     OpViaje_Cargar(work->bg, narc, OP_VIAJE_PRIMERO, GF_BG_LYR_MAIN_3, 0);
     OpViaje_Cargar(work->bg, narc, OP_VIAJE_PRIMERO + 4 + args->destino, GF_BG_LYR_MAIN_2, 1);
-    OpViaje_Cargar(work->bg, narc, OP_VIAJE_PRIMERO + (args->balsa ? 4 + 2 * OP_VIAJE_ISLAS : 1), GF_BG_LYR_MAIN_1, 2);
+    OpViaje_Cargar(work->bg, narc, OP_VIAJE_PRIMERO + (args->barco ? 3 + args->barco + 2 * OP_VIAJE_ISLAS : 1), GF_BG_LYR_MAIN_1, 2);
     OpViaje_Cargar(work->bg, narc, OP_VIAJE_PRIMERO + 2, GF_BG_LYR_MAIN_0, 3);
     OpViaje_Cargar(work->bg, narc, OP_VIAJE_PRIMERO + 4 + OP_VIAJE_ISLAS + args->destino, GF_BG_LYR_SUB_1, 0);
     OpViaje_Cargar(work->bg, narc, OP_VIAJE_PRIMERO + 3, GF_BG_LYR_SUB_0, 1);
@@ -789,7 +799,8 @@ BOOL ScrCmd_OpViaje(ScriptContext *ctx) {
     *work = Heap_Alloc(HEAP_ID_FIELD2, sizeof(OpViajeArgs));
     (*work)->origen = origen;
     (*work)->destino = destino;
-    (*work)->balsa = !PlayerProfile_TestBadgeFlag(Save_PlayerData_GetProfile(ctx->fieldSystem->saveData), 4);
+    (*work)->barco = Save_VarsFlags_CheckFlagInArray(Save_VarsFlags_Get(ctx->fieldSystem->saveData), 0x907) ? 2
+        : !PlayerProfile_TestBadgeFlag(Save_PlayerData_GetProfile(ctx->fieldSystem->saveData), 4);
     FieldSystem_LaunchApplication(ctx->fieldSystem, &sOpViajeApp, *work);
     SetupNativeScript(ctx, ScrNative_WaitApplication_DestroyTaskData);
     return TRUE;
@@ -797,7 +808,8 @@ BOOL ScrCmd_OpViaje(ScriptContext *ctx) {
 """
 
 INCLUDES = ["player_data.h", "bg_window.h", "field_system.h", "filesystem.h", "gf_gfx_planes.h", "main.h", "overlay_manager.h",
-            "screen_fade.h", "sound.h", "system.h", "constants/sndseq.h"]
+            "screen_fade.h", "sound.h", "system.h", "constants/sndseq.h",
+            "save_vars_flags.h", "save.h"]
 
 
 def instalar(phg):

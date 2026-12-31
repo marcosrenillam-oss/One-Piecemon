@@ -314,6 +314,10 @@ ESPECIES.update({
     "WOOPER": _jefe("T BONE", "tbone", 76, (100, 115, 95, 70, 70, 75), (ACERO, ACERO), 220),
     "MURKROW": _jefe("JERRY", "jerry", 74, (100, 105, 80, 45, 70, 85), (LUCHA, NORMAL), 200),
     # Enies Lobby
+    "SKARMORY": _jefe("GARP", "garp_v", 76, (110, 110, 100, 65, 75, 85), (LUCHA, LUCHA), 255),
+    "HOUNDOUR": _jefe("KOBY", "koby_v", 70, (90, 95, 85, 105, 60, 80), (LUCHA, NORMAL), 200),
+    "PHANPY": _jefe("HELMEPPO", "helmeppo_v", 70, (85, 100, 80, 95, 60, 75), (ACERO, NORMAL), 190),
+    "STANTLER": _jefe("BOGARD", "bogard", 76, (90, 100, 90, 90, 60, 80), (ACERO, NORMAL), 200),
     "MISDREAVUS": _jefe("JABRA", "jabra", 74, (100, 110, 90, 90, 60, 85), (LUCHA, SINIESTRO), 240),
     "TEDDIURSA": _jefe("JABRA", "jabra_lobo", 78, (105, 118, 90, 95, 65, 90), (SINIESTRO, LUCHA), 250),
     "SLUGMA": _jefe("LUCCI", "lucci_neg", 74, (100, 118, 88, 90, 80, 115), (LUCHA, SINIESTRO), 255),
@@ -335,6 +339,10 @@ for _hueco, _sabe in (("MUNCHLAX", ("Coup de Vent", "Golpe de Pistón", "Strong 
                       ("YANMA", ("Rankyaku", "Patada Lateral", "Doble Rankyaku", "Golpe Fugaz")),
                       ("WOOPER", ("Tajo Cruzado", "Corte de Proa", "Corte Lejano", "Estocada")),
                       ("MURKROW", ("Uppercut", "Directo", "Doble Gancho", "Ráfaga de Jabs")),
+                      ("SKARMORY", ("Puño del Amor", "Tiro de cañón", "Puño de acero", "Guardia firme")),
+                      ("HOUNDOUR", ("Puño veloz", "Soru", "Doble puño", "Golpe centrado")),
+                      ("PHANPY", ("Doble kukri", "Tajo giratorio", "Corte de aire", "Guardia doble")),
+                      ("STANTLER", ("Corte de espada", "Estocada", "Guardia", "Paso breve")),
                       ("MISDREAVUS", ("Jusshigan", "Garra de Viento", "Patada Alta", "Tekkai")),
                       ("TEDDIURSA", ("Garras en Cruz", "Colmillo Aéreo", "Rankyaku", "Jusshigan")),
                       ("SLUGMA", ("Shigan", "Rankyaku", "Golpe Rápido", "Tekkai")),
@@ -360,7 +368,7 @@ ESPECIES_JEFE = ("SQUIRTLE", "WARTORTLE", "BLASTOISE", "CATERPIE", "METAPOD", "B
                  "VAPOREON", "FLAREON", "PORYGON", "OMANYTE", "OMASTAR", "KABUTO",
                  "LEDYBA", "LEDIAN", "SPINARAK", "XATU", "AZURILL", "BUDEW", "ELEKID", "HAPPINY",
                  "MUNCHLAX", "MANTYKE", "HOPPIP",
-                 "MISDREAVUS", "TEDDIURSA", "SLUGMA", "SWINUB")
+                 "MISDREAVUS", "TEDDIURSA", "SLUGMA", "SWINUB", "SKARMORY")
 for _hueco in ESPECIES_JEFE:
     ESPECIES[_hueco]["stats"] = tuple(min(255, x * 6 // 5) for x in ESPECIES[_hueco]["stats"])
 pulsera.especies(ESPECIES)     # los estados de la PULSERA

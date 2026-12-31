@@ -153,6 +153,133 @@ def merry(laminas):
     im.save(os.path.join(RAIZ, "graphics", "field_effects", "pics", "onepiece", "merry.png"))
 
 
+_SUNNY = os.path.join(RAIZ, "heartgold", "laminas", "pe_sunny.webp")
+
+
+def _sin_mar(img):
+    """Fuera el azul del mar de la casilla que entra desde el borde (la espuma blanca se queda)."""
+    a = np.array(img.convert("RGBA"))
+    r, g, b = (a[..., i].astype(int) for i in range(3))
+    mar = (b - r >= 70) & (r < 150)
+    hueco = mar | ((r > 225) & (g > 225) & (b > 215) & (np.arange(a.shape[0])[:, None] < a.shape[0] // 3))
+    etq, tam = L._componentes(hueco)
+    for i in set(etq[0]) | set(etq[-1]) | set(etq[:, 0]) | set(etq[:, -1]):
+        if i:
+            a[etq == i, 3] = 0
+    etq, tam = L._componentes(a[..., 3] > 0)
+    for i in range(1, len(tam)):
+        if tam[i] < 0.06 * max(tam):
+            a[etq == i, 3] = 0
+    out = Image.fromarray(a, "RGBA")
+    return out.crop(out.getbbox())
+
+
+def _nave(lam, caja):
+    """Una de las "vistas principales": fuera el papel crema (entra desde el borde)."""
+    a = np.array(lam.crop(caja).convert("RGBA"))
+    rgb = a[..., :3].astype(int)
+    papel = np.abs(rgb - (254, 243, 224)).max(axis=2) <= 22
+    etq, tam = L._componentes(papel)
+    for i in set(etq[0]) | set(etq[-1]) | set(etq[:, 0]) | set(etq[:, -1]):
+        if i:
+            a[etq == i, 3] = 0
+    etq, tam = L._componentes(a[..., 3] > 0)
+    for i in range(1, len(tam)):
+        if tam[i] < 0.04 * max(tam):
+            a[etq == i, 3] = 0
+    out = Image.fromarray(a, "RGBA")
+    return out.crop(out.getbbox())
+
+
+def _espuma(lam, caja):
+    """La espuma blanca del pie de una casilla "animación en mapa" (sin el barco ni el mar)."""
+    a = np.array(lam.crop(caja).convert("RGBA"))
+    r, g, b = (a[..., i].astype(int) for i in range(3))
+    blanca = (r > 165) & (g > 205) & (b > 215)
+    blanca[: int(a.shape[0] * 0.62)] = False
+    a[~blanca, 3] = 0
+    a[blanca, :3] = np.where((r[blanca] > 222)[:, None], (248, 252, 255), (170, 214, 244))
+    out = Image.fromarray(a, "RGBA")
+    return out.crop(out.getbbox())
+
+
+def sunny():
+    """El Thousand Sunny de las "vistas principales" de la lámina (lateral, frontal y trasera; la
+    derecha es la lateral vuelta) con la espuma de las casillas de navegación, a su tamaño final."""
+    lam = Image.open(_SUNNY).convert("RGB")
+    lado = _nave(lam, (702, 43, 1010, 221))
+    vuelta = lam.copy()                                  # al volver el barco, el número se lee igual
+    vuelta.paste(lam.crop((857, 195, 878, 216)).transpose(Image.FLIP_LEFT_RIGHT), (857, 195))
+    vistas = [(_nave(lam, (1108, 43, 1262, 221)), 50, ((693, 754), (758, 819), (822, 883))),     # abajo
+              (_nave(lam, (1344, 43, 1496, 221)), 50, ((693, 754), (758, 819), (822, 883))),     # arriba
+              (lado, 58, ((1315, 1378), (1385, 1448), (1455, 1517))),                            # izquierda
+              (_nave(vuelta, (702, 43, 1010, 221)).transpose(Image.FLIP_LEFT_RIGHT), 58, ((1104, 1164), (1171, 1232), (1237, 1299)))]
+    cuadros = []
+    for nave, tam, casillas in vistas:
+        k = min(tam / nave.width, tam / nave.height)
+        for n, (x0, x1) in enumerate(casillas):
+            cuadros.append((nave, k, _espuma(lam, (x0, 327, x1, 408)), -(n == 1)))
+    junto = np.concatenate([np.array(v[0])[np.array(v[0])[..., 3] > 0][:, :3] for v in vistas])
+    r, g, b = (junto[:, i].astype(int) for i in range(3))
+    fijos = [(248, 252, 255), (170, 214, 244)]                                          # la espuma
+    for m in ((r > 150) & (g < 70) & (b < 70), (r > 220) & (g > 170) & (b < 90), (g > r + 25) & (g > b + 25),
+              r + g + b < 130):                                               # rojo, sol, verde y línea
+        fijos.append(tuple(int(v) for v in np.median(junto[m], axis=0)))
+    pal = Image.fromarray(junto[None, :, :]).quantize(9, method=Image.MEDIANCUT, dither=Image.NONE)
+    colores = np.vstack([np.array(pal.getpalette()[:27], np.uint8).reshape(-1, 3), np.array(fijos, np.uint8)])
+    pal = Image.new("P", (1, 1))
+    pal.putpalette([int(v) for c in colores for v in c])
+    tira = np.zeros((64 * 12, 64), np.uint8)
+    for n, (nave, k, espuma, salto) in enumerate(cuadros):
+        c = np.array(nave)
+        q = np.array(Image.fromarray(c[..., :3]).quantize(palette=pal, dither=Image.NONE))
+        idx = np.where(c[..., 3] > 0, q + 1, 0).astype(np.uint8)
+        mini = munecos._reducir(idx, k, colores.mean(axis=1) < 62, len(colores))
+        h, w = mini.shape
+        cuadro = tira[64 * n:64 * n + 64]
+        cuadro[60 - h + salto:60 + salto, (64 - w) // 2:(64 - w) // 2 + w] = mini
+        ancho = min(62, int(w * 1.05))
+        ola = np.array(espuma.resize((ancho, max(5, min(9, round(espuma.height * ancho / espuma.width)))),
+                                     Image.NEAREST))
+        y0, x0 = 63 - ola.shape[0], (64 - ancho) // 2
+        trozo = cuadro[y0:y0 + ola.shape[0], x0:x0 + ancho]
+        for y, x in zip(*np.nonzero(ola[..., 3])):
+            trozo[y, x] = 10 if ola[y, x, 0] > 200 else 11
+    im = Image.fromarray(tira, "P")
+    im.putpalette([255, 0, 255] + [int(v) for c in colores for v in c])
+    im.save(os.path.join(RAIZ, "graphics", "field_effects", "pics", "onepiece", "sunny.png"))
+
+    # para la travesía (viaje.py): de perfil hacia la derecha, dos fotogramas de 192x128
+    nave = vistas[3][0]
+    k = min(176 / nave.width, 116 / nave.height)
+    nave = nave.resize((round(nave.width * k), round(nave.height * k)), Image.LANCZOS)
+    a = np.array(nave)
+    a[..., 3] = np.where(a[..., 3] >= 128, 255, 0)
+    nave = Image.fromarray(a, "RGBA")
+    tira = Image.new("RGBA", (384, 128))
+    for n, (x0, x1) in enumerate(((1104, 1164), (1237, 1299))):
+        ola = _espuma(lam, (x0, 327, x1, 408))
+        ola = ola.resize((nave.width + 6, 18), Image.NEAREST)
+        tira.alpha_composite(nave, (192 * n + (192 - nave.width) // 2, 120 - nave.height - 2 * n))
+        tira.alpha_composite(ola, (192 * n + (192 - ola.width) // 2, 108))
+    tira.save(os.path.join(RAIZ, "graphics", "field_effects", "pics", "onepiece", "sunny_viaje.png"))
+
+    # para la travesía (viaje.py): de perfil hacia la derecha, dos fotogramas de 192x128
+    nave = vistas[3][0]
+    k = min(176 / nave.width, 120 / nave.height)
+    nave = nave.resize((round(nave.width * k), round(nave.height * k)), Image.LANCZOS)
+    a = np.array(nave)
+    a[..., 3] = np.where(a[..., 3] >= 128, 255, 0)
+    nave = Image.fromarray(a, "RGBA")
+    tira = Image.new("RGBA", (384, 128))
+    for n, (x0, x1) in enumerate(((1104, 1164), (1237, 1299))):
+        ola = _espuma(lam, (x0, 327, x1, 408))
+        ola = ola.resize((nave.width + 6, 18), Image.NEAREST)
+        tira.alpha_composite(nave, (192 * n + (192 - nave.width) // 2, 122 - nave.height - 2 * n))
+        tira.alpha_composite(ola, (192 * n + (192 - ola.width) // 2, 108))
+    tira.save(os.path.join(RAIZ, "graphics", "field_effects", "pics", "onepiece", "sunny_viaje.png"))
+
+
 def merry_viaje(laminas):
     """Para la travesía (viaje.py): el Merry mirando a la derecha, dos fotogramas de 128x128."""
     lam = Image.open(os.path.join(laminas, "05-Villa-Syrup", "03-Personajes-combate-y-recursos-GBA",

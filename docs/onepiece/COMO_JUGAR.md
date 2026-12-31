@@ -337,3 +337,15 @@ Sentencia**, el patio de justicia de la Marina (nivel máximo 89).
 - Chopper, junto a la pasarela, cura a la banda.
 - Del cuartel se sale por la escalera: camina hacia la derecha.
 - Con la PULSERA, Chopper tiene un estado nuevo desde el nivel 80: **Monster Point**.
+
+
+## La visita a Puerto Azud (después de Enies Lobby)
+
+Cuando hayas ganado a Lucci en Cabo Sentencia, vuelve con el barco a **Puerto Azud**. En la plaza
+junto al muelle está la Marina de permiso:
+
+- **Garp** (bandera el Abuelo, nivel 90; después, tope 91). Sin esta bandera el mar no deja seguir
+  más allá de Cabo Sentencia.
+- **Koby**, **Helmeppo** y **Bogard** también quieren pelear.
+- Al ganar a Garp, Franky tiene listo tu barco nuevo: el **Thousand Sunny**. Sal al agua desde el
+  muelle y lo verás, también en la travesía entre islas.

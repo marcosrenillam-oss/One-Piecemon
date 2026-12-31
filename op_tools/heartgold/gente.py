@@ -40,9 +40,14 @@ JEFES = [("higuma", "foosha", "Higuma"), ("alvida", "alvida", "Alvida"), ("morga
          ("tatsu", "duermevela", "Tatsu"),
          ("kiba", "temporal", "Kibagaeru"), ("kuzan", "temporal", "Kuzan"),
          ("franky", "azud", "Franky"), ("lucci", "azud", "Lucci"),
-         ("jabra", "sentencia", "Jabra"), ("lucci_el", "sentencia", "Lucci")]
+         ("jabra", "sentencia", "Jabra"), ("lucci_el", "sentencia", "Lucci"),
+         ("garp_v", "sentencia", "Garp")]
 NUMERO_DE_JEFE = {j: k for k, (j, _, _) in enumerate(JEFES)}
 JEFE_DE_ISLA = {isla: k for k, (_, isla, _) in enumerate(JEFES)}
+# Garp espera en Puerto Azud a la vuelta de Cabo Sentencia: su bandera no cambia el tope de la
+# isla, pero sin ella no se sale de Sentencia hacia delante.
+JEFE_DE_ISLA["sentencia"] = NUMERO_DE_JEFE["lucci_el"]
+PUERTA_EXTRA = {"sentencia": NUMERO_DE_JEFE["garp_v"]}
 
 def _sin_bandera(k, etiqueta):
     """Salta a `etiqueta` si todavía no se tiene la bandera k (medalla o, de la 17 en adelante, flag)."""
@@ -1953,8 +1958,18 @@ MAPAS = {
             ("nero", 110, 54, IZQUIERDA, QUIETO, ["Nero: El andén lo vigilo yo."]),
             ("tbone", 117, 52, IZQUIERDA, QUIETO, ["T Bone: Último control."]),
             ("jerry", 123, 54, IZQUIERDA, QUIETO, ["Jerry: Fin de trayecto."]),
+            # la Marina de visita, después de Cabo Sentencia
+            ("garp_v", 33, 47, ABAJO, QUIETO, ["Garp: Zzz..."]),
+            ("koby_v", 35, 47, ABAJO, QUIETO, ["Koby: ¡Hola!"]),
+            ("helmeppo_v", 39, 47, ABAJO, QUIETO, ["Helmeppo: ¡Eh!"]),
+            ("bogard", 37, 48, ABAJO, QUIETO, ["Bogard: ..."]),
         ],
         cura=("chopper_w7",),
+        requiere={q: (NUMERO_DE_JEFE["lucci_el"], lineas) for q, lineas in (
+            ("garp_v", ["Garp: Zzz... ¿eh? Estoy de", "permiso. Resuelve lo tuyo antes."]),
+            ("koby_v", ["Koby: Ahora no es buen momento.", "Vuelve cuando acabéis."]),
+            ("helmeppo_v", ["Helmeppo: ¡Yo aquí no he visto", "a ningún pirata!"]),
+            ("bogard", ["Bogard: El vicealmirante duerme."]))},
         combates={"paulie": ("RIOLU", 83, "FLAG_OP_046",
                   ["Paulie: ¿Piratas en el astillero?", "¡Primero pagáis peaje!"],
                   ["Paulie: Vale, sabéis pelear.", "Ojo con los de traje."],
@@ -1989,7 +2004,29 @@ MAPAS = {
                   ["Jerry: ¡Arriba la guardia!"],
                   ["Jerry: Me has contado diez."],
                   ["Jerry: ¡Al suelo!"],
-                  ["Jerry: Buen asalto."])},
+                  ["Jerry: Buen asalto."]),
+                  "garp_v": ("SKARMORY", 90, "FLAG_OP_064",
+                  ["Garp: ¡Así que sigues entero!", "Antes de que zarpes otra vez,",
+                   "enséñame esos puños, chaval."],
+                  ["Garp: ¡Bua, ja, ja! Has crecido.", "Hoy no he visto ningún pirata.",
+                   "Franky: ¡El Sunny está listo!", "Sal al agua y lo verás."],
+                  ["Garp: ¿Eso es todo? ¡A entrenar!"],
+                  ["Garp: Anda, zarpa antes de que", "me acuerde de mi trabajo."]),
+                  "koby_v": ("HOUNDOUR", 86, "FLAG_OP_065",
+                  ["Koby: ¡Luffy! Me han entrenado", "muy duro. Quiero que lo veas."],
+                  ["Koby: Aún me falta mucho...", "Pero llegaré."],
+                  ["Koby: ¡Lo he conseguido!"],
+                  ["Koby: La próxima vez, en el mar."]),
+                  "helmeppo_v": ("PHANPY", 86, "FLAG_OP_066",
+                  ["Helmeppo: Ya no soy el de antes.", "¡Mira mis kukris!"],
+                  ["Helmeppo: ¡Ay, ay! Vale, vale."],
+                  ["Helmeppo: ¿Has visto, Koby?"],
+                  ["Helmeppo: Me duele hasta el pelo."]),
+                  "bogard": ("STANTLER", 88, "FLAG_OP_067",
+                  ["Bogard: El vicealmirante mira.", "Yo desenvaino."],
+                  ["Bogard: Correcto."],
+                  ["Bogard: Insuficiente."],
+                  ["Bogard: (Asiente sin hablar.)"])},
         carteles=[
             (24, 50, ["PUERTO AZUD", "La ciudad de los canales."]),
             (60, 35, ["CASA DEL ASTILLERO", "Encargos, con cita previa."]),
@@ -2266,6 +2303,7 @@ def paso_por_mar(clave, fuente, nombres, nuevo, mensaje, ident):
     isla = ISLAS[n_isla]
     mundo = MUNDOS[isla["mundo"]]
     k = JEFE_DE_ISLA.get(clave)
+    extra = PUERTA_EXTRA.get(clave)
     corriente = clave == "reverse"             # de aquí solo se sale subiendo por la montaña
     rayas = []
 
@@ -2283,6 +2321,8 @@ def paso_por_mar(clave, fuente, nombres, nuevo, mensaje, ident):
                       "\tGoToIfNe %s_fuera\n" % (nombre, mira, nombre))
         if este and k is not None:
             fuente.append(_sin_bandera(k, nombre + "_atras"))
+            if extra is not None:
+                fuente.append(_sin_bandera(extra, nombre + "_extra"))
         fuente.append("\tNPCMsg %s\n\tYesNo VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, 1\n\tGoToIfEq %s_no\n"
                       "\tCloseMsg\n\tFadeScreen 6, 1, 0, RGB_BLACK\n\tWaitFade\n\tOpViaje %d, %d\n\tRestoreOverworld\n"
                       "\tWarp %s, 0, %d, %d, %s\n"
@@ -2307,6 +2347,11 @@ def paso_por_mar(clave, fuente, nombres, nuevo, mensaje, ident):
                           "\tWaitMovement\n\tReleaseAll\n\tEnd\n\n"
                           % (nombre, mensaje(["La corriente te empuja hacia atrás.",
                                               "Te falta la bandera de %s." % JEFES[k][2]]), nombre))
+        if este and extra is not None:
+            fuente.append("%s_extra:\n\tNPCMsg %s\n\tWaitButton\n\tCloseMsg\n\tApplyMovement obj_player, %s_mov\n"
+                          "\tWaitMovement\n\tReleaseAll\n\tEnd\n\n"
+                          % (nombre, mensaje(["Garp os espera en Puerto Azud.",
+                                              "Volved antes de seguir."]), nombre))
         fuente.append("\t.balign 4, 0\n%s_mov:\n\tWalkNormal%s 1\n\tEndMovement\n" % (nombre, paso))
         raya(nombre, 32 * (isla["cx"] + isla["ancho"]) - 1 if este else 32 * isla["cx"] + 6)
 
@@ -2447,13 +2492,14 @@ def escribir(destino, clave, m):
                 + "\tGetStaticEncounterOutcome VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, 5\n\tGoToIfEq %s_fin\n" % nombre)
 
     def combate(especie, nivel, bandera, antes, gana, pierde, vencido=None, une=None, jefe=None, fase=None,
-                huye=None):
+                huye=None, requiere=None):
         """Hablar con un jefe abre el combate; al vencerlo ya solo tiene una frase."""
         nombre = nuevo()
         di = "\tNPCMsg %s\n\tWaitButton\n\tCloseMsg\n"
         fin = "\tReleaseAll\n\tEnd\n"
         fuente.append(
             "%s:\n\tPlaySE SEQ_SE_DP_SELECT\n\tLockAll\n\tFacePlayer\n\tGoToIfSet %s, %s_vencido\n" % (nombre, bandera, nombre)
+            + (_sin_bandera(requiere[0], nombre + "_aun") if requiere else "")
             + ("\tPlayBGM SEQ_GS_EYE_ROCKET\n" if jefe in NUMERO_DE_JEFE else "")       # el tema de la amenaza
             + di % mensaje(antes)
             + "\tSetFlag FLAG_ENGAGING_STATIC_POKEMON\n\tWildBattle SPECIES_%s, %d, 0\n"
@@ -2467,7 +2513,8 @@ def escribir(destino, clave, m):
             + recuerdo(jefe)
             + "%s_fin:\n" % nombre + fin
             + "\n%s_pierde:\n\tHealParty\n" % nombre + di % mensaje(pierde) + fin
-            + "\n%s_vencido:\n" % nombre + di % mensaje(vencido or gana) + fin)
+            + "\n%s_vencido:\n" % nombre + di % mensaje(vencido or gana) + fin
+            + ("\n%s_aun:\n" % nombre + di % mensaje(requiere[1]) + fin if requiere else ""))
         return len(nombres) - 1
 
     presentes = [g[0] for g in m["gente"]]
@@ -2491,7 +2538,8 @@ def escribir(destino, clave, m):
         if duelo and quien in NUMERO_DE_JEFE:          # cada jefe, al nivel tope de su isla
             duelo = (duelo[0], banderas.TOPES[NUMERO_DE_JEFE[quien]]) + tuple(duelo[2:])
         huye = quien if quien in m.get("huyen", ()) else None      # sale del mapa al perder
-        n = (combate(*duelo, une=UNE.get(quien), jefe=quien, fase=m.get("fases", {}).get(quien), huye=huye) if duelo
+        n = (combate(*duelo, une=UNE.get(quien), jefe=quien, fase=m.get("fases", {}).get(quien), huye=huye,
+                     requiere=m.get("requiere", {}).get(quien)) if duelo
              else regalo(lineas, *m["regala"][quien]) if quien in m.get("regala", ())
              else relevo(lineas) if quien == m.get("relevo")
              else guion(lineas, not quien.startswith("barco_"), quien in m.get("cura", ())))

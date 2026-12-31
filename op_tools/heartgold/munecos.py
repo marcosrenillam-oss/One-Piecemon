@@ -638,6 +638,12 @@ _sueltas("funkfreed", "el_funk", 1774, {"abajo": (333, 453, 573, 547), "arriba":
                                         "izquierda": (1065, 1215, 1360, 547), "derecha": (1468, 1585, 1705, 547)},
          (134, 138))
 ALTO.update({"jabra": 29, "kumadori": 30, "fukurou": 28, "spandam": 29, "lucci_neg": 29, "funkfreed": 30})
+# Post-Enies Lobby: la Marina de visita (cuatro direcciones, tal cual la lámina)
+for _n, _xs in (("garp_v", (97, 145, 192)), ("koby_v", (530, 561, 592)), ("helmeppo_v", (860, 894, 929)),
+                ("bogard", (1239, 1276, 1313))):
+    _cuatro(_n, "pe_marina", 1536, _xs, (483, 546, 609, 426), (48 if _n == "garp_v" else 36, 56))
+    SOMBRA_AZUL.discard(_n)                        # llevan pantalón azul marino
+ALTO.update({"garp_v": 31, "koby_v": 27, "helmeppo_v": 28, "bogard": 30})
 
 
 def limpiar(img):
@@ -880,7 +886,8 @@ NUEVOS = ["zoro_al", "nami_al", "usopp_al", "sanji_al", "chopper_al", "vivi_al",
           # Water Seven
           "franky", "paulie", "lucci", "lucci_leo", "kaku", "kalifa", "blueno", "wanze", "nero", "tbone", "jerry", "zambai", "kiwi", "mozu", "iceburg",
           # Enies Lobby
-          "jabra", "kumadori", "fukurou", "spandam", "lucci_neg", "funkfreed"]
+          "jabra", "kumadori", "fukurou", "spandam", "lucci_neg", "funkfreed",
+          "garp_v", "koby_v", "helmeppo_v", "bogard"]
 # En Jaya, el caballo de Doc Q y los animales del bosque salen de su dibujo de combate.
 DE_COMBATE.update({n: n for n in ("stronger", "escarabajo", "reptil", "southbird")})
 ALTO.update({"stronger": 30, "escarabajo": 24, "reptil": 24, "southbird": 26})

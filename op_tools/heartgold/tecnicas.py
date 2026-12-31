@@ -2155,6 +2155,82 @@ JABRA = _sk([
     ("Rankyaku Korou", "cielo", 100, "AIR_SLASH", "La onda del lobo."),
     ("Rey del Lobo", "lucha", 115, "GIGA_IMPACT", "Todo su salvajismo."),
 ])
+# Post-Enies Lobby: Garp y sus aprendices (nombres de la tabla del pack 23)
+GARP_V = _sk([
+    ("Puño corto", "lucha", 45, "MACH_PUNCH", "Seco y sin aviso."),
+    _g("Guardia firme", "HARDEN"),
+    _e("Paso rápido", "AGILITY", "Se mueve deprisa."),
+    ("Puño del Amor", "lucha", 65, "DIZZY_PUNCH", "Un puñetazo de abuelo.", FL),
+    ("Proyectil", "tierra", 60, "ROCK_THROW", "Lo que tenga a mano."),
+    ("Golpe de abajo", "lucha", 60, "SKY_UPPERCUT", "Sube desde abajo."),
+    _g("Guardia del jefe", "BULK_UP"),
+    _e("Gran zancada", "AGILITY", "Avanza de golpe."),
+    ("Doble puño", "lucha", 35, "COMET_PUNCH", "Dos seguidos.", DOBLE),
+    ("Puño de presión", "cielo", 70, "AIR_CUTTER", "Golpea el aire."),
+    ("Tiro de cañón", "acero", 80, "EGG_BOMB", "La lanza con la mano."),
+    ("Puño de acero", "acero", 80, "METEOR_MASH", "Duro como un ancla."),
+    ("Ráfaga de puños", "lucha", 20, "COMET_PUNCH", "Uno tras otro.", MULTI),
+    _e("Finta veterana", "DOUBLE_TEAM", "Ha visto de todo."),
+    ("Golpe de suelo", "tierra", 85, "EARTHQUAKE", "Tiembla la cubierta."),
+    ("Lluvia de balas", "acero", 25, "BARRAGE", "Cañonazos a mano.", MULTI),
+    ("Puño de impulso", "lucha", 95, "FOCUS_PUNCH", "Toma carrerilla."),
+    _g("Guardia heroica", "IRON_DEFENSE", "No pasa nadie."),
+    ("Gran tiro", "tierra", 100, "ROCK_SLIDE", "Una roca entera."),
+    ("Puño del héroe", "lucha", 110, "DYNAMIC_PUNCH", "Con toda la espalda."),
+    ("Último puño", "lucha", 120, "GIGA_IMPACT", "Ya no se guarda nada."),
+])
+KOBY_V = _sk([
+    ("Golpe de cadete", "normal", 40, "POUND", "Lo primero que aprendió."),
+    _g("Guardia novata", "HARDEN"),
+    _e("Paso corto", "AGILITY", "Un paso al lado."),
+    _SORU,
+    ("Puño veloz", "lucha", 50, "MACH_PUNCH", "Antes de que lo vean.", PRIO),
+    _e("Esquiva", "DOUBLE_TEAM"),
+    _e("Salto ligero", "DOUBLE_TEAM", "Salta fuera."),
+    ("Puño subiendo", "lucha", 60, "SKY_UPPERCUT", "De abajo arriba."),
+    _g("Bloqueo firme", "BULK_UP"),
+    ("Doble puño", "lucha", 35, "COMET_PUNCH", "Dos seguidos.", DOBLE),
+    _e("Finta rápida", "DOUBLE_TEAM"),
+    ("Patada baja", "lucha", 65, "ROLLING_KICK", "A las piernas."),
+    _e("Paso lateral", "AGILITY", "Cambia de lado."),
+    ("Ráfaga de cadete", "lucha", 18, "COMET_PUNCH", "Muchos y rápidos.", MULTI),
+    ("Contragolpe", "lucha", 80, "REVENGE", "Devuelve el golpe."),
+    _g("Guardia recia", "IRON_DEFENSE", "Aguanta lo que venga."),
+    ("Golpe centrado", "lucha", 90, "FOCUS_PUNCH", "Todo en un punto."),
+    ("Doble impulso", "lucha", 50, "DOUBLE_HIT", "Dos con carrera.", DOBLE),
+    _e("Paso relámpago", "AGILITY", "Ya no está ahí."),
+    ("Ráfaga final", "lucha", 25, "ARM_THRUST", "No para de golpear.", MULTI),
+    ("Puño decidido", "lucha", 110, "DYNAMIC_PUNCH", "Ya no tiene miedo."),
+])
+HELMEPPO_V = _sk([
+    ("Corte de kukri", "acero", 45, "CUT", "Un corte curvo."),
+    _g("Guardia doble", "HARDEN", "Cruza las hojas."),
+    _e("Paso lateral", "AGILITY", "Cambia de lado."),
+    ("Tajo de subida", "acero", 55, "SLASH", "De abajo arriba."),
+    ("Doble kukri", "acero", 30, "FURY_CUTTER", "Las dos hojas.", DOBLE),
+    _e("Paso veloz", "AGILITY", "Se desplaza."),
+    ("Corte diagonal", "acero", 60, "SLASH", "De hombro a cadera."),
+    _g("Guardia cruzada", "IRON_DEFENSE", "Las hojas en cruz."),
+    ("Estocada corta", "acero", 65, "FURY_CUTTER", "Rápida y directa."),
+    ("Doble corte", "acero", 40, "X_SCISSOR", "Dos cortes.", DOBLE),
+    _e("Paso medido", "DOUBLE_TEAM"),
+    ("Tajo giratorio", "acero", 70, "RAPID_SPIN", "Gira con las hojas."),
+    ("Corte rasante", "acero", 70, "CUT", "A ras de suelo.", CRIT),
+    _e("Finta de kukri", "DOUBLE_TEAM"),
+    ("Cruce de hojas", "acero", 45, "CROSS_CHOP", "Una cruz.", DOBLE),
+    ("Corte de avance", "acero", 85, "SLASH", "Entra cortando."),
+    _g("Guardia alta", "BULK_UP"),
+    ("Lluvia de kukri", "acero", 22, "FURY_CUTTER", "Cortes sin parar.", MULTI),
+    ("Corte de aire", "cielo", 90, "AIR_SLASH", "Corta a distancia."),
+    ("Doble tajo final", "acero", 55, "X_SCISSOR", "Con las dos hojas.", DOBLE),
+    ("Remate de kukri", "acero", 110, "NIGHT_SLASH", "El golpe final.", CRIT),
+])
+BOGARD = _corta([_t("Corte de espada", "acero", F, 60, {}, "Un corte limpio.", anim="SLASH"),
+                 _t("Guardia", "normal", E, 0, DEF2, "Cruza la espada.", anim="HARDEN"),
+                 _t("Paso breve", "normal", E, 0, EVA, "Un paso justo.", anim="DOUBLE_TEAM"),
+                 _t("Estocada", "acero", F, 85, {"crit": 1}, "Directa al hueco.", anim="FURY_CUTTER")])
+
+
 KUMADORI = _sk([
     _g("Pose de Teatro", "BULK_UP", "Entra en escena."),
     ("Golpe de Bastón", "lucha", 45, "BONE_CLUB", "Con el shakujo."),
@@ -2249,6 +2325,7 @@ FUNKFREED = _sk([
 ])
 
 PERSONAJES = {
+    "garp_v": GARP_V, "koby_v": KOBY_V, "helmeppo_v": HELMEPPO_V, "bogard": BOGARD,
     "jabra": JABRA, "jabra_lobo": JABRA, "kumadori": KUMADORI, "fukurou": FUKUROU, "spandam": SPANDAM,
     "funkfreed": FUNKFREED, "lucci_neg": LUCCI, "lucci_hib": LUCCI, "kaku_jirafa": KAKU,
     "franky": FRANKY, "paulie": PAULIE, "lucci": LUCCI, "lucci_leo": LUCCI, "kaku": KAKU,
@@ -2291,7 +2368,8 @@ CORTAS = ("cangrejo", "pira", "pirb", "muja", "mujb", "russell", "mira", "kato",
           "warusagi", "soldado_al", "rebelde", "tashigi", "koza", "karoo",
           "stronger", "jy_bruto", "jy_espada", "jy_artillero", "jy_grumete", "escarabajo", "reptil", "southbird",
           "hotori", "kotori", "nola", "fuza", "holy", "su", "tiburon_cielo", "pez_cielo", "camaron", "pierre",
-          "ejecutor", "ejecutora", "shandia_a", "shandia_b", "centinela", "marino_nv", "oficial_nv", "mecanico")
+          "ejecutor", "ejecutora", "shandia_a", "shandia_b", "centinela", "marino_nv", "oficial_nv", "mecanico",
+          "bogard")
 for _quien, _lista in PERSONAJES.items():
     _n = [t[0] for t in _lista]
     assert _n == sorted(_n) if _quien in CORTAS else _n == NIVELES, _quien

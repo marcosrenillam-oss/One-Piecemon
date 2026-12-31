@@ -83,8 +83,11 @@ def instalar(phg):
     # la balsa ocupa el muñeco del jugador en barca; el Going Merry, el de la jugadora (que no se usa)
     # (a su tamaño de dibujo tapaban muelles y árboles: la balsa queda de dos casillas y el
     # Merry un poco más grande)
-    for dibujo, png, base, sprite, escala in (("balsa", "player_m_surf", "swimhero", "SWIMHERO", 0.82),
-                                              ("merry", "player_f_surf", "swimheroine", "SWIMHEROINE", 0.76)):
+    # y el Thousand Sunny, el de la jugadora en bici (tampoco se usa)
+    for dibujo, png, base, sprite, escala, antes in (
+            ("balsa", "player_m_surf", "swimhero", "SWIMHERO", 0.82, "0x0E0 | (9 << 10)"),
+            ("merry", "player_f_surf", "swimheroine", "SWIMHEROINE", 0.76, "0x0E0 | (9 << 10)"),
+            ("sunny", "player_f_bike", "cycleheroine", "CYCLEHEROINE", 0.9, "0x081 | (6 << 10)")):
         hoja_de_barco(dibujo, os.path.join(sprites, "player", png + ".png"), escala)
         linea = "    { 'file' : 'player/%s.png', 'basename' : '%s' },\n" % (png, base)
         cambiar(meson, linea, "")
@@ -92,7 +95,7 @@ def instalar(phg):
                 "field_sprites_textures_64_px_single_palette = [\n" + linea)
         # pasa a ser de los muñecos grandes (como los Pokémon gigantes)
         cambiar(os.path.join(phg, "asm", "overlay_01_sprite_data.s"),
-                "SPRITE_%s, MMODEL_%s, 0x0E0 | (9 << 10)" % (sprite, sprite),
+                "SPRITE_%s, MMODEL_%s, %s" % (sprite, sprite, antes),
                 "SPRITE_%s, MMODEL_%s, 0x208 | (20 << 10)" % (sprite, sprite))
 
     # la montura del Surf no se dibuja, y la balsa flota a ras de agua
@@ -150,6 +153,9 @@ def instalar(phg):
     # con la bandera de Villa Syrup (la quinta) la balsa deja paso al Going Merry
     cambiar(avatar, "        case PLAYER_STATE_SURFING:\n            return SPRITE_SWIMHERO;\n",
             "        case PLAYER_STATE_SURFING:\n"
+            "            if (Save_VarsFlags_CheckFlagInArray(Save_VarsFlags_Get(SaveData_Get()), 0x907)) {\n"
+            "                return SPRITE_CYCLEHEROINE; // el Thousand Sunny, tras Post-Enies\n"
+            "            }\n"
             "            return PlayerProfile_TestBadgeFlag(Save_PlayerData_GetProfile(SaveData_Get()), 4)\n"
             "                ? SPRITE_SWIMHEROINE : SPRITE_SWIMHERO;\n")
     with open(avatar) as f:
@@ -157,7 +163,7 @@ def instalar(phg):
     if "OpZarpar" not in s:
         with open(os.path.join(RAIZ, "heartgold", "navegar_op.c")) as f:
             codigo = f.read()
-        cabeceras = ['"constants/sndseq.h"', '"field/field_control.h"', '"field_bgm.h"', '"field_system.h"',
+        cabeceras = ['"save.h"', '"save_vars_flags.h"', '"constants/sndseq.h"', '"field/field_control.h"', '"field_bgm.h"', '"field_system.h"',
                      '"metatile_behavior.h"',
                      '"overlay_01_021F944C.h"', '"task.h"', '"unk_02062108.h"']
         s = s.replace('#include "unk_0205FD20.h"\n',
