@@ -41,7 +41,8 @@ JEFES = [("higuma", "foosha", "Higuma"), ("alvida", "alvida", "Alvida"), ("morga
          ("kiba", "temporal", "Kibagaeru"), ("kuzan", "temporal", "Kuzan"),
          ("franky", "azud", "Franky"), ("lucci", "azud", "Lucci"),
          ("jabra", "sentencia", "Jabra"), ("lucci_el", "sentencia", "Lucci"),
-         ("garp_v", "sentencia", "Garp")]
+         ("garp_v", "sentencia", "Garp"),
+         ("puzzle", "carambano", "Puzzle"), ("accino", "carambano", "Accino")]
 NUMERO_DE_JEFE = {j: k for k, (j, _, _) in enumerate(JEFES)}
 JEFE_DE_ISLA = {isla: k for k, (_, isla, _) in enumerate(JEFES)}
 # Garp espera en Puerto Azud a la vuelta de Cabo Sentencia: su bandera no cambia el tope de la
@@ -194,6 +195,7 @@ DU = puertas_del_plano("duermevela")
 TE = puertas_del_plano("temporal")
 W7 = puertas_del_plano("azud")
 EL = puertas_del_plano("sentencia")
+IH = puertas_del_plano("carambano")
 # para la cinemática de viaje (viaje.py): el número de cada isla
 ORDEN = [i["clave"] for i in ISLAS]
 ORDEN_DE_MAPA = {i["mapa_nombre"]: n for n, i in enumerate(ISLAS)}
@@ -2189,6 +2191,111 @@ MAPAS = {
         carteles=[],
         puertas=[((9, 11), "MAP_ROUTE_5", 2)],
     ),
+    "carambano": dict(                                 # Isla Carámbano, los hielos de los cazadores
+        eventos="006_R01", guion="scr_seq_0168_R01", textos="msg_0319_R01", constantes="event_R01",
+        gente=[
+            # la banda, en el embarcadero
+            ("zoro_el", 24, 50, DERECHA, QUIETO, ["Zoro: Con este frío la espada", "se pega a la vaina."]),
+            ("nami_el", 27, 56, DERECHA, MIRA, ["Nami: El barco no pasa entre", "estos hielos. ¡A pie!"]),
+            ("usopp_el", 25, 46, ABAJO, MIRA, ["Usopp: T-tengo una enfermedad:", "no puedo pisar hielo."]),
+            ("sanji_el", 30, 46, ABAJO, MIRA, ["Sanji: Sopa caliente para todos", "en cuanto volváis."]),
+            ("chopper_el", 24, 58, DERECHA, MIRA, ["Chopper: Os curo aquí. ¡Y nada", "de chupar carámbanos!"]),
+            ("robin_el", 32, 64, DERECHA, MIRA, ["Robin: Hay marcas de patines", "por todo el canal."]),
+            ("franky_el", 34, 56, IZQUIERDA, MIRA, ["Franky: ¡Suuuper frío! Hasta", "la cola se me ha helado."]),
+            # la gente del Fénix, junto a su barco
+            ("puzzle", 33, 68, ARRIBA, QUIETO, ["Puzzle: Antes de medirte con", "los cazadores, mídete conmigo."]),
+            ("jiro", 22, 68, DERECHA, MIRA, ["Jiro: Yo limpio la cubierta.", "Algún día seré el timonel."]),
+            ("fenix_a", 18, 80, DERECHA, MIRA, ["Marinero: El capitán entrena", "hasta con este frío."]),
+            ("fenix_b", 26, 90, ARRIBA, MIRA, ["Vigía: Desde el barco se ven", "las luces del palacio."]),
+            # los cazadores y la fauna
+            ("campacino", 50, 30, ABAJO, QUIETO, ["Campacino: ¡Alto! Este canal", "es de la familia."]),
+            ("brindo", 71, 60, IZQUIERDA, QUIETO, ["Brindo: Mi hermano va de verde,", "yo de rosa. No te líes."]),
+            ("domo", 58, 53, ABAJO, MIRA, ["(El pingüino levanta las aletas:", "quiere pelea.)"]),
+            ("cazador_a", 66, 24, IZQUIERDA, MIRA, ["Cazador: Las banderas acaban", "todas en el palacio."]),
+            ("cazador_c", 92, 36, DERECHA, MIRA, ["Cazador: Don Accino no se", "abriga. No le hace falta."]),
+            ("lil", 110, 34, IZQUIERDA, MIRA, ["Lil: Mi padre y mis hermanos", "son muy brutos. Perdónalos."]),
+        ],
+        cura=("chopper_el",),
+        combates={"puzzle": ("SMEARGLE", 91, "FLAG_OP_068",
+                  ["Puzzle: Mi cadena y yo, contra", "tu banda. Sin trampas."],
+                  ["Puzzle: Buena pelea. El palacio", "es tuyo, si te atreves."],
+                  ["Puzzle: Vuelve cuando entres", "en calor."],
+                  ["Puzzle: Suerte ahí dentro."]),
+                  "campacino": ("LARVITAR", 88, "FLAG_OP_069",
+                  ["Campacino: ¡Por aquí no pasa", "nadie sin pagar en golpes!"],
+                  ["Campacino: ¡Ay, mi camisa", "buena!"],
+                  ["Campacino: ¡A casa!"],
+                  ["Campacino: Pasa, pasa."]),
+                  "brindo": ("TREECKO", 88, "FLAG_OP_070",
+                  ["Brindo: Ahora me toca a mí.", "¡Sin mi hermano también pego!"],
+                  ["Brindo: Esto no se lo cuentes", "a mi hermano."],
+                  ["Brindo: ¡Gané yo solo!"],
+                  ["Brindo: Déjame descansar."]),
+                  "domo": ("POOCHYENA", 87, "FLAG_OP_071",
+                  ["¡El pingüino Domo se lanza", "de tripa por el hielo!"],
+                  ["(El pingüino se sacude la nieve", "y te deja pasar.)"],
+                  ["(El pingüino grazna contento.)"],
+                  ["(El pingüino dormita.)"])},
+        carteles=[
+            (22, 50, ["ISLA CARÁMBANO", "Cuidado con el hielo fino."]),
+            (96, 46, ["PALACIO DE ESCARCHA", "Cazadores de la casa Accino."]),
+        ],
+        puertas=[(IH["cabina"], "MAP_PALLET_TOWN_OAKS_LAB", 0),
+                 (IH["mansion"], "MAP_PEWTER_GYM", 0)],
+    ),
+    "pista_el": dict(                                  # la pista de hielo del palacio
+        eventos="426_T03GYM0101", guion="scr_seq_0752_T03GYM0101", textos="msg_0462_T03GYM0101",
+        constantes="event_T03GYM0101",
+        gente=[
+            ("arbell", 7, 11, ABAJO, QUIETO, ["Arbell: En mi pista se patina", "o se cae. Tú eliges."]),
+            ("salchow", 8, 7, IZQUIERDA, QUIETO, ["Salchow: Tres giros y un salto.", "Cuéntalos si puedes."]),
+            ("hockera", 9, 10, IZQUIERDA, QUIETO, ["Hockera: El disco va donde yo", "quiero. Tú también."]),
+            ("cazador_b", 10, 13, IZQUIERDA, MIRA, ["Cazador: El hielo no perdona.", "Choca con algo para frenar."]),
+        ],
+        combates={"arbell": ("GROVYLE", 89, "FLAG_OP_072",
+                  ["Arbell: ¡Sígueme el ritmo si", "no quieres acabar en el suelo!"],
+                  ["Arbell: Vaya... me has cortado", "la figura."],
+                  ["Arbell: ¡Diez puntos para mí!"],
+                  ["Arbell: Estoy calentando."]),
+                  "salchow": ("SCEPTILE", 89, "FLAG_OP_073",
+                  ["Salchow: Mi hermana marca el", "paso y yo lo remato."],
+                  ["Salchow: Me has sacado de la", "pista..."],
+                  ["Salchow: Vuelve con patines."],
+                  ["Salchow: Necesito afilar."]),
+                  "hockera": ("TORCHIC", 89, "FLAG_OP_074",
+                  ["Hockera: ¡Saque de centro!", "¡Para esto si puedes!"],
+                  ["Hockera: Falta mía. Pasa."],
+                  ["Hockera: ¡Gol!"],
+                  ["Hockera: Descanso."])},
+        carteles=[],
+        puertas=[((6, 15), "MAP_ROUTE_1", 1), ((6, 2), "MAP_CERULEAN_GYM", 0)],
+    ),
+    "salon_el": dict(                                  # el salón de las banderas
+        eventos="382_T04GYM0101", guion="scr_seq_0760_T04GYM0101", textos="msg_0469_T04GYM0101",
+        constantes="event_T04GYM0101",
+        gente=[
+            ("accino", 7, 5, ABAJO, QUIETO, ["Don Accino: Cada bandera de esta", "sala tenía un capitán."]),
+        ],
+        combates={"accino": ("TYROGUE", 92, "FLAG_OP_075",
+                  ["Don Accino: ¿Vienes a por las", "banderas? ¡Qué caluroso!"],
+                  ["Don Accino: Me has enfriado...", "Llévate lo que es tuyo."],
+                  ["Don Accino: ¡Otra para mi", "colección!"],
+                  ["Don Accino: Las banderas quedan", "en buenas manos."])},
+        fases={"accino": [("MILTANK", ["(¡Don Accino se pone al rojo", "y el hielo echa vapor!)"])]},
+        requiere={"accino": (NUMERO_DE_JEFE["puzzle"], ["Don Accino: ¿Quién eres? El del", "Fénix te espera fuera primero."])},
+        carteles=[],
+        puertas=[((7, 17), "MAP_PEWTER_GYM", 1)],
+    ),
+    "fenix_el": dict(                                  # el camarote del barco del Fénix
+        eventos="457_T01R0301", guion="scr_seq_0740_T01R0301", textos="msg_0451_T01R0301",
+        constantes="event_T01R0301",
+        gente=[
+            ("fenix_c", 6, 5, ABAJO, MIRA, ["Navegante: Este mapa de hielos", "cambia cada noche."]),
+            ("fenix_d", 8, 8, IZQUIERDA, MIRA, ["Intendente: Aquí se duerme con", "tres mantas y el gorro."]),
+        ],
+        carteles=[],
+        puertas=[((9, 11), "MAP_ROUTE_1", 0)],
+    ),
 }
 
 
@@ -2693,6 +2800,10 @@ VESTIDOS = {
     "MAP_VIRIDIAN_POKEMART": ("MAP_ECRUTEAK_DANCE_THEATER", PROPIOS),
     "MAP_PEWTER_POKEMART": ("MAP_GOLDENROD_TUNNEL_WAREHOUSE", PROPIOS),
     "MAP_CERULEAN_BIKE_MANIAC_HOUSE": ("MAP_SS_AQUA_CAPTAIN_ROOM", PROPIOS),
+    "MAP_ROUTE_1": ("MAP_NEW_BARK", PROPIOS + ("areaDataBank", "matrixId")),     # Isla Carámbano
+    "MAP_PEWTER_GYM": ("MAP_MAHOGANY_GYM_ROOM_2", PROPIOS),
+    "MAP_CERULEAN_GYM": ("MAP_ECRUTEAK_DANCE_THEATER", PROPIOS),
+    "MAP_PALLET_TOWN_OAKS_LAB": ("MAP_SS_AQUA_CAPTAIN_ROOM", PROPIOS),
 }
 
 
@@ -2719,7 +2830,7 @@ def vestir_mapas(destino):
         nuevo.update({k: viejo[k] for k in propios if k in viejo})
         if mapa not in ("MAP_PALLET", "MAP_VIRIDIAN", "MAP_PEWTER", "MAP_CERULEAN", "MAP_VERMILION",
                         "MAP_LAVENDER", "MAP_FUCHSIA", "MAP_CELADON", "MAP_SAFFRON",
-                        "MAP_INDIGO_PLATEAU", "MAP_CINNABAR_ISLAND", "MAP_ROUTE_5") and "mapsec" in propios:
+                        "MAP_INDIGO_PLATEAU", "MAP_CINNABAR_ISLAND", "MAP_ROUTE_5", "MAP_ROUTE_1") and "mapsec" in propios:
             nuevo["mapsec"] = "MAPSEC_PALLET_TOWN"
         if mapa in ROTULO_DE_CUEVA:                  # las cuevas anuncian el sitio al entrar: el suyo
             nuevo["mapsec"] = ROTULO_DE_CUEVA[mapa]
@@ -2790,6 +2901,9 @@ def main(destino):
     nombre_de_mapa(destino, "Route 5", "Cabo Sentencia")
     for mapa in ("MAP_VIRIDIAN_POKEMART", "MAP_PEWTER_POKEMART", "MAP_CERULEAN_BIKE_MANIAC_HOUSE"):
         cambiar_zona(destino, mapa, "MAPSEC_ROUTE_5")
+    nombre_de_mapa(destino, "Route 1", "Isla Carámbano")
+    for mapa in ("MAP_PEWTER_GYM", "MAP_CERULEAN_GYM", "MAP_PALLET_TOWN_OAKS_LAB"):
+        cambiar_zona(destino, mapa, "MAPSEC_ROUTE_1")
     nombre_de_mapa(destino, "Lake of Rage", "Monte Remolino")
     nombre_de_mapa(destino, "Blackthorn City", "Cabo del Farero")
     si_no(destino)
@@ -2828,6 +2942,9 @@ def main(destino):
                    # Cabo Sentencia
                    ("scr_seq_0424_R05_hdr", "event_R05"), ("scr_seq_0515_T02FS0101_hdr", "event_T02FS0101"),
                    ("scr_seq_0524_T03FS0101_hdr", "event_T03FS0101"), ("scr_seq_0539_T04R0401_hdr", "event_T04R0401"),
+                   # Isla Carámbano
+                   ("scr_seq_0413_R01_hdr", "event_R01"), ("scr_seq_0525_T03GYM0101_hdr", "event_T03GYM0101"),
+                   ("scr_seq_0533_T04GYM0101_hdr", "event_T04GYM0101"), ("scr_seq_0513_T01R0301_hdr", "event_T01R0301"),
                    # Praderas del Anillo
                    ("scr_seq_0558_T07_hdr", "event_T07"), ("scr_seq_0569_T07R0201_hdr", "event_T07R0201"),
                    ("scr_seq_0570_T07R0202_hdr", "event_T07R0202"), ("scr_seq_0571_T07R0203_hdr", "event_T07R0203"),

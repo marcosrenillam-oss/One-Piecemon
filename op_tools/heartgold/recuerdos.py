@@ -333,6 +333,16 @@ RECUERDOS = [
          "Garp: ¡Firme! Que voy a ver", "cuánto has crecido."],
         ["Luffy: ¿Y mis regalos?", "Garp: Un saco de piedras.", "",
          "Luffy: ...", "Garp: Para los brazos."]]),
+    (noche, [(LUFFY, 108, 162, 3, 4), (MAKINO, 160, 166, 3, 8)], "La primera helada", [
+        ["Una mañana la fuente del", "pueblo amaneció con hielo.", "",
+         "Luffy: ¡Está dura!"],
+        ["Makino: No la chupes.", "", "Demasiado tarde.",
+         "Me quedé pegado un buen rato."]]),
+    (cocina, [(MAKINO, 110, 170, 3, 4), (LUFFY, 168, 176, 2, 8)], "El trapo bordado", [
+        ["Makino bordó mi nombre en un", "trapo viejo de la taberna.", "",
+         "Luffy: ¿Es una bandera?"],
+        ["Makino: Si tú quieres, sí.", "",
+         "La até a un palo y conquisté", "todo el patio de atrás."]]),
 ]
 
 

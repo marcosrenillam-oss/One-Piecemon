@@ -2515,6 +2515,83 @@ def sentencia():
                 bloqueos=p.bloqueos, adornos=[])
 
 
+def carambano():
+    """Isla Carámbano, de diseño propio: un embarcadero nevado, un laberinto de canales helados y,
+    al fondo, el palacio de los cazadores sobre su meseta. Al sur, el barco del capitán del Fénix."""
+    p = Plano(4, 3, fondo="~")
+
+    def redonda(x0, z0, x1, z1, c, corte=3):
+        p.caja(x0 + corte, z0, x1 - corte, z1, c)
+        p.caja(x0, z0 + corte, x1, z1 - corte, c)
+        p.caja(x0 + 1, z0 + 1, x1 - 1, z1 - 1, c)
+
+    # el embarcadero de poniente
+    redonda(14, 40, 42, 72, "n", 6)
+    p.caja(2, 52, 17, 55, "=")
+    # el barco del Fénix y la lengua de hielo que lleva hasta su pasarela
+    p.caja(17, 70, 21, 92, "n")
+    p.caja(17, 88, 36, 92, "n")
+    p.caja(29, 83, 31, 89, "=")
+    p.edificios.append((BARCO_DEL_JUEGO, 30.0, 80.2, MAR_DEL_MUNDO))
+    p.bloqueos.update((x, z) for x in range(23, 38) for z in range(75, 83))
+    p.puertas["cabina"] = (29, 83)
+    p.edificios.append((PUERTA, 30.126, 83.364))
+    # el laberinto de canales
+    p.caja(41, 55, 48, 58, "i")
+    redonda(46, 18, 82, 74, "n", 4)
+    for x0, z0, x1, z1 in ((53, 18, 56, 63), (63, 29, 66, 74), (73, 18, 76, 63),
+                           (46, 34, 49, 37), (56, 46, 60, 49), (59, 29, 63, 32), (66, 52, 70, 55),
+                           (69, 37, 73, 40), (76, 44, 79, 47)):
+        p.caja(x0, z0, x1, z1, "~")
+    for x0, z0, x1, z1 in ((48, 64, 58, 70), (56, 20, 64, 27), (66, 64, 74, 70), (76, 20, 80, 30)):
+        p.caja(x0, z0, x1, z1, "i", solo="n")
+    for x0, z0, x1, z1 in ((49, 40, 50, 41), (58, 38, 59, 39), (71, 47, 72, 48), (60, 60, 61, 61),
+                           (68, 24, 69, 25), (78, 56, 79, 57)):
+        p.caja(x0, z0, x1, z1, "i", solo="n")
+    # la meseta del palacio
+    p.caja(78, 22, 86, 28, "n")
+    redonda(84, 10, 122, 48, "n", 6)
+    p.caja(92, 5, 112, 10, "W")
+    p.caja(96, 3, 108, 6, "w")
+    p.caja(99, 28, 104, 46, "p", solo="n")
+    p.caja(80, 24, 100, 26, "p", solo="n")
+    p.caja(96, 44, 108, 46, "p", solo="n")
+    p.edificio(PALACIO, 101.5, 22.5, 96, 16, 108, 28)
+    p.puertas["mansion"] = (101, 28)
+    for x in (90, 114):
+        p.edificio(ATALAYA, x + 0.0, 21.0, x - 2, 19, x + 2, 23)
+    for x, z in ((96, 32), (108, 32), (96, 40), (108, 40), (20, 46), (36, 46), (20, 66), (36, 66)):
+        p.objeto(FAROL, x, z)
+    p.objeto(CARTEL, 22, 50)
+    p.objeto(CARTEL, 96, 46)
+    # témpanos sueltos en el mar
+    for x, z in ((8, 30), (10, 74), (34, 30), (42, 82), (58, 8), (86, 60), (96, 66), (118, 56), (126, 24),
+                 (124, 72), (6, 10), (26, 14), (110, 84), (74, 86)):
+        p.poner(x, z, "R")
+    for x0, z0, x1, z1 in ((30, 34, 33, 36), (88, 52, 91, 54), (44, 10, 47, 12), (116, 62, 119, 64)):
+        p.caja(x0, z0, x1, z1, "i", solo="~")
+
+    a = []
+
+    def mata(tex, x, z, ancho, alto, caida=8, base=16.0, uv=None):
+        a.append(("mata", tex, x, z, ancho, alto, caida, base, uv or (0, 0, ancho, alto)))
+
+    for x, z in ((18, 42), (38, 42), (16, 62), (38, 68), (48, 20), (58, 70), (68, 20), (78, 66), (86, 12),
+                 (118, 14), (86, 38), (118, 38), (116, 44), (88, 44), (34, 60), (50, 50), (58, 56), (68, 44),
+                 (78, 36), (112, 12)):
+        if p.g[z][x] == "n" and p.g[z][x + 1] == "n" and (x, z) not in p.bloqueos:
+            mata("op_pino", x + 1.0, z + 0.9, 48, 48, 16, 16.0, (8, 16, 56, 64))
+            p.bloqueos.update(((x, z), (x + 1, z)))
+    for x, z in ((24, 42), (32, 68), (52, 72), (70, 58), (110, 46), (92, 34)):
+        if p.g[z][x] == "n" and (x, z) not in p.bloqueos:
+            mata("op_rnieve", x + 0.5, z + 0.9, 32, 32, 10, 16.0, (0, 0, 32, 32))
+            p.bloqueos.add((x, z))
+
+    return dict(nombre="Isla Carámbano", clave="carambano", mapa=9, mapa_nombre="MAP_ROUTE_1",
+                matriz=None, ancho=4, alto=3, rejilla=p.rejilla(), edificios=p.edificios, puertas=p.puertas,
+                bloqueos=p.bloqueos, adornos=a)
+
+
 COSTA = 8          # casillas de bosque alrededor de cada isla antes de que empiece el mar
 
 
@@ -2611,11 +2688,12 @@ GRAND_LINE = [("map_matrix_0047_D27R0101", 3, enmarcar(whiskey_peak())),
               ("map_matrix_0013_D15R0102", 11, enmarcar(duermevela())),
               ("map_matrix_0014_D15R0103", 12, enmarcar(temporal())),
               ("map_matrix_0015_D17R0101", 13, enmarcar(azud())),
-              ("map_matrix_0016_D17R0102", 14, enmarcar(sentencia()))]
+              ("map_matrix_0016_D17R0102", 14, enmarcar(sentencia())),
+              ("map_matrix_0017_D17R0103", 15, enmarcar(carambano()))]
 EDIFICIOS_DE_AREA = {2: 0, 3: 2, 4: 3, 5: 4, 8: 7, 6: 5, 9: 8, 7: 6,
-                     10: 9, 11: 10, 12: 11, 13: 12, 14: 13}
+                     10: 9, 11: 10, 12: 11, 13: 12, 14: 13, 15: 14}
 TEXTURAS_DE_AREA = {2: 2, 3: 3, 4: 4, 5: 5, 8: 8, 6: 6, 9: 9, 7: 7,
-                    10: 10, 11: 11, 12: 12, 13: 13, 14: 14}
+                    10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15}
 # por dónde se cruza de un mundo al siguiente, en casillas del plano de cada isla (todo agua):
 # "llegada", donde aparece el barco que viene de la isla anterior (por el oeste);
 # "salida", donde aparece el que vuelve desde la isla siguiente (por el este)
@@ -2644,6 +2722,8 @@ GRAND_LINE[10][2]["llegada"] = (-6, 54)     # Puerto Azud: ante el muelle de pon
 GRAND_LINE[10][2]["salida"] = (133, 30)
 GRAND_LINE[11][2]["llegada"] = (-6, 54)     # Cabo Sentencia: ante el embarcadero de poniente
 GRAND_LINE[11][2]["salida"] = (133, 54)
+GRAND_LINE[12][2]["llegada"] = (-6, 54)     # Isla Carámbano: ante el muelle de poniente
+GRAND_LINE[12][2]["salida"] = (133, 54)
 
 
 def _mundo(islas):

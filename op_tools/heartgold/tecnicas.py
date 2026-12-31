@@ -2231,6 +2231,85 @@ BOGARD = _corta([_t("Corte de espada", "acero", F, 60, {}, "Un corte limpio.", a
                  _t("Estocada", "acero", F, 85, {"crit": 1}, "Directa al hueco.", anim="FURY_CUTTER")])
 
 
+# Ice Hunter: la familia Accino, el capitán del Fénix y el pingüino (nombres de la tabla del pack 24)
+ACCINO = _sk([
+    ("Golpe básico", "lucha", 45, "POUND", "Un golpe sin adornos."),
+    _g("Guardia", "HARDEN"),
+    _e("Paso caliente", "AGILITY", "El suelo echa vapor."),
+    ("Puño térmico", "fuego", 60, "FIRE_PUNCH", "El puño arde."),
+    _g("Calor corporal", "BULK_UP", "Sube su temperatura."),
+    _e("Esquiva", "DOUBLE_TEAM"),
+    ("Onda térmica", "fuego", 60, "EMBER", "Una ola de calor."),
+    ("Atsuyaki Tamago", "fuego", 75, "FLAME_WHEEL", "Una bola que abrasa."),
+    ("Impulso térmico", "fuego", 65, "FLAME_WHEEL", "El vapor lo empuja."),
+    ("Puño ardiente", "fuego", 75, "FIRE_PUNCH", "Quema al tocar."),
+    _g("Aura de calor", "BULK_UP", "El aire tiembla."),
+    ("Doble bola", "fuego", 40, "EMBER", "Dos bolas seguidas.", DOBLE),
+    ("Golpe de calor", "fuego", 80, "FIRE_PUNCH", "Con todo el brazo."),
+    ("Ráfaga térmica", "fuego", 90, "FLAMETHROWER", "Un chorro de fuego."),
+    _g("Calor reunido", "BULK_UP", "Guarda todo el calor."),
+    ("Gatling térmica", "fuego", 25, "COMET_PUNCH", "Puños que queman.", MULTI),
+    ("Onda expansiva", "fuego", 90, "HEAT_WAVE", "Barre la sala."),
+    ("Fusión de hielo", "fuego", 95, "LAVA_PLUME", "Derrite la pista."),
+    ("Tormenta térmica", "fuego", 100, "HEAT_WAVE", "Vapor por todas partes."),
+    ("Calor extremo", "fuego", 110, "FIRE_BLAST", "Al rojo vivo."),
+    ("Descarga final", "fuego", 120, "ERUPTION", "Suelta todo el calor."),
+])
+PUZZLE = _sk([
+    ("Golpe corto", "lucha", 45, "MACH_PUNCH", "Seco y rápido."),
+    _g("Guardia", "HARDEN"),
+    ("Giro de cadena", "acero", 55, "RAPID_SPIN", "La cadena silba."),
+    _e("Paso lateral", "AGILITY", "Cambia de lado."),
+    ("Lazo de cadena", "acero", 55, "WRAP", "Atrapa al rival."),
+    ("Tirón", "lucha", 55, "SEISMIC_TOSS", "Lo arrastra hacia sí."),
+    ("Golpe con apoyo", "lucha", 60, "SKY_UPPERCUT", "Se impulsa y golpea."),
+    ("Doble giro", "acero", 35, "FURY_SWIPES", "Dos vueltas.", DOBLE),
+    ("Cadena que sube", "acero", 65, "VINE_WHIP", "De abajo arriba."),
+    _e("Desplazamiento", "DOUBLE_TEAM", "Se mueve sin verse."),
+    ("Barrido cadena", "acero", 75, "IRON_TAIL", "Barre los pies."),
+    _g("Muro de cadena", "IRON_DEFENSE", "La cadena lo cubre."),
+    _e("Finta de capitán", "DOUBLE_TEAM", "Engaña con la mano."),
+    ("Cadena en arco", "acero", 85, "POWER_WHIP", "Un latigazo amplio."),
+    ("Tirón doble", "lucha", 40, "SEISMIC_TOSS", "Dos tirones.", DOBLE),
+    ("Ráfaga de cadena", "acero", 25, "FURY_SWIPES", "Golpe tras golpe.", MULTI),
+    ("Avance del Fénix", "cielo", 90, "BRAVE_BIRD", "Carga con las alas."),
+    ("Lazo circular", "acero", 85, "SLAM", "Gira y aprieta."),
+    ("Giro fuerte", "acero", 95, "IRON_TAIL", "Con todo el peso."),
+    ("Ráfaga de Puzzle", "acero", 30, "BARRAGE", "No deja respirar.", MULTI),
+    ("Remate Fénix", "cielo", 120, "SKY_ATTACK", "El ave se lanza."),
+])
+_PATIN = _t("Patinaje", "normal", E, 0, VEL, "Coge velocidad.", anim="AGILITY")
+_GUARDIA_P = _t("Guardia", "normal", E, 0, DEF2, "Se cubre.", anim="HARDEN")
+CAMPACINO = _corta([_t("Deslizamiento", "hielo", F, 55, {}, "Se lanza por el hielo.", anim="ICE_SHARD"),
+                    _t("Golpe", "lucha", F, 60, {}, "Un golpe directo.", anim="POUND"), _GUARDIA_P,
+                    _t("Ataque gemelo", "lucha", F, 40, DOBLE, "Con su hermano.", anim="DOUBLE_KICK"),
+                    _t("Cruce de gemelos", "lucha", F, 80, {}, "Se cruzan a la vez.", anim="TAKE_DOWN"),
+                    _t("Embate", "lucha", F, 90, {}, "Carga con la barriga.", anim="SLAM")])
+BRINDO = _corta([_t("Paso de hielo", "hielo", F, 55, {}, "Resbala y golpea.", anim="ICE_SHARD"),
+                 _t("Golpe", "lucha", F, 60, {}, "Un golpe directo.", anim="POUND"), _GUARDIA_P,
+                 _t("Ataque gemelo", "lucha", F, 40, DOBLE, "Con su hermano.", anim="DOUBLE_KICK"),
+                 _t("Cruce de gemelos", "lucha", F, 80, {}, "Se cruzan a la vez.", anim="TAKE_DOWN"),
+                 _t("Giro", "lucha", F, 85, {}, "Gira como un tonel.", anim="ROLLOUT")])
+ARBELL = _corta([_PATIN, _t("Giro", "hielo", F, 60, {}, "Gira sobre el patín.", anim="RAPID_SPIN"),
+                 _t("Doble giro", "hielo", F, 40, DOBLE, "Dos vueltas.", anim="FURY_SWIPES"), _GUARDIA_P,
+                 _t("Danza en pareja", "hielo", S, 80, {}, "Levanta escarcha.", anim="ICY_WIND"),
+                 _t("Cruce", "lucha", F, 85, {}, "Pasa rozando.", anim="TAKE_DOWN")])
+SALCHOW = _corta([_t("Deslizamiento", "hielo", F, 55, {}, "Se lanza por el hielo.", anim="ICE_SHARD"),
+                  _t("Patada de hielo", "hielo", F, 70, {}, "Con la cuchilla.", anim="ROLLING_KICK"),
+                  _t("Giro coordinado", "hielo", F, 40, DOBLE, "Dos vueltas.", anim="FURY_SWIPES"), _GUARDIA_P,
+                  _t("Doble patinada", "hielo", F, 40, DOBLE, "Va y vuelve.", anim="ICE_SHARD"),
+                  _t("Danza en pareja", "hielo", S, 80, {}, "Levanta escarcha.", anim="ICY_WIND")])
+HOCKERA = _corta([_t("Patinaje veloz", "normal", E, 0, VEL, "Coge velocidad.", anim="AGILITY"),
+                  _t("Tiro de pista", "hielo", S, 60, {}, "Un disco de hielo.", anim="ICE_SHARD"),
+                  _t("Golpe de hockey", "lucha", F, 75, {}, "Con el palo.", anim="SLAM"), _GUARDIA_P,
+                  _t("Giro en hielo", "hielo", F, 70, {}, "Gira y barre.", anim="RAPID_SPIN"),
+                  _t("Ráfaga de pista", "hielo", S, 25, MULTI, "Discos sin parar.", anim="ICICLE_SPEAR")])
+DOMO = _corta([_t("Deslizamiento", "hielo", F, 50, {}, "Se lanza de tripa.", anim="TAKE_DOWN"),
+               _t("Bola de nieve", "hielo", S, 55, {}, "Fría y redonda.", anim="POWDER_SNOW"),
+               _t("Escudo de nieve", "normal", E, 0, DEF2, "Se cubre de nieve.", anim="HARDEN"),
+               _t("Doble tripazo", "hielo", F, 40, DOBLE, "Dos pasadas.", anim="TAKE_DOWN")])
+
+
 KUMADORI = _sk([
     _g("Pose de Teatro", "BULK_UP", "Entra en escena."),
     ("Golpe de Bastón", "lucha", 45, "BONE_CLUB", "Con el shakujo."),
@@ -2326,6 +2405,8 @@ FUNKFREED = _sk([
 
 PERSONAJES = {
     "garp_v": GARP_V, "koby_v": KOBY_V, "helmeppo_v": HELMEPPO_V, "bogard": BOGARD,
+    "accino": ACCINO, "accino_calor": ACCINO, "puzzle": PUZZLE, "campacino": CAMPACINO, "brindo": BRINDO,
+    "arbell": ARBELL, "salchow": SALCHOW, "hockera": HOCKERA, "domo": DOMO,
     "jabra": JABRA, "jabra_lobo": JABRA, "kumadori": KUMADORI, "fukurou": FUKUROU, "spandam": SPANDAM,
     "funkfreed": FUNKFREED, "lucci_neg": LUCCI, "lucci_hib": LUCCI, "kaku_jirafa": KAKU,
     "franky": FRANKY, "paulie": PAULIE, "lucci": LUCCI, "lucci_leo": LUCCI, "kaku": KAKU,
@@ -2369,7 +2450,7 @@ CORTAS = ("cangrejo", "pira", "pirb", "muja", "mujb", "russell", "mira", "kato",
           "stronger", "jy_bruto", "jy_espada", "jy_artillero", "jy_grumete", "escarabajo", "reptil", "southbird",
           "hotori", "kotori", "nola", "fuza", "holy", "su", "tiburon_cielo", "pez_cielo", "camaron", "pierre",
           "ejecutor", "ejecutora", "shandia_a", "shandia_b", "centinela", "marino_nv", "oficial_nv", "mecanico",
-          "bogard")
+          "bogard", "campacino", "brindo", "arbell", "salchow", "hockera", "domo")
 for _quien, _lista in PERSONAJES.items():
     _n = [t[0] for t in _lista]
     assert _n == sorted(_n) if _quien in CORTAS else _n == NIVELES, _quien

@@ -40,6 +40,7 @@ ROTULO = {
     "temporal": "Rumbo a la Cala",
     "azud": "Rumbo a Puerto Azud",
     "sentencia": "Rumbo a Cabo Sentencia",
+    "carambano": "Rumbo a los hielos",
 }
 # sitio que ocupa cada isla en la carta
 CARTA = {
@@ -53,6 +54,7 @@ CARTA = {
     "temporal": (210, 130),
     "azud": (188, 84),
     "sentencia": (170, 64),
+    "carambano": (150, 40),
 }
 
 
@@ -493,6 +495,15 @@ def isla_sentencia(im, c):
     d.rectangle((c - 56, 124, c + 56, 129), fill=(72, 144, 224))
     d.rectangle((c - 7, 122, c + 7, 131), fill=(196, 196, 204), outline=(96, 96, 112))
     _bosque(im, c, -108, -84, 118, paso=13)
+
+
+def isla_carambano(im, c):
+    _suelo(im, c, 118, "op_nieve", "op_hielo")
+    for x, ancho, alto in ((-96, 30, 46), (94, 34, 54), (-52, 22, 30)):
+        _monte(im, c + x, 118, ancho, alto, "op_nieve", (150, 180, 220), 0.1)
+    _pon(im, _edificio(146, 0.34), c + 8, 114)
+    for x in (-40, 56):
+        _pon(im, _edificio(249, 0.34), c + x, 116)
 
 
 def isla(clave):

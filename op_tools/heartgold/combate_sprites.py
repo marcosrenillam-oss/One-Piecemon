@@ -353,7 +353,7 @@ def _sin_sombra_azul(img):
     out = Image.fromarray(a, "RGBA")
     return out.crop(out.getbbox())
 
-def _marina_recorte(lamina, caja):
+def _marina_recorte(lamina, caja, dentro=True):
     """La lámina de la Marina: papel crema (la ropa blanca es azulada) y sombra gris en el suelo."""
     a = np.array(lamina.crop(caja).convert("RGBA"))
     r, g, b = (a[..., i].astype(int) for i in range(3))
@@ -361,7 +361,7 @@ def _marina_recorte(lamina, caja):
     etq, tam = L._componentes(crema)
     borde = set(etq[0]) | set(etq[-1]) | set(etq[:, 0]) | set(etq[:, -1])
     for i in range(1, len(tam)):
-        if i in borde or tam[i] >= 30:
+        if i in borde or (dentro and tam[i] >= 30):
             a[etq == i, 3] = 0
     gris = (np.maximum(np.maximum(r, g), b) - np.minimum(np.minimum(r, g), b) < 24) & (r >= 140)
     gris[: a.shape[0] - a.shape[0] // 9] = False
@@ -376,6 +376,41 @@ def _marina_recorte(lamina, caja):
             a[etq == i, 3] = 0
     out = Image.fromarray(a, "RGBA")
     return out.crop(out.getbbox())
+
+
+def _hielo_recorte(lamina, caja, dentro=True):
+    """Como la de la Marina, y además la sombra lila (o rojiza, la del calor) que la lámina pinta bajo
+    los pies. Sin 'dentro' no se vacían los blancos cerrados por el contorno (la barriga del pingüino)."""
+    out = _marina_recorte(lamina, caja, dentro)
+    a = np.array(out)
+    r, g, b = (a[..., i].astype(int) for i in range(3))
+    lila = (b - r >= 12) & (r >= 105) & (g >= 100) & (b >= 160) & (b - r <= 90)
+    lila |= (r >= 200) & (g >= 90) & (g <= 160) & (b >= 70) & (b <= 140) & (r - g >= 70)
+    lila[: a.shape[0] - a.shape[0] // 7] = False
+    for _ in range(a.shape[0] // 7):             # solo desde fuera: lo que cierra el contorno se queda
+        libre = np.pad(a[..., 3] == 0, 1, constant_values=True)
+        junto = libre[:-2, 1:-1] | libre[2:, 1:-1] | libre[1:-1, :-2] | libre[1:-1, 2:]
+        cae = junto & lila & (a[..., 3] > 0)
+        if not cae.any():
+            break
+        a[cae, 3] = 0
+    out = Image.fromarray(a, "RGBA")
+    return out.crop(out.getbbox())
+
+
+_IHF = os.path.join(AQUI, "..", "..", "heartgold", "laminas", "ih_familia")
+_IHX = os.path.join(AQUI, "..", "..", "heartgold", "laminas", "ih_fenix")
+VARIOS.update({n: (_IHF, f, e) for n, f, e in (
+    ("accino", (181, 474, 294, 594), (290, 474, 374, 594)),
+    ("accino_calor", (205, 626, 352, 768), (366, 626, 508, 768)),
+    ("campacino", (382, 492, 461, 587), (468, 492, 534, 587)),
+    ("brindo", (549, 492, 621, 587), (630, 492, 701, 587)),
+    ("arbell", (713, 473, 795, 594), (799, 473, 874, 594)),
+    ("salchow", (888, 473, 968, 594), (972, 473, 1048, 594)),
+    ("hockera", (1060, 473, 1125, 594), (1141, 473, 1200, 594)))})
+VARIOS.update({n: (_IHX, f, e) for n, f, e in (
+    ("puzzle", (1042, 482, 1187, 663), (1202, 482, 1337, 663)),
+    ("domo", (1362, 548, 1440, 627), (1448, 548, 1527, 627)))})
 
 
 def _anillo_recorte(lamina, caja, huecos=False, bajo=0.0):
@@ -796,6 +831,10 @@ def _piezas(clave, forma):
                 fr, es = (_sin_crema_baja(im) for im in (fr, es))
             if clave in ("nero", "jerry", "tbone", "franky"):
                 fr, es = (_sin_raya_suelo(im) for im in (fr, es))
+            return fr, es, {}
+        if VARIOS[clave][0] in (_IHF, _IHX):
+            lam = Image.open(VARIOS[clave][0] + ".webp").convert("RGB")
+            fr, es = (_hielo_recorte(lam, c, clave != "domo") for c in VARIOS[clave][1:])
             return fr, es, {}
         if VARIOS[clave][0] == _PE:
             lam = Image.open(_PE + ".webp").convert("RGB")

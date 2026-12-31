@@ -645,6 +645,23 @@ for _n, _xs in (("garp_v", (97, 145, 192)), ("koby_v", (530, 561, 592)), ("helme
     SOMBRA_AZUL.discard(_n)                        # llevan pantalón azul marino
 ALTO.update({"garp_v": 31, "koby_v": 27, "helmeppo_v": 28, "bogard": 30})
 
+# ---- la isla helada (Ice Hunter): la familia Accino y los del Fénix, de sus láminas
+for _n, _xs, _w in (("accino", (220, 279, 337), 60), ("campacino", (411, 460, 507), 46), ("brindo", (573, 621, 668), 46),
+                    ("arbell", (735, 782, 830), 46), ("salchow", (905, 953, 1001), 46), ("hockera", (1075, 1123, 1171), 46)):
+    _cuatro(_n, "ih_familia", 1536, _xs, (285, 348, 412, 220), (_w, 60))
+    SOMBRA_AZUL.discard(_n)                        # ropa azul o morada: que no la borre
+_sueltas("lil", "ih_familia", 1536, {"abajo": (137, 188, 240, 946), "arriba": (312, 360, 414, 946),
+                                     "izquierda": (480, 531, 582, 946), "derecha": (657, 710, 765, 946)}, (48, 80))
+for _n, _xs in (("puzzle", (117, 151, 185)), ("jiro", (229, 259, 288)), ("fenix_a", (327, 355, 381)),
+                ("fenix_b", (425, 425, 457)), ("fenix_c", (507, 507, 545)), ("fenix_d", (592, 592, 627)),
+                ("cazador_a", (678, 704, 729)), ("cazador_b", (767, 792, 816)), ("cazador_c", (853, 879, 905)),
+                ("domo", (942, 968, 996))):
+    _cuatro(_n, "ih_fenix", 1536, _xs, (687, 574, 629, 517), (25 if _n.startswith("cazador") else 27 if _n == "domo" else 30, 52))
+    SOMBRA_AZUL.discard(_n)
+ALTO.update({"accino": 31, "campacino": 28, "brindo": 28, "arbell": 28, "salchow": 29, "hockera": 29, "lil": 23,
+             "puzzle": 29, "jiro": 23, "fenix_a": 30, "fenix_b": 28, "fenix_c": 28, "fenix_d": 28, "cazador_a": 29,
+             "cazador_b": 29, "cazador_c": 30, "domo": 19})
+
 
 def limpiar(img):
     """Se queda con el dibujo principal (quita restos de rayas de la cuadrícula)."""
@@ -887,7 +904,10 @@ NUEVOS = ["zoro_al", "nami_al", "usopp_al", "sanji_al", "chopper_al", "vivi_al",
           "franky", "paulie", "lucci", "lucci_leo", "kaku", "kalifa", "blueno", "wanze", "nero", "tbone", "jerry", "zambai", "kiwi", "mozu", "iceburg",
           # Enies Lobby
           "jabra", "kumadori", "fukurou", "spandam", "lucci_neg", "funkfreed",
-          "garp_v", "koby_v", "helmeppo_v", "bogard"]
+          "garp_v", "koby_v", "helmeppo_v", "bogard",
+          # Ice Hunter
+          "accino", "campacino", "brindo", "arbell", "salchow", "hockera", "lil", "puzzle", "jiro", "fenix_a",
+          "fenix_b", "fenix_c", "fenix_d", "cazador_a", "cazador_b", "cazador_c", "domo"]
 # En Jaya, el caballo de Doc Q y los animales del bosque salen de su dibujo de combate.
 DE_COMBATE.update({n: n for n in ("stronger", "escarabajo", "reptil", "southbird")})
 ALTO.update({"stronger": 30, "escarabajo": 24, "reptil": 24, "southbird": 26})

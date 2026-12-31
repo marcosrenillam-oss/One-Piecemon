@@ -318,6 +318,15 @@ ESPECIES.update({
     "HOUNDOUR": _jefe("KOBY", "koby_v", 70, (90, 95, 85, 105, 60, 80), (LUCHA, NORMAL), 200),
     "PHANPY": _jefe("HELMEPPO", "helmeppo_v", 70, (85, 100, 80, 95, 60, 75), (ACERO, NORMAL), 190),
     "STANTLER": _jefe("BOGARD", "bogard", 76, (90, 100, 90, 90, 60, 80), (ACERO, NORMAL), 200),
+    "SMEARGLE": _jefe("PUZZLE", "puzzle", 76, (95, 105, 90, 100, 70, 85), (ACERO, LUCHA), 250),
+    "TYROGUE": _jefe("ACCINO", "accino", 76, (82, 68, 68, 58, 60, 60), (FUEGO, LUCHA), 255),
+    "MILTANK": _jefe("ACCINO", "accino_calor", 78, (80, 74, 64, 64, 62, 68), (FUEGO, FUEGO), 255),
+    "LARVITAR": _jefe("CAMPACINO", "campacino", 66, (90, 95, 85, 60, 60, 70), (LUCHA, HIELO), 190),
+    "TREECKO": _jefe("BRINDO", "brindo", 66, (90, 95, 85, 60, 60, 70), (LUCHA, HIELO), 190),
+    "GROVYLE": _jefe("ARBELL", "arbell", 72, (80, 90, 75, 110, 75, 75), (HIELO, NORMAL), 195),
+    "SCEPTILE": _jefe("SALCHOW", "salchow", 72, (82, 95, 78, 105, 65, 75), (HIELO, LUCHA), 195),
+    "TORCHIC": _jefe("HOCKERA", "hockera", 72, (80, 90, 80, 100, 85, 75), (HIELO, NORMAL), 195),
+    "POOCHYENA": _jefe("DOMO", "domo", 56, (78, 78, 82, 70, 65, 75), (HIELO, NORMAL), 170),
     "MISDREAVUS": _jefe("JABRA", "jabra", 74, (100, 110, 90, 90, 60, 85), (LUCHA, SINIESTRO), 240),
     "TEDDIURSA": _jefe("JABRA", "jabra_lobo", 78, (105, 118, 90, 95, 65, 90), (SINIESTRO, LUCHA), 250),
     "SLUGMA": _jefe("LUCCI", "lucci_neg", 74, (100, 118, 88, 90, 80, 115), (LUCHA, SINIESTRO), 255),
@@ -343,6 +352,15 @@ for _hueco, _sabe in (("MUNCHLAX", ("Coup de Vent", "Golpe de Pistón", "Strong 
                       ("HOUNDOUR", ("Puño veloz", "Soru", "Doble puño", "Golpe centrado")),
                       ("PHANPY", ("Doble kukri", "Tajo giratorio", "Corte de aire", "Guardia doble")),
                       ("STANTLER", ("Corte de espada", "Estocada", "Guardia", "Paso breve")),
+                      ("SMEARGLE", ("Ráfaga de cadena", "Cadena en arco", "Avance del Fénix", "Muro de cadena")),
+                      ("TYROGUE", ("Atsuyaki Tamago", "Ráfaga térmica", "Gatling térmica", "Calor corporal")),
+                      ("MILTANK", ("Fusión de hielo", "Onda expansiva", "Puño ardiente", "Aura de calor")),
+                      ("LARVITAR", ("Deslizamiento", "Ataque gemelo", "Cruce de gemelos", "Embate")),
+                      ("TREECKO", ("Paso de hielo", "Ataque gemelo", "Cruce de gemelos", "Giro")),
+                      ("GROVYLE", ("Giro", "Doble giro", "Danza en pareja", "Cruce")),
+                      ("SCEPTILE", ("Patada de hielo", "Giro coordinado", "Doble patinada", "Danza en pareja")),
+                      ("TORCHIC", ("Tiro de pista", "Golpe de hockey", "Giro en hielo", "Ráfaga de pista")),
+                      ("POOCHYENA", ("Deslizamiento", "Bola de nieve", "Escudo de nieve", "Doble tripazo")),
                       ("MISDREAVUS", ("Jusshigan", "Garra de Viento", "Patada Alta", "Tekkai")),
                       ("TEDDIURSA", ("Garras en Cruz", "Colmillo Aéreo", "Rankyaku", "Jusshigan")),
                       ("SLUGMA", ("Shigan", "Rankyaku", "Golpe Rápido", "Tekkai")),
@@ -368,7 +386,7 @@ ESPECIES_JEFE = ("SQUIRTLE", "WARTORTLE", "BLASTOISE", "CATERPIE", "METAPOD", "B
                  "VAPOREON", "FLAREON", "PORYGON", "OMANYTE", "OMASTAR", "KABUTO",
                  "LEDYBA", "LEDIAN", "SPINARAK", "XATU", "AZURILL", "BUDEW", "ELEKID", "HAPPINY",
                  "MUNCHLAX", "MANTYKE", "HOPPIP",
-                 "MISDREAVUS", "TEDDIURSA", "SLUGMA", "SWINUB", "SKARMORY")
+                 "MISDREAVUS", "TEDDIURSA", "SLUGMA", "SWINUB", "SKARMORY", "SMEARGLE", "TYROGUE", "MILTANK")
 for _hueco in ESPECIES_JEFE:
     ESPECIES[_hueco]["stats"] = tuple(min(255, x * 6 // 5) for x in ESPECIES[_hueco]["stats"])
 pulsera.especies(ESPECIES)     # los estados de la PULSERA

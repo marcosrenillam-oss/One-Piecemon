@@ -349,3 +349,21 @@ junto al muelle está la Marina de permiso:
 - **Koby**, **Helmeppo** y **Bogard** también quieren pelear.
 - Al ganar a Garp, Franky tiene listo tu barco nuevo: el **Thousand Sunny**. Sal al agua desde el
   muelle y lo verás, también en la travesía entre islas.
+
+
+## Isla Carámbano (Ice Hunter)
+
+Desde Cabo Sentencia (ya con la bandera de Garp), sal por levante con el barco. El mar lleva a
+**Isla Carámbano**: nieve, canales helados y un palacio al fondo (nivel máximo 92). Es una isla con
+nombre y trazado propios.
+
+- Junto al muelle está el barco del Fénix. Allí espera **Puzzle** (bandera el Fénix, nivel 91;
+  después, tope 92). Se puede entrar en su camarote.
+- Cruza el puente de hielo y el laberinto de canales hasta el palacio.
+- La primera sala es una **pista de hielo**: al pisarlo resbalas hasta chocar con algo. Usa a los
+  patinadores como tope para llegar a la puerta del fondo.
+- En el salón de las banderas espera **Don Accino** (bandera el Cazador, nivel 92, con una segunda
+  fase al rojo; después, tope 93). Solo pelea si ya has ganado a Puzzle.
+- Más combates: Campacino, Brindo y el pingüino Domo en el exterior; Arbell, Salchow y Hockera en
+  la pista.
+- Chopper, junto al muelle, cura a la banda.
