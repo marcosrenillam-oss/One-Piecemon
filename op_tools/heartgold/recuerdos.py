@@ -358,6 +358,15 @@ RECUERDOS = [
          "Luffy: ¡Mira, floto!"],
         ["Makino: Flotas. Nadar ya es", "otra cosa.", "", "Luffy: Pues tú no sueltes la",
          "cuerda.", "No la soltó en toda la tarde."]]),
+    (prado, [(LUFFY, 120, 172, 2, 12), (MAKINO, 176, 172, 3, 8)], "Pompas en el patio", [
+        ["Makino hacía pompas con el agua", "de fregar y yo las perseguía.", "", "Luffy: ¡Esa es mía!"],
+        ["Makino: Se rompen si las agarras.", "", "Luffy: Entonces la sigo hasta",
+         "donde llegue.", "Llegó hasta el tejado."]]),
+    (noche, [(LUFFY, 96, 162, 3, 4), (MAKINO, 160, 168, 2, 8)], "El farol encendido", [
+        ["Una noche no volví a la hora.", "Me había perdido a dos calles.", "",
+         "Vi un farol en la puerta."],
+        ["Makino: No estaba preocupada.", "Solo me apetecía aire.", "", "Luffy: Llevas dos horas fuera.",
+         "Makino: Pues mucho aire."]]),
 ]
 
 

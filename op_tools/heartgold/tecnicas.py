@@ -11,6 +11,7 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "combate"))
 import fase2_tecnicas as F2
+import sabaody
 import tripulacion_tecnicas as TT
 
 NIVELES = [1] + list(range(5, 101, 5))
@@ -2615,6 +2616,7 @@ DORAN = _sk([
 ])
 
 PERSONAJES = {
+    **sabaody.PERSONAJES,
     "doran": DORAN, "brook": BROOK, "moria": MORIA, "perona": PERONA, "absalom": ABSALOM, "oars": OARS, "ryuma": RYUMA,
     "kuma": KUMA, "cindry": CINDRY, "jigoro": JIGORO, "cerbero": CERBERO, "john_z": CAPI_JOHN,
     "general_z": GENERAL_Z, "soldado_z": SOLDADO_Z,
@@ -2664,7 +2666,7 @@ CORTAS = ("cindry", "jigoro", "cerbero", "john_z", "general_z", "soldado_z", "ca
           "stronger", "jy_bruto", "jy_espada", "jy_artillero", "jy_grumete", "escarabajo", "reptil", "southbird",
           "hotori", "kotori", "nola", "fuza", "holy", "su", "tiburon_cielo", "pez_cielo", "camaron", "pierre",
           "ejecutor", "ejecutora", "shandia_a", "shandia_b", "centinela", "marino_nv", "oficial_nv", "mecanico",
-          "bogard", "campacino", "brindo", "arbell", "salchow", "hockera", "domo")
+          "bogard", "campacino", "brindo", "arbell", "salchow", "hockera", "domo", "hatchan", "motobaro", "bepo")
 for _quien, _lista in PERSONAJES.items():
     _n = [t[0] for t in _lista]
     assert _n == sorted(_n) if _quien in CORTAS else _n == NIVELES, _quien

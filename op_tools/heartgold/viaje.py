@@ -43,6 +43,7 @@ ROTULO = {
     "carambano": "Rumbo a los hielos",
     "penumbra": "Rumbo a la niebla",
     "coral": "Rumbo al balneario",
+    "manglares": "Rumbo a los manglares",
 }
 # sitio que ocupa cada isla en la carta
 CARTA = {
@@ -59,6 +60,7 @@ CARTA = {
     "carambano": (150, 40),
     "penumbra": (112, 36),
     "coral": (70, 34),
+    "manglares": (40, 34),
 }
 
 
@@ -523,6 +525,13 @@ def isla_coral(im, c):
     _pon(im, _edificio(282, 0.34), c - 34, 116)
     _pon(im, _edificio(87, 0.34), c + 34, 116)
     _pon(im, _edificio(78, 0.34), c, 116)
+
+
+def isla_manglares(im, c):
+    _suelo(im, c, 118, "grass01gs", "bridge_c")
+    _bosque(im, c, -108, -46, 116, paso=13)
+    _bosque(im, c, 50, 108, 116, paso=13)
+    _pon(im, _edificio(146, 0.34), c + 4, 114)
 
 
 def isla(clave):

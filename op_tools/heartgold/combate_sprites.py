@@ -434,6 +434,43 @@ _SPA = os.path.join(AQUI, "..", "..", "heartgold", "laminas", "sp_personajes")
 VARIOS["doran"] = (_SPA, (610, 243, 639, 299), (712, 243, 741, 299))
 
 
+# el archipiélago: los de las láminas 03 a 06 de su paquete (frente y espalda de combate)
+_SB = os.path.join(AQUI, "..", "..", "heartgold", "laminas", "sb_")
+VARIOS.update({k: (_SB + lam[3:], fr, es) for k, lam, fr, es in (
+    ("law", "sb_novas_a", (252, 810, 344, 900), (386, 810, 486, 899)),
+    ("kid", "sb_novas_a", (520, 810, 611, 902), (641, 810, 731, 902)),
+    ("killer", "sb_novas_a", (772, 810, 872, 901), (885, 810, 982, 901)),
+    ("bonney", "sb_novas_a", (1035, 810, 1101, 902), (1169, 810, 1227, 901)),
+    ("bepo", "sb_novas_a", (1300, 810, 1389, 900), (1416, 810, 1500, 900)),
+    ("hawkins", "sb_novas_b", (266, 413, 320, 505), (326, 414, 374, 505)),
+    ("x_drake", "sb_novas_b", (648, 404, 704, 502), (707, 409, 759, 502)),
+    ("urouge", "sb_novas_b", (1033, 400, 1142, 502), (1033, 505, 1142, 557)),
+    ("apoo", "sb_novas_b", (1402, 408, 1461, 502), (1465, 409, 1522, 501)),
+    ("hawkins_paja", "sb_novas_b", (275, 632, 378, 728), (275, 736, 378, 818)),
+    ("x_drake_dino", "sb_novas_b", (660, 632, 760, 711), (674, 716, 737, 816)),
+    ("urouge_big", "sb_novas_b", (1036, 630, 1145, 730), (1036, 738, 1145, 818)),
+    ("hatchan", "sb_aliados", (22, 315, 104, 388), (122, 315, 203, 388)),
+    ("duval", "sb_aliados", (549, 508, 642, 605), (650, 507, 740, 605)),
+    ("motobaro", "sb_aliados", (530, 731, 617, 826), (632, 733, 724, 826)),
+    ("rayleigh", "sb_aliados", (1298, 725, 1390, 826), (1419, 725, 1500, 826)),
+    ("bege", "sb_marina", (26, 496, 99, 580), (115, 496, 185, 580)),
+    ("kizaru", "sb_marina", (342, 490, 415, 585), (427, 490, 496, 585)),
+    ("sentomaru", "sb_marina", (641, 490, 725, 582), (725, 490, 810, 582)),
+    ("pacifista", "sb_marina", (928, 490, 1008, 585), (1013, 490, 1086, 585)))})
+
+
+def _sin_sombra_gris(img):
+    """La sombra gris del suelo de esas láminas: se quita solo al pie y si no toca el dibujo oscuro."""
+    a = np.array(img.convert("RGBA")).copy()
+    rgb = a[..., :3].astype(int)
+    gris = (rgb.max(axis=2) - rgb.min(axis=2) <= 28) & (rgb.min(axis=2) >= 75) & (rgb.max(axis=2) <= 215)
+    sombra = gris & (a[..., 3] > 0)
+    sombra[: a.shape[0] - max(3, a.shape[0] // 10)] = False
+    a[sombra, 3] = 0
+    out = Image.fromarray(a, "RGBA")
+    return out.crop(out.getbbox())
+
+
 def _anillo_recorte(lamina, caja, huecos=False, bajo=0.0):
     """Fuera el fondo liso del panel (azul noche o crema) y las motas sueltas."""
     claro = np.median(np.array(lamina.crop(caja))[0]) > 190          # panel crema o azul noche
@@ -852,6 +889,17 @@ def _piezas(clave, forma):
                 fr, es = (_sin_crema_baja(im) for im in (fr, es))
             if clave in ("nero", "jerry", "tbone", "franky"):
                 fr, es = (_sin_raya_suelo(im) for im in (fr, es))
+            return fr, es, {}
+        if VARIOS[clave][0].startswith(_SB):         # papel claro; con blancos propios no se vacían huecos
+            lam = Image.open(VARIOS[clave][0] + ".webp").convert("RGB")
+            blancos = ("bepo", "urouge", "urouge_big", "kizaru", "sentomaru", "pacifista", "law")
+            if clave in ("bepo", "law", "urouge"):     # blanco sobre crema: con la tolerancia justa
+                fr, es = (L.recortar(lam, c, None, tolerancia=11, desde_borde=True, huecos=False)
+                          for c in VARIOS[clave][1:])
+                fr, es = (im.crop(im.getbbox()) for im in (fr, es))
+            else:
+                fr, es = (_anillo_recorte(lam, c, clave not in blancos, 0.0) for c in VARIOS[clave][1:])
+            fr, es = (recorte.agrandar(_sin_sombra_gris(im), 48) for im in (fr, es))
             return fr, es, {}
         if VARIOS[clave][0] == _SPA:                 # papel crema liso
             lam = Image.open(VARIOS[clave][0] + ".webp").convert("RGB")

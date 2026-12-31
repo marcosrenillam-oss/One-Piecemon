@@ -37,6 +37,7 @@ TIPO = dict(normal=0, lucha=1, cielo=2, veneno=3, tierra=4, acero=8, fuego=10, m
 NORMAL, LUCHA, VENENO, ACERO, AGUA, PSIQUICO, SINIESTRO = 0, 1, 3, 8, 11, 14, 17      # TYPE_*
 HIELO = 15
 PLANTA_T = 12
+TIERRA_T = 4
 CIELO, FUEGO, RAYO = 2, 10, 13
 FISICO, ESTADO = 0, 2
 
@@ -393,8 +394,41 @@ ESPECIES.update({
     "NUZLEAF": _jefe("GENERAL Z.", "general_z", 72, (72, 72, 62, 52, 40, 55), (SINIESTRO, LUCHA), 180),
     "TAILLOW": _jefe("SOLDADO Z.", "soldado_z", 70, (55, 62, 50, 55, 35, 45), (SINIESTRO, ACERO), 140),
     "URSARING": _jefe("DORAN", "doran", 70, (78, 62, 72, 70, 80, 75), (NORMAL, ACERO), 230),
+    # el archipiélago de las pompas: los novatos, los veteranos y la Marina
+    "SWELLOW": _jefe("LAW", "law", 72, (78, 82, 64, 80, 82, 66), (PSIQUICO, ACERO), 235),
+    "WINGULL": _jefe("KID", "kid", 74, (86, 90, 74, 66, 60, 68), (ACERO, LUCHA), 235),
+    "PELIPPER": _jefe("KILLER", "killer", 74, (76, 88, 66, 84, 55, 62), (ACERO, NORMAL), 225),
+    "RALTS": _jefe("BONNEY", "bonney", 70, (74, 66, 62, 78, 82, 74), (PSIQUICO, NORMAL), 225),
+    "KIRLIA": _jefe("HAWKINS", "hawkins", 74, (80, 76, 78, 62, 76, 74), (SINIESTRO, ACERO), 230),
+    "GARDEVOIR": _jefe("X DRAKE", "x_drake", 74, (84, 84, 76, 70, 56, 66), (ACERO, TIERRA_T), 230),
+    "SURSKIT": _jefe("UROUGE", "urouge", 76, (96, 88, 80, 48, 50, 70), (LUCHA, CIELO), 230),
+    "MASQUERAIN": _jefe("APOO", "apoo", 74, (76, 64, 62, 80, 88, 68), (NORMAL, NORMAL), 225),
+    "SHROOMISH": _jefe("BEGE", "bege", 70, (82, 70, 92, 46, 72, 80), (ACERO, NORMAL), 225),
+    "BRELOOM": _jefe("RAYLEIGH", "rayleigh", 74, (88, 94, 82, 86, 78, 82), (PSIQUICO, ACERO), 250),
+    "SLAKOTH": _jefe("KIZARU", "kizaru", 78, (86, 78, 76, 100, 98, 80), (RAYO, RAYO), 255),
+    "VIGOROTH": _jefe("SENTOMARU", "sentomaru", 74, (94, 84, 92, 50, 62, 78), (LUCHA, ACERO), 235),
+    "SLAKING": _jefe("PACIFISTA", "pacifista", 78, (96, 82, 96, 44, 84, 84), (ACERO, RAYO), 245),
+    "NINCADA": _jefe("DUVAL", "duval", 74, (84, 74, 70, 58, 56, 64), (NORMAL, ACERO), 220),
+    "NINJASK": _jefe("HATCHAN", "hatchan", 72, (80, 74, 68, 56, 60, 66), (AGUA, ACERO), 200),
+    "WHISMUR": _jefe("MOTOBARO", "motobaro", 74, (92, 82, 68, 60, 40, 60), (NORMAL, TIERRA_T), 200),
+    "LOUDRED": _jefe("BEPO", "bepo", 74, (86, 82, 72, 72, 50, 68), (LUCHA, NORMAL), 200),
 })
 ESPECIES["LINOONE"]["llega"] = (89, ["Coup de Vent", "Strong Hammer"])
+for _hueco, _sabe in (("SWELLOW", ("Corte en ROOM", "Intercambio", "ROOM estable", "Corte cirujano")),
+                      ("WINGULL", ("Puño chatarra", "Doble chatarra", "Campo magnético", "Puño imán final")),
+                      ("PELIPPER", ("Giro de hojas", "Ráfaga de hojas", "Torbellino", "Giro final")),
+                      ("RALTS", ("Cambio de edad", "Onda de edad", "Toque preciso", "Dominio de edad")),
+                      ("KIRLIA", ("Muñeco de paja", "Corte circular", "Pasar el daño", "Impacto de paja")),
+                      ("GARDEVOIR", ("Corte de hacha", "Mordisco", "Golpe de cola", "Carga dino")),
+                      ("SURSKIT", ("Golpe de pilar", "Inga Zarashi", "Ráfaga de puños", "Impacto enorme")),
+                      ("MASQUERAIN", ("Onda sonora", "Crescendo", "Gran armonía", "Traca final")),
+                      ("SHROOMISH", ("Orden a bordo", "Troneras", "Defensa a dos", "Apoyo final")),
+                      ("BRELOOM", ("Haki del rey", "Arco de espada", "Onda de aura", "Tajo veterano")),
+                      ("SLAKOTH", ("Yata no Kagami", "Ama no Murakumo", "Ráfaga de luz", "Destello final")),
+                      ("VIGOROTH", ("Ashigara Dokkoi", "Hachazo", "Onda de palma", "Empuje final")),
+                      ("SLAKING", ("Láser de boca", "Láser doble", "Rayo de barrido", "Láser final")),
+                      ("NINCADA", ("Carga de montura", "Red de equipo", "Barrido a lomos", "Carga de jinetes"))):
+    ESPECIES[_hueco]["sabe"] = _sabe
 for _hueco, _sabe in (("SILCOON", ("Negative Hollow", "Mini Hollow", "Ghost Rap", "Kamikaze Rap")),
                       ("BEAUTIFLY", ("Brick Bat", "Tijeras Sombra", "Doppelman", "Kage Kakumei")),
                       ("CASCOON", ("Cañón Oculto", "Zarpazo Pesado", "Invisibilidad", "Asalto Sorpresa")),
@@ -415,7 +449,9 @@ ESPECIES_JEFE = ("SQUIRTLE", "WARTORTLE", "BLASTOISE", "CATERPIE", "METAPOD", "B
                  "LEDYBA", "LEDIAN", "SPINARAK", "XATU", "AZURILL", "BUDEW", "ELEKID", "HAPPINY",
                  "MUNCHLAX", "MANTYKE", "HOPPIP",
                  "MISDREAVUS", "TEDDIURSA", "SLUGMA", "SWINUB", "SKARMORY", "SMEARGLE", "TYROGUE", "MILTANK",
-                 "SILCOON", "BEAUTIFLY", "CASCOON", "DUSTOX", "LOTAD", "LOMBRE", "URSARING")
+                 "SILCOON", "BEAUTIFLY", "CASCOON", "DUSTOX", "LOTAD", "LOMBRE", "URSARING",
+                 "SWELLOW", "WINGULL", "PELIPPER", "RALTS", "KIRLIA", "GARDEVOIR", "SURSKIT", "MASQUERAIN",
+                 "SHROOMISH", "BRELOOM", "SLAKOTH", "VIGOROTH", "SLAKING", "NINCADA", "NINJASK", "WHISMUR", "LOUDRED")
 for _hueco in ESPECIES_JEFE:
     ESPECIES[_hueco]["stats"] = tuple(min(255, x * 6 // 5) for x in ESPECIES[_hueco]["stats"])
 pulsera.especies(ESPECIES)     # los estados de la PULSERA
@@ -426,7 +462,10 @@ ESTADOS_DE_JEFE = (("RHYHORN", "CATERPIE", "BUGGY", "buggy_festival", 72),
                    ("TANGELA", "KAKUNA", "HUMO TOTAL", "smoker_humo", 78),
                    ("JOLTEON", "VAPOREON", "AMARU", "amaru", 80),
                    ("DRATINI", "MOLTRES", "PIERRE C.", "pierre_caballo", 76),
-                   ("DRAGONAIR", "MOLTRES", "PEGASO", "pierre_alado", 80))
+                   ("DRAGONAIR", "MOLTRES", "PEGASO", "pierre_alado", 80),
+                   ("EXPLOUD", "KIRLIA", "HAWKINS", "hawkins_paja", 78),
+                   ("MAKUHITA", "GARDEVOIR", "X DRAKE", "x_drake_dino", 78),
+                   ("HARIYAMA", "SURSKIT", "UROUGE", "urouge_big", 80))
 for _hueco, _base, _nombre, _dibujo, _alto in ESTADOS_DE_JEFE:
     ESPECIES[_hueco] = dict(ESPECIES[_base], nombre=_nombre, sprite=(_dibujo, "base"), alto=_alto, icono=None)
 ESPECIES_JEFE += tuple(e[0] for e in ESTADOS_DE_JEFE)

@@ -44,7 +44,8 @@ JEFES = [("higuma", "foosha", "Higuma"), ("alvida", "alvida", "Alvida"), ("morga
          ("jabra", "sentencia", "Jabra"), ("lucci_el", "sentencia", "Lucci"),
          ("garp_v", "sentencia", "Garp"),
          ("puzzle", "carambano", "Puzzle"), ("accino", "carambano", "Accino"), ("perona", "penumbra", "Perona"),
-         ("moria", "penumbra", "Moria"), ("doran", "coral", "Doran")]
+         ("moria", "penumbra", "Moria"), ("doran", "coral", "Doran"),
+         ("duval", "manglares", "Duval"), ("kizaru", "manglares", "Kizaru")]
 NUMERO_DE_JEFE = {j: k for k, (j, _, _) in enumerate(JEFES)}
 JEFE_DE_ISLA = {isla: k for k, (_, isla, _) in enumerate(JEFES)}
 # Garp espera en Puerto Azud a la vuelta de Cabo Sentencia: su bandera no cambia el tope de la
@@ -176,6 +177,9 @@ MUNECO["franky_pe"] = "SPRITE_OP_FRANKY"
 MUNECO.update({n: "SPRITE_OP_" + n.upper() for n in ("doran", "sayo", "rina", "nukky", "emp_a", "emp_b")})
 MUNECO.update({n + "_co": MUNECO[n] for n in ("zoro", "nami", "usopp", "sanji", "chopper", "robin", "porche",
                "hamburg")})
+# Manglares Pompa: la banda como siempre; los demás son nuevos (munecos.NUEVOS)
+MUNECO.update({n + "_sb": MUNECO[n] for n in ("zoro", "nami", "usopp", "sanji", "chopper", "robin")})
+MUNECO.update({"franky_sb": "SPRITE_OP_FRANKY", "brook_sb": "SPRITE_OP_BROOK"})
 MUNECO.update({"franky_co": "SPRITE_OP_FRANKY", "brook_co": "SPRITE_OP_BROOK", "emp_a_taller": "SPRITE_OP_EMP_A"})
 MUNECO.update({"funkfreed_el": "SPRITE_OP_FUNKFREED", "lucci_el": "SPRITE_OP_LUCCI_NEG"})
 MUNECO.update({"guardia%d_el" % k: MUNECO["marinero"] for k in (1, 2, 3)})
@@ -210,6 +214,7 @@ EL = puertas_del_plano("sentencia")
 IH = puertas_del_plano("carambano")
 PE = puertas_del_plano("penumbra")
 CO = puertas_del_plano("coral")
+MG = puertas_del_plano("manglares")
 # para la cinemática de viaje (viaje.py): el número de cada isla
 ORDEN = [i["clave"] for i in ISLAS]
 ORDEN_DE_MAPA = {i["mapa_nombre"]: n for n, i in enumerate(ISLAS)}
@@ -2543,6 +2548,177 @@ MAPAS = {
         carteles=[],
         puertas=[((15, 24), "MAP_ROUTE_3", 3)],
     ),
+    "manglares": dict(                                 # Manglares Pompa, los islotes de las pasarelas
+        eventos="009_R04", guion="scr_seq_0178_R04", textos="msg_0328_R04", constantes="event_R04",
+        gente=[
+            # la banda, en el islote de entrada
+            ("zoro_sb", 22, 46, DERECHA, QUIETO, ["Zoro: Todas las pasarelas son", "iguales. Ve tú delante."]),
+            ("nami_sb", 24, 52, ARRIBA, MIRA, ["Nami: Seis islotes y una plaza.", "Lo apunto en el mapa."]),
+            ("usopp_sb", 23, 56, ARRIBA, MIRA, ["Usopp: ¡Cuántas banderas! Me", "quedo cerca del barco."]),
+            ("sanji_sb", 33, 49, IZQUIERDA, MIRA, ["Sanji: En el puesto de fruta", "hay género de primera."]),
+            ("chopper_sb", 26, 56, ARRIBA, MIRA, ["Chopper: Si alguien se marea,", "el refugio está al sur."]),
+            ("robin_sb", 33, 57, IZQUIERDA, MIRA, ["Robin: Las raíces aguantan la", "arboleda entera. Curioso."]),
+            ("franky_sb", 36, 56, ARRIBA, MIRA, ["Franky: ¡Suuuper pasarelas! Yo", "les pondría un par de cañones."]),
+            ("brook_sb", 36, 49, ABAJO, MIRA, ["Brook: ¡Yohoho! Hasta el aire", "huele a mar aquí. Y no tengo", "nariz."]),
+            # vecinos
+            ("pappag", 34, 58, IZQUIERDA, MIRA, ["Pappag: Soy diseñador. Sí, soy", "una estrella de mar. ¿Y qué?"]),
+            ("camie", 36, 60, IZQUIERDA, MIRA, ["Camie: Con la burbuja llego a", "todas partes sin mojarme los", "planes."]),
+            ("hatchan", 45, 50, ABAJO, MIRA, ["Hatchan: ¡Nyu! Seis brazos dan", "para muchos pulpitos fritos."]),
+            ("disco", 52, 27, DERECHA, MIRA, ["Disco: ¡Hoy se puja por mapas", "y brújulas! Pase, pase."]),
+            ("marinero_sb", 93, 24, IZQUIERDA, MIRA, ["Marinero: El puesto vigila las", "pasarelas. Sin peleas."]),
+            ("cazador", 90, 76, DERECHA, MIRA, ["Cazador: Aquí cada cara tiene", "un precio. La tuya sube."]),
+            ("motobaro", 100, 80, ABAJO, QUIETO, ["Motobaro: ¡Muuu! (Quiere una", "carrera por las pasarelas.)"]),
+            # los que buscan pelea
+            ("killer", 63, 56, ARRIBA, MIRA, ["Killer: Si buscas al capitán,", "antes pasas por mí."]),
+            ("kid", 75, 54, ARRIBA, QUIETO, ["Kid: ¿Otro novato con ínfulas?", "Este islote es mío."]),
+            ("urouge", 56, 48, DERECHA, QUIETO, ["Urouge: Ah... una buena pelea", "abre el apetito."]),
+            ("apoo", 76, 52, IZQUIERDA, MIRA, ["Apoo: ¿Oyes eso? Es mi próximo", "número. Tú eres el tambor."]),
+            ("hawkins", 38, 25, ABAJO, QUIETO, ["Hawkins: Las cartas dicen que", "hoy perderá alguien. Veamos."]),
+            ("x_drake", 92, 25, ABAJO, QUIETO, ["Drake: No busco problemas. Pero", "tampoco voy a apartarme."]),
+            ("duval", 98, 84, ARRIBA, QUIETO, ["Duval: ¡Mi máscara no se quita", "gratis! Gánatelo."]),
+            ("sentomaru", 100, 46, ABAJO, QUIETO, ["Sentomaru: Yo guardo la plaza.", "De aquí no pasa nadie."]),
+            ("pacifista", 100, 54, ARRIBA, QUIETO, ["(Una mole de acero te mira sin", "decir una palabra.)"]),
+            ("kizaru", 110, 49, IZQUIERDA, QUIETO, ["Kizaru: Vaya... cuántos piratas", "para una sola tarde."]),
+        ],
+        cura=("chopper_sb",),
+        combates={
+            "killer": ("PELIPPER", 95, "FLAG_OP_095",
+                ["Killer: Mis hojas giran más", "rápido de lo que piensas."],
+                ["Killer: Las hojas... mellada."],
+                ["Killer: Demasiado lento."],
+                ["Killer: Pasa. No le enfades."]),
+            "kid": ("WINGULL", 96, "FLAG_OP_094",
+                ["Kid: ¡Todo lo que sea de metal", "viene conmigo!"],
+                ["Kid: Tch. Otro día, novato."],
+                ["Kid: Ni me has hecho sudar."],
+                ["Kid: ¿Aún aquí? Largo."]),
+            "urouge": ("SURSKIT", 96, "FLAG_OP_099",
+                ["Urouge: Pégame fuerte. Cuanto", "más duela, mejor."],
+                ["Urouge: Excelente. Me rindo."],
+                ["Urouge: Hay que comer más."],
+                ["Urouge: Buen apetito."]),
+            "apoo": ("MASQUERAIN", 95, "FLAG_OP_100",
+                ["Apoo: ¡Que suene la banda! Soy", "yo entero, claro."],
+                ["Apoo: Desafiné..."],
+                ["Apoo: ¡Otra, otra!"],
+                ["Apoo: Hoy no hay bis."]),
+            "hawkins": ("KIRLIA", 96, "FLAG_OP_097",
+                ["Hawkins: Probabilidad de que", "me ganes: baja. Echemos cartas."],
+                ["Hawkins: Las cartas cambian."],
+                ["Hawkins: Estaba escrito."],
+                ["Hawkins: No volveré a tirarlas", "hoy."]),
+            "x_drake": ("GARDEVOIR", 96, "FLAG_OP_098",
+                ["Drake: Si insistes, no me voy", "a contener."],
+                ["Drake: Suficiente. Sigue."],
+                ["Drake: Vuelve con más fuerza."],
+                ["Drake: Cuidado con la plaza."]),
+            "duval": ("NINCADA", 96, "FLAG_OP_092",
+                ["Duval: ¡Soy el jinete más guapo", "de los manglares! ¡En guardia!"],
+                ["Duval: Mi máscara... ganada.", "Toma la bandera y corre."],
+                ["Duval: ¡Demasiado guapo para", "perder!"],
+                ["Duval: La plaza está al este."]),
+            "sentomaru": ("VIGOROTH", 96, "FLAG_OP_103",
+                ["Sentomaru: Tengo el escudo más", "duro que verás hoy."],
+                ["Sentomaru: Ni un paso atrás...", "bueno, uno."],
+                ["Sentomaru: Te lo avisé."],
+                ["Sentomaru: El de amarillo ya", "ha llegado."]),
+            "pacifista": ("SLAKING", 96, "FLAG_OP_104",
+                ["(La mole levanta la mano. La", "palma empieza a brillar.)"],
+                ["(La máquina echa humo y se", "queda quieta.)"],
+                ["(La máquina vuelve a su sitio.)"],
+                ["(No responde.)"]),
+            "kizaru": ("SLAKOTH", 97, "FLAG_OP_108",
+                ["Kizaru: Te diré una cosa: la", "luz no se esquiva. Prueba."],
+                ["Kizaru: Ay, ay... qué energía", "tienen los jóvenes."],
+                ["Kizaru: Ha sido un parpadeo."],
+                ["Kizaru: Yo me vuelvo a casa."]),
+        },
+        requiere={"kizaru": (NUMERO_DE_JEFE["duval"], ["(Un hombre de traje amarillo", "bosteza. Antes toca Duval.)"])},
+        fases={"hawkins": [("EXPLOUD", ["Hawkins: Carta del día: la paja.", "Cubre mi cuerpo."])],
+               "x_drake": [("MAKUHITA", ["Drake: Entonces con los colmillos."])],
+               "urouge": [("HARIYAMA", ["Urouge: ¡Qué golpes! Ahora me", "toca crecer."])]},
+        carteles=[
+            (24, 49, ["MANGLARES POMPA", "Seis islotes y una plaza."]),
+            (57, 45, ["CANTINA LA RAÍZ", "Agua, zumo y rumores."]),
+            (48, 24, ["CASA DE PUJAS", "Mapas, brújulas y cacharros."]),
+            (91, 26, ["PUESTO DE LA MARINA", "No alimenten a los novatos."]),
+            (101, 50, ["PLAZA DE LEVANTE", "Cerrada por inspección."]),
+        ],
+        puertas=[(MG["cantina"], "MAP_ROUTE_25_SEA_COTTAGE", 0), (MG["pujas"], "MAP_CELADON_DEPARTMENT_STORE_1F", 0),
+                 (MG["puesto"], "MAP_CELADON_DEPARTMENT_STORE_2F", 0),
+                 (MG["refugio"], "MAP_ROUTE_12_FISHING_BROTHER_HOUSE", 0)],
+    ),
+    "cantina_mg": dict(                                # la cantina del islote del centro
+        eventos="395_R25R0101", guion="scr_seq_0217_R25R0101", textos="msg_0364_R25R0101",
+        constantes="event_R25R0101",
+        gente=[
+            ("shakky", 3, 4, ABAJO, MIRA, ["Shakky: Tómate algo. Los precios", "son de amiga... de las caras."]),
+            ("rayleigh", 8, 8, IZQUIERDA, MIRA, ["Rayleigh: Yo solo recubro barcos.", "Y a veces juego a las cartas."]),
+            ("bonney", 3, 9, DERECHA, MIRA, ["Bonney: ¡Más comida! ¿Qué miras?", "¿Quieres pelea o un plato?"]),
+        ],
+        combates={
+            "rayleigh": ("BRELOOM", 97, "FLAG_OP_102",
+                ["Rayleigh: ¿Quieres probarte con", "un viejo? Con calma, muchacho."],
+                ["Rayleigh: Ja, ja. Buena madera."],
+                ["Rayleigh: Aún te falta mar."],
+                ["Rayleigh: Otra copa, Shakky."]),
+            "bonney": ("RALTS", 95, "FLAG_OP_096",
+                ["Bonney: ¡Me has interrumpido", "la merienda!"],
+                ["Bonney: Vale, pagas tú."],
+                ["Bonney: Ñam. Siguiente."],
+                ["Bonney: Sin hambre no peleo."]),
+        },
+        carteles=[],
+        puertas=[((5, 11), "MAP_ROUTE_4", 0)],
+    ),
+    "pujas_mg": dict(                                  # la casa de pujas, con su escenario
+        eventos="327_T07R0101", guion="scr_seq_0789_T07R0101", textos="msg_0494_T07R0101",
+        constantes="event_T07R0101",
+        gente=[
+            ("law", 7, 6, ABAJO, QUIETO, ["Law: He venido a mirar, pero", "tú pareces más entretenido."]),
+            ("bepo", 9, 10, IZQUIERDA, MIRA, ["Bepo: Perdón... ¿eso era tu", "asiento? Lo siento mucho."]),
+            ("bege", 4, 10, DERECHA, MIRA, ["Bege: En mi mesa se habla en", "voz baja. O no se habla."]),
+        ],
+        combates={
+            "law": ("SWELLOW", 95, "FLAG_OP_093",
+                ["Law: No des ni un paso. Todo", "esto ya está en mi sala."],
+                ["Law: Interesante. Muy bien."],
+                ["Law: Diagnóstico: dormir más."],
+                ["Law: Nos veremos en el mar."]),
+            "bege": ("SHROOMISH", 95, "FLAG_OP_101",
+                ["Bege: Una fortaleza no discute.", "Dispara."],
+                ["Bege: Me has tirado un muro."],
+                ["Bege: A mi mesa no se vuelve."],
+                ["Bege: Puros para todos."]),
+            "bepo": ("LOUDRED", 95, "FLAG_OP_107",
+                ["Bepo: ¿Pelear? Bueno, si te", "empeñas... ¡Aiyaa!"],
+                ["Bepo: Perdón por perder."],
+                ["Bepo: Perdón por ganar."],
+                ["Bepo: Perdón por todo."]),
+        },
+        carteles=[],
+        puertas=[((7, 17), "MAP_ROUTE_4", 1)],
+    ),
+    "puesto_mg": dict(                                 # el puesto de la Marina
+        eventos="328_T07R0102", guion="scr_seq_0790_T07R0102", textos="msg_0495_T07R0102",
+        constantes="event_T07R0102",
+        gente=[
+            ("marinero_sb", 6, 6, ABAJO, MIRA, ["Marinero: El almirante no está", "de servicio. Está en la plaza."]),
+        ],
+        carteles=[],
+        puertas=[((4, 14), "MAP_ROUTE_4", 2)],
+    ),
+    "refugio_mg": dict(                                # el refugio: aquí se descansa
+        eventos="485_R12R0101", guion="scr_seq_0200_R12R0101", textos="msg_0349_R12R0101",
+        constantes="event_R12R0101",
+        gente=[
+            ("shakky", 6, 14, ABAJO, MIRA, ["Encargada: Cama y sopa. Tus", "muchachos, como nuevos."]),
+            ("hatchan", 13, 10, IZQUIERDA, MIRA, ["Hatchan: ¡Nyu! Recupera fuerzas", "antes de ir a la plaza."]),
+        ],
+        cura=("shakky",),
+        carteles=[],
+        puertas=[((8, 19), "MAP_ROUTE_4", 3)],
+    ),
 }
 
 
@@ -3061,6 +3237,11 @@ VESTIDOS = {
     "MAP_ROUTE_2_HOUSE": ("MAP_NEW_BARK_ELMS_LAB_1F", PROPIOS),
     "MAP_ROUTE_28_HOUSE": ("MAP_ECRUTEAK_DANCE_THEATER", PROPIOS),
     "MAP_ROUTE_5_HOUSE": ("MAP_BELL_TOWER_ROOF", PROPIOS),
+    "MAP_ROUTE_4": ("MAP_NEW_BARK", PROPIOS + ("areaDataBank", "matrixId")),     # Manglares Pompa
+    "MAP_ROUTE_25_SEA_COTTAGE": ("MAP_CELADON_RESTAURANT", PROPIOS),
+    "MAP_CELADON_DEPARTMENT_STORE_1F": ("MAP_ECRUTEAK_DANCE_THEATER", PROPIOS),
+    "MAP_CELADON_DEPARTMENT_STORE_2F": ("MAP_NEW_BARK_ELMS_LAB_1F", PROPIOS),
+    "MAP_ROUTE_12_FISHING_BROTHER_HOUSE": ("MAP_VIOLET_POKECENTER_1F", PROPIOS),
 }
 
 
@@ -3088,7 +3269,7 @@ def vestir_mapas(destino):
         if mapa not in ("MAP_PALLET", "MAP_VIRIDIAN", "MAP_PEWTER", "MAP_CERULEAN", "MAP_VERMILION",
                         "MAP_LAVENDER", "MAP_FUCHSIA", "MAP_CELADON", "MAP_SAFFRON",
                         "MAP_INDIGO_PLATEAU", "MAP_CINNABAR_ISLAND", "MAP_ROUTE_5", "MAP_ROUTE_1",
-                        "MAP_ROUTE_2", "MAP_ROUTE_3") and "mapsec" in propios:
+                        "MAP_ROUTE_2", "MAP_ROUTE_3", "MAP_ROUTE_4") and "mapsec" in propios:
             nuevo["mapsec"] = "MAPSEC_PALLET_TOWN"
         if mapa in ROTULO_DE_CUEVA:                  # las cuevas anuncian el sitio al entrar: el suyo
             nuevo["mapsec"] = ROTULO_DE_CUEVA[mapa]
@@ -3169,6 +3350,10 @@ def main(destino):
     nombre_de_mapa(destino, "Route 3", "Balneario Coral")
     for mapa in ("MAP_ROUTE_16_HOUSE", "MAP_ROUTE_2_HOUSE", "MAP_ROUTE_28_HOUSE", "MAP_ROUTE_5_HOUSE"):
         cambiar_zona(destino, mapa, "MAPSEC_ROUTE_3")
+    nombre_de_mapa(destino, "Route 4", "Manglares Pompa")
+    for mapa in ("MAP_ROUTE_25_SEA_COTTAGE", "MAP_CELADON_DEPARTMENT_STORE_1F", "MAP_CELADON_DEPARTMENT_STORE_2F",
+                 "MAP_ROUTE_12_FISHING_BROTHER_HOUSE"):
+        cambiar_zona(destino, mapa, "MAPSEC_ROUTE_4")
     nombre_de_mapa(destino, "Lake of Rage", "Monte Remolino")
     nombre_de_mapa(destino, "Blackthorn City", "Cabo del Farero")
     si_no(destino)
@@ -3218,6 +3403,10 @@ def main(destino):
                    ("scr_seq_0420_R03_hdr", "event_R03"), ("scr_seq_0451_R16R0101_hdr", "event_R16R0101"),
                    ("scr_seq_0416_R02R0201_hdr", "event_R02R0201"), ("scr_seq_0469_R28R0101_hdr", "event_R28R0101"),
                    ("scr_seq_0428_R05R0401_hdr", "event_R05R0401"),
+                   # Manglares Pompa
+                   ("scr_seq_0423_R04_hdr", "event_R04"), ("scr_seq_0462_R25R0101_hdr", "event_R25R0101"),
+                   ("scr_seq_0562_T07R0101_hdr", "event_T07R0101"), ("scr_seq_0563_T07R0102_hdr", "event_T07R0102"),
+                   ("scr_seq_0445_R12R0101_hdr", "event_R12R0101"),
                    # Praderas del Anillo
                    ("scr_seq_0558_T07_hdr", "event_T07"), ("scr_seq_0569_T07R0201_hdr", "event_T07R0201"),
                    ("scr_seq_0570_T07R0202_hdr", "event_T07R0202"), ("scr_seq_0571_T07R0203_hdr", "event_T07R0203"),

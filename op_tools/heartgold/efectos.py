@@ -71,6 +71,26 @@ CUADROS = 3
 
 from tecnicas import PATRONES_SKY     # las de Skypiea van junto a sus técnicas
 PATRONES.update(PATRONES_SKY)
+import sabaody            # el archipiélago: sus efectos son las tiras de su paquete (laminas/sb_vfx)
+PATRONES.update(sabaody.PATRONES)
+VFX = os.path.join(RAIZ, "heartgold", "laminas", "sb_vfx")
+# tipo de efecto de la tabla -> tira que lo dibuja
+TIRA = dict(rafaga="corte", doble="corte", velocidad="lightstep", cura="bubble", red="room", onda="form",
+            fuego="light", proyectil="laser")
+
+
+def de_vfx(quien, vfx):
+    """Los tres primeros fotogramas de la tira (inicio, avance, impacto), uno debajo de otro."""
+    tira = "metal" if vfx == "proyectil" and quien == "kid" else TIRA.get(vfx, vfx)
+    im = np.array(Image.open(os.path.join(VFX, tira + ".png")).convert("RGBA"))
+    rgba = np.concatenate([im[:, 64 * k:64 * (k + 1)] for k in range(CUADROS)], axis=0)
+    if vfx == "velocidad":                  # la estela dorada, en azul claro para quien no es de luz
+        rgba = rgba[..., [2, 1, 0, 3]]
+    elif vfx == "fuego":
+        rgba = rgba.copy()
+        rgba[..., 1] = (rgba[..., 1].astype(int) * 11 // 20).astype(np.uint8)
+        rgba[..., 2] //= 3
+    return rgba.copy()
 
 # ---------------- formatos de sprite de DS ----------------
 def _fichero(magia, version, bloques):
@@ -166,7 +186,13 @@ def instalar(phg, anims, tecnicas):
     anims += [nanr() for _ in TAMANOS]
     dibujos = []                    # (fichero NCGR, tamaño, fotogramas)
 
+    hechos = {}                     # los que se repiten se guardan una vez
+
     def meter(rgba, w, h):
+        llave = (w, h, rgba.tobytes())
+        if llave in hechos:
+            return hechos[llave]
+        hechos[llave] = len(dibujos)
         idx, cols = indexar(rgba)
         dibujos.append((len(anims), TAMANOS.index((w, h)), rgba.shape[0] // h))
         anims.append(ncgr(idx, w, h))
@@ -179,8 +205,12 @@ def instalar(phg, anims, tecnicas):
     movs = []
     for mov, (quien, n) in sorted(tecnicas.items()):
         nombre = "%s_%02d" % (quien, n)
-        w, h, f = indice[nombre]
-        rgba = np.asarray(Image.open(os.path.join(EFECTOS, nombre + ".png")).convert("RGBA"))
+        if quien in sabaody.DIBUJOS:
+            w, h, f = 64, 64, CUADROS
+            rgba = de_vfx(quien, sabaody.DIBUJOS[quien][n - 1])
+        else:
+            w, h, f = indice[nombre]
+            rgba = np.asarray(Image.open(os.path.join(EFECTOS, nombre + ".png")).convert("RGBA"))
         assert rgba.shape[:2] == (h * f, w), (nombre, rgba.shape)
         assert f <= CUADROS, nombre
         patron = PATRONES[quien][n - 1]

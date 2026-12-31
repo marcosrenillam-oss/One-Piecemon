@@ -707,6 +707,53 @@ for _n, _y, _ab, _ar, _iz, _de_ in (
     SOMBRA_AZUL.discard(_n)
 ALTO.update({"doran": 30, "sayo": 28, "rina": 22, "nukky": 20, "emp_a": 28, "emp_b": 28})
 
+# ---- el archipiélago de las pompas (láminas 03 a 06 de su paquete) ----
+def _sb(nombre, lamina, por_dir, caja, alto):
+    _sueltas(nombre, lamina, 1536, por_dir, caja)
+    SOMBRA_AZUL.discard(nombre)
+    ALTO[nombre] = alto
+
+
+# 03: tres pasos por fila (abajo, arriba, izquierda, derecha)
+for _n, _xs, _ys, _caja, _alto in (("hatchan", (348, 421, 493), (128, 184, 243, 299), (64, 53), 28),
+                                   ("camie", (850, 927, 1004), (126, 185, 242, 298), (58, 56), 24),
+                                   ("duval", (390, 447, 504), (484, 529, 573, 619), (48, 43), 30),
+                                   ("motobaro", (354, 410, 470), (706, 748, 791, 838), (64, 44), 26),
+                                   ("rayleigh", (1121, 1172, 1228), (708, 747, 791, 837), (44, 43), 30)):
+    _sb(_n, "sb_aliados", {d: (*_xs, y) for d, y in zip(("abajo", "arriba", "izquierda", "derecha"), _ys)},
+        _caja, _alto)
+# los que solo tienen una pose
+for _n, _x, _y, _caja, _alto in (("pappag", 1127, 354, (84, 76), 20), ("shakky", 1381, 362, (46, 72), 30)):
+    _sb(_n, "sb_aliados", {d: (_x, _x, _x, _y) for d in FILAS_DS}, _caja, _alto)
+# 04: una columna por dirección (abajo, arriba, izquierda, derecha)
+for _n, _xs, _ys, _caja, _alto in (("law", (87, 153, 221, 286), (330, 411, 494), (64, 76), 31),
+                                   ("kid", (374, 446, 522, 600), (314, 383, 450), (66, 66), 31),
+                                   ("killer", (685, 754, 830, 895), (329, 413, 498), (66, 76), 31),
+                                   ("bonney", (989, 1059, 1129, 1204), (306, 361, 306), (46, 58), 28),
+                                   ("bepo", (1287, 1352, 1422, 1494), (329, 413, 498), (60, 76), 30)):
+    _sb(_n, "sb_novas_a", {d + "|": (x, _ys[1], _ys[0], _ys[2]) for d, x in zip(("abajo", "arriba", "izquierda",
+                                                                                 "derecha"), _xs)}, _caja, _alto)
+# 05: izquierda, abajo, derecha, arriba
+for _n, _xs, _alto in (("hawkins", (79, 132, 185, 236), 31), ("x_drake", (462, 510, 558, 611), 31),
+                       ("urouge", (839, 893, 947, 998), 31), ("apoo", (1226, 1273, 1320, 1367), 32)):
+    _sb(_n, "sb_novas_b", {d + "|": (x, 480, 429, 531) for d, x in zip(("izquierda", "abajo", "derecha", "arriba"),
+                                                                       _xs)}, (54, 53), _alto)
+# 06: tres pasos por fila (abajo, derecha, arriba, izquierda)
+for _n, _xs, _caja, _alto in (("bege", (120, 195, 267), (64, 70), 30), ("kizaru", (430, 502, 577), (68, 70), 34),
+                              ("sentomaru", (725, 797, 870), (72, 70), 31),
+                              ("pacifista", (1017, 1095, 1172), (72, 72), 34)):
+    _sb(_n, "sb_marina", {d: (*_xs, y) for d, y in zip(("abajo", "derecha", "arriba", "izquierda"),
+                                                       (180, 252, 325, 400))}, _caja, _alto)
+# y los de una pose por dirección (abajo, derecha, arriba, izquierda)
+for _n, _xs, _y, _caja, _alto in (("charlos", (57, 134, 211, 287), 739, (68, 82), 30),
+                                  ("rosward", (388, 466, 539, 612), 739, (68, 82), 31),
+                                  ("shalria", (715, 790, 864, 937), 739, (60, 82), 30),
+                                  ("disco", (58, 134, 208, 285), 921, (78, 94), 30),
+                                  ("marinero_sb", (392, 470, 544, 614), 922, (60, 88), 29),
+                                  ("cazador", (713, 787, 865, 942), 920, (58, 86), 30)):
+    _sb(_n, "sb_marina", {d: (x, x, x, _y) for d, x in zip(("abajo", "derecha", "arriba", "izquierda"), _xs)},
+        _caja, _alto)
+
 
 def limpiar(img):
     """Se queda con el dibujo principal (quita restos de rayas de la cuadrícula)."""
@@ -957,7 +1004,11 @@ NUEVOS = ["zoro_al", "nami_al", "usopp_al", "sanji_al", "chopper_al", "vivi_al",
           "brook", "lola", "moria", "perona", "absalom", "hogback", "oars", "ryuma", "kuma", "cindry", "jigoro",
           "john_z", "general_z", "cerbero", "soldado_z", "risky_1", "risky_2",
           # Spa Island
-          "doran", "sayo", "rina", "nukky", "emp_a", "emp_b"]
+          "doran", "sayo", "rina", "nukky", "emp_a", "emp_b",
+          # Sabaody
+          "hatchan", "camie", "pappag", "shakky", "duval", "motobaro", "rayleigh", "law", "kid", "killer", "bonney",
+          "bepo", "hawkins", "x_drake", "urouge", "apoo", "bege", "kizaru", "sentomaru", "pacifista", "charlos",
+          "rosward", "shalria", "disco", "marinero_sb", "cazador"]
 # En Jaya, el caballo de Doc Q y los animales del bosque salen de su dibujo de combate.
 DE_COMBATE.update({n: n for n in ("stronger", "escarabajo", "reptil", "southbird")})
 ALTO.update({"stronger": 30, "escarabajo": 24, "reptil": 24, "southbird": 26})

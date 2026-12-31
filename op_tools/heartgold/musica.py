@@ -636,7 +636,11 @@ INTERIORES = {"AZALEA_KURT_HOUSE": "SEQ_GS_C_TAMAMUSHI", "OLIVINE_CAFE": "SEQ_GS
               "PALLET_TOWN_OAKS_LAB": "SEQ_GS_C_NIBI",
               # Isla Penumbra: la enfermería, el vestíbulo, el cuarto de la dama y la azotea
               "SAFFRON_GYM": "SEQ_GS_D_AJITO", "VIRIDIAN_ROUTE_1_GATEHOUSE": "SEQ_GS_D_SHINTO",
-              "PEWTER_MUSEUM_OF_SCIENCE": "SEQ_GS_C_TAMAMUSHI", "CELADON_GYM": "SEQ_GS_D_CHAMPROAD"}
+              "PEWTER_MUSEUM_OF_SCIENCE": "SEQ_GS_C_TAMAMUSHI", "CELADON_GYM": "SEQ_GS_D_CHAMPROAD",
+              # Manglares Pompa: los islotes, la cantina, la casa de pujas, el puesto y el refugio
+              "ROUTE_4": "SEQ_GS_C_YOSHINO", "ROUTE_25_SEA_COTTAGE": "SEQ_GS_C_KIKYOU",
+              "CELADON_DEPARTMENT_STORE_1F": "SEQ_GS_GAME", "CELADON_DEPARTMENT_STORE_2F": "SEQ_GS_C_NIBI",
+              "ROUTE_12_FISHING_BROTHER_HOUSE": "SEQ_GS_C_ENJU"}
 
 
 def _muda():

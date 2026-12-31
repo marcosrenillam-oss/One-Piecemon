@@ -402,3 +402,18 @@ piscinas, jardines y atracciones (nivel máximo 95). El nombre y el trazado son 
 - La **carpa de los espejos**, al sur de la torre: **Foxy** (nivel 94).
 - La **plataforma de actos**, por la puerta de la torre: **Doran** (bandera la Gema, nivel 95;
   después, tope 96).
+
+## Manglares Pompa (Sabaody)
+
+Sal del Balneario Coral por levante. El mar lleva a **Manglares Pompa**: islotes con arboleda
+unidos por pasarelas. El nombre y el trazado son propios. Es la última isla por ahora.
+
+- Se atraca por la pasarela de poniente. La banda espera en el primer islote y Chopper cura; al sur,
+  en el **refugio**, también se descansa.
+- **Cantina** (islote del centro): Shakky, **Rayleigh** y **Bonney**.
+- **Casa de pujas** (noroeste): **Law**, **Bepo** y **Bege**.
+- **Puesto de la Marina** (noreste).
+- En las pasarelas buscan pelea **Kid**, **Killer**, **Urouge**, **Apoo**, **Hawkins**, **Drake**,
+  **Sentomaru** y un **Pacifista** (niveles 95 a 97). Son combates sueltos, no hacen falta para seguir.
+- Banderas: **Duval**, en el taller del sureste (la Máscara; después, tope 97), y **Kizaru**, en la
+  plaza de levante (el Destello; después, tope 98). Kizaru no pelea hasta que caiga Duval.
