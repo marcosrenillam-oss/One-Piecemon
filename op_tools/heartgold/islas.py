@@ -2362,6 +2362,92 @@ def temporal():
                 bloqueos=p.bloqueos, adornos=[])
 
 
+def azud():
+    """Puerto Azud, de diseño propio: una ciudad de canales y puentes, con la casa del astillero
+    arriba, los astilleros a levante, el taller de la familia en un patio del sur y el andén del tren
+    entrando en el mar."""
+    p = Plano(4, 3, fondo="~")
+
+    def redonda(x0, z0, x1, z1, c, corte=3):
+        p.caja(x0 + corte, z0, x1 - corte, z1, c)
+        p.caja(x0, z0 + corte, x1, z1 - corte, c)
+        p.caja(x0 + 1, z0 + 1, x1 - 1, z1 - 1, c)
+
+    redonda(16, 12, 104, 90, "a", 5)
+    redonda(19, 15, 101, 87, ".", 4)
+    p.caja(24, 20, 96, 82, "#")
+    p.caja(4, 52, 24, 55, "=")                                   # el muelle de poniente
+    p.caja(96, 52, 126, 55, "=")                                 # el andén del tren, mar adentro
+
+    # ---- los canales (por ellos no pasa el barco) y sus puentes
+    p.caja(24, 40, 96, 42, "A")
+    p.caja(24, 62, 96, 64, "A")
+    p.caja(44, 20, 46, 82, "A")
+    p.caja(74, 20, 76, 82, "A")
+    for x in (33, 58, 84):
+        p.caja(x, 40, x + 3, 42, "=")
+        p.caja(x, 62, x + 3, 64, "=")
+    for z in (29, 51, 72):
+        p.caja(44, z, 46, z + 3, "=")
+        p.caja(74, z, 76, z + 3, "=")
+
+    # ---- barrio alto: casas, la casa del astillero y el faro
+    p.casa(CASA_TEJA_ROJA, 29, 24, "casa1")
+    p.casa(CASA_AZUL, 38, 24, "casa2")
+    p.casa(CASA_BLANCA, 29, 33, "casa3")
+    p.casa(CASA_GABLETE, 38, 33, "casa4")
+    p.edificio(PALACIO, 59.5, 27.5, 54, 21, 66, 33)
+    p.puertas["oficina"] = (59, 33)
+    for x in (50, 69):
+        p.objeto(FUENTE, x, 27, huella=tuple((dx, dz) for dx in range(-1, 2) for dz in range(-1, 2)))
+    p.casa(CASA_AZUL, 81, 24, "casa5")
+    p.casa(CASA_TEJA_ROJA, 81, 34, "casa6")
+    p.edificio(TORRE, 91.5, 25.0, 90, 23, 93, 27)
+
+    # ---- barrio del medio: mercado, plaza de la fuente y estación
+    p.casa(CASA_GABLETE, 30, 46, "taberna")
+    for x, z in ((27, 57), (32, 57), (37, 57)):
+        p.objeto(PUESTO_FRUTA, x, z, huella=((-2, 0), (-1, 0), (0, 0), (1, 0)))
+    p.objeto(FUENTE, 60, 52, huella=tuple((dx, dz) for dx in range(-1, 2) for dz in range(-1, 2)))
+    for x, z in ((55, 49), (65, 49), (55, 56), (65, 56)):
+        p.objeto(BANCO, x, z)
+    p.casa(CASA_BLANCA, 51, 46, "casa7")
+    p.casa(CASA_AZUL, 69, 46, "casa8")
+    p.edificio(NAVE_AZUL, 86.0, 47.0, 81, 45, 92, 50)
+
+    # ---- barrio del sur: el taller de la familia, casas y el astillero
+    p.edificio(CARPA_MORADA, 32.0, 70.5, 30, 68, 35, 72)
+    p.puertas["taller"] = (32, 72)
+    p.casa(CASA_TEJA_ROJA, 52, 68, "casa9")
+    p.casa(CASA_BLANCA, 66, 68, "casa10")
+    p.casa(CASA_GABLETE, 59, 77, "casa11")
+    p.edificio(NAVE_AZUL, 86.0, 68.0, 81, 66, 92, 71)
+    p.caja(79, 76, 106, 82, "A")                                 # la dársena, abierta al mar por levante
+    p.objeto(BARCA, 101, 80, huella=((-1, 0), (0, 0), (1, 0)))   # fuera de la vista de quien pasea
+    p.edificios.append((BARCO_DEL_JUEGO, 116.0, 80.5, MAR_DEL_MUNDO))   # el barco recién botado
+    p.bloqueos.update((x, z) for x in range(108, 124) for z in range(75, 85))
+
+    # ---- faroles, árboles, flores y rocas
+    for x, z in ((35, 38), (53, 38), (66, 38), (87, 38), (35, 60), (53, 60), (67, 60), (87, 60),
+                 (35, 80), (53, 80), (67, 80), (99, 51), (112, 51), (124, 51)):
+        p.objeto(FAROL, x, z)
+    for x, z in ((24, 50), (60, 35)):
+        p.objeto(CARTEL, x, z)
+    for x0, z0, x1, z1 in ((20, 20, 24, 40), (96, 22, 100, 40), (20, 64, 24, 80), (96, 66, 100, 75),
+                           (30, 16, 72, 20), (30, 82, 66, 86)):
+        p.bosque(x0, z0, x1, z1)
+    for x0, z0, x1, z1, d, semilla in ((19, 42, 24, 50, 0.2, 7), (19, 56, 24, 62, 0.2, 8),
+                                       (72, 15, 96, 20, 0.15, 9)):
+        p.flores(x0, z0, x1, z1, d, semilla)
+    for x, z in ((10, 30), (8, 72), (12, 92), (40, 96 - 2), (112, 20), (118, 40), (110, 72), (122, 88),
+                 (60, 6), (30, 6), (98, 8), (6, 8)):
+        p.poner(x, z, "R")
+
+    return dict(nombre="Puerto Azud", clave="azud", mapa=57, mapa_nombre="MAP_CINNABAR_ISLAND",
+                matriz=None, ancho=4, alto=3, rejilla=p.rejilla(), edificios=p.edificios, puertas=p.puertas,
+                bloqueos=p.bloqueos, adornos=[])
+
+
 COSTA = 8          # casillas de bosque alrededor de cada isla antes de que empiece el mar
 
 
@@ -2456,11 +2542,12 @@ GRAND_LINE = [("map_matrix_0047_D27R0101", 3, enmarcar(whiskey_peak())),
               ("map_matrix_0009", 7, enmarcar(cormoran())),
               ("map_matrix_0012_D15R0101", 10, enmarcar(anillo())),
               ("map_matrix_0013_D15R0102", 11, enmarcar(duermevela())),
-              ("map_matrix_0014_D15R0103", 12, enmarcar(temporal()))]
+              ("map_matrix_0014_D15R0103", 12, enmarcar(temporal())),
+              ("map_matrix_0015_D17R0101", 13, enmarcar(azud()))]
 EDIFICIOS_DE_AREA = {2: 0, 3: 2, 4: 3, 5: 4, 8: 7, 6: 5, 9: 8, 7: 6,
-                     10: 9, 11: 10, 12: 11}
+                     10: 9, 11: 10, 12: 11, 13: 12}
 TEXTURAS_DE_AREA = {2: 2, 3: 3, 4: 4, 5: 5, 8: 8, 6: 6, 9: 9, 7: 7,
-                    10: 10, 11: 11, 12: 12}
+                    10: 10, 11: 11, 12: 12, 13: 13}
 # por dónde se cruza de un mundo al siguiente, en casillas del plano de cada isla (todo agua):
 # "llegada", donde aparece el barco que viene de la isla anterior (por el oeste);
 # "salida", donde aparece el que vuelve desde la isla siguiente (por el este)
@@ -2484,6 +2571,8 @@ GRAND_LINE[7][2]["salida"] = (133, 50)
 GRAND_LINE[8][2]["llegada"] = (-6, 80)      # Isla Duermevela: al sur, camino del muelle
 GRAND_LINE[8][2]["salida"] = (133, 80)
 GRAND_LINE[9][2]["llegada"] = (-6, 54)      # Cala del Temporal: ante el muelle de poniente
+GRAND_LINE[9][2]["salida"] = (133, 54)
+GRAND_LINE[10][2]["llegada"] = (-6, 54)     # Puerto Azud: ante el muelle de poniente
 
 
 def _mundo(islas):

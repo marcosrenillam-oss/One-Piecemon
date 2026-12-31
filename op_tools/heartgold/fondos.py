@@ -144,6 +144,11 @@ ESCENAS = {
                      base=3, ventana=(0, 0, 186, 146), suelo=96,
                      parches=[(0, (0, 122, 120, 146), (x, y), bool((x // 120 + y // 24) % 2))
                               for y in (48, 72, 96, 120) for x in (0, 120)]),
+    "canal": dict(lamina="w7_fondo",               # la ciudad de los canales: el muelle empedrado
+                  paneles=[(1193, 117, 1515, 305)],
+                  base=0, ventana=(0, 0, 322, 184), suelo=150,
+                  parches=[(0, (100, 108, 176, 188), (18, 108), True),      # donde estaban los dos luchadores
+                           (0, (134, 66, 200, 138), (214, 66), False)]),
     "cielo": dict(lamina="sk_npcs",                # el patio de nubes de Skypiea
                   paneles=[(845, 567, 1225, 760)],
                   base=0, ventana=(10, 0, 380, 193), suelo=98, alargo=1.2,
@@ -166,7 +171,8 @@ DEL_JUEGO = {
                    "LAVENDER_SOUTHWEST_HOUSE", "LAVENDER_HOUSE_OF_MEMORIES", "LAVENDER_VOLUNTEER_POKEMON_HOUSE",
                    "FUCHSIA_SAFARI_ZONE_WARDEN_HOUSE", "SAFFRON_MR_PSYCHIC_HOUSE", "FUCHSIA_SOUTHWEST_HOUSE",
                    "FUCHSIA_POKEMART", "FUCHSIA_GYM", "FUCHSIA_PAL_PARK_ENTRANCE", "SAFFRON_COPYCAT_HOUSE_1F",
-                   "CELADON_CONDOMINIUMS_1F", "CELADON_CONDOMINIUMS_2F", "SAFFRON_POKEMART", "SAFFRON_COPYCAT_HOUSE_2F"],
+                   "CELADON_CONDOMINIUMS_1F", "CELADON_CONDOMINIUMS_2F", "SAFFRON_POKEMART", "SAFFRON_COPYCAT_HOUSE_2F",
+                   "VERMILION_POKEMART", "CERULEAN_POKEMART", "LAVENDER_POKEMART"],
     "BUILDING_2": ["CELADON_GAME_CORNER"],
     "BATTLE_CASTLE": ["BATTLE_FRONTIER_BATTLE_CASTLE"],
     "MOUNTAIN": ["PALLET", "INDIGO_PLATEAU"],
@@ -185,6 +191,7 @@ ZONAS = {
     "desierto": ("DISTORTION_WORLD", "SAND", ["CERULEAN"]),
     "selva": ("BATTLE_TOWER", "GRASS", ["VERMILION"]),
     "cielo": ("BATTLE_FACTORY", "BUILDING", ["LAVENDER", "LAVENDER_NAME_RATER"]),
+    "canal": ("BATTLE_ARCADE", "BUILDING", ["CINNABAR_ISLAND"]),
 }
 HORAS = [(1.0, 1.0, 1.0), (1.0, 0.84, 0.72), (0.55, 0.62, 0.86)]     # día, tarde, noche
 

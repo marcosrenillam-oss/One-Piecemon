@@ -310,3 +310,15 @@ muñecos, sus sprites de combate y los nombres de sus técnicas salen de tus lá
   Escarcha). Es el combate más duro hasta ahora: pega fuerte con hielo, así que lleva a la banda
   curada.
 
+## Puerto Azud (Water Seven)
+
+Desde la Cala del Temporal, sal por levante con el barco. El mar lleva a **Puerto Azud**, una ciudad de
+canales y puentes (nivel máximo 87).
+
+- En el taller del sur espera **Franky** (bandera el Astillero, nivel 86; después, tope 87).
+- En el despacho de la casa del astillero espera **Lucci** (bandera la Paloma, nivel 87, con segunda
+  fase; después, tope 88). Cuidado con su Rankyaku.
+- Más combates: Paulie y Kaku en el astillero, Kalifa en la puerta de la casa grande, Blueno en la
+  taberna, y Wanze, Nero, T Bone y Jerry a lo largo del andén del tren.
+- Chopper, junto al muelle, cura a la banda.
+

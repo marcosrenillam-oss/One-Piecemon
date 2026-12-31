@@ -38,7 +38,8 @@ JEFES = [("higuma", "foosha", "Higuma"), ("alvida", "alvida", "Alvida"), ("morga
          ("crocodile", "alabasta", "Crocodile"), ("bellamy", "jaya", "Bellamy"), ("enel", "skypiea", "Enel"),
          ("jonathan", "cormoran", "Jonathan"), ("foxy", "anillo", "Foxy"),
          ("tatsu", "duermevela", "Tatsu"),
-         ("kiba", "temporal", "Kibagaeru"), ("kuzan", "temporal", "Kuzan")]
+         ("kiba", "temporal", "Kibagaeru"), ("kuzan", "temporal", "Kuzan"),
+         ("franky", "azud", "Franky"), ("lucci", "azud", "Lucci")]
 NUMERO_DE_JEFE = {j: k for k, (j, _, _) in enumerate(JEFES)}
 JEFE_DE_ISLA = {isla: k for k, (_, isla, _) in enumerate(JEFES)}
 
@@ -148,6 +149,11 @@ MUNECO.update({n + "_te": MUNECO[n] for n in ("zoro", "nami", "usopp", "sanji", 
                "porche", "hamburg")})
 MUNECO.update({n: "SPRITE_OP_" + n.upper() for n in ("kiba", "pira", "pirb", "muja", "mujb", "cangrejo", "kuzan")})
 MUNECO["pescadora_te"] = MUNECO["vecina"]
+# Puerto Azud: la banda como siempre; los de la ciudad, de sus láminas
+MUNECO.update({n + "_w7": MUNECO[n] for n in ("zoro", "nami", "usopp", "sanji", "chopper", "robin",
+               "vecina", "nino", "nina", "marinero", "vendedora", "carpintero", "comerciante")})
+MUNECO.update({n: "SPRITE_OP_" + n.upper() for n in ("franky", "paulie", "lucci", "kaku", "kalifa", "blueno",
+               "wanze", "nero", "tbone", "jerry", "zambai", "kiwi", "mozu", "iceburg")})
 # Bastión Cormorán: los repetidos comparten figura
 MUNECO.update({"%s%d" % (n, k): MUNECO[n] for n, k in (("centinela", 2), ("centinela", 3), ("marino_nv", 2),
                ("marino_nv", 3), ("marino_nv", 4), ("marino_nv", 5), ("oficial_nv", 2), ("oficial_nv", 3),
@@ -174,6 +180,7 @@ C = puertas_del_plano("cormoran")
 AN = puertas_del_plano("anillo")
 DU = puertas_del_plano("duermevela")
 TE = puertas_del_plano("temporal")
+W7 = puertas_del_plano("azud")
 # para la cinemática de viaje (viaje.py): el número de cada isla
 ORDEN = [i["clave"] for i in ISLAS]
 ORDEN_DE_MAPA = {i["mapa_nombre"]: n for n, i in enumerate(ISLAS)}
@@ -1907,6 +1914,130 @@ MAPAS = {
         carteles=[],
         puertas=[((27, 93), "MAP_INDIGO_PLATEAU", 1)],
     ),
+    "azud": dict(                                      # Puerto Azud, la ciudad de los canales
+        eventos="054_T09", guion="scr_seq_0815_T09", textos="msg_0519_T09", constantes="event_T09",
+        gente=[
+            # la banda, junto al muelle
+            ("zoro_w7", 26, 50, DERECHA, QUIETO, ["Zoro: Tantos puentes iguales...", "¿El muelle no estaba ahí?"]),
+            ("nami_w7", 27, 54, ARRIBA, MIRA, ["Nami: Los canales suben y bajan", "con la marea. Precioso."]),
+            ("usopp_w7", 22, 50, ABAJO, MIRA, ["Usopp: El barco necesita arreglo.", "Aquí están los que saben."]),
+            ("sanji_w7", 30, 50, ABAJO, MIRA, ["Sanji: Una ciudad con mercado", "flotante. Vuelvo en una hora."]),
+            ("chopper_w7", 24, 54, ARRIBA, MIRA, ["Chopper: ¡Mira qué fuente! Se ve", "desde todas partes."]),
+            ("robin_w7", 36, 50, IZQUIERDA, MIRA, ["Robin: Esos de traje negro no", "quitan ojo al astillero."]),
+            # los vecinos
+            ("vecina_w7", 51, 50, ABAJO, MIRA, ["Vecina: La marea alta llega una", "vez al año. Sube hasta las casas."]),
+            ("nino_w7", 63, 57, IZQUIERDA, MIRA, ["Niño: El tren marino sale desde", "el andén de levante."]),
+            ("nina_w7", 58, 46, ABAJO, MIRA, ["Niña: De mayor quiero ser", "carpintera de barcos."]),
+            ("comerciante_w7", 35, 54, ARRIBA, MIRA, ["Frutero: ¡Naranjas recién bajadas", "del barco!"]),
+            ("marinero_w7", 95, 50, DERECHA, MIRA, ["Marinero: Por la vía del mar", "andan cuatro de mal humor."]),
+            # la familia del taller
+            ("zambai", 36, 74, ABAJO, QUIETO, ["Zambai: El jefe está dentro.", "Trae ganas de pelea, avisado."]),
+            ("kiwi", 29, 74, ABAJO, QUIETO, ["Kiwi: Aquí desguazamos barcos.", "Del tuyo ni hablar."]),
+            ("mozu", 27, 76, ABAJO, QUIETO, ["Mozu: ¡Un refresco para el jefe!", "Sin él no rinde."]),
+            # el astillero
+            ("paulie", 84, 74, ABAJO, QUIETO, ["Paulie: Nadie toca un tablón de", "este astillero sin permiso."]),
+            ("kaku", 92, 74, ABAJO, QUIETO, ["Kaku: Reviso cascos desde los", "tejados. Se ve todo."]),
+            ("carpintero_w7", 80, 74, ABAJO, MIRA, ["Carpintero: Este casco sale al", "agua el mes que viene."]),
+            # la casa del astillero
+            ("kalifa", 62, 35, ABAJO, QUIETO, ["Kalifa: Sin cita no se puede ver", "al alcalde."]),
+            # el andén del tren, sobre el mar
+            ("wanze", 103, 52, IZQUIERDA, QUIETO, ["Wanze: Aquí se come de pie."]),
+            ("nero", 110, 54, IZQUIERDA, QUIETO, ["Nero: El andén lo vigilo yo."]),
+            ("tbone", 117, 52, IZQUIERDA, QUIETO, ["T Bone: Último control."]),
+            ("jerry", 123, 54, IZQUIERDA, QUIETO, ["Jerry: Fin de trayecto."]),
+        ],
+        cura=("chopper_w7",),
+        combates={"paulie": ("RIOLU", 83, "FLAG_OP_046",
+                  ["Paulie: ¿Piratas en el astillero?", "¡Primero pagáis peaje!"],
+                  ["Paulie: Vale, sabéis pelear.", "Ojo con los de traje."],
+                  ["Paulie: Bien amarrado."],
+                  ["Paulie: No me debes nada... aún."]),
+                  "kaku": ("SKIPLOOM", 84, "FLAG_OP_049",
+                  ["Kaku: ¿Curioseando? Bajo en un", "salto."],
+                  ["Kaku: Caramba. Buen golpe."],
+                  ["Kaku: Has mirado poco arriba."],
+                  ["Kaku: Sigo con mi ronda."]),
+                  "kalifa": ("JUMPLUFF", 83, "FLAG_OP_047",
+                  ["Kalifa: Las visitas sin cita se", "despiden así."],
+                  ["Kalifa: Pasa. No me hago", "responsable."],
+                  ["Kalifa: Cita cancelada."],
+                  ["Kalifa: La puerta está ahí."]),
+                  "wanze": ("SUNKERN", 82, "FLAG_OP_050",
+                  ["Wanze: ¡La cocina está cerrada!", "¡Toma fideos!"],
+                  ["Wanze: Se me ha pasado el", "caldo..."],
+                  ["Wanze: ¡Plato servido!"],
+                  ["Wanze: Hoy no hay más ramen."]),
+                  "nero": ("YANMA", 83, "FLAG_OP_051",
+                  ["Nero: Los cuatro estilos me", "bastan y me sobran."],
+                  ["Nero: Me faltan dos estilos..."],
+                  ["Nero: Ni me has tocado."],
+                  ["Nero: Déjame pensar."]),
+                  "tbone": ("WOOPER", 85, "FLAG_OP_052",
+                  ["T Bone: No puedo dejaros pasar.", "Es mi deber."],
+                  ["T Bone: He cumplido hasta donde", "he podido. Pasad."],
+                  ["T Bone: Volved a tierra."],
+                  ["T Bone: Cuidaos en esa vía."]),
+                  "jerry": ("MURKROW", 84, "FLAG_OP_053",
+                  ["Jerry: ¡Arriba la guardia!"],
+                  ["Jerry: Me has contado diez."],
+                  ["Jerry: ¡Al suelo!"],
+                  ["Jerry: Buen asalto."])},
+        carteles=[
+            (24, 50, ["PUERTO AZUD", "La ciudad de los canales."]),
+            (60, 35, ["CASA DEL ASTILLERO", "Encargos, con cita previa."]),
+        ],
+        puertas=[(W7["oficina"], "MAP_VERMILION_POKEMART", 0),
+                 (W7["taller"], "MAP_CERULEAN_POKEMART", 0),
+                 (W7["taberna"], "MAP_LAVENDER_POKEMART", 0)],
+    ),
+    "despacho_w7": dict(                               # el despacho de la casa del astillero
+        eventos="317_T06FS0101", guion="scr_seq_0777_T06FS0101", textos="msg_0484_T06FS0101",
+        constantes="event_T06FS0101",
+        gente=[
+            ("lucci", 6, 5, ABAJO, QUIETO, ["Lucci: Esta reunión es privada."]),
+            ("iceburg", 11, 8, IZQUIERDA, MIRA, ["Iceburg: Llevan días aquí y no", "me dejan trabajar. Échalos."]),
+        ],
+        combates={"lucci": ("MANTYKE", 87, "FLAG_OP_055",
+                  ["Lucci: Habéis subido muy alto", "para ser unos don nadie.",
+                   "Seré breve."],
+                  ["Lucci: ... Informaré de que la", "misión se complica."],
+                  ["Lucci: Como esperaba."],
+                  ["Lucci: (Se ajusta el sombrero y", "mira por la ventana.)"])},
+        fases={"lucci": [("HOPPIP", ["(¡Lucci deja caer la chaqueta", "y despierta al leopardo!)"])]},
+        carteles=[],
+        puertas=[((9, 11), "MAP_CINNABAR_ISLAND", 0)],
+    ),
+    "taller_w7": dict(                                 # el taller de la familia
+        eventos="381_T04FS0101", guion="scr_seq_0759_T04FS0101", textos="msg_0468_T04FS0101",
+        constantes="event_T04FS0101",
+        gente=[
+            ("franky", 7, 5, ABAJO, QUIETO, ["Franky: ¡Suuuper! Esta semana", "tengo el acero afinado."]),
+            ("carpintero_w7", 3, 5, DERECHA, MIRA, ["Desguazador: Aquí no se tira", "ni un clavo."]),
+        ],
+        combates={"franky": ("MUNCHLAX", 86, "FLAG_OP_054",
+                  ["Franky: ¿Buscáis pelea en mi", "casa? ¡Suuuper!"],
+                  ["Franky: Me habéis dejado sin", "fondo en el depósito. Bien jugado."],
+                  ["Franky: ¡Arreglaos y volved!"],
+                  ["Franky: Si el barco se rompe,", "ya sabéis dónde estoy."])},
+        carteles=[],
+        puertas=[((4, 9), "MAP_CINNABAR_ISLAND", 1)],
+    ),
+    "taberna_w7": dict(                                # la taberna del puente
+        eventos="388_T05FS0101", guion="scr_seq_0768_T05FS0101", textos="msg_0476_T05FS0101",
+        constantes="event_T05FS0101",
+        gente=[
+            ("blueno", 8, 4, IZQUIERDA, QUIETO, ["Blueno: ¿Qué va a ser?"]),
+            ("vendedora_w7", 2, 6, DERECHA, MIRA, ["El tabernero nunca oye nada.", "O eso dice."]),
+            ("marinero_w7", 10, 9, ARRIBA, QUIETO, ["Desde que abrió este bar, por", "aquí pasa toda la ciudad."]),
+        ],
+        combates={"blueno": ("AIPOM", 84, "FLAG_OP_048",
+                  ["Blueno: Preguntas demasiado.", "Te abro la puerta de salida."],
+                  ["Blueno: Invita la casa."],
+                  ["Blueno: Se cierra el local."],
+                  ["Blueno: Solo soy un tabernero."])},
+        carteles=[],
+        puertas=[((5, 10), "MAP_CINNABAR_ISLAND", 2)],
+    ),
 }
 
 
@@ -2392,6 +2523,10 @@ VESTIDOS = {
     "MAP_INDIGO_PLATEAU": ("MAP_NEW_BARK", PROPIOS + ("areaDataBank", "matrixId")),   # Cala del Temporal
     "MAP_CERULEAN_NORTH_HOUSE": ("MAP_SS_AQUA_CAPTAIN_ROOM", PROPIOS),
     "MAP_CERULEAN_WEST_HOUSE": ("MAP_UNION_CAVE_1F", PROPIOS),
+    "MAP_CINNABAR_ISLAND": ("MAP_NEW_BARK", PROPIOS + ("areaDataBank", "matrixId")),   # Puerto Azud
+    "MAP_VERMILION_POKEMART": ("MAP_SS_AQUA_CAPTAIN_ROOM", PROPIOS),
+    "MAP_CERULEAN_POKEMART": ("MAP_AZALEA_CHARCOAL_KILN", PROPIOS),
+    "MAP_LAVENDER_POKEMART": ("MAP_OLIVINE_CAFE", PROPIOS),
 }
 
 
@@ -2418,7 +2553,7 @@ def vestir_mapas(destino):
         nuevo.update({k: viejo[k] for k in propios if k in viejo})
         if mapa not in ("MAP_PALLET", "MAP_VIRIDIAN", "MAP_PEWTER", "MAP_CERULEAN", "MAP_VERMILION",
                         "MAP_LAVENDER", "MAP_FUCHSIA", "MAP_CELADON", "MAP_SAFFRON",
-                        "MAP_INDIGO_PLATEAU") and "mapsec" in propios:
+                        "MAP_INDIGO_PLATEAU", "MAP_CINNABAR_ISLAND") and "mapsec" in propios:
             nuevo["mapsec"] = "MAPSEC_PALLET_TOWN"
         if mapa in ROTULO_DE_CUEVA:                  # las cuevas anuncian el sitio al entrar: el suyo
             nuevo["mapsec"] = ROTULO_DE_CUEVA[mapa]
@@ -2483,6 +2618,9 @@ def main(destino):
     nombre_de_mapa(destino, "Indigo Plateau", "Cala del Temporal")
     for mapa in ("MAP_SAFFRON_POKEMART", "MAP_SAFFRON_COPYCAT_HOUSE_2F", "MAP_SAFFRON_SILPH_CO_HQ"):
         cambiar_zona(destino, mapa, "MAPSEC_SAFFRON_CITY")
+    nombre_de_mapa(destino, "Cinnabar Island", "Puerto Azud")
+    for mapa in ("MAP_VERMILION_POKEMART", "MAP_CERULEAN_POKEMART", "MAP_LAVENDER_POKEMART"):
+        cambiar_zona(destino, mapa, "MAPSEC_CINNABAR_ISLAND")
     nombre_de_mapa(destino, "Lake of Rage", "Monte Remolino")
     nombre_de_mapa(destino, "Blackthorn City", "Cabo del Farero")
     si_no(destino)
@@ -2497,7 +2635,9 @@ def main(destino):
                    ("scr_seq_0671_T25R0901_hdr", "event_T25R0901"), ("scr_seq_0670_T25R0801_hdr", "event_T25R0801"),
                    ("scr_seq_0665_T25R0401_hdr", "event_T25R0401"),
                    ("scr_seq_0549_T06_hdr", "event_T06"), ("scr_seq_0591_T10_hdr", "event_T10"),
-                   ("scr_seq_0536_T04R0101_hdr", "event_T04R0101"), ("scr_seq_0538_T04R0301_hdr", "event_T04R0301"), ("scr_seq_0554_T06R0101_hdr", "event_T06R0101"),
+                   ("scr_seq_0536_T04R0101_hdr", "event_T04R0101"),
+                   ("scr_seq_0588_T09_hdr", "event_T09"), ("scr_seq_0550_T06FS0101_hdr", "event_T06FS0101"),
+                   ("scr_seq_0532_T04FS0101_hdr", "event_T04FS0101"), ("scr_seq_0541_T05FS0101_hdr", "event_T05FS0101"), ("scr_seq_0538_T04R0301_hdr", "event_T04R0301"), ("scr_seq_0554_T06R0101_hdr", "event_T06R0101"),
                    ("scr_seq_0556_T06R0401_hdr", "event_T06R0401"), ("scr_seq_0557_T06R0601_hdr", "event_T06R0601"),
                    ("scr_seq_0545_T05R0301_hdr", "event_T05R0301"), ("scr_seq_0684_T26_hdr", "event_T26"),
                    ("scr_seq_0714_T30_hdr", "event_T30"), ("scr_seq_0719_T30R0201_hdr", "event_T30R0201"),

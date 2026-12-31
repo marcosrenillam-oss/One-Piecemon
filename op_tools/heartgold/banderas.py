@@ -12,12 +12,13 @@ from PIL import Image
 # nivel máximo de la tripulación según las banderas ganadas (de 0 a 8): un par de niveles por encima
 # del jefe que toca; con las ocho del East Blue, 45, que es cuando Luffy puede llegar a Gear 2.
 # De la novena en adelante, las de la Grand Line (medallas 9 a 12 del juego)
-TOPES = [9, 13, 18, 22, 26, 30, 34, 37, 45, 52, 60, 70, 72, 74, 76, 78, 80, 82, 84, 86, 88, 90, 92, 94, 96, 98]
+TOPES = [9, 13, 18, 22, 26, 30, 34, 37, 45, 52, 60, 70, 72, 74, 76, 78, 80, 82, 84, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98]
 
 # en el orden de las medallas (= orden de los jefes)
 NOMBRES = ["la Montaña", "la Maza de Hierro", "el Hacha", "la Función", "la Noche", "la Armadura",
            "el Canal", "el Humo", "la Pólvora", "la Cera", "el Invierno", "la Arena",
-           "el Resorte", "el Trueno", "el Baluarte", "la Pradera", "la Bruma", "la Tormenta", "la Escarcha"]
+           "el Resorte", "el Trueno", "el Baluarte", "la Pradera", "la Bruma", "la Tormenta", "la Escarcha",
+           "el Astillero", "la Paloma"]
 
 #          transparente   borde          negro         blanco           hueso           rojo
 PALETA = [(0, 0, 0), (32, 24, 24), (56, 56, 72), (248, 248, 248), (200, 200, 208), (216, 56, 48),

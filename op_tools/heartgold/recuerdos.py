@@ -310,6 +310,16 @@ RECUERDOS = [
          "envuelto en un paño."],
         ["Quise guardarlo para enseñarlo", "al volver del monte.", "", "Makino: Lo frío no se guarda,",
          "Luffy. Se comparte."]]),
+    (puerto, [(LUFFY, 98, 178, 2, 12), (MAKINO, 170, 178, 3, 8)], "El barquito de corcho", [
+        ["Hice un barco con un corcho y", "lo eché al agua del muelle.", "Volcó a la primera.", "",
+         "Luffy: Está mal hecho el mar."],
+        ["Makino: Prueba con una piedrita", "atada debajo.", "", "A la sexta flotó. Se fue tan",
+         "lejos que lo perdí de vista."]]),
+    (noche, [(LUFFY, 108, 162, 3, 4), (MAKINO, 160, 166, 3, 8)], "La puerta que chirría", [
+        ["La puerta de la taberna", "chirriaba. Makino nunca quiso", "engrasarla.", "",
+         "Luffy: ¡Suena a gato!"],
+        ["Makino: Así sé que alguien ha", "vuelto a casa sin tener que", "levantar la vista.", "",
+         "Desde entonces la abro fuerte."]]),
 ]
 
 

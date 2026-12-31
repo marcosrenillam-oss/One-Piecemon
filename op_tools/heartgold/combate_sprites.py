@@ -258,6 +258,58 @@ VARIOS.update({n: (_RF + "combate", (318, y0, 498, y1), (612, y0, 792, y1))
 VARIOS.update({"cangrejo": (_RF + "maquina", (1060, 501, 1311, 647), (1312, 501, 1519, 647)),
                "kuzan": (_KZ + "personaje", (1008, 62, 1142, 196), (1178, 62, 1312, 196))})
 
+# Water Seven: cada luchador en la cabecera de su lámina (frente y espalda)
+_W7 = os.path.join(AQUI, "..", "..", "heartgold", "laminas", "w7_")
+VARIOS.update({n: (_W7 + h, f, e) for n, h, f, e in (
+    ("franky", "franky", (32, 332, 205, 528), (212, 332, 385, 528)),
+    ("paulie", "paulie", (36, 466, 150, 748), (165, 466, 285, 748)),
+    ("lucci", "lucci", (36, 412, 160, 604), (170, 412, 295, 604)),
+    ("lucci_leo", "lucci", (24, 684, 170, 890), (172, 684, 312, 890)),
+    ("kaku", "agentes", (1046, 308, 1112, 394), (946, 361, 1020, 440)),
+    ("kalifa", "kalifa", (512, 62, 562, 202), (592, 62, 640, 202)),
+    ("blueno", "blueno", (456, 10, 596, 192), (616, 10, 740, 192)),
+    ("wanze", "wanze", (404, 8, 572, 192), (598, 8, 748, 192)),
+    ("nero", "nero", (512, 6, 678, 164), (696, 6, 832, 164)),
+    ("tbone", "tbone", (476, 12, 740, 200), (742, 12, 930, 200)),
+    ("jerry", "jerry", (394, 6, 540, 208), (546, 6, 690, 208)))})
+
+
+def _sin_suelo_pardo(img):
+    """La sombra parda o crema que la lámina pinta a ras de suelo (las botas, oscuras, se quedan)."""
+    a = np.array(img).copy()
+    r, g, b = (a[..., i].astype(int) for i in range(3))
+    pardo = (a[..., 3] > 0) & (r >= 95) & (r - b >= 8) & (r - b <= 100) & (r - g >= 0) & (r - g <= 55)
+    pardo[: a.shape[0] - a.shape[0] // 9] = False
+    a[pardo, 3] = 0
+    out = Image.fromarray(a, "RGBA")
+    return out.crop(out.getbbox())
+
+
+def _sin_raya_suelo(img):
+    """Las rayas finas sueltas que quedan de la línea del suelo, a ras de pies."""
+    a = np.array(img).copy()
+    lleno = a[..., 3] > 0
+    libre = np.pad(~lleno, ((4, 4), (0, 0)), constant_values=True)
+    arriba = libre[2:-6] | libre[1:-7] | libre[:-8]
+    abajo = libre[6:-2] | libre[7:-1] | libre[8:]
+    raya = lleno & arriba & abajo
+    raya[: a.shape[0] - a.shape[0] // 8] = False
+    a[raya, 3] = 0
+    out = Image.fromarray(a, "RGBA")
+    return out.crop(out.getbbox())
+
+
+def _sin_crema_baja(img):
+    """El papel crema que queda encerrado bajo los faldones del abrigo."""
+    a = np.array(img).copy()
+    r, g, b = (a[..., i].astype(int) for i in range(3))
+    crema = (a[..., 3] > 0) & (r > 215) & (g > 195) & (b > 150) & (r - b > 12)
+    crema[: a.shape[0] // 2] = False
+    a[crema, 3] = 0
+    out = Image.fromarray(a, "RGBA")
+    return out.crop(out.getbbox())
+
+
 def _sin_sombra_azul(img):
     a = np.array(img).copy()
     r, g, b = (a[..., i].astype(int) for i in range(3))
@@ -682,6 +734,19 @@ def _piezas(clave, forma):
                 piezas = [_sin_sombra(_sin_papel(im, lam, c, 14, 0.7)) for im, c in zip(piezas, VARIOS[clave][1:])]
                 piezas = [_sin_rayas(im) for im in piezas]
             fr, es = (_limpia(im, sombra=False, crema_fuera=False) for im in piezas)
+            return fr, es, {}
+        if VARIOS[clave][0].startswith(_W7):
+            lam = Image.open(VARIOS[clave][0] + ".webp").convert("RGB")
+            if clave == "jerry":                    # su cabecera tiene el marco en diagonal
+                from PIL import ImageDraw
+                ImageDraw.Draw(lam).polygon([(350, 0), (431, 0), (388, 212), (350, 212)], fill=(250, 238, 214))
+            fr, es = (_anillo_recorte(lam, c, True, 0.0) for c in VARIOS[clave][1:])
+            if clave in ("franky", "nero", "jerry", "lucci_leo", "lucci", "wanze", "blueno"):
+                fr, es = (_sin_suelo_pardo(_sin_sombra_azul(im)) for im in (fr, es))      # la sombra del suelo
+            if clave in ("nero", "jerry", "lucci"):
+                fr, es = (_sin_crema_baja(im) for im in (fr, es))
+            if clave in ("nero", "jerry", "tbone", "franky"):
+                fr, es = (_sin_raya_suelo(im) for im in (fr, es))
             return fr, es, {}
         if VARIOS[clave][0].startswith((_AN, _OD, _RF, _KZ)):
             lam = Image.open(VARIOS[clave][0] + ".webp").convert("RGB")

@@ -301,7 +301,31 @@ ESPECIES.update({
     "BONSLY": _jefe("TIRADORA", "mujb", 58, (70, 75, 55, 90, 60, 55), (NORMAL, NORMAL), 170),
     "MIME_JR": _jefe("CANGREJO", "cangrejo", 74, (110, 100, 120, 45, 70, 90), (AGUA, ACERO), 220),
     "HAPPINY": _jefe("KUZAN", "kuzan", 72, (110, 100, 95, 80, 100, 100), (HIELO, HIELO), 255),
+    # Water Seven (Lucci: humano y, en la segunda parte, el híbrido leopardo)
+    "MUNCHLAX": _jefe("FRANKY", "franky", 76, (120, 115, 100, 80, 80, 65), (ACERO, LUCHA), 255),
+    "RIOLU": _jefe("PAULIE", "paulie", 74, (95, 100, 80, 70, 70, 95), (NORMAL, LUCHA), 220),
+    "MANTYKE": _jefe("LUCCI", "lucci", 72, (95, 115, 85, 85, 80, 115), (LUCHA, SINIESTRO), 255),
+    "HOPPIP": _jefe("LUCCI", "lucci_leo", 78, (110, 125, 95, 75, 80, 115), (SINIESTRO, LUCHA), 255),
+    "SKIPLOOM": _jefe("KAKU", "kaku", 72, (95, 110, 85, 80, 75, 105), (LUCHA, ACERO), 220),
+    "JUMPLUFF": _jefe("KALIFA", "kalifa", 72, (85, 95, 75, 90, 80, 105), (NORMAL, LUCHA), 220),
+    "AIPOM": _jefe("BLUENO", "blueno", 78, (120, 105, 110, 70, 90, 55), (LUCHA, SINIESTRO), 220),
+    "SUNKERN": _jefe("WANZE", "wanze", 72, (105, 95, 85, 80, 75, 80), (LUCHA, PLANTA_T), 200),
+    "YANMA": _jefe("NERO", "nero", 70, (85, 100, 70, 80, 65, 110), (LUCHA, NORMAL), 200),
+    "WOOPER": _jefe("T BONE", "tbone", 76, (100, 115, 95, 70, 70, 75), (ACERO, ACERO), 220),
+    "MURKROW": _jefe("JERRY", "jerry", 74, (100, 105, 80, 45, 70, 85), (LUCHA, NORMAL), 200),
 })
+for _hueco, _sabe in (("MUNCHLAX", ("Coup de Vent", "Golpe de Pistón", "Strong Hammer", "Weapons Left")),
+                      ("RIOLU", ("Anzuelo y Plomo", "Lanzamiento", "Round Turn", "Cuerda Rápida")),
+                      ("MANTYKE", ("Shigan", "Rankyaku", "Golpe Rápido", "Tekkai")),
+                      ("HOPPIP", ("Shigan Feral", "Embate Felino", "Garra Feral", "Rankyaku")),
+                      ("SKIPLOOM", ("Rankyaku", "Shigan", "Tajo Doble", "Caída de Mástil")),
+                      ("JUMPLUFF", ("Látigo Doble", "Golpe de Tacón", "Círculo Látigo", "Rankyaku")),
+                      ("AIPOM", ("Embate de Hierro", "Tránsito Aéreo", "Golpe de Salida", "Tekkai")),
+                      ("SUNKERN", ("Ramen Kenpo", "Látigo de Ramen", "Puño con Ramen", "Lluvia de Fideos")),
+                      ("YANMA", ("Rankyaku", "Patada Lateral", "Doble Rankyaku", "Golpe Fugaz")),
+                      ("WOOPER", ("Tajo Cruzado", "Corte de Proa", "Corte Lejano", "Estocada")),
+                      ("MURKROW", ("Uppercut", "Directo", "Doble Gancho", "Ráfaga de Jabs"))):
+    ESPECIES[_hueco]["sabe"] = _sabe
 
 # (en la pelea usa cuatro concretas de las suyas, no las últimas que tocan por nivel)
 ESPECIES["BUDEW"]["sprite"] = ("tatsu_g", "base")
@@ -316,7 +340,8 @@ ESPECIES_JEFE = ("SQUIRTLE", "WARTORTLE", "BLASTOISE", "CATERPIE", "METAPOD", "B
                  "MACHOP", "MACHOKE", "MACHAMP", "BELLSPROUT", "WEEPINBELL", "VICTREEBEL", "TENTACOOL",
                  "TENTACRUEL", "GEODUDE", "GRAVELER", "GOLEM", "PONYTA", "RAPIDASH", "HORSEA", "SEADRA", "GOLDEEN",
                  "VAPOREON", "FLAREON", "PORYGON", "OMANYTE", "OMASTAR", "KABUTO",
-                 "LEDYBA", "LEDIAN", "SPINARAK", "XATU", "AZURILL", "BUDEW", "ELEKID", "HAPPINY")
+                 "LEDYBA", "LEDIAN", "SPINARAK", "XATU", "AZURILL", "BUDEW", "ELEKID", "HAPPINY",
+                 "MUNCHLAX", "MANTYKE", "HOPPIP")
 for _hueco in ESPECIES_JEFE:
     ESPECIES[_hueco]["stats"] = tuple(min(255, x * 6 // 5) for x in ESPECIES[_hueco]["stats"])
 pulsera.especies(ESPECIES)     # los estados de la PULSERA
@@ -794,6 +819,24 @@ def sprites(phg, numeros):
         for k, cara in enumerate(("back", "back", "front", "front")):
             alturas[4 * n + k] = bytes([hueco_abajo[cara]])      # también el sexo que la especie no tenía
     open(ruta, "wb").write(nsbmd.narc_escribir(alturas, fnt))
+    pies_en_el_suelo(phg, numeros)
+
+
+def pies_en_el_suelo(phg, numeros):
+    """El hueco prestado trae la elevación de su especie (los que vuelan quedan en el aire y con la
+    cabeza cortada): las personas pisan el suelo y la fauna del juego conserva la suya."""
+    ruta = os.path.join(phg, "files", "a", "1", "8", "0")        # 89 bytes por especie
+    miembros, fnt = nsbmd.narc_leer(open(ruta, "rb").read())
+    original = bytes(miembros[0])
+    datos = bytearray(original)
+    for hueco, esp in ESPECIES.items():
+        n = numeros[hueco]
+        juego = fieras.DEL_JUEGO.get(esp["sprite"][0])
+        if juego:
+            datos[89 * n + 86:89 * n + 89] = original[89 * juego + 86:89 * juego + 89]
+        else:
+            datos[89 * n + 86:89 * n + 88] = bytes(2)            # altura y desvío de la sombra
+    open(ruta, "wb").write(nsbmd.narc_escribir([bytes(datos)] + list(miembros[1:]), fnt))
 
 
 def sin_entrenador(phg):

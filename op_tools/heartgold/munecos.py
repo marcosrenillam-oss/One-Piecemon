@@ -602,6 +602,27 @@ for _n, _xs, _caja in (("muja", (188, 312, 437), (80, 80)), ("mujb", (697, 826, 
 _cuatro("kuzan", "kz_personaje", 1536, (1141, 1273, 1409), (438, 555, 670, 327), (80, 104))
 ALTO.update({"kiba": 32, "pira": 28, "pirb": 29, "muja": 27, "mujb": 27, "cangrejo": 30, "kuzan": 33})
 
+# ---- Water Seven: los de la lámina de combatientes (una fila por personaje) y los tres del tren ----
+for _n, _y in (("franky", 226), ("paulie", 330), ("lucci", 432), ("lucci_leo", 530), ("kaku", 627),
+               ("kalifa", 726), ("blueno", 826), ("wanze", 941)):
+    _sueltas(_n, "w7_andar", 1536, {"abajo": (299, 407, 513, _y), "arriba": (623, 731, 838, _y),
+                                    "izquierda": (944, 1047, 1155, _y), "derecha": (1262, 1370, 1478, _y)}, (98, 94))
+for _n, _xs in (("nero", (186, 307, 427)), ("tbone", (690, 820, 946)), ("jerry", (1210, 1333, 1455))):
+    _sueltas(_n, "w7_tren", 1536, {"abajo": (*_xs, 382), "arriba": (*_xs, 563), "izquierda": (*_xs, 738),
+                                   "derecha": (*_xs, 908)}, (112, 164))
+TOLERANCIA_EXTRA.update({"wanze": 8})                        # gorro blanco sobre crema
+# Zambai, Kiwi, Mozu (lámina de la familia) e Iceburg: pasos pequeños, casi siempre de frente
+for _n, _y in (("zambai", (440, 498, 527)), ("kiwi", (588, 647, 675)), ("mozu", (735, 797, 827))):
+    _xs = (298, 331, 362)
+    _sueltas(_n, "w7_familia", 1536, {"abajo": (*_xs, _y[0]), "arriba": (*_xs, _y[0]),
+                                      "izquierda": (*_xs, _y[1]), "derecha": (*_xs, _y[2])}, (30, 30))
+_xs = (525, 575, 627)
+_sueltas("iceburg", "w7_ciudad", 1536, {"abajo": (*_xs, 483), "arriba": (*_xs, 483), "izquierda": (*_xs, 515),
+                                        "derecha": (*_xs, 548)}, (30, 31))
+ALTO.update({"zambai": 30, "kiwi": 27, "mozu": 27, "iceburg": 30})
+ALTO.update({"franky": 30, "paulie": 28, "lucci": 29, "lucci_leo": 30, "kaku": 28, "kalifa": 28, "blueno": 31,
+             "wanze": 28, "nero": 28, "tbone": 32, "jerry": 31})
+
 
 def limpiar(img):
     """Se queda con el dibujo principal (quita restos de rayas de la cuadrícula)."""
@@ -839,7 +860,9 @@ NUEVOS = ["zoro_al", "nami_al", "usopp_al", "sanji_al", "chopper_al", "vivi_al",
           "capote", "itomimizu", "gina", "rokuroshi",
           # Isla Duermevela
           "tatsu", "tatsu_g", "drim", "lira", "maro", "tejedora", "selo", "kiba", "pira",
-          "pirb", "muja", "mujb", "cangrejo", "kuzan"]
+          "pirb", "muja", "mujb", "cangrejo", "kuzan",
+          # Water Seven
+          "franky", "paulie", "lucci", "lucci_leo", "kaku", "kalifa", "blueno", "wanze", "nero", "tbone", "jerry", "zambai", "kiwi", "mozu", "iceburg"]
 # En Jaya, el caballo de Doc Q y los animales del bosque salen de su dibujo de combate.
 DE_COMBATE.update({n: n for n in ("stronger", "escarabajo", "reptil", "southbird")})
 ALTO.update({"stronger": 30, "escarabajo": 24, "reptil": 24, "southbird": 26})
