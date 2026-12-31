@@ -414,6 +414,6 @@ unidos por pasarelas. El nombre y el trazado son propios. Es la última isla por
 - **Casa de pujas** (noroeste): **Law**, **Bepo** y **Bege**.
 - **Puesto de la Marina** (noreste).
 - En las pasarelas buscan pelea **Kid**, **Killer**, **Urouge**, **Apoo**, **Hawkins**, **Drake**,
-  **Sentomaru** y un **Pacifista** (niveles 95 a 97). Son combates sueltos, no hacen falta para seguir.
+  **Sentomaru**, un **Pacifista**, **Hatchan** y **Motobaro** (niveles 95 y 96). Son combates sueltos, no hacen falta para seguir.
 - Banderas: **Duval**, en el taller del sureste (la Máscara; después, tope 97), y **Kizaru**, en la
   plaza de levante (el Destello; después, tope 98). Kizaru no pelea hasta que caiga Duval.
