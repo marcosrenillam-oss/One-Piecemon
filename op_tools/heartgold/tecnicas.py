@@ -2590,8 +2590,32 @@ SOLDADO_Z = _corta([_t("Lanzada", "acero", F, 65, {}, "Con la lanza.", anim="gol
                     _yo("Avanzar", VEL, "Marcha torpe."),
                     _t("Lanzas en Racha", "acero", F, 25, {"multi": 1}, "Pincha sin parar.", anim="golpe")])
 
+DORAN = _sk([
+    ("Orden Servicio", "normal", 40, "POUND", "Con toda la educación."),
+    _g("Guardia", "PROTECT", "Se cubre tras el cuaderno."),
+    ("Paso Lateral", "normal", 0, "DOUBLE_TEAM", "Se aparta con calma.", EVA),
+    ("Señal Personal", "normal", 0, "HELPING_HAND", "Avisa a los suyos.", ATQ),
+    ("Bloqueo Pasillo", "acero", 55, "ROCK_TOMB", "Cierra el paso.", MENOS_VEL),
+    ("Activar Resorte", "acero", 60, "IRON_HEAD", "Salta una trampilla.", FL),
+    ("Juego de Luces", "normal", 0, "FLASH", "Deslumbra con focos.", PUNT),
+    ("Burbuja Prueba", "mar", 60, "BUBBLE_BEAM", "De la piscina de olas."),
+    ("Repliegue", "normal", 0, "AGILITY", "Vuelve a su puesto.", VEL),
+    ("Cerrar Compuerta", "acero", 70, "IRON_TAIL", "Cae la compuerta."),
+    ("Alarma Resort", "normal", 0, "SCREECH", "Suena por todas partes.", {"baja": "defensa"}),
+    ("Orden Doble", "normal", 40, "DOUBLE_HIT", "Dos avisos seguidos.", DOBLE),
+    ("Mando Plataforma", "acero", 75, "STEEL_WING", "La plataforma embiste."),
+    _g("Escudo Mecánico", "BARRIER", "Un panel lo protege."),
+    ("Espejo Noro", "normal", 75, "PSYBEAM", "El rayo rebota en espejos.", MENOS_VEL),
+    ("Señal Emergencia", "normal", 0, "SWORDS_DANCE", "Todo el resort a una.", ATQ2),
+    ("Rev. Cuaderno", "normal", 0, "LEER", "Apunta lo que falla.", {"punteria": 1}),
+    ("Plataforma Móvil", "tierra", 85, "EARTHQUAKE", "El suelo se mueve."),
+    ("Control Recurso", "normal", 0, "RECOVER", "Gasta las reservas.", CURA),
+    ("Cañón de Guion", "fuego", 100, "FIRE_BLAST", "Tal como estaba escrito."),
+    ("Última Orden", "normal", 110, "HYPER_BEAM", "Cierre del balneario."),
+])
+
 PERSONAJES = {
-    "brook": BROOK, "moria": MORIA, "perona": PERONA, "absalom": ABSALOM, "oars": OARS, "ryuma": RYUMA,
+    "doran": DORAN, "brook": BROOK, "moria": MORIA, "perona": PERONA, "absalom": ABSALOM, "oars": OARS, "ryuma": RYUMA,
     "kuma": KUMA, "cindry": CINDRY, "jigoro": JIGORO, "cerbero": CERBERO, "john_z": CAPI_JOHN,
     "general_z": GENERAL_Z, "soldado_z": SOLDADO_Z,
     "garp_v": GARP_V, "koby_v": KOBY_V, "helmeppo_v": HELMEPPO_V, "bogard": BOGARD,

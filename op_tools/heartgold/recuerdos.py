@@ -353,6 +353,11 @@ RECUERDOS = [
          "Luffy: ¡Sal y pelea!"],
         ["Era el gato de la vecina.", "", "Makino: Buen combate, capitán.",
          "Has ganado por aburrimiento."]]),
+    (prado, [(MAKINO, 110, 170, 3, 4), (LUFFY, 168, 176, 2, 8)], "El flotador de corcho", [
+        ["Un verano Makino me ató un", "corcho enorme a la cintura.", "",
+         "Luffy: ¡Mira, floto!"],
+        ["Makino: Flotas. Nadar ya es", "otra cosa.", "", "Luffy: Pues tú no sueltes la",
+         "cuerda.", "No la soltó en toda la tarde."]]),
 ]
 
 

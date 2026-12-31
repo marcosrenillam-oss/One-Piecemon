@@ -44,7 +44,7 @@ JEFES = [("higuma", "foosha", "Higuma"), ("alvida", "alvida", "Alvida"), ("morga
          ("jabra", "sentencia", "Jabra"), ("lucci_el", "sentencia", "Lucci"),
          ("garp_v", "sentencia", "Garp"),
          ("puzzle", "carambano", "Puzzle"), ("accino", "carambano", "Accino"), ("perona", "penumbra", "Perona"),
-         ("moria", "penumbra", "Moria")]
+         ("moria", "penumbra", "Moria"), ("doran", "coral", "Doran")]
 NUMERO_DE_JEFE = {j: k for k, (j, _, _) in enumerate(JEFES)}
 JEFE_DE_ISLA = {isla: k for k, (_, isla, _) in enumerate(JEFES)}
 # Garp espera en Puerto Azud a la vuelta de Cabo Sentencia: su bandera no cambia el tope de la
@@ -173,6 +173,10 @@ MUNECO.update({n: "SPRITE_OP_" + n.upper() for n in ("brook", "lola", "moria", "
                "ryuma", "kuma", "cindry", "jigoro", "john_z", "general_z", "cerbero", "soldado_z", "risky_1",
                "risky_2")})
 MUNECO["franky_pe"] = "SPRITE_OP_FRANKY"
+MUNECO.update({n: "SPRITE_OP_" + n.upper() for n in ("doran", "sayo", "rina", "nukky", "emp_a", "emp_b")})
+MUNECO.update({n + "_co": MUNECO[n] for n in ("zoro", "nami", "usopp", "sanji", "chopper", "robin", "porche",
+               "hamburg")})
+MUNECO.update({"franky_co": "SPRITE_OP_FRANKY", "brook_co": "SPRITE_OP_BROOK", "emp_a_taller": "SPRITE_OP_EMP_A"})
 MUNECO.update({"funkfreed_el": "SPRITE_OP_FUNKFREED", "lucci_el": "SPRITE_OP_LUCCI_NEG"})
 MUNECO.update({"guardia%d_el" % k: MUNECO["marinero"] for k in (1, 2, 3)})
 # Bastión Cormorán: los repetidos comparten figura
@@ -205,6 +209,7 @@ W7 = puertas_del_plano("azud")
 EL = puertas_del_plano("sentencia")
 IH = puertas_del_plano("carambano")
 PE = puertas_del_plano("penumbra")
+CO = puertas_del_plano("coral")
 # para la cinemática de viaje (viaje.py): el número de cada isla
 ORDEN = [i["clave"] for i in ISLAS]
 ORDEN_DE_MAPA = {i["mapa_nombre"]: n for n, i in enumerate(ISLAS)}
@@ -2427,7 +2432,7 @@ MAPAS = {
         constantes="event_T07GYM0101",
         gente=[
             ("oars", 13, 16, DERECHA, QUIETO, ["(El gigante respira muy despacio.", "Toda la torre tiembla.)"]),
-            ("moria", 15, 13, ABAJO, QUIETO, ["Moria: Kishishishi... ¿Trabajar?", "Que trabajen mis sombras."]),
+            ("moria", 15, 17, ABAJO, QUIETO, ["Moria: Kishishishi... ¿Trabajar?", "Que trabajen mis sombras."]),
         ],
         combates={"oars": ("LOTAD", 93, "FLAG_OP_080",
                   ["(El gigante se levanta y tapa", "la luna.)"],
@@ -2444,6 +2449,99 @@ MAPAS = {
                   "moria": (NUMERO_DE_JEFE["perona"], ["Moria: Kishishishi... Antes pasa", "por el cuarto de la dama."])},
         carteles=[],
         puertas=[((15, 24), "MAP_ROUTE_2", 3)],
+    ),
+    "coral": dict(                                     # Balneario Coral, el recinto flotante
+        eventos="008_R03", guion="scr_seq_0175_R03", textos="msg_0326_R03", constantes="event_R03",
+        gente=[
+            # la banda, junto al muelle de poniente
+            ("zoro_co", 22, 42, DERECHA, QUIETO, ["Zoro: ¿Un balneario? Avísame", "cuando haya algo que cortar."]),
+            ("nami_co", 24, 52, ARRIBA, MIRA, ["Nami: Entrada gratis, salida sin", "precio. Eso huele a trampa."]),
+            ("usopp_co", 21, 50, ARRIBA, MIRA, ["Usopp: He visto toboganes como", "montañas. Yo los vigilo."]),
+            ("sanji_co", 27, 43, IZQUIERDA, MIRA, ["Sanji: Zumos helados, sombrillas", "y ni un solo cocinero bueno."]),
+            ("chopper_co", 21, 43, DERECHA, MIRA, ["Chopper: Os curo aquí. ¡Y no os", "tiréis recién comidos!"]),
+            ("robin_co", 27, 51, IZQUIERDA, MIRA, ["Robin: Todo el recinto flota", "sobre una sola maquinaria."]),
+            ("franky_co", 30, 52, ARRIBA, MIRA, ["Franky: ¡Suuuper engranajes! Se", "oyen bajo las baldosas."]),
+            ("brook_co", 30, 43, ABAJO, MIRA, ["Brook: ¡Yohohoho! Aguas termales.", "Se me reblandecen los huesos.",
+                                             "¡Huesos es lo único que tengo!"]),
+            # el personal y los huéspedes
+            ("emp_a", 32, 34, ABAJO, MIRA, ["Empleado: ¡Bienvenidos! Recepción", "a la espalda, piscinas al sur."]),
+            ("emp_b", 58, 34, ABAJO, MIRA, ["Empleada: El programa de hoy lo", "firma el señor Doran."]),
+            ("rina", 46, 70, IZQUIERDA, MIRA, ["Rina: He contado tres piscinas.", "¡Y solo se ven dos!"]),
+            ("nukky", 45, 50, ABAJO, MIRA, ["Nukky: ¡Nuk, nuk! (Imita a un", "marinero y luego a un flan.)"]),
+            ("porche", 38, 70, ARRIBA, QUIETO, ["Porche: ¿Otra vez vosotros? Aquí", "soy monitora de piscina."]),
+            ("hamburg", 66, 58, ABAJO, QUIETO, ["Hamburg: Uf, uf. El socorrista", "soy yo. Nadie se ahoga."]),
+        ],
+        cura=("chopper_co",),
+        combates={
+            "porche": ("SMOOCHUM", 93, "FLAG_OP_088",
+                ["Porche: En esta piscina mando", "yo. ¡Clase de baile acuático!"],
+                ["Porche: Se acabó la clase..."],
+                ["Porche: ¡Repetimos desde el uno!"],
+                ["Porche: La carpa está al este."]),
+            "hamburg": ("CLEFFA", 93, "FLAG_OP_089",
+                ["Hamburg: Prohibido correr por el", "borde. ¡Y prohibido ganarme!"],
+                ["Hamburg: Me tiro yo solo al agua."],
+                ["Hamburg: Toalla y a descansar."],
+                ["Hamburg: El jefe está arriba."]),
+        },
+        carteles=[
+            (26, 45, ["BALNEARIO CORAL", "Descanse. No pregunte la hora."]),
+            (66, 51, ["CARPA DE LOS ESPEJOS", "Espectáculo sin descanso."]),
+            (33, 54, ["PISCINAS", "Cerradas por ensayo."]),
+        ],
+        puertas=[(CO["recepcion"], "MAP_ROUTE_16_HOUSE", 0), (CO["taller"], "MAP_ROUTE_2_HOUSE", 0),
+                 (CO["espejos"], "MAP_ROUTE_28_HOUSE", 0), (CO["actos"], "MAP_ROUTE_5_HOUSE", 0)],
+    ),
+    "recepcion_co": dict(                              # la recepción
+        eventos="371_R16R0101", guion="scr_seq_0206_R16R0101", textos="msg_0355_R16R0101",
+        constantes="event_R16R0101",
+        gente=[
+            ("emp_b", 6, 14, ABAJO, MIRA, ["Recepcionista: Zumo y toalla.", "Sus muchachos, como nuevos."]),
+            ("emp_a", 13, 10, IZQUIERDA, MIRA, ["Botones: Las maletas entran solas.", "Salir es otra cosa."]),
+        ],
+        cura=("emp_b",),
+        carteles=[],
+        puertas=[((8, 19), "MAP_ROUTE_3", 0)],
+    ),
+    "taller_co": dict(                                 # el taller bajo la cúpula
+        eventos="372_R02R0201", guion="scr_seq_0171_R02R0201", textos="msg_0322_R02R0201",
+        constantes="event_R02R0201",
+        gente=[
+            ("sayo", 6, 6, ABAJO, MIRA, ["Sayo: Trabajo en las máquinas.", "Doran no deja que se apaguen.",
+                                         "Si cae su programa, los botes", "podrán zarpar."]),
+            ("emp_a_taller", 9, 6, ABAJO, MIRA, ["Técnico: La gema mueve el motor", "de toda la plataforma."]),
+        ],
+        carteles=[],
+        puertas=[((4, 14), "MAP_ROUTE_3", 1)],
+    ),
+    "espejos_co": dict(                                # la carpa de los espejos
+        eventos="462_R28R0101", guion="scr_seq_0224_R28R0101", textos="msg_0372_R28R0101",
+        constantes="event_R28R0101",
+        gente=[
+            ("foxy", 7, 6, ABAJO, QUIETO, ["Foxy: ¡Fuahaha! Ahora dirijo el", "espectáculo de los espejos."]),
+        ],
+        combates={"foxy": ("XATU", 94, "FLAG_OP_090",
+                  ["Foxy: ¡Fuahaha! Mi rayo rebota", "en cada espejo. ¡Mira y aprende!"],
+                  ["Foxy: ¡Mis espejos! Que eran", "de alquiler..."],
+                  ["Foxy: ¡Lento, lentísimo!"],
+                  ["Foxy: La función sigue arriba."])},
+        carteles=[],
+        puertas=[((7, 17), "MAP_ROUTE_3", 2)],
+    ),
+    "actos_co": dict(                                  # la plataforma de actos, en lo alto
+        eventos="469_R05R0401", guion="scr_seq_0183_R05R0401", textos="msg_0333_R05R0401",
+        constantes="event_R05R0401",
+        gente=[
+            ("doran", 15, 17, ABAJO, QUIETO, ["Doran: Todo está en mi cuaderno.", "Hasta vuestra llegada."]),
+        ],
+        combates={"doran": ("URSARING", 95, "FLAG_OP_091",
+                  ["Doran: Bienvenidos a la clausura.", "Aquí manda el programa, y el",
+                   "programa dice: combate."],
+                  ["Doran: Esto no estaba escrito...", "Tomad la gema. Parad la fiesta."],
+                  ["Doran: Según lo previsto."],
+                  ["Doran: Revisaré mi cuaderno."])},
+        carteles=[],
+        puertas=[((15, 24), "MAP_ROUTE_3", 3)],
     ),
 }
 
@@ -2958,6 +3056,11 @@ VESTIDOS = {
     "MAP_VIRIDIAN_ROUTE_1_GATEHOUSE": ("MAP_ECRUTEAK_DANCE_THEATER", PROPIOS),
     "MAP_PEWTER_MUSEUM_OF_SCIENCE": ("MAP_DRAGONS_DEN_SHRINE", PROPIOS),
     "MAP_CELADON_GYM": ("MAP_BELL_TOWER_ROOF", PROPIOS),
+    "MAP_ROUTE_3": ("MAP_NEW_BARK", PROPIOS + ("areaDataBank", "matrixId")),     # Balneario Coral
+    "MAP_ROUTE_16_HOUSE": ("MAP_VIOLET_POKECENTER_1F", PROPIOS),
+    "MAP_ROUTE_2_HOUSE": ("MAP_NEW_BARK_ELMS_LAB_1F", PROPIOS),
+    "MAP_ROUTE_28_HOUSE": ("MAP_ECRUTEAK_DANCE_THEATER", PROPIOS),
+    "MAP_ROUTE_5_HOUSE": ("MAP_BELL_TOWER_ROOF", PROPIOS),
 }
 
 
@@ -2985,7 +3088,7 @@ def vestir_mapas(destino):
         if mapa not in ("MAP_PALLET", "MAP_VIRIDIAN", "MAP_PEWTER", "MAP_CERULEAN", "MAP_VERMILION",
                         "MAP_LAVENDER", "MAP_FUCHSIA", "MAP_CELADON", "MAP_SAFFRON",
                         "MAP_INDIGO_PLATEAU", "MAP_CINNABAR_ISLAND", "MAP_ROUTE_5", "MAP_ROUTE_1",
-                        "MAP_ROUTE_2") and "mapsec" in propios:
+                        "MAP_ROUTE_2", "MAP_ROUTE_3") and "mapsec" in propios:
             nuevo["mapsec"] = "MAPSEC_PALLET_TOWN"
         if mapa in ROTULO_DE_CUEVA:                  # las cuevas anuncian el sitio al entrar: el suyo
             nuevo["mapsec"] = ROTULO_DE_CUEVA[mapa]
@@ -3063,6 +3166,9 @@ def main(destino):
     for mapa in ("MAP_SAFFRON_GYM", "MAP_VIRIDIAN_ROUTE_1_GATEHOUSE", "MAP_PEWTER_MUSEUM_OF_SCIENCE",
                  "MAP_CELADON_GYM"):
         cambiar_zona(destino, mapa, "MAPSEC_ROUTE_2")
+    nombre_de_mapa(destino, "Route 3", "Balneario Coral")
+    for mapa in ("MAP_ROUTE_16_HOUSE", "MAP_ROUTE_2_HOUSE", "MAP_ROUTE_28_HOUSE", "MAP_ROUTE_5_HOUSE"):
+        cambiar_zona(destino, mapa, "MAPSEC_ROUTE_3")
     nombre_de_mapa(destino, "Lake of Rage", "Monte Remolino")
     nombre_de_mapa(destino, "Blackthorn City", "Cabo del Farero")
     si_no(destino)
@@ -3108,6 +3214,10 @@ def main(destino):
                    ("scr_seq_0414_R02_hdr", "event_R02"), ("scr_seq_0528_T03R0101_hdr", "event_T03R0101"),
                    ("scr_seq_0522_T02R0401_hdr", "event_T02R0401"), ("scr_seq_0559_T07GYM0101_hdr", "event_T07GYM0101"),
                    ("scr_seq_0602_T11GYM0101_hdr", "event_T11GYM0101"),
+                   # Balneario Coral
+                   ("scr_seq_0420_R03_hdr", "event_R03"), ("scr_seq_0451_R16R0101_hdr", "event_R16R0101"),
+                   ("scr_seq_0416_R02R0201_hdr", "event_R02R0201"), ("scr_seq_0469_R28R0101_hdr", "event_R28R0101"),
+                   ("scr_seq_0428_R05R0401_hdr", "event_R05R0401"),
                    # Praderas del Anillo
                    ("scr_seq_0558_T07_hdr", "event_T07"), ("scr_seq_0569_T07R0201_hdr", "event_T07R0201"),
                    ("scr_seq_0570_T07R0202_hdr", "event_T07R0202"), ("scr_seq_0571_T07R0203_hdr", "event_T07R0203"),

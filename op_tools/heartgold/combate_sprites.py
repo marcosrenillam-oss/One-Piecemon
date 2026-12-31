@@ -429,6 +429,9 @@ VARIOS.update({n: (_TB + lam, f, e) for n, lam, f, e in (
     ("john_z", "zombis", (386, 636, 503, 772), (503, 636, 598, 772)),
     ("general_z", "zombis", (780, 636, 892, 772), (894, 636, 994, 772)),
     ("soldado_z", "zombis", (1188, 636, 1280, 772), (1286, 636, 1382, 772)))})
+# el balneario: Doran, de su lámina de personajes
+_SPA = os.path.join(AQUI, "..", "..", "heartgold", "laminas", "sp_personajes")
+VARIOS["doran"] = (_SPA, (610, 243, 639, 299), (712, 243, 741, 299))
 
 
 def _anillo_recorte(lamina, caja, huecos=False, bajo=0.0):
@@ -850,6 +853,11 @@ def _piezas(clave, forma):
             if clave in ("nero", "jerry", "tbone", "franky"):
                 fr, es = (_sin_raya_suelo(im) for im in (fr, es))
             return fr, es, {}
+        if VARIOS[clave][0] == _SPA:                 # papel crema liso
+            lam = Image.open(VARIOS[clave][0] + ".webp").convert("RGB")
+            fr, es = (_anillo_recorte(lam, c, True, 0.0) for c in VARIOS[clave][1:])
+            fr, es = (recorte.agrandar(im, 64) for im in (fr, es))     # con 64 colores no se pierde el azul
+            return fr, es, {"muestra": [(190, 40, 48), (72, 98, 140)]}      # la pajarita y el chaleco
         if VARIOS[clave][0].startswith(_TB):         # papel crema liso
             lam = Image.open(VARIOS[clave][0] + ".webp").convert("RGB")
             fr, es = (_anillo_recorte(lam, c, True, 0.0) for c in VARIOS[clave][1:])

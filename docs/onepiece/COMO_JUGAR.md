@@ -389,3 +389,16 @@ nombre y el trazado son propios.
   nivel 94, con una segunda ronda; después, tope 95). Solo pelean si ya has ganado a Perona.
 - Al ganar a Moria, **Brook se une a la banda**.
 - Luffy gana un estado nuevo para la pulsera: **Luffy de Pesadilla** (desde el nivel 94).
+
+## Balneario Coral (Spa Island)
+
+Sal de Isla Penumbra por levante. El mar lleva al **Balneario Coral**, un recinto flotante con sus
+piscinas, jardines y atracciones (nivel máximo 95). El nombre y el trazado son propios.
+
+- Se atraca por el muelle de poniente. La banda espera junto al muelle y Chopper cura; en la
+  **recepción** también curan.
+- **Porche** y **Hamburg** hacen de monitores en las piscinas y en la pista (nivel 93).
+- El **taller** de la cúpula: allí trabaja Sayo.
+- La **carpa de los espejos**, al sur de la torre: **Foxy** (nivel 94).
+- La **plataforma de actos**, por la puerta de la torre: **Doran** (bandera la Gema, nivel 95;
+  después, tope 96).

@@ -694,6 +694,20 @@ ALTO.update({"brook": 31, "lola": 28, "moria": 32, "perona": 29, "absalom": 31, 
              "risky_1": 29, "risky_2": 29, "cerbero": 26, "soldado_z": 26})
 
 
+# ---- el balneario (Spa Island): de su lámina (abajo, arriba, izquierda, derecha en columnas)
+for _n, _y, _ab, _ar, _iz, _de_ in (
+        ("doran", 275, (198, 228, 261), (305, 334, 363), (403, 435, 466), (512, 546, 579)),
+        ("sayo", 387, (198, 228, 261), (305, 334, 363), (403, 435, 466), (512, 546, 579)),
+        ("rina", 492, (198, 228, 261), (305, 334, 363), (403, 435, 466), (512, 546, 579)),
+        ("nukky", 600, (198, 228, 261), (305, 334, 363), (403, 435, 466), (403, 435, 466)),
+        ("emp_a", 520, (1003, 1033, 1063), (1100, 1128, 1154), (1192, 1219, 1248), (1289, 1321, 1349)),
+        ("emp_b", 623, (1004, 1033, 1063), (1101, 1128, 1156), (1192, 1221, 1248), (1289, 1321, 1349))):
+    _sueltas(_n, "sp_personajes", 1536, {"abajo": (*_ab, _y), "arriba": (*_ar, _y), "izquierda": (*_iz, _y),
+                                         "derecha": (*_de_, _y)}, (32, 56) if _n != "nukky" else (34, 40))
+    SOMBRA_AZUL.discard(_n)
+ALTO.update({"doran": 30, "sayo": 28, "rina": 22, "nukky": 20, "emp_a": 28, "emp_b": 28})
+
+
 def limpiar(img):
     """Se queda con el dibujo principal (quita restos de rayas de la cuadrícula)."""
     a = np.array(img)
@@ -941,7 +955,9 @@ NUEVOS = ["zoro_al", "nami_al", "usopp_al", "sanji_al", "chopper_al", "vivi_al",
           "fenix_b", "fenix_c", "fenix_d", "cazador_a", "cazador_b", "cazador_c", "domo",
           # Thriller Bark
           "brook", "lola", "moria", "perona", "absalom", "hogback", "oars", "ryuma", "kuma", "cindry", "jigoro",
-          "john_z", "general_z", "cerbero", "soldado_z", "risky_1", "risky_2"]
+          "john_z", "general_z", "cerbero", "soldado_z", "risky_1", "risky_2",
+          # Spa Island
+          "doran", "sayo", "rina", "nukky", "emp_a", "emp_b"]
 # En Jaya, el caballo de Doc Q y los animales del bosque salen de su dibujo de combate.
 DE_COMBATE.update({n: n for n in ("stronger", "escarabajo", "reptil", "southbird")})
 ALTO.update({"stronger": 30, "escarabajo": 24, "reptil": 24, "southbird": 26})

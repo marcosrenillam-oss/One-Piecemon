@@ -392,6 +392,7 @@ ESPECIES.update({
     "SHIFTRY": _jefe("CAP. JOHN", "john_z", 72, (68, 68, 58, 60, 50, 55), (SINIESTRO, ACERO), 180),
     "NUZLEAF": _jefe("GENERAL Z.", "general_z", 72, (72, 72, 62, 52, 40, 55), (SINIESTRO, LUCHA), 180),
     "TAILLOW": _jefe("SOLDADO Z.", "soldado_z", 70, (55, 62, 50, 55, 35, 45), (SINIESTRO, ACERO), 140),
+    "URSARING": _jefe("DORAN", "doran", 70, (78, 62, 72, 70, 80, 75), (NORMAL, ACERO), 230),
 })
 ESPECIES["LINOONE"]["llega"] = (89, ["Coup de Vent", "Strong Hammer"])
 for _hueco, _sabe in (("SILCOON", ("Negative Hollow", "Mini Hollow", "Ghost Rap", "Kamikaze Rap")),
@@ -399,7 +400,8 @@ for _hueco, _sabe in (("SILCOON", ("Negative Hollow", "Mini Hollow", "Ghost Rap"
                       ("CASCOON", ("Cañón Oculto", "Zarpazo Pesado", "Invisibilidad", "Asalto Sorpresa")),
                       ("DUSTOX", ("Iai", "Silbido y Tajo", "Arco de Filo", "Bloqueo de Hoja")),
                       ("LOTAD", ("Pisotón Gigante", "Brazo Estirado", "Embestida Coloso", "Hombro de Roca")),
-                      ("LOMBRE", ("Pad Ho", "Burbuja de Aire", "Palmas en Racha", "Desvío"))):
+                      ("LOMBRE", ("Pad Ho", "Burbuja de Aire", "Palmas en Racha", "Desvío")),
+                      ("URSARING", ("Espejo Noro", "Activar Resorte", "Escudo Mecánico", "Alarma Resort"))):
     ESPECIES[_hueco]["sabe"] = _sabe
 
 # los jefes que dan bandera pelean con un 20 % más en todo: así el tope de nivel cuenta
@@ -413,7 +415,7 @@ ESPECIES_JEFE = ("SQUIRTLE", "WARTORTLE", "BLASTOISE", "CATERPIE", "METAPOD", "B
                  "LEDYBA", "LEDIAN", "SPINARAK", "XATU", "AZURILL", "BUDEW", "ELEKID", "HAPPINY",
                  "MUNCHLAX", "MANTYKE", "HOPPIP",
                  "MISDREAVUS", "TEDDIURSA", "SLUGMA", "SWINUB", "SKARMORY", "SMEARGLE", "TYROGUE", "MILTANK",
-                 "SILCOON", "BEAUTIFLY", "CASCOON", "DUSTOX", "LOTAD", "LOMBRE")
+                 "SILCOON", "BEAUTIFLY", "CASCOON", "DUSTOX", "LOTAD", "LOMBRE", "URSARING")
 for _hueco in ESPECIES_JEFE:
     ESPECIES[_hueco]["stats"] = tuple(min(255, x * 6 // 5) for x in ESPECIES[_hueco]["stats"])
 pulsera.especies(ESPECIES)     # los estados de la PULSERA

@@ -2678,6 +2678,81 @@ def penumbra():
                 bloqueos=p.bloqueos)
 
 
+def coral():
+    """Balneario Coral, de diseño propio: un recinto flotante de piedra blanca con sus piscinas, sus
+    jardines, los edificios del balneario y, a levante, la plataforma de actos."""
+    p = Plano(3, 3, fondo="~")
+    a = []
+
+    def mata(tex, x, z, ancho, alto, caida=8, base=16.0, uv=None):
+        a.append(("mata", tex, x, z, ancho, alto, caida, base, uv or (0, 0, ancho, alto)))
+
+    def palma(x, z):
+        mata("op_palmera", x + 0.5, z + 0.9, 52, 60, 14, 16.0, (4, 0, 60, 64))
+        p.bloqueos.add((x, z))
+
+    def puerta(nombre, x, z):
+        """La puerta del juego al pie de la fachada; la casilla (x, z) es la entrada."""
+        p.puertas[nombre] = (x, z)
+        p.edificios.append((PUERTA, x + 1.126, z + 0.364))
+        p.bloqueos.update((i, z - 1) for i in range(x - 1, x + 3))
+
+    # ---- la plataforma, con las esquinas redondeadas: valla, paseo de tablas y piedra blanca
+    for x0, z0, x1, z1 in ((24, 14, 76, 18), (18, 18, 82, 26), (16, 26, 86, 70), (18, 70, 82, 78),
+                           (24, 78, 76, 82)):
+        p.caja(x0, z0, x1, z1, "=")
+    for z in range(14, 82):
+        for x in range(14, 88):
+            if p.g[z][x] == "=" and any(p.g[z + j][x + i] == "~" for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                p.poner(x, z, "v")
+    for x0, z0, x1, z1 in ((27, 18, 73, 22), (21, 22, 79, 28), (20, 28, 82, 68), (21, 68, 79, 74),
+                           (27, 74, 73, 78)):
+        p.caja(x0, z0, x1, z1, "#")
+    # el muelle de poniente y su abertura en la valla
+    p.caja(2, 46, 21, 49, "=")
+    # ---- los jardines de las esquinas
+    for x0, z0, x1, z1 in ((21, 29, 30, 40), (21, 54, 30, 66), (68, 62, 79, 72), (68, 22, 79, 30)):
+        p.caja(x0, z0, x1, z1, ".")
+        p.flores(x0 + 1, z0 + 1, x1 - 1, z1 - 1, 0.35, x0 + z0)
+    # ---- las piscinas, con su valla alrededor
+    for x0, z0, x1, z1 in ((32, 56, 46, 68), (50, 62, 64, 72)):
+        p.caja(x0, z0, x1, z1, "v")
+        p.caja(x0 + 1, z0 + 1, x1 - 1, z1 - 1, "~")
+    # ---- la fuente de la plaza
+    p.objeto(FUENTE, 45, 46, huella=tuple((dx, dz) for dx in range(-1, 2) for dz in range(-1, 2)))
+    # ---- la recepción, al norte
+    p.casa(CASA_BLANCA, 36, 30, "recepcion")
+    # el taller de la cúpula
+    p.edificio(CASA_CUPULA, 56.0, 29.0, 53, 26, 59, 32)
+    puerta("taller", 55, 32)
+    # la carpa de los espejos, al sur
+    p.edificio(CARPA_MORADA, 71.0, 52.5, 69, 50, 74, 54)
+    puerta("espejos", 70, 54)
+    # ---- la plataforma de actos, a levante
+    p.edificio(TORRE, 76.5, 35.0, 75, 33, 79, 38)
+    puerta("actos", 76, 38)
+    for x, z in ((72, 41), (80, 41), (72, 46), (80, 46)):
+        p.objeto(ESTATUA_BLANCA, x, z)
+    # puestos, bancos, faroles, carteles y palmeras
+    p.objeto(PUESTO_FRUTA, 34, 50, huella=((-1, 0), (0, 0), (1, 0)))
+    p.objeto(PUESTO_FLORES, 62, 50, huella=((-1, 0), (0, 0), (1, 0)))
+    for x, z in ((40, 52), (52, 52), (40, 40), (52, 40), (30, 60), (48, 58), (58, 58), (33, 73)):
+        p.objeto(BANCO, x, z, huella=((-1, 0), (0, 0)))
+    for x, z in ((23, 44), (23, 51), (44, 36), (64, 44), (64, 58), (30, 72), (66, 36)):
+        p.objeto(FAROL, x, z)
+    p.flores(22, 30, 29, 39, 0.2, 7), p.flores(69, 63, 78, 71, 0.2, 9)
+    p.objeto(CARTEL, 26, 45)
+    p.objeto(CARTEL, 66, 51)
+    p.objeto(CARTEL, 33, 54)
+    for x, z in ((22, 30), (28, 38), (22, 56), (28, 64), (70, 70), (77, 64), (70, 23), (78, 28),
+                 (44, 20), (62, 20), (40, 75), (62, 75), (30, 22), (20, 68)):
+        palma(x, z)
+
+    return dict(nombre="Balneario Coral", clave="coral", mapa=11, mapa_nombre="MAP_ROUTE_3",
+                matriz=None, ancho=3, alto=3, rejilla=p.rejilla(), edificios=p.edificios, puertas=p.puertas,
+                bloqueos=p.bloqueos, adornos=a)
+
+
 COSTA = 8          # casillas de bosque alrededor de cada isla antes de que empiece el mar
 
 
@@ -2776,11 +2851,12 @@ GRAND_LINE = [("map_matrix_0047_D27R0101", 3, enmarcar(whiskey_peak())),
               ("map_matrix_0015_D17R0101", 13, enmarcar(azud())),
               ("map_matrix_0016_D17R0102", 14, enmarcar(sentencia())),
               ("map_matrix_0017_D17R0103", 15, enmarcar(carambano())),
-              ("map_matrix_0018_D17R0104", 16, enmarcar(penumbra()))]
+              ("map_matrix_0018_D17R0104", 16, enmarcar(penumbra())),
+              ("map_matrix_0019_D17R0105", 17, enmarcar(coral()))]
 EDIFICIOS_DE_AREA = {2: 0, 3: 2, 4: 3, 5: 4, 8: 7, 6: 5, 9: 8, 7: 6,
-                     10: 9, 11: 10, 12: 11, 13: 12, 14: 13, 15: 14, 16: 15}
+                     10: 9, 11: 10, 12: 11, 13: 12, 14: 13, 15: 14, 16: 15, 17: 16}
 TEXTURAS_DE_AREA = {2: 2, 3: 3, 4: 4, 5: 5, 8: 8, 6: 6, 9: 9, 7: 7,
-                    10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16}
+                    10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17}
 # por dónde se cruza de un mundo al siguiente, en casillas del plano de cada isla (todo agua):
 # "llegada", donde aparece el barco que viene de la isla anterior (por el oeste);
 # "salida", donde aparece el que vuelve desde la isla siguiente (por el este)
@@ -2813,6 +2889,8 @@ GRAND_LINE[12][2]["llegada"] = (-6, 54)     # Isla Carámbano: ante el muelle de
 GRAND_LINE[12][2]["salida"] = (133, 54)
 GRAND_LINE[13][2]["llegada"] = (-6, 54)     # Isla Penumbra: por la popa, ante el muelle
 GRAND_LINE[13][2]["salida"] = (133, 54)
+GRAND_LINE[14][2]["llegada"] = (-6, 47)     # Balneario Coral: ante el muelle de poniente
+GRAND_LINE[14][2]["salida"] = (101, 47)
 
 
 def _mundo(islas):
