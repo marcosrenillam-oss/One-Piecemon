@@ -46,6 +46,9 @@ ESTADOS = (
      ["¡{0} cambia a su\n", "ARM POINT!"]),
     ("MEOWTH", "SNEASEL", "MONSTER", "chopper_monster", 80, 88, (200, 150, 110, 150, 150),
      ["¡{0} pierde el control!\n", "¡MONSTER POINT!"]),
+    # Luffy de Pesadilla (Thriller Bark): sombras prestadas, desde el nivel 94
+    ("CHARMELEON", "ZIGZAGOON", "PESADILLA", "luffy_pesadilla", 80, 94, (165, 145, 105, 140, 130),
+     ["¡Cien sombras entran en\n", "{0}! ¡PESADILLA!"]),
 )
 
 

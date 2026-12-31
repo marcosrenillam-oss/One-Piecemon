@@ -376,6 +376,32 @@ ESPECIES["BUDEW"]["sprite"] = ("tatsu_g", "base")
 ESPECIES["AZURILL"]["sabe"] = ("Burbuja", "Cola Espiral", "Absorción", "Sueño Breve")
 ESPECIES["BUDEW"]["sabe"] = ("Giro Flotante", "Marea Mental", "Eco Perdido", "Cuerpo Inflado")
 
+# ---- el barco fantasma (Thriller Bark) ----
+ESPECIES.update({
+    "WURMPLE": _jefe("BROOK", "brook", 76, (80, 105, 75, 110, 70, 80), (ACERO, NORMAL), 200),
+    "LINOONE": _jefe("FRANKY", "franky", 76, (105, 110, 100, 70, 85, 75), (ACERO, LUCHA), 200),
+    "SILCOON": _jefe("PERONA", "perona", 72, (70, 55, 62, 70, 80, 70), (SINIESTRO, PSIQUICO), 255),
+    "BEAUTIFLY": _jefe("MORIA", "moria", 76, (85, 74, 66, 50, 74, 68), (SINIESTRO, SINIESTRO), 255),
+    "CASCOON": _jefe("ABSALOM", "absalom", 74, (70, 72, 62, 66, 48, 60), (NORMAL, LUCHA), 230),
+    "DUSTOX": _jefe("RYUMA", "ryuma", 74, (68, 80, 62, 80, 50, 60), (ACERO, SINIESTRO), 240),
+    "LOTAD": _jefe("OARS", "oars", 78, (105, 84, 70, 35, 45, 60), (LUCHA, 4), 250),
+    "LOMBRE": _jefe("KUMA", "kuma", 78, (90, 70, 80, 55, 80, 75), (2, LUCHA), 250),
+    "LUDICOLO": _jefe("CINDRY", "cindry", 70, (60, 50, 60, 70, 55, 55), (SINIESTRO, NORMAL), 160),
+    "SEEDOT": _jefe("JIGORO", "jigoro", 70, (62, 68, 55, 65, 40, 52), (SINIESTRO, ACERO), 170),
+    "MIGHTYENA": _jefe("CERBERO", "cerbero", 72, (72, 70, 55, 72, 40, 52), (SINIESTRO, NORMAL), 170),
+    "SHIFTRY": _jefe("CAP. JOHN", "john_z", 72, (68, 68, 58, 60, 50, 55), (SINIESTRO, ACERO), 180),
+    "NUZLEAF": _jefe("GENERAL Z.", "general_z", 72, (72, 72, 62, 52, 40, 55), (SINIESTRO, LUCHA), 180),
+    "TAILLOW": _jefe("SOLDADO Z.", "soldado_z", 70, (55, 62, 50, 55, 35, 45), (SINIESTRO, ACERO), 140),
+})
+ESPECIES["LINOONE"]["llega"] = (89, ["Coup de Vent", "Strong Hammer"])
+for _hueco, _sabe in (("SILCOON", ("Negative Hollow", "Mini Hollow", "Ghost Rap", "Kamikaze Rap")),
+                      ("BEAUTIFLY", ("Brick Bat", "Tijeras Sombra", "Doppelman", "Kage Kakumei")),
+                      ("CASCOON", ("Cañón Oculto", "Zarpazo Pesado", "Invisibilidad", "Asalto Sorpresa")),
+                      ("DUSTOX", ("Iai", "Silbido y Tajo", "Arco de Filo", "Bloqueo de Hoja")),
+                      ("LOTAD", ("Pisotón Gigante", "Brazo Estirado", "Embestida Coloso", "Hombro de Roca")),
+                      ("LOMBRE", ("Pad Ho", "Burbuja de Aire", "Palmas en Racha", "Desvío"))):
+    ESPECIES[_hueco]["sabe"] = _sabe
+
 # los jefes que dan bandera pelean con un 20 % más en todo: así el tope de nivel cuenta
 ESPECIES["GLOOM"]["sprite"] = ("mr3cera", "base")      # la armadura: mismas técnicas, otro dibujo
 
@@ -386,7 +412,8 @@ ESPECIES_JEFE = ("SQUIRTLE", "WARTORTLE", "BLASTOISE", "CATERPIE", "METAPOD", "B
                  "VAPOREON", "FLAREON", "PORYGON", "OMANYTE", "OMASTAR", "KABUTO",
                  "LEDYBA", "LEDIAN", "SPINARAK", "XATU", "AZURILL", "BUDEW", "ELEKID", "HAPPINY",
                  "MUNCHLAX", "MANTYKE", "HOPPIP",
-                 "MISDREAVUS", "TEDDIURSA", "SLUGMA", "SWINUB", "SKARMORY", "SMEARGLE", "TYROGUE", "MILTANK")
+                 "MISDREAVUS", "TEDDIURSA", "SLUGMA", "SWINUB", "SKARMORY", "SMEARGLE", "TYROGUE", "MILTANK",
+                 "SILCOON", "BEAUTIFLY", "CASCOON", "DUSTOX", "LOTAD", "LOMBRE")
 for _hueco in ESPECIES_JEFE:
     ESPECIES[_hueco]["stats"] = tuple(min(255, x * 6 // 5) for x in ESPECIES[_hueco]["stats"])
 pulsera.especies(ESPECIES)     # los estados de la PULSERA

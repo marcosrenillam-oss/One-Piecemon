@@ -343,6 +343,16 @@ RECUERDOS = [
          "Luffy: ¿Es una bandera?"],
         ["Makino: Si tú quieres, sí.", "",
          "La até a un palo y conquisté", "todo el patio de atrás."]]),
+    (noche, [(LUFFY, 112, 164, 3, 4), (MAKINO, 158, 166, 3, 8)], "La linterna de casa", [
+        ["Una noche me perdí detrás del", "molino. No se veía nada.", "",
+         "Luffy: ¡No tengo miedo!"],
+        ["Makino encendió una linterna.", "", "Makino: Yo sí tenía.",
+         "Volvimos cantando bajito."]]),
+    (cuarto, [(LUFFY, 120, 170, 3, 4), (MAKINO, 172, 170, 3, 8)], "El monstruo del arcón", [
+        ["Algo golpeaba dentro del arcón", "de la taberna.", "",
+         "Luffy: ¡Sal y pelea!"],
+        ["Era el gato de la vecina.", "", "Makino: Buen combate, capitán.",
+         "Has ganado por aburrimiento."]]),
 ]
 
 

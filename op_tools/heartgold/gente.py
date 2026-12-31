@@ -26,6 +26,7 @@ UNE = {
     "morgan": ("zoro", "BEEDRILL", 16, "Zoro"), "klahadore": ("usopp", "PIDGEOTTO", 24, "Usopp"),
     "krieg": ("sanji", "PIDGEOT", 28, "Sanji"), "arlong": ("nami", "PIDGEY", 32, "Nami"),
     "wapol": ("chopper", "MEOWTH", 58, "Chopper"), "crocodile": ("robin_al", "DROWZEE", 68, "Robin"),
+    "garp_v": ("franky", "LINOONE", 89, "Franky"), "moria": ("brook", "WURMPLE", 94, "Brook"),
 }
 
 # Los jefes que hacen de «líderes de gimnasio», en orden: (jefe, isla, nombre, tope de nivel en
@@ -42,7 +43,8 @@ JEFES = [("higuma", "foosha", "Higuma"), ("alvida", "alvida", "Alvida"), ("morga
          ("franky", "azud", "Franky"), ("lucci", "azud", "Lucci"),
          ("jabra", "sentencia", "Jabra"), ("lucci_el", "sentencia", "Lucci"),
          ("garp_v", "sentencia", "Garp"),
-         ("puzzle", "carambano", "Puzzle"), ("accino", "carambano", "Accino")]
+         ("puzzle", "carambano", "Puzzle"), ("accino", "carambano", "Accino"), ("perona", "penumbra", "Perona"),
+         ("moria", "penumbra", "Moria")]
 NUMERO_DE_JEFE = {j: k for k, (j, _, _) in enumerate(JEFES)}
 JEFE_DE_ISLA = {isla: k for k, (_, isla, _) in enumerate(JEFES)}
 # Garp espera en Puerto Azud a la vuelta de Cabo Sentencia: su bandera no cambia el tope de la
@@ -165,6 +167,12 @@ MUNECO.update({n: "SPRITE_OP_" + n.upper() for n in ("franky", "paulie", "lucci"
 MUNECO.update({n + "_el": MUNECO[n] for n in ("zoro", "nami", "usopp", "sanji", "chopper", "robin", "franky",
                "marine", "marinero", "kaku", "kalifa", "blueno", "funkfreed") if n in MUNECO})
 MUNECO.update({n: "SPRITE_OP_" + n.upper() for n in ("jabra", "kumadori", "fukurou", "spandam")})
+# Thriller Bark
+MUNECO.update({n + "_pe": MUNECO[n] for n in ("zoro", "nami", "usopp", "sanji", "chopper", "robin")})
+MUNECO.update({n: "SPRITE_OP_" + n.upper() for n in ("brook", "lola", "moria", "perona", "absalom", "hogback", "oars",
+               "ryuma", "kuma", "cindry", "jigoro", "john_z", "general_z", "cerbero", "soldado_z", "risky_1",
+               "risky_2")})
+MUNECO["franky_pe"] = "SPRITE_OP_FRANKY"
 MUNECO.update({"funkfreed_el": "SPRITE_OP_FUNKFREED", "lucci_el": "SPRITE_OP_LUCCI_NEG"})
 MUNECO.update({"guardia%d_el" % k: MUNECO["marinero"] for k in (1, 2, 3)})
 # Bastión Cormorán: los repetidos comparten figura
@@ -196,6 +204,7 @@ TE = puertas_del_plano("temporal")
 W7 = puertas_del_plano("azud")
 EL = puertas_del_plano("sentencia")
 IH = puertas_del_plano("carambano")
+PE = puertas_del_plano("penumbra")
 # para la cinemática de viaje (viaje.py): el número de cada isla
 ORDEN = [i["clave"] for i in ISLAS]
 ORDEN_DE_MAPA = {i["mapa_nombre"]: n for n, i in enumerate(ISLAS)}
@@ -2296,6 +2305,146 @@ MAPAS = {
         carteles=[],
         puertas=[((9, 11), "MAP_ROUTE_1", 0)],
     ),
+    "penumbra": dict(                                  # Isla Penumbra, el barco que carga con su noche
+        eventos="007_R02", guion="scr_seq_0169_R02", textos="msg_0320_R02", constantes="event_R02",
+        gente=[
+            # la banda, junto al muelle de popa
+            ("zoro_pe", 22, 48, DERECHA, QUIETO, ["Zoro: Niebla, bosque y un olor a", "sal que no me gusta."]),
+            ("nami_pe", 26, 57, ARRIBA, MIRA, ["Nami: Esto no es una isla. ¡Se", "mueve! Es un barco."]),
+            ("usopp_pe", 24, 59, ARRIBA, MIRA, ["Usopp: Si ves un fantasma, yo", "estaba aquí cuidando el ancla."]),
+            ("sanji_pe", 29, 48, IZQUIERDA, MIRA, ["Sanji: He preparado sal gorda.", "Por si acaso, cocinero avisado."]),
+            ("chopper_pe", 22, 58, DERECHA, MIRA, ["Chopper: Os curo aquí. ¡No os", "quedéis solos en la niebla!"]),
+            ("robin_pe", 30, 59, IZQUIERDA, MIRA, ["Robin: Las lápidas tienen fechas", "de barcos que desaparecieron."]),
+            ("franky_pe", 28, 57, ARRIBA, MIRA, ["Franky: ¡Suuuper casco! Quien", "armó esto sabía carpintería."]),
+            # los que también han acabado aquí
+            ("risky_1", 20, 49, DERECHA, MIRA, ["Náufrago: De noche alguien nos", "quitó la sombra. ¡Mira el suelo!"]),
+            ("risky_2", 20, 57, DERECHA, MIRA, ["Náufrago: Sin sombra no podemos", "ponernos al sol."]),
+            ("lola", 36, 69, ABAJO, MIRA, ["Lola: ¿Buscas tu sombra? La mía", "ronda por el cementerio."]),
+            ("brook", 36, 33, ABAJO, MIRA, ["Brook: ¡Yohohoho! Soy músico.", "Llevo años sin público.",
+                                             "Si recupero mi sombra, me", "gustaría tocar para vosotros."]),
+            # los muertos que andan
+            ("jigoro", 50, 31, IZQUIERDA, QUIETO, ["Zombi: Aquí se entrena aunque", "uno ya no respire."]),
+            ("john_z", 68, 31, IZQUIERDA, QUIETO, ["Capitán: Mi barco es esta tumba.", "¡Nadie pisa mi cubierta!"]),
+            ("general_z", 60, 65, ARRIBA, QUIETO, ["General: ¡Alto! El jardín es de", "la señora."]),
+            ("cerbero", 96, 57, ABAJO, QUIETO, ["(Un perro de tres cabezas gruñe", "ante la puerta.)"]),
+            ("soldado_z", 72, 54, IZQUIERDA, QUIETO, ["Zombi: Alto... ¿quién... va?"]),
+            ("kuma", 30, 53, DERECHA, QUIETO, ["(Un hombre enorme lee un libro.", "No parece verte.)"]),
+        ],
+        cura=("chopper_pe",),
+        combates={
+            "jigoro": ("SEEDOT", 91, "FLAG_OP_083",
+                ["Zombi: ¡Guardia! Que se me cae", "un brazo, pero tengo otro."],
+                ["Zombi: Bien cortado... y bien", "cosido quedaré."],
+                ["Zombi: Vuelve cuando practiques."],
+                ["Zombi: Déjame descansar en paz."]),
+            "john_z": ("SHIFTRY", 92, "FLAG_OP_085",
+                ["Capitán: ¡Al abordaje! ¡Aunque", "sea desde mi propia fosa!"],
+                ["Capitán: Me rindo. Toma nota:", "la sal nos devuelve al sueño."],
+                ["Capitán: ¡Otro grumete para mí!"],
+                ["Capitán: Que no te cuente nada", "la señora."]),
+            "general_z": ("NUZLEAF", 92, "FLAG_OP_086",
+                ["General: ¡Firmes! ¡Formación de", "un solo hombre!"],
+                ["General: La tropa... se retira."],
+                ["General: ¡Disciplina!"],
+                ["General: Pasa, soy sordo."]),
+            "cerbero": ("MIGHTYENA", 92, "FLAG_OP_084",
+                ["¡Las tres cabezas ladran a la", "vez!"],
+                ["(Cada cabeza busca un sitio", "distinto donde echarse.)"],
+                ["(El perro mueve las tres colas.", "Tiene una sola.)"],
+                ["(El perro duerme por turnos.)"]),
+            "soldado_z": ("TAILLOW", 90, "FLAG_OP_087",
+                ["Zombi: ¡Ronda... nocturna!"],
+                ["Zombi: Fin... de turno."],
+                ["Zombi: ...Arrestado."],
+                ["Zombi: Zzz..."]),
+            "kuma": ("LOMBRE", 94, "FLAG_OP_081",
+                ["Kuma: Una pregunta. Si pudieras", "ir a cualquier parte, ¿dónde?",
+                 "Antes, demuéstrame que llegarás."],
+                ["Kuma: Llegarás. No hace falta", "que yo te envíe."],
+                ["Kuma: Todavía no."],
+                ["Kuma: Buen viaje."]),
+        },
+        requiere={"kuma": (NUMERO_DE_JEFE["moria"], ["(Un hombre enorme lee un libro.", "Aún no es el momento.)"])},
+        carteles=[
+            (27, 50, ["ISLA PENUMBRA", "Cuida tu sombra."]),
+            (63, 33, ["CEMENTERIO", "Se ruega no despertar a nadie."]),
+            (92, 56, ["LA MANSIÓN", "Las visitas entran. No salen."]),
+        ],
+        puertas=[(PE["clinica"], "MAP_SAFFRON_GYM", 0), (PE["mansion"], "MAP_VIRIDIAN_ROUTE_1_GATEHOUSE", 0),
+                 (PE["dama"], "MAP_PEWTER_MUSEUM_OF_SCIENCE", 0), (PE["torre"], "MAP_CELADON_GYM", 0)],
+    ),
+    "clinica_pe": dict(                                # la enfermería del doctor
+        eventos="366_T11GYM0101", guion="scr_seq_0829_T11GYM0101", textos="msg_0531_T11GYM0101",
+        constantes="event_T11GYM0101",
+        gente=[
+            ("hogback", 5, 6, ABAJO, MIRA, ["Hogback: ¡Fos fos fos! Solo soy", "un médico con pacientes muy",
+                                            "tranquilos. No toques la mesa."]),
+            ("cindry", 9, 6, IZQUIERDA, QUIETO, ["Cindry: No se admiten platos en", "esta casa. Los rompo."]),
+        ],
+        combates={"cindry": ("LUDICOLO", 92, "FLAG_OP_082",
+                  ["Cindry: ¿Traéis vajilla? ¡Pues", "va volando!"],
+                  ["Cindry: Se me acabaron los", "platos..."],
+                  ["Cindry: Recoged los trozos."],
+                  ["Cindry: Voy a por más platos."])},
+        carteles=[],
+        puertas=[((4, 14), "MAP_ROUTE_2", 0)],
+    ),
+    "vestibulo_pe": dict(                              # el gran vestíbulo de la mansión
+        eventos="479_T02R0401", guion="scr_seq_0749_T02R0401", textos="msg_0459_T02R0401",
+        constantes="event_T02R0401",
+        gente=[
+            ("absalom", 9, 11, IZQUIERDA, QUIETO, ["Absalom: Nadie me ha visto aquí.", "Y así debe seguir."]),
+            ("ryuma", 6, 6, ABAJO, QUIETO, ["Samurái: Esta hoja ya no tiene", "dueño. Ven a por ella."]),
+        ],
+        combates={"absalom": ("CASCOON", 92, "FLAG_OP_078",
+                  ["Absalom: ¡Grrr! Ahora me ves...", "¡y ahora no me ves!"],
+                  ["Absalom: Me habéis encontrado", "a golpes. Qué groseros."],
+                  ["Absalom: Ni me has visto venir."],
+                  ["Absalom: Voy a peinarme."]),
+                  "ryuma": ("DUSTOX", 93, "FLAG_OP_079",
+                  ["Samurái: (Silba una melodía.)", "Un duelo, hasta la última nota."],
+                  ["Samurái: Hermoso... La sombra", "vuelve con su dueño."],
+                  ["Samurái: Te faltó compás."],
+                  ["(La armadura vacía descansa.)"])},
+        carteles=[],
+        puertas=[((7, 17), "MAP_ROUTE_2", 1)],
+    ),
+    "sala_pe": dict(                                   # el cuarto de la dama de los fantasmas
+        eventos="424_T03R0101", guion="scr_seq_0755_T03R0101", textos="msg_0464_T03R0101", constantes="event_T03R0101",
+        gente=[
+            ("perona", 6, 11, ABAJO, QUIETO, ["Perona: ¡Qué poco monos sois!", "No pienso repetirlo."]),
+        ],
+        combates={"perona": ("SILCOON", 93, "FLAG_OP_076",
+                  ["Perona: ¡Jorororo! Mis fantasmas", "os quitarán las ganas de todo."],
+                  ["Perona: ¡Mis pobres fantasmas!", "Qué gente tan horrible."],
+                  ["Perona: ¿Ves? Ya no tienes ganas", "ni de levantarte."],
+                  ["Perona: Déjame elegir vestido."])},
+        carteles=[],
+        puertas=[((6, 19), "MAP_ROUTE_2", 2)],
+    ),
+    "azotea_pe": dict(                                 # lo alto de la torre, bajo la niebla
+        eventos="352_T07GYM0101", guion="scr_seq_0786_T07GYM0101", textos="msg_0492_T07GYM0101",
+        constantes="event_T07GYM0101",
+        gente=[
+            ("oars", 13, 16, DERECHA, QUIETO, ["(El gigante respira muy despacio.", "Toda la torre tiembla.)"]),
+            ("moria", 15, 13, ABAJO, QUIETO, ["Moria: Kishishishi... ¿Trabajar?", "Que trabajen mis sombras."]),
+        ],
+        combates={"oars": ("LOTAD", 93, "FLAG_OP_080",
+                  ["(El gigante se levanta y tapa", "la luna.)"],
+                  ["(El gigante cae sentado. La", "sombra se le escapa.)"],
+                  ["(El gigante ni se ha enterado.)"],
+                  ["(El gigante ronca.)"]),
+                  "moria": ("BEAUTIFLY", 94, "FLAG_OP_077",
+                  ["Moria: Kishishishi... Tu sombra", "me vendrá muy bien."],
+                  ["Moria: ¡Mis sombras! ¡Se van", "todas a la vez!"],
+                  ["Moria: A dormir sin sombra."],
+                  ["Moria: No me molestes."])},
+        fases={"moria": [("BEAUTIFLY", ["(¡Moria se traga más sombras y", "vuelve a levantarse!)"])]},
+        requiere={"oars": (NUMERO_DE_JEFE["perona"], ["(El gigante duerme. Los fantasmas", "de la dama vigilan su sueño.)"]),
+                  "moria": (NUMERO_DE_JEFE["perona"], ["Moria: Kishishishi... Antes pasa", "por el cuarto de la dama."])},
+        carteles=[],
+        puertas=[((15, 24), "MAP_ROUTE_2", 3)],
+    ),
 }
 
 
@@ -2804,6 +2953,11 @@ VESTIDOS = {
     "MAP_PEWTER_GYM": ("MAP_MAHOGANY_GYM_ROOM_2", PROPIOS),
     "MAP_CERULEAN_GYM": ("MAP_ECRUTEAK_DANCE_THEATER", PROPIOS),
     "MAP_PALLET_TOWN_OAKS_LAB": ("MAP_SS_AQUA_CAPTAIN_ROOM", PROPIOS),
+    "MAP_ROUTE_2": ("MAP_NEW_BARK", PROPIOS + ("areaDataBank", "matrixId")),     # Isla Penumbra
+    "MAP_SAFFRON_GYM": ("MAP_NEW_BARK_ELMS_LAB_1F", PROPIOS),
+    "MAP_VIRIDIAN_ROUTE_1_GATEHOUSE": ("MAP_ECRUTEAK_DANCE_THEATER", PROPIOS),
+    "MAP_PEWTER_MUSEUM_OF_SCIENCE": ("MAP_DRAGONS_DEN_SHRINE", PROPIOS),
+    "MAP_CELADON_GYM": ("MAP_BELL_TOWER_ROOF", PROPIOS),
 }
 
 
@@ -2830,7 +2984,8 @@ def vestir_mapas(destino):
         nuevo.update({k: viejo[k] for k in propios if k in viejo})
         if mapa not in ("MAP_PALLET", "MAP_VIRIDIAN", "MAP_PEWTER", "MAP_CERULEAN", "MAP_VERMILION",
                         "MAP_LAVENDER", "MAP_FUCHSIA", "MAP_CELADON", "MAP_SAFFRON",
-                        "MAP_INDIGO_PLATEAU", "MAP_CINNABAR_ISLAND", "MAP_ROUTE_5", "MAP_ROUTE_1") and "mapsec" in propios:
+                        "MAP_INDIGO_PLATEAU", "MAP_CINNABAR_ISLAND", "MAP_ROUTE_5", "MAP_ROUTE_1",
+                        "MAP_ROUTE_2") and "mapsec" in propios:
             nuevo["mapsec"] = "MAPSEC_PALLET_TOWN"
         if mapa in ROTULO_DE_CUEVA:                  # las cuevas anuncian el sitio al entrar: el suyo
             nuevo["mapsec"] = ROTULO_DE_CUEVA[mapa]
@@ -2904,6 +3059,10 @@ def main(destino):
     nombre_de_mapa(destino, "Route 1", "Isla Carámbano")
     for mapa in ("MAP_PEWTER_GYM", "MAP_CERULEAN_GYM", "MAP_PALLET_TOWN_OAKS_LAB"):
         cambiar_zona(destino, mapa, "MAPSEC_ROUTE_1")
+    nombre_de_mapa(destino, "Route 2", "Isla Penumbra")
+    for mapa in ("MAP_SAFFRON_GYM", "MAP_VIRIDIAN_ROUTE_1_GATEHOUSE", "MAP_PEWTER_MUSEUM_OF_SCIENCE",
+                 "MAP_CELADON_GYM"):
+        cambiar_zona(destino, mapa, "MAPSEC_ROUTE_2")
     nombre_de_mapa(destino, "Lake of Rage", "Monte Remolino")
     nombre_de_mapa(destino, "Blackthorn City", "Cabo del Farero")
     si_no(destino)
@@ -2945,6 +3104,10 @@ def main(destino):
                    # Isla Carámbano
                    ("scr_seq_0413_R01_hdr", "event_R01"), ("scr_seq_0525_T03GYM0101_hdr", "event_T03GYM0101"),
                    ("scr_seq_0533_T04GYM0101_hdr", "event_T04GYM0101"), ("scr_seq_0513_T01R0301_hdr", "event_T01R0301"),
+                   # Isla Penumbra
+                   ("scr_seq_0414_R02_hdr", "event_R02"), ("scr_seq_0528_T03R0101_hdr", "event_T03R0101"),
+                   ("scr_seq_0522_T02R0401_hdr", "event_T02R0401"), ("scr_seq_0559_T07GYM0101_hdr", "event_T07GYM0101"),
+                   ("scr_seq_0602_T11GYM0101_hdr", "event_T11GYM0101"),
                    # Praderas del Anillo
                    ("scr_seq_0558_T07_hdr", "event_T07"), ("scr_seq_0569_T07R0201_hdr", "event_T07R0201"),
                    ("scr_seq_0570_T07R0202_hdr", "event_T07R0202"), ("scr_seq_0571_T07R0203_hdr", "event_T07R0203"),

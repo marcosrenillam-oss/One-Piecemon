@@ -627,8 +627,12 @@ INTERIORES = {"AZALEA_KURT_HOUSE": "SEQ_GS_C_TAMAMUSHI", "OLIVINE_CAFE": "SEQ_GS
               # Cabo Sentencia: el patio, la sala de juicios, el cuartel y el archivo
               "ROUTE_5": "SEQ_GS_C_YAMABUKI", "VIRIDIAN_POKEMART": "SEQ_GS_C_TOKIWA",
               "PEWTER_POKEMART": "SEQ_GS_C_KOGANE", "CERULEAN_BIKE_MANIAC_HOUSE": "SEQ_GS_C_HANADA",
-              "ROUTE_1": "SEQ_GS_D_KOORINONUKE", "PEWTER_GYM": "SEQ_GS_D_AJITO", "CERULEAN_GYM": "SEQ_GS_D_AJITO",
-              "PALLET_TOWN_OAKS_LAB": "SEQ_GS_C_NIBI"}
+              "ROUTE_1": "SEQ_GS_D_KOORINONUKE",
+              "ROUTE_2": "SEQ_GS_D_UNKNOWN_ISEKI", "PEWTER_GYM": "SEQ_GS_D_AJITO", "CERULEAN_GYM": "SEQ_GS_D_AJITO",
+              "PALLET_TOWN_OAKS_LAB": "SEQ_GS_C_NIBI",
+              # Isla Penumbra: la enfermería, el vestíbulo, el cuarto de la dama y la azotea
+              "SAFFRON_GYM": "SEQ_GS_D_AJITO", "VIRIDIAN_ROUTE_1_GATEHOUSE": "SEQ_GS_D_SHINTO",
+              "PEWTER_MUSEUM_OF_SCIENCE": "SEQ_GS_C_TAMAMUSHI", "CELADON_GYM": "SEQ_GS_D_CHAMPROAD"}
 
 
 def _muda():

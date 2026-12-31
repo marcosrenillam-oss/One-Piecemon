@@ -349,6 +349,8 @@ junto al muelle está la Marina de permiso:
 - **Koby**, **Helmeppo** y **Bogard** también quieren pelear.
 - Al ganar a Garp, Franky tiene listo tu barco nuevo: el **Thousand Sunny**. Sal al agua desde el
   muelle y lo verás, también en la travesía entre islas.
+- En ese momento **Franky se une a la banda** (nivel 89). Si en tu partida ya habías ganado a Garp
+  antes de este parche, no llega solo.
 
 
 ## Isla Carámbano (Ice Hunter)
@@ -367,3 +369,23 @@ nombre y trazado propios.
 - Más combates: Campacino, Brindo y el pingüino Domo en el exterior; Arbell, Salchow y Hockera en
   la pista.
 - Chopper, junto al muelle, cura a la banda.
+
+
+## Isla Penumbra (Thriller Bark)
+
+Sal de Isla Carámbano por levante. El mar lleva a **Isla Penumbra**, un barco tan grande que carga
+con su propio bosque, cementerio, jardín y mansión, siempre en penumbra (nivel máximo 94). El
+nombre y el trazado son propios.
+
+- Se atraca por la popa. La banda espera junto al muelle y Chopper cura.
+- En el bosque y el cementerio hay muertos con ganas de pelea: el espadachín, el capitán, el general
+  de la señora, el perro de tres cabezas, el soldado y, leyendo aparte, **Kuma** (solo después de
+  Moria).
+- La **enfermería** del doctor, al sur del camino (Cindry).
+- El **vestíbulo** de la mansión (Absalom y el samurái).
+- El **cuarto de la dama**, la casa del jardín: **Perona** (bandera la Aparición, nivel 93; después,
+  tope 94).
+- La **azotea**, por la puerta de la torre: el gigante **Oars** y **Moria** (bandera la Sombra,
+  nivel 94, con una segunda ronda; después, tope 95). Solo pelean si ya has ganado a Perona.
+- Al ganar a Moria, **Brook se une a la banda**.
+- Luffy gana un estado nuevo para la pulsera: **Luffy de Pesadilla** (desde el nivel 94).

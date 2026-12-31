@@ -2592,6 +2592,92 @@ def carambano():
                 bloqueos=p.bloqueos, adornos=a)
 
 
+def penumbra():
+    """Isla Penumbra, de diseño propio: un barco tan grande que lleva encima su bosque, su cementerio,
+    su jardín y, a proa, la mansión. Se atraca por la popa."""
+    p = Plano(4, 3, fondo="~")
+
+    def borde(z):
+        """Columnas [x0, x1) de la cubierta en la fila z: popa redonda a poniente y proa en punta."""
+        d = abs(z - 48)
+        return 16 + max(0, d - 24) * 2, int(122 - max(0, d - 8) * 1.3)
+
+    for z in range(14, 83):
+        x0, x1 = borde(z)
+        p.caja(x0, z, x1, z + 1, "Y")
+        if 16 <= z < 81:
+            a0, a1 = max(borde(z - 2)[0], borde(z + 2)[0], x0) + 1, min(borde(z - 2)[1], borde(z + 2)[1], x1) - 1
+            p.caja(a0, z, a1, z + 1, "d")
+            if 18 <= z < 79 and a1 - a0 > 8:
+                p.caja(a0 + 3, z, a1 - 3, z + 1, ".")
+    # el muelle de popa y la abertura en la borda
+    p.caja(2, 52, 21, 55, "=")
+    p.caja(16, 52, 21, 55, "d")
+    # los caminos: del muelle a la mansión, al cementerio y al jardín
+    p.caja(19, 52, 100, 55, ":")
+    p.caja(58, 30, 61, 52, ":")
+    p.caja(44, 30, 74, 32, ":")
+    p.caja(58, 55, 61, 68, ":")
+    p.caja(34, 36, 37, 52, ":")
+    p.caja(34, 55, 37, 68, ":")
+    # los claros: la playa del muelle, el del norte del bosque y el del sur
+    p.caja(20, 46, 32, 52, ":")
+    p.caja(20, 55, 32, 61, ":")
+    p.caja(29, 30, 43, 37, ":")
+    p.caja(29, 66, 43, 73, ":")
+    # el cementerio: calles de lápidas
+    p.caja(46, 22, 74, 48, ",", solo=".")
+    for z in (24, 28, 36, 40, 44):
+        for x in (48, 52, 56, 64, 68, 72):
+            if p.g[z][x] == ",":
+                p.objeto(ROCA_GRIS, x, z, huella=((-1, 0), (0, 0)))
+    for x in (45, 75):
+        for z in (24, 34, 44):
+            p.objeto(ESTATUA_BLANCA, x, z)
+    # el jardín de la señora: setos, flores y una fuente seca
+    p.valla(47, 60, 73, 74, puerta=(58, 60))
+    p.poner(59, 60, ":"), p.poner(60, 60, ":")
+    p.flores(49, 62, 71, 72, 0.45, 11)
+    p.caja(58, 60, 61, 68, ":")
+    p.caja(56, 66, 64, 70, "#")
+    p.objeto(PEDESTAL, 59, 72)
+    p.casa(CASA_TEJA_ROSA, 67, 68, "dama")
+    # la mansión, a proa, con su plaza
+    p.caja(86, 48, 108, 62, "#")
+    p.edificios.append((CASTILLO, 98.0, 44.0))
+    p.bloqueos.update((x, z) for x in range(91, 106) for z in range(36, 48))
+    p.puertas["mansion"] = (97, 48)
+    p.edificios.append((PUERTA, 98.126, 48.364))
+    p.bloqueos.update((x, 47) for x in (96, 97, 98, 99))
+    # la torre de la azotea y la enfermería del doctor
+    p.edificio(TORRE, 109.5, 40.0, 108, 38, 112, 43)
+    p.caja(106, 43, 114, 48, "#")
+    p.puertas["torre"] = (109, 43)
+    p.caja(76, 60, 86, 68, "#")
+    p.casa(CASA_PIZARRA, 80, 62, "clinica")
+    for x, z in ((88, 50), (105, 50), (88, 60), (105, 60), (24, 50), (24, 57), (44, 50), (44, 57), (76, 50),
+                 (76, 57)):
+        p.objeto(FAROL, x, z)
+    p.objeto(CARTEL, 27, 50)
+    p.objeto(CARTEL, 63, 33)
+    p.objeto(CARTEL, 92, 56)
+    # el bosque seco: árboles donde quede hierba
+    p.bosque(22, 18, 46, 80)
+    p.bosque(46, 16, 76, 22)
+    p.bosque(46, 76, 76, 80)
+    p.bosque(76, 18, 88, 46)
+    p.bosque(76, 70, 108, 80)
+    p.bosque(110, 44, 120, 66)
+    p.bosque(62, 56, 74, 58)
+    for x, z in ((27, 44), (39, 60), (33, 24), (41, 76), (78, 40), (82, 74), (90, 66), (104, 68)):
+        if p.g[z][x] == "." and (x, z) not in p.bloqueos:
+            p.objeto(TOCON, x, z)
+
+    return dict(nombre="Isla Penumbra", clave="penumbra", mapa=10, mapa_nombre="MAP_ROUTE_2",
+                matriz=None, ancho=4, alto=3, rejilla=p.rejilla(), edificios=p.edificios, puertas=p.puertas,
+                bloqueos=p.bloqueos)
+
+
 COSTA = 8          # casillas de bosque alrededor de cada isla antes de que empiece el mar
 
 
@@ -2689,11 +2775,12 @@ GRAND_LINE = [("map_matrix_0047_D27R0101", 3, enmarcar(whiskey_peak())),
               ("map_matrix_0014_D15R0103", 12, enmarcar(temporal())),
               ("map_matrix_0015_D17R0101", 13, enmarcar(azud())),
               ("map_matrix_0016_D17R0102", 14, enmarcar(sentencia())),
-              ("map_matrix_0017_D17R0103", 15, enmarcar(carambano()))]
+              ("map_matrix_0017_D17R0103", 15, enmarcar(carambano())),
+              ("map_matrix_0018_D17R0104", 16, enmarcar(penumbra()))]
 EDIFICIOS_DE_AREA = {2: 0, 3: 2, 4: 3, 5: 4, 8: 7, 6: 5, 9: 8, 7: 6,
-                     10: 9, 11: 10, 12: 11, 13: 12, 14: 13, 15: 14}
+                     10: 9, 11: 10, 12: 11, 13: 12, 14: 13, 15: 14, 16: 15}
 TEXTURAS_DE_AREA = {2: 2, 3: 3, 4: 4, 5: 5, 8: 8, 6: 6, 9: 9, 7: 7,
-                    10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15}
+                    10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16}
 # por dónde se cruza de un mundo al siguiente, en casillas del plano de cada isla (todo agua):
 # "llegada", donde aparece el barco que viene de la isla anterior (por el oeste);
 # "salida", donde aparece el que vuelve desde la isla siguiente (por el este)
@@ -2724,6 +2811,8 @@ GRAND_LINE[11][2]["llegada"] = (-6, 54)     # Cabo Sentencia: ante el embarcader
 GRAND_LINE[11][2]["salida"] = (133, 54)
 GRAND_LINE[12][2]["llegada"] = (-6, 54)     # Isla Carámbano: ante el muelle de poniente
 GRAND_LINE[12][2]["salida"] = (133, 54)
+GRAND_LINE[13][2]["llegada"] = (-6, 54)     # Isla Penumbra: por la popa, ante el muelle
+GRAND_LINE[13][2]["salida"] = (133, 54)
 
 
 def _mundo(islas):

@@ -662,6 +662,37 @@ ALTO.update({"accino": 31, "campacino": 28, "brindo": 28, "arbell": 28, "salchow
              "puzzle": 29, "jiro": 23, "fenix_a": 30, "fenix_b": 28, "fenix_c": 28, "fenix_d": 28, "cazador_a": 29,
              "cazador_b": 29, "cazador_c": 30, "domo": 19})
 
+# ---- el barco fantasma (Thriller Bark): de sus láminas ----
+# Brook y Lola: tres columnas y cuatro filas (arriba, izquierda, derecha, abajo)
+_cuatro("brook", "tb_brook", 1536, (450, 532, 614), (394, 486, 580, 296), (64, 92))
+_cuatro("lola", "tb_brook", 1536, (800, 882, 963), (393, 485, 575, 300), (78, 84))
+for _n, _y in (("moria", 232), ("perona", 456), ("absalom", 680), ("hogback", 904)):
+    _sueltas(_n, "tb_moria", 1536, {"derecha": (635, 693, 750, _y), "izquierda": (822, 878, 934, _y),
+                                    "abajo": (1001, 1057, 1114, _y), "arriba": (1186, 1241, 1297, _y)}, (56, 92))
+    SOMBRA_AZUL.discard(_n)                        # ropa morada: que no la borre
+# estos tienen los pasos en dos filas de dos: paso, quieto, paso
+for _n, _a, _b in (("oars", 232, 306), ("ryuma", 387, 460), ("kuma", 545, 618)):
+    DS[_n] = ("tb_oars", None, {d: [(_de(1536, (x2,))[0], _de(1536, (_a,))[0]), (_de(1536, (x1,))[0], _de(1536, (_a,))[0]),
+                                    (_de(1536, (x1,))[0], _de(1536, (_b,))[0])]
+                                for d, x1, x2 in (("abajo", 320, 380), ("arriba", 449, 506), ("izquierda", 566, 626),
+                                                  ("derecha", 678, 733))}, _de(1536, (58, 72)))
+# los zombis, del bestiario (filas: arriba, izquierda, derecha, abajo)
+for _n, _xs, _f in (("cindry", (273, 312, 348), (183, 257, 295, 219)), ("jigoro", (661, 697, 733), (183, 257, 295, 219)),
+                    ("john_z", (660, 697, 734), (642, 715, 752, 679)), ("general_z", (1045, 1082, 1120), (642, 715, 752, 679))):
+    _cuatro(_n, "tb_zombis", 1536, _xs, _f, (34, 35))
+    SOMBRA_AZUL.discard(_n)
+_cuatro("cerbero", "tb_zombis", 1536, (1045, 1083, 1120), (415, 495, 531, 455), (38, 38))
+_cuatro("soldado_z", "tb_zombis", 1536, (1435, 1472, 1507), (647, 722, 760, 685), (34, 36))
+SOMBRA_AZUL.discard("cerbero")
+SOMBRA_AZUL.discard("soldado_z")
+# los que no andan: la misma estampa mirando a donde mire
+for _n, _x, _y, _caja in (("risky_1", 595, 752, (56, 104)), ("risky_2", 746, 752, (56, 104))):
+    _sueltas(_n, "tb_brook", 1536, {d: (_x, _x, _x, _y) for d in FILAS_DS}, _caja)
+    SOMBRA_AZUL.discard(_n)
+ALTO.update({"brook": 31, "lola": 28, "moria": 32, "perona": 29, "absalom": 31, "hogback": 27, "oars": 32,
+             "ryuma": 29, "kuma": 32, "cindry": 25, "jigoro": 26, "john_z": 28, "general_z": 28,
+             "risky_1": 29, "risky_2": 29, "cerbero": 26, "soldado_z": 26})
+
 
 def limpiar(img):
     """Se queda con el dibujo principal (quita restos de rayas de la cuadrícula)."""
@@ -907,7 +938,10 @@ NUEVOS = ["zoro_al", "nami_al", "usopp_al", "sanji_al", "chopper_al", "vivi_al",
           "garp_v", "koby_v", "helmeppo_v", "bogard",
           # Ice Hunter
           "accino", "campacino", "brindo", "arbell", "salchow", "hockera", "lil", "puzzle", "jiro", "fenix_a",
-          "fenix_b", "fenix_c", "fenix_d", "cazador_a", "cazador_b", "cazador_c", "domo"]
+          "fenix_b", "fenix_c", "fenix_d", "cazador_a", "cazador_b", "cazador_c", "domo",
+          # Thriller Bark
+          "brook", "lola", "moria", "perona", "absalom", "hogback", "oars", "ryuma", "kuma", "cindry", "jigoro",
+          "john_z", "general_z", "cerbero", "soldado_z", "risky_1", "risky_2"]
 # En Jaya, el caballo de Doc Q y los animales del bosque salen de su dibujo de combate.
 DE_COMBATE.update({n: n for n in ("stronger", "escarabajo", "reptil", "southbird")})
 ALTO.update({"stronger": 30, "escarabajo": 24, "reptil": 24, "southbird": 26})

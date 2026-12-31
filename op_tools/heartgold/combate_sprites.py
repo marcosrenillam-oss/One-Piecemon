@@ -413,6 +413,24 @@ VARIOS.update({n: (_IHX, f, e) for n, f, e in (
     ("domo", (1362, 548, 1440, 627), (1448, 548, 1527, 627)))})
 
 
+_TB = os.path.join(AQUI, "..", "..", "heartgold", "laminas", "tb_")
+VARIOS.update({n: (_TB + lam, f, e) for n, lam, f, e in (
+    ("brook", "brook", (1046, 174, 1268, 373), (1316, 174, 1524, 373)),
+    ("moria", "moria", (336, 140, 455, 318), (458, 140, 590, 318)),
+    ("perona", "moria", (336, 362, 455, 540), (458, 362, 590, 540)),
+    ("absalom", "moria", (336, 590, 455, 766), (458, 590, 590, 766)),
+    ("oars", "oars", (770, 204, 960, 346), (965, 204, 1134, 346)),
+    ("ryuma", "oars", (775, 356, 932, 498), (958, 356, 1134, 498)),
+    ("kuma", "oars", (776, 514, 946, 662), (972, 514, 1142, 662)),
+    ("luffy_pesadilla", "oars", (770, 670, 958, 828), (966, 670, 1142, 828)),
+    ("cindry", "zombis", (10, 170, 113, 306), (114, 170, 207, 306)),
+    ("jigoro", "zombis", (390, 170, 489, 306), (494, 170, 588, 306)),
+    ("cerbero", "zombis", (772, 392, 892, 534), (890, 392, 992, 534)),
+    ("john_z", "zombis", (386, 636, 503, 772), (503, 636, 598, 772)),
+    ("general_z", "zombis", (780, 636, 892, 772), (894, 636, 994, 772)),
+    ("soldado_z", "zombis", (1188, 636, 1280, 772), (1286, 636, 1382, 772)))})
+
+
 def _anillo_recorte(lamina, caja, huecos=False, bajo=0.0):
     """Fuera el fondo liso del panel (azul noche o crema) y las motas sueltas."""
     claro = np.median(np.array(lamina.crop(caja))[0]) > 190          # panel crema o azul noche
@@ -831,6 +849,12 @@ def _piezas(clave, forma):
                 fr, es = (_sin_crema_baja(im) for im in (fr, es))
             if clave in ("nero", "jerry", "tbone", "franky"):
                 fr, es = (_sin_raya_suelo(im) for im in (fr, es))
+            return fr, es, {}
+        if VARIOS[clave][0].startswith(_TB):         # papel crema liso
+            lam = Image.open(VARIOS[clave][0] + ".webp").convert("RGB")
+            fr, es = (_anillo_recorte(lam, c, True, 0.0) for c in VARIOS[clave][1:])
+            if VARIOS[clave][0].endswith("zombis"):  # la sombra morada del suelo
+                fr, es = (_sin_sombra_azul(im) for im in (fr, es))
             return fr, es, {}
         if VARIOS[clave][0] in (_IHF, _IHX):
             lam = Image.open(VARIOS[clave][0] + ".webp").convert("RGB")
