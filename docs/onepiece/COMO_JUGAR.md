@@ -322,3 +322,18 @@ canales y puentes (nivel máximo 87).
   taberna, y Wanze, Nero, T Bone y Jerry a lo largo del andén del tren.
 - Chopper, junto al muelle, cura a la banda.
 
+
+## Cabo Sentencia (Enies Lobby)
+
+Desde Puerto Azud, sal por levante con el barco (rodea el andén del tren). El mar lleva a **Cabo
+Sentencia**, el patio de justicia de la Marina (nivel máximo 89).
+
+- Ante el tribunal, pasado el puente del foso, espera **Jabra** (bandera el Lobo, nivel 88, con
+  segunda forma; después, tope 89).
+- En la pasarela del faro, al este, espera **Lucci** (bandera el Fallo, nivel 89, con forma híbrida;
+  después, tope 90). Es el combate más duro hasta ahora: lleva a la banda completa.
+- Más combates: Blueno y Fukurou en el patio, Kaku junto a la torre, Spandam en la sala de juicios,
+  Kumadori en el cuartel y Kalifa en el archivo de la torre.
+- Chopper, junto a la pasarela, cura a la banda.
+- Del cuartel se sale por la escalera: camina hacia la derecha.
+- Con la PULSERA, Chopper tiene un estado nuevo desde el nivel 80: **Monster Point**.

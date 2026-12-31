@@ -623,7 +623,10 @@ INTERIORES = {"AZALEA_KURT_HOUSE": "SEQ_GS_C_TAMAMUSHI", "OLIVINE_CAFE": "SEQ_GS
               "CERULEAN_WEST_HOUSE": "SEQ_GS_D_KOUEN",
               # Puerto Azud: la ciudad, el despacho, el taller y la taberna
               "CINNABAR_ISLAND": "SEQ_GS_C_ASAGI", "VERMILION_POKEMART": "SEQ_GS_C_KIKYOU",
-              "CERULEAN_POKEMART": "SEQ_GS_C_KUCHIBA", "LAVENDER_POKEMART": "SEQ_GS_C_TAMAMUSHI"}
+              "CERULEAN_POKEMART": "SEQ_GS_C_KUCHIBA", "LAVENDER_POKEMART": "SEQ_GS_C_TAMAMUSHI",
+              # Cabo Sentencia: el patio, la sala de juicios, el cuartel y el archivo
+              "ROUTE_5": "SEQ_GS_C_YAMABUKI", "VIRIDIAN_POKEMART": "SEQ_GS_C_TOKIWA",
+              "PEWTER_POKEMART": "SEQ_GS_C_KOGANE", "CERULEAN_BIKE_MANIAC_HOUSE": "SEQ_GS_C_HANADA"}
 
 
 def _muda():

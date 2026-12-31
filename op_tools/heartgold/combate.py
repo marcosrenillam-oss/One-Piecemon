@@ -313,6 +313,16 @@ ESPECIES.update({
     "YANMA": _jefe("NERO", "nero", 70, (85, 100, 70, 80, 65, 110), (LUCHA, NORMAL), 200),
     "WOOPER": _jefe("T BONE", "tbone", 76, (100, 115, 95, 70, 70, 75), (ACERO, ACERO), 220),
     "MURKROW": _jefe("JERRY", "jerry", 74, (100, 105, 80, 45, 70, 85), (LUCHA, NORMAL), 200),
+    # Enies Lobby
+    "MISDREAVUS": _jefe("JABRA", "jabra", 74, (100, 110, 90, 90, 60, 85), (LUCHA, SINIESTRO), 240),
+    "TEDDIURSA": _jefe("JABRA", "jabra_lobo", 78, (105, 118, 90, 95, 65, 90), (SINIESTRO, LUCHA), 250),
+    "SLUGMA": _jefe("LUCCI", "lucci_neg", 74, (100, 118, 88, 90, 80, 115), (LUCHA, SINIESTRO), 255),
+    "SWINUB": _jefe("LUCCI", "lucci_hib", 78, (110, 126, 95, 80, 85, 115), (SINIESTRO, LUCHA), 255),
+    "HERACROSS": _jefe("KAKU", "kaku_jirafa", 78, (110, 115, 90, 60, 80, 80), (LUCHA, NORMAL), 220),
+    "CORSOLA": _jefe("KUMADORI", "kumadori", 76, (105, 95, 95, 60, 75, 85), (LUCHA, NORMAL), 220),
+    "REMORAID": _jefe("FUKUROU", "fukurou", 72, (115, 100, 95, 60, 80, 75), (LUCHA, ACERO), 220),
+    "DELIBIRD": _jefe("SPANDAM", "spandam", 72, (70, 55, 55, 45, 50, 55), (SINIESTRO, NORMAL), 160),
+    "SHUCKLE": _jefe("FUNKFREED", "funkfreed", 62, (120, 110, 100, 45, 50, 65), (ACERO, NORMAL), 220),
 })
 for _hueco, _sabe in (("MUNCHLAX", ("Coup de Vent", "Golpe de Pistón", "Strong Hammer", "Weapons Left")),
                       ("RIOLU", ("Anzuelo y Plomo", "Lanzamiento", "Round Turn", "Cuerda Rápida")),
@@ -324,7 +334,15 @@ for _hueco, _sabe in (("MUNCHLAX", ("Coup de Vent", "Golpe de Pistón", "Strong 
                       ("SUNKERN", ("Ramen Kenpo", "Látigo de Ramen", "Puño con Ramen", "Lluvia de Fideos")),
                       ("YANMA", ("Rankyaku", "Patada Lateral", "Doble Rankyaku", "Golpe Fugaz")),
                       ("WOOPER", ("Tajo Cruzado", "Corte de Proa", "Corte Lejano", "Estocada")),
-                      ("MURKROW", ("Uppercut", "Directo", "Doble Gancho", "Ráfaga de Jabs"))):
+                      ("MURKROW", ("Uppercut", "Directo", "Doble Gancho", "Ráfaga de Jabs")),
+                      ("MISDREAVUS", ("Jusshigan", "Garra de Viento", "Patada Alta", "Tekkai")),
+                      ("TEDDIURSA", ("Garras en Cruz", "Colmillo Aéreo", "Rankyaku", "Jusshigan")),
+                      ("SLUGMA", ("Shigan", "Rankyaku", "Golpe Rápido", "Tekkai")),
+                      ("SWINUB", ("Shigan Feral", "Embate Felino", "Garra Feral", "Rankyaku")),
+                      ("CORSOLA", ("Shishi Shigan", "Látigo de Pelo", "León de Pelo", "Patada Molino")),
+                      ("REMORAID", ("Jugon", "Tekkai Dama", "Hoja Aérea", "Combo de Puños")),
+                      ("DELIBIRD", ("Sablazo", "Estocada Torpe", "Berrinche", "Señalar")),
+                      ("SHUCKLE", ("Trompazo", "Sable Mayor", "Temblor", "Extender Sable"))):
     ESPECIES[_hueco]["sabe"] = _sabe
 
 # (en la pelea usa cuatro concretas de las suyas, no las últimas que tocan por nivel)
@@ -341,7 +359,8 @@ ESPECIES_JEFE = ("SQUIRTLE", "WARTORTLE", "BLASTOISE", "CATERPIE", "METAPOD", "B
                  "TENTACRUEL", "GEODUDE", "GRAVELER", "GOLEM", "PONYTA", "RAPIDASH", "HORSEA", "SEADRA", "GOLDEEN",
                  "VAPOREON", "FLAREON", "PORYGON", "OMANYTE", "OMASTAR", "KABUTO",
                  "LEDYBA", "LEDIAN", "SPINARAK", "XATU", "AZURILL", "BUDEW", "ELEKID", "HAPPINY",
-                 "MUNCHLAX", "MANTYKE", "HOPPIP")
+                 "MUNCHLAX", "MANTYKE", "HOPPIP",
+                 "MISDREAVUS", "TEDDIURSA", "SLUGMA", "SWINUB")
 for _hueco in ESPECIES_JEFE:
     ESPECIES[_hueco]["stats"] = tuple(min(255, x * 6 // 5) for x in ESPECIES[_hueco]["stats"])
 pulsera.especies(ESPECIES)     # los estados de la PULSERA
@@ -798,6 +817,9 @@ def iconos(phg, numeros):
 
 
 def sprites(phg, numeros):
+    import vestuario                                            # los trajes usan huecos propios (202-212)
+    pisados = sorted(set(numeros[h] for h in ESPECIES) & set(n for _, n, _, _ in vestuario.ROPA))
+    assert not pisados, ("personajes en huecos del BAÚL (se verían con el traje)", pisados)
     ruta, alturas, fnt = _narc(phg, "files/poketool/pokegra/height.narc")
     for hueco, esp in ESPECIES.items():
         n = numeros[hueco]

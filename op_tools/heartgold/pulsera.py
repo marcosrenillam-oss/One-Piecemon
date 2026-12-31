@@ -44,6 +44,8 @@ ESTADOS = (
      ["¡{0} cambia a su\n", "HORN POINT!"]),
     ("MEOWTH", "WEEZING", "ARM", "chopper_arm", 72, 68, (180, 130, 110, 120, 120),
      ["¡{0} cambia a su\n", "ARM POINT!"]),
+    ("MEOWTH", "SNEASEL", "MONSTER", "chopper_monster", 80, 88, (200, 150, 110, 150, 150),
+     ["¡{0} pierde el control!\n", "¡MONSTER POINT!"]),
 )
 
 

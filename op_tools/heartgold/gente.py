@@ -39,7 +39,8 @@ JEFES = [("higuma", "foosha", "Higuma"), ("alvida", "alvida", "Alvida"), ("morga
          ("jonathan", "cormoran", "Jonathan"), ("foxy", "anillo", "Foxy"),
          ("tatsu", "duermevela", "Tatsu"),
          ("kiba", "temporal", "Kibagaeru"), ("kuzan", "temporal", "Kuzan"),
-         ("franky", "azud", "Franky"), ("lucci", "azud", "Lucci")]
+         ("franky", "azud", "Franky"), ("lucci", "azud", "Lucci"),
+         ("jabra", "sentencia", "Jabra"), ("lucci_el", "sentencia", "Lucci")]
 NUMERO_DE_JEFE = {j: k for k, (j, _, _) in enumerate(JEFES)}
 JEFE_DE_ISLA = {isla: k for k, (_, isla, _) in enumerate(JEFES)}
 
@@ -154,6 +155,12 @@ MUNECO.update({n + "_w7": MUNECO[n] for n in ("zoro", "nami", "usopp", "sanji", 
                "vecina", "nino", "nina", "marinero", "vendedora", "carpintero", "comerciante")})
 MUNECO.update({n: "SPRITE_OP_" + n.upper() for n in ("franky", "paulie", "lucci", "kaku", "kalifa", "blueno",
                "wanze", "nero", "tbone", "jerry", "zambai", "kiwi", "mozu", "iceburg")})
+# Cabo Sentencia: la banda como siempre (Usopp, con la máscara); los agentes, de sus láminas
+MUNECO.update({n + "_el": MUNECO[n] for n in ("zoro", "nami", "usopp", "sanji", "chopper", "robin", "franky",
+               "marine", "marinero", "kaku", "kalifa", "blueno", "funkfreed") if n in MUNECO})
+MUNECO.update({n: "SPRITE_OP_" + n.upper() for n in ("jabra", "kumadori", "fukurou", "spandam")})
+MUNECO.update({"funkfreed_el": "SPRITE_OP_FUNKFREED", "lucci_el": "SPRITE_OP_LUCCI_NEG"})
+MUNECO.update({"guardia%d_el" % k: MUNECO["marinero"] for k in (1, 2, 3)})
 # Bastión Cormorán: los repetidos comparten figura
 MUNECO.update({"%s%d" % (n, k): MUNECO[n] for n, k in (("centinela", 2), ("centinela", 3), ("marino_nv", 2),
                ("marino_nv", 3), ("marino_nv", 4), ("marino_nv", 5), ("oficial_nv", 2), ("oficial_nv", 3),
@@ -181,6 +188,7 @@ AN = puertas_del_plano("anillo")
 DU = puertas_del_plano("duermevela")
 TE = puertas_del_plano("temporal")
 W7 = puertas_del_plano("azud")
+EL = puertas_del_plano("sentencia")
 # para la cinemática de viaje (viaje.py): el número de cada isla
 ORDEN = [i["clave"] for i in ISLAS]
 ORDEN_DE_MAPA = {i["mapa_nombre"]: n for n, i in enumerate(ISLAS)}
@@ -2038,6 +2046,112 @@ MAPAS = {
         carteles=[],
         puertas=[((5, 10), "MAP_CINNABAR_ISLAND", 2)],
     ),
+    "sentencia": dict(                                 # Cabo Sentencia, el patio del tribunal
+        eventos="010_R05", guion="scr_seq_0179_R05", textos="msg_0329_R05", constantes="event_R05",
+        gente=[
+            # la banda, en el embarcadero
+            ("zoro_el", 24, 50, DERECHA, QUIETO, ["Zoro: El que lleve espada,", "que se ponga en mi camino."]),
+            ("nami_el", 27, 54, DERECHA, MIRA, ["Nami: El foso y las pasarelas", "solo dejan un camino."]),
+            ("usopp_el", 25, 48, ABAJO, MIRA, ["Usopp: ¡Yo cubro desde aquí!", "Desde muy, muy atrás."]),
+            ("sanji_el", 30, 49, DERECHA, MIRA, ["Sanji: Nadie toca a los míos", "con un traje tan mal planchado."]),
+            ("chopper_el", 24, 56, DERECHA, MIRA, ["Chopper: Traigo vendas de sobra.", "¡Que no hagan falta!"]),
+            ("robin_el", 30, 57, ARRIBA, MIRA, ["Robin: Esta vez no voy a", "quedarme mirando."]),
+            ("franky_el", 32, 55, DERECHA, MIRA, ["Franky: ¡Suuuper patio! Cabe", "un astillero entero."]),
+            # los guardias
+            ("guardia1_el", 45, 51, IZQUIERDA, MIRA, ["Guardia: Hoy no se juzga a nadie.", "... ¿Me estáis oyendo?"]),
+            ("guardia2_el", 70, 70, ARRIBA, MIRA, ["Guardia: Llevo tres turnos aquí.", "Haced como si no me veis."]),
+            ("guardia3_el", 80, 44, IZQUIERDA, MIRA, ["Guardia: El tribunal está al", "otro lado del foso."]),
+            # los agentes del patio
+            ("blueno_el", 57, 43, ABAJO, QUIETO, ["Blueno: Las puertas se abren", "cuando yo quiero."]),
+            ("fukurou", 93, 43, ABAJO, QUIETO, ["Fukurou: ¡Chapapá! Lo que me", "cuentes lo sabrá todo el cabo."]),
+            ("kaku_el", 83, 76, ABAJO, QUIETO, ["Kaku: La torre es mía. Desde", "arriba se ve todo el patio."]),
+            ("jabra", 75, 34, ABAJO, QUIETO, ["Jabra: Ante el tribunal mando", "yo, novatos."]),
+            # el faro del islote
+            ("lucci_el", 118, 52, IZQUIERDA, QUIETO, ["Lucci: La pasarela termina aquí.", "Para vosotros también."]),
+        ],
+        cura=("chopper_el",),
+        combates={"blueno_el": ("AIPOM", 86, "FLAG_OP_058",
+                  ["Blueno: Otra vez vosotros.", "Esta puerta no tiene barra."],
+                  ["Blueno: Pasad. No he visto nada."],
+                  ["Blueno: Puerta cerrada."],
+                  ["Blueno: Hoy no sirvo copas."]),
+                  "fukurou": ("REMORAID", 86, "FLAG_OP_059",
+                  ["Fukurou: ¡Chapapá! Vamos a", "medir cuánto aguantas."],
+                  ["Fukurou: Ese número no me salía", "en las cuentas..."],
+                  ["Fukurou: ¡Lo sabrá todo el mundo!"],
+                  ["Fukurou: Me callo. Un ratito."]),
+                  "kaku_el": ("SKIPLOOM", 87, "FLAG_OP_060",
+                  ["Kaku: Estreno fruta. Aún no le", "cojo el tranquillo."],
+                  ["Kaku: El cuello me pesa. Tú", "ganas este asalto."],
+                  ["Kaku: Buen estreno."],
+                  ["Kaku: Volveré a las alturas."]),
+                  "jabra": ("MISDREAVUS", 88, "FLAG_OP_056",
+                  ["Jabra: ¿Quién manda aquí?", "¡El lobo del cabo!"],
+                  ["Jabra: Me has pillado con la", "guardia baja... solo eso."],
+                  ["Jabra: Vuelve cuando muerdas."],
+                  ["Jabra: No lo cuentes por ahí."]),
+                  "lucci_el": ("SLUGMA", 89, "FLAG_OP_057",
+                  ["Lucci: Otra vez tú. Esta vez no", "hay ventana por la que mirar."],
+                  ["Lucci: ... La justicia tendrá que", "esperar."],
+                  ["Lucci: Era lo esperado."],
+                  ["Lucci: (Mira el mar en silencio.)"])},
+        fases={"jabra": [("TEDDIURSA", ["(¡Jabra enseña los colmillos", "y se vuelve lobo!)"])],
+               "kaku_el": [("HERACROSS", ["(¡A Kaku le crece el cuello", "de golpe!)"])],
+               "lucci_el": [("SWINUB", ["(¡La camisa de Lucci revienta:", "el leopardo sale entero!)"])]},
+        carteles=[
+            (21, 50, ["CABO SENTENCIA", "Quien entra, espera su fallo."]),
+            (71, 30, ["TRIBUNAL DEL CABO", "Silencio, por favor."]),
+            (96, 53, ["PASARELA DEL FARO", "Sin salida."]),
+        ],
+        puertas=[(EL["tribunal"], "MAP_VIRIDIAN_POKEMART", 0),
+                 (EL["cuartel"], "MAP_PEWTER_POKEMART", 0),
+                 (EL["torre"], "MAP_CERULEAN_BIKE_MANIAC_HOUSE", 0)],
+    ),
+    "tribunal_el": dict(                               # la sala de juicios
+        eventos="452_T02FS0101", guion="scr_seq_0742_T02FS0101", textos="msg_0453_T02FS0101",
+        constantes="event_T02FS0101",
+        gente=[
+            ("spandam", 7, 12, ABAJO, QUIETO, ["Spandam: ¡Fuera de mi sala!"]),
+            ("funkfreed_el", 11, 13, IZQUIERDA, QUIETO, ["(El elefante resopla, muy", "contento de no ser un sable.)"]),
+        ],
+        combates={"spandam": ("DELIBIRD", 85, "FLAG_OP_063",
+                  ["Spandam: ¡Yo soy el director!", "¡Guardias! ... ¿Guardias?"],
+                  ["Spandam: ¡Ay! ¡Esto va a", "constar en mi informe!"],
+                  ["Spandam: ¡Lo sabía! ¡Soy genial!"],
+                  ["Spandam: ¡No me toques!"])},
+        fases={"spandam": [("SHUCKLE", ["Spandam: ¡Sable, haz algo!", "¡Conviértete ya!"])]},
+        carteles=[],
+        puertas=[((7, 17), "MAP_ROUTE_5", 0)],
+    ),
+    "cuartel_el": dict(                                # el pasillo del cuartel
+        eventos="427_T03FS0101", guion="scr_seq_0751_T03FS0101", textos="msg_0461_T03FS0101",
+        constantes="event_T03FS0101",
+        gente=[
+            ("kumadori", 25, 6, ABAJO, QUIETO, ["Kumadori: ¡Yoyoi! ¿Quién osa", "pisar mi escenario?"]),
+        ],
+        combates={"kumadori": ("CORSOLA", 87, "FLAG_OP_061",
+                  ["Kumadori: ¡Yooo-yoi! ¡Que suba", "el telón y empiece el duelo!"],
+                  ["Kumadori: ¡Qué deshonra, madre!", "Cae el telón..."],
+                  ["Kumadori: ¡Aplausos!"],
+                  ["Kumadori: Déjame ensayar."])},
+        carteles=[],
+        puertas=[((28, 4), "MAP_ROUTE_5", 1)],
+    ),
+    "torre_el": dict(                                  # el archivo de la torre
+        eventos="387_T04R0401", guion="scr_seq_0766_T04R0401", textos="msg_0474_T04R0401",
+        constantes="event_T04R0401",
+        gente=[
+            ("kalifa_el", 6, 5, ABAJO, QUIETO, ["Kalifa: El archivo no se toca."]),
+            ("marinero_el", 11, 8, IZQUIERDA, MIRA, ["Archivero: Sellos, actas y polvo.", "Mucho polvo."]),
+        ],
+        combates={"kalifa_el": ("JUMPLUFF", 86, "FLAG_OP_062",
+                  ["Kalifa: Sin permiso no se lee", "ni una línea. Fuera."],
+                  ["Kalifa: Consulta lo que quieras.", "Yo no he estado aquí."],
+                  ["Kalifa: Expediente cerrado."],
+                  ["Kalifa: No desordenes nada."])},
+        carteles=[],
+        puertas=[((9, 11), "MAP_ROUTE_5", 2)],
+    ),
 }
 
 
@@ -2527,6 +2641,10 @@ VESTIDOS = {
     "MAP_VERMILION_POKEMART": ("MAP_SS_AQUA_CAPTAIN_ROOM", PROPIOS),
     "MAP_CERULEAN_POKEMART": ("MAP_AZALEA_CHARCOAL_KILN", PROPIOS),
     "MAP_LAVENDER_POKEMART": ("MAP_OLIVINE_CAFE", PROPIOS),
+    "MAP_ROUTE_5": ("MAP_NEW_BARK", PROPIOS + ("areaDataBank", "matrixId")),     # Cabo Sentencia
+    "MAP_VIRIDIAN_POKEMART": ("MAP_ECRUTEAK_DANCE_THEATER", PROPIOS),
+    "MAP_PEWTER_POKEMART": ("MAP_GOLDENROD_TUNNEL_WAREHOUSE", PROPIOS),
+    "MAP_CERULEAN_BIKE_MANIAC_HOUSE": ("MAP_SS_AQUA_CAPTAIN_ROOM", PROPIOS),
 }
 
 
@@ -2553,7 +2671,7 @@ def vestir_mapas(destino):
         nuevo.update({k: viejo[k] for k in propios if k in viejo})
         if mapa not in ("MAP_PALLET", "MAP_VIRIDIAN", "MAP_PEWTER", "MAP_CERULEAN", "MAP_VERMILION",
                         "MAP_LAVENDER", "MAP_FUCHSIA", "MAP_CELADON", "MAP_SAFFRON",
-                        "MAP_INDIGO_PLATEAU", "MAP_CINNABAR_ISLAND") and "mapsec" in propios:
+                        "MAP_INDIGO_PLATEAU", "MAP_CINNABAR_ISLAND", "MAP_ROUTE_5") and "mapsec" in propios:
             nuevo["mapsec"] = "MAPSEC_PALLET_TOWN"
         if mapa in ROTULO_DE_CUEVA:                  # las cuevas anuncian el sitio al entrar: el suyo
             nuevo["mapsec"] = ROTULO_DE_CUEVA[mapa]
@@ -2621,6 +2739,9 @@ def main(destino):
     nombre_de_mapa(destino, "Cinnabar Island", "Puerto Azud")
     for mapa in ("MAP_VERMILION_POKEMART", "MAP_CERULEAN_POKEMART", "MAP_LAVENDER_POKEMART"):
         cambiar_zona(destino, mapa, "MAPSEC_CINNABAR_ISLAND")
+    nombre_de_mapa(destino, "Route 5", "Cabo Sentencia")
+    for mapa in ("MAP_VIRIDIAN_POKEMART", "MAP_PEWTER_POKEMART", "MAP_CERULEAN_BIKE_MANIAC_HOUSE"):
+        cambiar_zona(destino, mapa, "MAPSEC_ROUTE_5")
     nombre_de_mapa(destino, "Lake of Rage", "Monte Remolino")
     nombre_de_mapa(destino, "Blackthorn City", "Cabo del Farero")
     si_no(destino)
@@ -2656,6 +2777,9 @@ def main(destino):
                    ("scr_seq_0582_T08GYM0101_hdr", "event_T08GYM0101"), ("scr_seq_0585_T08R0201_hdr", "event_T08R0201"),
                    ("scr_seq_0586_T08R0401_hdr", "event_T08R0401"), ("scr_seq_0587_T08R0601_hdr", "event_T08R0601"),
                    ("scr_seq_0606_T11R0501_hdr", "event_T11R0501"), ("scr_seq_0613_T11R0801_hdr", "event_T11R0801"),
+                   # Cabo Sentencia
+                   ("scr_seq_0424_R05_hdr", "event_R05"), ("scr_seq_0515_T02FS0101_hdr", "event_T02FS0101"),
+                   ("scr_seq_0524_T03FS0101_hdr", "event_T03FS0101"), ("scr_seq_0539_T04R0401_hdr", "event_T04R0401"),
                    # Praderas del Anillo
                    ("scr_seq_0558_T07_hdr", "event_T07"), ("scr_seq_0569_T07R0201_hdr", "event_T07R0201"),
                    ("scr_seq_0570_T07R0202_hdr", "event_T07R0202"), ("scr_seq_0571_T07R0203_hdr", "event_T07R0203"),

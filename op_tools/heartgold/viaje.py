@@ -39,6 +39,7 @@ ROTULO = {
     "duermevela": "Rumbo a Duermevela",
     "temporal": "Rumbo a la Cala",
     "azud": "Rumbo a Puerto Azud",
+    "sentencia": "Rumbo a Cabo Sentencia",
 }
 # sitio que ocupa cada isla en la carta
 CARTA = {
@@ -51,6 +52,7 @@ CARTA = {
     "duermevela": (174, 108),
     "temporal": (210, 130),
     "azud": (188, 84),
+    "sentencia": (170, 64),
 }
 
 
@@ -473,6 +475,15 @@ def isla_azud(im, c):
     d.rectangle((c - 18, 126, c + 18, 129), fill=(196, 196, 204), outline=(96, 96, 112))
     _bosque(im, c, -108, -84, 118, paso=13)
     _bosque(im, c, 90, 112, 118, paso=13)
+
+def isla_sentencia(im, c):
+    _suelo(im, c, 122, "grass01gs")
+    for x, m, y, e in ((-64, 249, 116, 0.34), (0, 146, 114, 0.34), (64, 249, 116, 0.34), (92, 113, 122, 0.36)):
+        _pon(im, _edificio(m, e), c + x, y)
+    d = ImageDraw.Draw(im)                                                     # el foso y su puente
+    d.rectangle((c - 56, 124, c + 56, 129), fill=(72, 144, 224))
+    d.rectangle((c - 7, 122, c + 7, 131), fill=(196, 196, 204), outline=(96, 96, 112))
+    _bosque(im, c, -108, -84, 118, paso=13)
 
 
 def isla(clave):

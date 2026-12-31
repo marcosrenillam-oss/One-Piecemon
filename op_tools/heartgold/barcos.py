@@ -8,6 +8,8 @@ import barcos3d
 # dónde amarra cada uno (casillas del plano de su isla): (barco, x, z, lo que se lee)
 _PESCA = ["Una barca de pesca.", "Huele a sardina."]
 PUERTOS = {
+    "azud": [("pesquero", 112, 80, ["Una barca del astillero,", "recién calafateada."])],
+    "sentencia": [("marina", 22, 80, ["Un buque de la Marina.", "Nadie vigila la pasarela."])],
     "foosha": [("redforce", 38, 32, ["El Red Force, el barco de los", "Piratas del Pelirrojo."]),
                ("pesquero", 22, 29, _PESCA)],
     "shells": [("marina", 23, 56, ["Un buque de la Marina.", "Lo vigilan día y noche."])],

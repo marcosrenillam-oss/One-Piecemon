@@ -320,6 +320,14 @@ RECUERDOS = [
          "Luffy: ¡Suena a gato!"],
         ["Makino: Así sé que alguien ha", "vuelto a casa sin tener que", "levantar la vista.", "",
          "Desde entonces la abro fuerte."]]),
+    (prado, [(LUFFY, 120, 172, 3, 4)], "La cometa", [
+        ["Una tarde de mucho viento.", "", "Luffy: ¡Si la suelto se va", "a otra isla!"],
+        ["Makino: Pues no la sueltes.", "Luffy: Es que quiere ir.", "",
+         "Me quedé sin cometa.", "Ella sí que llegó lejos."]]),
+    (cocina, [(MAKINO, 110, 170, 3, 4), (LUFFY, 168, 176, 2, 8)], "La sopa fría", [
+        ["Volví tardísimo y la sopa", "ya estaba fría.", "", "Makino: Te la caliento."],
+        ["Luffy: Fría también está rica.", "Makino: Mentiroso.", "",
+         "Me la calentó igual y se sentó", "conmigo sin decir nada."]]),
 ]
 
 

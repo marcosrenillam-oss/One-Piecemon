@@ -624,6 +624,22 @@ ALTO.update({"franky": 30, "paulie": 28, "lucci": 29, "lucci_leo": 30, "kaku": 2
              "wanze": 28, "nero": 28, "tbone": 32, "jerry": 31})
 
 
+# ---- Enies Lobby: Jabra, Kumadori, Fukurou, Spandam, Lucci de negro y el elefante del sable ----
+_sueltas("jabra", "el_agentes", 1536, {"abajo": (543, 612, 678, 638), "derecha": (543, 612, 678, 681),
+                                       "arriba": (543, 612, 678, 722), "izquierda": (543, 612, 678, 765)}, (46, 42))
+for _n, _f in (("kumadori", (198, 258, 318, 380)), ("fukurou", (495, 556, 617, 676)),
+               ("spandam", (793, 857, 916, 971))):
+    _sueltas(_n, "el_cp9", 1536, {d: (753, 829, 903, y) for d, y in
+                                  zip(("abajo", "izquierda", "derecha", "arriba"), _f)}, (62, 60))
+_sueltas("lucci_neg", "el_lucci", 1774, {"abajo": (255, 336, 424, 190), "arriba": (533, 618, 700, 190),
+                                         "izquierda": (808, 885, 965, 190), "derecha": (1080, 1165, 1248, 190)},
+         (80, 148))
+_sueltas("funkfreed", "el_funk", 1774, {"abajo": (333, 453, 573, 547), "arriba": (710, 830, 955, 547),
+                                        "izquierda": (1065, 1215, 1360, 547), "derecha": (1468, 1585, 1705, 547)},
+         (134, 138))
+ALTO.update({"jabra": 29, "kumadori": 30, "fukurou": 28, "spandam": 29, "lucci_neg": 29, "funkfreed": 30})
+
+
 def limpiar(img):
     """Se queda con el dibujo principal (quita restos de rayas de la cuadrícula)."""
     a = np.array(img)
@@ -862,7 +878,9 @@ NUEVOS = ["zoro_al", "nami_al", "usopp_al", "sanji_al", "chopper_al", "vivi_al",
           "tatsu", "tatsu_g", "drim", "lira", "maro", "tejedora", "selo", "kiba", "pira",
           "pirb", "muja", "mujb", "cangrejo", "kuzan",
           # Water Seven
-          "franky", "paulie", "lucci", "lucci_leo", "kaku", "kalifa", "blueno", "wanze", "nero", "tbone", "jerry", "zambai", "kiwi", "mozu", "iceburg"]
+          "franky", "paulie", "lucci", "lucci_leo", "kaku", "kalifa", "blueno", "wanze", "nero", "tbone", "jerry", "zambai", "kiwi", "mozu", "iceburg",
+          # Enies Lobby
+          "jabra", "kumadori", "fukurou", "spandam", "lucci_neg", "funkfreed"]
 # En Jaya, el caballo de Doc Q y los animales del bosque salen de su dibujo de combate.
 DE_COMBATE.update({n: n for n in ("stronger", "escarabajo", "reptil", "southbird")})
 ALTO.update({"stronger": 30, "escarabajo": 24, "reptil": 24, "southbird": 26})

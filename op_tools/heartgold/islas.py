@@ -2424,8 +2424,6 @@ def azud():
     p.edificio(NAVE_AZUL, 86.0, 68.0, 81, 66, 92, 71)
     p.caja(79, 76, 106, 82, "A")                                 # la dársena, abierta al mar por levante
     p.objeto(BARCA, 101, 80, huella=((-1, 0), (0, 0), (1, 0)))   # fuera de la vista de quien pasea
-    p.edificios.append((BARCO_DEL_JUEGO, 116.0, 80.5, MAR_DEL_MUNDO))   # el barco recién botado
-    p.bloqueos.update((x, z) for x in range(108, 124) for z in range(75, 85))
 
     # ---- faroles, árboles, flores y rocas
     for x, z in ((35, 38), (53, 38), (66, 38), (87, 38), (35, 60), (53, 60), (67, 60), (87, 60),
@@ -2444,6 +2442,75 @@ def azud():
         p.poner(x, z, "R")
 
     return dict(nombre="Puerto Azud", clave="azud", mapa=57, mapa_nombre="MAP_CINNABAR_ISLAND",
+                matriz=None, ancho=4, alto=3, rejilla=p.rejilla(), edificios=p.edificios, puertas=p.puertas,
+                bloqueos=p.bloqueos, adornos=[])
+
+
+def sentencia():
+    """Cabo Sentencia, de diseño propio: un tribunal blanco al norte de un patio enorme rodeado de
+    foso, el cuartel y la torre de vigía al sur, y un faro en un islote al final de la pasarela."""
+    p = Plano(4, 3, fondo="~")
+
+    def redonda(x0, z0, x1, z1, c, corte=3):
+        p.caja(x0 + corte, z0, x1 - corte, z1, c)
+        p.caja(x0, z0 + corte, x1, z1 - corte, c)
+        p.caja(x0 + 1, z0 + 1, x1 - 1, z1 - 1, c)
+
+    # el embarcadero de poniente
+    redonda(14, 36, 40, 70, "a", 4)
+    redonda(17, 39, 37, 67, ".", 3)
+    p.caja(20, 46, 37, 60, "#")
+    p.caja(2, 52, 17, 55, "=")
+    # la pasarela al patio
+    p.caja(37, 50, 52, 56, "=")
+    # el gran patio y su foso
+    redonda(48, 8, 102, 90, "a", 6)
+    redonda(51, 11, 99, 87, "#", 5)
+    p.caja(51, 36, 99, 39, "A")                                  # el foso, ante el tribunal
+    p.caja(72, 36, 78, 39, "=")
+    # la pasarela al faro y el islote
+    p.caja(99, 50, 111, 56, "=")
+    redonda(108, 36, 126, 68, "a", 4)
+    redonda(111, 39, 123, 65, "#", 3)
+
+    # ---- el tribunal, entre atalayas
+    p.edificio(PALACIO, 75.5, 22.5, 70, 16, 82, 28)
+    p.puertas["tribunal"] = (75, 28)
+    for x in (59, 92):
+        p.edificio(ATALAYA, x + 0.0, 21.0, x - 2, 19, x + 2, 23)
+    for x in (68, 82):
+        p.objeto(ESTATUA_BLANCA, x, 33, huella=((0, 0), (1, 0)))
+    # ---- el patio: fuente, bancos y pilares
+    p.objeto(FUENTE, 75, 52, huella=tuple((dx, dz) for dx in range(-1, 2) for dz in range(-1, 2)))
+    for x, z in ((68, 47), (82, 47), (68, 57), (82, 57)):
+        p.objeto(BANCO, x, z)
+    p.objeto(ESTATUA, 53, 48)
+    p.objeto(ESTATUA, 53, 58)
+    # parterres: hierba y flores a los lados de la fuente y junto al tribunal
+    for x0, z0, x1, z1, semilla in ((58, 42, 66, 50, 21), (86, 42, 94, 50, 22), (58, 57, 66, 64, 23),
+                                    (86, 57, 94, 64, 24), (60, 28, 66, 34, 25), (85, 28, 91, 34, 26)):
+        p.caja(x0, z0, x1, z1, ".")
+        p.flores(x0, z0, x1, z1, 0.35, semilla)
+    # ---- el cuartel y el archivo, al sur
+    p.edificio(NAVE_AZUL, 62.0, 72.0, 57, 70, 68, 75)
+    p.puertas["cuartel"] = (62, 75)
+    p.edificio(TORRE, 88.5, 72.0, 87, 70, 90, 74)
+    p.puertas["torre"] = (88, 74)
+    # ---- el faro del islote
+    p.edificio(TORRE, 117.5, 43.0, 116, 41, 119, 45)
+
+    for x, z in ((22, 48), (22, 57), (34, 48), (34, 57), (56, 45), (56, 61), (94, 45), (94, 61),
+                 (70, 66), (80, 66), (70, 80), (80, 80), (113, 48), (113, 58)):
+        p.objeto(FAROL, x, z)
+    for x, z in ((21, 50), (71, 30), (96, 53)):
+        p.objeto(CARTEL, x, z)
+    for x0, z0, x1, z1 in ((18, 40, 34, 45), (18, 61, 34, 66), (52, 13, 56, 34), (94, 13, 98, 34),
+                           (52, 62, 56, 82), (94, 62, 98, 82)):
+        p.bosque(x0, z0, x1, z1)
+    for x, z in ((8, 30), (10, 74), (44, 20), (42, 80), (106, 18), (112, 82), (122, 26), (64, 3), (90, 93)):
+        p.poner(x, z, "R")
+
+    return dict(nombre="Cabo Sentencia", clave="sentencia", mapa=13, mapa_nombre="MAP_ROUTE_5",
                 matriz=None, ancho=4, alto=3, rejilla=p.rejilla(), edificios=p.edificios, puertas=p.puertas,
                 bloqueos=p.bloqueos, adornos=[])
 
@@ -2543,11 +2610,12 @@ GRAND_LINE = [("map_matrix_0047_D27R0101", 3, enmarcar(whiskey_peak())),
               ("map_matrix_0012_D15R0101", 10, enmarcar(anillo())),
               ("map_matrix_0013_D15R0102", 11, enmarcar(duermevela())),
               ("map_matrix_0014_D15R0103", 12, enmarcar(temporal())),
-              ("map_matrix_0015_D17R0101", 13, enmarcar(azud()))]
+              ("map_matrix_0015_D17R0101", 13, enmarcar(azud())),
+              ("map_matrix_0016_D17R0102", 14, enmarcar(sentencia()))]
 EDIFICIOS_DE_AREA = {2: 0, 3: 2, 4: 3, 5: 4, 8: 7, 6: 5, 9: 8, 7: 6,
-                     10: 9, 11: 10, 12: 11, 13: 12}
+                     10: 9, 11: 10, 12: 11, 13: 12, 14: 13}
 TEXTURAS_DE_AREA = {2: 2, 3: 3, 4: 4, 5: 5, 8: 8, 6: 6, 9: 9, 7: 7,
-                    10: 10, 11: 11, 12: 12, 13: 13}
+                    10: 10, 11: 11, 12: 12, 13: 13, 14: 14}
 # por dónde se cruza de un mundo al siguiente, en casillas del plano de cada isla (todo agua):
 # "llegada", donde aparece el barco que viene de la isla anterior (por el oeste);
 # "salida", donde aparece el que vuelve desde la isla siguiente (por el este)
@@ -2573,6 +2641,9 @@ GRAND_LINE[8][2]["salida"] = (133, 80)
 GRAND_LINE[9][2]["llegada"] = (-6, 54)      # Cala del Temporal: ante el muelle de poniente
 GRAND_LINE[9][2]["salida"] = (133, 54)
 GRAND_LINE[10][2]["llegada"] = (-6, 54)     # Puerto Azud: ante el muelle de poniente
+GRAND_LINE[10][2]["salida"] = (133, 30)
+GRAND_LINE[11][2]["llegada"] = (-6, 54)     # Cabo Sentencia: ante el embarcadero de poniente
+GRAND_LINE[11][2]["salida"] = (133, 54)
 
 
 def _mundo(islas):

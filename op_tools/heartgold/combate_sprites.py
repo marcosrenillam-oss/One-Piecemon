@@ -260,6 +260,7 @@ VARIOS.update({"cangrejo": (_RF + "maquina", (1060, 501, 1311, 647), (1312, 501,
 
 # Water Seven: cada luchador en la cabecera de su lámina (frente y espalda)
 _W7 = os.path.join(AQUI, "..", "..", "heartgold", "laminas", "w7_")
+_EL = os.path.join(AQUI, "..", "..", "heartgold", "laminas", "el_")
 VARIOS.update({n: (_W7 + h, f, e) for n, h, f, e in (
     ("franky", "franky", (32, 332, 205, 528), (212, 332, 385, 528)),
     ("paulie", "paulie", (36, 466, 150, 748), (165, 466, 285, 748)),
@@ -272,6 +273,20 @@ VARIOS.update({n: (_W7 + h, f, e) for n, h, f, e in (
     ("nero", "nero", (512, 6, 678, 164), (696, 6, 832, 164)),
     ("tbone", "tbone", (476, 12, 740, 200), (742, 12, 930, 200)),
     ("jerry", "jerry", (394, 6, 540, 208), (546, 6, 690, 208)))})
+
+
+# Enies Lobby (nombre, lámina, caja de frente, caja de espalda)
+VARIOS.update({n: (_EL + h, f, e) for n, h, f, e in (
+    ("jabra", "zoan", (196, 722, 330, 962), (392, 722, 525, 962)),
+    ("jabra_lobo", "zoan", (728, 706, 1012, 962), (1048, 706, 1292, 962)),
+    ("lucci_neg", "zoan", (48, 16, 183, 298), (210, 16, 336, 298)),
+    ("lucci_hib", "zoan", (745, 4, 945, 298), (948, 4, 1148, 298)),
+    ("kaku_jirafa", "zoan", (1005, 356, 1155, 648), (1180, 344, 1340, 648)),
+    ("kumadori", "cp9", (208, 166, 386, 384), (418, 166, 580, 384)),
+    ("fukurou", "cp9", (208, 476, 397, 688), (420, 476, 584, 688)),
+    ("spandam", "cp9", (258, 782, 386, 988), (414, 782, 546, 988)),
+    ("funkfreed", "cp9", (1158, 478, 1345, 598), (1350, 478, 1500, 598)),
+    ("chopper_monster", "estados", (1000, 515, 1180, 664), (1232, 525, 1412, 664)))})
 
 
 def _sin_suelo_pardo(img):
@@ -747,6 +762,14 @@ def _piezas(clave, forma):
                 fr, es = (_sin_crema_baja(im) for im in (fr, es))
             if clave in ("nero", "jerry", "tbone", "franky"):
                 fr, es = (_sin_raya_suelo(im) for im in (fr, es))
+            return fr, es, {}
+        if VARIOS[clave][0].startswith(_EL):
+            lam = Image.open(VARIOS[clave][0] + ".webp").convert("RGB")
+            fr, es = (_anillo_recorte(lam, c, True, 0.0) for c in VARIOS[clave][1:])
+            if clave in ("fukurou", "spandam", "funkfreed", "chopper_monster"):   # la sombra azul del suelo
+                fr, es = (_sin_sombra_azul(im) for im in (fr, es))
+            elif VARIOS[clave][0].endswith("zoan"):
+                fr, es = (_sin_suelo_pardo(im) for im in (fr, es))
             return fr, es, {}
         if VARIOS[clave][0].startswith((_AN, _OD, _RF, _KZ)):
             lam = Image.open(VARIOS[clave][0] + ".webp").convert("RGB")
