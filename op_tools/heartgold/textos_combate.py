@@ -39,7 +39,7 @@ COMBATE = {
     42: "¡No se puede huir!",
     43: "¡{1.0} no puede huir!",
     44: "¡{1.0} no puede huir!",
-    46: "¡Ha golpeado {50.0} veces!",
+    46: "¡Golpes seguidos: {50.0}!",
     142: "¡{13.1} de {1.0}\nya no puede subir más!",
     143: "¡{13.1} de {1.0}\nya no puede subir más!",
     145: "¡{13.1} de {1.0}\nya no puede bajar más!",

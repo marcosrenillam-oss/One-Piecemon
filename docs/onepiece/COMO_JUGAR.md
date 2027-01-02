@@ -44,6 +44,37 @@ xdelta3 -d -s HeartGold.nds one-piecemon.xdelta one-piecemon.nds
   baja por otro al oeste de las nubes.
 - A los jefes se les desafía hablando con ellos.
 
+## Tiendas, cofres, misiones y recompensa
+
+- **En todas las islas hay una tienda** cerca del muelle. Vende provisiones y mejoras según las banderas
+  que tengas, y te compra lo que te sobra. Se paga en berries: los dan los combates, las misiones y los barcos pirata.
+- **En todas hay alguien que cura en tierra.**
+- **Cada isla esconde tres cofres**: dos de madera y uno **azul**, que está en el sitio más apartado y
+  guarda lo mejor. Entre ellos hay un objeto propio para cada tripulante: solo mejora a su dueño.
+- **Hay 27 misiones** de los vecinos: llevar un encargo a otra isla, traer algo, encontrar un cofre azul
+  o quitarles de encima a alguien.
+- El cartel del muelle dice la **recompensa** que ofrecen por Luffy. Sube con cada bandera.
+
+## Los combates
+
+- Los rivales llevan a su gente: pelean **banda contra banda**, y el capitán sale el último.
+- Los jefes eligen el ataque que más daño hace, se curan cuando van mal y guardan lo fuerte para el final.
+- Si caes, te curan y puedes volver a intentarlo.
+
+## Cuando acabas la historia
+
+Al ganar a Loki empieza lo siguiente:
+
+- **Recluta rivales.** Habla otra vez con cualquiera al que ya hayas vencido y te ofrece la revancha, a tu nivel. Si
+  le ganas, se une a la banda. Se pueden reclutar 322 personajes, jefes incluidos. Algunos que huyen al
+  perder solo salen como «rival sorpresa».
+- **Isla Sobremesa**, al este de la segunda franja de la Grand Line (pasada la Cala del Temporal), es la
+  isla de la banda: por ella pasean los que has reclutado. Háblales para charlar, subirlos al barco a
+  cambio de otro o echar un combate de práctica.
+- **El Corro**, en la misma isla: el Juez prepara rondas de cuatro combates seguidos sin curarse, con un jefe al
+  final (EAST BLUE, GRAND LINE y NUEVO MUNDO), y busca un **rival sorpresa** que aún no tengas. Las rondas se
+  abren con la bandera de Smoker, la de Kizaru y la de Loki.
+
 ## Jefes, banderas y niveles
 
 Cada jefe entrega una **bandera pirata**, que hace de medalla: sin ella las patrullas no
@@ -169,7 +200,7 @@ Cada cambio de aspecto es de una de estas tres clases:
 
 | Personaje | Evoluciones | Estados | Trajes |
 |---|---|---|---|
-| Luffy | GEAR 2 (20), GEAR 3 (35), GEAR 4 (50), GEAR 5 (65) | PESADILLA | Invierno, desierto, Nuevo Mundo |
+| Luffy | GEAR 2 (20), GEAR 3 (35), GEAR 4 (50), GEAR 5 (65) | PESADILLA, VAPOR, NUBE, SIMIO | Invierno, desierto, Nuevo Mundo |
 | Zoro | Nuevo Mundo (74) | ASURA, REY DEL INFIERNO | Invierno, desierto |
 | Nami | Nuevo Mundo (75) | CLIMA-TACT | Invierno, desierto |
 | Usopp | Nuevo Mundo (75) | SOGEKING, KABUTO | Invierno, desierto |
@@ -219,7 +250,7 @@ Los personajes que no evolucionan pero tienen otros estados pueden activarlos en
 | Usopp | SOGEKING (40), KABUTO (54) |
 | Nami | CLIMA-TACT con Zeus (40) |
 | Chopper | WALK, JUMPING (desde que se une), HEAVY (52), GUARD (53), HORN (55), ARM (57), MONSTER (67) |
-| Luffy | PESADILLA (70) |
+| Luffy | PESADILLA (70), VAPOR (95), NUBE (96), SIMIO (98) |
 
 Cada estado sube unas cosas más que otras: GUARD aguanta, ARM pega, WALK es rápido.
 

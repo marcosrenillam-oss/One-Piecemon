@@ -91,10 +91,17 @@ def _roca(x, z):
     return None
 
 
-def _arrecife(x, z):
+def _prolonga(z0, z1):
+    """Cada arrecife vertical sigue hasta tocar la muralla o el arrecife que cruza por arriba y por
+    abajo: si se queda corto, por la rendija se pasa sin bandera (lo vigila recorrido.py)."""
+    return 32 * z0 - (0 if any(h == z0 for h, *_ in HORIZONTALES) else 17), 32 * z1 + 17
+
+
+def _arrecife(x, z, entero=True):
     for xt, z0, z1, paso, k in VERTICALES:
         centro = 32 * xt + 16
-        if 32 * z0 <= z < 32 * z1 and abs(x - centro) < 8:
+        arriba, abajo = _prolonga(z0, z1) if entero else (32 * z0, 32 * z1)
+        if arriba <= z < abajo and abs(x - centro) < 8:
             lejos = abs(z - (32 * paso + 16)) if k != CERRADO else 99
             d = x - centro - round(_onda(z, xt) * min(1, lejos / 14))
             if lejos > MEDIO_PASO and abs(d) <= 1 + (lejos < 7):
@@ -175,11 +182,16 @@ def trozos(ocupados):
             filas = []
             for z in range(32 * cz, 32 * cz + 32):
                 filas.append("".join(_roca(x, z) or _arrecife(x, z) or "~" for x in range(32 * cx, 32 * cx + 32)))
-            if set("".join(filas)) != {"~"}:
+            lleno = set("".join(filas)) != {"~"}
+            if lleno:
                 out[cx, cz] = filas
-            elif 0 < cx < ANCHO - 1 and 0 < cz < ALTO - 1:
+            if lleno and any(_roca(x, z) or _arrecife(x, z, False) for z in range(32 * cz, 32 * cz + 32)
+                             for x in range(32 * cx, 32 * cx + 32)):
+                continue
+            if 0 < cx < ANCHO - 1 and 0 < cz < ALTO - 1:
                 libres.add((cx, cz))
-    out.update(_islotes(libres))
+    for c, g in _islotes(libres).items():
+        out.setdefault(c, g)                   # donde acaba un arrecife no cabe además un islote
     return out
 
 

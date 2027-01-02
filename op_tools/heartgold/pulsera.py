@@ -51,6 +51,13 @@ ESTADOS = (
     # Luffy de Pesadilla (Thriller Bark): sombras prestadas, desde el nivel 94
     ("CHARMELEON", "ZIGZAGOON", "PESADILLA", "luffy_pesadilla", 80, 94, (165, 145, 105, 140, 130),
      ["¡Cien sombras entran en\n", "{0}! ¡PESADILLA!"]),
+    # las últimas formas de las láminas 40 y 41
+    ("CHARMELEON", "LATIAS", "VAPOR", "luffy_vapor", 74, 95, (150, 120, 170, 150, 120),
+     ["¡{0} echa humo de pura\n", "risa! ¡FORMA VAPOR!"]),
+    ("CHARMELEON", "LATIOS", "NUBE", "luffy_nube", 78, 96, (170, 150, 140, 170, 150),
+     ["¡{0} se vuelve ligero\n", "como una NUBE!"]),
+    ("CHARMELEON", "KYOGRE", "SIMIO", "luffy_simio", 80, 98, (190, 150, 150, 160, 135),
+     ["¡{0} ruge y le sale cola!\n", "¡FORMA SIMIO!"]),
 )
 # los niveles de arriba son los del recorrido viejo (hasta 98): se aprietan como los topes de las islas
 ESTADOS = tuple(e[:5] + (banderas.nivel(e[5]),) + e[6:] for e in ESTADOS)

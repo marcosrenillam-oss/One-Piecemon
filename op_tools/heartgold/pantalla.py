@@ -885,13 +885,31 @@ def combate_sin_bolas(phg):
 
 def timon_de_evolucion(phg):
     """Mientras un tripulante cambia de forma, la pantalla de abajo (a/2/3/7: dibujo 16, mapa 17)
-    enseñaba una Poké Ball grande: en su lugar, el timón, con su mismo gris."""
+    enseñaba una Poké Ball grande: en su lugar, el timón, con su mismo gris. Lo mismo en el fondo de
+    los menús táctiles (dibujo 1, mapa 9), que además pasa del verde a la madera y el pergamino."""
+    _timon_por_bola(phg, 16, 17, (), 0xB, 9, 64)
+    _timon_por_bola(phg, 1, 9, (2, 3, 4, 5, 6, 7, 8, 10), 0xF, 0xE, 71)
     ruta = os.path.join(phg, "files", "a", "2", "3", "7")
     narc, fnt = nsbmd.narc_leer(open(ruta, "rb").read())
     narc = list(narc)
-    comprimido = [narc[i][:1] == b"\x10" for i in (16, 17)]
-    cg = bytearray(abre(narc[16]) if comprimido[0] else narc[16])
-    sc = bytearray(abre(narc[17]) if comprimido[1] else narc[17])
+    pal = bytearray(narc[0])
+    ini = pal.index(b"TTLP") + 24
+    madera = ((104, 64, 32), (128, 80, 40), (160, 112, 64), (208, 176, 120), (232, 208, 152))
+    for fila, aclara in ((2, 0.0), (3, 0.4)):
+        for k, c in enumerate(madera):
+            r, g, b = (int(v + (248 - v) * aclara) >> 3 for v in c)
+            struct.pack_into("<H", pal, ini + 2 * (16 * fila + 11 + k), r | g << 5 | b << 10)
+    narc[0] = bytes(pal)
+    open(ruta, "wb").write(nsbmd.narc_escribir(narc, fnt))
+
+
+def _timon_por_bola(phg, dibujo, pantalla_, otras, fondo, tinta, radio):
+    ruta = os.path.join(phg, "files", "a", "2", "3", "7")
+    narc, fnt = nsbmd.narc_leer(open(ruta, "rb").read())
+    narc = list(narc)
+    comprimido = [narc[i][:1] == b"\x10" for i in (dibujo, pantalla_)]
+    cg = bytearray(abre(narc[dibujo]) if comprimido[0] else narc[dibujo])
+    sc = bytearray(abre(narc[pantalla_]) if comprimido[1] else narc[pantalla_])
     mapa = list(struct.unpack_from("<1024H", sc, 36))
     a = np.zeros((256, 256), np.uint8)
     for i, e in enumerate(mapa):
@@ -906,12 +924,14 @@ def timon_de_evolucion(phg):
     lado = r * np.sin(np.abs((ang + paso / 2) % paso - paso / 2))
     grueso = np.where(r < 45, 4.0, np.where(r < 54, 6.0, 6.0 - (r - 54) * 0.9))
     rueda = ((r >= 31) & (r <= 43)) | (r <= 13) | ((r < 31) & (lado <= 4.5)) | ((r > 43) & (r <= 60) & (lado <= grueso))
-    bola = r <= 64
-    a[bola] = 0xB
-    a[rueda] = 9
+    bola = r <= radio
+    a[bola] = fondo
+    a[rueda] = tinta
 
     celdas = [i for i in range(1024) if bola[8 * (i // 32):8 * (i // 32) + 8, 8 * (i % 32):8 * (i % 32) + 8].any()]
     ocupadas = {mapa[i] & 0x3FF for i in range(1024) if i not in set(celdas)}
+    for otra in otras:
+        ocupadas |= {e & 0x3FF for e in struct.unpack_from("<1024H", narc[otra], 36)}
     libres = [n for n in range((len(cg) - 48) // 32) if n not in ocupadas]
     vistos = {}
     for n in ocupadas:                                        # las que ya hay sirven también aquí
@@ -930,8 +950,8 @@ def timon_de_evolucion(phg):
                     vistos.setdefault(t[::-1 if v else 1, ::-1 if h else 1].tobytes(), n | h << 10 | v << 11)
         mapa[i] = vistos[t.tobytes()] | (mapa[i] & 0xF000)
     struct.pack_into("<1024H", sc, 36, *mapa)
-    narc[16] = lz10(bytes(cg)) if comprimido[0] else bytes(cg)
-    narc[17] = lz10(bytes(sc)) if comprimido[1] else bytes(sc)
+    narc[dibujo] = lz10(bytes(cg)) if comprimido[0] else bytes(cg)
+    narc[pantalla_] = lz10(bytes(sc)) if comprimido[1] else bytes(sc)
     open(ruta, "wb").write(nsbmd.narc_escribir(narc, fnt))
 
 

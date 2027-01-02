@@ -273,6 +273,7 @@ def _casillas(idx):
     lleno = np.zeros((256, 256), np.uint8)
     lleno[:AL] = idx
     lleno[AL:] = idx[AL - 8:AL].repeat(1, axis=0)[np.arange(256 - AL) % 8]
+    lleno[144:152, :8] = lleno[:8, :8]         # la casilla 0 la borra el juego: su copia, bajo el cuadro de texto
     return b"".join(lleno[y:y + 8, x:x + 8].tobytes() for y in range(0, 256, 8) for x in range(0, 256, 8))
 
 
@@ -280,6 +281,9 @@ def _pantalla(vieja):
     """Mitad izquierda, las casillas en orden; mitad derecha, su espejo (se ve al entrar)."""
     izq = [r * 32 + c for r in range(32) for c in range(32)]
     der = [(r * 32 + 31 - c) | 0x400 for r in range(32) for c in range(32)]
+    for mitad, sitio, espejo in ((izq, 0, 0), (der, 31, 0x400)):
+        mitad[576 + sitio] = 577 | espejo
+        mitad[sitio] = 576 | espejo
     d = bytearray(pantalla.abre(vieja))
     struct.pack_into("<2048H", d, 36, *(izq + der))
     return pantalla.lz10(bytes(d))

@@ -887,15 +887,56 @@ with open(os.path.join(AQUI, "cajas_combate.json")) as _f:
         VARIOS[_k] = (VARIOS[_k][0],) + tuple(tuple(q) for q in _c)
 
 
+# las formas de Luffy de las láminas 40 y 41 que se activan con la pulsera: lámina, frente y espalda
+LUFFY_NUEVO = {"luffy_vapor": ("ar40_ancianos", (183, 702, 293, 764), (106, 728, 160, 787)),
+               "luffy_nube": ("ar41_nube", (6, 2, 102, 86), (110, 2, 200, 86)),
+               "luffy_simio": ("ar41_formas", (878, 138, 1040, 262), (1052, 138, 1204, 262))}
+
+
+def _sin_crema(im):
+    """El papel crema que queda encerrado entre brazos, cola y nubes; el pelo, blanco azulado, se queda."""
+    a = np.array(im)
+    c = a[..., :3].astype(int)
+    crema = (c.min(2) > 205) & (c[..., 0] - c[..., 2] > 9) & (c[..., 0] - c[..., 1] < 22) & (a[..., 3] > 0)
+    vistos = ~crema
+    for z, x in zip(*np.nonzero(crema)):                 # solo las manchas grandes: ojos y dientes se quedan
+        if vistos[z, x]:
+            continue
+        cola, mancha = [(z, x)], []
+        vistos[z, x] = True
+        while cola:
+            j, i = cola.pop()
+            mancha.append((j, i))
+            for m, n in ((j - 1, i), (j + 1, i), (j, i - 1), (j, i + 1)):
+                if 0 <= m < a.shape[0] and 0 <= n < a.shape[1] and not vistos[m, n]:
+                    vistos[m, n] = True
+                    cola.append((m, n))
+        if len(mancha) >= 24:
+            a[tuple(zip(*mancha)) + (3,)] = 0
+    return Image.fromarray(a, "RGBA")
+
+
 def _piezas(clave, forma):
+    if clave in LUFFY_NUEVO:
+        lam, *cajas = LUFFY_NUEVO[clave]
+        lam = Image.open(os.path.join(AQUI, "..", "..", "heartgold", "laminas", lam + ".webp")).convert("RGB")
+        fr, es = (_sin_crema(arcos._sin_sombra(arcos.recorta(lam, c, 1))) for c in cajas)
+        return tuple(recorte.agrandar(im, 48) if im.height < 86 else im for im in (fr, es)) + ({},)
     if clave in arcos.FIGURAS:
         fr, es = (recorte.agrandar(im, 48) if im.height < 78 else im for im in arcos.piezas(clave))
         return fr, es, {}
     if clave == "luffy":
         A = _lamina_luffy()
         fcaja, suelo, ecaja = LU.FORMAS[forma]
-        ecaja = {"g4": (15, 519, 205, 598), "g5": (15, 659, 205, 735)}.get(forma, ecaja)   # con la coronilla
-        return LU.corta(A, fcaja, suelo), LU.corta(A, ecaja), {}
+        ecaja = {"g4": (15, 519, 205, 598), "g5": (15, 661, 205, 735)}.get(forma, ecaja)   # con la coronilla
+        espalda = LU.corta(A, ecaja)
+        if forma == "g5":                       # el rótulo de la lámina le corta la coronilla en recto: se redondea
+            a = np.array(espalda)
+            for z, quita in enumerate((10, 7, 4, 2, 1)):
+                xs = np.nonzero(a[z, :, 3])[0]
+                a[z, xs.min():xs.min() + quita, 3] = a[z, xs.max() + 1 - quita:xs.max() + 1, 3] = 0
+            espalda = Image.fromarray(a, "RGBA")
+        return LU.corta(A, fcaja, suelo), espalda, {}
     if clave in COLUBO:
         ruta = os.path.join(AQUI, "..", "..", "heartgold", "laminas", "colubo_combate.webp")
         fr, es = (_corta(ruta, c, clave) for c in COLUBO[clave])

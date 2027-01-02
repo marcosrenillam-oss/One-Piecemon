@@ -1,21 +1,11 @@
-# Postgame (apuntado para cuando estén todos los arcos)
+# Postgame
 
-No se hace todavía. Son las ideas pedidas, para no perderlas.
+Hecho. Se abre al ganar a Loki (la última bandera). Cómo se juega, en `COMO_JUGAR.md`; aquí, dónde está cada cosa.
 
-## Durante la historia
-
-- En el equipo y en el almacén solo están los personajes que la historia original va añadiendo.
-
-## Al terminar la historia
-
-- **Reclutar a cualquiera**, como en Inazuma Eleven: cada personaje del juego se puede reclutar
-  cumpliendo una misión suya, y luego viaja contigo.
-- **Cosas por libre:** jefes sueltos que se pueden buscar y retar en cualquier orden.
-- **Zona de la banda:** un área donde pasean todos los reclutados, cada uno con su muñeco,
-  andando a su aire. Se habla con cada uno, y se ve si ha evolucionado (muñeco de su forma).
-
-## Lo que ya está preparado
-
-- Los estados en combate (PULSERA, `op_tools/heartgold/pulsera.py`): un personaje nuevo con otro
-  estado solo necesita una línea en la tabla `ESTADOS` y su dibujo.
-- El relevo del barco (`op_tools/heartgold/relevo.py`) ya guarda a quien no cabe en la banda.
+- **Reclutar rivales**: `op_tools/heartgold/refugio.py`. `fichables()` saca la lista (322) de los combates de todas
+  las islas: añadir un rival a una isla lo hace reclutable sin tocar nada más. La revancha sale del propio guion del rival
+  (`gente.py`, rama del ya vencido).
+- **Isla Sobremesa**: `op_tools/heartgold/arcos/a48.py`. Tiene 14 sitios (`fichaje`) que se llenan, al entrar, con
+  reclutados al azar; los que sobran se esconden.
+- **El Corro**: rondas de cuatro combates y rival sorpresa (`refugio.Guiones.juez`).
+- **Relevo del barco**: `op_tools/heartgold/relevo.py`. Quien no cabe en la banda espera a bordo.

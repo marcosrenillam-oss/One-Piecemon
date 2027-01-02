@@ -165,7 +165,6 @@ kyros | Kyros: Hace años que nadie me gana en esa arena. | Kyros: Por fin. Grac
 gladiador_a | Gladiador: ¡Por la gloria! ¡Y por la merienda! | Gladiador: La merienda, al menos. | Gladiador: ¡Gloria! | Gladiador: Me queda un bocadillo.
 """
 GENTE += """
-doflamingo_35 48 29 abajo quieto | Doflamingo: Fufufu. Mirad quién ha subido solo la escalera.
 diamante 93 25 abajo quieto | Diamante: Busco rival. Alto, a ser posible.
 pica 74 46 abajo quieto | Pica: (Voz agudísima) No digas nada.
 laog 64 62 izq quieto | Lao G: La G es de guardia.
@@ -179,7 +178,7 @@ chinjao 88 31 der quieto | Chinjao: En mis tiempos la arena tenía más arena.
 hajrudin 116 69 izq quieto | Hajrudin: Este bosque me llega por la rodilla.
 """
 PELEAS = "\n".join(l for l in PELEAS.splitlines()
-                   if l.split(" |")[0].strip() in {g.split()[0] for g in GENTE.splitlines() if g.strip()})
+                   if l.split(" |")[0].strip() in {"doflamingo_35"} | {g.split()[0] for g in GENTE.splitlines() if g.strip()})
 
 FASES = {"pica": [("pica_p", "Pica: ¡Ahora me vas a oír de verdad!")],
          "laog": [("laog_f", "Lao G: ¡La G es de gigantesco!")]}

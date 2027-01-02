@@ -16,6 +16,7 @@ import banderas
 import arcos
 import duelos
 import puerto
+import refugio
 import munecos
 import pulsera
 import barcos
@@ -54,6 +55,7 @@ JEFES = [("higuma", "foosha", "Higuma"), ("alvida", "alvida", "Alvida"), ("morga
          ("duval", "manglares", "Duval"), ("kizaru", "manglares", "Kizaru")]
 JEFES += [(q, isla, nombre) for q, isla, nombre, _ in arcos.JEFES]        # paquetes 28 en adelante
 NUMERO_DE_JEFE = {j: k for k, (j, _, _) in enumerate(JEFES)}
+VUELVE = {("espejos_co", "foxy")}              # jefes que pelean otra vez en otro sitio: ahí no dan bandera
 JEFE_DE_ISLA = {isla: k for k, (_, isla, _) in enumerate(JEFES)}
 # Garp espera en Puerto Azud a la vuelta de Cabo Sentencia: su bandera no cambia el tope de la
 # isla, pero sin ella no se sale de Sentencia hacia delante.
@@ -2817,6 +2819,7 @@ desplazar()
 puerto.repartir(tope_de)
 MUNECO.update(puerto.MUNECOS)
 MUNECO["tendero"] = MUNECO["marley"]
+MUNECO["fichaje"] = MUNECO["marley"]                       # el sitio: refugio.py pone a quién
 COMO_TENDERO = {"alvida": "pirata_c", "cucharon": "marino_c", "conomi": "aldeano_a"}
 TIENDAS = {}
 for _n, (_c, _s) in enumerate(sorted(puerto.SITIOS.items())):
@@ -3023,6 +3026,7 @@ def escribir(destino, clave, m):
     g, c, t = m["guion"], m["constantes"], m["textos"]
     ident = g.split("_", 3)[-1]
     mensajes, fuente, objetos, fondos, defs, nombres = [], [], [], [], [], []
+    numero_de_jefe = {q: k for q, k in NUMERO_DE_JEFE.items() if (clave, q) not in VUELVE}
 
     def mensaje(lineas):
         mensajes.append({"id": "%s_%05d" % (t, len(mensajes)), "en_US": paginas(lineas)})
@@ -3088,9 +3092,9 @@ def escribir(destino, clave, m):
 
     def premio(jefe):
         """La bandera pirata del jefe: la medalla, con su fanfarria y su aviso."""
-        if jefe not in NUMERO_DE_JEFE:
+        if jefe not in numero_de_jefe:
             return ""
-        k = NUMERO_DE_JEFE[jefe]
+        k = numero_de_jefe[jefe]
         return ("\t%s\n\tPlayFanfare SEQ_ME_BADGE\n\tNPCMsg %s\n\tWaitFanfare\n\tWaitButton\n\tCloseMsg\n"
                 % (("GiveBadge %d" % k if k < banderas.MEDALLAS else "SetFlag %s" % banderas.flag_de(k))
                    + "\n\tSetFlag %s" % bandera_de_paso(k),
@@ -3100,10 +3104,10 @@ def escribir(destino, clave, m):
 
     def recuerdo(jefe):
         """Con la bandera en la mano, un recuerdo en sepia (recuerdos.py)."""
-        if jefe not in NUMERO_DE_JEFE:
+        if jefe not in numero_de_jefe:
             return ""
         return ("\tFadeScreen 6, 1, 0, RGB_WHITE\n\tWaitFade\n\tOpRecuerdo %d\n\tRestoreOverworld\n"
-                "\tResetBGM\n\tFadeScreen 6, 1, 1, RGB_WHITE\n\tWaitFade\n" % NUMERO_DE_JEFE[jefe])
+                "\tResetBGM\n\tFadeScreen 6, 1, 1, RGB_WHITE\n\tWaitFade\n" % numero_de_jefe[jefe])
 
     def segunda(nombre, nivel, especie, lineas):
         """El jefe que se guarda una segunda forma: tras ganarle, otro combate (con la banda curada)."""
@@ -3121,9 +3125,9 @@ def escribir(destino, clave, m):
         fuente.append(
             "%s:\n\tPlaySE SEQ_SE_DP_SELECT\n\tLockAll\n\tFacePlayer\n\tGoToIfSet %s, %s_vencido\n" % (nombre, bandera, nombre)
             + (_sin_bandera(requiere[0], nombre + "_aun") if requiere else "")
-            + ("\tPlayBGM SEQ_GS_EYE_ROCKET\n" if jefe in NUMERO_DE_JEFE else "")       # el tema de la amenaza
+            + ("\tPlayBGM SEQ_GS_EYE_ROCKET\n" if jefe in numero_de_jefe else "")       # el tema de la amenaza
             + di % mensaje(antes)
-            + duelos.pelea(especie, nivel, jefe in NUMERO_DE_JEFE, jefe)
+            + duelos.pelea(especie, nivel, jefe in numero_de_jefe, jefe)
             + "\tCheckBattleWon VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, 0\n\tGoToIfEq %s_pierde\n" % nombre
             + "\tGetStaticEncounterOutcome VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, 5\n\tGoToIfEq %s_fin\n" % nombre
             + "".join(segunda(nombre, nivel, *f) for f in ([fase] if isinstance(fase, tuple) else fase or []))
@@ -3133,7 +3137,8 @@ def escribir(destino, clave, m):
             + recuerdo(jefe)
             + "%s_fin:\n" % nombre + fin
             + "\n%s_pierde:\n\tHealParty\n" % nombre + di % mensaje(pierde) + fin
-            + "\n%s_vencido:\n" % nombre + di % mensaje(vencido or gana) + fin
+            + "\n%s_vencido:\n" % nombre + di % mensaje(vencido or gana)
+            + (fin if huye or not jefe else refugio.Guiones(puertos).revancha(nombre, especie, nombre + "_pierde"))
             + ("\n%s_aun:\n" % nombre + di % mensaje(requiere[1]) + fin if requiere else ""))
         return len(nombres) - 1
 
@@ -3157,6 +3162,8 @@ def escribir(destino, clave, m):
     cofres = {(x, z): (cual == "secreto", *r) for cual, x, z, *r in puerto.COFRES.get(clave, ())}
     misiones = {q[1]: q for q in puerto.MISIONES if q[0] == clave}
 
+    paseantes = []
+
     def del_puerto(quien, x, z, lineas, ficha):
         """Tendero, cofre o misión: escribe su guion y da su número (None si no es nada de eso)."""
         cura = quien in m.get("cura", ())
@@ -3165,6 +3172,12 @@ def escribir(destino, clave, m):
             puertos.cofre(ficha, flag, objeto, cuantos, azul)
         elif TIENDAS.get(clave) == quien:
             puertos.tienda(sorted(TIENDAS).index(clave))
+        elif quien == "fichaje":
+            if not paseantes:
+                paseantes.append(refugio.Guiones(puertos).paseante())
+            return nombres.index(paseantes[0])
+        elif (clave, quien) == (refugio.ISLA, refugio.JUEZ):
+            refugio.Guiones(puertos).juez()
         elif quien in misiones:
             puertos.mision(misiones[quien], cura)
         elif (clave, quien) in puerto.DESTINOS:
@@ -3177,10 +3190,10 @@ def escribir(destino, clave, m):
         otro = sum(q == quien for q in presentes[:k])           # dos iguales en el mapa: el segundo lleva número
         ficha = "obj_%s_%s" % (ident, quien) + ("_n%d" % (otro + 1) if otro else "")
         duelo = m.get("combates", {}).get(quien)
-        if duelo and quien in NUMERO_DE_JEFE:          # cada jefe, al nivel tope de su isla
-            duelo = (duelo[0], banderas.TOPES[NUMERO_DE_JEFE[quien]]) + tuple(duelo[2:])
+        if duelo and quien in numero_de_jefe:          # cada jefe, al nivel tope de su isla
+            duelo = (duelo[0], banderas.TOPES[numero_de_jefe[quien]]) + tuple(duelo[2:])
         huye = quien if quien in m.get("huyen", ()) else None      # sale del mapa al perder
-        suyo = del_puerto(quien, x, z, lineas, ficha) if not otro or quien in puerto.MUNECOS else None
+        suyo = del_puerto(quien, x, z, lineas, ficha) if not otro or quien in puerto.MUNECOS or quien == "fichaje" else None
         n = (suyo if suyo is not None
              else combate(*duelo, une=UNE.get(quien), jefe=quien, fase=m.get("fases", {}).get(quien), huye=huye,
                      requiere=m.get("requiere", {}).get(quien)) if duelo
@@ -3193,7 +3206,7 @@ def escribir(destino, clave, m):
             anda, ancho, largo = mov, 0, 0
         objetos.append({"id": ficha, "spriteId": MUNECO[quien], "movement": anda, "type": 0,
                         "eventFlag": cofres[x, z][1] if (x, z) in cofres and quien in puerto.MUNECOS else duelo[2] if huye else se_van.get(quien, "FLAG_NOTHING"), "scriptId": "_EV_scr_seq_%s_%03d + 1" % (ident, n),
-                        "facingDirection": mira, "param0": 0, "param1": 0, "param2": 0,
+                        "facingDirection": mira, "param0": 0, "param1": 0, "param2": refugio.MARCA if quien == "fichaje" else 0,
                         "xRange": ancho, "yRange": largo, "x": x, "z": z, "y": 0})
         defs.append("#define %s %d" % (ficha, k))
     for orden, (x, z, lineas) in enumerate(m["carteles"]):

@@ -3,6 +3,9 @@ bolsillos (0226), la ficha de PS en el combate (0191...) y los del combate que n
 
     python3 restos.py RUTA_DE_POKEHEARTGOLD
 """
+import glob
+import os
+import re
 import sys
 
 import objetos
@@ -63,5 +66,191 @@ def main(phg):
     print("restos en inglés: %d mensajes" % sum(map(len, (BANDA, MOCHILA, BOLSILLOS, COMBATE))))
 
 
+LETRAS = {"C": ".##. #..# #... #... #..# .##.", "O": ".##. #..# #..# #..# #..# .##.", "N": "#..# ##.# #.## #..# #..# #..#",
+          "D": "###. #..# #..# #..# #..# ###.", "R": "###. #..# #..# ###. #.#. #..#", "E": "#### #... ###. #... #... ####",
+          "V": "#..# #..# #..# #..# .##. .##.", "Q": ".##. #..# #..# #..# #.#. .#.#", "U": "#..# #..# #..# #..# #..# .##.",
+          "K": "#..# #.#. ##.. ##.. #.#. #..#"}
+# el letrero de cada estado en la pantalla de la banda y la ficha, por orden en el dibujo (None: se queda)
+ESTADOS = (None, None, "CON", "DOR", "ENV", "QUE", "KO")
+
+
+def _casillas(datos, ancho):
+    import numpy as np
+    d = np.frombuffer(bytes(datos[48:]), np.uint8)
+    n = len(d) // 32
+    a = np.zeros(((n + ancho - 1) // ancho * 8, ancho * 8), np.uint8)
+    for t in range(n):
+        v = d[32 * t:32 * t + 32]
+        z, x = t // ancho * 8, t % ancho * 8
+        a[z:z + 8, x:x + 8] = np.stack([v & 15, v >> 4], 1).reshape(8, 8)
+    return a, n
+
+
+def _vuelve(datos, a, n, ancho):
+    out = bytearray(datos)
+    for t in range(n):
+        z, x = t // ancho * 8, t % ancho * 8
+        p = a[z:z + 8, x:x + 8].reshape(32, 2)
+        out[48 + 32 * t:80 + 32 * t] = bytes((p[:, 0] | p[:, 1] << 4).tolist())
+    return bytes(out)
+
+
+GORDAS = {"E": "##### #.... ####. #.... #.... #####", "N": "#...# ##..# #.#.# #..## #...# #...#",
+          "V": "#...# #...# #...# #...# .#.#. ..#..", "Q": "##### #...# #...# #.#.# #..## #####",
+          "U": "#...# #...# #...# #...# #...# #####", "C": "##### #.... #.... #.... #.... #####",
+          "O": "##### #...# #...# #...# #...# #####", "D": "####. #...# #...# #...# #...# ####.",
+          "R": "##### #...# ##### #.#.. #..#. #...#"}
+ENE = "#..# ##.# #### #.## #..# #..#"
+
+
+def barras_de_combate(phg):
+    """Las casillas sueltas con que el combate repinta sus barras, que van escritas en el código: HP, los
+    estados (FRZ, SLP, PSN, BRN) y el Lv pegado al símbolo de cada personaje."""
+    import numpy as np
+    ruta = os.path.join(phg, "src", "battle", "battle_hp_bar_data.h")
+    with open(ruta) as f:
+        t = f.read()
+    ini = t.index("{", t.index("gBattleHpBar_RawGraphicComponents")) + 1
+    filas = [l for l in re.sub(r"//.*", "", t[ini:t.index("}", ini)]).split("\n") if "0x" in l]
+    v = np.array([int(x, 16) for x in re.findall(r"0x([0-9A-Fa-f]{2})\b", "".join(filas))], np.uint8)
+    assert len(v) == 78 * 32, len(v)
+    a = np.stack([v & 15, v >> 4], 1).reshape(78, 8, 8)
+    glifo = lambda g: np.array([[c == "#" for c in f] for f in g.split()])
+
+    for k, palabra in ((44, "CON"), (47, "DOR"), (50, "ENV"), (53, "QUE")):       # 41: PAR, que ya vale
+        p = np.concatenate(a[k:k + 3], 1)
+        fondo, sombra, tinta = p[0, 8], p[7, 8], 4
+        p[1:7, 3:21] = fondo
+        p[7, 2:22] = fondo
+        dibujo = np.zeros((8, 24), bool)
+        for i, letra in enumerate(palabra):
+            dibujo[1:7, 3 + 6 * i:8 + 6 * i] = glifo(GORDAS[letra])
+        cae = np.zeros_like(dibujo)
+        cae[1:, 1:] = dibujo[:-1, :-1]
+        cae[1:] |= dibujo[:-1]
+        cae[:, 1:] |= dibujo[:, :-1]
+        p[cae] = sombra
+        p[dibujo] = tinta
+        a[k:k + 3] = np.split(p, 3, 1)
+
+    pe, ese = glifo("##### ##.## ##### ##... ##..."), glifo("##### ##... ##### ...## #####")
+    for hache in (0, 66):
+        a[hache, 1:6, 2:7] = np.where(pe, 8, 14)
+        a[hache + 1, 1:6, 0:5] = np.where(ese, 8, 14)
+    a[70, 1:6, 0:5] = np.where(ese, 8, 14)
+
+    for sexo, v_ in ((60, 61), (62, 63), (64, 65)):            # la L empieza en la última columna del símbolo
+        izq, der = np.concatenate([a[sexo], a[sexo + 12]]), np.concatenate([a[v_], a[v_ + 12]])
+        assert izq[5, 7] == 14 and der[5, 0] == 14, sexo
+        ene = np.where(glifo(ENE), 14, 15)
+        izq[5:11, 6:8], der[5:11, 0:2] = ene[:, :2], ene[:, 2:]
+        der[5:12, 2] = 2
+        izq[11, 6:8], der[11, 0:2] = (15, 2), (15, 2)
+        a[sexo], a[sexo + 12], a[v_], a[v_ + 12] = izq[:8], izq[8:], der[:8], der[8:]
+    p = a.reshape(-1, 2)
+    bytes_ = (p[:, 0] | p[:, 1] << 4).reshape(78, 32)
+    cuerpo = "\n" + "".join("    // 0x%02X\n    %s,\n" % (n, ", ".join("0x%02X" % b for b in fila)) for n, fila in enumerate(bytes_))
+    with open(ruta, "w") as f:
+        f.write(t[:ini] + cuerpo + t[t.index("}", ini):])
+    return a
+
+
+def rotulos(phg):
+    """Lo que va dibujado y no escrito: los estados (FNT, PSN…) y el HP de las barras del combate."""
+    import numpy as np
+    import nsbmd
+    from pantalla import abre, lz10
+    ruta = os.path.join(phg, "files", "a", "0", "3", "9")
+    with open(ruta, "rb") as f:
+        narc, fnt = nsbmd.narc_leer(f.read())
+    narc = list(narc)
+    a, n = _casillas(narc[64], 24)
+    assert n == 21
+    for k, palabra in enumerate(ESTADOS):
+        if not palabra:
+            continue
+        p = a[:, 24 * k:24 * k + 20]
+        tinta = 15
+        fondo = int(np.bincount(p[2:6][p[2:6] != tinta]).argmax())
+        p[p == tinta] = fondo
+        x = (20 - 5 * len(palabra) + 1) // 2
+        for letra in palabra:
+            for z, fila in enumerate(LETRAS[letra].split()):
+                for i, c in enumerate(fila):
+                    if c == "#":
+                        p[1 + z, x + i] = tinta
+            x += 5
+    narc[64] = _vuelve(narc[64], a, n, 24)
+    with open(ruta, "wb") as f:
+        f.write(nsbmd.narc_escribir(narc, fnt))
+
+    glifo = lambda t: np.array([[c == "#" for c in f] for f in t.split()])
+    H, P = glifo("##.## ##.## ##### ##.## ##.##"), glifo("##### ##.## ##### ##... ##...")
+    S = glifo("##### ##... ##### ...## #####")
+    ruta = os.path.join(phg, "files", "a", "0", "0", "8")
+    with open(ruta, "rb") as f:
+        narc, fnt = nsbmd.narc_leer(f.read())
+    narc = list(narc)
+    hechas = 0
+    for m in (188, 191, 194, 197, 200, 203):
+        d = abre(narc[m])
+        a, n = _casillas(d, 16)
+        sitios = []
+        for z in range(a.shape[0] - 4):
+            for x in range(a.shape[1] - 4):
+                q = a[z:z + 5, x:x + 5]
+                if set(np.unique(q)) == {8, 14}:
+                    for viejo, nuevo in ((H, P), (P, S)):
+                        if ((q == 8) == viejo).all():
+                            sitios.append((z, x, nuevo))
+        assert len(sitios) == 2, (m, sitios)
+        for z, x, nuevo in sitios:
+            a[z:z + 5, x:x + 5] = np.where(nuevo, 8, 14)
+            hechas += 1
+        narc[m] = lz10(_vuelve(d, a, n, 16))
+    with open(ruta, "wb") as f:
+        f.write(nsbmd.narc_escribir(narc, fnt))
+    # el «Lv» pequeño de las barras, con la N que trae la propia hoja (de su «No»)
+    # (font.narc viene ya montado: se cambia dentro, en el miembro 5)
+    ruta = os.path.join(phg, "files", "graphic", "font.narc")
+    with open(ruta, "rb") as f:
+        letras, fnt = nsbmd.narc_leer(f.read())
+    letras = list(letras)
+    d = abre(letras[5])
+    a, n = _casillas(d, 16)
+    ele, ene = a[:8, 88:104].copy(), a[:8, 107:113].copy()
+    assert n == 23 and ele[1, 5] == 1 and ele[6, 9] == 2
+    ele[:, :9] = 0
+    ele[6:, 9] = 0
+    ele[:, 3:9] = ene
+    a[:8, 88:104] = ele
+    letras[5] = lz10(_vuelve(d, a, n, 16))
+    with open(ruta, "wb") as f:
+        f.write(nsbmd.narc_escribir(letras, fnt))
+    # el «HP» pequeño de la pantalla de la banda
+    ruta = os.path.join(phg, "files", "graphic", "plist_gra", "plist_gra_00000015.NCGR")
+    with open(ruta, "rb") as f:
+        d = f.read()
+    a, n = _casillas(d, 32)
+    q = a[18:22, 4:13]
+    assert ((q == 15) == glifo("##.#.#### ##.#.##.# ####.#### ##.#.##..")).all()
+    q[:] = np.where(glifo("####.#### ##.#.##.. ####...## ##...####"), 15, 13)
+    with open(ruta, "wb") as f:
+        f.write(_vuelve(d, a, n, 32))
+    barras_de_combate(phg)
+    cambios = 0
+    for ruta in glob.glob(os.path.join(phg, "files", "msgdata", "msg", "msg_*.json")):
+        with open(ruta, encoding="utf-8") as f:
+            t = f.read()
+        nuevo = re.sub(r"\bLv\b", "Nv", t)
+        if nuevo != t:
+            cambios += 1
+            with open(ruta, "w", encoding="utf-8") as f:
+                f.write(nuevo)
+    print("Lv -> Nv en %d bancos de mensajes" % cambios)
+    print("rótulos dibujados en español: %d estados, %d barras" % (sum(map(bool, ESTADOS)), hechas // 2))
+
+
 if __name__ == "__main__":
     main(sys.argv[1])
+    rotulos(sys.argv[1])

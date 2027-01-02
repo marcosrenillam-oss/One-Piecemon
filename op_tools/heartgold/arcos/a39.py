@@ -3,7 +3,7 @@ huertas, la nieve, la cantera y el puerto; y, al otro lado de un puente, un peñ
 from arcos.obra import Obra
 
 CLAVE, NOMBRE, CARTA = "farolillo", "Isla Farolillo", (17, 55)
-MUSICA, FONDO = "SEQ_GS_C_ENJU", "FOREST"
+MUSICA, FONDO = "SEQ_GS_C_ENJU", "CITY"
 JEFES = "kaido | Kaido | Kaido"
 FONDOS = {"fortaleza": "BATTLE_CASTLE"}
 

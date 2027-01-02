@@ -96,6 +96,11 @@ def pelea(especie, nivel, jefe=False, quien=None):
 _USOS = []
 
 
+def libre():
+    """El combate contra quien haya preparado OpRival (refugio.py): uno solo, con la cabeza de un jefe."""
+    return "\tTrainerBattle %d, 0, 1, 0\n" % _nuevo([("BULBASAUR", 80)], True)
+
+
 def _edita(ruta, *cambios):
     with open(ruta) as f:
         s = f.read()
@@ -151,6 +156,11 @@ _OP_LINK:
            ("    WaitButtonABTime 30\n    COMMAND_DE 10, 20\n",
             "    WaitButtonABTime 30\n    CompareVarToValue OPCODE_FLAG_SET, BSCRIPT_VAR_BATTLE_TYPE, BATTLE_TYPE_CAN_LOSE, _102\n"
             "    COMMAND_DE 10, 20\n"))
+    # como el rival ya está en pie, tampoco se le prepara la bola: nadie la quitaría y, acabado el combate,
+    # seguiría escribiendo en memoria que ya es del mapa (pantalla en negro al volver)
+    _edita(os.path.join(phg, "asm", "overlay_12_02258800.s"),
+           ("\tbl BattleSystem_GetBattleType\n\tmov r1, #1\n\ttst r0, r1\n\tbeq _02258E48\n",
+            "\tbl BattleSystem_GetBattleType\n\tmov r1, #4\n\ttst r0, r1\n\tbeq _02258E48\n"))
     # los relevos del rival, sin la fila de bolas
     for f in ("subscript_0009_SwitchMon.s", "subscript_0010_ShowParty.s", "subscript_0231_ReplaceFainted.s"):
         p = os.path.join(sub, f)

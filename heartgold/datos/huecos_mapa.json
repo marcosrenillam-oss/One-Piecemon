@@ -179,6 +179,15 @@
 "hdr": "scr_seq_0450_R16_hdr",
 "textos": "msg_0354_R16",
 "mapsec": "MAPSEC_ROUTE_16"
+},
+{
+"mapa": "MAP_ROUTE_10",
+"id": 18,
+"eventos": "015_R10",
+"guion": "scr_seq_0191_R10",
+"hdr": "scr_seq_0436_R10_hdr",
+"textos": "msg_0341_R10",
+"mapsec": "MAPSEC_ROUTE_10"
 }
 ],
 "interiores": [
