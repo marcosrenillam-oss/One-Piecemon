@@ -14,6 +14,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import banderas
 import arcos
+import duelos
+import puerto
 import munecos
 import pulsera
 import barcos
@@ -1154,7 +1156,7 @@ MAPAS = {
         carteles=[],
         puertas=[((5, 11), "MAP_PALLET", 0)],
     ),
-    "posada": dict(
+    "posada_wp": dict(
         eventos="456_T01R0201", guion="scr_seq_0738_T01R0201", textos="msg_0449_T01R0201",
         constantes="event_T01R0201",
         gente=[
@@ -1566,7 +1568,7 @@ MAPAS = {
         carteles=[],
         puertas=[((4, 9), "MAP_LAVENDER", 1)],
     ),
-    "santuario": dict(                                   # el santuario de Dios, en lo alto
+    "santuario_sk": dict(                                   # el santuario de Dios, en lo alto
         eventos="392_T05R0401", guion="scr_seq_0773_T05R0401", textos="msg_0480_T05R0401",
         constantes="event_T05R0401",
         gente=[
@@ -2776,17 +2778,11 @@ for _i in ISLAS:
 # sale en negro. Los de relleno de los puertos llenos comparten figura (marinos de uniforme, vecinos).
 for _quien, _como in (("soldado_d", "soldado_a"), ("comerciante_o", "pescador_o"), ("marino_b", "marino_a"),
                       ("marino_e", "marino_a"), ("marino_d", "marino_c"), ("marino_f", "marino_c"),
-                      ("comerciante", "agricultor"), ("pescador", "gyoru"), ("soldado_b", "soldado_a"),
+                      ("comerciante", "agricultor"), ("pescador", "gyoru"), ("vecina_e", "vecina_d"), ("soldado_b", "soldado_a"),
                       ("soldado_c", "soldado_a"), ("vecina_o", "vendedora_o"), ("artillero", "hocker"),
                       ("aldeano_b", "aldeano_a"), ("gyojin_d", "gyojin_c"),
                       ("gyojin_e", "gyojin_a"), ("aldeana_b", "aldeana_a")):
     MUNECO[_quien] = MUNECO[_como]
-_EAST_BLUE = {_c for _c, (_x, _z) in oceano.CARTA.items() if _z < 13}
-for _clave, _m in MAPAS.items():
-    if _clave in _EAST_BLUE:           # bytes de textura: 6760 cada vecino
-        _bytes = 6760 * len({MUNECO[_g[0]] for _g in _m["gente"]})
-        assert _bytes <= 90000, "%s: demasiados muñecos distintos (%d bytes)" % (_clave, _bytes)
-
 # Los pueblos con vida: en la calle, los vecinos sin nombre pasean y los soldados patrullan (con las
 # animaciones de andar del juego). Los personajes de la historia se quedan donde toca.
 PASEA, PATRULLA = 3, 5                 # MOVEMENT de HeartGold: deambular y andar de lado a lado
@@ -2816,6 +2812,35 @@ def con_vida(clave, quien, mov, x, z):
 
 
 desplazar()
+
+# la tienda del puerto y los cofres (puerto.py); el tendero, con figura ya vista donde la memoria va justa
+puerto.repartir(tope_de)
+MUNECO.update(puerto.MUNECOS)
+MUNECO["tendero"] = MUNECO["marley"]
+COMO_TENDERO = {"alvida": "pirata_c", "cucharon": "marino_c", "conomi": "aldeano_a"}
+TIENDAS = {}
+for _n, (_c, _s) in enumerate(sorted(puerto.SITIOS.items())):
+    TIENDAS[_c] = puerto.reparto.CON_TENDERO.get(_c, "tendero")
+    if TIENDAS[_c] == "tendero":
+        _q = "tendero_" + _c if _c in COMO_TENDERO else "tendero"
+        MUNECO[_q] = MUNECO[COMO_TENDERO.get(_c, "tendero")]
+        TIENDAS[_c] = _q
+        MAPAS[_c]["gente"].append((_q, *_s["tendero"], ABAJO, QUIETO, []))
+    for _cofre, _x, _z, *_r in puerto.COFRES[_c]:          # en Merengue no cabe un muñeco más: todos azules
+        MAPAS[_c]["gente"].append(("cofre_azul" if _cofre == "secreto" or _c == "merengue" else "cofre", _x, _z, ABAJO, QUIETO, []))
+for _c, _q in puerto.CURAN.items():
+    assert any(_g[0] == _q for _g in MAPAS[_c]["gente"]), (_c, _q)
+    MAPAS[_c]["cura"] = tuple(MAPAS[_c].get("cura") or ()) + (_q,)
+for _m in puerto.MISIONES:
+    for _c, _q in [_m[:2]] + ([_m[3][:2]] if _m[2] == "lleva" else []):
+        assert sum(_g[0] == _q for _g in MAPAS[_c]["gente"]) == 1, (_c, _q)
+        assert _q not in MAPAS[_c].get("combates", {}), (_c, _q)
+
+_EAST_BLUE = {_c for _c, (_x, _z) in oceano.CARTA.items() if _z < 13}
+for _clave, _m in MAPAS.items():
+    if _clave in _EAST_BLUE:           # bytes de textura: 6760 cada vecino
+        _bytes = 6760 * len({MUNECO[_g[0]] for _g in _m["gente"]} - set(puerto.MUNECOS.values()))
+        assert _bytes <= 90000, "%s: demasiados muñecos distintos (%d bytes)" % (_clave, _bytes)
 
 # Los gigantes ocupan más de una casilla: las de los lados se cierran, para no meterse dentro de su dibujo.
 for _i in ISLAS:
@@ -2956,8 +2981,8 @@ def mar_abierto(clave, objetos, fondos, defs, fuente, nuevo, mensaje, ident, di_
             "%s:\n\tGoToIfSet %s, %s_nada\n\tLockAll\n\tPlaySE SEQ_SE_DP_SELECT\n\tNPCMsg %s\n\tYesNo VAR_SPECIAL_RESULT\n"
             "\tCloseMsg\n\tCompare VAR_SPECIAL_RESULT, 1\n\tGoToIfEq %s_atras\n"
             % (nombre, bandera, nombre, mensaje(["¡Un barco %s corta el paso!" % ("de la Marina" if clave in oceano.LLENAS else "pirata"), "¿Al abordaje?"]), nombre)
-            + "\tSetFlag FLAG_ENGAGING_STATIC_POKEMON\n\tWildBattle SPECIES_%s, %d, 0\n"
-              "\tClearFlag FLAG_ENGAGING_STATIC_POKEMON\n" % ("RATICATE" if clave in oceano.LLENAS else "FEAROW", max(tope_de(clave) - 2, 3))
+            + duelos.pelea("RATICATE" if clave in oceano.LLENAS else "FEAROW", max(tope_de(clave) - 2, 3),
+                           quien="barco_marina" if clave in oceano.LLENAS else "barco_pirata")
             + "\tCheckBattleWon VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, 0\n\tGoToIfEq %s_atras\n" % nombre
             + "\tGetStaticEncounterOutcome VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, 5\n\tGoToIfEq %s_atras\n" % nombre
             + "\tSetFlag %s\n\tHidePerson obj_%s_pirata_mar\n" % (bandera, ident)
@@ -2985,6 +3010,14 @@ FRASES_DE_MAR = {
 }
 
 
+def flag_de_duelo(clave, quien):
+    """La bandera que queda al vencer a alguien (de esta isla o, si no, de sus interiores)."""
+    for m in [MAPAS[clave]] + list(MAPAS.values()):
+        if quien in m.get("combates", {}):
+            return m["combates"][quien][2]
+    raise KeyError(quien)
+
+
 def escribir(destino, clave, m):
     base = os.path.join(destino, "files", "fielddata")
     g, c, t = m["guion"], m["constantes"], m["textos"]
@@ -2999,10 +3032,10 @@ def escribir(destino, clave, m):
         nombres.append("scr_seq_%s_%03d" % (ident, len(nombres)))
         return nombres[-1]
 
-    def guion(lineas, persona, cura=False):
+    def guion(lineas, persona, cura=False, mas=""):
         nombre = nuevo()
-        fuente.append("%s:\n\tPlaySE SEQ_SE_DP_SELECT\n\tLockAll\n%s\tNPCMsg %s\n\tWaitButton\n\tCloseMsg\n"
-                      "%s" % (nombre, "\tFacePlayer\n" if persona else "", mensaje(lineas),
+        fuente.append("%s:\n\tPlaySE SEQ_SE_DP_SELECT\n\tLockAll\n%s\tNPCMsg %s\n\tWaitButton\n\tCloseMsg\n%s"
+                      "%s" % (nombre, "\tFacePlayer\n" if persona else "", mensaje(lineas), mas,
                               "\tHealParty\n\tPlayFanfare SEQ_ME_ASA\n\tWaitFanfare\n" + turnos(nombre, "") if cura
                               else "\tReleaseAll\n\tEnd\n"))
         return len(nombres) - 1
@@ -3075,8 +3108,7 @@ def escribir(destino, clave, m):
     def segunda(nombre, nivel, especie, lineas):
         """El jefe que se guarda una segunda forma: tras ganarle, otro combate (con la banda curada)."""
         return ("\tNPCMsg %s\n\tWaitButton\n\tCloseMsg\n\tHealParty\n" % mensaje(lineas)
-                + "\tSetFlag FLAG_ENGAGING_STATIC_POKEMON\n\tWildBattle SPECIES_%s, %d, 0\n"
-                  "\tClearFlag FLAG_ENGAGING_STATIC_POKEMON\n" % (especie, nivel - 3)    # llega ya cansado
+                + duelos.pelea(especie, nivel - 3, jefe=True)                      # llega ya cansado
                 + "\tCheckBattleWon VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, 0\n\tGoToIfEq %s_pierde\n" % nombre
                 + "\tGetStaticEncounterOutcome VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, 5\n\tGoToIfEq %s_fin\n" % nombre)
 
@@ -3091,8 +3123,7 @@ def escribir(destino, clave, m):
             + (_sin_bandera(requiere[0], nombre + "_aun") if requiere else "")
             + ("\tPlayBGM SEQ_GS_EYE_ROCKET\n" if jefe in NUMERO_DE_JEFE else "")       # el tema de la amenaza
             + di % mensaje(antes)
-            + "\tSetFlag FLAG_ENGAGING_STATIC_POKEMON\n\tWildBattle SPECIES_%s, %d, 0\n"
-              "\tClearFlag FLAG_ENGAGING_STATIC_POKEMON\n" % (especie, nivel)
+            + duelos.pelea(especie, nivel, jefe in NUMERO_DE_JEFE, jefe)
             + "\tCheckBattleWon VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, 0\n\tGoToIfEq %s_pierde\n" % nombre
             + "\tGetStaticEncounterOutcome VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, 5\n\tGoToIfEq %s_fin\n" % nombre
             + "".join(segunda(nombre, nivel, *f) for f in ([fase] if isinstance(fase, tuple) else fase or []))
@@ -3122,28 +3153,53 @@ def escribir(destino, clave, m):
                 + "\tNPCMsg %s\n\tWaitFanfare\n\tWaitButton\n\tCloseMsg\n" % mensaje(["¡%s se une a la banda!" % nombre_])
                 + ("\tHidePerson obj_%s_%s\n" % (ident, quien) if quien in presentes else ""))
 
+    puertos = puerto.Guiones(nuevo, fuente, mensaje, ident, lambda q: flag_de_duelo(clave, q))
+    cofres = {(x, z): (cual == "secreto", *r) for cual, x, z, *r in puerto.COFRES.get(clave, ())}
+    misiones = {q[1]: q for q in puerto.MISIONES if q[0] == clave}
+
+    def del_puerto(quien, x, z, lineas, ficha):
+        """Tendero, cofre o misión: escribe su guion y da su número (None si no es nada de eso)."""
+        cura = quien in m.get("cura", ())
+        if (x, z) in cofres and quien in puerto.MUNECOS:
+            azul, flag, objeto, cuantos = cofres[x, z]
+            puertos.cofre(ficha, flag, objeto, cuantos, azul)
+        elif TIENDAS.get(clave) == quien:
+            puertos.tienda(sorted(TIENDAS).index(clave))
+        elif quien in misiones:
+            puertos.mision(misiones[quien], cura)
+        elif (clave, quien) in puerto.DESTINOS:
+            puertos.destino(puerto.DESTINOS[clave, quien], lineas, cura)
+        else:
+            return None
+        return len(nombres) - 1
+
     for k, (quien, x, z, mira, mov, lineas) in enumerate(m["gente"]):
+        otro = sum(q == quien for q in presentes[:k])           # dos iguales en el mapa: el segundo lleva número
+        ficha = "obj_%s_%s" % (ident, quien) + ("_n%d" % (otro + 1) if otro else "")
         duelo = m.get("combates", {}).get(quien)
         if duelo and quien in NUMERO_DE_JEFE:          # cada jefe, al nivel tope de su isla
             duelo = (duelo[0], banderas.TOPES[NUMERO_DE_JEFE[quien]]) + tuple(duelo[2:])
         huye = quien if quien in m.get("huyen", ()) else None      # sale del mapa al perder
-        n = (combate(*duelo, une=UNE.get(quien), jefe=quien, fase=m.get("fases", {}).get(quien), huye=huye,
+        suyo = del_puerto(quien, x, z, lineas, ficha) if not otro or quien in puerto.MUNECOS else None
+        n = (suyo if suyo is not None
+             else combate(*duelo, une=UNE.get(quien), jefe=quien, fase=m.get("fases", {}).get(quien), huye=huye,
                      requiere=m.get("requiere", {}).get(quien)) if duelo
              else regalo(lineas, *m["regala"][quien]) if quien in m.get("regala", ())
              else relevo(lineas) if quien.startswith("usopp_")          # desde Alabasta, en cada isla
-             else guion(lineas, not quien.startswith("barco_"), quien in m.get("cura", ())))
+             else guion(lineas, not quien.startswith("barco_"), quien in m.get("cura", ()),
+                        puertos.di(puerto.DESCANSA) if quien == puerto.CURAN.get(clave) else ""))
         anda, ancho, largo = con_vida(clave, quien, mov, x, z)
-        otro = sum(q == quien for q in presentes[:k])           # dos iguales en el mapa: el segundo lleva número
-        ficha = "obj_%s_%s" % (ident, quien) + ("_n%d" % (otro + 1) if otro else "")
+        if TIENDAS.get(clave) == quien or quien in m.get("cura", ()):      # quien vende y quien cura no se pasean
+            anda, ancho, largo = mov, 0, 0
         objetos.append({"id": ficha, "spriteId": MUNECO[quien], "movement": anda, "type": 0,
-                        "eventFlag": duelo[2] if huye else se_van.get(quien, "FLAG_NOTHING"), "scriptId": "_EV_scr_seq_%s_%03d + 1" % (ident, n),
+                        "eventFlag": cofres[x, z][1] if (x, z) in cofres and quien in puerto.MUNECOS else duelo[2] if huye else se_van.get(quien, "FLAG_NOTHING"), "scriptId": "_EV_scr_seq_%s_%03d + 1" % (ident, n),
                         "facingDirection": mira, "param0": 0, "param1": 0, "param2": 0,
                         "xRange": ancho, "yRange": largo, "x": x, "z": z, "y": 0})
         defs.append("#define %s %d" % (ficha, k))
     for orden, (x, z, lineas) in enumerate(m["carteles"]):
         if orden == 0 and clave in JEFE_DE_ISLA:       # el cartel del puerto avisa del tope
             lineas = list(lineas) + ["Nivel máximo de la banda", "en esta isla: %d." % banderas.TOPES[JEFE_DE_ISLA[clave]]]
-        n = guion(lineas, False)
+        n = guion(lineas, False, mas=puertos.recompensa() if orden == 0 and clave in puerto.SITIOS else "")
         fondos.append({"scriptId": "_EV_scr_seq_%s_%03d + 1" % (ident, n), "type": 0, "x": x, "z": z, "y": 0, "dir": 4})
 
     coords = mar_abierto(clave, objetos, fondos, defs, fuente, nuevo, mensaje, ident, di_y_cura=guion)
@@ -3348,10 +3404,15 @@ def banderas_propias(destino):
 def main(destino):
     import recuerdos
     assert len(recuerdos.RECUERDOS) >= len(JEFES), "a algún jefe le falta su recuerdo"
+    con_duelo = {q for m in MAPAS.values() for q in m.get("combates", {})}
+    assert all(q in con_duelo for q, _, _ in JEFES), "jefes sin combate: %s" % [q for q, _, _ in JEFES if q not in con_duelo]
     banderas_propias(destino)
+    puerto.preparar(destino)
     for clave, m in MAPAS.items():
         escribir(destino, clave, m)
         print("gente de %-8s %2d personas, %d carteles" % (clave, len(m["gente"]), len(m["carteles"])))
+    duelos.escribir_lista(destino)
+    puerto.instalar(destino)
     nombre_de_mapa(destino, "New Bark Town", "Villa Foosha")
     nombre_de_mapa(destino, "Cherrygrove City", "Barco de Alvida")
     nombre_de_mapa(destino, "Violet City", "Shells Town")

@@ -329,13 +329,19 @@ OBJETOS = {17: "Un espray para las heridas.\nDevuelve 20 PS a un compañero.",
            25: "Un espray para las heridas.\nDevuelve 200 PS a un compañero."}
 
 
+# los rivales que sacan a los suyos (duelos.py): sin «entrenador» de por medio
+BANDAS = {835: "¡{1.2} va a salir a pelear!\x0c¿Quieres cambiar de luchador?{YESNO 0}",
+          858: "¡El rival usa {8.2}!", 972: "¡{1.2} sale a pelear!", 973: "¡{1.2} y {1.3}\nsalen a pelear!",
+          989: "¡{1.2} se retira!", 967: "¡{1.0} y {1.1}\nte plantan cara!\r"}
+
+
 def traducir(phg):
     _cambia(phg, "msg_0005", MOCHILA_COMBATE)
     _cambia(phg, "msg_0010", MOCHILA)
     _cambia(phg, "msg_0221", OBJETOS)
     _cambia(phg, "msg_0196", MENU)
     _cambia(phg, "msg_0006", BANDA)
-    _cambia(phg, "msg_0197", _del_rival(phg))
+    _cambia(phg, "msg_0197", {**_del_rival(phg), **BANDAS})
     _cambia(phg, "msg_0443", NIVEL)
     _cambia(phg, "msg_0300", APRENDER)
     # «X usa Tal»: tres mensajes por técnica (propio, salvaje y rival)

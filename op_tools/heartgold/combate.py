@@ -787,6 +787,22 @@ def movimientos(phg, ids):
     _textos(phg, "0749", desc)
 
 
+# los enemigos de la hierba salen a muchos niveles: no se tocan
+RASOS = ("RATTATA", "RATICATE", "SPEAROW", "FEAROW", "EKANS", "ARBOK")
+
+
+def escala(x, factor):
+    return max(10, min(250, round(x * factor)))
+
+
+# lo que le toca a cada rival para que su pelea sea reñida pero justa (equilibrio.py)
+EQUILIBRIO = os.path.join(AQUI, "..", "..", "heartgold", "datos", "equilibrio.json")
+if os.path.exists(EQUILIBRIO):
+    with open(EQUILIBRIO) as _f:
+        for _e, _x in json.load(_f).items():
+            ESPECIES[_e]["de_serie"] = ESPECIES[_e]["stats"]
+            ESPECIES[_e]["stats"] = tuple(escala(s, _x) for s in ESPECIES[_e]["stats"])
+
 # el juego no admite nombres de más de 10 letras: se ven símbolos sueltos
 assert not [e["nombre"] for e in ESPECIES.values() if len(e["nombre"]) > 10], \
     [e["nombre"] for e in ESPECIES.values() if len(e["nombre"]) > 10]

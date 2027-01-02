@@ -861,6 +861,25 @@ def combate_sin_bolas(phg):
             o = 48 + 32 * (16 * n + t)
             cg[o:o + 32] = _casilla(a[8 * (t // 4):8 * (t // 4) + 8, 8 * (t % 4):8 * (t % 4) + 8])
     narc[208] = lz10(bytes(cg))
+    # las del rival, más pequeñas (miembro 205, 16x16): la misma chapa con los tonos de cada postura
+    cg = bytearray(abre(narc[205]))
+    a = _lamina(cg, 2)
+    for n in range(1, 4):
+        p = a[16 * n:16 * n + 16]
+        filas = [f for f in range(16) if p[f].any()]
+        medio = (filas[0] + filas[-1] + 1) // 2
+        contorno = int(p[filas[0]].max())
+        tono = lambda trozo: int(np.bincount(trozo[(trozo > 0) & (trozo != contorno)]).argmax())
+        fondo, tinta = tono(p[:medio]), tono(p[medio:])
+        y, x = np.mgrid[0:16, 0:16] + 0.5
+        cy, cx = (filas[0] + filas[-1] + 1) / 2, 8
+        r = np.hypot(x - cx, y - cy)
+        p[:] = 0
+        p[r <= 5.2] = contorno
+        p[r <= 4.2] = fondo
+        p[(r <= 4.2) & ((abs(x - cx) < 1) | (abs(y - cy) < 1))] = tinta
+    _guarda_lamina(cg, a, 2)
+    narc[205] = lz10(bytes(cg))
     open(ruta, "wb").write(nsbmd.narc_escribir(narc, fnt))
 
 
