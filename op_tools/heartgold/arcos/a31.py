@@ -3,7 +3,7 @@ dianas y las bestias gigantes. A levante, una ciudad amurallada en lo alto y el 
 from arcos.obra import Obra
 
 CLAVE, NOMBRE, CARTA = "dosvientos", "Isla Dosvientos", (40, 38)
-MUSICA, FONDO = "SEQ_GS_D_KIKYOU", "FOREST"
+MUSICA, FONDO = "SEQ_GS_D_IWAYAMA", "FOREST"
 JEFES = "rayleigh_e | Rayleigh | Rayleigh"
 BARCOS = [("pesquero", 92, 92, ["La barca del desguace.", "Flota de milagro."])]
 

@@ -3002,29 +3002,40 @@ def escribir(destino, clave, m):
     def guion(lineas, persona, cura=False):
         nombre = nuevo()
         fuente.append("%s:\n\tPlaySE SEQ_SE_DP_SELECT\n\tLockAll\n%s\tNPCMsg %s\n\tWaitButton\n\tCloseMsg\n"
-                      "%s\tReleaseAll\n\tEnd\n" % (nombre, "\tFacePlayer\n" if persona else "", mensaje(lineas),
-                                                    "\tHealParty\n\tPlayFanfare SEQ_ME_ASA\n\tWaitFanfare\n" if cura else ""))
+                      "%s" % (nombre, "\tFacePlayer\n" if persona else "", mensaje(lineas),
+                              "\tHealParty\n\tPlayFanfare SEQ_ME_ASA\n\tWaitFanfare\n" + turnos(nombre, "") if cura
+                              else "\tReleaseAll\n\tEnd\n"))
         return len(nombres) - 1
 
-    def relevo(lineas):
-        """El vigía del barco: cambia a uno de la banda por el que espera a bordo (relevo.py)."""
-        nombre = nuevo()
+    def turnos(nombre, voz, nadie=None):
+        """Si alguien espera a bordo, ofrece cambiarlo por uno de la banda (relevo.py). Acaba el guion."""
         di = "\tNPCMsg %s\n\tWaitButton\n\tCloseMsg\n"
         fin = "\tReleaseAll\n\tEnd\n"
-        fuente.append(
-            "%s:\n\tPlaySE SEQ_SE_DP_SELECT\n\tLockAll\n\tFacePlayer\n\tOpRelevo 0, 0, VAR_SPECIAL_RESULT\n"
-            "\tCompare VAR_SPECIAL_RESULT, 0\n\tGoToIfEq %s_nadie\n" % (nombre, nombre)
-            + "\tNPCMsg %s\n\tYesNo VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, 1\n\tGoToIfEq %s_no\n"
-              "\tCloseMsg\n" % (mensaje(["Usopp: Uno espera en el barco.", "¿Alguien quiere relevarse?"]), nombre)
-            + di % mensaje(["Usopp: ¿Quién se queda a bordo?"])
-            + "\tFadeScreen 6, 1, 0, RGB_BLACK\n\tWaitFade\n\tPartySelectUI\n"
-              "\tGetPartySelection VAR_SPECIAL_x8001\n\tRestoreOverworld\n\tFadeScreen 6, 1, 1, RGB_BLACK\n\tWaitFade\n"
-              "\tCompare VAR_SPECIAL_x8001, 255\n\tGoToIfEq %s_nada\n\tOpRelevo 1, VAR_SPECIAL_x8001, VAR_SPECIAL_RESULT\n"
-              "\tCompare VAR_SPECIAL_RESULT, 2\n\tGoToIfEq %s_capitan\n" % (nombre, nombre)
-            + di % mensaje(["Usopp: ¡Hecho! Banda renovada."]) + fin
-            + "\n%s_capitan:\n" % nombre + di % mensaje(["Usopp: ¡El capitán no se queda!"]) + fin
-            + "\n%s_no:\n\tCloseMsg\n%s_nada:\n" % (nombre, nombre) + fin
-            + "\n%s_nadie:\n" % nombre + di % mensaje(lineas) + fin)
+        pregunta = ("\tNPCMsg %s\n\tYesNo VAR_SPECIAL_RESULT\n\tCloseMsg\n\tCompare VAR_SPECIAL_RESULT, 1\n"
+                    "\tGoToIfEq %s\n")
+        return ("\tSetVar VAR_SPECIAL_x8004, 0\n\tOpRelevo 0, 0, VAR_SPECIAL_RESULT\n"
+                "\tCompare VAR_SPECIAL_RESULT, 0\n\tGoToIfEq %s_nadie\n" % nombre
+                + pregunta % (mensaje([voz + "Hay gente esperando a bordo.", "¿Hacemos un relevo en la banda?"]),
+                              nombre + "_nada")
+                + "%s_otro:\n\tOpRelevo 0, VAR_SPECIAL_x8004, VAR_SPECIAL_RESULT\n"
+                  "\tCompare VAR_SPECIAL_RESULT, 0\n\tGoToIfEq %s_nada\n" % (nombre, nombre)
+                + pregunta % (mensaje(["¿Entra {STRVAR_1 1, 0, 0}?"]), nombre + "_no")
+                + di % mensaje([voz + "¿Quién se queda a bordo?"])
+                + "\tFadeScreen 6, 1, 0, RGB_BLACK\n\tWaitFade\n\tPartySelectUI\n"
+                  "\tGetPartySelection VAR_SPECIAL_x8001\n\tRestoreOverworld\n\tFadeScreen 6, 1, 1, RGB_BLACK\n\tWaitFade\n"
+                  "\tCompare VAR_SPECIAL_x8001, 255\n\tGoToIfEq %s_nada\n\tOpRelevo 1, VAR_SPECIAL_x8001, VAR_SPECIAL_RESULT\n"
+                  "\tCompare VAR_SPECIAL_RESULT, 2\n\tGoToIfEq %s_capitan\n" % (nombre, nombre)
+                + di % mensaje([voz + "¡Hecho! Banda renovada."]) + fin
+                + "\n%s_capitan:\n" % nombre + di % mensaje([voz + "¡El capitán no se queda!"]) + fin
+                + "\n%s_no:\n\tAddVar VAR_SPECIAL_x8004, 1\n\tGoTo %s_otro\n" % (nombre, nombre)
+                + "\n%s_nadie:\n" % nombre + (di % mensaje(nadie) if nadie else "")
+                + "%s_nada:\n" % nombre + fin)
+
+    def relevo(lineas):
+        """El vigía del barco: con gente esperando, hace los relevos; si no, dice lo de siempre."""
+        nombre = nuevo()
+        fuente.append("%s:\n\tPlaySE SEQ_SE_DP_SELECT\n\tLockAll\n\tFacePlayer\n" % nombre
+                      + turnos(nombre, "Usopp: ", lineas))
         return len(nombres) - 1
 
     def regalo(lineas, objeto, antes, despues):
@@ -3119,14 +3130,16 @@ def escribir(destino, clave, m):
         n = (combate(*duelo, une=UNE.get(quien), jefe=quien, fase=m.get("fases", {}).get(quien), huye=huye,
                      requiere=m.get("requiere", {}).get(quien)) if duelo
              else regalo(lineas, *m["regala"][quien]) if quien in m.get("regala", ())
-             else relevo(lineas) if quien == m.get("relevo")
+             else relevo(lineas) if quien.startswith("usopp_")          # desde Alabasta, en cada isla
              else guion(lineas, not quien.startswith("barco_"), quien in m.get("cura", ())))
         anda, ancho, largo = con_vida(clave, quien, mov, x, z)
-        objetos.append({"id": "obj_%s_%s" % (ident, quien), "spriteId": MUNECO[quien], "movement": anda, "type": 0,
+        otro = sum(q == quien for q in presentes[:k])           # dos iguales en el mapa: el segundo lleva número
+        ficha = "obj_%s_%s" % (ident, quien) + ("_n%d" % (otro + 1) if otro else "")
+        objetos.append({"id": ficha, "spriteId": MUNECO[quien], "movement": anda, "type": 0,
                         "eventFlag": duelo[2] if huye else se_van.get(quien, "FLAG_NOTHING"), "scriptId": "_EV_scr_seq_%s_%03d + 1" % (ident, n),
                         "facingDirection": mira, "param0": 0, "param1": 0, "param2": 0,
                         "xRange": ancho, "yRange": largo, "x": x, "z": z, "y": 0})
-        defs.append("#define obj_%s_%s %d" % (ident, quien, k))
+        defs.append("#define %s %d" % (ficha, k))
     for orden, (x, z, lineas) in enumerate(m["carteles"]):
         if orden == 0 and clave in JEFE_DE_ISLA:       # el cartel del puerto avisa del tope
             lineas = list(lineas) + ["Nivel máximo de la banda", "en esta isla: %d." % banderas.TOPES[JEFE_DE_ISLA[clave]]]

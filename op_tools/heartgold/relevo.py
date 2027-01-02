@@ -10,16 +10,18 @@ import sys
 LUFFY = ("BULBASAUR", "IVYSAUR", "VENUSAUR", "CHARMANDER", "CHARMELEON")
 
 CODIGO = """
-// One-Piecemon: el relevo del barco. modo 0: cuántos esperan (y el nombre del primero en el hueco 1
-// de texto); modo 1: cambia el de la banda en "hueco" por el primero que espera.
-static BOOL OpRelevo_Busca(PCStorage *pc, u32 *caja, u32 *sitio) {
+// One-Piecemon: el relevo del barco. modo 0: ¿hay alguien esperando en el puesto "hueco"? (y su nombre,
+// en el hueco 0 de texto); modo 1: el último ofrecido entra por el de la banda en "hueco".
+static u32 sOpRelevoCaja, sOpRelevoSitio;
+
+static BOOL OpRelevo_Busca(PCStorage *pc, u32 puesto) {
     u32 b, s;
 
     for (b = 0; b < NUM_BOXES; b++) {
         for (s = 0; s < MONS_PER_BOX; s++) {
-            if (PCStorage_GetMonDataByIndexPair(pc, b, s, MON_DATA_SPECIES_EXISTS, NULL)) {
-                *caja = b;
-                *sitio = s;
+            if (PCStorage_GetMonDataByIndexPair(pc, b, s, MON_DATA_SPECIES_EXISTS, NULL) && puesto-- == 0) {
+                sOpRelevoCaja = b;
+                sOpRelevoSitio = s;
                 return TRUE;
             }
         }
@@ -35,14 +37,15 @@ BOOL ScrCmd_OpRelevo(ScriptContext *ctx) {
     Party *party = SaveArray_Party_Get(fsys->saveData);
     PCStorage *pc = SaveArray_PCStorage_Get(fsys->saveData);
     Pokemon *entra;
-    u32 caja, sitio;
+    u32 nivel, exp;
 
     *resultado = 0;
-    if (!OpRelevo_Busca(pc, &caja, &sitio)) {
-        return FALSE;
-    }
     if (modo == 0) {
-        *resultado = 1;
+        if (OpRelevo_Busca(pc, hueco)) {
+            MessageFormat **texto = FieldSysGetAttrAddr(fsys, SCRIPTENV_MESSAGE_FORMAT);
+            BufferBoxMonNickname(*texto, 0, PCStorage_GetMonByIndexPair(pc, sOpRelevoCaja, sOpRelevoSitio));
+            *resultado = 1;
+        }
         return FALSE;
     }
     if (hueco >= Party_GetCount(party)) {
@@ -53,9 +56,17 @@ BOOL ScrCmd_OpRelevo(ScriptContext *ctx) {
         return FALSE;
     }
     entra = AllocMonZeroed(HEAP_ID_FIELD3);
-    CopyBoxPokemonToPokemon(PCStorage_GetMonByIndexPair(pc, caja, sitio), entra);
-    PCStorage_DeleteBoxMonByIndexPair(pc, caja, sitio);
-    PCStorage_PlaceMonInBoxByIndexPair(pc, caja, sitio, Mon_GetBoxMon(Party_GetMonByIndex(party, hueco)));
+    CopyBoxPokemonToPokemon(PCStorage_GetMonByIndexPair(pc, sOpRelevoCaja, sOpRelevoSitio), entra);
+    // a bordo también se entrena: entra, como poco, con el nivel de quien se queda
+    nivel = GetMonData(Party_GetMonByIndex(party, hueco), MON_DATA_LEVEL, NULL);
+    if (GetMonData(entra, MON_DATA_LEVEL, NULL) < nivel) {
+        exp = GetMonExpBySpeciesAndLevel(GetMonData(entra, MON_DATA_SPECIES, NULL), nivel);
+        SetMonData(entra, MON_DATA_EXPERIENCE, &exp);
+        CalcMonLevelAndStats(entra);
+        InitBoxMonMoveset(Mon_GetBoxMon(entra));
+    }
+    PCStorage_DeleteBoxMonByIndexPair(pc, sOpRelevoCaja, sOpRelevoSitio);
+    PCStorage_PlaceMonInBoxByIndexPair(pc, sOpRelevoCaja, sOpRelevoSitio, Mon_GetBoxMon(Party_GetMonByIndex(party, hueco)));
     Party_SafeCopyMonToSlot_ResetAprijuiceModifiers(party, hueco, entra);
     Heap_Free(entra);
     *resultado = 1;

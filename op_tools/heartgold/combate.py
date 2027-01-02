@@ -640,6 +640,18 @@ def ampliar_movimientos(phg, ids, cuantos):
             d["messages"].append({"id": "%s_%05d" % (base, k), "en_US": "-"})
         json.dump(d, open(ruta, "w"), ensure_ascii=False, indent=2)
 
+    # con tantas técnicas, sus nombres y descripciones pasan de 200 KB: la mochila, la ficha y la caja los
+    # cargaban enteros y el juego se quedaba sin memoria al abrirlas. Se leen de uno en uno.
+    ruta = os.path.join(phg, "src", "msgdata.c")
+    c = open(ruta).read()
+    firma = "MsgData *NewMsgDataFromNarc(MsgDataLoadType type, NarcId narc_id, s32 file_id, enum HeapID heapID) {\n"
+    assert c.count(firma) == 1
+    if "One-Piecemon" not in c:
+        c = c.replace(firma, firma + "    // One-Piecemon: los textos de las técnicas (749-751) no caben enteros\n"
+                      "    if (narc_id == NARC_msgdata_msg && file_id >= 749 && file_id <= 751) {\n"
+                      "        type = MSGDATA_LOAD_LAZY;\n    }\n")
+        open(ruta, "w").write(c)
+
 
 def _al_llegar(aprende, nivel, nombres):
     """Con qué ataques aparece: el juego da las cuatro últimas aprendidas hasta su nivel, así que

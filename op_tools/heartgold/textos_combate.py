@@ -76,7 +76,7 @@ COMBATE = {
     915: "¿Eh?\n¡{1.0} está cambiando!",
     916: "¿Eh?\r",
     917: "¡{1.0} está cambiando!",
-    918: "{WAIT 3}¡Enhorabuena! ¡{1.0}\nya es {1.1}!{WAIT 2}\r",
+    918: "{WAIT 3}¡Enhorabuena! ¡{1.0}\nse ha hecho más fuerte!{WAIT 2}\r",
     919: "¿Eh? {1.0}\nha dejado de cambiar.\r",
     921: "¿Qué hará {1.0}?" + SN,
     924: "LUCHAR",
@@ -230,7 +230,44 @@ def _del_rival(phg):
         for j, prefijo in ((i + 1, "The wild"), (i + 2, "The foe")):
             if ingles(j).startswith(prefijo) and j not in todos:
                 todos[j] = texto
+    # el resto, por su frase original (sin «The wild» ni «The foe's»)
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "heartgold", "datos",
+                           "combate_es.json"), encoding="utf-8") as f:
+        frases = json.load(f)
+    for i in range(len(originales)):
+        if i not in todos and ingles(i):
+            texto = frases.get(_frase(ingles(i)))
+            if texto:
+                todos[i] = _en_lineas(texto) + ("\r" if ingles(i).endswith("\r") else "")
     return todos
+
+
+def _frase(s):
+    """La frase en inglés sin saltos ni «The wild»/«The foe's», que es como está en combate_es.json."""
+    s = re.sub(r"\{STRVAR_1 (\d+), (\d+), 0\}", r"{\1.\2}", s)
+    s = re.sub(r"[\n\x0c]", " ", s).strip("\r ")
+    s = re.sub(r"\b([Tt]he wild|[Tt]he foe’s) (?=\{)", "", s)
+    return re.sub(r"\b(the wild|the foe’s|The wild|The foe’s) ", "", s).replace("\r", "/r")
+
+
+LARGO = {"0": 9, "1": 9, "3": 11, "5": 12, "6": 16, "8": 12, "13": 9, "14": 10, "15": 6, "17": 9, "50": 2,
+         "51": 3, "52": 3, "54": 6}
+
+
+def _en_lineas(texto, ancho=36):
+    """Reparte el texto en líneas de la caja; a partir de la tercera, la caja sube sola."""
+    trozos = []
+    for parte in texto.split("/r"):
+        lineas, largo = [""], 0
+        for palabra in parte.split(" "):
+            n = len(re.sub(r"\{(\d+)\.\d+\}", lambda m: "x" * LARGO[m.group(1)], palabra))
+            if lineas[-1] and largo + 1 + n > ancho:
+                lineas.append("")
+                largo = 0
+            lineas[-1] += (" " if lineas[-1] else "") + palabra
+            largo += n + 1
+        trozos.append("\n".join(lineas[:2]) + "".join("\x0c" + x for x in lineas[2:]))
+    return "\r".join(trozos)
 
 
 # msg_0443: cuadro de subida de nivel
@@ -264,7 +301,38 @@ BANDA = {6: "Elige a un compañero.", 7: "¿Con quién usarlo?", 15: "SACAR", 18
          78: "¡No se puede relevar\na {1.0}!", 81: "No tendría ningún efecto."}
 
 
+# msg_0005: la mochila dentro del combate
+MOCHILA_COMBATE = {0: "PS Y PP", 1: "CURAR", 2: "ESTADOS", 3: "CURAR", 6: "COMBATE", 7: "OTROS",
+                   8: "Último objeto", 22: "PS Y PP", 23: "CURAR", 24: "ESTADOS", 25: "CURAR", 26: "OTROS",
+                   27: "COMBATE", 31: "USAR", 34: "¡Ahora no serviría de nada!",
+                   36: "¡{1.0} se prepara para\nluchar en serio!", 37: "¡Sube el Ataque de\n{1.0}!",
+                   38: "¡Sube el At. Esp. de\n{1.0}!", 39: "¡Sube la Velocidad de\n{1.0}!",
+                   40: "¡Sube la Def. Esp. de\n{1.0}!", 41: "¡Sube la Defensa de\n{1.0}!",
+                   42: "¡Sube la Precisión de\n{1.0}!", 43: "¡Has usado {8.0}!",
+                   46: "¡{6.1} impide usar\nobjetos con {1.0}!"}
+
+# msg_0010: avisos de la mochila en el mapa
+MOCHILA = {53: "¿Cuántos quieres tirar?\n{8.0}", 54: "Has tirado {51.1}:\n{8.0}.",
+           55: "¿Seguro que quieres tirar {52.1}?\n{8.0}", 62: "{3.0} usa\n{8.1}.",
+           102: "Un objeto clave se puede asignar a\neste botón para usarlo al momento.",
+           103: "¡Solo puedes asignar dos objetos\na los botones!",
+           118: "¡No se puede usar yendo\nacompañado!",
+           120: "Objetos\nCosas útiles para la travesía.", 121: "Medicinas\nPara recuperar los PS y los PP.",
+           122: "Otros\nCosas sueltas.", 123: "Manuales\nPara aprender técnicas.",
+           124: "Frutos\nPara guardar la fruta.", 125: "Cartas\nPara guardar el papel de carta.",
+           126: "Combate\nObjetos útiles durante los duelos.",
+           127: "Objetos clave\nImprescindibles para la travesía."}
+
+# msg_0221: descripción de los objetos que se reparten
+OBJETOS = {17: "Un espray para las heridas.\nDevuelve 20 PS a un compañero.",
+           26: "Un espray para las heridas.\nDevuelve 50 PS a un compañero.",
+           25: "Un espray para las heridas.\nDevuelve 200 PS a un compañero."}
+
+
 def traducir(phg):
+    _cambia(phg, "msg_0005", MOCHILA_COMBATE)
+    _cambia(phg, "msg_0010", MOCHILA)
+    _cambia(phg, "msg_0221", OBJETOS)
     _cambia(phg, "msg_0196", MENU)
     _cambia(phg, "msg_0006", BANDA)
     _cambia(phg, "msg_0197", _del_rival(phg))

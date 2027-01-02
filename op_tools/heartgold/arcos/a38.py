@@ -126,7 +126,7 @@ GENTE += """
 lucci_0 63 27 abajo quieto | Lucci: La reunión es privada.
 kaku_0 66 52 abajo quieto | Kaku: Control de sombreros. El tuyo está muy bien.
 karasu 18 64 der quieto | Karasu: ...cra...
-morley 104 71 izq quieto | Morley: ¡Shhh, cariño! ¡Misión secreta!
+morley 104 74 izq quieto | Morley: ¡Shhh, cariño! ¡Misión secreta!
 lindbergh 46 86 arriba quieto | Lindbergh: Arreglo el muelle. Le pongo ruedas.
 belo_betty 84 86 arriba quieto | Belo Betty: ¡Vamos, vamos! ¡Que esa escalera no se sube sola!
 """

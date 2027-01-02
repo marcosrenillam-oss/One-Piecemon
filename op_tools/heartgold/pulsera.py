@@ -163,10 +163,14 @@ def instalar(phg):
     s = open(ruta).read()
     viejo = "    PrintMessage msg_0197_00721, TAG_NICKNAME, BATTLER_CATEGORY_MSG_TEMP\n"
     if viejo in s:        # un aviso distinto según el estado
+        # los evolucionados repiten los estados de antes: cada dibujo va una sola vez, que el guion tiene que
+        # caber en la memoria del combate (400 palabras) y al pasarse pisaría los datos de los luchadores
+        unicos = [(e[1], a) for k, (e, a) in enumerate(zip(ESTADOS, avisos)) if e[1] not in [o[1] for o in ESTADOS[:k]]]
+        assert 12 * len(unicos) + 60 < 400, ("no cabe el guion de la pulsera", len(unicos))
         elige = "".join("    CompareMonDataToValue OPCODE_EQU, BATTLER_CATEGORY_MSG_TEMP, BMON_DATA_SPECIES, "
-                        "SPECIES_%s, _op%d\n" % (estado[1], k) for k, estado in enumerate(ESTADOS))
+                        "SPECIES_%s, _op%d\n" % (especie, k) for k, (especie, _) in enumerate(unicos))
         ramas = "".join("_op%d:\n    PrintMessage %s, TAG_NICKNAME, BATTLER_CATEGORY_MSG_TEMP\n    GoTo _opfin\n\n"
-                        % (k, aviso) for k, aviso in enumerate(avisos))
+                        % (k, aviso) for k, (_, aviso) in enumerate(unicos))
         s = s.replace(viejo, elige + "    GoTo _opfin\n\n" + ramas + "_opfin:\n")
         open(ruta, "w").write(s)
 

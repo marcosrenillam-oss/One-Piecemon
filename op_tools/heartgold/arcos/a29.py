@@ -83,7 +83,7 @@ CARTELES = (
 GENTE = """
 guardia_id 65 82 abajo | Guardia: Nombre, motivo de la visita y... ¿eso es un sombrero de paja?
 domino_id 71 79 izq quieto | Domino: Lo tengo todo apuntado. Tú no sales en la lista.
-blugori 34 68 der | El vigilante gruñe y señala el cartel de no correr.
+blugori 32 64 der | El vigilante gruñe y señala el cartel de no correr.
 saldeath 48 69 der quieto | Saldeath: Toco la flauta y mis vigilantes desfilan. Precioso.
 minotaurus 86 68 izq quieto | El guardián resopla y te empaña el sombrero.
 mino_koala 102 73 arriba quieto | Parece dormido. Solo lo parece.

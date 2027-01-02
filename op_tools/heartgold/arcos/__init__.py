@@ -443,6 +443,29 @@ def _sin_sombra(im):
     return out.crop(out.getbbox())
 
 
+def _sin_rayas(im):
+    """La raya del marco de la lámina, cuando pasa rozando la figura."""
+    import numpy as np
+    from PIL import Image
+    a = np.array(im)
+    for _ in range(4):                              # los cuatro lados, girando
+        lleno = a[..., 3] > 0
+        raya = lleno[:3] & ~lleno[3:4] & ~lleno[4:5]
+        if lleno[:2].any(0).mean() > 0.7 and raya.any(0).mean() > 0.5:
+            a[:3, :, 3] = np.where(lleno[3:4] | lleno[4:5], a[:3, :, 3], 0)
+        a = np.rot90(a)
+    a = a.copy()
+    import desde_lamina as L
+    etq, tam = L._componentes(a[..., 3] > 0)        # y la que pasa sin llegar a tocarla
+    for i in range(1, len(tam)):
+        ys, xs = np.nonzero(etq == i)
+        alto, ancho = np.ptp(ys) + 1, np.ptp(xs) + 1
+        if min(alto, ancho) <= 5 and max(alto, ancho) >= max(12, 7 * min(alto, ancho)):
+            a[etq == i, 3] = 0
+    out = Image.fromarray(a, "RGBA")
+    return out.crop(out.getbbox())
+
+
 def _mayor(im):
     """Solo la pieza más grande: fuera las rayas y los trozos de la figura de al lado."""
     import numpy as np
@@ -492,7 +515,8 @@ def piezas(nombre):
     """El frente y la espalda de combate."""
     f = FIGURAS[nombre]
     lam = _lamina(f.get("lam_combate", f["lam"]))
-    fr, es = (recorta(lam, f[c], 1, f.get("huecos", 3)) for c in ("frente", "espalda"))
+    fr, es = (recorta(lam, f[c], f.get("margen", 1), f.get("huecos", 3)) for c in ("frente", "espalda"))
+    fr, es = _sin_rayas(fr), _sin_rayas(es)
     if f.get("sombra"):
         fr, es = _sin_sombra(fr), _sin_sombra(es)
     if f.get("mayor"):

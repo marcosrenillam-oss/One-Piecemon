@@ -83,7 +83,7 @@ CARTELES = (
 )
 
 GENTE = """
-tama 24 40 der | Tama: ¡Si te comes mi bollo, serás mi amigo para siempre! Es la regla.
+tama 24 35 der | Tama: ¡Si te comes mi bollo, serás mi amigo para siempre! Es la regla.
 toko 51 52 der | Toko: ¡Ja, ja, ja! Perdona. ¡Ja, ja! Es que me río.
 yasuie 49 51 izq quieto | Yasuie: Cuento chistes malos para que los demás parezcan buenos.
 hiyori 62 46 abajo quieto | Hiyori: Toco una canción que aprendí de pequeña. Se me olvida el final a propósito.

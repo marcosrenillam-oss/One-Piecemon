@@ -331,7 +331,7 @@ def instalar(phg):
     c = c.replace(a, "    if (battleBg == BATTLE_BG_SNOW) {\n        return TERRAIN_SNOW;\n    }\n"
                   "    if (%s) {\n        return _020FC4C0[battleBg];\n    }\n" % propios + a)
     # los huecos prestados cambian también de suelo: el suyo no arranca fuera de su sala
-    for sala, suelo, _mapas in ZONAS.values():
+    for sala, suelo in [z[:2] for z in ZONAS.values()] + [("BATTLE_CASTLE", "BUILDING")]:
         viejo = "[BATTLE_BG_%s] = TERRAIN_%s," % (sala, sala)
         assert viejo in c, viejo
         c = c.replace(viejo, "[BATTLE_BG_%s] = TERRAIN_%s," % (sala, suelo))

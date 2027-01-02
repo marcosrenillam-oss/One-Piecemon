@@ -149,14 +149,14 @@ surume | (Un pulpo inmenso asoma junto al muelle. Quiere jugar.) | (El pulpo te 
 neptune | Neptune: ¡Un baile de tridentes! ¡Cuánto tiempo! | Neptune: ¡Jo, jo! Ay, mi espalda. | Neptune: El rey aún tiene corriente. | Neptune: Quédate a cenar. Hay de todo.
 """
 GENTE += """
-decken 24 82 der quieto | Decken: Busco novia. Requisito: que esquive bien.
+decken 27 78 der quieto | Decken: Busco novia. Requisito: que esquive bien.
 hyouzou 97 50 izq quieto | Hyouzou: Hip. ¿Esta cúpula se mueve o soy yo?
 zeo 82 31 der quieto | Zeo: (Una piedra te mira.)
 dosun 105 64 arriba quieto | Dosun: Arreglo calles, pum. A martillazos, pum.
-daruma 60 69 der quieto | Daruma: He hecho tres túneles hoy. Todos dan al mismo sitio.
+daruma 58 71 der quieto | Daruma: He hecho tres túneles hoy. Todos dan al mismo sitio.
 ikaros 16 50 arriba quieto | Ikaros: ¿Me echas un cubo por encima?
 fukaboshi 64 32 abajo quieto | Fukaboshi: Bienvenido. Aquí nadie es de fuera más de un día.
-surume 90 84 izq quieto | (El pulpo gigante dormita. Ocupa medio muelle.)
+surume 88 80 izq quieto | (El pulpo gigante dormita. Ocupa medio muelle.)
 """
 
 FASES = {"hody": [("hody_r", "Hody: ¡Más! ¡Dame más corriente!")]}

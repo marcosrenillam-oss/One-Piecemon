@@ -88,7 +88,7 @@ vergo 70 54 abajo quieto | Vergo: Llevo algo pegado a la cara, ¿verdad? Siempre
 monet 110 33 abajo quieto | Monet: La nieve cae más despacio si la miras.
 smiley 50 24 abajo quieto | (Una masa violeta se ríe sin boca.)
 breed 104 47 izq quieto | (Una fiera blanca con collar. Te enseña los dientes y luego la barriga.)
-dugong 80 82 arriba quieto | (Un dugón hace una reverencia y se pone en guardia.)
+dugong 70 90 arriba quieto | (Un dugón hace una reverencia y se pone en guardia.)
 """
 
 INTERIORES = {

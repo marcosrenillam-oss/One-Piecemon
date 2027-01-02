@@ -255,8 +255,10 @@ Cada estado sube unas cosas más que otras: GUARD aguanta, ARM pega, WALK es rá
   al azar.
 - El jefe es Crocodile, en el casino. Pelea en dos fases. Al vencerlo, **Robin se une a la
   banda**.
-- La banda lleva como máximo seis: si ya van seis, el nuevo espera en el barco. En el puerto,
-  Usopp hace los relevos: se elige quién se queda a bordo (el capitán no puede).
+- La banda lleva como máximo seis: si ya van seis, el nuevo espera en el barco. Desde aquí, **Usopp
+  hace los relevos** en cada isla donde está: pregunta uno a uno por quienes esperan y se elige quién se
+  queda a bordo (el capitán no puede). Donde no está Usopp, lo ofrece quien os cura.
+- A bordo también se entrena: quien entra llega, como poco, al nivel de quien se queda.
 
 ## Jaya
 

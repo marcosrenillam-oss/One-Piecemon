@@ -85,7 +85,7 @@ largo | Largo: ¡Con esta red cazo lo que sea! ¿Tú qué eres? ¿Mono? | Largo:
 GENTE += """
 bicho_b 70 23 abajo quieto | (Un escarabajo rojo y negro, grande como una casa. Lleva flores en el cuerno.)
 largo 60 74 arriba quieto | Largo: ¿Has visto un bicho grande? Es para un amigo.
-corto_l 44 41 der quieto | Corto: El plan es bueno. Lo malo es todo lo demás.
+corto_l 47 41 der quieto | Corto: El plan es bueno. Lo malo es todo lo demás.
 """
 
 RECUERDOS = [("prado", [("luffy", 92, 178, 2, 12), ("yoko", 172, 178, 2, 0)], "El rey del tronco", [
