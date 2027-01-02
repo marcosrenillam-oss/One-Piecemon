@@ -1,0 +1,780 @@
+{
+"exteriores": [
+{
+"mapa": "MAP_ROUTE_6",
+"id": 14,
+"eventos": "011_R06",
+"guion": "scr_seq_0184_R06",
+"hdr": "scr_seq_0429_R06_hdr",
+"textos": "msg_0334_R06",
+"mapsec": "MAPSEC_ROUTE_6"
+},
+{
+"mapa": "MAP_ROUTE_7",
+"id": 15,
+"eventos": "012_R07",
+"guion": "scr_seq_0186_R07",
+"hdr": "scr_seq_0431_R07_hdr",
+"textos": "msg_0336_R07",
+"mapsec": "MAPSEC_ROUTE_7"
+},
+{
+"mapa": "MAP_ROUTE_8",
+"id": 16,
+"eventos": "013_R08",
+"guion": "scr_seq_0188_R08",
+"hdr": "scr_seq_0433_R08_hdr",
+"textos": "msg_0338_R08",
+"mapsec": "MAPSEC_ROUTE_8"
+},
+{
+"mapa": "MAP_ROUTE_9",
+"id": 17,
+"eventos": "014_R09",
+"guion": "scr_seq_0190_R09",
+"hdr": "scr_seq_0435_R09_hdr",
+"textos": "msg_0340_R09",
+"mapsec": "MAPSEC_ROUTE_9"
+},
+{
+"mapa": "MAP_ROUTE_11",
+"id": 19,
+"eventos": "016_R11",
+"guion": "scr_seq_0197_R11",
+"hdr": "scr_seq_0442_R11_hdr",
+"textos": "msg_0346_R11",
+"mapsec": "MAPSEC_ROUTE_11"
+},
+{
+"mapa": "MAP_ROUTE_13",
+"id": 21,
+"eventos": "018_R13",
+"guion": "scr_seq_0201_R13",
+"hdr": "scr_seq_0446_R13_hdr",
+"textos": "msg_0350_R13",
+"mapsec": "MAPSEC_ROUTE_13"
+},
+{
+"mapa": "MAP_ROUTE_14",
+"id": 22,
+"eventos": "019_R14",
+"guion": "scr_seq_0202_R14",
+"hdr": "scr_seq_0447_R14_hdr",
+"textos": "msg_0351_R14",
+"mapsec": "MAPSEC_ROUTE_14"
+},
+{
+"mapa": "MAP_ROUTE_15",
+"id": 23,
+"eventos": "020_R15",
+"guion": "scr_seq_0203_R15",
+"hdr": "scr_seq_0448_R15_hdr",
+"textos": "msg_0352_R15",
+"mapsec": "MAPSEC_ROUTE_15"
+},
+{
+"mapa": "MAP_ROUTE_17",
+"id": 25,
+"eventos": "022_R17",
+"guion": "scr_seq_0209_R17",
+"hdr": "scr_seq_0454_R17_hdr",
+"textos": "msg_0357_R17",
+"mapsec": "MAPSEC_ROUTE_17"
+},
+{
+"mapa": "MAP_ROUTE_18",
+"id": 26,
+"eventos": "023_R18",
+"guion": "scr_seq_0210_R18",
+"hdr": "scr_seq_0455_R18_hdr",
+"textos": "msg_0358_R18",
+"mapsec": "MAPSEC_ROUTE_18"
+},
+{
+"mapa": "MAP_ROUTE_22",
+"id": 27,
+"eventos": "024_R22",
+"guion": "scr_seq_0212_R22",
+"hdr": "scr_seq_0457_R22_hdr",
+"textos": "msg_0360_R22",
+"mapsec": "MAPSEC_ROUTE_22"
+},
+{
+"mapa": "MAP_ROUTE_24",
+"id": 28,
+"eventos": "025_R24",
+"guion": "scr_seq_0215_R24",
+"hdr": "scr_seq_0460_R24_hdr",
+"textos": "msg_0362_R24",
+"mapsec": "MAPSEC_ROUTE_24"
+},
+{
+"mapa": "MAP_ROUTE_26",
+"id": 30,
+"eventos": "027_R26",
+"guion": "scr_seq_0218_R26",
+"hdr": "scr_seq_0463_R26_hdr",
+"textos": "msg_0365_R26",
+"mapsec": "MAPSEC_ROUTE_26"
+},
+{
+"mapa": "MAP_ROUTE_27",
+"id": 31,
+"eventos": "028_R27",
+"guion": "scr_seq_0221_R27",
+"hdr": "scr_seq_0466_R27_hdr",
+"textos": "msg_0369_R27",
+"mapsec": "MAPSEC_ROUTE_27"
+},
+{
+"mapa": "MAP_ROUTE_42",
+"id": 44,
+"eventos": "041_R42",
+"guion": "scr_seq_0252_R42",
+"hdr": "scr_seq_0497_R42_hdr",
+"textos": "msg_0399_R42",
+"mapsec": "MAPSEC_ROUTE_42"
+},
+{
+"mapa": "MAP_ROUTE_43",
+"id": 45,
+"eventos": "042_R43",
+"guion": "scr_seq_0254_R43",
+"hdr": "scr_seq_0499_R43_hdr",
+"textos": "msg_0401_R43",
+"mapsec": "MAPSEC_ROUTE_43"
+},
+{
+"mapa": "MAP_ROUTE_44",
+"id": 46,
+"eventos": "043_R44",
+"guion": "scr_seq_0257_R44",
+"hdr": "scr_seq_0502_R44_hdr",
+"textos": "msg_0404_R44",
+"mapsec": "MAPSEC_ROUTE_44"
+},
+{
+"mapa": "MAP_ROUTE_45",
+"id": 47,
+"eventos": "044_R45",
+"guion": "scr_seq_0258_R45",
+"hdr": "scr_seq_0503_R45_hdr",
+"textos": "msg_0405_R45",
+"mapsec": "MAPSEC_ROUTE_45"
+},
+{
+"mapa": "MAP_ROUTE_46",
+"id": 48,
+"eventos": "045_R46",
+"guion": "scr_seq_0259_R46",
+"hdr": "scr_seq_0504_R46_hdr",
+"textos": "msg_0406_R46",
+"mapsec": "MAPSEC_ROUTE_46"
+}
+],
+"interiores": [
+{
+"mapa": "MAP_NEW_BARK_ELMS_LAB_2F",
+"id": 62,
+"eventos": "059_T20R0102",
+"guion": "scr_seq_0844_T20R0102",
+"hdr": "scr_seq_0617_T20R0102_hdr",
+"textos": "msg_0544_T20R0102",
+"mapsec": "MAPSEC_NEW_BARK_TOWN"
+},
+{
+"mapa": "MAP_CHERRYGROVE_POKEMART",
+"id": 68,
+"eventos": "065_T21FS0101",
+"guion": "scr_seq_0851_T21FS0101",
+"hdr": "scr_seq_0624_T21FS0101_hdr",
+"textos": "msg_0551_T21FS0101",
+"mapsec": "MAPSEC_CHERRYGROVE_CITY"
+},
+{
+"mapa": "MAP_CHERRYGROVE_SOUTHWEST_HOUSE",
+"id": 70,
+"eventos": "067_T21R0301",
+"guion": "scr_seq_0854_T21R0301",
+"hdr": "scr_seq_0627_T21R0301_hdr",
+"textos": "msg_0553_T21R0301",
+"mapsec": "MAPSEC_CHERRYGROVE_CITY"
+},
+{
+"mapa": "MAP_CHERRYGROVE_GUIDE_GENT_HOUSE",
+"id": 71,
+"eventos": "068_T21R0401",
+"guion": "scr_seq_0855_T21R0401",
+"hdr": "scr_seq_0628_T21R0401_hdr",
+"textos": "msg_0554_T21R0401",
+"mapsec": "MAPSEC_CHERRYGROVE_CITY"
+},
+{
+"mapa": "MAP_CHERRYGROVE_SOUTHEAST_HOUSE",
+"id": 72,
+"eventos": "069_T21R0501",
+"guion": "scr_seq_0856_T21R0501",
+"hdr": "scr_seq_0629_T21R0501_hdr",
+"textos": "msg_0555_T21R0501",
+"mapsec": "MAPSEC_CHERRYGROVE_CITY"
+},
+{
+"mapa": "MAP_ECRUTEAK_POKEMART",
+"id": 79,
+"eventos": "076_T27FS0101",
+"guion": "scr_seq_0921_T27FS0101",
+"hdr": "scr_seq_0694_T27FS0101_hdr",
+"textos": "msg_0613_T27FS0101",
+"mapsec": "MAPSEC_ECRUTEAK_CITY"
+},
+{
+"mapa": "MAP_ECRUTEAK_BELL_TOWER_BARRIER_STATION",
+"id": 83,
+"eventos": "080_T27R0201",
+"guion": "scr_seq_0926_T27R0201",
+"hdr": "scr_seq_0699_T27R0201_hdr",
+"textos": "msg_0616_T27R0201",
+"mapsec": "MAPSEC_ECRUTEAK_CITY"
+},
+{
+"mapa": "MAP_ECRUTEAK_DOWSING_MACHINE_HOUSE",
+"id": 84,
+"eventos": "081_T27R0801",
+"guion": "scr_seq_0929_T27R0801",
+"hdr": "scr_seq_0702_T27R0801_hdr",
+"textos": "msg_0619_T27R0801",
+"mapsec": "MAPSEC_ECRUTEAK_CITY"
+},
+{
+"mapa": "MAP_ECRUTEAK_SOUTHWEST_HOUSE",
+"id": 85,
+"eventos": "082_T27R0401",
+"guion": "scr_seq_0927_T27R0401",
+"hdr": "scr_seq_0700_T27R0401_hdr",
+"textos": "msg_0617_T27R0401",
+"mapsec": "MAPSEC_ECRUTEAK_CITY"
+},
+{
+"mapa": "MAP_ROUTE_31_VIOLET_GATEHOUSE",
+"id": 97,
+"eventos": "094_R31R0101",
+"guion": "scr_seq_0231_R31R0101",
+"hdr": "scr_seq_0476_R31R0101_hdr",
+"textos": "msg_0379_R31R0101",
+"mapsec": "MAPSEC_ROUTE_31"
+},
+{
+"mapa": "MAP_ROUTE_32_RUINS_OF_ALPH_GATEHOUSE",
+"id": 98,
+"eventos": "095_R32R0101",
+"guion": "scr_seq_0235_R32R0101",
+"hdr": "scr_seq_0480_R32R0101_hdr",
+"textos": "msg_0382_R32R0101",
+"mapsec": "MAPSEC_ROUTE_32"
+},
+{
+"mapa": "MAP_AZALEA_ILEX_FOREST_GATEHOUSE",
+"id": 100,
+"eventos": "097_T23R0101",
+"guion": "scr_seq_0872_T23R0101",
+"hdr": "scr_seq_0645_T23R0101_hdr",
+"textos": "msg_0569_T23R0101",
+"mapsec": "MAPSEC_AZALEA_TOWN"
+},
+{
+"mapa": "MAP_ROUTE_36_RUINS_OF_ALPH_GATEHOUSE",
+"id": 103,
+"eventos": "100_R36R0101",
+"guion": "scr_seq_0244_R36R0101",
+"hdr": "scr_seq_0489_R36R0101_hdr",
+"textos": "msg_0391_R36R0101",
+"mapsec": "MAPSEC_ROUTE_36"
+},
+{
+"mapa": "MAP_GOLDENROD_TUNNEL_1F",
+"id": 118,
+"eventos": "115_D37R0101",
+"guion": "scr_seq_0093_D37R0101",
+"hdr": "scr_seq_0354_D37R0101_hdr",
+"textos": "msg_0116_D37R0101",
+"mapsec": "MAPSEC_GOLDENROD_TUNNEL"
+},
+{
+"mapa": "MAP_ROUTE_30_APRICORN_HOUSE",
+"id": 127,
+"eventos": "124_R30R0101",
+"guion": "scr_seq_0228_R30R0101",
+"hdr": "scr_seq_0473_R30R0101_hdr",
+"textos": "msg_0376_R30R0101",
+"mapsec": "MAPSEC_ROUTE_30"
+},
+{
+"mapa": "MAP_ROUTE_42_ECRUTEAK_GATEHOUSE",
+"id": 132,
+"eventos": "128_R42R0101",
+"guion": "scr_seq_0253_R42R0101",
+"hdr": "scr_seq_0498_R42R0101_hdr",
+"textos": "msg_0400_R42R0101",
+"mapsec": "MAPSEC_ROUTE_42"
+},
+{
+"mapa": "MAP_ROUTE_29_ROUTE_46_GATEHOUSE",
+"id": 134,
+"eventos": "130_R29R0101",
+"guion": "scr_seq_0226_R29R0101",
+"hdr": "scr_seq_0471_R29R0101_hdr",
+"textos": "msg_0374_R29R0101",
+"mapsec": "MAPSEC_ROUTE_29"
+},
+{
+"mapa": "MAP_ROUTE_30_MR_POKEMON_HOUSE",
+"id": 143,
+"eventos": "139_R30R0201",
+"guion": "scr_seq_0229_R30R0201",
+"hdr": "scr_seq_0474_R30R0201_hdr",
+"textos": "msg_0377_R30R0201",
+"mapsec": "MAPSEC_ROUTE_30"
+},
+{
+"mapa": "MAP_VIOLET_ROUTE_36_GATEHOUSE",
+"id": 149,
+"eventos": "144_T22R0701",
+"guion": "scr_seq_0865_T22R0701",
+"hdr": "scr_seq_0638_T22R0701_hdr",
+"textos": "msg_0563_T22R0701",
+"mapsec": "MAPSEC_ROUTE_36"
+},
+{
+"mapa": "MAP_NATIONAL_PARK_UNUSED_GATEHOUSE",
+"id": 150,
+"eventos": "145_D22R0201",
+"guion": "scr_seq_0028_D22R0201",
+"hdr": "scr_seq_0289_D22R0201_hdr",
+"textos": "msg_0064_D22R0201",
+"mapsec": "MAPSEC_POKEATHLON_DOME"
+},
+{
+"mapa": "MAP_VIOLET_POKEMART",
+"id": 157,
+"eventos": "152_T22FS0101",
+"guion": "scr_seq_0858_T22FS0101",
+"hdr": "scr_seq_0631_T22FS0101_hdr",
+"textos": "msg_0557_T22FS0101",
+"mapsec": "MAPSEC_VIOLET_CITY"
+},
+{
+"mapa": "MAP_VIOLET_NORTHWEST_HOUSE",
+"id": 160,
+"eventos": "155_T22R0401",
+"guion": "scr_seq_0863_T22R0401",
+"hdr": "scr_seq_0636_T22R0401_hdr",
+"textos": "msg_0561_T22R0401",
+"mapsec": "MAPSEC_VIOLET_CITY"
+},
+{
+"mapa": "MAP_VIOLET_BELLSPROUT_ONYX_TRADE_HOUSE",
+"id": 162,
+"eventos": "156_T22R0601",
+"guion": "scr_seq_0864_T22R0601",
+"hdr": "scr_seq_0637_T22R0601_hdr",
+"textos": "msg_0562_T22R0601",
+"mapsec": "MAPSEC_VIOLET_CITY"
+},
+{
+"mapa": "MAP_AZALEA_POKEMART",
+"id": 165,
+"eventos": "159_T23FS0101",
+"guion": "scr_seq_0867_T23FS0101",
+"hdr": "scr_seq_0640_T23FS0101_hdr",
+"textos": "msg_0565_T23FS0101",
+"mapsec": "MAPSEC_AZALEA_TOWN"
+},
+{
+"mapa": "MAP_ROUTE_34_ILEX_FOREST_GATEHOUSE",
+"id": 171,
+"eventos": "165_R34R0201",
+"guion": "scr_seq_0239_R34R0201",
+"hdr": "scr_seq_0484_R34R0201_hdr",
+"textos": "msg_0386_R34R0201",
+"mapsec": "MAPSEC_ROUTE_34"
+},
+{
+"mapa": "MAP_ROUTE_38_ECRUTEAK_GATEHOUSE",
+"id": 172,
+"eventos": "166_R38R0101",
+"guion": "scr_seq_0248_R38R0101",
+"hdr": "scr_seq_0493_R38R0101_hdr",
+"textos": "msg_0395_R38R0101",
+"mapsec": "MAPSEC_ROUTE_38"
+},
+{
+"mapa": "MAP_GOLDENROD_BIKE_SHOP",
+"id": 182,
+"eventos": "175_T25R0201",
+"guion": "scr_seq_0890_T25R0201",
+"hdr": "scr_seq_0663_T25R0201_hdr",
+"textos": "msg_0584_T25R0201",
+"mapsec": "MAPSEC_GOLDENROD_CITY"
+},
+{
+"mapa": "MAP_GOLDENROD_FLOWER_SHOP",
+"id": 184,
+"eventos": "177_T25R0601",
+"guion": "scr_seq_0896_T25R0601",
+"hdr": "scr_seq_0669_T25R0601_hdr",
+"textos": "msg_0589_T25R0601",
+"mapsec": "MAPSEC_GOLDENROD_CITY"
+},
+{
+"mapa": "MAP_GOLDENROD_FRIENDSHIP_CHECKER_HOUSE",
+"id": 204,
+"eventos": "197_T25R0301",
+"guion": "scr_seq_0891_T25R0301",
+"hdr": "scr_seq_0664_T25R0301_hdr",
+"textos": "msg_0585_T25R0301",
+"mapsec": "MAPSEC_GOLDENROD_CITY"
+},
+{
+"mapa": "MAP_ROUTE_39_MOOMOO_FARM_HOUSE",
+"id": 214,
+"eventos": "201_R39R0101",
+"guion": "scr_seq_0250_R39R0101",
+"hdr": "scr_seq_0495_R39R0101_hdr",
+"textos": "msg_0397_R39R0101",
+"mapsec": "MAPSEC_ROUTE_39"
+},
+{
+"mapa": "MAP_ROUTE_39_MOOMOO_FARM_STABLE",
+"id": 215,
+"eventos": "202_R39R0201",
+"guion": "scr_seq_0251_R39R0201",
+"hdr": "scr_seq_0496_R39R0201_hdr",
+"textos": "msg_0398_R39R0201",
+"mapsec": "MAPSEC_ROUTE_39"
+},
+{
+"mapa": "MAP_OLIVINE_POKEMART",
+"id": 227,
+"eventos": "213_T26FS0101",
+"guion": "scr_seq_0912_T26FS0101",
+"hdr": "scr_seq_0685_T26FS0101_hdr",
+"textos": "msg_0605_T26FS0101",
+"mapsec": "MAPSEC_OLIVINE_CITY"
+},
+{
+"mapa": "MAP_OLIVINE_NORTH_HOUSE",
+"id": 228,
+"eventos": "214_T26R0301",
+"guion": "scr_seq_0916_T26R0301",
+"hdr": "scr_seq_0689_T26R0301_hdr",
+"textos": "msg_0608_T26R0301",
+"mapsec": "MAPSEC_OLIVINE_CITY"
+},
+{
+"mapa": "MAP_OLIVINE_NORTHEAST_HOUSE",
+"id": 229,
+"eventos": "215_T26R0501",
+"guion": "scr_seq_0917_T26R0501",
+"hdr": "scr_seq_0690_T26R0501_hdr",
+"textos": "msg_0609_T26R0501",
+"mapsec": "MAPSEC_OLIVINE_CITY"
+},
+{
+"mapa": "MAP_OLIVINE_NORTHWEST_HOUSE",
+"id": 230,
+"eventos": "216_T26R0601",
+"guion": "scr_seq_0918_T26R0601",
+"hdr": "scr_seq_0691_T26R0601_hdr",
+"textos": "msg_0610_T26R0601",
+"mapsec": "MAPSEC_OLIVINE_CITY"
+},
+{
+"mapa": "MAP_CIANWOOD_KIRKS_HOUSE",
+"id": 232,
+"eventos": "218_T24R0201",
+"guion": "scr_seq_0880_T24R0201",
+"hdr": "scr_seq_0653_T24R0201_hdr",
+"textos": "msg_0576_T24R0201",
+"mapsec": "MAPSEC_CIANWOOD_CITY"
+},
+{
+"mapa": "MAP_CIANWOOD_PHARMACY",
+"id": 233,
+"eventos": "219_T24R0501",
+"guion": "scr_seq_0881_T24R0501",
+"hdr": "scr_seq_0654_T24R0501_hdr",
+"textos": "msg_0577_T24R0501",
+"mapsec": "MAPSEC_CIANWOOD_CITY"
+},
+{
+"mapa": "MAP_CIANWOOD_CAMERONS_HOUSE",
+"id": 234,
+"eventos": "220_T24R0601",
+"guion": "scr_seq_0882_T24R0601",
+"hdr": "scr_seq_0655_T24R0601_hdr",
+"textos": "msg_0578_T24R0601",
+"mapsec": "MAPSEC_CIANWOOD_CITY"
+},
+{
+"mapa": "MAP_BLACKTHORN_EAST_HOUSE",
+"id": 290,
+"eventos": "261_T30R0301",
+"guion": "scr_seq_0947_T30R0301",
+"hdr": "scr_seq_0720_T30R0301_hdr",
+"textos": "msg_0634_T30R0301",
+"mapsec": "MAPSEC_BLACKTHORN_CITY"
+},
+{
+"mapa": "MAP_BLACKTHORN_MOVE_TUTOR_HOUSE",
+"id": 291,
+"eventos": "262_T30R0601",
+"guion": "scr_seq_0948_T30R0601",
+"hdr": "scr_seq_0721_T30R0601_hdr",
+"textos": "msg_0635_T30R0601",
+"mapsec": "MAPSEC_BLACKTHORN_CITY"
+},
+{
+"mapa": "MAP_BLACKTHORN_POKEMART",
+"id": 292,
+"eventos": "263_T30FS0101",
+"guion": "scr_seq_0942_T30FS0101",
+"hdr": "scr_seq_0715_T30FS0101_hdr",
+"textos": "msg_0630_T30FS0101",
+"mapsec": "MAPSEC_BLACKTHORN_CITY"
+},
+{
+"mapa": "MAP_ROUTE_26_NORTH_HOUSE",
+"id": 296,
+"eventos": "267_R26R0101",
+"guion": "scr_seq_0219_R26R0101",
+"hdr": "scr_seq_0464_R26R0101_hdr",
+"textos": "msg_0366_R26R0101",
+"mapsec": "MAPSEC_ROUTE_26"
+},
+{
+"mapa": "MAP_ROUTE_26_WEEK_SIBLINGS_HOUSE",
+"id": 297,
+"eventos": "268_R26R0201",
+"guion": "scr_seq_0220_R26R0201",
+"hdr": "scr_seq_0465_R26R0201_hdr",
+"textos": "msg_0367_R26R0201",
+"mapsec": "MAPSEC_ROUTE_26"
+},
+{
+"mapa": "MAP_RUINS_OF_ALPH_RESEARCH_CENTER",
+"id": 321,
+"eventos": "292_D24R0102",
+"guion": "scr_seq_0038_D24R0102",
+"hdr": "scr_seq_0299_D24R0102_hdr",
+"textos": "msg_0073_D24R0102",
+"mapsec": "MAPSEC_RUINS_OF_ALPH"
+},
+{
+"mapa": "MAP_ROUTE_27_HOUSE",
+"id": 322,
+"eventos": "293_R27R0101",
+"guion": "scr_seq_0222_R27R0101",
+"hdr": "scr_seq_0467_R27R0101_hdr",
+"textos": "msg_0370_R27R0101",
+"mapsec": "MAPSEC_ROUTE_27"
+},
+{
+"mapa": "MAP_RUINS_OF_ALPH_NORTHEAST_ENTRANCE_SECOND_ROOM",
+"id": 324,
+"eventos": "295_D24R0212",
+"guion": "scr_seq_0049_D24R0212",
+"hdr": "scr_seq_0310_D24R0212_hdr",
+"textos": "msg_0080_D24R0212",
+"mapsec": "MAPSEC_RUINS_OF_ALPH"
+},
+{
+"mapa": "MAP_RUINS_OF_ALPH_SOUTHEAST_ENTRANCE_SECOND_ROOM",
+"id": 325,
+"eventos": "296_D24R0213",
+"guion": "scr_seq_0050_D24R0213",
+"hdr": "scr_seq_0311_D24R0213_hdr",
+"textos": "msg_0081_D24R0213",
+"mapsec": "MAPSEC_RUINS_OF_ALPH"
+},
+{
+"mapa": "MAP_RUINS_OF_ALPH_NORTHWEST_ENTRANCE_SECOND_ROOM",
+"id": 326,
+"eventos": "297_D24R0214",
+"guion": "scr_seq_0051_D24R0214",
+"hdr": "scr_seq_0312_D24R0214_hdr",
+"textos": "msg_0082_D24R0214",
+"mapsec": "MAPSEC_RUINS_OF_ALPH"
+},
+{
+"mapa": "MAP_RUINS_OF_ALPH_SOUTHWEST_ENTRANCE_SECOND_ROOM",
+"id": 327,
+"eventos": "298_D24R0215",
+"guion": "scr_seq_0052_D24R0215",
+"hdr": "scr_seq_0313_D24R0215_hdr",
+"textos": "msg_0083_D24R0215",
+"mapsec": "MAPSEC_RUINS_OF_ALPH"
+},
+{
+"mapa": "MAP_CELADON_CONDOMINIUMS_ROOF_ROOM",
+"id": 380,
+"eventos": "337_T07R0205",
+"guion": "scr_seq_0800_T07R0205",
+"hdr": "scr_seq_0573_T07R0205_hdr",
+"textos": "msg_0505_T07R0205",
+"mapsec": "MAPSEC_CELADON_CITY"
+},
+{
+"mapa": "MAP_CELADON_PRIZE_CORNER",
+"id": 382,
+"eventos": "339_T07R0501",
+"guion": "scr_seq_0804_T07R0501",
+"hdr": "scr_seq_0577_T07R0501_hdr",
+"textos": "msg_0509_T07R0501",
+"mapsec": "MAPSEC_CELADON_CITY"
+},
+{
+"mapa": "MAP_NEW_BARK_RIVAL_HOUSE_2F",
+"id": 384,
+"eventos": "341_T20R0402",
+"guion": "scr_seq_0849_T20R0402",
+"hdr": "scr_seq_0622_T20R0402_hdr",
+"textos": "msg_0549_T20R0402",
+"mapsec": "MAPSEC_NEW_BARK_TOWN"
+},
+{
+"mapa": "MAP_CIANWOOD_NORTH_HOUSE",
+"id": 385,
+"eventos": "342_T24R0801",
+"guion": "scr_seq_0884_T24R0801",
+"hdr": "scr_seq_0657_T24R0801_hdr",
+"textos": "msg_0580_T24R0801",
+"mapsec": "MAPSEC_CIANWOOD_CITY"
+},
+{
+"mapa": "MAP_ROUTE_6_SAFFRON_GATEHOUSE",
+"id": 389,
+"eventos": "346_R06R0201",
+"guion": "scr_seq_0185_R06R0201",
+"hdr": "scr_seq_0430_R06R0201_hdr",
+"textos": "msg_0335_R06R0201",
+"mapsec": "MAPSEC_ROUTE_6"
+},
+{
+"mapa": "MAP_ROUTE_8_SAFFRON_GATEHOUSE",
+"id": 390,
+"eventos": "347_R08R0201",
+"guion": "scr_seq_0189_R08R0201",
+"hdr": "scr_seq_0434_R08R0201_hdr",
+"textos": "msg_0339_R08R0201",
+"mapsec": "MAPSEC_ROUTE_8"
+},
+{
+"mapa": "MAP_ROUTE_5_SAFFRON_GATEHOUSE",
+"id": 391,
+"eventos": "348_R05R0301",
+"guion": "scr_seq_0182_R05R0301",
+"hdr": "scr_seq_0427_R05R0301_hdr",
+"textos": "msg_0332_R05R0301",
+"mapsec": "MAPSEC_ROUTE_5"
+},
+{
+"mapa": "MAP_ROUTE_15_FUCHSIA_GATEHOUSE",
+"id": 392,
+"eventos": "349_R15R0101",
+"guion": "scr_seq_0204_R15R0101",
+"hdr": "scr_seq_0449_R15R0101_hdr",
+"textos": "msg_0353_R15R0101",
+"mapsec": "MAPSEC_ROUTE_15"
+},
+{
+"mapa": "MAP_ROUTE_2_SOUTHEAST_GATEHOUSE",
+"id": 418,
+"eventos": "373_R02R0301",
+"guion": "scr_seq_0172_R02R0301",
+"hdr": "scr_seq_0417_R02R0301_hdr",
+"textos": "msg_0323_R02R0301",
+"mapsec": "MAPSEC_ROUTE_2"
+},
+{
+"mapa": "MAP_ROUTE_2_VIRIDIAN_FOREST_SOUTH_GATEHOUSE",
+"id": 419,
+"eventos": "374_R02R0401",
+"guion": "scr_seq_0173_R02R0401",
+"hdr": "scr_seq_0418_R02R0401_hdr",
+"textos": "msg_0324_R02R0401",
+"mapsec": "MAPSEC_ROUTE_2"
+},
+{
+"mapa": "MAP_ROUTE_2_VIRIDIAN_FOREST_NORTH_GATEHOUSE",
+"id": 420,
+"eventos": "375_R02R0501",
+"guion": "scr_seq_0174_R02R0501",
+"hdr": "scr_seq_0419_R02R0501_hdr",
+"textos": "msg_0325_R02R0501",
+"mapsec": "MAPSEC_ROUTE_2"
+},
+{
+"mapa": "MAP_ROUTE_16_GATEHOUSE",
+"id": 421,
+"eventos": "376_R16R0201",
+"guion": "scr_seq_0207_R16R0201",
+"hdr": "scr_seq_0452_R16R0201_hdr",
+"textos": "msg_0356_R16R0201",
+"mapsec": "MAPSEC_ROUTE_16"
+},
+{
+"mapa": "MAP_ROUTE_18_GATEHOUSE",
+"id": 423,
+"eventos": "378_R18R0101",
+"guion": "scr_seq_0211_R18R0101",
+"hdr": "scr_seq_0456_R18R0101_hdr",
+"textos": "msg_0359_R18R0101",
+"mapsec": "MAPSEC_ROUTE_18"
+},
+{
+"mapa": "MAP_ROUTE_19_FUCHSIA_GATEHOUSE",
+"id": 424,
+"eventos": "379_W19R0101",
+"guion": "scr_seq_0959_W19R0101",
+"hdr": "scr_seq_0728_W19R0101_hdr",
+"textos": "msg_0741_W19R0101",
+"mapsec": "MAPSEC_ROUTE_19"
+},
+{
+"mapa": "MAP_ROUTE_19_ROUTE_12_GATEHOUSE",
+"id": 425,
+"eventos": "380_R11R0101",
+"guion": "scr_seq_0198_R11R0101",
+"hdr": "scr_seq_0443_R11R0101_hdr",
+"textos": "msg_0347_R11R0101",
+"mapsec": "MAPSEC_ROUTE_11"
+},
+{
+"mapa": "MAP_ROUTE_7_SAFFRON_GATEHOUSE",
+"id": 493,
+"eventos": "445_R07R0101",
+"guion": "scr_seq_0187_R07R0101",
+"hdr": "scr_seq_0432_R07R0101_hdr",
+"textos": "msg_0337_R07R0101",
+"mapsec": "MAPSEC_ROUTE_7"
+},
+{
+"mapa": "MAP_VIRIDIAN_TRAINER_HOUSE_B1F",
+"id": 499,
+"eventos": "451_T02R0302",
+"guion": "scr_seq_0748_T02R0302",
+"hdr": "scr_seq_0521_T02R0302_hdr",
+"textos": "msg_0458_T02R0302",
+"mapsec": "MAPSEC_VIRIDIAN_CITY"
+},
+{
+"mapa": "MAP_MOUNT_MOON_SQUARE_SHOP",
+"id": 518,
+"eventos": "470_D02FS0101",
+"guion": "scr_seq_0006_D02FS0101",
+"hdr": "scr_seq_0267_D02FS0101_hdr",
+"textos": "msg_0048_D02FS0101",
+"mapsec": "MAPSEC_MT_MOON"
+}
+]
+}

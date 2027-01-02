@@ -21,6 +21,7 @@ from PIL import Image
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
+import arcos
 import banderas
 import nsbmd
 import combate_sprites as CS
@@ -471,6 +472,12 @@ for _hueco, _base, _nombre, _dibujo, _alto in ESTADOS_DE_JEFE:
     ESPECIES[_hueco] = dict(ESPECIES[_base], nombre=_nombre, sprite=(_dibujo, "base"), alto=_alto, icono=None)
 ESPECIES_JEFE += tuple(e[0] for e in ESTADOS_DE_JEFE)
 ESPECIES.update(fieras.especies())
+_nuevas, _jefes = arcos.especies(TIPO)                # los paquetes 28 en adelante
+assert not set(_nuevas) & set(ESPECIES), set(_nuevas) & set(ESPECIES)
+for _hueco in _jefes:
+    _nuevas[_hueco]["stats"] = tuple(min(255, x * 6 // 5) for x in _nuevas[_hueco]["stats"])
+ESPECIES.update(_nuevas)
+ESPECIES_JEFE += _jefes
 
 
 # ---------------- técnicas de todos: un hueco de movimiento libre por nombre ----------------
@@ -1053,7 +1060,7 @@ def topes_y_reparto(phg):
            "                    totalExp = maximo > newExp ? maximo - newExp : 0;\n"
            "                }\n"
            "            }\n"
-           "            newExp += totalExp;\n" % (", ".join(map(str, banderas.TOPES)), banderas.PRIMER_FLAG, banderas.PRIMER_FLAG + 16,
+           "            newExp += totalExp;\n" % (", ".join(map(str, banderas.TOPES)), banderas.PRIMER_FLAG, banderas.PRIMER_FLAG + 32,
            "".join("                case SPECIES_%s:\n" % h for h in ESPECIES_JEFE),
            len(banderas.TOPES) - 1, len(banderas.TOPES) - 1))
     if '#include "constants/species.h"' not in c:

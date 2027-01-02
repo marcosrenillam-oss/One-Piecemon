@@ -14,6 +14,7 @@ import re
 import struct
 import sys
 
+import arcos
 import combate
 
 TICKS = 24          # una corchea
@@ -684,6 +685,10 @@ def instalar(phg):
     ruta = os.path.join(phg, "src", "data", "map_headers.h")
     with open(ruta) as f:
         h = f.read()
+    for a in arcos.LISTA:                    # los paquetes 28 en adelante: cada isla, la suya; dentro, la de su molde
+        INTERIORES[a.hueco["mapa"][4:]] = a.mod.MUSICA
+        for clave, d in a.interiores.items():
+            INTERIORES[d["hueco"]["mapa"][4:]] = getattr(a.mod, "MUSICAS", {}).get(clave, arcos.MOLDES[d["molde"]][3])
     for mapa, seq in INTERIORES.items():
         i = h.index("[MAP_%s] = {" % mapa)
         for campo in (".dayMusicId = ", ".nightMusicId = "):

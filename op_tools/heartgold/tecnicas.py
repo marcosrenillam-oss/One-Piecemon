@@ -11,6 +11,7 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "combate"))
 import fase2_tecnicas as F2
+import arcos
 import sabaody
 import tripulacion_tecnicas as TT
 
@@ -2701,3 +2702,4 @@ PERSONAJES["gaviota"] = [
     (12, "Aletazo", "cielo", S, 50, 100, 25, {}, "Levanta una ráfaga.", "cielo"),
     (24, "En picado", "cielo", F, 70, 95, 15, {}, "Se lanza desde arriba.", "carrera"),
 ]
+PERSONAJES.update(arcos.TECNICAS)                    # los de los paquetes 28 en adelante

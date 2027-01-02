@@ -19,6 +19,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import arcos
 import fondos
 import nsbmd
 import viaje
@@ -377,6 +378,13 @@ def _muneco(phg, ruta, fotograma):
     rgba = np.array(im.crop((0, fotograma * 32, 32, fotograma * 32 + 32)).convert("RGBA"))
     rgba[..., 3] = np.where(idx == 0, 0, 255)
     return Image.fromarray(rgba)
+
+
+# los arcos de los paquetes 28 en adelante traen el suyo por jefe: (decorado, gente, título, páginas)
+for _a in arcos.LISTA:
+    for _decorado, _gente, _titulo, _paginas in getattr(_a.mod, "RECUERDOS", ()):
+        RECUERDOS.append((globals()[_decorado], [(LUFFY if q == "luffy" else "npc/op_%s.png" % q, *r) for q, *r in _gente],
+                          _titulo, [arcos.linea(p, 29) for p in _paginas]))
 
 
 def _sepia(im):

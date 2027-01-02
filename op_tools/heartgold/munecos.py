@@ -18,6 +18,7 @@ from PIL import Image
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.normpath(os.path.join(AQUI, "..", ".."))
 sys.path.insert(0, os.path.join(RAIZ, "op_tools", "sprites"))
+import arcos
 import desde_lamina as L
 import muneco_hgss
 import paralelo
@@ -1144,6 +1145,17 @@ SUSTITUYE.update({n: "npc/op_%s.png" % n for n in NUEVOS})
 GIGANTES = {"hamburg": 38, "pickles": 42, "bigpan": 46, "oars": 52, "nola": 46, "amaru": 42, "fuza": 42, "kuma": 38,
             "pacifista": 38, "tatsu_g": 42, "funkfreed": 40, "moria": 38, "bananawani": 42, "sandora": 42, "urouge": 34,
             "holy": 34}
+NUEVOS += arcos.MUNECOS                  # los de los paquetes 28 en adelante, con sus medidas
+SUSTITUYE.update({n: "npc/op_%s.png" % n for n in arcos.MUNECOS})
+for _n in arcos.MUNECOS:
+    _f = arcos.FIGURAS[_n]
+    ALTO[_n] = _f.get("alto", 27)
+    if "gigante" in _f:
+        GIGANTES[_n] = _f["gigante"]
+    if "cabeza" in _f:
+        CABEZA[_n] = _f["cabeza"]
+    if _f.get("entero"):
+        SIN_PROPORCION.add(_n)
 NAVES = ["nave_marina", "nave_pesca", "nave_pirata", "nave_negra"]
 
 
@@ -1235,7 +1247,7 @@ def main(destino):
         if hecho:
             idx, pal = hecho
         else:                                   # los animales: como estaban, desde su lámina
-            figuras = (npc_combate(nombre) if nombre in DE_COMBATE else
+            figuras = (arcos.pasos(nombre) if nombre in arcos.FIGURAS else npc_combate(nombre) if nombre in DE_COMBATE else
                        npc_ds(nombre) if nombre in DS else npc(nombre))
             idx, pal = (hoja_nativa(figuras, GIGANTES[nombre], lado=64, pies=3) if nombre in GIGANTES else
                         hoja_nativa(figuras, ALTO[nombre], nombre=nombre))

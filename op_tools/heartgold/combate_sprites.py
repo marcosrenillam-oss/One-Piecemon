@@ -15,6 +15,7 @@ import desde_lamina as L
 import retoque_combate as R
 import tripulacion_combate as TC
 import luffy_combate_usuario as LU
+import arcos
 import fieras
 import recorte
 
@@ -887,6 +888,9 @@ with open(os.path.join(AQUI, "cajas_combate.json")) as _f:
 
 
 def _piezas(clave, forma):
+    if clave in arcos.FIGURAS:
+        fr, es = (recorte.agrandar(im, 48) if im.height < 78 else im for im in arcos.piezas(clave))
+        return fr, es, {}
     if clave == "luffy":
         A = _lamina_luffy()
         fcaja, suelo, ecaja = LU.FORMAS[forma]

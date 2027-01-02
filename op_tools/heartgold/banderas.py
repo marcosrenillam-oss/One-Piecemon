@@ -8,6 +8,8 @@ import struct
 import numpy as np
 from PIL import Image
 
+import arcos
+
 # en el orden de las medallas (= orden de los jefes)
 # nivel máximo de la tripulación según las banderas ganadas (de 0 a 8): un par de niveles por encima
 # del jefe que toca; con las ocho del East Blue, 45, que es cuando Luffy puede llegar a Gear 2.
@@ -23,6 +25,18 @@ NOMBRES = ["la Montaña", "la Maza de Hierro", "el Hacha", "la Función", "la No
            "el Abuelo", "el Fénix", "el Cazador",
            "la Aparición", "la Sombra", "la Gema",
            "la Máscara", "el Destello"]
+
+
+def nivel(n):
+    """Los niveles de los 27 primeros arcos se escribieron para acabar en 98: se aprietan (de 45 en
+    adelante) para que lleguen a 72 y el Nuevo Mundo tenga sitio hasta el 100."""
+    return n if n <= 45 else 45 + round((n - 45) * 27 / 53)
+
+
+TOPES = [nivel(t) for t in TOPES]
+# los jefes de los arcos nuevos: su bandera y un tope que sube a partes iguales hasta el 100
+NOMBRES += [b for _, _, _, b in arcos.JEFES]
+TOPES += [72 + round(28 * (k + 1) / max(len(arcos.JEFES), 1)) for k in range(len(arcos.JEFES))]
 
 #          transparente   borde          negro         blanco           hueso           rojo
 PALETA = [(0, 0, 0), (32, 24, 24), (56, 56, 72), (248, 248, 248), (200, 200, 208), (216, 56, 48),

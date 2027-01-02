@@ -5,6 +5,9 @@ import json
 import os
 import re
 
+import arcos
+import banderas
+
 # hueco de especie: (nombre, carpeta del dibujo, quién es para las técnicas, stats, experiencia)
 # stats = (PS, ATQ, DEF, VEL, AT.ESP, DEF.ESP)
 ENEMIGOS = {
@@ -42,6 +45,12 @@ ZONAS = {
     "whiskey": ("T01", 36, ("SPEAROW", "EKANS", "FEAROW"), [(64, 42, 72, 46), (105, 50, 111, 55), (36, 61, 40, 65)]),
 }
 # los dos pueblos cuyo mapa original no tenía encuentros usan el banco de una ruta que aquí no existe
+ZONAS = {k: (b, banderas.nivel(n), q, m) for k, (b, n, q, m) in ZONAS.items()}
+for _a in arcos.LISTA:                   # los paquetes 28 en adelante: cada isla, el banco de su propia ruta
+    if getattr(_a.mod, "SALVAJES", None):
+        _tope = _a.nivel or banderas.TOPES[31 + [j[1] for j in arcos.JEFES].index(_a.clave)]
+        ZONAS[_a.clave] = (_a.hueco["eventos"][4:], _tope - 8, tuple(arcos.LUCHA[q]["hueco"] if q in arcos.LUCHA else q
+                                                               for q in _a.mod.SALVAJES), [])
 BANCOS_PRESTADOS = {"AZALEA": "R29", "GOLDENROD": "R30", "VIRIDIAN": "R31", "PEWTER": "R32", "CERULEAN": "R33", "VERMILION": "R34",
                    "LAVENDER": "R35"}
 FRECUENCIA = 20

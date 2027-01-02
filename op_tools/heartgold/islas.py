@@ -5,7 +5,9 @@ Se levantan siguiendo las láminas del usuario y solo con piezas del propio Hear
 """
 import oceano
 import random
+import sys
 
+import arcos
 import barcos
 
 MAR_DEL_MUNDO = 12.0                 # altura del mar (la misma que mapas.MAR)
@@ -2949,6 +2951,18 @@ for _k, _i in enumerate(EAST_BLUE):
 EAST_BLUE[-1]["area"] = EAST_BLUE[-2]["area"]      # el canal y los cabos se tocan: las mismas texturas
 # a Skypiea se sube por un remolino al oeste de Jaya y se baja por otro: casilla del plano donde
 # está cada uno y donde aparece el barco al salir del otro
+# los arcos de los paquetes 28 en adelante (arcos/): cada isla, con su área nueva
+ARCOS = []
+for _k, _a in enumerate(arcos.LISTA):
+    _p, _adornos = _a.mod.plano(sys.modules[__name__])
+    _n = len(EAST_BLUE) + _k
+    _i = enmarcar(dict(nombre=_a.nombre, clave=_a.clave, mapa=_a.hueco["id"], mapa_nombre=_a.hueco["mapa"], matriz=None,
+                       ancho=_p.ancho, alto=_p.alto, rejilla=_p.rejilla(), edificios=_p.edificios, puertas=_p.puertas,
+                       bloqueos=_p.bloqueos, adornos=_adornos))
+    _i["area"] = AREA_NUEVA + _n
+    EDIFICIOS_DE_AREA[_i["area"]] = EDIFICIOS_NUEVOS + _n
+    TEXTURAS_DE_AREA[_i["area"]] = TEXTURAS_NUEVAS + _n
+    ARCOS.append(_i)
 SUBIDA = {"jaya": dict(remolino=(-18, 58), sale=(-10, 58), va="skypiea"),
           "skypiea": dict(remolino=(-18, 82), sale=(-10, 82), va="jaya")}
 
@@ -2964,7 +2978,7 @@ for _m, _a, _i in GRAND_LINE:
 def _mundos():
     """El océano, con cada isla donde dice la carta (oceano.py), y los mundos que no están en el mar.
     "desfase" pasa a dar coordenadas de ese mundo."""
-    mar = [i for i in EAST_BLUE + [g[2] for g in GRAND_LINE] if i["clave"] in oceano.CARTA]
+    mar = [i for i in EAST_BLUE + [g[2] for g in GRAND_LINE] + ARCOS if i["clave"] in oceano.CARTA]
     mundos = [dict(matriz=oceano.MATRIZ, islas=mar, ancho=oceano.ANCHO, alto=oceano.ALTO)]
     for matriz, area, isla in GRAND_LINE:
         if isla["clave"] not in oceano.CARTA:
@@ -2979,4 +2993,4 @@ def _mundos():
 
 
 MUNDOS = _mundos()
-ISLAS = EAST_BLUE + [g[2] for g in GRAND_LINE]             # en el orden de la historia
+ISLAS = EAST_BLUE + [g[2] for g in GRAND_LINE] + ARCOS             # en el orden de la historia

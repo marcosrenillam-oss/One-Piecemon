@@ -73,6 +73,8 @@ from tecnicas import PATRONES_SKY     # las de Skypiea van junto a sus técnicas
 PATRONES.update(PATRONES_SKY)
 import sabaody            # el archipiélago: sus efectos son las tiras de su paquete (laminas/sb_vfx)
 PATRONES.update(sabaody.PATRONES)
+import arcos              # los paquetes 28 en adelante: laminas/ar_vfx, de las muestras de efectos del usuario
+PATRONES.update(arcos.PATRONES)
 VFX = os.path.join(RAIZ, "heartgold", "laminas", "sb_vfx")
 # tipo de efecto de la tabla -> tira que lo dibuja
 TIRA = dict(rafaga="corte", doble="corte", velocidad="lightstep", cura="bubble", red="room", onda="form",
@@ -205,7 +207,10 @@ def instalar(phg, anims, tecnicas):
     movs = []
     for mov, (quien, n) in sorted(tecnicas.items()):
         nombre = "%s_%02d" % (quien, n)
-        if quien in sabaody.DIBUJOS:
+        if quien in arcos.TIRAS:
+            w, h, f = 64, 64, CUADROS
+            rgba = arcos.tira(quien, n - 1)
+        elif quien in sabaody.DIBUJOS:
             w, h, f = 64, 64, CUADROS
             rgba = de_vfx(quien, sabaody.DIBUJOS[quien][n - 1])
         else:

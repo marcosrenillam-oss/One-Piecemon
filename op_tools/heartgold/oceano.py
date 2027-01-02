@@ -12,6 +12,8 @@ alta mar, donde solo se ven piezas comunes a todas (COMUNES). Ver heartgold/ocea
 import math
 import random
 
+import arcos
+
 ANCHO, ALTO = 62, 63                 # en casillas x 16 píxeles, todo cabe en 32768
 MATRIZ = "map_matrix_0010"
 
@@ -31,9 +33,11 @@ CARTA = {
     "manglares": (5, 29),
 }
 # la muralla de roca roja: filas enteras, y el macizo del Monte Remolino (rectángulos en casillas)
+CARTA.update({a.clave: a.carta for a in arcos.LISTA})
 MURALLA = [(-40, 12 * 32 + 4, ANCHO * 32 + 40, 13 * 32 - 4),
            (46 * 32 + 8, 9 * 32 + 6, 52 * 32 - 8, 15 * 32 + 3),
-           (-40, 44 * 32 + 4, ANCHO * 32 + 40, 45 * 32 - 4)]
+           (-40, 44 * 32 + 4, 59 * 32 + 4, 45 * 32 - 4),            # la segunda muralla, con el paso al
+           (60 * 32 - 4, 44 * 32 + 4, ANCHO * 32 + 40, 45 * 32 - 4)]  # Nuevo Mundo en su punta este
 MEDIO_PASO = 3                       # el paso mide 7 casillas
 # arrecifes verticales (trozo x, desde z, hasta z, trozo z del paso, bandera que lo abre) y
 # horizontales (trozo z, desde x, hasta x, trozo x del paso, bandera); sin bandera, siempre abierto
@@ -42,6 +46,21 @@ VERTICALES = [(13, 0, 12, 4, 2), (27, 0, 12, 5, 5), (40, 0, 12, 9, 7),
               (21, 20, 28, 24, 13), (29, 20, 28, 24, 14), (37, 20, 28, 24, 15), (44, 20, 28, 24, 16), (52, 20, 28, 24, 18),
               (53, 28, 36, 32, 20), (44, 28, 36, 32, 23), (36, 28, 36, 32, 25), (28, 28, 36, 32, 27), (20, 28, 36, 32, 28)]
 HORIZONTALES = [(20, 0, ANCHO, 3, None), (28, 0, ANCHO, 57, None), (36, 0, ANCHO, 2, 30)]
+
+
+def _jefe(arco):
+    """La última bandera de un arco (o None, paso tapiado, mientras no esté hecho)."""
+    k = [n for n, j in enumerate(arcos.JEFES) if arcos.POR_CLAVE[j[1]].num == arco]
+    return 31 + k[-1] if k else CERRADO
+
+
+CERRADO = -1                         # el arrecife no tiene paso
+# del Paraíso a la segunda muralla, de oeste a este; y el Nuevo Mundo, primero hacia el oeste y luego de vuelta
+VERTICALES += [(13, 37, 44, 40, _jefe(28)), (25, 37, 44, 40, _jefe(29)), (37, 37, 44, 40, _jefe(30)), (49, 37, 44, 40, _jefe(31)),
+               (50, 45, 53, 48, _jefe(33)), (40, 45, 53, 48, _jefe(34)), (29, 45, 53, 48, _jefe(35)), (17, 45, 53, 48, _jefe(36)),
+               (13, 54, ALTO, 58, _jefe(38)), (25, 54, ALTO, 58, _jefe(39)), (38, 54, ALTO, 58, _jefe(40)),
+               (50, 54, ALTO, 58, _jefe(41))]
+HORIZONTALES += [(44, 59, 60, 59, _jefe(32)), (53, 0, ANCHO, 3, _jefe(37))]
 
 # lo que se dibuja en alta mar: va al principio de las texturas de todas las islas
 COMUNES = ("sea_un", "fence_b", "swave_p", "sea_rock", "beach01", "grass01gs", "tree01gs", "rock01", "egrass",
@@ -57,7 +76,7 @@ def _onda(t, semilla, alto=3):
 def pasos():
     """Los pasos entre arrecifes: [(casilla x, casilla z, "v" o "h", bandera)]"""
     v = [(32 * x + 16, 32 * p + 16, "v", b) for x, _, _, p, b in VERTICALES]
-    return v + [(32 * p + 16, 32 * z + 16, "h", b) for z, _, _, p, b in HORIZONTALES]
+    return [p for p in v + [(32 * p + 16, 32 * z + 16, "h", b) for z, _, _, p, b in HORIZONTALES] if p[3] != CERRADO]
 
 
 def _roca(x, z):
@@ -73,17 +92,17 @@ def _roca(x, z):
 
 
 def _arrecife(x, z):
-    for xt, z0, z1, paso, _ in VERTICALES:
+    for xt, z0, z1, paso, k in VERTICALES:
         centro = 32 * xt + 16
         if 32 * z0 <= z < 32 * z1 and abs(x - centro) < 8:
-            lejos = abs(z - (32 * paso + 16))
+            lejos = abs(z - (32 * paso + 16)) if k != CERRADO else 99
             d = x - centro - round(_onda(z, xt) * min(1, lejos / 14))
             if lejos > MEDIO_PASO and abs(d) <= 1 + (lejos < 7):
                 return "R" if (x + z) % 2 == 0 else "A"
-    for zt, x0, x1, paso, _ in HORIZONTALES:
+    for zt, x0, x1, paso, k in HORIZONTALES:
         centro = 32 * zt + 16
         if 32 * x0 <= x < 32 * x1 and abs(z - centro) < 8:
-            lejos = abs(x - (32 * paso + 16))
+            lejos = abs(x - (32 * paso + 16)) if k != CERRADO else 99
             d = z - centro - round(_onda(x, zt) * min(1, lejos / 14))
             if lejos > MEDIO_PASO and abs(d) <= 1 + (lejos < 7):
                 return "R" if (x + z) % 2 == 0 else "A"
@@ -195,7 +214,7 @@ def duenas(islas):
 
 # ------------------------------------------------------------------ quién navega por alta mar
 # islas con tantos muñecos que solo cabe un tipo de barco en la memoria de vídeo
-LLENAS = {"little", "azud", "alabasta", "manglares"}
+LLENAS = {"little", "azud", "alabasta", "manglares"} | {a.clave for a in arcos.LISTA if getattr(a.mod, "LLENA", False)}
 
 
 def vida(islas, ocupados, lleno, de_quien):

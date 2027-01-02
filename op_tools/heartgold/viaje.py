@@ -27,7 +27,6 @@ from islas import ISLAS
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 HORIZONTE = 118
 FUENTE = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-CLAVES = [i["clave"] for i in ISLAS]
 ROTULO = {
     "foosha": "Rumbo a Villa Foosha", "alvida": "Rumbo al barco de Alvida", "shells": "Rumbo a Shells Town",
     "orange": "Rumbo a Orange Town", "syrup": "Rumbo a Villa Syrup", "cucharon": "Rumbo al Cucharón Dorado",
@@ -62,6 +61,7 @@ CARTA = {
     "coral": (70, 34),
     "manglares": (40, 34),
 }
+CLAVES = [i["clave"] for i in ISLAS if i["clave"] in CARTA]       # los arcos nuevos se descubren navegando
 
 
 # ---------------------------------------------------------------- arriba

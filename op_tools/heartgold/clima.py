@@ -11,6 +11,7 @@ import re
 import struct
 import sys
 
+import arcos
 import nsbmd
 
 # mapa -> tiempo (include/constants/weather.h)
@@ -21,6 +22,7 @@ CLIMA = {"MAP_PEWTER": "WEATHER_SNOW",              # Isla de Drum: nevando
          "MAP_INDIGO_PLATEAU": "WEATHER_RAIN",       # Cala del Temporal: la tormenta
          "MAP_ROUTE_1": "WEATHER_SNOW",       # Isla Carámbano
          "MAP_ROUTE_2": "WEATHER_LOW_LIGHT"}  # Isla Penumbra: noche cerrada
+CLIMA.update({a.hueco["mapa"]: "WEATHER_" + a.mod.CLIMA for a in arcos.LISTA if getattr(a.mod, "CLIMA", None)})
 
 # listas de recursos del archivo de clima a/0/6/3 (dibujo, paleta, celdas, animación) y los miembros
 # que usa la nieve; la arena es una entrada más en cada lista con la paleta nueva

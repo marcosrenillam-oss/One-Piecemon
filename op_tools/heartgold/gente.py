@@ -13,6 +13,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import banderas
+import arcos
 import munecos
 import pulsera
 import barcos
@@ -49,6 +50,7 @@ JEFES = [("higuma", "foosha", "Higuma"), ("alvida", "alvida", "Alvida"), ("morga
          ("puzzle", "carambano", "Puzzle"), ("accino", "carambano", "Accino"), ("perona", "penumbra", "Perona"),
          ("moria", "penumbra", "Moria"), ("doran", "coral", "Doran"),
          ("duval", "manglares", "Duval"), ("kizaru", "manglares", "Kizaru")]
+JEFES += [(q, isla, nombre) for q, isla, nombre, _ in arcos.JEFES]        # paquetes 28 en adelante
 NUMERO_DE_JEFE = {j: k for k, (j, _, _) in enumerate(JEFES)}
 JEFE_DE_ISLA = {isla: k for k, (_, isla, _) in enumerate(JEFES)}
 # Garp espera en Puerto Azud a la vuelta de Cabo Sentencia: su bandera no cambia el tope de la
@@ -61,6 +63,16 @@ def _sin_bandera(k, etiqueta):
         return ("\tCheckBadge %d, VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, 0\n\tGoToIfEq %s\n"
                 % (k, etiqueta))
     return "\tGoToIfUnset %s, %s\n" % (banderas.flag_de(k), etiqueta)
+
+
+
+
+def tope_de(isla):
+    """El nivel máximo de la banda en una isla: el de su jefe o, si no tiene, el del último jefe
+    que quedó atrás."""
+    if isla in JEFE_DE_ISLA:
+        return banderas.TOPES[JEFE_DE_ISLA[isla]]
+    return banderas.TOPES[sum(1 for _, i, _ in JEFES if ORDEN.index(i) < ORDEN.index(isla))]
 
 
 # nombre -> muñeco del juego que ocupa (ver munecos.SUSTITUYE)
@@ -2732,6 +2744,14 @@ MAPAS = {
 }
 
 
+# ---------------------------------------------------------------- los niveles y los arcos nuevos
+# los de las 27 primeras islas se escribieron para acabar en 98: se aprietan como sus topes
+for _m in MAPAS.values():
+    for _q, _c in _m.get("combates", {}).items():
+        _m["combates"][_q] = (_c[0], banderas.nivel(_c[1])) + tuple(_c[2:])
+UNE = {j: (q, e, banderas.nivel(n), t) for j, (q, e, n, t) in UNE.items()}
+_PLANO = {i["clave"]: {n: (x - i["marco"][0], z - i["marco"][1]) for n, (x, z) in i["puertas"].items()} for i in ISLAS}
+MAPAS.update(arcos.mapas(_PLANO.__getitem__, tope_de))
 # las coordenadas de arriba son las del plano; el mapa lleva un borde alrededor
 DESFASE = {i["clave"]: (i["desfase"], i["desfase_z"]) for i in ISLAS}
 
@@ -2819,14 +2839,6 @@ def paginas(lineas):
         ultimo = i == len(lineas) - 1
         out.append(linea + ("" if ultimo else ("\n" if i % 2 == 0 else "\r")))
     return out
-
-
-def tope_de(isla):
-    """El nivel máximo de la banda en una isla: el de su jefe o, si no tiene, el del último jefe
-    que quedó atrás."""
-    if isla in JEFE_DE_ISLA:
-        return banderas.TOPES[JEFE_DE_ISLA[isla]]
-    return banderas.TOPES[sum(1 for _, i, _ in JEFES if ORDEN.index(i) < ORDEN.index(isla))]
 
 
 def aguas(clave, plano):
@@ -3266,6 +3278,9 @@ VESTIDOS = {
     "MAP_ROUTE_12_FISHING_BROTHER_HOUSE": ("MAP_VIOLET_POKECENTER_1F", PROPIOS),
 }
 
+for _a in arcos.LISTA:
+    VESTIDOS[_a.hueco["mapa"]] = ("MAP_NEW_BARK", PROPIOS + ("areaDataBank", "matrixId"))
+    VESTIDOS.update({d["hueco"]["mapa"]: (arcos.MOLDES[d["molde"]][0], PROPIOS) for d in _a.interiores.values()})
 
 ROTULO_DE_CUEVA = {"MAP_CERULEAN_WEST_HOUSE": "MAPSEC_INDIGO_PLATEAU",
                    "MAP_SAFFRON_SILPH_CO_HQ": "MAPSEC_SAFFRON_CITY"}
@@ -3285,13 +3300,14 @@ def vestir_mapas(destino):
         i, j = bloque(mapa)
         return dict(re.findall(r"\.(\w+) = ([^,\n]+),", s[i:j]))
 
+    exteriores = [a.hueco["mapa"] for a in arcos.LISTA]
     for mapa, (molde, propios) in VESTIDOS.items():
         nuevo, viejo = campos(molde), campos(mapa)
         nuevo.update({k: viejo[k] for k in propios if k in viejo})
         if mapa not in ("MAP_PALLET", "MAP_VIRIDIAN", "MAP_PEWTER", "MAP_CERULEAN", "MAP_VERMILION",
                         "MAP_LAVENDER", "MAP_FUCHSIA", "MAP_CELADON", "MAP_SAFFRON",
                         "MAP_INDIGO_PLATEAU", "MAP_CINNABAR_ISLAND", "MAP_ROUTE_5", "MAP_ROUTE_1",
-                        "MAP_ROUTE_2", "MAP_ROUTE_3", "MAP_ROUTE_4") and "mapsec" in propios:
+                        "MAP_ROUTE_2", "MAP_ROUTE_3", "MAP_ROUTE_4", *exteriores) and "mapsec" in propios:
             nuevo["mapsec"] = "MAPSEC_PALLET_TOWN"
         if mapa in ROTULO_DE_CUEVA:                  # las cuevas anuncian el sitio al entrar: el suyo
             nuevo["mapsec"] = ROTULO_DE_CUEVA[mapa]
@@ -3377,6 +3393,10 @@ def main(destino):
     for mapa in ("MAP_ROUTE_25_SEA_COTTAGE", "MAP_CELADON_DEPARTMENT_STORE_1F", "MAP_CELADON_DEPARTMENT_STORE_2F",
                  "MAP_ROUTE_12_FISHING_BROTHER_HOUSE"):
         cambiar_zona(destino, mapa, "MAPSEC_ROUTE_4")
+    for a in arcos.LISTA:
+        nombre_de_mapa(destino, a.hueco["mapsec"][7:].replace("_", " ").title(), a.nombre)
+        for d in a.interiores.values():
+            cambiar_zona(destino, d["hueco"]["mapa"], a.hueco["mapsec"])
     nombre_de_mapa(destino, "Lake of Rage", "Monte Remolino")
     nombre_de_mapa(destino, "Blackthorn City", "Cabo del Farero")
     si_no(destino)
@@ -3435,7 +3455,9 @@ def main(destino):
                    ("scr_seq_0558_T07_hdr", "event_T07"), ("scr_seq_0569_T07R0201_hdr", "event_T07R0201"),
                    ("scr_seq_0570_T07R0202_hdr", "event_T07R0202"), ("scr_seq_0571_T07R0203_hdr", "event_T07R0203"),
                    ("scr_seq_0600_T11_hdr", "event_T11"), ("scr_seq_0601_T11FS0101_hdr", "event_T11FS0101"),
-                   ("scr_seq_0614_T11R0802_hdr", "event_T11R0802"), ("scr_seq_0610_T11R0701_hdr", "event_T11R0701")):
+                   ("scr_seq_0614_T11R0802_hdr", "event_T11R0802"), ("scr_seq_0610_T11R0701_hdr", "event_T11R0701")) + tuple(
+                       (h["hdr"], "event_" + h["guion"].split("_", 3)[-1])
+                       for a in arcos.LISTA for h in [a.hueco] + [d["hueco"] for d in a.interiores.values()]):
         with open(os.path.join(destino, "files", "fielddata", "script", "scr_seq", hdr + ".s"), "w") as f:
             f.write('#include "constants/scrcmd.h"\n#include "fielddata/script/scr_seq/%s.h"\n'
                     '#include "constants/init_script_types.h"\n#include "macros/script.inc"\n\n'

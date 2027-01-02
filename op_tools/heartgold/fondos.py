@@ -16,6 +16,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import arcos
 import nsbmd
 import pantalla
 import paralelo
@@ -184,6 +185,11 @@ DEL_JUEGO = {
     "SNOW": ["PEWTER", "SS_AQUA_1F_SOUTHEAST_ROOMS", "PEWTER_NORTHEAST_HOUSE", "PEWTER_SOUTHWEST_HOUSE", "ROUTE_1",
              "PEWTER_GYM"],
 }
+
+for _a in arcos.LISTA:                       # los paquetes 28 en adelante: fuera, lo que diga el arco; dentro, su molde
+    DEL_JUEGO.setdefault(getattr(_a.mod, "FONDO", "GENERAL"), []).append(_a.hueco["mapa"][4:])
+    for _c, _d in _a.interiores.items():
+        DEL_JUEGO[getattr(_a.mod, "FONDOS", {}).get(_c, arcos.MOLDES[_d["molde"]][4])].append(_d["hueco"]["mapa"][4:])
 
 # zona -> (sala cuyo hueco ocupa —en esta aventura no hay Alto Mando—, suelo bajo los pies, mapas)
 ZONAS = {

@@ -3,6 +3,7 @@
 
 Se ven como modelos 3D hechos con la vista de perfil de las láminas de cada banda (barcos3d.py).
 No hay lámina del barco de Buggy, de Wapol ni de Baroque Works: en esos puertos queda un pesquero."""
+import arcos
 import barcos3d
 
 # dónde amarra cada uno (casillas del plano de su isla): (barco, x, z, lo que se lee)
@@ -59,7 +60,8 @@ def amarrar(isla):
     Se llama con el mapa ya enmarcado: así caben también en el mar abierto de alrededor."""
     mx, mz = isla["desfase"], isla["desfase_z"]
     isla["marco"], isla["barcos"], ocupado = (mx, mz), [], set()
-    for nombre, x, z, lineas in PUERTOS.get(isla["clave"], ()):
+    puertos = PUERTOS.get(isla["clave"]) or getattr(getattr(arcos.POR_CLAVE.get(isla["clave"]), "mod", None), "BARCOS", ())
+    for nombre, x, z, lineas in puertos:
         escala = barcos3d.BARCOS[nombre][0]
         a, b = sitio(isla["rejilla"], x + mx, z + mz, ocupado, escala)
         ocupado |= casco(a, b, escala)
