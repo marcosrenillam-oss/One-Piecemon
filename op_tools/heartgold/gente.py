@@ -1393,7 +1393,7 @@ MAPAS = {
             ("ohm", 116, 51, IZQUIERDA, QUIETO, ["Ohm: Todo camino acaba en una", "puerta de hierro."]),
             ("holy", 118, 53, IZQUIERDA, QUIETO, ["(El perro blanco se sienta a dos", "patas y te enseña los puños.)"]),
             ("yama", 81, 31, ABAJO, QUIETO, ["Yama: ¡Alto! La balanza decide", "quién sigue subiendo."]),
-            ("nola", 101, 31, IZQUIERDA, QUIETO, ["(Una serpiente enorme duerme con", "un ojo abierto.)"]),
+            ("nola", 99, 28, IZQUIERDA, QUIETO, ["(Una serpiente enorme duerme con", "un ojo abierto.)"]),
         ],
         cura=("chopper_sk",),
         relevo="usopp_sk",
@@ -2791,6 +2791,16 @@ def con_vida(clave, quien, mov, x, z):
 
 
 desplazar()
+
+# Los gigantes ocupan más de una casilla: las de los lados se cierran, para no meterse dentro de su dibujo.
+for _i in ISLAS:
+    _gente = MAPAS[_i["clave"]]["gente"]
+    _ocupadas = {(_g[1], _g[2]) for _g in _gente} | {_p[0] for _p in MAPAS[_i["clave"]]["puertas"]}
+    for _g in _gente:
+        if _g[0] in munecos.GIGANTES and _g[4] == QUIETO:
+            for _x in (_g[1] - 1, _g[1] + 1):
+                if (_x, _g[2]) not in _ocupadas:
+                    _i["bloqueos"].add((_x - 32 * _i["cx"], _g[2] - 32 * _i["cz"]))
 for _i in ISLAS:
     for (_x, _z), _mapa, _a in MAPAS.get(_i["clave"], {}).get("puertas", ()):
         _casilla = (_x - 32 * _i["cx"], _z - 32 * _i["cz"])

@@ -5,7 +5,7 @@ usuario con los mismos recortes que ya se afinaron para Esmeralda, pero a más r
 dibujar(clave) -> (frente, espalda, paleta) como RGBA de 80x80 y 15 colores.
 guardar(dir_phg, numero, clave) escribe los PNG de files/poketool/pokegra/pokegra/NNNN.
 """
-import os, shutil, sys
+import json, os, shutil, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
@@ -194,23 +194,23 @@ _SKY = {
     "ganfall": ("ganfall", (1104, 172, 1248, 320), (1254, 172, 1392, 320)),
     "pierre": ("ganfall", (1096, 336, 1250, 470), (1250, 336, 1402, 470)),
     "pierre_caballo": ("ganfall", (1106, 488, 1228, 628), (1264, 488, 1364, 628)),
-    "pierre_alado": ("ganfall", (1092, 636, 1242, 788), (1246, 636, 1390, 788)),
+    "pierre_alado": ("ganfall", (1096, 632, 1252, 788), (1246, 632, 1393, 788)),
     "yama": ("yama", (4, 132, 180, 378), (192, 228, 338, 382)),
     "hotori": ("npcs", (19, 521, 171, 641), (179, 521, 309, 641)),
     "kotori": ("npcs", (25, 662, 171, 776), (182, 662, 309, 776)),
-    "noland": ("noland", (1048, 208, 1200, 334), (1292, 208, 1452, 334)),
+    "noland": ("noland", (1048, 191, 1238, 334), (1318, 186, 1497, 334)),
     "kalgara": ("noland", (1022, 374, 1218, 542), (1286, 374, 1442, 542)),
     "nola": ("fauna", (12, 128, 186, 258), (188, 130, 342, 258)),
     "holy": ("fauna", (1036, 122, 1190, 258), (1214, 126, 1348, 258)),
-    "fuza": ("fauna", (526, 134, 702, 262), (704, 134, 872, 262)),
+    "fuza": ("fauna", (522, 124, 704, 262), (704, 124, 860, 262)),
     "su": ("fauna", (1166, 586, 1278, 712), (1282, 586, 1398, 712)),
     "tiburon_cielo": ("bestiario", (954, 236, 1132, 316), (1138, 240, 1284, 316)),
     "pez_cielo": ("bestiario", (952, 322, 1098, 392), (1146, 322, 1268, 392)),
-    "camaron": ("fauna", (10, 588, 142, 712), (146, 588, 278, 712)),
+    "camaron": ("fauna", (8, 580, 142, 712), (146, 580, 258, 712)),
     "ejecutor": ("yama", (212, 578, 300, 722), (210, 742, 304, 892)),
     "ejecutora": ("yama", (400, 578, 472, 722), (396, 742, 474, 892)),
     "shandia_a": ("yama", (972, 578, 1050, 722), (968, 742, 1054, 892)),
-    "shandia_b": ("yama", (1150, 578, 1232, 722), (1146, 742, 1232, 892)),
+    "shandia_b": ("yama", (1158, 588, 1243, 740), (1170, 742, 1255, 902)),
 }
 VARIOS.update({n: (_SK + h, f, e) for n, (h, f, e) in _SKY.items()})
 
@@ -218,8 +218,8 @@ VARIOS.update({n: (_SK + h, f, e) for n, (h, f, e) in _SKY.items()})
 _NV = os.path.join(AQUI, "..", "..", "heartgold", "laminas", "nv_")
 _CORMORAN = {
     "jonathan": ("oficiales", (492, 74, 592, 336), (620, 74, 722, 336)),
-    "drake": ("oficiales", (1244, 74, 1356, 336), (1378, 74, 1474, 336)),
-    "shepherd": ("visita", (396, 180, 524, 458), (576, 180, 714, 458)),
+    "drake": ("oficiales", (1231, 62, 1378, 334), (1366, 62, 1518, 334)),
+    "shepherd": ("visita", (394, 172, 551, 458), (574, 178, 733, 458)),
     "marino_nv": ("marines", (924, 172, 994, 280), (1006, 172, 1078, 280)),
     "oficial_nv": ("marines", (924, 288, 994, 396), (1006, 288, 1078, 396)),
     "centinela": ("marines", (924, 404, 994, 512), (1006, 404, 1078, 512)),
@@ -235,7 +235,7 @@ _ANILLO = {
     "porche": ("porche", (718, 48, 822, 165), (846, 48, 962, 165)),
     "hamburg": ("groggy", (24, 360, 263, 575), (279, 362, 492, 575)),
     "pickles": ("groggy", (541, 358, 769, 575), (786, 362, 1002, 575)),
-    "bigpan": ("groggy", (1078, 354, 1245, 580), (1316, 354, 1473, 578)),
+    "bigpan": ("groggy", (1078, 345, 1245, 580), (1316, 345, 1473, 578)),
     "capote": ("tripulacion", (264, 138, 396, 272), (400, 138, 496, 272)),
     "chiqi": ("guepardo", (16, 232, 146, 356), (158, 232, 272, 356)),
     "chiqi_animal": ("guepardo", (288, 250, 444, 356), (462, 248, 558, 356)),
@@ -353,6 +353,32 @@ def _sin_sombra_azul(img):
     out = Image.fromarray(a, "RGBA")
     return out.crop(out.getbbox())
 
+
+# papel blanco encerrado entre las piernas: clave -> parte de abajo de la figura donde se quita
+PAPEL_ENTRE_PIES = {"genbo": .17, "urouge": .12, "urouge_big": .12, "law": .17, "bepo": .12}
+
+
+def _sin_papel_bajo(img, parte):
+    a = np.array(img).copy()
+    t = a[..., :3].astype(int)
+    papel = (a[..., 3] > 0) & (t.min(axis=2) > 165) & (t.max(axis=2) - t.min(axis=2) < 50)
+    papel[: int(a.shape[0] * (1 - parte))] = False
+    a[papel, 3] = 0
+    out = Image.fromarray(a, "RGBA")
+    return out.crop(out.getbbox())
+
+
+def _sin_suelo_noche(img):
+    """El suelo azul oscuro pintado bajo los pies (la mitad de abajo; la línea negra se queda)."""
+    a = np.array(img).copy()
+    r, g, b = (a[..., i].astype(int) for i in range(3))
+    suelo = (a[..., 3] > 0) & (b - r >= 18) & (b >= 38) & (r < 90)
+    suelo[: a.shape[0] // 2] = False
+    a[suelo, 3] = 0
+    out = Image.fromarray(a, "RGBA")
+    return out.crop(out.getbbox())
+
+
 def _marina_recorte(lamina, caja, dentro=True):
     """La lámina de la Marina: papel crema (la ropa blanca es azulada) y sombra gris en el suelo."""
     a = np.array(lamina.crop(caja).convert("RGBA"))
@@ -421,7 +447,7 @@ VARIOS.update({n: (_TB + lam, f, e) for n, lam, f, e in (
     ("absalom", "moria", (336, 590, 455, 766), (458, 590, 590, 766)),
     ("oars", "oars", (770, 204, 960, 346), (965, 204, 1134, 346)),
     ("ryuma", "oars", (775, 356, 932, 498), (958, 356, 1134, 498)),
-    ("kuma", "oars", (776, 514, 946, 662), (972, 514, 1142, 662)),
+    ("kuma", "oars", (776, 502, 946, 662), (972, 502, 1142, 662)),
     ("luffy_pesadilla", "oars", (770, 670, 958, 828), (966, 670, 1142, 828)),
     ("cindry", "zombis", (10, 170, 113, 306), (114, 170, 207, 306)),
     ("jigoro", "zombis", (390, 170, 489, 306), (494, 170, 588, 306)),
@@ -444,7 +470,7 @@ VARIOS.update({k: (_SB + lam[3:], fr, es) for k, lam, fr, es in (
     ("bepo", "sb_novas_a", (1300, 810, 1389, 900), (1416, 810, 1500, 900)),
     ("hawkins", "sb_novas_b", (266, 413, 320, 505), (326, 414, 374, 505)),
     ("x_drake", "sb_novas_b", (648, 404, 704, 502), (707, 409, 759, 502)),
-    ("urouge", "sb_novas_b", (1033, 400, 1142, 502), (1033, 505, 1142, 557)),
+    ("urouge", "sb_novas_b", (1033, 400, 1142, 502), (1036, 738, 1145, 818)),
     ("apoo", "sb_novas_b", (1402, 408, 1461, 502), (1465, 409, 1522, 501)),
     ("hawkins_paja", "sb_novas_b", (275, 632, 378, 728), (275, 736, 378, 818)),
     ("x_drake_dino", "sb_novas_b", (660, 632, 760, 711), (674, 716, 737, 816)),
@@ -854,10 +880,17 @@ def _sin_fondo(lamina, caja, piernas=False, aros=False, hueco=1):
     return im.crop(im.getbbox())
 
 
+# las cajas de las láminas, ajustadas para que la figura entre entera (espadas, capas, pies y sombreros)
+with open(os.path.join(AQUI, "cajas_combate.json")) as _f:
+    for _k, _c in json.load(_f).items():
+        VARIOS[_k] = (VARIOS[_k][0],) + tuple(tuple(q) for q in _c)
+
+
 def _piezas(clave, forma):
     if clave == "luffy":
         A = _lamina_luffy()
         fcaja, suelo, ecaja = LU.FORMAS[forma]
+        ecaja = {"g4": (15, 519, 205, 598), "g5": (15, 659, 205, 735)}.get(forma, ecaja)   # con la coronilla
         return LU.corta(A, fcaja, suelo), LU.corta(A, ecaja), {}
     if clave in COLUBO:
         ruta = os.path.join(AQUI, "..", "..", "heartgold", "laminas", "colubo_combate.webp")
@@ -880,7 +913,6 @@ def _piezas(clave, forma):
         if VARIOS[clave][0].startswith(_W7):
             lam = Image.open(VARIOS[clave][0] + ".webp").convert("RGB")
             if clave == "jerry":                    # su cabecera tiene el marco en diagonal
-                from PIL import ImageDraw
                 ImageDraw.Draw(lam).polygon([(350, 0), (431, 0), (388, 212), (350, 212)], fill=(250, 238, 214))
             fr, es = (_anillo_recorte(lam, c, True, 0.0) for c in VARIOS[clave][1:])
             if clave in ("franky", "nero", "jerry", "lucci_leo", "lucci", "wanze", "blueno"):
@@ -893,7 +925,9 @@ def _piezas(clave, forma):
         if VARIOS[clave][0].startswith(_SB):         # papel claro; con blancos propios no se vacían huecos
             lam = Image.open(VARIOS[clave][0] + ".webp").convert("RGB")
             blancos = ("bepo", "urouge", "urouge_big", "kizaru", "sentomaru", "pacifista", "law")
-            if clave in ("bepo", "law", "urouge"):     # blanco sobre crema: con la tolerancia justa
+            if clave in ("law", "bepo"):                # gorro y filo blancos: manda el contorno
+                fr, es = (_por_contorno(lam, c, 1) for c in VARIOS[clave][1:])
+            elif clave == "urouge":           # blanco sobre crema: con la tolerancia justa
                 fr, es = (L.recortar(lam, c, None, tolerancia=11, desde_borde=True, huecos=False)
                           for c in VARIOS[clave][1:])
                 fr, es = (im.crop(im.getbbox()) for im in (fr, es))
@@ -930,10 +964,17 @@ def _piezas(clave, forma):
             return fr, es, {}
         if VARIOS[clave][0].startswith((_AN, _OD, _RF, _KZ)):
             lam = Image.open(VARIOS[clave][0] + ".webp").convert("RGB")
-            fr, es = (_anillo_recorte(lam, c, clave in ("porche", "kuzan", "cangrejo"),
+            if clave == "bigpan":                   # el pelo toca el cartel de arriba: se tapa el cartel
+                d = ImageDraw.Draw(lam)
+                for x0, x1 in ((1060, 1143), (1186, 1360), (1428, 1490)):
+                    d.rectangle((x0, 336, x1, 351), fill=lam.getpixel((1090, 375)))
+                d.rectangle((1060, 336, 1490, 347), fill=lam.getpixel((1090, 375)))
+            fr, es = (_anillo_recorte(lam, c, clave in ("porche", "kuzan", "cangrejo", "bigpan"),
                                   0.82 if clave == "cangrejo" else 0.0) for c in VARIOS[clave][1:])
             if clave in ("kuzan", "cangrejo", "porche"):    # fuera la raya de sombra del suelo
                 fr, es = (_sin_sombra_azul(im) for im in (fr, es))
+            if clave.startswith("chiqi") or clave == "foxy":           # el suelo azul noche del panel
+                fr, es = (_sin_suelo_noche(im) for im in (fr, es))
             return fr, es, {}
         if VARIOS[clave][0].startswith((_DR, _AL, _JY, _SK, _NV)):       # pieles blancas: manda el contorno
             lam = Image.open(VARIOS[clave][0] + ".webp").convert("RGB")
@@ -998,21 +1039,101 @@ def _piezas(clave, forma):
     return a, b, cfg
 
 
+# forma -> (escala, columnas del cuerpo en la lámina, cuánto se arriman el humo de la izquierda y el de la derecha)
+_ESPALDA_L = {"base": (0.70, None, 0, 0), "g2": (0.63, (46, 137), 14, 14), "g3": (0.55, None, 0, 0),
+              "g4": (0.60, (41, 114), 9, 9), "g5": (0.62, (16, 95), 0, 10)}
+
+
 def _espalda_luffy(pieza, forma):
-    """Las cinco espaldas de la lámina son de medio cuerpo y a la misma escala: se reducen igual,
-    centradas en el sombrero (o la cabeza); el aura y el brazo gigante se cortan en el borde."""
-    esc = 0.70
-    a = np.array(pieza).astype(int)
-    r, g, b, al = a[..., 0], a[..., 1], a[..., 2], a[..., 3]
-    som = (al > 0) & (r > 200) & (g > 150) & (b < 90)
-    som[a.shape[0] // 2:] = False
-    xs = np.nonzero(som)[1]
-    if len(xs) < 20:
-        xs = np.nonzero((al > 0).any(axis=0))[0]
-    p = L.escalar(pieza, esc)
+    """Las cinco espaldas de la lámina, de medio cuerpo. El humo y los brazos entran enteros: los de los
+    lados se arriman por detrás del cuerpo en vez de cortarse contra el borde."""
+    esc, cuerpo, izda, dcha = _ESPALDA_L[forma]
+    a = np.array(pieza).copy()
+    raya = (a[..., 3] > 0).sum(axis=1) > 0.97 * a.shape[1]        # la línea del borde del panel
+    raya[: a.shape[0] - 4] = False
+    if forma == "g2":
+        a = a[: int(np.nonzero(raya)[0][0]) if raya.any() else a.shape[0]]
+    pieza = Image.fromarray(a, "RGBA")
+    if cuerpo:
+        x0, x1 = cuerpo
+        nuevo = Image.new("RGBA", pieza.size, (0, 0, 0, 0))
+        for caja, dx in (((0, 0, x0, pieza.height), izda), ((x1, 0, pieza.width, pieza.height), x1 - dcha)):
+            lado = pieza.crop(caja)
+            nuevo.paste(lado, (dx, 0), lado)
+        centro = pieza.crop((x0, 0, x1, pieza.height))
+        nuevo.paste(centro, (x0, 0), centro)
+        pieza = nuevo
+    pieza = pieza.crop(pieza.getbbox())
+    p = L.escalar(pieza, min(esc, LADO / pieza.width))
     lienzo = Image.new("RGBA", (LADO, LADO), (0, 0, 0, 0))
-    lienzo.paste(p, (int(round(LADO / 2 - (xs.min() + xs.max()) / 2 * esc)), LADO - p.height - ALZA_LUFFY), p)
+    lienzo.paste(p, ((LADO - p.width) // 2, LADO - p.height - ALZA_LUFFY), p)
     return lienzo
+
+
+# Los sprites de combate del juego, medidos en sus 493 criaturas: luz media 124, un 13 % de negro,
+# colores vivos y manchas de color lisas. Las láminas son más oscuras, apagadas y granuladas.
+def _tono(img):
+    a = np.array(img).astype(float)
+    rgb = a[..., :3]
+    lum = rgb.mean(axis=2, keepdims=True)
+    sat = rgb.max(axis=2, keepdims=True) - rgb.min(axis=2, keepdims=True)
+    vivo = lum + (rgb - lum) * np.where(sat > 14, 1.34, 1.0)
+    sube = 255 * (np.clip(vivo, 0, 255) / 255) ** 0.80
+    k = np.clip((lum - 26) / 34, 0, 1)                     # la línea negra se queda como está
+    a[..., :3] = np.clip(rgb * (1 - k) + sube * k, 0, 255)
+    return Image.fromarray(a.round().astype(np.uint8), "RGBA")
+
+
+def _sin_motas(img):
+    """Fuera las motas sueltas y las rayas de suelo que no tocan a la figura."""
+    a = np.array(img)
+    etiq, _ = L._componentes(a[..., 3] > 0)
+    for i in range(1, int(etiq.max()) + 1):
+        m = etiq == i
+        ys, xs = np.nonzero(m)
+        alto, ancho = (np.ptp(ys) + 1, np.ptp(xs) + 1) if len(ys) else (0, 0)
+        raya = ancho * 6 < alto or alto * 6 < ancho
+        if len(ys) and (len(ys) <= 12 or raya and len(ys) < 0.1 * (a[..., 3] > 0).sum()):
+            a[m] = 0
+    return Image.fromarray(a, "RGBA")
+
+
+def _alisar(img, pal):
+    """Colores planos: el punto suelto toma el color de sus vecinos si se le parece, y la línea negra
+    de dentro pasa a ser la sombra del color que separa. El contorno no se toca."""
+    idx = L.indexar(img, pal)
+    cols = np.array(pal).astype(float)
+    lum = cols.mean(axis=1)
+    sombra = [1 + int((((cols - c * 0.52) ** 2).sum(axis=1) + 1e5 * (lum < 34)).argmin()) for c in cols]
+    r, v_, b = cols.T
+    cara = ((r > 165) & (v_ > 105) & (r > v_ + 12) & (v_ > b + 5)) | (lum > 212)      # piel y blanco del ojo
+    for vuelta in range(2):
+        g, sale = np.pad(idx, 1), idx.copy()
+        filas = np.nonzero(idx.any(axis=1))[0]
+        cabeza = filas[0] + 0.42 * (filas[-1] - filas[0])
+        for y, x in zip(*np.nonzero(idx)):
+            v = g[y:y + 3, x:x + 3]
+            if (v == 0).any():
+                continue
+            if y < cabeza and any(cara[q - 1] for q in v.ravel().tolist()):
+                continue                                    # los ojos y la boca, como en la lámina
+            c = int(v[1, 1])
+            cruz = [int(v[0, 1]), int(v[1, 0]), int(v[1, 2]), int(v[2, 1])]
+            todos = v.ravel().tolist()
+            if lum[c - 1] < 46 and vuelta == 0:
+                claros = [q for q in todos if lum[q - 1] >= 46]
+                if len(claros) >= 5 and sum(bool(cara[q - 1]) for q in claros) < 2:
+                    sale[y, x] = sombra[max(set(claros), key=claros.count) - 1]
+            elif c not in cruz:
+                q = max(set(cruz), key=todos.count)
+                if todos.count(q) >= 3 and abs(lum[q - 1] - lum[c - 1]) < 42:
+                    sale[y, x] = q
+        idx = sale
+    rgba = np.zeros(idx.shape + (4,), np.uint8)
+    m = idx > 0
+    rgba[m, :3] = np.array(pal, np.uint8)[idx[m] - 1]
+    rgba[m, 3] = 255
+    return Image.fromarray(rgba, "RGBA")
 
 
 def dibujar(clave, forma="base", alto=72):
@@ -1022,19 +1143,27 @@ def dibujar(clave, forma="base", alto=72):
         es = L.colocar(_suelto(clave, "back"), LADO, LADO, abajo=SUELO_ESPALDA)
         return fr, es, L.paleta_croma([fr, fr, es])
     im_fr, im_es, cfg = _piezas(clave, forma)
-    fr = R.contorno(_encaja(im_fr, LADO - 4, alto, SUELO_FRENTE))
+    if clave in PAPEL_ENTRE_PIES:
+        im_fr, im_es = (_sin_papel_bajo(im, PAPEL_ENTRE_PIES[clave]) for im in (im_fr, im_es))
+    if "aura" not in cfg and clave != "luffy":
+        im_fr, im_es = _sin_raya_suelo(im_fr), _sin_raya_suelo(im_es)
+    fr = R.contorno(_encaja(im_fr, LADO - 4, min(alto, LADO - SUELO_FRENTE), SUELO_FRENTE))
     es = R.contorno(_espalda_luffy(im_es, forma) if clave == "luffy" else
                     _encaja(im_es, LADO - 2, LADO - 2, SUELO_ESPALDA))
     if "aura" in cfg:
         fr = R.aura(fr, *cfg["aura"], nivel=cfg["nivel"], semilla=3)
         es = R.aura(es, *cfg["aura"], nivel=cfg["nivel"], semilla=9)
+    if "aura" not in cfg:
+        fr, es = _sin_motas(fr), _sin_motas(es)
+    fr, es = _tono(fr), _tono(es)
     imgs = [fr, fr, es]
     if cfg.get("muestra"):
         m = np.zeros((24, 24 * len(cfg["muestra"]), 4), np.uint8)
         for k, col in enumerate(cfg["muestra"]):
             m[:, 24 * k:24 * k + 24] = list(col) + [255]
         imgs.append(Image.fromarray(m, "RGBA"))
-    return fr, es, L.paleta_croma(imgs)
+    pal = L.paleta_croma(imgs)
+    return _alisar(fr, pal), _alisar(es, pal), pal
 
 
 def guardar(phg, numero, clave, forma="base", alto=72):

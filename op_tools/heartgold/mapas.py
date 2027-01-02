@@ -17,6 +17,7 @@ import barcos3d
 import objetos3d
 import nsbmd
 import fieras
+import gente                                # cierra las casillas que ocupan los gigantes
 import oceano
 import texturas_op
 from islas import ISLAS, MUNDOS, EDIFICIOS_DE_AREA, TEXTURAS_DE_AREA

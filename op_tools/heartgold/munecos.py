@@ -108,33 +108,133 @@ def _ojos(img):
     return out
 
 
-def hoja_nativa(por_dir, alto, lado=32, pies=PIES):
+# Talla de la gente de HeartGold, medida en sus 181 muñecos: 24 puntos de alto, cabeza de 17 de
+# ancho y poco más de la mitad de la figura, una quinta parte de línea oscura.
+CABEZA = {}            # qué parte de la figura es la cabeza en la lámina (si no, se busca por los ojos)
+SIN_PROPORCION = set()  # animales, gigantes y máquinas: solo se limpian, no cambian de proporciones
+
+
+def _motas(img):
+    """Quita rayas y motas sueltas (restos de la lámina) que no forman parte de la figura."""
+    a = np.array(img)
+    etiq, _ = L._componentes(a[..., 3] > 0)
+    n = np.bincount(etiq.ravel())
+    if len(n) <= 2:
+        return img
+    n[0] = 0
+    for i in range(1, len(n)):
+        ys, xs = np.nonzero(etiq == i)
+        if len(ys) and (n[i] < 0.004 * n.sum() or (np.ptp(ys) + 1 <= 0.06 * a.shape[0] and np.ptp(xs) > 4 * np.ptp(ys))):
+            a[etiq == i] = 0
+    out = Image.fromarray(a, "RGBA")
+    return out.crop(out.getbbox())
+
+
+def _cuello(figs, nombre):
+    """Fila del cuello, en proporción a la altura, buscada por los ojos de la cara de frente."""
+    if nombre in CABEZA:
+        return CABEZA[nombre]
+    f = figs["abajo"][0]
+    ojos = sorted(y / f.height for _, y in _ojos(f))
+    return min(0.60, max(0.26, ojos[len(ojos) // 2] * 1.42)) if ojos else 0.46
+
+
+def _proporcionar(idx, cuello, alto, oscuros):
+    """Cabeza y cuerpo por separado, cada uno a la medida de los muñecos del juego."""
+    h, w = idx.shape
+    c = max(2, round(h * cuello))
+    cab, cue = idx[:c], idx[c:]
+    alto_cab = round(alto * 0.58)
+    def medida(t):
+        xs = np.nonzero(t.any(axis=0))[0]
+        return (xs[0], xs[-1] + 1) if len(xs) else (0, w)
+    x0, x1 = medida(cab)
+    ex = min(alto_cab / c, 21 / (x1 - x0))
+    u0, u1 = medida(cue)
+    ey = (alto - alto_cab) / max(1, h - c)
+    bx = min(max(ey, ex * 0.72), 20 / (u1 - u0))
+    def encoger(t, sx, filas):
+        filas, cols = max(1, filas), max(1, round(t.shape[1] * sx))
+        g = np.zeros((filas, cols), np.uint8)
+        ys, xs = np.linspace(0, t.shape[0], filas + 1), np.linspace(0, t.shape[1], cols + 1)
+        for j in range(filas):
+            for i in range(cols):
+                b = t[int(ys[j]):max(int(ys[j]) + 1, round(ys[j + 1])), int(xs[i]):max(int(xs[i]) + 1, round(xs[i + 1]))]
+                n = np.bincount(b.ravel(), minlength=16)
+                if n[1:].sum() * 2 >= b.size:
+                    linea = n[1:] * oscuros
+                    claro = n[1:] * ~oscuros
+                    g[j, i] = 1 + int(linea.argmax() if linea.sum() >= 0.62 * n[1:].sum() or not claro.any() else claro.argmax())
+        return g
+    a, b = encoger(cab, ex, alto_cab), encoger(cue, bx, alto - alto_cab)
+    eje = ((x0 + x1) / 2 * ex, (x0 + x1) / 2 * bx)          # el cuerpo, centrado bajo la cabeza
+    izq = max(eje[0], eje[1])
+    ancho = int(np.ceil(izq + max(a.shape[1] - eje[0], b.shape[1] - eje[1]))) + 1
+    out = np.zeros((alto, ancho), np.uint8)
+    xa, xb = round(izq - eje[0]), round(izq - eje[1])
+    out[:alto_cab, xa:xa + a.shape[1]] = a
+    zona = out[alto_cab:, xb:xb + b.shape[1]]
+    zona[b > 0] = b[b > 0]
+    xs = np.nonzero(out.any(axis=0))[0]
+    return out[:, xs[0]:xs[-1] + 1], lambda ox, oy: (ox * ex + xa - xs[0], oy * alto_cab / c) if oy < c else None
+
+
+def _luz(pal):
+    """La luz de las láminas es más oscura que la del juego: se sube sin tocar la línea negra."""
+    cols = np.array(pal).astype(float)
+    lum = cols.mean(axis=1, keepdims=True)
+    gris = lum + (cols - lum) * 1.18
+    sube = 255 * (np.clip(gris, 0, 255) / 255) ** 0.80
+    k = np.clip((lum - 22) / 30, 0, 1)
+    return [tuple(int(v) for v in c) for c in np.clip(cols * (1 - k) + sube * k, 0, 255).round()]
+
+
+def hoja_nativa(por_dir, alto, lado=32, pies=PIES, nombre=None):
     """Muñeco con el acabado de los de HGSS a partir de la lámina: 15 colores planos, sin halo,
-    contorno oscuro y la misma talla que los personajes del juego."""
-    figs = {d: [_sin_halo(f) for f in v] for d, v in por_dir.items()}
+    contorno oscuro, y las mismas proporciones, talla y luz que los personajes del juego."""
+    figs = {d: [_motas(_sin_halo(f)) for f in v] for d, v in por_dir.items()}
     todas = [f for v in figs.values() for f in v]
     pal = L.paleta_croma(todas, 15)
     cols = np.array(pal).astype(float)
     lum = cols.mean(axis=1)
     oscuros = lum < 70
+    tinta = 1 + int(lum.argmin())
     # para el contorno: cada color claro tiene su versión oscura dentro de la paleta
     sombra = [1 + int(((cols - c * 0.42) ** 2).sum(axis=1).argmin()) for c in cols]
-    esc = alto / figs["abajo"][0].height
-    if lado != 32:                          # los grandes: que quepan también de lado
-        esc = min(esc, (lado - 2) / max(f.width for v in figs.values() for f in v), (lado - 4) / max(f.height for v in figs.values() for f in v))
+    media = [1 + int((((cols - c * 0.68) ** 2).sum(axis=1) + 1e5 * (lum < 45)).argmin()) for c in cols]
+    persona = lado == 32 and nombre is not None and nombre not in SIN_PROPORCION
+    if persona:
+        alto, cuello = min(27, alto), _cuello(figs, nombre)
+    esc = min(alto / figs["abajo"][0].height, (lado - (2 if lado == 32 else 4)) / max(f.height for f in todas),
+              (lado if lado == 32 else lado - 2) / max(f.width for f in todas))
     cuadros = []
     for d in ("arriba", "abajo", "izquierda", "derecha"):
         tres = []
         for f in figs[d]:
-            idx = _reducir(L.indexar(f, pal), esc, oscuros, 15)
+            ind = L.indexar(f, pal)
+            if persona:
+                idx, sitio = _proporcionar(ind, cuello, alto, oscuros)
+            else:
+                idx, sitio = _reducir(ind, esc, oscuros, 15), lambda ox, oy: (ox * esc, oy * esc)
+            m = idx > 0
+            # por dentro, la línea gruesa de la lámina se vuelve sombra del color de al lado
+            negro = m & np.append(False, lum < 48)[idx]
+            lleno = np.pad(idx, 1)
+            for y, x in zip(*np.nonzero(negro)):
+                v = lleno[y:y + 3, x:x + 3].ravel()
+                if (v > 0).all():
+                    claros = [int(c) for c in v if lum[c - 1] >= 48]
+                    if len(claros) >= 4:
+                        idx[y, x] = media[max(set(claros), key=claros.count) - 1]
             if d != "arriba":
-                tinta = 1 + int(lum.argmin())
                 for ox, oy in _ojos(f):
-                    x, y = int(ox * esc), int(oy * esc)
+                    q = sitio(ox, oy)
+                    if q is None:
+                        continue
+                    x, y = int(q[0]), int(q[1])
                     for yy in (y, y + 1):
                         if 0 < yy < idx.shape[0] - 1 and 0 < x < idx.shape[1] - 1 and idx[yy, x]:
                             idx[yy, x] = tinta
-            m = idx > 0
             fuera = np.pad(~m, 1, constant_values=True)
             borde = m & (fuera[:-2, 1:-1] | fuera[2:, 1:-1] | fuera[1:-1, :-2] | fuera[1:-1, 2:])
             for y, x in zip(*np.nonzero(borde)):
@@ -149,7 +249,7 @@ def hoja_nativa(por_dir, alto, lado=32, pies=PIES):
             tres.append(lienzo)
         q, p1, p2 = tres
         cuadros += [q, p1, q, p2] if lado == 32 else [q, p1]
-    return np.vstack(cuadros), pal
+    return np.vstack(cuadros), _luz(pal)
 
 
 # las cinco formas de Luffy andando: (png del protagonista o de uno de repuesto, alto del cuerpo base)
@@ -555,9 +655,9 @@ for _n, _xs, _ys, _caja in (("foxy", (537, 621, 706), (317, 407, 489, 236), (66,
                             ("porche", (1303, 1384, 1466), (317, 407, 489, 236), (58, 76)),
                             ):
     _cuatro(_n, "lr_foxy", 1536, _xs, _ys, _caja)
-for _n, _xs, _caja in (("hamburg", (173, 298, 423), (100, 74)), ("pickles", (681, 809, 936), (96, 76)),
-                       ("bigpan", (1193, 1316, 1438), (82, 76))):
-    _cuatro(_n, "lr_groggy", 1536, _xs, (778, 866, 955, 694), _caja)
+for _n, _xs, _caja in (("hamburg", (172, 297, 424), (104, 83)), ("pickles", (684, 810, 938), (112, 83)),
+                       ("bigpan", (1191, 1314, 1440), (100, 83))):
+    _cuatro(_n, "lr_groggy", 1536, _xs, (779, 868, 959, 688), _caja)
 _cuatro("chiqi", "lr_chiqi", 1536, (358, 492, 631), (655, 735, 815, 578), (74, 74))
 for _n, _xs, _ys, _caja in (("tonjit", (227, 293, 445), (378, 499, 458, 417), (32, 40)),
                             ("shelly", (724, 793, 947), (377, 498, 457, 416), (48, 40)),
@@ -929,6 +1029,26 @@ DE_COMBATE = {"chopper_al": None, "dugong": "dugong", "camello": "camello", "pat
               "bananawani": "bananawani", "sandora": "sandora", "warusagi": "warusagi"}
 
 
+# medido sobre cada lámina, de la coronilla (o el sombrero) a la barbilla
+CABEZA.update({
+    "wyper": 0.41, "kamakiri": 0.34, "braham": 0.35, "genbo": 0.30, "raki": 0.40, "ganfall": 0.44, "kalgara": 0.52, "conis": 0.52,
+    "pagaya": 0.50, "jonathan": 0.38, "drake": 0.33, "shepherd": 0.38, "jessica": 0.46, "kobato": 0.41, "shinpachi": 0.34, "billy": 0.40,
+    "marley": 0.29, "marley2": 0.33, "tonjit": 0.41, "gina": 0.60, "rokuroshi": 0.56, "maro": 0.55, "kuzan": 0.33, "franky": 0.52,
+    "lucci_leo": 0.48, "kalifa": 0.54, "blueno": 0.57, "nero": 0.37, "tbone": 0.27, "jerry": 0.23, "zambai": 0.50, "kiwi": 0.60,
+    "mozu": 0.60, "jabra": 0.55, "lucci_neg": 0.37, "campacino": 0.38, "brindo": 0.38, "helmeppo_v": 0.42, "brook": 0.55, "lola": 0.52,
+    "moria": 0.42, "perona": 0.45, "absalom": 0.34, "hogback": 0.33, "ryuma": 0.35, "cindry": 0.47, "cazador_b": 0.46, "risky_1": 0.50,
+    "risky_2": 0.54, "doran": 0.43, "sayo": 0.52, "rayleigh": 0.44, "bonney": 0.57, "charlos": 0.39, "rosward": 0.40, "shalria": 0.47,
+    "disco": 0.41, "apoo": 0.41, "enel": 0.56, "satori": 0.58,
+})
+SIN_PROPORCION.update({
+    "soro", "chouchou", "momoo", "karoo", "mr13", "friday", "chopper", "chopper_al", "lapahn", "bear", "walkie", "reno",
+    "cabra", "lassoo", "dugong", "camello", "pato", "bananawani", "sandora", "warusagi", "stronger", "escarabajo",
+    "reptil", "southbird", "amaru", "pierre", "nola", "holy", "fuza", "su", "shelly", "perrolargo", "gatolargo",
+    "ciervolargo", "tatsu", "tatsu_g", "cangrejo", "funkfreed", "domo", "cerbero", "nukky", "camie", "pappag",
+    "motobaro", "hamburg", "pickles", "bigpan", "oars", "kuma", "pacifista", "sentomaru", "urouge", "fukurou", "kiba",
+    "mr3", "hatchan", "duval", "accino", "yama", "kumadori"})
+
+
 def _con_capa(im):
     """La capa azul del desierto sobre los hombros y el cuerpo de un muñeco de Chopper."""
     a = np.array(im).astype(float)
@@ -1020,6 +1140,10 @@ SUSTITUYE.update({n: "npc/op_%s.png" % n for n in NUEVOS})
 
 
 # los barcos que navegan por el mapa: 64x64, se sacan de los modelos 3D de los puertos (naves.py)
+# los que son mucho más grandes que una persona: muñeco de 64 puntos, como las criaturas grandes del juego
+GIGANTES = {"hamburg": 38, "pickles": 42, "bigpan": 46, "oars": 52, "nola": 46, "amaru": 42, "fuza": 42, "kuma": 38,
+            "pacifista": 38, "tatsu_g": 42, "funkfreed": 40, "moria": 38, "bananawani": 42, "sandora": 42, "urouge": 34,
+            "holy": 34}
 NAVES = ["nave_marina", "nave_pesca", "nave_pirata", "nave_negra"]
 
 
@@ -1040,9 +1164,9 @@ def registrar(destino):
         lista64 = "field_sprites_textures_64_px_single_palette = [\n"
         assert lista64 in s
         s = s.replace(lista64, lista64 + "".join("    { 'file' : 'npc/op_%s.png', 'basename' : 'op_%s' },\n" % (n, n)
-                                                 for n in NAVES), 1)
+                                                 for n in NAVES + list(GIGANTES)), 1)
         return s.replace(lista, lista + "".join("    { 'file' : 'npc/op_%s.png', 'basename' : 'op_%s' },\n" % (n, n)
-                                                for n in NUEVOS), 1)
+                                                for n in NUEVOS if n not in GIGANTES), 1)
 
     orden = os.path.join(destino, "files", "fielddata", "field_sprites", "field_sprites.order")
     with open(orden) as f:
@@ -1063,7 +1187,8 @@ def registrar(destino):
     def tabla(s):
         fin = "\t.short 0xFFFF, 0x0000, 0x000 | (63 << 10)"
         assert s.count(fin) == 1
-        return s.replace(fin, "".join("\t.short SPRITE_OP_%s, MMODEL_OP_%s, 0x000 | (0 << 10)\n" % (n.upper(), n.upper())
+        return s.replace(fin, "".join("\t.short SPRITE_OP_%s, MMODEL_OP_%s, %s\n"
+                                      % (n.upper(), n.upper(), "0x208 | (20 << 10)" if n in GIGANTES else "0x000 | (0 << 10)")
                                       for n in NUEVOS)
                          + "".join("\t.short SPRITE_OP_%s, MMODEL_OP_%s, 0x208 | (20 << 10)\n" % (n.upper(), n.upper())
                                    for n in NAVES) + fin)
@@ -1112,7 +1237,8 @@ def main(destino):
         else:                                   # los animales: como estaban, desde su lámina
             figuras = (npc_combate(nombre) if nombre in DE_COMBATE else
                        npc_ds(nombre) if nombre in DS else npc(nombre))
-            idx, pal = hoja_nativa(figuras, ALTO[nombre])
+            idx, pal = (hoja_nativa(figuras, GIGANTES[nombre], lado=64, pies=3) if nombre in GIGANTES else
+                        hoja_nativa(figuras, ALTO[nombre], nombre=nombre))
         return idx, pal, os.path.join(base, archivo)
 
     # primero se calculan todos y después se guardan: los cuerpos salen de los muñecos del juego,
