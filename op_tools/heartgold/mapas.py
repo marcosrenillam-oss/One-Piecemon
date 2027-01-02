@@ -10,10 +10,12 @@ propio juego. Con eso se genera el modelo 3D con las texturas originales del ext
 import os
 import re
 import struct
+from collections import Counter
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import barcos3d
+import bordes
 import objetos3d
 import nsbmd
 import fieras
@@ -314,7 +316,7 @@ def _muelle(lz, rejilla, tx, ty, mar, debajo, lados):
             lz.mata("fence_b", px, z0 + 13, 8, 13, 5, uv=(8, 0, 16, 16))
 
 
-def geometria(rejilla, mar=MAR, orilla=True, extras=(), origen=(0, 0), debajo=None, lados=None):
+def geometria(rejilla, mar=MAR, orilla=True, extras=(), origen=(0, 0), debajo=None, lados=None, bordes_de=None):
     """rejilla: 32 cadenas de 32 letras -> (Lienzo, permisos)"""
     lz = Lienzo()
     permisos = [0] * 1024
@@ -324,7 +326,7 @@ def geometria(rejilla, mar=MAR, orilla=True, extras=(), origen=(0, 0), debajo=No
             cx, cz = -256 + 16 * tx + 8, -256 + 16 * ty + 8
             if c == "~" or c == "R":
                 lz.suelo(tex, tx, ty, y=mar)
-                if orilla and ty and rejilla[ty - 1][tx] not in "~R=oMNQquWwXYy":     # orilla: baja hasta el agua con espuma
+                if orilla and ty and rejilla[ty - 1][tx] in "#lBDdiIHb":     # orilla: baja hasta el agua con espuma
                     x0, z0 = -256 + 16 * tx, -256 + 16 * ty
                     s0 = (16 * tx) % 32
                     # agua también bajo el borde de tierra: por lo transparente de la espuma
@@ -381,6 +383,17 @@ def geometria(rejilla, mar=MAR, orilla=True, extras=(), origen=(0, 0), debajo=No
             elif c == "~":
                 permisos[32 * ty + tx] = AGUA
     _costados(lz, rejilla, mar, lados)
+    if bordes_de:
+        bordes_de(lz)
+    # un segundo suelo debajo, a grandes trozos: entre casillas la DS deja puntos sin pintar
+    for ty in range(0, 32, 4):
+        for tx in range(0, 32, 4):
+            bloque = "".join(f[tx:tx + 4] for f in rejilla[ty:ty + 4])
+            if not set(bloque) & set("~R=A"):
+                tex = Counter(TERRENO[c][0] for c in bloque).most_common(1)[0][0]
+                x0, z0, tam = -256 + 16 * tx, -256 + 16 * ty, 64
+                lz.cara(tex, [((x, SUELO - 1, z), (x - x0, z - z0)) for x, z in
+                              ((x0, z0), (x0, z0 + tam), (x0 + tam, z0 + tam), (x0 + tam, z0))])
     lz.fundir()                 # el suelo va antes que los árboles en la lista de dibujo
     # árboles, de atrás hacia delante
     for ty, fila in enumerate(rejilla):
@@ -577,6 +590,7 @@ def construir_mundo(destino, mundo, lands, mats, info, nodos, ruta_tex, todas):
         filas.update(alta["trozos"])
         parados = {c for _, tipo, x, z in alta["vida"] if tipo in ("pesca", "suministros") for c in oceano.casco(x, z)}
     liso = ["~" * 32] * 32
+    filas = bordes.praderas(filas, de_isla)
     trozo = lambda x, y: filas.get((x, y), liso)
     casilla = lambda gx, gz: trozo(gx // 32, gz // 32)[gz % 32][gx % 32]
 
@@ -584,7 +598,8 @@ def construir_mundo(destino, mundo, lands, mats, info, nodos, ruta_tex, todas):
         """El suelo y los permisos del trozo (x, y), casando con los de alrededor."""
         columna = lambda gx: "".join(casilla(gx, 32 * y + k) for k in range(32))
         lz, permisos = geometria(trozo(x, y), mar=mar, orilla=orilla, lados=(columna(32 * x - 1), columna(32 * x + 32)),
-                                 extras=extras, origen=origen, debajo=trozo(x, y + 1)[0])
+                                 extras=extras, origen=origen, debajo=trozo(x, y + 1)[0],
+                                 bordes_de=lambda lz: bordes.poner(lz, casilla, 32 * x, 32 * y, SUELO, mar, orilla))
         # el barco no entra donde lo taparía algo alto que tiene justo delante (árboles,
         # montañas, murallas, casas): esas casillas de agua quedan cerradas
         for tz in range(32):
@@ -642,6 +657,8 @@ def construir_mundo(destino, mundo, lands, mats, info, nodos, ruta_tex, todas):
     # el juego cambia de texturas en alta mar, al pasar de un trozo a otro: nada de lo que se ve en
     # ese momento puede ser propio de una isla
     en_mar = b"".join(lands[k] for k in mares.values())
+    if es_mar:                          # y van en todas las islas, se usen o no en mar abierto
+        en_mar += b"".join(n.encode().ljust(16, b"\0") for c in oceano.COMUNES for n in (c, mats[c]["plt"]))
     comunes = [n for n in oceano.COMUNES if n.encode() + b"\0" * (16 - len(n)) in en_mar]
     if es_mar:
         propias = {n for n in mats if n not in comunes}
@@ -674,7 +691,7 @@ def construir(destino):
     lands, fnt = nsbmd.narc_leer(open(ruta, "rb").read())
     lands = lands[:LAND_ORIGINALES]
     usadas = {"grass01gs", "grass02", "road01", "roadkk_01", "beach01", "bridge_c", "bridge_a", "sea_un", "flower01",
-              "flower02", "tree01gs", "fence_b", "sea_rock", "swave_p", "rock01", "cliffkn", "wall01_g", "egrass", "egrass_u"}
+              "flower02", "tree01gs", "fence_b", "sea_rock", "swave_p", "rock01", "cliffkn", "wall01_g", "egrass", "egrass_u"} | bordes.USADAS
     mats, (info, nodos) = materiales(lands, usadas)
     texturas_op.cargar_juego(destino)
     mats.update(texturas_op.materiales(mats["fence_b"]))

@@ -249,7 +249,7 @@ def barco_alvida():
     p.puertas = {}
     return dict(nombre="Barco de Alvida", clave="alvida", mapa=67, mapa_nombre="MAP_CHERRYGROVE",
                 matriz="map_matrix_0011", ancho=1, alto=1, rejilla=p.rejilla(), edificios=p.edificios,
-                puertas=p.puertas, bloqueos=p.bloqueos, adornos=a, mar=mar, orilla=False)
+                puertas=p.puertas, bloqueos=p.bloqueos, adornos=a, mar=mar, orilla=True)
 
 
 # modelos de Shells Town
@@ -582,7 +582,7 @@ def villa_syrup():
     acantilados(p, a, mar)
     return dict(nombre="Villa Syrup", clave="syrup", mapa=78, mapa_nombre="MAP_ECRUTEAK", matriz="map_matrix_0033",
                 ancho=3, alto=2, rejilla=p.rejilla(), edificios=p.edificios, puertas=p.puertas,
-                bloqueos=p.bloqueos, adornos=a, mar=mar, orilla=False)
+                bloqueos=p.bloqueos, adornos=a, mar=mar, orilla=True)
 
 
 def cucharon_dorado():
@@ -624,7 +624,7 @@ def cucharon_dorado():
     p.bloqueos.discard((37, 15))
     return dict(nombre="El Cucharón Dorado", clave="cucharon", mapa=87, mapa_nombre="MAP_MAHOGANY",
                 matriz="map_matrix_0036", ancho=2, alto=1, rejilla=p.rejilla(), edificios=p.edificios,
-                puertas=p.puertas, bloqueos=p.bloqueos, adornos=a, mar=mar, orilla=False)
+                puertas=p.puertas, bloqueos=p.bloqueos, adornos=a, mar=mar, orilla=True)
 
 
 def isla_conomi():
@@ -751,7 +751,7 @@ def isla_conomi():
     acantilados(p, a, mar)
     return dict(nombre="Isla Conomi", clave="conomi", mapa=75, mapa_nombre="MAP_CIANWOOD", matriz="map_matrix_0038",
                 ancho=3, alto=2, rejilla=p.rejilla(), edificios=p.edificios, puertas=p.puertas,
-                bloqueos=p.bloqueos, adornos=a, mar=mar, orilla=False)
+                bloqueos=p.bloqueos, adornos=a, mar=mar, orilla=True)
 
 
 def isla_loguetown():

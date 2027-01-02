@@ -45,7 +45,7 @@ HORIZONTALES = [(20, 0, ANCHO, 3, None), (28, 0, ANCHO, 57, None), (36, 0, ANCHO
 
 # lo que se dibuja en alta mar: va al principio de las texturas de todas las islas
 COMUNES = ("sea_un", "fence_b", "swave_p", "sea_rock", "beach01", "grass01gs", "tree01gs", "rock01", "egrass",
-           "op_rocaroja", "op_paredroja")
+           "op_rocaroja", "op_paredroja", "swave_un", "beach01_r", "grass01_a", "beach_sub", "op_onieve", "op_oarena")
 
 
 def _onda(t, semilla, alto=3):

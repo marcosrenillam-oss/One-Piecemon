@@ -16,7 +16,9 @@ import banderas
 import munecos
 import pulsera
 import barcos
+import fieras
 import oceano
+import paisaje
 from islas import ISLAS, SUBIDA
 
 ARRIBA, ABAJO, IZQUIERDA, DERECHA = 0, 1, 2, 3
@@ -2801,6 +2803,7 @@ for _i in ISLAS:
             for _x in (_g[1] - 1, _g[1] + 1):
                 if (_x, _g[2]) not in _ocupadas:
                     _i["bloqueos"].add((_x - 32 * _i["cx"], _g[2] - 32 * _i["cz"]))
+paisaje.arreglar(ISLAS, MAPAS, {k: v[3] for k, v in fieras.ZONAS.items()})
 for _i in ISLAS:
     for (_x, _z), _mapa, _a in MAPAS.get(_i["clave"], {}).get("puertas", ()):
         _casilla = (_x - 32 * _i["cx"], _z - 32 * _i["cz"])

@@ -1702,6 +1702,37 @@ DIBUJOS.update({
 })
 
 # adornos que el juego no tiene de ninguna forma: no se ponen
+def _borde_de(fuera, dentro):
+    """El borde de camino del juego, con el dibujo de otros dos suelos a cada lado."""
+    def dibujo():
+        a = np.array(_del_juego("road01_r")).astype(int)
+        f, d = (np.array(DIBUJOS[n]().convert("RGB")).astype(int) for n in (fuera, dentro))
+        verde, camino = a[..., 1] > a[..., 0] + 24, (a[..., 0] > 215) & (a[..., 1] > 190)
+        luz = a[..., :3].mean(axis=2)
+        sombra = np.minimum(f, d).reshape(-1, 3).mean(axis=0) * 0.86
+        out = np.where(verde[..., None], f, np.where(camino[..., None], d, 0))
+        medio = ~verde & ~camino
+        out[medio] = np.clip(sombra * (0.9 + 0.2 * (luz[medio, None] - 110) / 100), 0, 255)
+        return Image.fromarray(out.astype(np.uint8), "RGB")
+    return dibujo
+
+
+def _orilla_de(suelo):
+    """La orilla mojada del juego con el color de otro suelo."""
+    def dibujo():
+        a = np.array(_del_juego("swave_un"))[..., :3].astype(int)
+        base = np.array(DIBUJOS[suelo]().convert("RGB")).reshape(-1, 3).mean(axis=0)
+        agua = a[..., 2] > a[..., 0] + 40
+        luz = a.mean(axis=2)
+        k = (luz / luz[0].mean())[..., None]
+        out = np.where(agua[..., None], a, np.clip(base * k, 0, 255))
+        return Image.fromarray(out.astype(np.uint8), "RGB")
+    return dibujo
+
+
+DIBUJOS.update({"op_barena": _borde_de("op_arena", "op_arenap"), "op_bnieve": _borde_de("op_nieve", "op_nievep"),
+                "op_oarena": _orilla_de("op_arena"), "op_onieve": _orilla_de("op_nieve")})
+
 SIN_EQUIVALENTE = {"op_hueso", "op_costilla", "op_costillb", "op_craneo", "op_fosiln", "op_fosils", "op_cera",
                    "op_toldo", "op_tienda", "op_poste", "op_pedestal",
                    "op_cuernos", "op_cruz", "op_cable", "op_grua"}
