@@ -43,7 +43,7 @@ MOCHILA = {
     60: "Manual abierto.{WAIT 3}{WAIT 4}\n", 63: "Aún dura el repelente anterior.\nAhora no puedes usar otro.",
     76: "¿{STRVAR_1 8, 0, 0}? No, no.\nEso no lo puedo comprar.", 77: "¿{STRVAR_1 8, 0, 0}?\n¿Cuántas unidades vendes?",
     78: "Te doy {STRVAR_1 55, 0, 0} berries.\n¿Hace?", 79: "Entregas {STRVAR_1 8, 0, 0}\ny recibes {STRVAR_1 55, 1, 0} berries.",
-    80: "Berries", 95: "Sellos: {STRVAR_1 53, 0, 0}", 96: "Adornos: {STRVAR_1 52, 0, 0}\nFondos: {STRVAR_1 51, 1, 0}",
+    80: "Berries", 81: "B {STRVAR_1 55, 0, 0}", 83: "+B {STRVAR_1 55, 0, 0}", 95: "Sellos: {STRVAR_1 53, 0, 0}", 96: "Adornos: {STRVAR_1 52, 0, 0}\nFondos: {STRVAR_1 51, 1, 0}",
     100: "Puntos de combate:\n{STRVAR_1 53, 0, 0}", 104: "¡Encendido!", 105: "¡Apagado!",
 }
 BOLSILLOS = {0: "{COLOR 2}♈{COLOR 0}OBJETOS", 1: "{COLOR 2}♌{COLOR 0}MEDICINAS", 3: "{COLOR 2}♊{COLOR 0}MANUALES",
