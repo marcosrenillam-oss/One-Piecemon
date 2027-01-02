@@ -72,6 +72,9 @@ def tope_de(isla):
     que quedó atrás."""
     if isla in JEFE_DE_ISLA:
         return banderas.TOPES[JEFE_DE_ISLA[isla]]
+    suelta = arcos.POR_CLAVE.get(isla)
+    if suelta and suelta.nivel:                # las islas de paso, sin jefe, dicen su nivel
+        return suelta.nivel
     return banderas.TOPES[sum(1 for _, i, _ in JEFES if ORDEN.index(i) < ORDEN.index(isla))]
 
 

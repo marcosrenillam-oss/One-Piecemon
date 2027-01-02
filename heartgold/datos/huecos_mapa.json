@@ -170,6 +170,15 @@
 "hdr": "scr_seq_0504_R46_hdr",
 "textos": "msg_0406_R46",
 "mapsec": "MAPSEC_ROUTE_46"
+},
+{
+"mapa": "MAP_ROUTE_16",
+"id": 24,
+"eventos": "021_R16",
+"guion": "scr_seq_0205_R16",
+"hdr": "scr_seq_0450_R16_hdr",
+"textos": "msg_0354_R16",
+"mapsec": "MAPSEC_ROUTE_16"
 }
 ],
 "interiores": [
@@ -775,6 +784,204 @@
 "hdr": "scr_seq_0267_D02FS0101_hdr",
 "textos": "msg_0048_D02FS0101",
 "mapsec": "MAPSEC_MT_MOON"
+},
+{
+"mapa": "MAP_LAVENDER_RADIO_STATION",
+"id": 439,
+"eventos": "394_T05R0701",
+"guion": "scr_seq_0775_T05R0701",
+"hdr": "scr_seq_0548_T05R0701_hdr",
+"textos": "msg_0482_T05R0701",
+"mapsec": "MAPSEC_LAVENDER_TOWN"
+},
+{
+"mapa": "MAP_SAFFRON_MAGNET_TRAIN_STATION_1F",
+"id": 400,
+"eventos": "357_T11R0601",
+"guion": "scr_seq_0834_T11R0601",
+"hdr": "scr_seq_0607_T11R0601_hdr",
+"textos": "msg_0535_T11R0601",
+"mapsec": "MAPSEC_SAFFRON_CITY"
+},
+{
+"mapa": "MAP_SAFFRON_MAGNET_TRAIN_STATION_2F",
+"id": 401,
+"eventos": "358_T11R0602",
+"guion": "scr_seq_0835_T11R0602",
+"hdr": "scr_seq_0608_T11R0602_hdr",
+"textos": "msg_0536_T11R0602",
+"mapsec": "MAPSEC_SAFFRON_CITY"
+},
+{
+"mapa": "MAP_ROUTE_40_BATTLE_FRONTIER_GATEHOUSE",
+"id": 366,
+"eventos": "323_W40R0101",
+"guion": "scr_seq_0963_W40R0101",
+"hdr": "scr_seq_0732_W40R0101_hdr",
+"textos": "msg_0745_W40R0101",
+"mapsec": "MAPSEC_ROUTE_40"
+},
+{
+"mapa": "MAP_FRONTIER_ACCESS_POKEMART",
+"id": 530,
+"eventos": "482_D32FS0101",
+"guion": "scr_seq_0077_D32FS0101",
+"hdr": "scr_seq_0338_D32FS0101_hdr",
+"textos": "msg_0101_D32FS0101",
+"mapsec": "MAPSEC_FRONTIER_ACCESS"
+},
+{
+"mapa": "MAP_FRONTIER_ACCESS_MOVE_TUTOR_HOUSE",
+"id": 531,
+"eventos": "483_D32R0103",
+"guion": "scr_seq_0082_D32R0103",
+"hdr": "scr_seq_0343_D32R0103_hdr",
+"textos": "msg_0105_D32R0103",
+"mapsec": "MAPSEC_FRONTIER_ACCESS"
+},
+{
+"mapa": "MAP_ROUTE_5_UNDERGROUND_PATH_GATE",
+"id": 469,
+"eventos": "422_R05R0201",
+"guion": "scr_seq_0180_R05R0201",
+"hdr": "scr_seq_0425_R05R0201_hdr",
+"textos": "msg_0330_R05R0201",
+"mapsec": "MAPSEC_ROUTE_5"
+},
+{
+"mapa": "MAP_ROUTE_5_UNDERGROUND_PATH",
+"id": 532,
+"eventos": "484_R05R0202",
+"guion": "scr_seq_0181_R05R0202",
+"hdr": "scr_seq_0426_R05R0202_hdr",
+"textos": "msg_0331_R05R0202",
+"mapsec": "MAPSEC_ROUTE_5"
+},
+{
+"mapa": "MAP_GOLDENROD_GLOBAL_TERMINAL_2F",
+"id": 412,
+"eventos": "368_T25R1202",
+"guion": "scr_seq_0908_T25R1202",
+"hdr": "scr_seq_0681_T25R1202_hdr",
+"textos": "msg_0601_T25R1202",
+"mapsec": "MAPSEC_GLOBAL_TERMINAL"
+},
+{
+"mapa": "MAP_GOLDENROD_GLOBAL_TERMINAL_3F",
+"id": 413,
+"eventos": "369_T25R1203",
+"guion": "scr_seq_0909_T25R1203",
+"hdr": "scr_seq_0682_T25R1203_hdr",
+"textos": "msg_0602_T25R1203",
+"mapsec": "MAPSEC_GLOBAL_TERMINAL"
+},
+{
+"mapa": "MAP_SS_AQUA_VERMILION_PORT_INTERIOR",
+"id": 386,
+"eventos": "343_P01R0103",
+"guion": "scr_seq_0154_P01R0103",
+"hdr": "scr_seq_0404_P01R0103_hdr",
+"textos": "msg_0257_P01R0103",
+"mapsec": "MAPSEC_VERMILION_CITY"
+},
+{
+"mapa": "MAP_MAHOGANY_EAST_HOUSE",
+"id": 133,
+"eventos": "129_T28R0201",
+"guion": "scr_seq_0937_T28R0201",
+"hdr": "scr_seq_0710_T28R0201_hdr",
+"textos": "msg_0625_T28R0201",
+"mapsec": "MAPSEC_MAHOGANY_TOWN"
+},
+{
+"mapa": "MAP_MAHOGANY_SOUVENIR_SHOP",
+"id": 116,
+"eventos": "113_D35R0101",
+"guion": "scr_seq_0088_D35R0101",
+"hdr": "scr_seq_0349_D35R0101_hdr",
+"textos": "msg_0111_D35R0101",
+"mapsec": "MAPSEC_MAHOGANY_TOWN"
+},
+{
+"mapa": "MAP_ROUTE_43_GATEHOUSE",
+"id": 245,
+"eventos": "231_R43R0201",
+"guion": "scr_seq_0256_R43R0201",
+"hdr": "scr_seq_0501_R43R0201_hdr",
+"textos": "msg_0403_R43R0201",
+"mapsec": "MAPSEC_ROUTE_43"
+},
+{
+"mapa": "MAP_LAKE_OF_RAGE_HIDDEN_POWER_HOUSE",
+"id": 294,
+"eventos": "265_T29R0101",
+"guion": "scr_seq_0939_T29R0101",
+"hdr": "scr_seq_0712_T29R0101_hdr",
+"textos": "msg_0627_T29R0101",
+"mapsec": "MAPSEC_LAKE_OF_RAGE"
+},
+{
+"mapa": "MAP_LAKE_OF_RAGE_FISHING_GURU_HOUSE",
+"id": 295,
+"eventos": "266_T29R0201",
+"guion": "scr_seq_0940_T29R0201",
+"hdr": "scr_seq_0713_T29R0201_hdr",
+"textos": "msg_0628_T29R0201",
+"mapsec": "MAPSEC_LAKE_OF_RAGE"
+},
+{
+"mapa": "MAP_POKEMON_LEAGUE_WILL_ROOM",
+"id": 301,
+"eventos": "272_T10R0201",
+"guion": "scr_seq_0820_T10R0201",
+"hdr": "scr_seq_0593_T10R0201_hdr",
+"textos": "msg_0523_T10R0201",
+"mapsec": "MAPSEC_POKEMON_LEAGUE"
+},
+{
+"mapa": "MAP_POKEMON_LEAGUE_KOGA_ROOM",
+"id": 302,
+"eventos": "273_T10R0301",
+"guion": "scr_seq_0821_T10R0301",
+"hdr": "scr_seq_0594_T10R0301_hdr",
+"textos": "msg_0524_T10R0301",
+"mapsec": "MAPSEC_POKEMON_LEAGUE"
+},
+{
+"mapa": "MAP_POKEMON_LEAGUE_BRUNO_ROOM",
+"id": 303,
+"eventos": "274_T10R0401",
+"guion": "scr_seq_0822_T10R0401",
+"hdr": "scr_seq_0595_T10R0401_hdr",
+"textos": "msg_0525_T10R0401",
+"mapsec": "MAPSEC_POKEMON_LEAGUE"
+},
+{
+"mapa": "MAP_POKEMON_LEAGUE_KAREN_ROOM",
+"id": 304,
+"eventos": "275_T10R0501",
+"guion": "scr_seq_0823_T10R0501",
+"hdr": "scr_seq_0596_T10R0501_hdr",
+"textos": "msg_0526_T10R0501",
+"mapsec": "MAPSEC_POKEMON_LEAGUE"
+},
+{
+"mapa": "MAP_AZALEA_GYM_ENTRANCE",
+"id": 136,
+"eventos": "132_T23GYM0101",
+"guion": "scr_seq_0868_T23GYM0101",
+"hdr": "scr_seq_0641_T23GYM0101_hdr",
+"textos": "msg_0566_T23GYM0101",
+"mapsec": "MAPSEC_AZALEA_TOWN"
+},
+{
+"mapa": "MAP_VIOLET_GYM",
+"id": 135,
+"eventos": "131_T22GYM0101",
+"guion": "scr_seq_0859_T22GYM0101",
+"hdr": "scr_seq_0632_T22GYM0101_hdr",
+"textos": "msg_0558_T22GYM0101",
+"mapsec": "MAPSEC_VIOLET_CITY"
 }
 ]
 }

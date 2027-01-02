@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""El BAÚL: la ropa de invierno (Drum) y de desierto (Alabasta) que hay en las láminas del usuario.
+"""El BAÚL: la ropa de invierno (Drum), de desierto (Alabasta) y del Nuevo Mundo que hay en las láminas del usuario.
 
 Se usa desde la mochila (se recibe solo, también en partidas ya guardadas: munecos.py). El traje elegido cambia el dibujo de combate de la banda y el muñeco de Luffy.
 Hay tres cosas distintas y cada una funciona a su manera:
@@ -16,12 +16,12 @@ import numpy as np
 from PIL import Image
 
 import combate_sprites as CS
-from combate import _narc
+from combate import _narc, EVOLUCIONA
 
 # el objeto ocupa el hueco de un objeto clave que aquí no existe, con el dibujo del estuche de moda
 OBJETO, NUMERO = "ITEM_AZURE_FLUTE", 455
 VAR = "VAR_UNK_4160"
-TRAJES = ("NORMAL", "INVIERNO", "DESIERTO")
+TRAJES = ("NORMAL", "INVIERNO", "DESIERTO", "NUEVO MUNDO")
 
 # (traje, hueco del dibujo, personajes que lo usan, clave del recorte)
 # Los huecos no pueden ser especies con formas propias (como la 201): el juego no miraría ahí.
@@ -37,7 +37,10 @@ ROPA = (
     (2, 210, ("PIDGEOTTO",), "usopp_des"),
     (2, 211, ("PIDGEOT",), "sanji_des"),
     (2, 212, ("MEOWTH",), "chopper_des"),
+    # el del Nuevo Mundo es solo de Luffy: los demás cambian de aspecto al evolucionar (combate.NUEVO_MUNDO)
+    (3, 491, ("BULBASAUR", "IVYSAUR", "VENUSAUR", "CHARMANDER", "CHARMELEON"), "luffy_32"),
 )
+ROPA = tuple((t, n, q + tuple(EVOLUCIONA[e] for e in q if e in EVOLUCIONA), c) for t, n, q, c in ROPA)
 
 
 def dibujos(phg):
@@ -69,7 +72,7 @@ def codigo(phg):
     s = open(ruta).read()
     if "OpTraje_Dibujo" not in s:
         ramas = ""
-        for traje in (1, 2):
+        for traje in (1, 2, 3):
             casos = "".join("".join("        case SPECIES_%s:\n" % e for e in quien) + "            return %d;\n" % n
                             for t, n, quien, _ in ROPA if t == traje)
             ramas += "    if (*traje == %d) {\n        switch (species) {\n%s        }\n    }\n" % (traje, casos)
@@ -177,7 +180,7 @@ def objeto(phg, numero_guion):
     open(ruta, "w").write("\n".join(lineas))
 
     _mensajes(phg, "0221", {NUMERO: ["El baúl de la ropa del barco.\n", "Úsalo para cambiar de traje:\n",
-                                     "normal, invierno o desierto."]})
+                                     "invierno, desierto o Nuevo Mundo."]})
     _mensajes(phg, "0222", {NUMERO: "BAÚL"})
     _mensajes(phg, "0223", {NUMERO: "un {COLOR 255}BAÚL{COLOR 0}"})
     _mensajes(phg, "0224", {NUMERO: "BAÚLES"})

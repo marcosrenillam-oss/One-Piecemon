@@ -456,6 +456,18 @@ ESPECIES_JEFE = ("SQUIRTLE", "WARTORTLE", "BLASTOISE", "CATERPIE", "METAPOD", "B
                  "SHROOMISH", "BRELOOM", "SLAKOTH", "VIGOROTH", "SLAKING", "NINCADA", "NINJASK", "WHISMUR", "LOUDRED")
 for _hueco in ESPECIES_JEFE:
     ESPECIES[_hueco]["stats"] = tuple(min(255, x * 6 // 5) for x in ESPECIES[_hueco]["stats"])
+# el Nuevo Mundo: la banda crece. Cada uno pasa por nivel a su aspecto de las láminas del paquete 32, con
+# sus mismas técnicas y un 12 % más de fuerza; los huecos salen del final de la lista de los arcos
+NUEVO_MUNDO = (("BEEDRILL", "zoro", 74, 78), ("PIDGEOT", "sanji", 74, 78), ("PIDGEY", "nami", 75, 74),
+               ("PIDGEOTTO", "usopp", 75, 76), ("MEOWTH", "chopper", 75, 64), ("DROWZEE", "robin", 76, 78),
+               ("LINOONE", "franky", 76, 82), ("WURMPLE", "brook", 76, 84))
+EVOLUCIONA = dict(zip((e[0] for e in NUEVO_MUNDO), arcos.RESERVADOS))
+for _hueco, _quien, _nivel, _alto in NUEVO_MUNDO:
+    _esp = ESPECIES[_hueco]
+    ESPECIES[EVOLUCIONA[_hueco]] = dict(_esp, sprite=(_quien + "_32", "base"), alto=_alto, icono=None, evo=None,
+                                        stats=tuple(min(255, x * 28 // 25) for x in _esp["stats"]))
+    _esp["evo"] = (_nivel, EVOLUCIONA[_hueco])
+pulsera.crecidos(EVOLUCIONA)
 pulsera.especies(ESPECIES)     # los estados de la PULSERA
 # los otros estados de combate que Buggy y Smoker tienen en sus láminas: son fases de su pelea (gente.py)
 ESTADOS_DE_JEFE = (("RHYHORN", "CATERPIE", "BUGGY", "buggy_festival", 72),

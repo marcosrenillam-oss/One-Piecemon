@@ -65,7 +65,7 @@ def amarrar(isla):
         escala = barcos3d.BARCOS[nombre][0]
         a, b = sitio(isla["rejilla"], x + mx, z + mz, ocupado, escala)
         ocupado |= casco(a, b, escala)
-        isla["barcos"].append((nombre, a - mx, b - mz, lineas))
+        isla["barcos"].append((nombre, a - mx, b - mz, arcos.linea(" ".join(lineas)) if isla["clave"] in arcos.POR_CLAVE else lineas))
     isla["bloqueos"] = isla["bloqueos"] | ocupado
 
 

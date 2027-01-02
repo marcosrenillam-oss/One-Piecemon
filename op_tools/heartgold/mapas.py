@@ -316,7 +316,7 @@ def _muelle(lz, rejilla, tx, ty, mar, debajo, lados):
             lz.mata("fence_b", px, z0 + 13, 8, 13, 5, uv=(8, 0, 16, 16))
 
 
-def geometria(rejilla, mar=MAR, orilla=True, extras=(), origen=(0, 0), debajo=None, lados=None, bordes_de=None):
+def geometria(rejilla, mar=MAR, orilla=True, extras=(), origen=(0, 0), debajo=None, lados=None, bordes_de=None, encima=None):
     """rejilla: 32 cadenas de 32 letras -> (Lienzo, permisos)"""
     lz = Lienzo()
     permisos = [0] * 1024
@@ -326,12 +326,14 @@ def geometria(rejilla, mar=MAR, orilla=True, extras=(), origen=(0, 0), debajo=No
             cx, cz = -256 + 16 * tx + 8, -256 + 16 * ty + 8
             if c == "~" or c == "R":
                 lz.suelo(tex, tx, ty, y=mar)
-                if orilla and ty and rejilla[ty - 1][tx] in "#lBDdiIHb":     # orilla: baja hasta el agua con espuma
+                arriba = rejilla[ty - 1][tx] if ty else encima[tx] if encima else "~"
+                if orilla and arriba in "#lBDdiIHb":                         # orilla: baja hasta el agua con espuma
                     x0, z0 = -256 + 16 * tx, -256 + 16 * ty
                     s0 = (16 * tx) % 32
                     # agua también bajo el borde de tierra: por lo transparente de la espuma
                     # se veía el vacío (una raya negra en la orilla)
-                    lz.suelo(tex, tx, ty - 1, y=mar)
+                    if ty:
+                        lz.suelo(tex, tx, ty - 1, y=mar)
                     lz.cara("swave_p", [((x0, SUELO, z0), (s0, 0)), ((x0, mar, z0 + 6), (s0, 16)),
                                         ((x0 + 16, mar, z0 + 6), (s0 + 16, 16)), ((x0 + 16, SUELO, z0), (s0 + 16, 0))])
             elif c == "=":
@@ -358,6 +360,8 @@ def geometria(rejilla, mar=MAR, orilla=True, extras=(), origen=(0, 0), debajo=No
                                              ((x0 + 16, SUELO, z), (s0 + 16, 0)), ((x0, SUELO, z), (s0, 0))])
             else:
                 lz.suelo(tex, tx, ty, tam=TAM.get(tex, 32))
+                if orilla and ty == 31 and debajo and debajo[tx] in "~R" and c in "#lBDdiIHb":   # la orilla del trozo de abajo
+                    lz.suelo("sea_un", tx, ty, y=mar)
             if c == "f":
                 lz.suelo("flower01", tx, ty, y=17.0, tam=16)
             elif c == "F":
@@ -598,7 +602,7 @@ def construir_mundo(destino, mundo, lands, mats, info, nodos, ruta_tex, todas):
         """El suelo y los permisos del trozo (x, y), casando con los de alrededor."""
         columna = lambda gx: "".join(casilla(gx, 32 * y + k) for k in range(32))
         lz, permisos = geometria(trozo(x, y), mar=mar, orilla=orilla, lados=(columna(32 * x - 1), columna(32 * x + 32)),
-                                 extras=extras, origen=origen, debajo=trozo(x, y + 1)[0],
+                                 extras=extras, origen=origen, debajo=trozo(x, y + 1)[0], encima=trozo(x, y - 1)[31],
                                  bordes_de=lambda lz: bordes.poner(lz, casilla, 32 * x, 32 * y, SUELO, mar, orilla))
         # el barco no entra donde lo taparía algo alto que tiene justo delante (árboles,
         # montañas, murallas, casas): esas casillas de agua quedan cerradas

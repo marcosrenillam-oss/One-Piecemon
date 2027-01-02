@@ -41,7 +41,7 @@ MOLDES = {
 
 def linea(texto, ancho=30):
     """Parte un diálogo en renglones que caben en el cuadro."""
-    return textwrap.wrap(" ".join(texto.split()), ancho, break_on_hyphens=False)
+    return textwrap.wrap(" ".join(texto.replace("'", "’").split()), ancho, break_on_hyphens=False)
 
 
 def _filas(texto):
@@ -138,12 +138,14 @@ JEFES = [(j[0], a.clave, j[1], j[2]) for a in LISTA for j in a.jefes]
 def _huecos():
     """A cada luchador, un hueco de especie que no usa nadie más."""
     libres = json.load(open(os.path.join(DATOS, "huecos_especie.json")))
+    libres, reservados = libres[:-9], libres[-9:]
     assert len(LUCHA) <= len(libres), "no quedan huecos de especie"
     for clave, hueco in zip(LUCHA, libres):
         LUCHA[clave]["hueco"] = hueco
+    return reservados
 
 
-_huecos()
+RESERVADOS = _huecos()                 # la banda del Nuevo Mundo (combate.py) y el traje de Luffy (vestuario.py)
 PAPELES = {"fuerte": (1.05, 1.3, 1.0, .85, .7, .95), "rapido": (.9, 1.05, .8, 1.35, .95, .9),
            "magico": (.95, .7, .9, 1.0, 1.35, 1.1), "tanque": (1.35, 1.0, 1.25, .6, .7, 1.1),
            "normal": (1.0, 1.0, 1.0, 1.0, 1.0, 1.0)}
@@ -222,6 +224,10 @@ def corto(nombre, usados):
         for cola in (" II", " III", " IV", " V", " VI", " VII"):
             if len(intento + cola) <= 16 and intento + cola not in usados:
                 return intento + cola
+    for intento in _opciones(nombre):              # una sola palabra larguísima: abreviada
+        intento = intento.split()[0][:12].rstrip("aeiouáéíóú") + "."
+        if intento not in usados:
+            return intento
     raise AssertionError("no cabe: " + nombre)
 
 
@@ -380,7 +386,7 @@ def _lamina(nombre, cache={}):
     return cache[nombre]
 
 
-def recorta(lam, caja, margen=3, huecos=True):
+def recorta(lam, caja, margen=3, huecos=3):
     """La figura de una caja de la lámina, sin el papel, las motas ni los trozos de las vecinas."""
     import numpy as np
     from PIL import Image
@@ -405,8 +411,9 @@ def recorta(lam, caja, margen=3, huecos=True):
         justo = dif <= 12
         etq, tam = L._componentes(justo & ~vacio)
         for i in range(1, len(tam)):
-            if tam[i] >= 10:
-                vacio |= etq == i
+            hueco = etq == i                         # la ropa blanca se parece al papel, pero no es su color
+            if tam[i] >= 10 and np.abs(np.median(a[hueco], axis=0) - papel).max() <= huecos:
+                vacio |= hueco
     lleno = ~vacio
     etq, tam = L._componentes(lleno)
     dentro = np.zeros(lleno.shape, bool)
@@ -414,7 +421,10 @@ def recorta(lam, caja, margen=3, huecos=True):
     mayor = max(tam[1:]) if len(tam) > 1 else 0
     for i in range(1, len(tam)):
         suya = etq == i
-        if tam[i] < 0.02 * mayor or (suya & dentro).sum() < 0.6 * tam[i]:
+        ys, xs = np.nonzero(suya)
+        al_borde = min(xs.min() + X0 - x0, x1 - 1 - xs.max() - X0, ys.min() + Y0 - y0, y1 - 1 - ys.max() - Y0) <= 0
+        if (tam[i] < 0.02 * mayor or (suya & dentro).sum() < 0.6 * tam[i]
+                or (al_borde and tam[i] < 0.12 * mayor)):      # rótulos y trozos de la figura de al lado
             lleno &= ~suya
     out = Image.fromarray(np.dstack([a.astype(np.uint8), (lleno * 255).astype(np.uint8)]), "RGBA")
     return out.crop(out.getbbox())
@@ -426,9 +436,21 @@ def _sin_sombra(im):
     from PIL import Image
     a = np.array(im)
     rgb = a[..., :3].astype(int)
-    gris = (rgb.max(2) - rgb.min(2) <= 34) & (rgb.min(2) >= 75) & (rgb.max(2) <= 222) & (a[..., 3] > 0)
+    gris = (rgb.max(2) - rgb.min(2) <= 50) & (rgb.min(2) >= 75) & (rgb.max(2) <= 246) & (a[..., 3] > 0)
     gris[: a.shape[0] - max(3, a.shape[0] // 11)] = False
     a[gris, 3] = 0
+    out = Image.fromarray(a, "RGBA")
+    return out.crop(out.getbbox())
+
+
+def _mayor(im):
+    """Solo la pieza más grande: fuera las rayas y los trozos de la figura de al lado."""
+    import numpy as np
+    from PIL import Image
+    import desde_lamina as L
+    a = np.array(im)
+    etq, tam = L._componentes(a[..., 3] > 0)
+    a[etq != 1 + int(np.argmax(tam[1:])), 3] = 0
     out = Image.fromarray(a, "RGBA")
     return out.crop(out.getbbox())
 
@@ -442,9 +464,11 @@ def pasos(nombre):
     for d in ("abajo", "arriba", "izquierda", "derecha"):
         if d not in f:
             continue
-        ims = [recorta(lam, c) for c in f[d]]
+        ims = [recorta(lam, c, 3, f.get("huecos", 3)) for c in f[d]]
         if f.get("sombra"):
             ims = [_sin_sombra(i) for i in ims]
+        if f.get("mayor"):
+            ims = [_mayor(i) for i in ims]
         if len(ims) >= 3:
             quieto = 1 if f.get("quieto", 1) == 1 else 0
             otros = [i for k, i in enumerate(ims[:3]) if k != quieto]
@@ -456,6 +480,8 @@ def pasos(nombre):
             bote = Image.new("RGBA", (im.width, im.height + max(1, im.height // 28)), (0, 0, 0, 0))
             bote.paste(im, (0, 0))
             out[d] = [im, bote, bote]
+    if "izquierda" not in out and "derecha" not in out:      # láminas de frente y espalda: quien esté así no anda
+        out["izquierda"] = out["derecha"] = out["abajo"]
     for d, otra in (("izquierda", "derecha"), ("derecha", "izquierda"), ("arriba", "abajo")):
         if d not in out:
             out[d] = [i.transpose(Image.FLIP_LEFT_RIGHT) for i in out[otra]]
@@ -466,9 +492,11 @@ def piezas(nombre):
     """El frente y la espalda de combate."""
     f = FIGURAS[nombre]
     lam = _lamina(f.get("lam_combate", f["lam"]))
-    fr, es = (recorta(lam, f[c], 4, f.get("huecos", True)) for c in ("frente", "espalda"))
+    fr, es = (recorta(lam, f[c], 1, f.get("huecos", 3)) for c in ("frente", "espalda"))
     if f.get("sombra"):
         fr, es = _sin_sombra(fr), _sin_sombra(es)
+    if f.get("mayor"):
+        fr, es = _mayor(fr), _mayor(es)
     return fr, es
 
 

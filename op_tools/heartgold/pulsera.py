@@ -6,6 +6,8 @@ import json
 import os
 import re
 
+import banderas
+
 AQUI = os.path.dirname(os.path.abspath(__file__))
 MOTOR = os.path.join(AQUI, "..", "..", "heartgold", "pulsera_op.c")
 
@@ -50,6 +52,14 @@ ESTADOS = (
     ("CHARMELEON", "ZIGZAGOON", "PESADILLA", "luffy_pesadilla", 80, 94, (165, 145, 105, 140, 130),
      ["¡Cien sombras entran en\n", "{0}! ¡PESADILLA!"]),
 )
+# los niveles de arriba son los del recorrido viejo (hasta 98): se aprietan como los topes de las islas
+ESTADOS = tuple(e[:5] + (banderas.nivel(e[5]),) + e[6:] for e in ESTADOS)
+
+
+def crecidos(evoluciona):
+    """Los que han evolucionado conservan los estados de antes."""
+    global ESTADOS
+    ESTADOS += tuple((evoluciona[e[0]],) + e[1:] for e in ESTADOS if e[0] in evoluciona)
 
 
 def especies(tabla):

@@ -1,4 +1,4 @@
-# Cómo jugar One-Piecemon (versión HeartGold: East Blue y Grand Line hasta la Cala del Temporal)
+# Cómo jugar One-Piecemon (versión HeartGold: todo el viaje, del East Blue al Nuevo Mundo)
 
 El juego se reparte como **parche**: un archivo que solo contiene los cambios. La ROM no
 se publica nunca.
@@ -32,8 +32,9 @@ xdelta3 -d -s HeartGold.nds one-piecemon.xdelta one-piecemon.nds
 - Tras ganar la bandera de Villa Syrup, tu barco pasa a ser el Going Merry.
 - **Todo el mar es un solo mapa abierto**: no hay pantallas de viaje. Sales del muelle y llegas
   navegando a cualquier isla, por la ruta que quieras. Mantén **B** para ir a toda vela.
-- La carta está en `docs/onepiece/carta.png`: arriba el East Blue, en medio la Grand Line. Las
-  separa una muralla de roca roja que solo se cruza por el canal del **Monte Remolino**.
+- La carta está en `docs/onepiece/carta.png`: arriba el East Blue, en medio la Grand Line y abajo el Nuevo Mundo.
+  Las separan dos murallas de roca roja: la primera se cruza por el canal del **Monte Remolino** y la
+  segunda por el paso que hay en su punta este, pasados los Muelles Pompa.
 - Los arrecifes parten el mar en zonas. En cada paso hay una **patrulla** que no te deja cruzar
   hasta que ganas la bandera que toca (te dice cuál). Al ganarla, la patrulla se va.
 - En alta mar hay **barcos pirata** (te preguntan si quieres abordarlos; dan dinero y
@@ -49,34 +50,60 @@ Cada jefe entrega una **bandera pirata**, que hace de medalla: sin ella las patr
 abren el paso a la zona siguiente. Las banderas se ven en la ficha del capitán. La banda no puede
 pasar del nivel máximo de la isla (lo avisa el cartel del puerto):
 
-| Isla | Jefe (y su nivel) | Nivel máximo | Al ganar su bandera |
+| Isla | Jefe (y su nivel) | Bandera | Nivel máximo después |
 |---|---|---|---|
-| Villa Foosha | Higuma, 9 | 9 | 13 |
-| Barco de Alvida | Alvida, 13 | 13 | 18 |
-| Shells Town | Morgan, 18 | 18 | 22 |
-| Orange Town | Buggy, 22 | 22 | 26 |
-| Villa Syrup | Kuro, 26 | 26 | 30 |
-| El Cucharón Dorado | Don Krieg, 30 | 30 | 34 |
-| Isla Conomi | Arlong, 34 | 34 | 37 |
-| Loguetown | Smoker, 37 | 37 | 45 |
-| Whiskey Peak | Mr. 5, 45 | 45 | 52 |
-| Little Garden | Mr. 3, 52 (dos fases) | 52 | 60 |
-| Isla de Drum | Wapol, 60 (tres formas) | 60 | 70 |
-| Alabasta | Crocodile, 70 (dos fases) | 70 | 72 |
-| Jaya | Bellamy, 72 (dos fases) | 72 | 74 |
-| Skypiea | Enel, 74 (dos fases) | 74 | 76 |
-| Bastión Cormorán | Jonathan, 76 | 76 | 78 |
-| Praderas del Anillo | Foxy, 78 | 78 | 80 |
-| Isla Duermevela | Tatsu, 80 (dos fases) | 80 | 82 |
-| Cala del Temporal (barco) | Kibagaeru, 82 | 84 | 84 |
-| Cala del Temporal (cabo) | Kuzan, 84 | 84 | 86 |
+| Villa Foosha | Higuma, 9 | la Montaña | 13 |
+| Barco de Alvida | Alvida, 13 | la Maza de Hierro | 18 |
+| Shells Town | Morgan, 18 | el Hacha | 22 |
+| Orange Town | Buggy, 22 | la Función | 26 |
+| Villa Syrup | Kuro, 26 | la Noche | 30 |
+| El Cucharón Dorado | Don Krieg, 30 | la Armadura | 34 |
+| Isla Conomi | Arlong, 34 | el Canal | 37 |
+| Loguetown | Smoker, 37 | el Humo | 45 |
+| Whiskey Peak | Mr. 5, 45 | la Pólvora | 49 |
+| Little Garden | Mr. 3, 49 (dos fases) | la Cera | 53 |
+| Isla de Drum | Wapol, 53 (tres formas) | el Invierno | 58 |
+| Alabasta | Crocodile, 58 (dos fases) | la Arena | 59 |
+| Jaya | Bellamy, 59 (dos fases) | el Resorte | 60 |
+| Skypiea | Enel, 60 (dos fases) | el Trueno | 61 |
+| Bastión Cormorán | Jonathan, 61 | el Baluarte | 62 |
+| Praderas del Anillo | Foxy, 62 | la Pradera | 63 |
+| Isla Duermevela | Tatsu, 63 (dos fases) | la Bruma | 64 |
+| Cala del Temporal | Kibagaeru, 64 | la Tormenta | 65 |
+| Cala del Temporal | Kuzan, 65 | la Escarcha | 66 |
+| Puerto Azud | Franky, 66 | el Astillero | 66 |
+| Puerto Azud | Lucci, 66 | la Paloma | 67 |
+| Cabo Sentencia | Jabra, 67 (dos fases) | el Lobo | 67 |
+| Cabo Sentencia | Lucci, 67 | el Fallo | 68 |
+| Cabo Sentencia | Garp, 68 | el Abuelo | 68 |
+| Isla Carámbano | Puzzle, 68 | el Fénix | 69 |
+| Isla Carámbano | Accino, 69 (dos fases) | el Cazador | 69 |
+| Isla Penumbra | Perona, 69 | la Aparición | 70 |
+| Isla Penumbra | Moria, 70 (dos fases) | la Sombra | 70 |
+| Balneario Coral | Doran, 70 | la Gema | 71 |
+| Manglares Pompa | Duval, 71 | la Máscara | 71 |
+| Manglares Pompa | Kizaru, 71 | el Destello | 72 |
+| Isla Nenúfar | Hancock, 72 | Hancock | 74 |
+| Bastión Cerrojo | Magellan, 74 (tres fases) | Magellan | 76 |
+| Puerto Medialuna | Sengoku, 76 (dos fases) | Sengoku | 78 |
+| Isla Dosvientos | Rayleigh, 78 | Rayleigh | 80 |
+| Muelles Pompa | Caribou, 80 | Caribou | 82 |
+| Arrecife Nácar | Hody, 82 (dos fases) | Hody | 84 |
+| Isla Dosfilos | Caesar, 84 | Caesar | 86 |
+| Isla Castañuela | Doflamingo, 86 | Doflamingo | 88 |
+| Isla Lomoverde | Jack, 88 (dos fases) | Jack | 90 |
+| Isla Merengue | Big Mom, 90 | Big Mom | 92 |
+| Isla Concordia | Lucci, 92 | Lucci | 94 |
+| Isla Farolillo | Kaido, 94 (dos fases) | Kaido | 96 |
+| Isla Probeta | Saturn, 96 (dos fases) | Saturn | 98 |
+| Isla Robledal | Loki, 98 (dos fases) | Loki | 100 |
 
 - Un jefe vencido deja que su experiencia llegue hasta el nivel siguiente.
 - Los tripulantes que no pelean reciben la mitad de la experiencia.
 - Tras cada bandera hay un recuerdo en sepia: se pasa con A o B.
 - A partir de la novena bandera, la ficha del capitán añade una segunda fila.
-- Luffy cambia de forma en los niveles 20, 35, 50 y 65, así que las cinco se ven con lo que hay
-  hecho (el tope actual es 86). Su muñeco del mapa cambia con él.
+- Luffy cambia de forma en los niveles 20, 35, 50 y 65. Su muñeco del mapa cambia con él.
+- El resto de la banda **evoluciona en el Nuevo Mundo**, entre los niveles 74 y 76.
 - Luffy es de goma: los ataques de rayo no le hacen nada, en ninguna de sus formas.
 
 ## Ambiente de las islas
@@ -142,13 +169,13 @@ Cada cambio de aspecto es de una de estas tres clases:
 
 | Personaje | Evoluciones | Estados | Trajes |
 |---|---|---|---|
-| Luffy | GEAR 2 (20), GEAR 3 (35), GEAR 4 (50), GEAR 5 (65) | — | Invierno, desierto |
-| Zoro | — | ASURA, REY DEL INFIERNO | Invierno, desierto |
-| Nami | — | CLIMA-TACT | Invierno, desierto |
-| Usopp | — | SOGEKING, KABUTO | Invierno, desierto |
-| Sanji | — | DIABLE JAMBE, IFRIT JAMBE, RAID SUIT | Invierno, desierto |
-| Chopper | — | WALK, JUMPING, HEAVY, GUARD, HORN, ARM | Desierto |
-| Robin | — | — | — |
+| Luffy | GEAR 2 (20), GEAR 3 (35), GEAR 4 (50), GEAR 5 (65) | PESADILLA | Invierno, desierto, Nuevo Mundo |
+| Zoro | Nuevo Mundo (74) | ASURA, REY DEL INFIERNO | Invierno, desierto |
+| Nami | Nuevo Mundo (75) | CLIMA-TACT | Invierno, desierto |
+| Usopp | Nuevo Mundo (75) | SOGEKING, KABUTO | Invierno, desierto |
+| Sanji | Nuevo Mundo (74) | DIABLE JAMBE, IFRIT JAMBE, RAID SUIT | Invierno, desierto |
+| Chopper | Nuevo Mundo (75) | WALK, JUMPING, HEAVY, GUARD, HORN, ARM, MONSTER | Desierto |
+| Robin, Franky, Brook | Nuevo Mundo (76) | — | — |
 
 Los jefes que cambian de estado lo hacen solos, a mitad de su pelea:
 
@@ -167,8 +194,8 @@ en sus láminas atuendos o armas, no estados: en combate salen con su aspecto de
 
 ## El BAÚL (trajes)
 
-Está en la MOCHILA, en el bolsillo de objetos clave. Úsalo y elige **NORMAL**, **INVIERNO** o
-**DESIERTO**: la banda se cambia al momento, en combate y en el mapa (en el mapa se ve a Luffy).
+Está en la MOCHILA, en el bolsillo de objetos clave. Úsalo y elige **NORMAL**, **INVIERNO**,
+**DESIERTO** o **NUEVO MUNDO** (este solo cambia a Luffy): la banda se cambia al momento, en combate y en el mapa (en el mapa se ve a Luffy).
 El traje de abrigo y el del desierto tapan el aspecto de los Gear; con NORMAL vuelven a verse.
 Los estados de la PULSERA se ven siempre.
 
@@ -187,11 +214,12 @@ Los personajes que no evolucionan pero tienen otros estados pueden activarlos en
 
 | Personaje | Estados y nivel desde el que se pueden usar |
 |---|---|
-| Zoro | ASURA (40), REY DEL INFIERNO (65) |
-| Sanji | DIABLE JAMBE (40), IFRIT JAMBE (58), RAID SUIT (72) |
-| Usopp | SOGEKING (40), KABUTO (62) |
+| Zoro | ASURA (40), REY DEL INFIERNO (55) |
+| Sanji | DIABLE JAMBE (40), IFRIT JAMBE (52), RAID SUIT (59) |
+| Usopp | SOGEKING (40), KABUTO (54) |
 | Nami | CLIMA-TACT con Zeus (40) |
-| Chopper | WALK, JUMPING (desde que se une), HEAVY (58), GUARD (60), HORN (64), ARM (68) |
+| Chopper | WALK, JUMPING (desde que se une), HEAVY (52), GUARD (53), HORN (55), ARM (57), MONSTER (67) |
+| Luffy | PESADILLA (70) |
 
 Cada estado sube unas cosas más que otras: GUARD aguanta, ARM pega, WALK es rápido.
 
@@ -213,7 +241,7 @@ Cada estado sube unas cosas más que otras: GUARD aguanta, ARM pega, WALK es rá
   para combatir. En la hierba nevada hay además combates al azar.
 - Subiendo al castillo esperan Chess y Kuromarimo, que acaban fusionándose.
 - El jefe es Wapol, en lo alto. Pelea en tres formas seguidas. Al vencerlo, **Chopper se une
-  a la banda** en el nivel 58.
+  a la banda** en el nivel 52.
 
 ## Alabasta
 
@@ -262,7 +290,7 @@ piezas del juego. Los personajes, sus muñecos y los iconos de sus técnicas sal
 - Puedes retar a **Drake** y a **Shepherd** en la terraza, a los marinos de guardia y a los
   mecánicos.
 - El jefe es el comandante de la base, **Jonathan**, en el edificio de mando. Con su bandera (el
-  Baluarte) el tope sube a 78.
+  Baluarte) el tope sube a 62.
 
 ## Praderas del Anillo
 
@@ -273,7 +301,7 @@ los personajes, sus muñecos y los iconos de sus técnicas salen de tus láminas
 - En la cancha del este se puede retar a **Hamburg**, **Pickles**, **Big Pan** y **Capote**.
 - En la pista del sur, a **Porche** y a **Chiqi** (dos fases).
 - El jefe es **Foxy**, en el camarote de su barco: se sube por la pasarela de la laguna. El barco es
-  el barco grande del propio juego. Con su bandera (la Pradera) el tope sube a 80.
+  el barco grande del propio juego. Con su bandera (la Pradera) el tope sube a 63.
 
 ## Isla Duermevela
 
@@ -284,7 +312,7 @@ juego; los personajes, sus muñecos y los iconos de sus técnicas salen de tus l
 - Chopper también cura, en la plaza.
 - Al norte, una senda cruza el bosque hasta el palacio. Drim anda perdido por el camino.
 - El jefe es **Tatsu**, el caballito que guarda recuerdos, en el santuario del palacio. Pelea en dos
-  fases. Con su bandera (la Bruma) el tope sube a 82.
+  fases. Con su bandera (la Bruma) el tope sube a 64.
 
 ## Cala del Temporal
 
@@ -302,11 +330,11 @@ muñecos, sus sprites de combate y los nombres de sus técnicas salen de tus lá
 ## Puerto Azud (Water Seven)
 
 Desde la Cala del Temporal, cruza el paso del este y baja por el hueco del arrecife sur: allí está **Puerto Azud**, una ciudad de
-canales y puentes (nivel máximo 87).
+canales y puentes (nivel máximo 66).
 
-- En el taller del sur espera **Franky** (bandera el Astillero, nivel 86; después, tope 87).
-- En el despacho de la casa del astillero espera **Lucci** (bandera la Paloma, nivel 87, con segunda
-  fase; después, tope 88). Cuidado con su Rankyaku.
+- En el taller del sur espera **Franky** (bandera el Astillero, nivel 66; después, tope 66).
+- En el despacho de la casa del astillero espera **Lucci** (bandera la Paloma, nivel 66, con segunda
+  fase; después, tope 67). Cuidado con su Rankyaku.
 - Más combates: Paulie y Kaku en el astillero, Kalifa en la puerta de la casa grande, Blueno en la
   taberna, y Wanze, Nero, T Bone y Jerry a lo largo del andén del tren.
 - Chopper, junto al muelle, cura a la banda.
@@ -315,17 +343,17 @@ canales y puentes (nivel máximo 87).
 ## Cabo Sentencia (Enies Lobby)
 
 Desde Puerto Azud, navega hacia el oeste hasta **Cabo
-Sentencia**, el patio de justicia de la Marina (nivel máximo 89).
+Sentencia**, el patio de justicia de la Marina (nivel máximo 67).
 
-- Ante el tribunal, pasado el puente del foso, espera **Jabra** (bandera el Lobo, nivel 88, con
-  segunda forma; después, tope 89).
-- En la pasarela del faro, al este, espera **Lucci** (bandera el Fallo, nivel 89, con forma híbrida;
-  después, tope 90). Es el combate más duro hasta ahora: lleva a la banda completa.
+- Ante el tribunal, pasado el puente del foso, espera **Jabra** (bandera el Lobo, nivel 67, con
+  segunda forma; después, tope 67).
+- En la pasarela del faro, al este, espera **Lucci** (bandera el Fallo, nivel 67, con forma híbrida;
+  después, tope 68). Es el combate más duro hasta ahora: lleva a la banda completa.
 - Más combates: Blueno y Fukurou en el patio, Kaku junto a la torre, Spandam en la sala de juicios,
   Kumadori en el cuartel y Kalifa en el archivo de la torre.
 - Chopper, junto a la pasarela, cura a la banda.
 - Del cuartel se sale por la escalera: camina hacia la derecha.
-- Con la PULSERA, Chopper tiene un estado nuevo desde el nivel 80: **Monster Point**.
+- Con la PULSERA, Chopper tiene un estado nuevo desde el nivel 63: **Monster Point**.
 
 
 ## La visita a Puerto Azud (después de Enies Lobby)
@@ -333,28 +361,28 @@ Sentencia**, el patio de justicia de la Marina (nivel máximo 89).
 Cuando hayas ganado a Lucci en Cabo Sentencia, vuelve con el barco a **Puerto Azud**. En la plaza
 junto al muelle está la Marina de permiso:
 
-- **Garp** (bandera el Abuelo, nivel 90; después, tope 91). Sin esta bandera el mar no deja seguir
+- **Garp** (bandera el Abuelo, nivel 68; después, tope 68). Sin esta bandera el mar no deja seguir
   más allá de Cabo Sentencia.
 - **Koby**, **Helmeppo** y **Bogard** también quieren pelear.
 - Al ganar a Garp, Franky tiene listo tu barco nuevo: el **Thousand Sunny**. Sal al agua desde el
   muelle y lo verás, también en la travesía entre islas.
-- En ese momento **Franky se une a la banda** (nivel 89). Si en tu partida ya habías ganado a Garp
+- En ese momento **Franky se une a la banda** (nivel 67). Si en tu partida ya habías ganado a Garp
   antes de este parche, no llega solo.
 
 
 ## Isla Carámbano (Ice Hunter)
 
 Desde Cabo Sentencia (ya con la bandera de Garp), sigue hacia el oeste hasta
-**Isla Carámbano**: nieve, canales helados y un palacio al fondo (nivel máximo 92). Es una isla con
+**Isla Carámbano**: nieve, canales helados y un palacio al fondo (nivel máximo 69). Es una isla con
 nombre y trazado propios.
 
-- Junto al muelle está el barco del Fénix. Allí espera **Puzzle** (bandera el Fénix, nivel 91;
-  después, tope 92). Se puede entrar en su camarote.
+- Junto al muelle está el barco del Fénix. Allí espera **Puzzle** (bandera el Fénix, nivel 68;
+  después, tope 69). Se puede entrar en su camarote.
 - Cruza el puente de hielo y el laberinto de canales hasta el palacio.
 - La primera sala es una **pista de hielo**: al pisarlo resbalas hasta chocar con algo. Usa a los
   patinadores como tope para llegar a la puerta del fondo.
-- En el salón de las banderas espera **Don Accino** (bandera el Cazador, nivel 92, con una segunda
-  fase al rojo; después, tope 93). Solo pelea si ya has ganado a Puzzle.
+- En el salón de las banderas espera **Don Accino** (bandera el Cazador, nivel 69, con una segunda
+  fase al rojo; después, tope 69). Solo pelea si ya has ganado a Puzzle.
 - Más combates: Campacino, Brindo y el pingüino Domo en el exterior; Arbell, Salchow y Hockera en
   la pista.
 - Chopper, junto al muelle, cura a la banda.
@@ -363,7 +391,7 @@ nombre y trazado propios.
 ## Isla Penumbra (Thriller Bark)
 
 Sigue al oeste de Isla Carámbano hasta **Isla Penumbra**, un barco tan grande que carga
-con su propio bosque, cementerio, jardín y mansión, siempre en penumbra (nivel máximo 94). El
+con su propio bosque, cementerio, jardín y mansión, siempre en penumbra (nivel máximo 70). El
 nombre y el trazado son propios.
 
 - Se atraca por la popa. La banda espera junto al muelle y Chopper cura.
@@ -372,30 +400,30 @@ nombre y el trazado son propios.
   Moria).
 - La **enfermería** del doctor, al sur del camino (Cindry).
 - El **vestíbulo** de la mansión (Absalom y el samurái).
-- El **cuarto de la dama**, la casa del jardín: **Perona** (bandera la Aparición, nivel 93; después,
-  tope 94).
+- El **cuarto de la dama**, la casa del jardín: **Perona** (bandera la Aparición, nivel 69; después,
+  tope 70).
 - La **azotea**, por la puerta de la torre: el gigante **Oars** y **Moria** (bandera la Sombra,
-  nivel 94, con una segunda ronda; después, tope 95). Solo pelean si ya has ganado a Perona.
+  nivel 70, con una segunda ronda; después, tope 70). Solo pelean si ya has ganado a Perona.
 - Al ganar a Moria, **Brook se une a la banda**.
-- Luffy gana un estado nuevo para la pulsera: **Luffy de Pesadilla** (desde el nivel 94).
+- Luffy gana un estado nuevo para la pulsera: **Luffy de Pesadilla** (desde el nivel 70).
 
 ## Balneario Coral (Spa Island)
 
 Sigue al oeste de Isla Penumbra hasta el **Balneario Coral**, un recinto flotante con sus
-piscinas, jardines y atracciones (nivel máximo 95). El nombre y el trazado son propios.
+piscinas, jardines y atracciones (nivel máximo 70). El nombre y el trazado son propios.
 
 - Se atraca por el muelle de poniente. La banda espera junto al muelle y Chopper cura; en la
   **recepción** también curan.
-- **Porche** y **Hamburg** hacen de monitores en las piscinas y en la pista (nivel 93).
+- **Porche** y **Hamburg** hacen de monitores en las piscinas y en la pista (nivel 69).
 - El **taller** de la cúpula: allí trabaja Sayo.
-- La **carpa de los espejos**, al sur de la torre: **Foxy** (nivel 94).
-- La **plataforma de actos**, por la puerta de la torre: **Doran** (bandera la Gema, nivel 95;
-  después, tope 96).
+- La **carpa de los espejos**, al sur de la torre: **Foxy** (nivel 70).
+- La **plataforma de actos**, por la puerta de la torre: **Doran** (bandera la Gema, nivel 70;
+  después, tope 71).
 
 ## Manglares Pompa (Sabaody)
 
 Sigue al oeste del Balneario Coral hasta **Manglares Pompa**: islotes con arboleda
-unidos por pasarelas. El nombre y el trazado son propios. Es la última isla por ahora.
+unidos por pasarelas. El nombre y el trazado son propios.
 
 - Se atraca por la pasarela de poniente. La banda espera en el primer islote y Chopper cura; al sur,
   en el **refugio**, también se descansa.
@@ -403,6 +431,44 @@ unidos por pasarelas. El nombre y el trazado son propios. Es la última isla por
 - **Casa de pujas** (noroeste): **Law**, **Bepo** y **Bege**.
 - **Puesto de la Marina** (noreste).
 - En las pasarelas buscan pelea **Kid**, **Killer**, **Urouge**, **Apoo**, **Hawkins**, **Drake**,
-  **Sentomaru**, un **Pacifista**, **Hatchan** y **Motobaro** (niveles 95 y 96). Son combates sueltos, no hacen falta para seguir.
-- Banderas: **Duval**, en el taller del sureste (la Máscara; después, tope 97), y **Kizaru**, en la
-  plaza de levante (el Destello; después, tope 98). Kizaru no pelea hasta que caiga Duval.
+  **Sentomaru**, un **Pacifista**, **Hatchan** y **Motobaro** (niveles 70 y 71). Son combates sueltos, no hacen falta para seguir.
+- Banderas: **Duval**, en el taller del sureste (la Máscara; después, tope 71), y **Kizaru**, en la
+  plaza de levante (el Destello; después, tope 72). Kizaru no pelea hasta que caiga Duval.
+
+## El viaje hasta la segunda muralla
+
+Después de los Manglares Pompa, baja por el paso del oeste del arrecife sur. Todas estas islas tienen
+nombre y trazado propios, hechos con piezas del juego; los personajes, sus muñecos, sus sprites de combate
+y los nombres de sus técnicas salen de tus láminas. En todas hay una casa donde descansar.
+
+- **Isla Nenúfar** (nivel 72): el jefe es **Hancock**. También pelean Sandersonia, Marigold, Marguerite, Kikyo, Bacura, Momonga.
+- **Bastión Cerrojo** (nivel 74): el jefe es **Magellan**. También pelean Saldeath, Minotaurus, Sadi, Hannyabal, Shiryu, Jinbe, Ivankov, Inazuma.
+- **Puerto Medialuna** (nivel 76): el jefe es **Sengoku**. También pelean Oars Jr., Vista, Jozu, Marco, Aokiji, Akainu, Mihawk, Doflamingo, Barbablanca.
+- **Isla Dosvientos** (nivel 78): el jefe es **Rayleigh**. También pelean Bluejam, Porchemy, Dadan, Gorila, Gran León, Elefante.
+- **Muelles Pompa** (nivel 80): el jefe es **Caribou**. También pelean Demalo.
+
+## El Nuevo Mundo
+
+Al este de los Muelles Pompa se abre la segunda muralla. El recorrido va primero hacia el oeste y, tras el
+paso del extremo oeste, vuelve hacia el este por la franja de abajo.
+
+- **Arrecife Nácar** (nivel 82): el jefe es **Hody**. También pelean Decken, Hyouzou, Zeo, Dosun, Daruma, Ikaros, Fukaboshi, Guardia, Surume, Neptune.
+- **Isla Dosfilos** (nivel 84): el jefe es **Caesar**. También pelean Vergo, Monet, Smoker, Tashigi, Law, Kinemon, Brownbeard, Rock, Scotch, Smiley, Dragón, Breed.
+- **Isla Castañuela** (nivel 86): el jefe es **Doflamingo**. También pelean Diamante, Pica, Lao G, Señor Pink, Machvise, Dellinger, Fujitora, Sabo, Cavendish, Bartolomeo, Chinjao, Hajrudin.
+- **Isla Lomoverde** (nivel 88): el jefe es **Jack**. También pelean Inuarashi, Nekomamushi, Carrot, Pedro, Raizo, Sheepshead, Ginrummy, Shishilian.
+- **Isla Merengue** (nivel 90): el jefe es **Big Mom**. También pelean Katakuri, Cracker, Smoothie, Perospero, Oven, Daifuku, Tamago, Judge, Reiju, Ichiji, Bege.
+- **Isla Concordia** (nivel 92): el jefe es **Lucci**. También pelean Kaku, Karasu, Morley, Lindbergh, Belo Betty.
+- **Isla Farolillo** (nivel 94): el jefe es **Kaido**. También pelean King, Queen, Who’s-Who, Black Maria, Ulti, Page One, Sasaki, Yamato, Marco, Kid, Denjiro.
+- **Isla Probeta** (nivel 96): el jefe es **Saturn**. También pelean Mars, Warcury, Nusjuro, Ju Peter, S-Snake, S-Hawk, S-Bear, S-Shark, Kizaru, Bonney, Lucci.
+- **Isla Robledal** (nivel 98): el jefe es **Loki**. También pelean Shamrock, Gunko, Killingham, Sommers, Gaban, Hajrudin, Ragnir.
+
+## Islas de paso
+
+No tienen bandera ni hacen falta para seguir: son aventuras sueltas.
+
+- **Isla Escamas** (nivel 37): pelean Ryu, Eric, Nelson.
+- **Isla Tresoficios** (nivel 57): pelean Dick.
+- **Isla Cencerro** (nivel 58): pelean Moore.
+- **Isla Engranaje** (nivel 59): pelean Wetton, Lake, Calabaza.
+- **Isla Cascabullo** (nivel 97): pelean Jefe, Largo.
+- **Isla Arcón** (nivel 42): pelean Gaimon, Richie, Buggy, Bogard.

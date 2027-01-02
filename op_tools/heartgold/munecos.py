@@ -950,6 +950,7 @@ def muneco_segun_la_forma(destino):
                "    if (*traje == 1) { // el BAÚL: invierno y desierto (vestuario.py)\n"
                "        return SPRITE_PL_BOY01C;\n    }\n"
                "    if (*traje == 2) {\n        return SPRITE_HERO_2;\n    }\n"
+               "    if (*traje == 3) {\n        return SPRITE_HEROINE_2;\n    }\n"
                "    for (i = 0; i < n; i++) {\n"
                "        switch (GetMonData(Party_GetMonByIndex(party, i), MON_DATA_SPECIES, NULL)) {\n"
                + "".join("        case SPECIES_%s:\n            return %s;\n" % p for p in ESPECIE_A_MUNECO.items())
@@ -1234,6 +1235,8 @@ def main(destino):
         idx, pal = muneco_hgss.montar_luffy(destino, forma)
         guardar16(idx, pal, os.path.join(carpeta, archivo))
         print("%s (Luffy %s)" % (archivo, forma))
+    idx, pal = hoja_nativa(arcos.pasos("luffy_32"), ALTO["luffy"], nombre="luffy_32")      # el traje del Nuevo Mundo
+    guardar16(np.vstack([idx] * (1024 // len(idx))), pal, os.path.join(carpeta, "dp_player_f.png"))
     # al guardar la partida sale un muñeco aparte: que sea Luffy también
     idx, pal = muneco_hgss.montar_luffy(destino, "base")
     guardar16(idx[4 * 32:6 * 32], pal, os.path.join(carpeta, "player_m_save.png"))

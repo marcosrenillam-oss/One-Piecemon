@@ -86,7 +86,7 @@ def instalar(phg):
         mons = []
         for i in range(12):
             # las primeras casillas salen más a menudo: el primero de la lista es el más común
-            quien = "SPECIES_" + quienes[(0, 1, 0, 1, 2, 0, 1, 2, 0, 1, 2, 2)[i]]
+            quien = "SPECIES_" + quienes[(0, 1, 0, 1, 2, 0, 1, 2, 0, 1, 2, 2)[i] % len(quienes)]
             mons.append({"level": minimo + (0, 1, 1, 2, 1, 2, 2, 3, 3, 3, 3, 3)[i],
                          "species": {"morn": quien, "day": quien, "nite": quien}})
         e["land"] = {"rate": FRECUENCIA, "mons": mons}

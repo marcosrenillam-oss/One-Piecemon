@@ -122,6 +122,32 @@ class Obra:
         for c in cajas:
             self.p.caja(*c, "h", solo=".fF")
 
-    def bosques(self, *cajas):
-        for c in cajas:
-            self.p.bosque(*c)
+    def bosques(self, *cajas, semilla=11):
+        """Arboledas: las pequeñas, enteras; las grandes, con el contorno redondeado y algún claro."""
+        g, p = self.p.g, self.p
+        for k, (x0, z0, x1, z1) in enumerate(cajas):
+            r = random.Random(semilla + k)
+            f = [r.uniform(0, 6.28) for _ in range(3)]
+            cx, cz, rx, rz = (x0 + x1) / 2, (z0 + z1) / 2, (x1 - x0) / 2, (z1 - z0) / 2
+            grande = min(rx, rz) >= 4
+            for z in range(z0, z1, 2):
+                for x in range(x0, x1, 2):
+                    dx, dz = (x + 1 - cx) / rx, (z + 1 - cz) / rz
+                    a = math.atan2(dz, dx)
+                    borde = 1.0 + .10 * (math.sin(3 * a + f[0]) + math.sin(5 * a + f[1]) + .6 * math.sin(8 * a + f[2]))
+                    if grande and ((abs(dx) ** 3 + abs(dz) ** 3) ** (1 / 3) > borde or r.random() < .05):
+                        continue
+                    if all(0 <= x + i < p.w and 0 <= z + j < p.h and g[z + j][x + i] in ".,fF" for i in (0, 1) for j in (0, 1)):
+                        p.arbol(x, z)
+
+    def pinar(self, *cajas, dens=.8, semilla=3):
+        """Pinos nevados al tresbolillo sobre la nieve."""
+        g, p = self.p.g, self.p
+        r = random.Random(semilla)
+        for x0, z0, x1, z1 in cajas:
+            for k, z in enumerate(range(z0, z1, 2)):
+                for x in range(x0 + k % 2, x1 - 1, 2):
+                    if r.random() < dens and all(0 <= x + i < p.w and 0 <= z < p.h and g[z][x + i] in "nsz"
+                                                 and (x + i, z) not in p.bloqueos for i in (0, 1)):
+                        self.mata("op_pino", x + 1.0, z + 0.9, 48, 48, 16, 16.0, (8, 16, 56, 64))
+                        p.bloqueos.update(((x, z), (x + 1, z)))
