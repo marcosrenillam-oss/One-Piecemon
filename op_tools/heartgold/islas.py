@@ -3,6 +3,7 @@
 Se levantan siguiendo las láminas del usuario y solo con piezas del propio HeartGold
 (texturas del exterior y edificios). Las letras del suelo están explicadas en mapas.TERRENO.
 """
+import oceano
 import random
 
 import barcos
@@ -500,7 +501,7 @@ def villa_syrup():
     al este, según el plano. Se llega por la playa del sur."""
     p = Plano(3, 2, fondo="~")
     a = []
-    mar = 4.0
+    mar = 12.0
     # contorno de la isla: (fila inicial, fila final, x inicial, x final)
     for z0, z1, x0, x1 in ((6, 10, 16, 34), (6, 10, 44, 70), (6, 8, 80, 93), (10, 14, 12, 34), (10, 14, 44, 76),
                            (8, 14, 78, 94), (14, 20, 6, 34), (14, 20, 44, 94), (20, 46, 2, 94), (46, 50, 5, 90),
@@ -595,7 +596,7 @@ def cucharon_dorado():
     p.caja(19, 23, 23, 29, "=")
     p.caja(41, 23, 45, 29, "=")
     a = []
-    mar = 4.0
+    mar = 12.0
     for x in range(12, 52):                                   # casco y barandillas
         sur = max(z for z, (x0, x1) in filas.items() if x0 <= x < x1) + 1
         norte = min(z for z, (x0, x1) in filas.items() if x0 <= x < x1)
@@ -631,7 +632,7 @@ def isla_conomi():
     alto, arrozales, ruinas al sur, muelles al sureste y la fortaleza del canal (diseño propio)."""
     p = Plano(3, 2, fondo="~")
     a = []
-    mar = 4.0
+    mar = 12.0
     for z0, z1, x0, x1 in ((2, 4, 34, 70), (4, 8, 28, 72), (8, 12, 20, 64), (10, 16, 8, 64), (16, 22, 4, 62),
                            (22, 30, 2, 58), (30, 36, 4, 60), (36, 44, 8, 94), (44, 46, 14, 92),
                            (46, 52, 24, 60), (52, 58, 26, 58), (58, 60, 32, 48), (10, 30, 66, 94)):
@@ -887,7 +888,7 @@ def reverse_mountain():
     poza redonda en medio donde gira el agua."""
     p = Plano(2, 2, fondo="~")
     a = []
-    mar = 4.0
+    mar = 12.0
     p.caja(0, 0, 64, 52, "Q")
 
     def canal(x0, z0, x1, z1, medio=3.2):
@@ -929,13 +930,11 @@ def cabos_gemelos():
     ballena esperando en el agua."""
     p = Plano(2, 2, fondo="~")
     a = []
-    mar = 4.0
+    mar = 12.0
     for z0, z1, borde in ((0, 6, 27), (6, 12, 24), (12, 18, 19), (18, 23, 14), (23, 27, 9), (27, 31, 5), (31, 36, 2)):
         p.caja(0, z0, borde, z1, "Q")
         p.caja(64 - borde, z0, 64, z1, "Q")
-    p.caja(0, 0, 64, 3, "Q")
     _rocas(p, 2, 1, 3)
-    a.append(("muro", "op_cueva", 30, 34, int(mar), 68, 3.05, 0))
     # el cabo del oeste: la casa, el sendero y su faro
     p.caja(7, 26, 18, 35, "o")
     p.caja(7, 35, 11, 44, "o")
@@ -2918,8 +2917,8 @@ def enmarcar(isla):
 EAST_BLUE = [enmarcar(i) for i in (villa_foosha(), barco_alvida(), shells_town(), orange_town(), villa_syrup(),
                                    cucharon_dorado(), isla_conomi(), isla_loguetown(), reverse_mountain(),
                                    cabos_gemelos())]
-# la Grand Line: cada isla es un mundo aparte (su mar, sus texturas y sus edificios propios) y se
-# pasa de una a otra navegando hasta el borde. (matriz que ocupa, juego de área del exterior, isla)
+# la Grand Line. (matriz propia, juego de área del exterior, isla): solo la usa la que no está en el
+# mar (Skypiea); las demás van todas en el océano, cada una con sus texturas y sus edificios.
 # El juego de área 3 usa los edificios 2 y las texturas 3; el 4, los 3 y 4; el 5, los 4 y 5; el 8, los 7 y 8
 GRAND_LINE = [("map_matrix_0047_D27R0101", 3, enmarcar(whiskey_peak())),
               ("map_matrix_0002_D01R0101", 4, enmarcar(little_garden())),
@@ -2941,66 +2940,43 @@ EDIFICIOS_DE_AREA = {2: 0, 3: 2, 4: 3, 5: 4, 8: 7, 6: 5, 9: 8, 7: 6,
                      10: 9, 11: 10, 12: 11, 13: 12, 14: 13, 15: 14, 16: 15, 17: 16, 18: 17}
 TEXTURAS_DE_AREA = {2: 2, 3: 3, 4: 4, 5: 5, 8: 8, 6: 6, 9: 9, 7: 7,
                     10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17, 18: 18}
-# por dónde se cruza de un mundo al siguiente, en casillas del plano de cada isla (todo agua):
-# "llegada", donde aparece el barco que viene de la isla anterior (por el oeste);
-# "salida", donde aparece el que vuelve desde la isla siguiente (por el este)
-EAST_BLUE[-1]["salida"] = (90, 44)          # Cabos Gemelos
-GRAND_LINE[0][2]["llegada"] = (-6, 56)      # Whiskey Peak
-GRAND_LINE[0][2]["salida"] = (101, 56)
-GRAND_LINE[1][2]["llegada"] = (52, 92)      # Little Garden: en la cala
-GRAND_LINE[1][2]["salida"] = (60, 92)
-GRAND_LINE[2][2]["llegada"] = (53, 92)      # Isla de Drum: junto al muelle
-GRAND_LINE[2][2]["salida"] = (41, 92)
-GRAND_LINE[3][2]["llegada"] = (58, 94)      # Alabasta: al pie del muelle de Nanohana
-GRAND_LINE[3][2]["salida"] = (66, 94)
-GRAND_LINE[4][2]["llegada"] = (-6, 58)      # Jaya: frente a los muelles de Mock Town
-GRAND_LINE[4][2]["salida"] = (133, 58)      # mar adentro, al este de la casa de Cricket
-GRAND_LINE[5][2]["llegada"] = (-6, 82)      # Skypiea: ante la Puerta del Cielo
-GRAND_LINE[5][2]["salida"] = (133, 82)
-GRAND_LINE[6][2]["llegada"] = (-6, 50)      # Bastión Cormorán: ante la bocana
-GRAND_LINE[6][2]["salida"] = (133, 50)
-GRAND_LINE[7][2]["llegada"] = (-6, 50)      # Praderas del Anillo: ante el muelle de poniente
-GRAND_LINE[7][2]["salida"] = (133, 50)
-GRAND_LINE[8][2]["llegada"] = (-6, 80)      # Isla Duermevela: al sur, camino del muelle
-GRAND_LINE[8][2]["salida"] = (133, 80)
-GRAND_LINE[9][2]["llegada"] = (-6, 54)      # Cala del Temporal: ante el muelle de poniente
-GRAND_LINE[9][2]["salida"] = (133, 54)
-GRAND_LINE[10][2]["llegada"] = (-6, 54)     # Puerto Azud: ante el muelle de poniente
-GRAND_LINE[10][2]["salida"] = (133, 30)
-GRAND_LINE[11][2]["llegada"] = (-6, 54)     # Cabo Sentencia: ante el embarcadero de poniente
-GRAND_LINE[11][2]["salida"] = (133, 54)
-GRAND_LINE[12][2]["llegada"] = (-6, 54)     # Isla Carámbano: ante el muelle de poniente
-GRAND_LINE[12][2]["salida"] = (133, 54)
-GRAND_LINE[13][2]["llegada"] = (-6, 54)     # Isla Penumbra: por la popa, ante el muelle
-GRAND_LINE[13][2]["salida"] = (133, 54)
-GRAND_LINE[14][2]["llegada"] = (-6, 47)     # Balneario Coral: ante el muelle de poniente
-GRAND_LINE[14][2]["salida"] = (101, 47)
-GRAND_LINE[15][2]["llegada"] = (-6, 53)     # Manglares Pompa: ante la pasarela de poniente
-GRAND_LINE[15][2]["salida"] = (133, 53)
+# las islas del East Blue, cada una con su área nueva al final de las listas del juego
+AREA_NUEVA, EDIFICIOS_NUEVOS, TEXTURAS_NUEVAS = 106, 104, 106
+for _k, _i in enumerate(EAST_BLUE):
+    _i["area"] = AREA_NUEVA + _k
+    EDIFICIOS_DE_AREA[_i["area"]] = EDIFICIOS_NUEVOS + _k
+    TEXTURAS_DE_AREA[_i["area"]] = TEXTURAS_NUEVAS + _k
+EAST_BLUE[-1]["area"] = EAST_BLUE[-2]["area"]      # el canal y los cabos se tocan: las mismas texturas
+# a Skypiea se sube por un remolino al oeste de Jaya y se baja por otro: casilla del plano donde
+# está cada uno y donde aparece el barco al salir del otro
+SUBIDA = {"jaya": dict(remolino=(-18, 58), sale=(-10, 58), va="skypiea"),
+          "skypiea": dict(remolino=(-18, 82), sale=(-10, 82), va="jaya")}
 
 
-def _mundo(islas):
-    """Las islas de un mundo comparten un mar: una al lado de otra, en el orden de la historia, con
-    un trozo de mar abierto alrededor. "desfase" pasa a dar coordenadas de ese mundo."""
-    alto = max(i["alto"] for i in islas)
-    cx = 1
-    for i in islas:
-        i["cx"], i["cz"] = cx, 1 + alto - i["alto"]        # alineadas por el sur
-        i["desfase"] += 32 * i["cx"]
-        i["desfase_z"] += 32 * i["cz"]
-        cx += i["ancho"]
-    return cx + 1, alto + 2
+for _m, _a, _i in GRAND_LINE:
+    _i["area"] = _a
+    if _i["clave"] in SUBIDA:
+        _x, _z = SUBIDA[_i["clave"]]["remolino"]
+        _mx, _mz = _i["marco"]
+        _i["edificios"] = _i["edificios"] + [(REMOLINO, _x + _mx, _z + _mz, _i.get("mar", 12.0) + 0.3)]
 
 
 def _mundos():
-    mundos = [dict(matriz="map_matrix_0010", area=2, islas=EAST_BLUE)]
-    mundos += [dict(matriz=m, area=a, islas=[isla]) for m, a, isla in GRAND_LINE]
+    """El océano, con cada isla donde dice la carta (oceano.py), y los mundos que no están en el mar.
+    "desfase" pasa a dar coordenadas de ese mundo."""
+    mar = [i for i in EAST_BLUE + [g[2] for g in GRAND_LINE] if i["clave"] in oceano.CARTA]
+    mundos = [dict(matriz=oceano.MATRIZ, islas=mar, ancho=oceano.ANCHO, alto=oceano.ALTO)]
+    for matriz, area, isla in GRAND_LINE:
+        if isla["clave"] not in oceano.CARTA:
+            mundos.append(dict(matriz=matriz, islas=[isla], ancho=isla["ancho"] + 2, alto=isla["alto"] + 2))
     for k, m in enumerate(mundos):
-        m["ancho"], m["alto"] = _mundo(m["islas"])
         for i in m["islas"]:
             i["mundo"] = k
+            i["cx"], i["cz"] = oceano.CARTA.get(i["clave"], (1, 1))
+            i["desfase"] += 32 * i["cx"]
+            i["desfase_z"] += 32 * i["cz"]
     return mundos
 
 
 MUNDOS = _mundos()
-ISLAS = [i for m in MUNDOS for i in m["islas"]]             # en el orden de la historia
+ISLAS = EAST_BLUE + [g[2] for g in GRAND_LINE]             # en el orden de la historia

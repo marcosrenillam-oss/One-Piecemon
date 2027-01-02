@@ -241,15 +241,17 @@ def texturas(d, o):
     return tex, plt
 
 
-def btx_escribir(tex, plt):
+def btx_escribir(tex, plt, primeras=(), palabras=()):
+    """'primeras' (texturas) y 'palabras' (paletas) van delante, en ese orden: así quedan siempre en el
+    mismo sitio de la memoria de vídeo."""
     datos, t_ents = bytearray(), []
-    for n in sorted(tex):
+    for n in sorted(tex, key=lambda n: (primeras.index(n) if n in primeras else 999, n)):
         param, extra, px = tex[n]
         t_ents.append((n, struct.pack("<II", (param & ~0xFFFF) | (len(datos) >> 3), extra)))
         datos += px
         datos += b"\0" * (-len(datos) % 8)
     pals, p_ents, vistos = bytearray(), [], {}
-    for n in sorted(plt):
+    for n in sorted(plt, key=lambda n: (palabras.index(n) if n in palabras else 999, n)):
         bandera, col = plt[n]
         if col not in vistos:
             pals += b"\0" * (-len(pals) % 16)

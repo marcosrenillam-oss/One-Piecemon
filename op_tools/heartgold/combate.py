@@ -27,6 +27,7 @@ import combate_sprites as CS
 import efectos
 import tecnicas as T
 import fieras
+import paralelo
 import pulsera
 import textos_combate
 
@@ -881,6 +882,10 @@ def _icono_de_combate(esp):
     return CS.L.indexar(dos, pal), np.array([(0, 0, 0)] + list(pal))
 
 
+def _icono(esp):
+    return None if esp["sprite"][0] in fieras.DEL_JUEGO or esp["icono"] else _icono_de_combate(esp)
+
+
 def iconos(phg, numeros):
     """Los iconos de 32x32 (dos fotogramas) ya dibujados para Esmeralda, pasados a la paleta de
     iconos que el juego le da a cada hueco."""
@@ -889,18 +894,19 @@ def iconos(phg, numeros):
     s = open(os.path.join(phg, "src", "pokemon_icon_idx.c")).read()
     cuerpo = s[s.index("sPokemonPalNoBySpeciesAndForm[] = {"):]
     asignada = [int(x) for x in re.findall(r"^\s*(\d+),", cuerpo[:cuerpo.index("};")], re.M)]
-    for hueco, esp in ESPECIES.items():
+    de_serie = {j: np.array(Image.open(os.path.join(carpeta, "poke_icon_%08d.png" % (j + 7)))) for j in fieras.DEL_JUEGO.values()}
+    for (hueco, esp), hecho in zip(ESPECIES.items(), paralelo.mapa(_icono, ESPECIES.values())):
         n = numeros[hueco]
         juego = fieras.DEL_JUEGO.get(esp["sprite"][0])
         if juego:
-            idx = np.array(Image.open(os.path.join(carpeta, "poke_icon_%08d.png" % (juego + 7))))
+            idx = de_serie[juego]
             origen = np.array(pal[16 * asignada[juego]:16 * asignada[juego] + 16])
         elif esp["icono"]:
             im = Image.open(os.path.join(AQUI, "..", "..", "graphics", "pokemon", "onepiece", esp["icono"], "icon.png"))
             idx = np.array(im)
             origen = np.array(im.getpalette()[:48]).reshape(16, 3)
         else:
-            idx, origen = _icono_de_combate(esp)
+            idx, origen = hecho
         destino = np.array(pal[16 * asignada[n]:16 * asignada[n] + 16])
         mapa = [0] + [1 + int(((destino[1:] - origen[i]) ** 2).sum(1).argmin()) for i in range(1, len(origen))]
         ruta = os.path.join(carpeta, "poke_icon_%08d.png" % (n + 7))
@@ -915,15 +921,21 @@ def sprites(phg, numeros):
     pisados = sorted(set(numeros[h] for h in ESPECIES) & set(n for _, n, _, _ in vestuario.ROPA))
     assert not pisados, ("personajes en huecos del BAÚL (se verían con el traje)", pisados)
     ruta, alturas, fnt = _narc(phg, "files/poketool/pokegra/height.narc")
+
+    # los animales del juego se copian antes que nada: su hueco de origen también se puede pisar
+    base, de_serie = os.path.join(phg, "files", "poketool", "pokegra", "pokegra"), {}
     for hueco, esp in ESPECIES.items():
-        n = numeros[hueco]
+        juego = fieras.DEL_JUEGO.get(esp["sprite"][0])
+        if juego:
+            shutil.copytree(os.path.join(base, "%04d" % juego), os.path.join(base, "%04d" % numeros[hueco]), dirs_exist_ok=True)
+            de_serie[hueco] = alturas[4 * juego:4 * juego + 4]
+
+    def una(hueco):
+        """Los dibujos de una especie; devuelve sus cuatro alturas."""
+        esp, n = ESPECIES[hueco], numeros[hueco]
         juego = fieras.DEL_JUEGO.get(esp["sprite"][0])
         if juego:                                                   # sus dibujos y su altura, tal cual
-            base = os.path.join(phg, "files", "poketool", "pokegra", "pokegra")
-            shutil.copytree(os.path.join(base, "%04d" % juego), os.path.join(base, "%04d" % n), dirs_exist_ok=True)
-            for k in range(4):
-                alturas[4 * n + k] = alturas[4 * juego + k]
-            continue
+            return de_serie[hueco]
         CS.guardar(phg, n, esp["sprite"][0], esp["sprite"][1], esp["alto"])
         carpeta = os.path.join(phg, "files", "poketool", "pokegra", "pokegra", "%04d" % n, "male")
         hueco_abajo = {}
@@ -932,8 +944,11 @@ def sprites(phg, numeros):
             hueco_abajo[cara] = CS.LADO - 1 - int(np.nonzero((a != 0).any(1))[0].max())
         if esp["sprite"][0] == "luffy":
             hueco_abajo["back"] = 0                              # que el juego no vuelva a bajarlo
-        for k, cara in enumerate(("back", "back", "front", "front")):
-            alturas[4 * n + k] = bytes([hueco_abajo[cara]])      # también el sexo que la especie no tenía
+        return [bytes([hueco_abajo[cara]]) for cara in ("back", "back", "front", "front")]
+
+    for hueco, cuatro in zip(ESPECIES, paralelo.mapa(una, ESPECIES)):
+        n = numeros[hueco]
+        alturas[4 * n:4 * n + 4] = cuatro                        # también el sexo que la especie no tenía
     open(ruta, "wb").write(nsbmd.narc_escribir(alturas, fnt))
     pies_en_el_suelo(phg, numeros)
 

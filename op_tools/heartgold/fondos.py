@@ -18,6 +18,7 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import nsbmd
 import pantalla
+import paralelo
 
 AN, AL = 256, 192
 LAMINAS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "heartgold", "laminas")
@@ -295,9 +296,8 @@ def instalar(phg):
     miembros = [bytes(x) for x in miembros]
     miembros[2] = _pantalla(miembros[2])
     numero = _fondos_del_juego(phg)
-    for zona, (sala, _suelo, _mapas) in ZONAS.items():
+    for (zona, (sala, _suelo, _mapas)), (idx, pal) in zip(ZONAS.items(), paralelo.mapa(lambda z: _indices(pinta(z)), ZONAS, 1)):
         fondo = numero["BATTLE_BG_" + sala]
-        idx, pal = _indices(pinta(zona))
         miembros[3 + fondo] = pantalla.lz10(pantalla.abre(miembros[3 + fondo])[:48] + _casillas(idx))
         for hora in range(3):
             miembros[176 + 3 * fondo + hora] = _paleta(miembros[176 + 3 * fondo + hora], pal, HORAS[hora])

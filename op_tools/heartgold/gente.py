@@ -16,7 +16,8 @@ import banderas
 import munecos
 import pulsera
 import barcos
-from islas import ISLAS, MUNDOS
+import oceano
+from islas import ISLAS, SUBIDA
 
 ARRIBA, ABAJO, IZQUIERDA, DERECHA = 0, 1, 2, 3
 QUIETO, MIRA = 0, 2
@@ -51,7 +52,6 @@ JEFE_DE_ISLA = {isla: k for k, (_, isla, _) in enumerate(JEFES)}
 # Garp espera en Puerto Azud a la vuelta de Cabo Sentencia: su bandera no cambia el tope de la
 # isla, pero sin ella no se sale de Sentencia hacia delante.
 JEFE_DE_ISLA["sentencia"] = NUMERO_DE_JEFE["lucci_el"]
-PUERTA_EXTRA = {"sentencia": NUMERO_DE_JEFE["garp_v"]}
 
 def _sin_bandera(k, etiqueta):
     """Salta a `etiqueta` si todavía no se tiene la bandera k (medalla o, de la 17 en adelante, flag)."""
@@ -581,10 +581,8 @@ MAPAS = {
     "reverse": dict(
         eventos="074_T26", guion="scr_seq_0911_T26", textos="msg_0604_T26", constantes="event_T26",
         gente=[],
-        carteles=[(24, 54, ["MONTE REMOLINO", "Aquí las corrientes van cuesta arriba."])],
+        carteles=[(24, 54, ["MONTE REMOLINO", "Entra por el norte, sigue el canal", "y saldrás a la Grand Line."])],
         puertas=[],
-        viajes=[((29, 31), ["La corriente ruge bajo tus pies.", "¿Subir al barco y dejarte llevar?"],
-                 "MAP_BLACKTHORN", 21, 31, DIR_OESTE)],
     ),
     # los dos cabos de la entrada a la Grand Line (ocupa el mapa de Ciudad Endrino)
     "cabos": dict(
@@ -2734,7 +2732,6 @@ MAPAS = {
 
 # las coordenadas de arriba son las del plano; el mapa lleva un borde alrededor
 DESFASE = {i["clave"]: (i["desfase"], i["desfase_z"]) for i in ISLAS}
-DESFASE_DE_MAPA = {i["mapa_nombre"]: (i["desfase"], i["desfase_z"]) for i in ISLAS}
 
 
 def desplazar():
@@ -2743,8 +2740,6 @@ def desplazar():
         m["gente"] = [(q, x + dx0, z + dz0, *r) for q, x, z, *r in m["gente"]]
         m["carteles"] = [(x + dx0, z + dz0, t) for x, z, t in m["carteles"]]
         m["puertas"] = [((x + dx0, z + dz0), h, a) for (x, z), h, a in m["puertas"]]
-        m["viajes"] = [((x + dx0, z + dz0), t, mapa, dx + DESFASE_DE_MAPA[mapa][0], dz + DESFASE_DE_MAPA[mapa][1], mira)
-                       for (x, z), t, mapa, dx, dz, mira in m.get("viajes", ())]
 
 
 # los barcos amarrados (modelos 3D, barcos3d.py): se miran desde las casillas que dan a ellos
@@ -2761,7 +2756,7 @@ for _quien, _como in (("soldado_d", "soldado_a"), ("comerciante_o", "pescador_o"
                       ("aldeano_b", "aldeano_a"), ("gyojin_d", "gyojin_c"),
                       ("gyojin_e", "gyojin_a"), ("aldeana_b", "aldeana_a")):
     MUNECO[_quien] = MUNECO[_como]
-_EAST_BLUE = {_i["clave"] for _i in MUNDOS[0]["islas"]}
+_EAST_BLUE = {_c for _c, (_x, _z) in oceano.CARTA.items() if _z < 13}
 for _clave, _m in MAPAS.items():
     if _clave in _EAST_BLUE:           # bytes de textura: 6760 cada vecino
         _bytes = 6760 * len({MUNECO[_g[0]] for _g in _m["gente"]})
@@ -2813,10 +2808,6 @@ def paginas(lineas):
     return out
 
 
-# variable libre de la partida: hasta qué isla se ha navegado (para avisar una sola vez)
-VAR_RUTA = "VAR_UNK_4031"
-
-
 def tope_de(isla):
     """El nivel máximo de la banda en una isla: el de su jefe o, si no tiene, el del último jefe
     que quedó atrás."""
@@ -2833,119 +2824,137 @@ def aguas(clave, plano):
     return x + 32 * isla["cx"], z + 32 * isla["cz"]
 
 
-def paso_por_mar(clave, fuente, nombres, nuevo, mensaje, ident):
-    """La frontera de mar con la isla siguiente: una raya que no deja pasar sin la bandera del jefe
-    (y, la primera vez que se cruza, dice el nivel máximo de la banda al otro lado). Cuando la isla
-    vecina está en otro mar de la Grand Line, al llegar a la raya se pregunta y el barco viaja."""
+def bandera_de_paso(k):
+    """La bandera que retira a la patrulla de los pasos del jefe k (se pone al ganar su bandera)."""
+    return "FLAG_OP_%03d" % (200 + k)
+
+
+_RUMBOS = (("DIR_NORTH", "South"), ("DIR_SOUTH", "North"), ("DIR_WEST", "East"), ("DIR_EAST", "West"))
+
+
+def rebote(nombre):
+    """Retrocede una casilla, al revés de como se venía, y acaba el guion."""
+    return ("\tGetPlayerFacing VAR_SPECIAL_RESULT\n"
+            + "".join("\tCompare VAR_SPECIAL_RESULT, %s\n\tGoToIfEq %s_%s\n" % (d, nombre, r) for d, r in _RUMBOS)
+            + "\tReleaseAll\n\tEnd\n\n"
+            + "".join("%s_%s:\n\tApplyMovement obj_player, %s_mov%s\n\tWaitMovement\n\tReleaseAll\n\tEnd\n\n"
+                      % (nombre, r, nombre, r) for _, r in _RUMBOS)
+            + "\t.balign 4, 0\n"
+            + "".join("%s_mov%s:\n\tWalkNormal%s 1\n\tEndMovement\n\n" % (nombre, r, r) for _, r in _RUMBOS))
+
+
+def mar_abierto(clave, objetos, fondos, defs, fuente, nuevo, mensaje, ident, di_y_cura):
+    """Lo que hay en el agua de cada isla: patrullas que cierran los pasos entre arrecifes hasta tener la
+    bandera que toca, barcos con los que hablar o pelear, y el remolino entre Jaya y Skypiea. Todo
+    ocurre navegando, sin escenas."""
     if clave not in ORDEN:                     # los interiores no tienen mar
         return []
-    n_isla = ORDEN.index(clave)
-    isla = ISLAS[n_isla]
-    mundo = MUNDOS[isla["mundo"]]
-    k = JEFE_DE_ISLA.get(clave)
-    extra = PUERTA_EXTRA.get(clave)
-    corriente = clave == "reverse"             # de aquí solo se sale subiendo por la montaña
-    rayas = []
+    isla = ISLAS[ORDEN.index(clave)]
+    coords = []
+    numero = lambda nombre: "_EV_scr_seq_%s_%03d + 1" % (ident, int(nombre.rsplit("_", 1)[1]))
 
-    def raya(nombre, x):
-        rayas.append({"scriptId": "_EV_scr_seq_%s_%03d + 1" % (ident, nombres.index(nombre)), "x": x, "z": 0,
-                      "w": 1, "h": 32 * mundo["alto"], "y": 0, "val": 0, "var": "VAR_TEMP_x4000"})
+    def raya(nombre, x, z, w, h):
+        coords.append({"scriptId": numero(nombre), "x": x, "z": z, "w": w, "h": h, "y": 0, "val": 0, "var": "VAR_TEMP_x4000"})
 
-    def viaja(j, este):
-        """Cruzar al mar de la isla j."""
-        otra = ISLAS[j]
-        mira = DIR_ESTE if este else DIR_OESTE
-        x, z = aguas(otra["clave"], otra["llegada" if este else "salida"])
+    def barco(quien, muneco, nombre, x, z, mira, bandera="FLAG_NOTHING"):
+        defs.append("#define obj_%s_%s %d" % (ident, quien, len(objetos)))
+        objetos.append({"id": "obj_%s_%s" % (ident, quien), "spriteId": muneco, "movement": QUIETO, "type": 0,
+                        "eventFlag": bandera, "scriptId": numero(nombre), "facingDirection": mira, "param0": 0, "param1": 0,
+                        "param2": 0, "xRange": 0, "yRange": 0, "x": x, "z": z, "y": 0})
+
+    if clave in SUBIDA:
+        otra = ISLAS[ORDEN.index(SUBIDA[clave]["va"])]
+        x, z = aguas(clave, SUBIDA[clave]["remolino"])
+        llega = aguas(otra["clave"], SUBIDA[otra["clave"]]["sale"])
+        sube = clave == "jaya"
         nombre = nuevo()
-        fuente.append("%s:\n\tLockAll\n\tGetPlayerFacing VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, %s\n"
-                      "\tGoToIfNe %s_fuera\n" % (nombre, mira, nombre))
-        if este and k is not None:
-            fuente.append(_sin_bandera(k, nombre + "_atras"))
-            if extra is not None:
-                fuente.append(_sin_bandera(extra, nombre + "_extra"))
-        fuente.append("\tNPCMsg %s\n\tYesNo VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, 1\n\tGoToIfEq %s_no\n"
-                      "\tCloseMsg\n\tFadeScreen 6, 1, 0, RGB_BLACK\n\tWaitFade\n\tOpViaje %d, %d\n\tRestoreOverworld\n"
-                      "\tWarp %s, 0, %d, %d, %s\n"
-                      "\tSetAvatarBits 4 // PLAYER_TRANSITION_SURFING: se llega montado en el barco\n\tUpdateAvatarState\n"
-                      "\tWait 20, VAR_SPECIAL_RESULT // que el barco ya esté puesto al abrir la imagen\n"
-                      "\tFadeScreen 6, 1, 1, RGB_BLACK\n\tWaitFade\n"
-                      % (mensaje(["El mar sigue abierto." if este else "Las aguas de atrás.",
-                                  "¿Poner rumbo %s?" % (("al " if otra["nombre"].startswith("Bastión") else
-                                                         "a la " if otra["nombre"].startswith(("Isla", "Cala")) else "a ")
-                                                        + otra["nombre"])]), nombre, n_isla, j,
-                         otra["mapa_nombre"], x, z, mira))
-        if este:
-            fuente.append("\tCompare %s, %d\n\tGoToIfGe %s_fin\n\tSetVar %s, %d\n\tNPCMsg %s\n\tWaitButton\n\tCloseMsg\n"
-                          "%s_fin:\n" % (VAR_RUTA, j, nombre, VAR_RUTA, j,
-                                         mensaje(["Entras en aguas nuevas.",
-                                                  "Nivel máximo de la banda: %d." % tope_de(otra["clave"])]), nombre))
-        paso = "West" if este else "East"
-        fuente.append("\tReleaseAll\n\tEnd\n\n%s_no:\n\tCloseMsg\n\tApplyMovement obj_player, %s_mov\n\tWaitMovement\n"
-                      "%s_fuera:\n\tReleaseAll\n\tEnd\n\n" % (nombre, nombre, nombre))
-        if este and k is not None:
-            fuente.append("%s_atras:\n\tNPCMsg %s\n\tWaitButton\n\tCloseMsg\n\tApplyMovement obj_player, %s_mov\n"
-                          "\tWaitMovement\n\tReleaseAll\n\tEnd\n\n"
-                          % (nombre, mensaje(["La corriente te empuja hacia atrás.",
-                                              "Te falta la bandera de %s." % JEFES[k][2]]), nombre))
-        if este and extra is not None:
-            fuente.append("%s_extra:\n\tNPCMsg %s\n\tWaitButton\n\tCloseMsg\n\tApplyMovement obj_player, %s_mov\n"
-                          "\tWaitMovement\n\tReleaseAll\n\tEnd\n\n"
-                          % (nombre, mensaje(["Garp os espera en Puerto Azud.",
-                                              "Volved antes de seguir."]), nombre))
-        fuente.append("\t.balign 4, 0\n%s_mov:\n\tWalkNormal%s 1\n\tEndMovement\n" % (nombre, paso))
-        raya(nombre, 32 * (isla["cx"] + isla["ancho"]) - 1 if este else 32 * isla["cx"] + 6)
+        fuente.append("%s:\n\tLockAll\n" % nombre
+                      + (_sin_bandera(JEFE_DE_ISLA[clave], nombre + "_sin") if sube else "")
+                      + "\tPlaySE SEQ_SE_DP_KAIDAN2\n\tFadeScreen 6, 1, 0, RGB_WHITE\n\tWaitFade\n\tWarp %s, 0, %d, %d, DIR_EAST\n"
+                        "\tSetAvatarBits 4 // PLAYER_TRANSITION_SURFING: se sigue en el barco\n\tUpdateAvatarState\n"
+                        "\tWait 20, VAR_SPECIAL_RESULT\n\tFadeScreen 6, 1, 1, RGB_WHITE\n\tWaitFade\n\tReleaseAll\n\tEnd\n\n"
+                      % ((otra["mapa_nombre"],) + llega))
+        if sube:
+            fuente.append("%s_sin:\n\tNPCMsg %s\n\tWaitButton\n\tCloseMsg\n" % (nombre, mensaje(
+                ["La corriente aún es floja.", "Te falta la bandera de %s." % JEFES[JEFE_DE_ISLA[clave]][2]])) + rebote(nombre))
+        raya(nombre, x - 1, z - 1, 3, 3)
+    if clave not in oceano.CARTA:
+        return coords
 
-    if n_isla and ISLAS[n_isla - 1]["mundo"] != isla["mundo"]:
-        viaja(n_isla - 1, False)
-    if n_isla + 1 < len(ORDEN) and ISLAS[n_isla + 1]["mundo"] != isla["mundo"]:
-        viaja(n_isla + 1, True)
-        return rayas
-    if n_isla + 1 == len(ORDEN) or ISLAS[n_isla + 1]["mundo"] != isla["mundo"] or (k is None and not corriente):
-        return rayas
-    nombre = nuevo()
-    fuente.append("%s:\n\tLockAll\n" % nombre)
-    if corriente:
-        aviso = ["El mar acaba contra la montaña.", "Hay que subir por la corriente."]
-        # solo corta el paso a quien va hacia el este: desde el cabo se puede volver
-        fuente.append("\tGetPlayerFacing VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, DIR_EAST\n"
-                      "\tGoToIfEq %s_atras\n\tReleaseAll\n\tEnd\n\n" % nombre)
-    else:
-        tope = tope_de(ORDEN[n_isla + 1])
-        aviso = ["La corriente te empuja hacia atrás.", "Te falta la bandera de %s." % JEFES[k][2]]
-        fuente.append(_sin_bandera(k, nombre + "_atras") +
-                      "\tCompare %s, %d\n\tGoToIfGe %s_fin\n\tSetVar %s, %d\n\tNPCMsg %s\n\tWaitButton\n\tCloseMsg\n"
-                      % (VAR_RUTA, n_isla + 1, nombre, VAR_RUTA, n_isla + 1,
-                         mensaje(["Entras en aguas nuevas.", "Nivel máximo de la banda: %d." % tope])))
-        fuente.append("%s_fin:\n\tReleaseAll\n\tEnd\n\n" % nombre)
-    fuente.append("%s_atras:\n\tNPCMsg %s\n\tWaitButton\n\tCloseMsg\n\tApplyMovement obj_player, %s_mov\n"
-                  "\tWaitMovement\n\tReleaseAll\n\tEnd\n\n\t.balign 4, 0\n%s_mov:\n\tWalkNormalWest 1\n\tEndMovement\n"
-                  % (nombre, mensaje(aviso), nombre, nombre))
-    raya(nombre, 32 * (isla["cx"] + isla["ancho"]) - 1)
-    return rayas
+    alta = oceano.preparar([i for i in ISLAS if i["clave"] in oceano.CARTA])
+    mio = lambda x, z: alta["duenas"][x // 32, z // 32] is isla
+    for n, (x, z, sentido, k) in enumerate(oceano.pasos()):
+        if k is None or not mio(x, z):
+            continue
+        nombre = nuevo()
+        fuente.append("%s:\n\tLockAll\n" % nombre + _sin_bandera(k, nombre + "_atras") + "\tReleaseAll\n\tEnd\n\n"
+                      + "%s_atras:\n\tPlaySE SEQ_SE_DP_SELECT\n\tNPCMsg %s\n\tWaitButton\n\tCloseMsg\n"
+                      % (nombre, mensaje(["Patrulla: ¡Alto! Paso cerrado.", "Te falta la bandera de %s." % JEFES[k][2]])) + rebote(nombre))
+        barco("patrulla%d" % n, "SPRITE_OP_NAVE_MARINA", nombre, x, z, IZQUIERDA, bandera_de_paso(k))
+        m = oceano.MEDIO_PASO + 1
+        for d in (-2, 2):                      # una raya a cada lado del barco
+            raya(nombre, *((x + d, z - m, 1, 2 * m + 1) if sentido == "v" else (x - m, z + d, 2 * m + 1, 1)))
+
+    for quien, tipo, x, z in alta["vida"]:
+        if quien != clave:
+            continue
+        if tipo == "naufrago":                 # con el muñeco de algún vecino de la isla, que ya está cargado
+            vecinos = [g[0] for g in MAPAS[clave]["gente"] if _PASEAN.match(g[0])] or [g[0] for g in MAPAS[clave]["gente"]]
+            if not vecinos:
+                continue
+            n = ORDEN.index(clave)
+            bandera, cosa = "FLAG_OP_%03d" % (256 + n), ("ITEM_POTION", "ITEM_SUPER_POTION", "ITEM_HYPER_POTION")[min(n // 9, 2)]
+            nombre = nuevo()
+            fuente.append(
+                "%s:\n\tPlaySE SEQ_SE_DP_SELECT\n\tLockAll\n\tFacePlayer\n\tGoToIfSet %s, %s_ya\n\tNPCMsg %s\n\tWaitButton\n\tCloseMsg\n"
+                "\tGiveItem %s, 3, VAR_SPECIAL_RESULT\n\tSetFlag %s\n\tPlayFanfare SEQ_ME_ITEM\n\tNPCMsg %s\n\tWaitFanfare\n\tWaitButton\n"
+                "\tCloseMsg\n\tReleaseAll\n\tEnd\n\n%s_ya:\n\tNPCMsg %s\n\tWaitButton\n\tCloseMsg\n\tReleaseAll\n\tEnd\n\n"
+                % (nombre, bandera, nombre, mensaje(FRASES_DE_MAR["naufrago"][n % len(FRASES_DE_MAR["naufrago"])]), cosa, bandera,
+                   mensaje(["¡Te da tres pociones!"]), nombre, mensaje(["Náufrago: Se está tan tranquilo", "que ya no quiero volver."])))
+            barco("naufrago", MUNECO[vecinos[n % len(vecinos)]], nombre, x, z, ABAJO)
+            continue
+        if tipo != "pirata":
+            lineas = FRASES_DE_MAR[tipo][ORDEN.index(clave) % len(FRASES_DE_MAR[tipo])]
+            nombre = "x_%d" % di_y_cura(lineas, False, tipo == "suministros")
+            barco(tipo, "SPRITE_OP_NAVE_PESCA", nombre, x, z, IZQUIERDA)
+            casco = oceano.casco(x, z)
+            for cx, cz in casco:
+                fondos.append({"scriptId": numero(nombre), "type": 0, "x": cx, "z": cz, "y": 0, "dir": 4})
+            continue
+        bandera = "FLAG_OP_%03d" % (150 + ORDEN.index(clave))
+        nombre = nuevo()
+        di = "\tNPCMsg %s\n\tWaitButton\n\tCloseMsg\n"
+        fuente.append(
+            "%s:\n\tGoToIfSet %s, %s_nada\n\tLockAll\n\tPlaySE SEQ_SE_DP_SELECT\n\tNPCMsg %s\n\tYesNo VAR_SPECIAL_RESULT\n"
+            "\tCloseMsg\n\tCompare VAR_SPECIAL_RESULT, 1\n\tGoToIfEq %s_atras\n"
+            % (nombre, bandera, nombre, mensaje(["¡Un barco %s corta el paso!" % ("de la Marina" if clave in oceano.LLENAS else "pirata"), "¿Al abordaje?"]), nombre)
+            + "\tSetFlag FLAG_ENGAGING_STATIC_POKEMON\n\tWildBattle SPECIES_%s, %d, 0\n"
+              "\tClearFlag FLAG_ENGAGING_STATIC_POKEMON\n" % ("RATICATE" if clave in oceano.LLENAS else "FEAROW", max(tope_de(clave) - 2, 3))
+            + "\tCheckBattleWon VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, 0\n\tGoToIfEq %s_atras\n" % nombre
+            + "\tGetStaticEncounterOutcome VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, 5\n\tGoToIfEq %s_atras\n" % nombre
+            + "\tSetFlag %s\n\tHidePerson obj_%s_pirata_mar\n" % (bandera, ident)
+            + di % mensaje(["¡Barco hundido!", "Sus provisiones son vuestras."])
+            + "\tAddMoney %d\n\tHealParty\n\tReleaseAll\n\tEnd\n\n%s_nada:\n\tEnd\n\n%s_atras:\n"
+            % (200 * max(tope_de(clave), 5), nombre, nombre) + rebote(nombre))
+        barco("pirata_mar", "SPRITE_OP_NAVE_MARINA" if clave in oceano.LLENAS else ("SPRITE_OP_NAVE_PIRATA", "SPRITE_OP_NAVE_NEGRA")[ORDEN.index(clave) % 2], nombre, x, z,
+              DERECHA, bandera)
+        raya(nombre, x - 4, z - 2, 9, 6)
+    return coords
 
 
-def corriente_en_barco(viaje, fuente, nombres, nuevo, mensaje, ident):
-    """Navegando hacia el remolino, la corriente se lleva el barco sola. Al llegar al cabo se queda
-    en el agua, delante del muelle."""
-    _, _, mapa, dx, dz, mira = viaje
-    n = len(nombres)
-    nombre = nuevo()
-    fuente.append("%s:\n\tLockAll\n\tGetPlayerFacing VAR_SPECIAL_RESULT\n\tCompare VAR_SPECIAL_RESULT, DIR_NORTH\n"
-                  "\tGoToIfNe %s_fuera\n\tNPCMsg %s\n\tYesNo VAR_SPECIAL_RESULT\n"
-                  "\tCompare VAR_SPECIAL_RESULT, 1\n\tGoToIfEq %s_no\n\tCloseMsg\n"
-                  "\tFadeScreen 6, 1, 0, RGB_BLACK\n\tWaitFade\n\tOpViaje %d, %d\n\tRestoreOverworld\n"
-                  "\tWarp %s, 0, %d, %d, %s\n"
-                  "\tSetAvatarBits 4 // PLAYER_TRANSITION_SURFING: se llega montado en el barco\n\tUpdateAvatarState\n"
-                  "\tFadeScreen 6, 1, 1, RGB_BLACK\n\tWaitFade\n\tReleaseAll\n\tEnd\n\n"
-                  % (nombre, nombre, mensaje(["La corriente ruge bajo el casco.", "¿Dejarte llevar por ella?"]),
-                     nombre, ORDEN.index("reverse"), ORDEN_DE_MAPA[mapa], mapa, dx, dz + 3, mira))
-    fuente.append("%s_no:\n\tCloseMsg\n\tApplyMovement obj_player, %s_mov\n\tWaitMovement\n"
-                  "%s_fuera:\n\tReleaseAll\n\tEnd\n\n\t.balign 4, 0\n%s_mov:\n\tWalkNormalSouth 1\n\tEndMovement\n"
-                  % (nombre, nombre, nombre, nombre))
-    isla = ISLAS[ORDEN.index("reverse")]
-    # una raya de agua a la altura del remolino (casillas del plano 24-40, fila 27)
-    return [{"scriptId": "_EV_scr_seq_%s_%03d + 1" % (ident, n), "x": 24 + 32 * isla["cx"] + 32,
-             "z": 27 + 32 * isla["cz"] + 32, "w": 17, "h": 1, "y": 0, "val": 0, "var": "VAR_TEMP_x4000"}]
+# lo que dicen los barcos de alta mar (uno por isla)
+FRASES_DE_MAR = {
+    "naufrago": [["Náufrago: ¡Un barco! ¡Por fin!", "Toma, lo guardaba por si acaso."],
+                 ["Náufrago: Tres semanas comiendo", "cocos. Quédate esto, anda."],
+                 ["Náufrago: Mi barca se fue sin mí.", "Esto flotaba por aquí. Es tuyo."]],
+    "pesca": [["Pescador: ¡Buena mar, capitán!", "Hoy pican hasta los botines."],
+              ["Pescador: Las patrullas cierran", "los pasos entre los arrecifes."],
+              ["Pescador: Cada bandera que ganas", "abre un trozo más de mar."],
+              ["Pescador: ¿Ves roca roja? Por ahí", "no pasa ni una sardina."],
+              ["Pescador: Si buscas pelea, hay", "piratas rondando cada isla."]],
+    "suministros": [["Mercante: ¡Agua dulce y naranjas!", "Tu banda queda como nueva."],
+                    ["Mercante: Vendas, sopa y cama.", "¡A la mar otra vez!"]],
+}
 
 
 def escribir(destino, clave, m):
@@ -3011,7 +3020,8 @@ def escribir(destino, clave, m):
             return ""
         k = NUMERO_DE_JEFE[jefe]
         return ("\t%s\n\tPlayFanfare SEQ_ME_BADGE\n\tNPCMsg %s\n\tWaitFanfare\n\tWaitButton\n\tCloseMsg\n"
-                % ("GiveBadge %d" % k if k < banderas.MEDALLAS else "SetFlag %s" % banderas.flag_de(k),
+                % (("GiveBadge %d" % k if k < banderas.MEDALLAS else "SetFlag %s" % banderas.flag_de(k))
+                   + "\n\tSetFlag %s" % bandera_de_paso(k),
                    mensaje(["¡Has ganado la bandera pirata", "%s! (%d de %d)" % (("del " + banderas.NOMBRES[k][3:]) if banderas.NOMBRES[k].startswith("el ")
                                                        else "de " + banderas.NOMBRES[k], k + 1, len(banderas.NOMBRES)),
                                "La banda ya puede llegar", "al nivel %d." % banderas.TOPES[k + 1]])))
@@ -3095,33 +3105,7 @@ def escribir(destino, clave, m):
         n = guion(lineas, False)
         fondos.append({"scriptId": "_EV_scr_seq_%s_%03d + 1" % (ident, n), "type": 0, "x": x, "z": z, "y": 0, "dir": 4})
 
-    for (x, z), pregunta, mapa, dx, dz, mira in m.get("viajes", ()):
-        n = len(nombres)
-        nombre = nuevo()
-        cierra = ""
-        k = JEFE_DE_ISLA.get(clave)
-        if k is not None and ORDEN.index(clave) < ORDEN_DE_MAPA[mapa]:          # hacia delante
-            cierra = _sin_bandera(k, nombre + "_sin")
-        llegada = ""
-        destino_ = ORDEN[ORDEN_DE_MAPA[mapa]]
-        if ORDEN.index(clave) < ORDEN_DE_MAPA[mapa]:
-            tope = tope_de(destino_)
-            llegada = "\tNPCMsg %s\n\tWaitButton\n\tCloseMsg\n" % mensaje(["Nivel máximo de la banda", "en esta isla: %d." % tope])
-        fuente.append("%s:\n\tPlaySE SEQ_SE_DP_SELECT\n\tLockAll\n" % nombre + cierra
-                      + "\tNPCMsg %s\n\tYesNo VAR_SPECIAL_RESULT\n"
-                      "\tCompare VAR_SPECIAL_RESULT, 1\n\tGoToIfEq %s_no\n\tCloseMsg\n"
-                      "\tFadeScreen 6, 1, 0, RGB_BLACK\n\tWaitFade\n\tOpViaje %d, %d\n\tRestoreOverworld\n\tWarp %s, 0, %d, %d, %s\n"
-                      "\tSetAvatarBits 1 // PLAYER_TRANSITION_WALKING: se llega a pie aunque se saliera en el barco\n\tUpdateAvatarState\n"
-                      "\tFadeScreen 6, 1, 1, RGB_BLACK\n\tWaitFade\n%s\tReleaseAll\n\tEnd\n\n"
-                      "%s_no:\n\tCloseMsg\n\tReleaseAll\n\tEnd\n" % (mensaje(pregunta), nombre, ORDEN.index(clave), ORDEN_DE_MAPA[mapa], mapa, dx, dz, mira, llegada, nombre))
-        if cierra:
-            fuente.append("%s_sin:\n\tNPCMsg %s\n\tWaitButton\n\tCloseMsg\n\tReleaseAll\n\tEnd\n"
-                          % (nombre, mensaje(["Todavía no puedes zarpar.", "Te falta la bandera de %s." % JEFES[k][2]])))
-        fondos.append({"scriptId": "_EV_scr_seq_%s_%03d + 1" % (ident, n), "type": 0, "x": x, "z": z, "y": 0, "dir": 4})
-
-    coords = paso_por_mar(clave, fuente, nombres, nuevo, mensaje, ident)
-    if clave == "reverse":
-        coords += corriente_en_barco(m["viajes"][0], fuente, nombres, nuevo, mensaje, ident)
+    coords = mar_abierto(clave, objetos, fondos, defs, fuente, nuevo, mensaje, ident, di_y_cura=guion)
 
     total = len(nombres)
     with open(os.path.join(base, "script", "scr_seq", g + ".s"), "w") as f:
@@ -3158,6 +3142,21 @@ def si_no(destino):
             m["en_US"] = "SÍ" if m["id"].endswith("42") else "NO"
     with open(p, "w") as f:
         json.dump(d, f, ensure_ascii=False, indent=2)
+
+
+def objetos_en_espanol(destino):
+    """Los nombres de lo que regalan los náufragos."""
+    nombres = {"Potion": "Poción", "Super Potion": "Superpoción", "Hyper Potion": "Hiperpoción",
+               "Potions": "Pociones", "Super Potions": "Superpociones", "Hyper Potions": "Hiperpociones"}
+    d = os.path.join(destino, "files", "msgdata", "msg")
+    for f in ("msg_0222.json", "msg_0223.json"):
+        p = os.path.join(d, f)
+        with open(p) as g:
+            s = g.read()
+        for a, b in nombres.items():
+            s = s.replace('"%s"' % a, '"%s"' % b)
+        with open(p, "w") as g:
+            g.write(s)
 
 
 def nombre_de_mapa(destino, viejo, nuevo):
@@ -3295,6 +3294,7 @@ def banderas_propias(destino):
     s = open(ruta).read()
     if "FLAG_OP_000" not in s:
         bloque = "".join("#define FLAG_OP_%03d (TRAINER_FLAG_BASE + 0x1B0 + %d)\n" % (k, k) for k in range(256))
+        bloque += "".join("#define FLAG_OP_%03d (TRAINER_FLAG_BASE + %d)\n" % (256 + k, k) for k in range(432))
         marca = "#define FLAG_TRAINER(tr)  (TRAINER_FLAG_BASE + (tr))\n"
         assert marca in s
         open(ruta, "w").write(s.replace(marca, marca + "\n// One-Piecemon\n" + bloque))
@@ -3367,6 +3367,7 @@ def main(destino):
     nombre_de_mapa(destino, "Lake of Rage", "Monte Remolino")
     nombre_de_mapa(destino, "Blackthorn City", "Cabo del Farero")
     si_no(destino)
+    objetos_en_espanol(destino)
     # sin guiones automáticos al entrar (eran los del juego original)
     for hdr, c in (("scr_seq_0615_T20_hdr", "event_T20"), ("scr_seq_0647_T23R0501_hdr", "event_T23R0501"),
                    ("scr_seq_0623_T21_hdr", "event_T21"), ("scr_seq_0630_T22_hdr", "event_T22"),

@@ -46,6 +46,7 @@ COLORES = [
 
 def lz10(d):
     """Compresión LZ77 de la BIOS (tipo 0x10)."""
+    d = bytes(d)
     out = bytearray(struct.pack("<I", 0x10 | len(d) << 8))
     p = 0
     while p < len(d):
@@ -54,15 +55,14 @@ def lz10(d):
         for b in range(8):
             if p >= len(d):
                 break
-            largo, dist = 0, 0
-            for q in range(max(0, p - 4096), p - 1):       # distancia mínima 2 (vale para VRAM)
-                k = 0
-                while k < 18 and p + k < len(d) and d[q + k] == d[p + k]:
-                    k += 1
-                if k > largo:
-                    largo, dist = k, p - q
-                    if k == 18:
-                        break
+            # la coincidencia más larga (hasta 18) y, a igual largo, la más lejana; distancia mínima 2
+            # (vale para VRAM). Una más larga no puede empezar antes que la primera más corta.
+            largo, dist, q = 0, 0, max(0, p - 4096)
+            for k in range(1, min(18, len(d) - p) + 1):
+                q = d.find(d[p:p + k], q, p - 2 + k)
+                if q < 0:
+                    break
+                largo, dist = k, p - q
             if largo >= 3:
                 bits |= 0x80 >> b
                 bloque += bytes([(largo - 3) << 4 | (dist - 1) >> 8, (dist - 1) & 255])

@@ -109,6 +109,11 @@ def instalar(phg):
     cambiar(os.path.join(phg, "asm", "include", "overlay_01_021FE780.inc"),
             "#pragma once\n", "#pragma once\n.public OpBarco_Desplaza\n")
 
+    # el barco corre con B, como el capitán en tierra
+    cambiar(os.path.join(phg, "src", "player_move.c"),
+            "MapObject_GetMetatileBehavior(playerMapObject), MOVEMENT_WALK_FAST_UP);",
+            "MapObject_GetMetatileBehavior(playerMapObject), PlayerAvatar_IsRunButtonHeld(playerAvatar, newKeys) == TRUE ? MOVEMENT_WALK_FASTER_UP : MOVEMENT_WALK_FAST_UP);")
+
     # pulsar A frente al agua: sin medalla ni técnica
     cambiar(os.path.join(phg, "src", "field", "field_control.c"),
             "if (Field_PlayerCanSurfOnTile(fieldSystem->playerAvatar, standingTile, metatileBehavior) && PlayerProfile_TestBadgeFlag(profile, BADGE_FOG) && GetIdxOfFirstPartyMonWithMove(SaveArray_Party_Get(fieldSystem->saveData), MOVE_SURF) != 0xFF) {",

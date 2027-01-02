@@ -183,8 +183,8 @@ def vista(destino, clave, salida):
     lands, mapas_tex, modelos, paquetes = lee("6", "5"), lee("4", "4"), lee("4", "0"), lee("7", "0")
     isla = next(i for i in ISLAS if i["clave"] == clave)
     mundo = MUNDOS[isla["mundo"]]
-    tex = TEXTURAS_DE_AREA[mundo["area"]]
-    casas = EDIFICIOS_DE_AREA[mundo["area"]]
+    tex = TEXTURAS_DE_AREA[isla["area"]]
+    casas = EDIFICIOS_DE_AREA[isla["area"]]
     suelo_tex = nsbmd.texturas(mapas_tex[tex], u32(mapas_tex[tex], 16))
     casas_tex = nsbmd.texturas(paquetes[casas], u32(paquetes[casas], 16))
     m = open(os.path.join(destino, "files", "fielddata", "mapmatrix", "map_matrix", mundo["matriz"] + ".bin"), "rb").read()

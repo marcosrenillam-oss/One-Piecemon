@@ -30,35 +30,24 @@ xdelta3 -d -s HeartGold.nds one-piecemon.xdelta one-piecemon.nds
   responde SÍ. El barco lo mueves tú con la cruceta (mientras navegas solo se ve el barco) y
   desembarcas avanzando contra un muelle.
 - Tras ganar la bandera de Villa Syrup, tu barco pasa a ser el Going Merry.
-- Para salir del East Blue, navega hacia el norte hasta el Monte Remolino y déjate llevar por
-  la corriente: llegas al Cabo del Farero.
-- En el Cabo del Farero empieza la Grand Line: navega hacia el este hasta que el juego
-  pregunte «¿Poner rumbo a Whiskey Peak?». Para volver, navega hacia el oeste.
-- Desde Whiskey Peak, con la bandera de Mr. 5, navega otra vez hacia el este para ir a Little
-  Garden. Se desembarca en la cala del sur.
-- Desde Little Garden, con la bandera de Mr. 3, navega hacia el este para ir a la Isla de
-  Drum. Se desembarca en el muelle del sur.
-- Desde la Isla de Drum, con la bandera de Wapol, navega hacia el este para ir a Alabasta. Se
-  desembarca en el puerto de Nanohana, al sur.
-- Desde Alabasta, con la bandera de Crocodile, navega hacia el este para ir a Jaya. Se
-  desembarca en los muelles de Mock Town, al oeste.
-- Desde Jaya, con la bandera de Bellamy, navega hacia el este para ir a Skypiea, la isla del
-  cielo. Se desembarca en la Puerta del Cielo, al sur.
-- Desde Skypiea, con la bandera de Enel, navega hacia el este para ir al Bastión Cormorán. Se
-  desembarca en la dársena, dentro de la herradura de roca.
-- Desde el Bastión Cormorán, con la bandera de Jonathan, navega hacia el este para ir a las
-  Praderas del Anillo. Se desembarca al oeste.
-- Desde las Praderas del Anillo, con la bandera de Foxy, navega hacia el este para ir a la Isla
-  Duermevela. Se desembarca en el muelle del sur.
-- Desde la Isla Duermevela, con la bandera de Tatsu, navega hacia el este para ir a la Cala del
-  Temporal. Se desembarca en el muelle del oeste.
+- **Todo el mar es un solo mapa abierto**: no hay pantallas de viaje. Sales del muelle y llegas
+  navegando a cualquier isla, por la ruta que quieras. Mantén **B** para ir a toda vela.
+- La carta está en `docs/onepiece/carta.png`: arriba el East Blue, en medio la Grand Line. Las
+  separa una muralla de roca roja que solo se cruza por el canal del **Monte Remolino**.
+- Los arrecifes parten el mar en zonas. En cada paso hay una **patrulla** que no te deja cruzar
+  hasta que ganas la bandera que toca (te dice cuál). Al ganarla, la patrulla se va.
+- En alta mar hay **barcos pirata** (te preguntan si quieres abordarlos; dan dinero y
+  experiencia), **mercantes** que curan a la banda, pescadores con consejos y **náufragos** en los
+  islotes, que regalan pociones. Se puede bajar en cualquier playa.
+- A **Skypiea** se sube por el remolino que hay al oeste de Jaya, con la bandera de Bellamy, y se
+  baja por otro al oeste de las nubes.
 - A los jefes se les desafía hablando con ellos.
 
 ## Jefes, banderas y niveles
 
-Cada jefe entrega una **bandera pirata**, que hace de medalla: sin ella la balsa no zarpa
-hacia la isla siguiente. Las banderas se ven en la ficha del capitán. La banda no puede
-pasar del nivel máximo de la isla (lo avisan el cartel del puerto y la llegada por mar):
+Cada jefe entrega una **bandera pirata**, que hace de medalla: sin ella las patrullas no
+abren el paso a la zona siguiente. Las banderas se ven en la ficha del capitán. La banda no puede
+pasar del nivel máximo de la isla (lo avisa el cartel del puerto):
 
 | Isla | Jefe (y su nivel) | Nivel máximo | Al ganar su bandera |
 |---|---|---|---|
@@ -312,7 +301,7 @@ muñecos, sus sprites de combate y los nombres de sus técnicas salen de tus lá
 
 ## Puerto Azud (Water Seven)
 
-Desde la Cala del Temporal, sal por levante con el barco. El mar lleva a **Puerto Azud**, una ciudad de
+Desde la Cala del Temporal, cruza el paso del este y baja por el hueco del arrecife sur: allí está **Puerto Azud**, una ciudad de
 canales y puentes (nivel máximo 87).
 
 - En el taller del sur espera **Franky** (bandera el Astillero, nivel 86; después, tope 87).
@@ -325,7 +314,7 @@ canales y puentes (nivel máximo 87).
 
 ## Cabo Sentencia (Enies Lobby)
 
-Desde Puerto Azud, sal por levante con el barco (rodea el andén del tren). El mar lleva a **Cabo
+Desde Puerto Azud, navega hacia el oeste hasta **Cabo
 Sentencia**, el patio de justicia de la Marina (nivel máximo 89).
 
 - Ante el tribunal, pasado el puente del foso, espera **Jabra** (bandera el Lobo, nivel 88, con
@@ -355,7 +344,7 @@ junto al muelle está la Marina de permiso:
 
 ## Isla Carámbano (Ice Hunter)
 
-Desde Cabo Sentencia (ya con la bandera de Garp), sal por levante con el barco. El mar lleva a
+Desde Cabo Sentencia (ya con la bandera de Garp), sigue hacia el oeste hasta
 **Isla Carámbano**: nieve, canales helados y un palacio al fondo (nivel máximo 92). Es una isla con
 nombre y trazado propios.
 
@@ -373,7 +362,7 @@ nombre y trazado propios.
 
 ## Isla Penumbra (Thriller Bark)
 
-Sal de Isla Carámbano por levante. El mar lleva a **Isla Penumbra**, un barco tan grande que carga
+Sigue al oeste de Isla Carámbano hasta **Isla Penumbra**, un barco tan grande que carga
 con su propio bosque, cementerio, jardín y mansión, siempre en penumbra (nivel máximo 94). El
 nombre y el trazado son propios.
 
@@ -392,7 +381,7 @@ nombre y el trazado son propios.
 
 ## Balneario Coral (Spa Island)
 
-Sal de Isla Penumbra por levante. El mar lleva al **Balneario Coral**, un recinto flotante con sus
+Sigue al oeste de Isla Penumbra hasta el **Balneario Coral**, un recinto flotante con sus
 piscinas, jardines y atracciones (nivel máximo 95). El nombre y el trazado son propios.
 
 - Se atraca por el muelle de poniente. La banda espera junto al muelle y Chopper cura; en la
@@ -405,7 +394,7 @@ piscinas, jardines y atracciones (nivel máximo 95). El nombre y el trazado son 
 
 ## Manglares Pompa (Sabaody)
 
-Sal del Balneario Coral por levante. El mar lleva a **Manglares Pompa**: islotes con arboleda
+Sigue al oeste del Balneario Coral hasta **Manglares Pompa**: islotes con arboleda
 unidos por pasarelas. El nombre y el trazado son propios. Es la última isla por ahora.
 
 - Se atraca por la pasarela de poniente. La banda espera en el primer islote y Chopper cura; al sur,

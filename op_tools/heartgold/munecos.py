@@ -20,6 +20,7 @@ RAIZ = os.path.normpath(os.path.join(AQUI, "..", ".."))
 sys.path.insert(0, os.path.join(RAIZ, "op_tools", "sprites"))
 import desde_lamina as L
 import muneco_hgss
+import paralelo
 import luffy_mapa_usuario as LM
 
 REF = os.path.join(RAIZ, "op_tools", "sprites", "referencias")
@@ -1018,6 +1019,10 @@ ALTO.update({"nola": 30, "holy": 28, "fuza": 30})
 SUSTITUYE.update({n: "npc/op_%s.png" % n for n in NUEVOS})
 
 
+# los barcos que navegan por el mapa: 64x64, se sacan de los modelos 3D de los puertos (naves.py)
+NAVES = ["nave_marina", "nave_pesca", "nave_pirata", "nave_negra"]
+
+
 def registrar(destino):
     """Añade al juego los muñecos nuevos: textura, orden dentro del archivo, número de modelo,
     número de sprite y su fila en la tabla sprite -> modelo."""
@@ -1032,6 +1037,10 @@ def registrar(destino):
     def meson(s):
         lista = "field_sprites_textures_32_px_single_palette = [\n"
         assert lista in s
+        lista64 = "field_sprites_textures_64_px_single_palette = [\n"
+        assert lista64 in s
+        s = s.replace(lista64, lista64 + "".join("    { 'file' : 'npc/op_%s.png', 'basename' : 'op_%s' },\n" % (n, n)
+                                                 for n in NAVES), 1)
         return s.replace(lista, lista + "".join("    { 'file' : 'npc/op_%s.png', 'basename' : 'op_%s' },\n" % (n, n)
                                                 for n in NUEVOS), 1)
 
@@ -1040,22 +1049,24 @@ def registrar(destino):
         primero = len([l for l in f.read().split("\n") if l and not l.startswith("op_")])
     cambiar("files/fielddata/field_sprites/meson.build", meson)
     cambiar("files/fielddata/field_sprites/field_sprites.order",
-            lambda s: s.rstrip("\n") + "".join("\nop_%s.nsbtx" % n for n in NUEVOS) + "\n")
+            lambda s: s.rstrip("\n") + "".join("\nop_%s.nsbtx" % n for n in NUEVOS + NAVES) + "\n")
 
     def antes_del_final(s, texto):
         i = s.rindex("#endif")
         return s[:i] + texto + "\n" + s[i:]
 
     cambiar("include/constants/mmodel.h", lambda s: antes_del_final(s, "".join(
-        "#define MMODEL_OP_%s %d\n" % (n.upper(), primero + k) for k, n in enumerate(NUEVOS))))
+        "#define MMODEL_OP_%s %d\n" % (n.upper(), primero + k) for k, n in enumerate(NUEVOS + NAVES))))
     cambiar("include/constants/sprites.h", lambda s: antes_del_final(s, "".join(
-        "#define SPRITE_OP_%s %d\n" % (n.upper(), 1100 + k) for k, n in enumerate(NUEVOS))))
+        "#define SPRITE_OP_%s %d\n" % (n.upper(), 1100 + k) for k, n in enumerate(NUEVOS + NAVES))))
 
     def tabla(s):
         fin = "\t.short 0xFFFF, 0x0000, 0x000 | (63 << 10)"
         assert s.count(fin) == 1
         return s.replace(fin, "".join("\t.short SPRITE_OP_%s, MMODEL_OP_%s, 0x000 | (0 << 10)\n" % (n.upper(), n.upper())
-                                      for n in NUEVOS) + fin)
+                                      for n in NUEVOS)
+                         + "".join("\t.short SPRITE_OP_%s, MMODEL_OP_%s, 0x208 | (20 << 10)\n" % (n.upper(), n.upper())
+                                   for n in NAVES) + fin)
     cambiar("asm/overlay_01_sprite_data.s", tabla)
 
 
@@ -1091,7 +1102,9 @@ def main(destino):
     guardar16(idx[4 * 32:6 * 32], pal, os.path.join(carpeta, "player_m_save.png"))
     muneco_segun_la_forma(destino)
     base = os.path.join(destino, "files", "fielddata", "field_sprites")
-    for nombre, archivo in SUSTITUYE.items():
+
+    def uno(par):
+        nombre, archivo = par
         os.makedirs(os.path.dirname(os.path.join(base, archivo)), exist_ok=True)
         hecho = muneco_hgss.montar(destino, nombre)
         if hecho:
@@ -1100,8 +1113,12 @@ def main(destino):
             figuras = (npc_combate(nombre) if nombre in DE_COMBATE else
                        npc_ds(nombre) if nombre in DS else npc(nombre))
             idx, pal = hoja_nativa(figuras, ALTO[nombre])
-        guardar16(idx, pal, os.path.join(base, archivo))
-        print(archivo, "(%s)" % nombre)
+        return idx, pal, os.path.join(base, archivo)
+
+    # primero se calculan todos y después se guardan: los cuerpos salen de los muñecos del juego,
+    # que están en los mismos archivos que se cambian
+    for idx, pal, ruta in paralelo.mapa(uno, SUSTITUYE.items()):
+        guardar16(idx, pal, ruta)
 
 
 if __name__ == "__main__":
